@@ -114,6 +114,8 @@ export default function MocksHub() {
         })}
       </section>
 
+      <SpeakingCard />
+
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-line bg-surface p-6">
         <div>
           <h2 className="m-0 text-xl font-extrabold">Уже сдавал IELTS или SAT?</h2>
@@ -207,5 +209,28 @@ export default function MocksHub() {
         )}
       </section>
     </div>
+  );
+}
+
+/** IELTS Speaking голосом: отдельная карточка (свой экран, без хард-режима). */
+function SpeakingCard() {
+  const store = useStore();
+  const last = store?.speaking?.at(-1);
+  const fmt = (b: number) => String(b).replace(".", ",");
+  return (
+    <section className="lift flex flex-wrap items-center gap-5 rounded-[28px] border border-line bg-surface p-7">
+      <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-primary-soft text-primary"><I.Mic size={26} /></span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="m-0 text-2xl font-extrabold">IELTS Speaking</h2>
+          <span className="pill bg-bg text-muted">3 части · ~12 мин · голосом</span>
+        </div>
+        <p className="mt-2 text-[15px] leading-relaxed text-body">
+          Экзаменатор задаёт вопросы вслух, ты отвечаешь в микрофон. Оценка по 4 критериям IELTS с цитатами из твоих ответов.
+          {last ? ` Последний результат: ≈ ${fmt(last.overall)} (${fmt(last.low)}–${fmt(last.high)}).` : ""}
+        </p>
+      </div>
+      <Link href="/mocks/speaking" className="btn-primary">Начать Speaking</Link>
+    </section>
   );
 }

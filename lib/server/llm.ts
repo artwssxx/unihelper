@@ -354,3 +354,84 @@ export function llm(): LLM | null {
   cached = chain([primary, ...fallbacks]);
   return cached;
 }
+
+// ── Речь → текст (IELTS Speaking) ──
+// Groq Whisper (бесплатный тариф): текст, длительность, уверенность и паузы по отрезкам. Запасной путь — Gemini
+// (аудио во входе модели). Аудио передаётся только сервису распознавания и нигде не сохраняется.
+
+export interface Transcript { text: string; durationSec: number | null; confidence: number | null; longPauses: number | null; provider: string }
+
+export const sttAvailable = () => Boolean(process.env.GROQ_API_KEY || process.env.GEMINI_API_KEY);
+
+// Подсказка для Whisper: с ней он не вычищает «um», «uh» и повторы — они важны для оценки беглости.
+const STT_PROMPT = "Umm, let me think... uh, well, I, I mean, like, it's, hmm, it's quite interesting.";
+
+async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: string }): Promise<Transcript> {
+  const form = new FormData();
+  form.append("file", new Blob([new Uint8Array(audio.bytes)], { type: audio.mime }), audio.name);
+  form.append("model", process.env.GROQ_STT_MODEL || "whisper-large-v3-turbo");
+  form.append("response_format", "verbose_json");
+  form.append("language", "en");
+  form.append("temperature", "0");
+  form.append("prompt", STT_PROMPT);
+  const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+    method: "POST", headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` }, body: form, signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`groq stt ${res.status}: ${(await res.text()).slice(0, 160)}`);
+  const j = (await res.json()) as { text?: string; duration?: number; segments?: { start: number; end: number; avg_logprob?: number; no_speech_prob?: number }[] };
+  const segs = (j.segments ?? []).filter((s) => (s.no_speech_prob ?? 0) < 0.8);
+  const total = segs.reduce((a, s) => a + Math.max(0, s.end - s.start), 0);
+  const confidence = total > 0 ? segs.reduce((a, s) => a + Math.exp(s.avg_logprob ?? -1) * Math.max(0, s.end - s.start), 0) / total : null;
+  let longPauses = 0;
+  for (let i = 1; i < segs.length; i++) if (segs[i].start - segs[i - 1].end > 2) longPauses++;
+  return { text: (j.text ?? "").trim(), durationSec: j.duration ?? null, confidence: confidence === null ? null : Math.round(confidence * 100) / 100, longPauses, provider: "groq" };
+}
+
+async function geminiStt(audio: { bytes: Uint8Array; mime: string }): Promise<Transcript> {
+  // OpenAI-совместимый endpoint Gemini (как у остальных вызовов): аудио — частью сообщения (input_audio).
+  const models = list(process.env.GEMINI_STT_MODELS, ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]);
+  const format = audio.mime.includes("wav") ? "wav" : audio.mime.includes("mpeg") ? "mp3" : audio.mime.split("/")[1];
+  let last = "";
+  for (const model of models) {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
+      body: JSON.stringify({
+        model, temperature: 0,
+        messages: [{ role: "user", content: [
+          { type: "text", text: "Transcribe this English speech verbatim. Keep filler words (um, uh, er), repetitions and self-corrections exactly as spoken. Do not correct grammar or add words. Output only the transcript. If there is no speech, output nothing." },
+          { type: "input_audio", input_audio: { data: Buffer.from(audio.bytes).toString("base64"), format } },
+        ] }],
+      }),
+      signal: AbortSignal.timeout(40_000),
+    });
+    if (!res.ok) {
+      last = `gemini stt ${model} ${res.status}`;
+      continue;
+    }
+    const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = (j.choices?.[0]?.message?.content ?? "").trim();
+    return { text, durationSec: null, confidence: null, longPauses: null, provider: `gemini:${model}` };
+  }
+  throw new Error(last || "gemini stt failed");
+}
+
+/** Распознать речь: сначала Groq Whisper, при ошибке — Gemini. */
+export async function transcribe(audio: { bytes: Uint8Array; mime: string; name: string }): Promise<Transcript> {
+  const errors: string[] = [];
+  if (process.env.GROQ_API_KEY) {
+    try {
+      return await groqWhisper(audio);
+    } catch (e) {
+      errors.push((e as Error).message);
+    }
+  }
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      return await geminiStt(audio);
+    } catch (e) {
+      errors.push((e as Error).message);
+    }
+  }
+  throw new Error(errors.join("; ") || "no stt provider");
+}

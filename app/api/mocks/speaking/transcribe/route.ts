@@ -1,0 +1,31 @@
+import { NextResponse } from "next/server";
+import { speakingQuestion } from "@/lib/mocks/bank/ieltsSpeaking";
+import { getUser } from "@/lib/server/auth";
+import { sttAvailable, transcribe } from "@/lib/server/llm";
+import { takeQuota } from "@/lib/server/rateLimit";
+
+export const maxDuration = 60;
+
+// Ответ IELTS Speaking: аудио (WAV 16 кГц, до ~2,5 минуты) → текст. Аудио не сохраняется и не пишется в логи.
+const MAX_BYTES = 4_400_000;
+
+export async function POST(req: Request) {
+  const user = await getUser(req);
+  if (!user) return NextResponse.json({ error: "auth" }, { status: 401 });
+  if (!sttAvailable()) return NextResponse.json({ error: "no_stt" }, { status: 503 });
+  if (!takeQuota(`stt:${user.id}`, 90).ok) return NextResponse.json({ error: "limit" }, { status: 429 });
+  const form = await req.formData().catch(() => null);
+  const file = form?.get("audio");
+  const qid = String(form?.get("qid") ?? "");
+  if (!(file instanceof Blob) || !speakingQuestion(qid)) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  if (file.size < 1000) return NextResponse.json({ text: "", durationSec: 0, confidence: null, longPauses: 0, provider: "none" });
+  if (file.size > MAX_BYTES) return NextResponse.json({ error: "too_large" }, { status: 413 });
+  const mime = /^audio\/(wav|x-wav|webm|ogg|mp4|mpeg)/.test(file.type) ? file.type.split(";")[0] : "audio/wav";
+  try {
+    const t = await transcribe({ bytes: new Uint8Array(await file.arrayBuffer()), mime, name: `answer.${mime.split("/")[1].replace("x-", "")}` });
+    return NextResponse.json({ text: t.text.slice(0, 4000), durationSec: t.durationSec, confidence: t.confidence, longPauses: t.longPauses, provider: t.provider.split(":")[0] });
+  } catch (err) {
+    console.error("[stt]", (err as Error).message.slice(0, 200));
+    return NextResponse.json({ error: "stt_failed" }, { status: 502 });
+  }
+}

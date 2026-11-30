@@ -67,6 +67,7 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     flashDecks: remote.flashDecks || l.flashDecks ? alive(newest(remote.flashDecks, l.flashDecks, (x) => x.id)) : undefined,
     flash: remote.flash || l.flash ? mergeFlash(remote.flash ?? {}, l.flash ?? {}) : undefined,
     flashDays: remote.flashDays || l.flashDays ? mergeDays(remote.flashDays ?? {}, l.flashDays ?? {}) : undefined,
+    speaking: remote.speaking || l.speaking ? byKey(remote.speaking, l.speaking, (x) => x.id).sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)).slice(-30) : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),
     portfolio: pick("portfolio"),
     role: pick("role"),
