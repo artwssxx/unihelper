@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdmin } from "@/lib/server/adminAuth";
+import { reviewPayment } from "@/lib/server/moderation";
 import { supabaseAdmin } from "@/lib/server/supabase";
 
 const idSchema = z.string().uuid();
@@ -49,8 +50,8 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const db = supabaseAdmin();
   if (!db) return NextResponse.json({ error: "unavailable" }, { status: 503 });
-  const { data, error } = await db.rpc("review_pro_launch_payment", { payment_id: parsed.data.id, approve: parsed.data.approve });
-  if (error) return NextResponse.json({ error: "unavailable" }, { status: 503 });
-  if (!data) return NextResponse.json({ error: "not_pending" }, { status: 409 });
+  const ok = await reviewPayment(db, parsed.data.id, parsed.data.approve);
+  if (ok === null) return NextResponse.json({ error: "unavailable" }, { status: 503 });
+  if (!ok) return NextResponse.json({ error: "not_pending" }, { status: 409 });
   return NextResponse.json({ ok: true });
 }

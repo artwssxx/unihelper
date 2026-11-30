@@ -85,6 +85,10 @@ export interface Stored {
   lessons?: Record<string, { watched: boolean; quizScore?: number }>;
   portfolio?: PortfolioState;
   essays?: EssayVersion[];
+  /** Эссе с версиями и разборами (проверка, глубокое чтение, под программы). Заменяют старый список essays. */
+  essayDocs?: import("./essayKit").EssayDoc[];
+  /** Практика письма: тексты по теме дня и их оценки. */
+  practice?: import("./essayKit").PracticeState;
   /** id вопросов из прошлых моков — чтобы давать новые. */
   seenQuestions?: string[];
   /** Свои вузы ученика (добавлены через подбор). */

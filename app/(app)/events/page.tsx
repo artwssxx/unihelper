@@ -66,7 +66,11 @@ export default function EventsPage() {
           const date = new Date(e.startsAt);
           const full = e.registrationMode === "unihelper" && e.registered >= e.capacity;
           return (
-            <article key={e.id} id={e.id} className="card flex scroll-mt-24 gap-4">
+            <article key={e.id} id={e.id} className="card flex scroll-mt-24 flex-wrap gap-4">
+              {e.cover && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={e.cover} alt="" loading="lazy" className="-mx-1 -mt-1 aspect-[2/1] w-[calc(100%+0.5rem)] basis-full rounded-2xl object-cover" />
+              )}
               <div className={`flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-xl ${e.online ? "bg-orange-soft text-orange-ink-2" : "bg-primary-soft text-primary-ink"}`}>
                 <span className="text-lg font-extrabold">{String(date.getDate()).padStart(2, "0")}</span>
                 <span className="text-[11px] font-bold uppercase">{date.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</span>

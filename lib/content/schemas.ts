@@ -52,6 +52,8 @@ export const eventSchema = z.object({
   questions: z.array(z.string().max(200)).max(10),
   isPromoted: z.boolean(),
   description: z.string().max(1000),
+  /** Обложка (публичная картинка; из бота — хранилище event-covers). */
+  cover: z.string().url().max(500).optional(),
 });
 
 export const lessonSchema = z.object({

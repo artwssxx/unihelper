@@ -43,8 +43,39 @@ export async function tg<T = unknown>(method: string, payload: Record<string, un
     if (!j.ok) console.error(`[tg] ${method}`, j.description);
     return j;
   } catch (e) {
-    console.error(`[tg] ${method}`, (e as Error).message);
+    console.error(`[tg] ${method}`, (e as Error).message, (e as Error & { cause?: { code?: string } }).cause?.code ?? "");
     return { ok: false, description: "network" };
+  }
+}
+
+/** Отправка файла (multipart): sendPhoto / sendDocument с байтами, а не ссылкой. */
+export async function tgUpload(method: "sendPhoto" | "sendDocument", fields: Record<string, string | number>, file: { field: "photo" | "document"; bytes: Buffer; name: string; type: string }) {
+  if (!botEnabled()) return { ok: false, description: "no_token" };
+  const form = new FormData();
+  for (const [k, v] of Object.entries(fields)) form.append(k, String(v));
+  form.append(file.field, new Blob([new Uint8Array(file.bytes)], { type: file.type }), file.name);
+  try {
+    const res = await fetch(`${apiBase()}/bot${token()}/${method}`, { method: "POST", body: form, signal: AbortSignal.timeout(20_000) });
+    const j = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; description?: string };
+    if (!j.ok) console.error(`[tg] ${method}`, j.description);
+    return j;
+  } catch (e) {
+    console.error(`[tg] ${method}`, (e as Error).message, (e as Error & { cause?: { code?: string } }).cause?.code ?? "");
+    return { ok: false, description: "network" };
+  }
+}
+
+/** Скачать файл, присланный боту (фото обложки). Не больше maxBytes. */
+export async function tgFileBytes(fileId: string, maxBytes = 5_000_000): Promise<{ bytes: Buffer; path: string } | null> {
+  const f = await tg<{ file_path?: string; file_size?: number }>("getFile", { file_id: fileId });
+  if (!f.ok || !f.result?.file_path || (f.result.file_size ?? 0) > maxBytes) return null;
+  try {
+    const res = await fetch(`${apiBase()}/file/bot${token()}/${f.result.file_path}`, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) return null;
+    const bytes = Buffer.from(await res.arrayBuffer());
+    return bytes.length <= maxBytes ? { bytes, path: f.result.file_path } : null;
+  } catch {
+    return null;
   }
 }
 
@@ -138,6 +169,10 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
 
   if (cmd?.cmd === "start" || cmd?.cmd === "app" || cmd?.cmd === "menu") {
     await send(chatId, cmd.cmd === "start" ? welcomeText(from.first_name) : "Открыть UniHelper:", mainKeyboard(SITE_URL));
+    return;
+  }
+  if (cmd?.cmd === "id" || cmd?.cmd === "whoami") {
+    await send(chatId, `Твой Telegram ID: <code>${from.id}</code>${from.username ? `\nUsername: @${from.username}` : ""}\nЕго передают администратору, чтобы выдать роль модератора.`);
     return;
   }
   if (cmd?.cmd === "help") {

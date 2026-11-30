@@ -1,143 +1,126 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Pen } from "@/components/icons";
+import EssayEditor from "@/components/essays/EssayEditor";
+import PracticePanel from "@/components/essays/PracticePanel";
+import type { ProgramLite } from "@/components/essays/UniPanel";
+import { fmtDate } from "@/components/essays/parts";
+import { track } from "@/lib/analytics";
 import { update, useStore } from "@/lib/clientStore";
-import type { EssayFeedback } from "@/lib/essayRules";
-import { apiFetch } from "@/lib/auth";
-import { CoinUnlockButton } from "@/components/ProLock";
+import { BAND_RU, ESSAY_TEMPLATES, MAX_ESSAYS, migrateEssays, wordCount, type EssayDoc } from "@/lib/essayKit";
+import { useContent } from "@/lib/useContent";
 
-const PROMPTS = [
-  "Личное эссе (Common App): расскажите историю, без которой ваша заявка была бы неполной.",
-  "GKS: мотивационное письмо — почему Корея, эта специальность и ваш план после учёбы.",
-  "Türkiye Bursları: почему вы хотите учиться в Турции и как это связано с вашими целями.",
-  "Своя тема",
-];
-const LABELS: Record<keyof EssayFeedback["scores"], string> = { structure: "Структура", voice: "Личный голос", specificity: "Конкретика", language: "Язык" };
+type Tab = "essays" | "practice";
 
+/** Эссе: несколько черновиков с версиями и разборами + практика письма на каждый день. */
 export default function EssaysPage() {
   const store = useStore();
-  const [prompt, setPrompt] = useState(PROMPTS[0]);
-  const [custom, setCustom] = useState("");
-  const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [fb, setFb] = useState<(EssayFeedback & { limited?: boolean }) | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const words = (text.match(/\S+/g) ?? []).length;
-  const versions = [...(store?.essays ?? [])].reverse();
-  // В демо подставляем последний черновик, чтобы проверку можно было запустить одной кнопкой.
-  useEffect(() => {
-    const last = store?.essays?.[store.essays.length - 1];
-    if (store?.demo?.active && last && !text) {
-      setText(last.text);
-      setPrompt(PROMPTS.includes(last.prompt) ? last.prompt : PROMPTS[0]);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store?.demo?.active]);
+  const { programs: PROGRAMS } = useContent();
+  const [tab, setTab] = useState<Tab>("essays");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
 
-  async function check() {
-    setBusy(true);
-    setError(null);
-    const p = prompt === "Своя тема" ? custom : prompt;
-    try {
-      const res = await apiFetch("/api/ai/essay", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: p, text }) });
-      if (!res.ok) throw new Error();
-      const j = (await res.json()) as EssayFeedback;
-      setFb(j);
-      const avg = (j.scores.structure + j.scores.voice + j.scores.specificity + j.scores.language) / 4;
-      update((s) => ({
-        essays: [...(s.essays ?? []), { id: crypto.randomUUID(), prompt: p, text, at: new Date().toISOString(), feedback: j }].slice(-20),
-        // Эссе оценено → ось «Эссе» в Profile Strength перестаёт быть «не оценено».
-        profile: s.profile ? { ...s.profile, essays: avg >= 8 ? "strong" : avg >= 6 ? "ok" : "weak" } : s.profile,
-      }));
-    } catch {
-      setError("Не удалось проверить. Текст должен быть не короче 50 символов.");
-    } finally {
-      setBusy(false);
-    }
+  // Адрес: ?id=<эссе> или ?tab=practice — можно вернуться на тот же экран.
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get("tab") === "practice") setTab("practice");
+    if (q.get("id")) setOpenId(q.get("id"));
+  }, []);
+  const go = (next: { tab?: Tab; id?: string | null }) => {
+    const t = next.tab ?? tab;
+    const id = next.id === undefined ? openId : next.id;
+    setTab(t);
+    setOpenId(id);
+    const q = new URLSearchParams();
+    if (t === "practice") q.set("tab", "practice");
+    if (id && t === "essays") q.set("id", id);
+    history.replaceState(null, "", `/essays${q.toString() ? `?${q}` : ""}`);
+  };
+
+  // Старый формат (список версий без названий) → эссе с историей, один раз.
+  useEffect(() => {
+    if (store && !store.essayDocs && store.essays?.length) update((s) => ({ essayDocs: migrateEssays(s.essays ?? []) }));
+  }, [store]);
+
+  const docs = useMemo(() => [...(store?.essayDocs ?? [])].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [store?.essayDocs]);
+  const programs: ProgramLite[] = useMemo(() => {
+    const all = [...PROGRAMS, ...(store?.customUnis ?? [])];
+    return (store?.myPrograms ?? []).map((id) => all.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p!.id, name: p!.name, university: p!.university, country: String(p!.country) }));
+  }, [PROGRAMS, store?.customUnis, store?.myPrograms]);
+  const open = docs.find((d) => d.id === openId);
+
+  function create(tplId: string) {
+    const t = ESSAY_TEMPLATES.find((x) => x.id === tplId) ?? ESSAY_TEMPLATES[ESSAY_TEMPLATES.length - 1];
+    const doc: EssayDoc = { id: `e-${Date.now().toString(36)}`, title: t.title, prompt: t.prompt, wordLimit: t.wordLimit, text: "", updatedAt: new Date().toISOString(), versions: [] };
+    update((s) => ({ essayDocs: [...(s.essayDocs ?? []), doc].slice(-MAX_ESSAYS) }));
+    setCreating(false);
+    track("essay_create", { template: t.id });
+    go({ tab: "essays", id: doc.id });
   }
+  function remove(id: string) {
+    if (!confirm("Удалить эссе вместе с версиями и разборами?")) return;
+    update((s) => ({ essayDocs: (s.essayDocs ?? []).filter((d) => d.id !== id) }));
+  }
+
+  if (open && tab === "essays") return <EssayEditor key={open.id} doc={open} programs={programs} onBack={() => go({ id: null })} />;
 
   return (
     <div className="space-y-6">
       <section>
         <div className="eyebrow">ЭССЕ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Проверка эссе</h1>
-        <p className="mt-2 max-w-[680px] text-body">ИИ оценивает структуру, личный голос, конкретику и язык, находит клише и задаёт вопросы. Но не пишет текст за тебя — это должен быть твой голос.</p>
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Эссе, которые звучат как ты</h1>
+        <p className="mt-2 max-w-[720px] text-body">Проверка по 6 критериям с цитатами из текста, чтение по абзацам глазами приёмной комиссии, сверка с тем, что ждёт программа, история версий и ежедневная практика. ИИ не пишет текст за тебя.</p>
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-        <section className="card space-y-4">
-          <label className="block text-sm font-semibold">
-            Тема
-            <select className="input mt-1.5" value={prompt} onChange={(e) => setPrompt(e.target.value)}>
-              {PROMPTS.map((p) => <option key={p}>{p}</option>)}
-            </select>
-          </label>
-          {prompt === "Своя тема" && <input className="input" aria-label="Своя тема" placeholder="Вставьте тему эссе" value={custom} onChange={(e) => setCustom(e.target.value)} />}
-          <label className="block text-sm font-semibold">
-            Текст
-            <textarea className="input mt-1.5 min-h-[340px] leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} placeholder="Вставьте черновик эссе" />
-          </label>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-muted">{words} слов</span>
-            <button className="btn-primary" onClick={check} disabled={busy || text.trim().length < 50}>{busy ? "ИИ читает эссе… до 30 секунд" : "Проверить эссе"}</button>
-          </div>
-          {error && <p className="text-sm text-red">{error}</p>}
-        </section>
-
-        <section className="space-y-4">
-          {!fb ? (
-            <div className="card text-sm text-muted">Результат проверки появится здесь. Free — 3 ИИ-проверки, Pro — 30 в месяц.</div>
-          ) : (
-            <>
-              <div className="card space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="m-0 text-xl font-extrabold">Оценка</h2>
-                  <span className="pill bg-bg text-muted">{fb.source === "ai" ? "ИИ" : "по правилам"}</span>
-                </div>
-                {fb.limited && (
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-orange-ink">
-                    Лимит ИИ-проверок исчерпан — показана проверка по правилам.
-                    <CoinUnlockButton item="essay_check" onUnlocked={check} className="px-3 py-1.5 text-xs" />
-                  </div>
-                )}
-                {(Object.keys(LABELS) as (keyof typeof LABELS)[]).map((k) => (
-                  <div key={k}>
-                    <div className="flex justify-between text-sm font-semibold"><span>{LABELS[k]}</span><span>{fb.scores[k]}/10</span></div>
-                    <div className="mt-1.5 h-[7px] rounded-full bg-line"><div className="h-[7px] rounded-full bg-primary" style={{ width: `${fb.scores[k] * 10}%` }} /></div>
-                  </div>
-                ))}
-                <p className="text-sm leading-relaxed text-body">{fb.summary}</p>
-              </div>
-              <div className="card">
-                <h3 className="m-0 font-extrabold">Клише</h3>
-                {fb.cliches.length === 0 ? <p className="mt-2 text-sm text-muted">Не найдено.</p> : (
-                  <ul className="mt-3 space-y-2">
-                    {fb.cliches.map((c, i) => <li key={i} className="rounded-xl bg-orange-soft px-3 py-2 text-sm"><b>{c.phrase}</b> — «{c.quote}»</li>)}
-                  </ul>
-                )}
-              </div>
-              <div className="card">
-                <h3 className="m-0 font-extrabold">Вопросы, чтобы углубить текст</h3>
-                <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px]">{fb.questions.map((q, i) => <li key={i}>{q}</li>)}</ol>
-              </div>
-            </>
-          )}
-        </section>
+      <div className="tabs-row" role="tablist">
+        <button role="tab" aria-selected={tab === "essays"} className="chip px-4 py-2.5 text-sm" data-on={tab === "essays"} onClick={() => go({ tab: "essays", id: null })}>Мои эссе ({docs.length})</button>
+        <button role="tab" aria-selected={tab === "practice"} className="chip px-4 py-2.5 text-sm" data-on={tab === "practice"} onClick={() => go({ tab: "practice", id: null })}>Практика дня</button>
       </div>
 
-      {versions.length > 0 && (
-        <section className="card">
-          <h2 className="m-0 text-xl font-extrabold">Версии</h2>
-          <ul className="mt-3 divide-y divide-line-3">
-            {versions.map((v) => (
-              <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
-                <span className="min-w-0 flex-1 truncate">{v.prompt}</span>
-                <span className="text-muted">{new Date(v.at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
-                <button className="font-bold text-primary" onClick={() => { setText(v.text); setFb(v.feedback as EssayFeedback); }}>Открыть</button>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {tab === "practice" ? <PracticePanel /> : (
+        <>
+          {(creating || !docs.length) && (
+            <section className="card space-y-3">
+              <h2 className="m-0 text-lg font-extrabold">Новое эссе</h2>
+              <p className="text-sm text-body">Выбери тему — лимит слов подставится из требований, если он есть. Тему можно поменять в редакторе.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {ESSAY_TEMPLATES.map((t) => (
+                  <button key={t.id} type="button" className="chip text-left" onClick={() => create(t.id)}>
+                    <b className="block text-[15px]">{t.title}</b>
+                    <span className="block text-xs font-normal text-muted">{t.prompt || "Вставишь свою тему"}{t.wordLimit ? ` · до ${t.wordLimit} слов` : ""}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          {docs.length > 0 && (
+            <section className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="m-0 text-lg font-extrabold">Мои эссе</h2>
+                {!creating && docs.length < MAX_ESSAYS && <button className="btn-primary px-4 py-2 text-sm" onClick={() => setCreating(true)}>+ Новое эссе</button>}
+              </div>
+              <ul className="grid gap-3 md:grid-cols-2">
+                {docs.map((d) => (
+                  <li key={d.id} className="card flex flex-col gap-2 p-4">
+                    <button type="button" className="text-left" onClick={() => go({ id: d.id })}>
+                      <div className="flex items-start justify-between gap-2">
+                        <b className="flex items-center gap-2 text-[16px]"><Pen size={16} /> <span translate="no">{d.title}</span></b>
+                        {d.check ? <span className={`pill flex-none ${d.check.score >= 60 ? "bg-green-soft text-green" : d.check.score >= 35 ? "bg-primary-soft text-primary-ink" : "bg-orange-soft text-orange-ink"}`}>{d.check.score} из 100 · {BAND_RU[d.check.band]}</span> : <span className="pill flex-none bg-line-3 text-muted">не проверено</span>}
+                      </div>
+                      {d.prompt && <p className="mt-1 line-clamp-2 text-sm text-body" translate="no">{d.prompt}</p>}
+                      <p className="mt-1.5 text-xs text-muted">{wordCount(d.text)}{d.wordLimit ? ` / ${d.wordLimit}` : ""} слов · версий: {d.versions.length} · {fmtDate(d.updatedAt)}</p>
+                    </button>
+                    <div className="mt-auto flex gap-2 pt-1">
+                      <button className="btn-secondary px-3 py-1.5 text-sm" onClick={() => go({ id: d.id })}>Открыть</button>
+                      <button className="px-3 py-1.5 text-sm font-bold text-muted hover:text-red" onClick={() => remove(d.id)}>Удалить</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       )}
     </div>
   );

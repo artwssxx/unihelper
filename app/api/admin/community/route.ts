@@ -1,26 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdmin } from "@/lib/server/adminAuth";
+import { applyReport, reportPreview as preview } from "@/lib/server/moderation";
 import { supabaseAdmin } from "@/lib/server/supabase";
-
-type Target = { type: "post" | "message" | "profile" | "org"; id: string };
-
-async function preview(db: NonNullable<ReturnType<typeof supabaseAdmin>>, t: Target): Promise<{ text: string; hidden: boolean } | null> {
-  if (t.type === "post") {
-    const { data } = await db.from("community_posts").select("title,body,hidden").eq("id", t.id).maybeSingle();
-    return data ? { text: `${data.title}\n${data.body}`, hidden: data.hidden } : null;
-  }
-  if (t.type === "message") {
-    const { data } = await db.from("community_messages").select("body,hidden").eq("id", Number(t.id)).maybeSingle();
-    return data ? { text: data.body, hidden: data.hidden } : null;
-  }
-  if (t.type === "profile") {
-    const { data } = await db.from("community_profiles").select("display_name,bio,looking_for,hidden_by_admin").eq("user_id", t.id).maybeSingle();
-    return data ? { text: `${data.display_name}\n${data.bio}\n${data.looking_for}`, hidden: data.hidden_by_admin } : null;
-  }
-  const { data } = await db.from("community_orgs").select("name,description,hidden").eq("id", t.id).maybeSingle();
-  return data ? { text: `${data.name}\n${data.description}`, hidden: data.hidden } : null;
-}
 
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -51,7 +33,6 @@ export async function POST(req: Request) {
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const p = parsed.data;
-  const now = new Date().toISOString();
 
   if ("orgId" in p) {
     const patch = p.action === "verify" ? { verified: true } : p.action === "unverify" ? { verified: false } : { hidden: p.action === "hide-org" };
@@ -59,15 +40,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const { data: r } = await db.from("community_reports").select("target_type,target_id").eq("id", p.reportId).maybeSingle();
-  if (!r) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (p.action !== "dismiss") {
-    const hide = p.action === "hide";
-    if (r.target_type === "post") await db.from("community_posts").update({ hidden: hide }).eq("id", r.target_id);
-    if (r.target_type === "message") await db.from("community_messages").update({ hidden: hide }).eq("id", Number(r.target_id));
-    if (r.target_type === "profile") await db.from("community_profiles").update({ hidden_by_admin: hide }).eq("user_id", r.target_id);
-    if (r.target_type === "org") await db.from("community_orgs").update({ hidden: hide }).eq("id", r.target_id);
-  }
-  await db.from("community_reports").update({ status: p.action === "dismiss" ? "dismissed" : p.action === "hide" ? "resolved" : "open", reviewed_at: now }).eq("id", p.reportId);
+  if (!(await applyReport(db, p.reportId, p.action))) return NextResponse.json({ error: "not_found" }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

@@ -7,7 +7,11 @@ export { safePath };
 // Сетевые вызовы — в lib/server/tgBot.ts.
 
 export interface TgUserLite { id: number; first_name?: string; last_name?: string; username?: string; language_code?: string }
-export interface TgMessage { message_id: number; chat: { id: number; type: string }; from?: TgUserLite; text?: string; date: number }
+export interface TgPhotoSize { file_id: string; file_unique_id?: string; width: number; height: number; file_size?: number }
+export interface TgMessage {
+  message_id: number; chat: { id: number; type: string }; from?: TgUserLite; text?: string; date: number;
+  caption?: string; photo?: TgPhotoSize[]; document?: { file_id: string; mime_type?: string; file_size?: number; file_name?: string };
+}
 export interface TgCallback { id: string; from: TgUserLite; data?: string; message?: TgMessage }
 export interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: TgCallback }
 

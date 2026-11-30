@@ -15,7 +15,7 @@ export type { ChatMessage };
 export function aiEnabled(): boolean {
   return llm() !== null;
 }
-function ai() {
+export function ai() {
   const m = llm();
   if (!m) throw new Error("ai_disabled");
   return m;

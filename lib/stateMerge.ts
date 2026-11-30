@@ -2,6 +2,16 @@ import type { Stored } from "./clientStore";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
 // истории и списки объединяем, для профиля берём аккаунт, если он там есть.
+/** По id; при совпадении берём более свежую запись целиком (поля разных версий не смешиваем). */
+const newest = <T extends { updatedAt: string }>(a: T[] = [], b: T[] = [], key: (x: T) => string) => {
+  const m = new Map<string, T>();
+  for (const x of [...a, ...b]) {
+    const cur = m.get(key(x));
+    if (!cur || x.updatedAt > cur.updatedAt) m.set(key(x), x);
+  }
+  return [...m.values()];
+};
+
 const byKey = <T,>(a: T[] = [], b: T[] = [], key: (x: T) => string) => {
   const m = new Map<string, T>();
   for (const x of [...a, ...b]) m.set(key(x), { ...(m.get(key(x)) ?? {}), ...x });
@@ -28,6 +38,10 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     events: { ...(l.events ?? {}), ...(remote.events ?? {}) },
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     essays: byKey(remote.essays, l.essays, (x) => x.id),
+    essayDocs: remote.essayDocs || l.essayDocs ? newest(remote.essayDocs, l.essayDocs, (x) => x.id) : undefined,
+    practice: remote.practice || l.practice
+      ? { entries: newest(remote.practice?.entries, l.practice?.entries, (x) => x.day).sort((x, y) => x.day.localeCompare(y.day)).slice(-60), ideas: [...new Set([...(remote.practice?.ideas ?? []), ...(l.practice?.ideas ?? [])])].slice(-40) }
+      : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),
     portfolio: pick("portfolio"),
     role: pick("role"),

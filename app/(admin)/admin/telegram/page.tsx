@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import BotStaff from "@/components/admin/BotStaff";
 
 type Status = { configured: boolean; username: string | null; webhook: string | null; webhookOk: boolean; pending: number; lastError: string | null; cron: boolean };
 type Setup = { ok: boolean; steps: { name: string; ok: boolean; note?: string }[] };
@@ -59,6 +60,7 @@ export default function AdminTelegram() {
           {digest && <p className="text-sm font-semibold">{digest}</p>}
         </div>
       )}
+      <BotStaff />
     </div>
   );
 }

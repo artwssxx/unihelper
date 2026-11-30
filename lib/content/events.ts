@@ -17,6 +17,8 @@ export interface EventItem {
   questions: string[];
   isPromoted: boolean;
   description: string;
+  /** Обложка ивента (картинка). */
+  cover?: string;
 }
 
 const d = (days: number, h = 10) => {
