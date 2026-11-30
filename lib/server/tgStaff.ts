@@ -5,8 +5,8 @@ import type { EventItem } from "@/lib/content/events";
 import { SITE_URL } from "@/lib/site";
 import { escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  applyText, advance, buildEvent, clearField, editKeyboard, fmtWhen, parseWho, PREVIEW_KB, previewText, prompt, staffMenu, tagsKeyboard,
-  type EventDraft, type StaffRole,
+  applyText, advance, buildEvent, clearField, editKeyboard, eventToDraft, fmtWhen, parseWho, previewKeyboard, previewText, prompt, staffMenu, tagsKeyboard,
+  withLinks, type EventDraft, type StaffRole,
 } from "@/lib/telegram/staff";
 import { deleteItem, getContent, saveItem } from "./contentStore";
 import { applyReport, reportPreview, reviewPayment, type ReportTarget } from "./moderation";
@@ -68,10 +68,10 @@ async function ask(chatId: number, d: EventDraft) {
 async function showPreview(chatId: number, d: EventDraft) {
   const caption = `<b>Предпросмотр</b>\n\n${previewText(d)}`;
   if (d.cover) {
-    const r = await tg("sendPhoto", { chat_id: chatId, photo: d.cover, caption: caption.slice(0, 1024), parse_mode: "HTML", reply_markup: PREVIEW_KB });
+    const r = await tg("sendPhoto", { chat_id: chatId, photo: d.cover, caption: caption.slice(0, 1024), parse_mode: "HTML", reply_markup: previewKeyboard(d) });
     if (r.ok) return r;
   }
-  return send(chatId, caption, PREVIEW_KB);
+  return send(chatId, caption, previewKeyboard(d));
 }
 
 /** Обложка: самое крупное фото (или картинка-файл) → хранилище event-covers → публичная ссылка. */
@@ -93,7 +93,23 @@ async function uploadCover(db: Db, m: TgMessage): Promise<string | null> {
   return db.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
 }
 
+/** Удалить файл обложки из нашего хранилища (чужие ссылки не трогаем). */
+async function removeCover(db: Db, url: string | null | undefined) {
+  const marker = `/storage/v1/object/public/${BUCKET}/`;
+  const i = url?.indexOf(marker) ?? -1;
+  if (!url || i < 0) return;
+  const { error } = await db.storage.from(BUCKET).remove([decodeURIComponent(url.slice(i + marker.length))]);
+  if (error) console.error("[tg-staff] cover remove", error.message);
+}
+
+/** Черновик отменён: загруженная для него обложка больше не нужна (обложку опубликованного ивента не трогаем). */
+async function dropDraftWithCover(db: Db, id: number, d: EventDraft | null) {
+  if (d?.cover && d.cover !== d.origCover) await removeCover(db, d.cover);
+  await dropDraft(db, id);
+}
+
 async function publish(db: Db, from: TgUserLite, role: StaffRole, chatId: number, d: EventDraft) {
+  if (d.eventId) return saveEdit(db, from, role, chatId, d);
   const id = `ev-${Date.now().toString(36)}${randomBytes(2).toString("hex")}`;
   const ev = buildEvent(d, id);
   const r = await saveItem("events", ev);
@@ -109,7 +125,25 @@ async function publish(db: Db, from: TgUserLite, role: StaffRole, chatId: number
   }
 }
 
-// ── Ивенты: список и скрытие ──
+/** Сохранить правку опубликованного ивента: записавшиеся, продвижение и ID остаются прежними. */
+async function saveEdit(db: Db, from: TgUserLite, role: StaffRole, chatId: number, d: EventDraft) {
+  const id = d.eventId!;
+  if (!(await canTouchEvent(db, from, role, id))) return send(chatId, "Править можно только свои ивенты.");
+  const cur = ((await getContent("events")) as EventItem[]).find((e) => e.id === id);
+  if (!cur) {
+    await dropDraftWithCover(db, from.id, d);
+    return send(chatId, "Этого ивента уже нет на сайте — изменения не сохранены.");
+  }
+  const ev: EventItem = { ...buildEvent(d, id), registered: cur.registered, isPromoted: cur.isPromoted };
+  const r = await saveItem("events", ev);
+  if (!r.ok) return send(chatId, `Не получилось сохранить: ${escapeHtml(r.error)}`);
+  if (d.origCover && d.origCover !== ev.cover) await removeCover(db, d.origCover);
+  await dropDraft(db, from.id);
+  await log(db, from, role, "event_edit", id);
+  await send(chatId, `<b>Сохранено.</b> «${escapeHtml(ev.title)}» обновлён на сайте.`, { inline_keyboard: [[{ text: "Открыть на сайте", url: `${SITE_URL}/events#${id}` }], [{ text: "Мои ивенты", callback_data: "st:events" }]] });
+}
+
+// ── Ивенты: список, правка и удаление ──
 
 async function ownEventIds(db: Db, tgId: number): Promise<Set<string>> {
   const { data } = await db.from("bot_actions").select("ref").eq("action", "event_create").eq("telegram_id", tgId).limit(500);
@@ -125,7 +159,7 @@ async function listEvents(db: Db, from: TgUserLite, role: StaffRole, chatId: num
   await send(chatId, `<b>${own ? "Твои ивенты" : "Предстоящие ивенты"}</b> (${list.length}${own ? "" : ` из ${all.length}`})`);
   for (const e of list) {
     await send(chatId, `<b>${escapeHtml(e.title)}</b>\n${fmtWhen(e.startsAt)} · ${escapeHtml(e.location)}\n${escapeHtml(e.organizer)}`, {
-      inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${e.id}` }, { text: "Скрыть с сайта", callback_data: `st:evdel:${e.id}` }]],
+      inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${e.id}` }, { text: "Изменить", callback_data: `st:evedit:${e.id}` }, { text: "Удалить", callback_data: `st:evdel:${e.id}` }]],
     });
   }
 }
@@ -259,7 +293,7 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
         return true;
       }
       case "cancel":
-        await dropDraft(db, from.id);
+        await dropDraftWithCover(db, from.id, await loadDraft(db, from.id));
         await send(chatId, "Черновик удалён.");
         return true;
       case "events":
@@ -298,7 +332,7 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
     await ask(chatId, next);
     return true;
   }
-  const text = m.text ?? m.caption ?? "";
+  const text = m.text != null ? withLinks(m.text, m.entities) : withLinks(m.caption ?? "", m.caption_entities);
   if (!text.trim()) {
     await send(chatId, "Сейчас нужен текст.");
     return true;
@@ -337,21 +371,39 @@ async function handleCallback(db: Db, cq: TgCallback): Promise<boolean> {
     await listEvents(db, from, role, chatId);
     return true;
   }
-  if (act === "evdel" || act === "evdel!") {
+  if (act === "evdel" || act === "evdel!" || act === "evedit") {
     const id = data.slice(data.indexOf(":", 3) + 1);
     if (!(await canTouchEvent(db, from, role, id))) {
-      await answer("Можно скрыть только свой ивент");
+      await answer("Можно менять только свои ивенты");
+      return true;
+    }
+    const ev = ((await getContent("events")) as EventItem[]).find((e) => e.id === id);
+    if (!ev) {
+      await answer("Ивента уже нет");
+      return true;
+    }
+    if (act === "evedit") {
+      // Правка: ивент становится черновиком с предпросмотром; незаконченный черновик заменяется.
+      const prev = await loadDraft(db, from.id);
+      if (prev && prev.eventId !== id) await dropDraftWithCover(db, from.id, prev);
+      const d = eventToDraft(ev);
+      await saveDraft(db, from.id, d);
+      await answer();
+      if (prev && prev.eventId !== id) await send(chatId, "Незаконченный черновик удалён — открываю ивент для правки.");
+      await showPreview(chatId, d);
       return true;
     }
     if (act === "evdel") {
       await answer();
-      await send(chatId, "Скрыть этот ивент с сайта?", { inline_keyboard: [[{ text: "Да, скрыть", callback_data: `st:evdel!:${id}` }, { text: "Нет", callback_data: "st:noop" }]] });
+      await send(chatId, `Удалить ивент «${escapeHtml(ev.title)}»? Он пропадёт с сайта, вернуть нельзя.`, { inline_keyboard: [[{ text: "Да, удалить", callback_data: `st:evdel!:${id}` }, { text: "Нет", callback_data: "st:noop" }]] });
       return true;
     }
     await deleteItem("events", id);
-    await log(db, from, role, "event_hide", id);
-    await answer("Скрыто");
-    await send(chatId, "Ивент скрыт с сайта.");
+    await removeCover(db, ev.cover);
+    await log(db, from, role, "event_delete", id);
+    await answer("Удалено");
+    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } });
+    await send(chatId, `Ивент «${escapeHtml(ev.title)}» удалён с сайта.`);
     return true;
   }
   if (act === "noop") {
@@ -394,20 +446,26 @@ async function handleCallback(db: Db, cq: TgCallback): Promise<boolean> {
   }
   let next: EventDraft | null = null;
   if (act === "cancel") {
-    await dropDraft(db, from.id);
+    await dropDraftWithCover(db, from.id, d);
     await answer("Отменено");
-    await send(chatId, "Черновик удалён.");
+    await send(chatId, d.eventId ? "Правка отменена, ивент не изменился." : "Черновик удалён.");
     return true;
   }
   if (act === "skip" && d.step === "cover") next = advance({ ...d, cover: null });
   else if (act === "skip" && d.step === "questions") next = advance({ ...d, questions: [], questionsDone: true });
-  else if (act === "type" && d.step === "type") next = advance({ ...d, type: a1 as EventDraft["type"] });
+  else if (act === "type" && d.step === "type") next = advance({ ...d, type: a1 as EventDraft["type"], typeLabel: undefined });
   else if (act === "online" && d.step === "place") next = advance({ ...d, online: true, location: "Онлайн" });
   else if (act === "tag" && d.step === "tags") {
     const cur = d.tags ?? [];
     const tags = a1 === "any" ? (cur.includes("any") ? [] : ["any"]) : cur.includes(a1) ? cur.filter((t) => t !== a1) : [...cur.filter((t) => t !== "any"), a1];
     const upd = { ...d, tags };
     await saveDraft(db, from.id, upd);
+    await answer();
+    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags) });
+    return true;
+  } else if (act === "tagx" && d.step === "tags") {
+    const tags = (d.tags ?? []).filter((_, i) => i !== Number(a1));
+    await saveDraft(db, from.id, { ...d, tags });
     await answer();
     if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags) });
     return true;

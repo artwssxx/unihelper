@@ -16,7 +16,8 @@ const LABELS: Record<string, string> = {
   needBlindIntl: "Need-blind для иностранцев", availableToUz: "Доступно гражданам Узбекистана", note: "Примечание",
   weights: "Вес качественных компонентов (0–1)", essay: "Эссе", recommendations: "Рекомендации", interview: "Интервью",
   isFullGrant: "Полный грант", deadlineNote: "Сроки (текст)", verifiedAt: "Проверено экспертом (дата ISO или пусто)",
-  title: "Название", organizer: "Организатор", location: "Место", online: "Онлайн", startsAt: "Начало (ISO-дата)", tags: "Теги (по строке)",
+  title: "Название", organizer: "Организатор", location: "Место", online: "Онлайн", startsAt: "Начало (ISO-дата)", tags: "Направления (по строке): any, cs, engineering, business, economics, medicine, natural_sciences, ir, design или своё название",
+  typeLabel: "Свой тип (при типе «Свой тип»), например «Конференция»", cover: "Обложка (ссылка на картинку)",
   registrationMode: "Регистрация", externalUrl: "Ссылка на регистрацию", capacity: "Мест", registered: "Записалось", questions: "Вопросы анкеты (по строке)",
   isPromoted: "Реклама (продвижение)", description: "Описание", courseId: "Курс", minutes: "Минут", domains: "Темы мока (по строке)",
   summary: "Конспект (пункт на строку)", quiz: "ID вопросов мини-теста (по строке)", isPro: "Только Pro", videoId: "ID видео",
@@ -30,7 +31,7 @@ const ENUMS: Record<string, { v: string; l: string }[]> = {
   "funding.basis": [{ v: "need", l: "need-based" }, { v: "merit", l: "merit" }, { v: "government", l: "государственный" }, { v: "none", l: "—" }],
   type: [
     { v: "olympiad", l: "Олимпиада" }, { v: "volunteering", l: "Волонтёрство" }, { v: "summer_school", l: "Летняя школа" },
-    { v: "hackathon", l: "Хакатон" }, { v: "webinar", l: "Вебинар" }, { v: "club", l: "Клуб / кейс" },
+    { v: "hackathon", l: "Хакатон" }, { v: "webinar", l: "Вебинар" }, { v: "club", l: "Клуб / кейс" }, { v: "other", l: "Свой тип (поле ниже)" },
   ],
   registrationMode: [{ v: "unihelper", l: "через Unihelper" }, { v: "external", l: "на сайте организатора" }],
   category: ["Гранты", "Тесты", "Эссе", "Стратегия", "Новости UniHelper"].map((x) => ({ v: x, l: x })),

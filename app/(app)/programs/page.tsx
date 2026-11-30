@@ -22,6 +22,7 @@ import { useContent } from "@/lib/useContent";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
+import { External } from "@/components/icons";
 
 type Tab = "match" | "mine" | "custom" | "world";
 type Sort = "fit" | "cost" | "funding";
@@ -433,7 +434,7 @@ function Detail(props: {
 
         <div className="mt-6 flex flex-wrap gap-2">
           <button className={props.inList ? "btn-secondary" : "btn-primary"} onClick={props.onToggle}>{props.inList ? "Убрать из списка" : "В мой список"}</button>
-          {p.url && <a className="btn-secondary" href={p.url} target="_blank" rel="noopener noreferrer">Официальный сайт ↗</a>}
+          {p.url && <a className="btn-secondary" href={p.url} target="_blank" rel="noopener noreferrer">Официальный сайт <External size={15} /></a>}
           {p.isLocal && !p.isCustom && <button className="btn-secondary" onClick={props.onLead}>Хочу консультацию</button>}
         </div>
         {p.isCustom && (

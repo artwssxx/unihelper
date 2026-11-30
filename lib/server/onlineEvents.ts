@@ -1,5 +1,5 @@
 import "server-only";
-import type { EventItem } from "@/lib/content/events";
+import { EVENT_TAG_LABEL, type EventItem } from "@/lib/content/events";
 import { parseCodechef, parseCodeforces, parseDevpost, type OnlineEvent, type OnlineSource } from "@/lib/onlineEvents";
 import { getContent } from "./contentStore";
 
@@ -34,6 +34,12 @@ async function fetchSource(s: (typeof SOURCES)[number]): Promise<{ items: Online
   }
 }
 
+/** Направления ивента для подбора: только стандартные ключи; свои названия подбор не понимает → «для всех». */
+const majorsOf = (tags: string[]): OnlineEvent["majors"] => {
+  const known = tags.filter((t) => t !== "any" && t in EVENT_TAG_LABEL) as OnlineEvent["majors"];
+  return tags.includes("any") || !known.length ? ["any"] : known;
+};
+
 export async function onlineEvents(): Promise<{ items: OnlineEvent[]; status: Record<string, string> }> {
   if (memo && Date.now() - memo.at < 30 * 60_000) return { items: memo.items, status: memo.status };
   const [results, feed] = await Promise.all([Promise.all(SOURCES.map(fetchSource)), getContent("events") as Promise<EventItem[]>]);
@@ -42,8 +48,8 @@ export async function onlineEvents(): Promise<{ items: OnlineEvent[]; status: Re
   const own: OnlineEvent[] = feed
     .filter((e) => e.online && Date.parse(e.startsAt) > now - 86_400_000)
     .map((e) => ({
-      id: `uh-${e.id}`, source: "unihelper", title: e.title, url: `/events#${e.id}`, kind: e.type === "club" ? "club" : e.type === "webinar" ? "webinar" : e.type,
-      startsAt: e.startsAt, endsAt: null, majors: e.tags.includes("any") || !e.tags.length ? ["any"] : (e.tags as OnlineEvent["majors"]),
+      id: `uh-${e.id}`, source: "unihelper", title: e.title, url: `/events#${e.id}`, kind: e.type === "other" ? "club" : e.type,
+      startsAt: e.startsAt, endsAt: null, majors: majorsOf(e.tags),
       organizer: e.organizer, note: e.registrationMode === "unihelper" ? "запись через UniHelper" : null, beginner: true,
     }));
   const status: Record<string, string> = Object.fromEntries(SOURCES.map((s, i) => [s.id, results[i].status]));

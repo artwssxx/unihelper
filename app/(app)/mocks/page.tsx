@@ -147,10 +147,10 @@ export default function MocksHub() {
           </p>
           <div className="mt-4 flex flex-col gap-2.5">
             <a className="btn-secondary justify-between" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener noreferrer">
-              Bluebook (College Board) <span aria-hidden>↗</span>
+              Bluebook (College Board) <I.External size={16} />
             </a>
             <a className="btn-secondary justify-between" href="https://ielts.org" target="_blank" rel="noopener noreferrer">
-              Официальный сайт IELTS <span aria-hidden>↗</span>
+              Официальный сайт IELTS <I.External size={16} />
             </a>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted">

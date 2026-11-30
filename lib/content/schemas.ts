@@ -39,7 +39,9 @@ export const programSchema = z.object({
 export const eventSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{2,40}$/),
   title: z.string().min(1).max(160),
-  type: z.enum(["olympiad", "volunteering", "summer_school", "hackathon", "webinar", "club"]),
+  type: z.enum(["olympiad", "volunteering", "summer_school", "hackathon", "webinar", "club", "other"]),
+  /** Свой тип ивента (показывается вместо стандартного, например «Конференция»). */
+  typeLabel: z.string().max(40).optional(),
   organizer: z.string().max(120),
   location: z.string().max(80),
   online: z.boolean(),
@@ -51,7 +53,7 @@ export const eventSchema = z.object({
   registered: z.number().int().min(0),
   questions: z.array(z.string().max(200)).max(10),
   isPromoted: z.boolean(),
-  description: z.string().max(1000),
+  description: z.string().max(3000),
   /** Обложка (публичная картинка; из бота — хранилище event-covers). */
   cover: z.string().url().max(500).optional(),
 });

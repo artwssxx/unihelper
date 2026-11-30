@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/auth";
 import { countryName } from "@/lib/countries";
 import { t } from "@/lib/i18n/ru";
 import { safeLink, type UniProfile, type UniProfileResponse, type UniRef } from "@/lib/uniProfile";
+import { External } from "@/components/icons";
 
 // Полная карточка вуза из общего кеша (собирает ИИ один раз для всех). Используется в «Все вузы мира»
 // и в подробностях программы («О вузе»).
@@ -75,7 +76,7 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
     return (
       <div className="space-y-2 text-sm">
         <p className="rounded-xl bg-orange-soft px-3 py-2 font-semibold text-orange-ink-2">{ERR[error ?? ""] ?? ERR.ai_unavailable}</p>
-        {safeLink(uni.web) && <a href={uni.web!} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-primary">Официальный сайт ↗</a>}
+        {safeLink(uni.web) && <a href={uni.web!} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 font-bold text-primary">Официальный сайт <External size={14} /></a>}
       </div>
     );
   }
@@ -160,9 +161,9 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
       {(p.links.length > 0 || safeLink(p.website)) && (
         <Section title="Официальные страницы">
           <div className="flex flex-wrap gap-2">
-            {safeLink(p.website) && <a href={p.website!} target="_blank" rel="noopener noreferrer nofollow" className="btn-secondary py-2 text-sm">Сайт вуза ↗</a>}
+            {safeLink(p.website) && <a href={p.website!} target="_blank" rel="noopener noreferrer nofollow" className="btn-secondary py-2 text-sm">Сайт вуза <External size={14} /></a>}
             {p.links.map((l) => (
-              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="btn-secondary py-2 text-sm" translate="no">{l.label} ↗</a>
+              <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="btn-secondary py-2 text-sm" translate="no">{l.label} <External size={14} /></a>
             ))}
           </div>
         </Section>

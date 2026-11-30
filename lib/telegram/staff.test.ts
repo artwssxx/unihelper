@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eventSchema } from "@/lib/content/schemas";
-import { advance, applyText, buildEvent, clearField, nextStep, parseDate, parseUrl, parseWho, previewText, staffMenu, type EventDraft } from "./staff";
+import { addTags, advance, applyText, buildEvent, clearField, eventToDraft, nextStep, parseDate, parseType, parseUrl, parseWho, previewKeyboard, previewText, staffMenu, tagsKeyboard, withLinks, type EventDraft } from "./staff";
 
 const NOW = new Date("2026-11-30T12:00:00+05:00");
 
@@ -86,8 +86,55 @@ describe("мастер ивента", () => {
     expect(r.draft.step).toBe("preview");
     expect(clearField(d, "reg").step).toBe("reg");
   });
-  it("текст на шаге с кнопками — подсказка", () => {
-    expect(applyText({ step: "type", cover: null, title: "x" }, "хакатон", NOW)).toHaveProperty("error");
+  it("свой тип текстом: совпал с кнопкой — стандартный, иначе «другое» со своим названием", () => {
+    expect(parseType("хакатон")).toEqual({ type: "hackathon" });
+    expect(parseType("  конференция ")).toEqual({ type: "other", typeLabel: "Конференция" });
+    expect(parseType("x")).toBeNull();
+    const r = applyText({ step: "type", cover: null, title: "Форум" }, "Форум молодёжи", NOW);
+    if ("error" in r) throw new Error();
+    expect(r.draft).toMatchObject({ type: "other", typeLabel: "Форум молодёжи", step: "date" });
+  });
+  it("свои направления: через запятую, без дублей, стандартные — по ключу, шаг не меняется", () => {
+    expect(addTags(["any"], "Робототехника, #экология, it, робототехника")).toEqual(["Робототехника", "Экология", "cs"]);
+    expect(addTags(["cs"], "x")).toBeNull();
+    expect(addTags([], "Для всех")).toEqual(["any"]);
+    expect(addTags([], Array.from({ length: 20 }, (_, i) => `Тема ${i}`).join(","))).toHaveLength(12);
+    const r = applyText({ step: "tags", tags: ["cs"] }, "Робототехника", NOW);
+    if ("error" in r) throw new Error();
+    expect(r.draft).toMatchObject({ step: "tags", tags: ["cs", "Робототехника"] });
+    // Своё направление — отдельной кнопкой с номером (текст не помещается в callback_data).
+    const btns = tagsKeyboard(["cs", "Робототехника"]).inline_keyboard.flat();
+    expect(btns.find((b) => b.text === "✓ Робототехника")?.callback_data).toBe("st:tagx:1");
+    expect(btns.every((b) => Buffer.byteLength(b.callback_data ?? "") <= 64)).toBe(true);
+  });
+  it("свой тип и направления попадают в ивент и проходят схему", () => {
+    const d: EventDraft = { step: "preview", cover: null, title: "Форум", type: "other", typeLabel: "Форум", startsAt: "2026-12-20T19:00:00+05:00", online: false, location: "Ташкент", organizer: "UH", description: "Длинное описание форума тут.\n\n- пункт 1\n- пункт 2", tags: ["cs", "Робототехника"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
+    const ev = buildEvent(d, "ev-forum");
+    expect(eventSchema.safeParse(ev).success).toBe(true);
+    expect(ev).toMatchObject({ type: "other", typeLabel: "Форум", tags: ["cs", "Робототехника"] });
+    expect(previewText(d)).toContain("Форум · ");
+    expect(previewText(d)).toContain("IT, Робототехника");
+    // Выбор стандартного типа кнопкой после своего — своё название не остаётся.
+    expect(buildEvent({ ...d, type: "webinar" }, "ev-forum")).not.toHaveProperty("typeLabel");
+  });
+  it("правка опубликованного: черновик сразу в предпросмотре и собирается обратно в тот же ивент", () => {
+    const d: EventDraft = { step: "preview", cover: "https://x.supabase.co/storage/v1/object/public/event-covers/a.jpg", title: "Хакатон", type: "hackathon", startsAt: "2026-12-20T09:00:00.000Z", online: false, location: "Ташкент", organizer: "UH", description: "Описание хакатона подробное.", tags: ["cs"], tagsDone: true, registrationMode: "unihelper", capacity: 40, questions: ["Команда?"], questionsDone: true };
+    const ev = buildEvent(d, "ev-h1");
+    const back = eventToDraft(ev);
+    expect(nextStep(back)).toBe("preview");
+    expect(back).toMatchObject({ eventId: "ev-h1", origCover: ev.cover });
+    expect(buildEvent(back, "ev-h1")).toEqual(ev);
+    expect(previewKeyboard(back).inline_keyboard[0][0].text).toBe("Сохранить изменения");
+    expect(previewKeyboard(d).inline_keyboard[0][0].text).toBe("Опубликовать");
+  });
+  it("описание: скрытые ссылки Telegram не теряются, лишние пустые строки сжимаются", () => {
+    expect(withLinks("Регистрация тут и чат", [{ type: "text_link", offset: 12, length: 3, url: "https://forms.gle/x" }, { type: "bold", offset: 0, length: 11 }]))
+      .toBe("Регистрация тут (https://forms.gle/x) и чат");
+    expect(withLinks("https://a.b/c", [{ type: "text_link", offset: 0, length: 13, url: "https://a.b/c" }])).toBe("https://a.b/c");
+    expect(withLinks("Ссылка", [{ type: "text_link", offset: 0, length: 6, url: "javascript:alert(1)" }])).toBe("Ссылка");
+    const r = applyText({ step: "description" }, "Первый абзац описания.\n\n\n\nВторой абзац.", NOW);
+    if ("error" in r) throw new Error();
+    expect(r.draft.description).toBe("Первый абзац описания.\n\nВторой абзац.");
   });
 });
 

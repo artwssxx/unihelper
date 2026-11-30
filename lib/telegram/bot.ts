@@ -11,7 +11,10 @@ export interface TgPhotoSize { file_id: string; file_unique_id?: string; width: 
 export interface TgMessage {
   message_id: number; chat: { id: number; type: string }; from?: TgUserLite; text?: string; date: number;
   caption?: string; photo?: TgPhotoSize[]; document?: { file_id: string; mime_type?: string; file_size?: number; file_name?: string };
+  entities?: TgEntity[]; caption_entities?: TgEntity[];
 }
+/** Разметка текста в Telegram (offset и length — в UTF-16, как строки JS). */
+export interface TgEntity { type: string; offset: number; length: number; url?: string }
 export interface TgCallback { id: string; from: TgUserLite; data?: string; message?: TgMessage }
 export interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: TgCallback }
 

@@ -4,12 +4,14 @@
 export interface EventItem {
   id: string;
   title: string;
-  type: "olympiad" | "volunteering" | "summer_school" | "hackathon" | "webinar" | "club";
+  type: "olympiad" | "volunteering" | "summer_school" | "hackathon" | "webinar" | "club" | "other";
+  /** Свой тип (например «Конференция») — показывается вместо стандартного. */
+  typeLabel?: string;
   organizer: string;
   location: string;
   online: boolean;
   startsAt: string; // ISO
-  tags: string[]; // специальности: cs, business, ...
+  tags: string[]; // направления: ключи из EVENT_TAG_LABEL (cs, business, …) или свои названия
   registrationMode: "external" | "unihelper";
   externalUrl?: string;
   capacity: number;
@@ -38,8 +40,18 @@ export const EVENTS: EventItem[] = [
 ];
 
 export const TYPE_LABEL: Record<EventItem["type"], string> = {
-  olympiad: "Олимпиада", volunteering: "Волонтёрство", summer_school: "Летняя школа", hackathon: "Хакатон", webinar: "Вебинар", club: "Клуб / кейс",
+  olympiad: "Олимпиада", volunteering: "Волонтёрство", summer_school: "Летняя школа", hackathon: "Хакатон", webinar: "Вебинар", club: "Клуб / кейс", other: "Другое",
 };
+
+/** Название типа: свой вариант важнее стандартного. */
+export const typeName = (e: Pick<EventItem, "type" | "typeLabel">) => e.typeLabel?.trim() || TYPE_LABEL[e.type] || "Ивент";
+
+/** Стандартные направления ивентов (ключи совпадают со специальностями анкеты); свои хранятся текстом. */
+export const EVENT_TAG_LABEL: Record<string, string> = {
+  any: "Для всех", cs: "IT", engineering: "Инженерия", business: "Бизнес", economics: "Экономика",
+  medicine: "Медицина", natural_sciences: "Науки", ir: "Межд. отношения", design: "Дизайн",
+};
+export const tagName = (t: string) => EVENT_TAG_LABEL[t] ?? t;
 
 /** Релевантность: совпадение тегов со специальностью, близость даты, город. */
 export function rankEvents(events: EventItem[], major: string | undefined, city: string | undefined, now = new Date()): EventItem[] {

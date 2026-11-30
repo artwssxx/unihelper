@@ -173,6 +173,13 @@ button:disabled {
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow);
 }
+/* Карточка без внутренних отступов — для обложки во всю ширину (ивенты). */
+@utility card-flush {
+  @apply overflow-hidden rounded-[24px];
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow);
+}
 @utility glass {
   background: var(--surface);
   -webkit-backdrop-filter: blur(22px) saturate(160%);

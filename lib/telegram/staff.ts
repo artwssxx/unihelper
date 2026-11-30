@@ -1,7 +1,7 @@
 // Команда бота (админы и модераторы): пошаговое добавление ивента и тексты меню. Чистые функции — без сети и базы.
 
-import type { EventItem } from "@/lib/content/events";
-import { escapeHtml, type Keyboard } from "./bot";
+import { EVENT_TAG_LABEL, tagName, typeName, type EventItem } from "@/lib/content/events";
+import { escapeHtml, type Keyboard, type TgEntity } from "./bot";
 
 export type StaffRole = "admin" | "moderator";
 export type EventType = EventItem["type"];
@@ -9,10 +9,9 @@ export type EventType = EventItem["type"];
 export const EVENT_TYPES: [EventType, string][] = [
   ["olympiad", "Олимпиада"], ["hackathon", "Хакатон"], ["webinar", "Вебинар"], ["summer_school", "Летняя школа"], ["volunteering", "Волонтёрство"], ["club", "Клуб"],
 ];
-export const EVENT_TAGS: [string, string][] = [
-  ["any", "Для всех"], ["cs", "IT"], ["engineering", "Инженерия"], ["business", "Бизнес"], ["economics", "Экономика"],
-  ["medicine", "Медицина"], ["natural_sciences", "Науки"], ["ir", "Межд. отношения"], ["design", "Дизайн"],
-];
+export const EVENT_TAGS: [string, string][] = Object.entries(EVENT_TAG_LABEL);
+export const MAX_TAGS = 12;
+export const DESC_MAX = 3000;
 
 export const STEPS = ["cover", "title", "type", "date", "place", "organizer", "description", "tags", "reg", "url", "capacity", "questions", "preview"] as const;
 export type Step = (typeof STEPS)[number];
@@ -20,9 +19,13 @@ export type Step = (typeof STEPS)[number];
 export interface EventDraft {
   step: Step;
   editing?: boolean;
+  /** Правка опубликованного ивента: его ID и обложка до правки. */
+  eventId?: string;
+  origCover?: string | null;
   cover?: string | null;
   title?: string;
   type?: EventType;
+  typeLabel?: string;
   startsAt?: string;
   online?: boolean;
   location?: string;
@@ -119,12 +122,12 @@ export function prompt(step: Step): { text: string; keyboard?: Keyboard } {
   switch (step) {
     case "cover": return { text: "<b>Новый ивент.</b> Пришли обложку — фото (лучше горизонтальное). Или пропусти.", keyboard: kb([[["Без обложки", "st:skip"], ["Отмена", "st:cancel"]]]) };
     case "title": return { text: "Название ивента (до 160 символов)." };
-    case "type": return { text: "Какой это ивент?", keyboard: kb([EVENT_TYPES.slice(0, 3).map(([k, l]) => [l, `st:type:${k}`]), EVENT_TYPES.slice(3).map(([k, l]) => [l, `st:type:${k}`])]) };
+    case "type": return { text: "Какой это ивент? Нажми кнопку или напиши свой вариант текстом — например «Конференция».", keyboard: kb([EVENT_TYPES.slice(0, 3).map(([k, l]) => [l, `st:type:${k}`]), EVENT_TYPES.slice(3).map(([k, l]) => [l, `st:type:${k}`])]) };
     case "date": return { text: "Когда начало? По Ташкенту, например: <code>12.12.2026 18:00</code>" };
     case "place": return { text: "Где проходит? Напиши город (и место) или нажми «Онлайн».", keyboard: kb([[["Онлайн", "st:online"]]]) };
     case "organizer": return { text: "Кто организатор?" };
-    case "description": return { text: "Описание: что будет, для кого, что нужно знать (до 1000 символов)." };
-    case "tags": return { text: "Для каких направлений? Отметь и нажми «Готово»." };
+    case "description": return { text: `Описание: что будет, для кого, что нужно знать (до ${DESC_MAX} символов). Абзацы и списки сохранятся как есть.` };
+    case "tags": return { text: "Для каких направлений? Отметь и нажми «Готово». Своё направление напиши текстом — можно несколько через запятую." };
     case "reg": return { text: "Как записываться?", keyboard: kb([[["Ссылка организатора", "st:reg:ext"]], [["Запись через UniHelper", "st:reg:uh"]]]) };
     case "url": return { text: "Пришли ссылку на регистрацию (https://…)." };
     case "capacity": return { text: "Сколько мест? Напиши число, например 50." };
@@ -137,14 +140,63 @@ export function tagsKeyboard(selected: string[]): Keyboard {
   const btn = ([k, l]: [string, string]) => ({ text: `${selected.includes(k) ? "✓ " : ""}${l}`, callback_data: `st:tag:${k}` });
   const rows: { text: string; callback_data: string }[][] = [];
   for (let i = 0; i < EVENT_TAGS.length; i += 3) rows.push(EVENT_TAGS.slice(i, i + 3).map(btn));
+  // Свои направления: нажатие убирает (в кнопке — номер, текст в callback_data не помещается).
+  const own = selected.map((t, i) => [t, i] as const).filter(([t]) => !(t in EVENT_TAG_LABEL));
+  for (let i = 0; i < own.length; i += 3) rows.push(own.slice(i, i + 3).map(([t, j]) => ({ text: `✓ ${t}`, callback_data: `st:tagx:${j}` })));
   rows.push([{ text: "Готово", callback_data: "st:tags:done" }]);
   return { inline_keyboard: rows };
+}
+
+const low = (s: string) => s.toLowerCase().replace(/ё/g, "е");
+/** Свой тип: стандартный, если совпал с названием кнопки, иначе «другое» с этим названием. */
+export function parseType(input: string): { type: EventType; typeLabel?: string } | null {
+  const t = input.trim().replace(/\s+/g, " ");
+  if (t.length < 2 || t.length > 40) return null;
+  const known = EVENT_TYPES.find(([, l]) => low(l) === low(t));
+  return known ? { type: known[0] } : { type: "other", typeLabel: t[0].toUpperCase() + t.slice(1) };
+}
+/** Свои направления текстом: «Робототехника, #экология» → добавить к выбранным (стандартные — по ключу). */
+export function addTags(selected: string[], input: string): string[] | null {
+  const parts = input.split(/[,;\n]/).map((x) => x.trim().replace(/^#/, "").replace(/\s+/g, " ")).filter((x) => x.length >= 2 && x.length <= 40);
+  if (!parts.length) return null;
+  const out = selected.filter((t) => t !== "any");
+  for (const p of parts) {
+    const key = EVENT_TAGS.find(([, l]) => low(l) === low(p))?.[0];
+    const v = key ?? p[0].toUpperCase() + p.slice(1);
+    if (v === "any") return ["any"];
+    if (!out.some((t) => low(t) === low(v))) out.push(v);
+  }
+  return out.slice(0, MAX_TAGS);
+}
+
+/**
+ * Текст сообщения с учётом разметки Telegram: у скрытых ссылок («текст» со ссылкой) адрес дописываем в скобках,
+ * чтобы он не потерялся на сайте. Переносы строк и списки остаются как есть.
+ */
+export function withLinks(text: string, entities: TgEntity[] | undefined): string {
+  const links = (entities ?? []).filter((e) => e.type === "text_link" && e.url && /^https?:\/\//i.test(e.url)).sort((a, b) => b.offset - a.offset);
+  let out = text;
+  for (const e of links) {
+    const end = e.offset + e.length;
+    const label = out.slice(e.offset, end);
+    if (label.includes(e.url!)) continue;
+    out = `${out.slice(0, end)} (${e.url})${out.slice(end)}`;
+  }
+  return out;
 }
 
 /** Ввод текста на шаге: новое состояние черновика или ошибка для ответа. */
 export function applyText(d: EventDraft, text: string, now = new Date()): { draft: EventDraft } | { error: string } {
   const t = text.trim();
   switch (d.step) {
+    case "type": {
+      const r = parseType(t);
+      return r ? { draft: advance({ ...d, type: r.type, typeLabel: r.typeLabel }) } : { error: "Тип — от 2 до 40 символов, например «Конференция»." };
+    }
+    case "tags": {
+      const tags = addTags(d.tags ?? [], t);
+      return tags ? { draft: { ...d, tags } } : { error: "Направление — от 2 до 40 символов. Несколько — через запятую." };
+    }
     case "title": return t.length < 3 || t.length > 160 ? { error: "Название — от 3 до 160 символов." } : { draft: advance({ ...d, title: t }) };
     case "date": {
       const r = parseDate(t, now);
@@ -152,7 +204,7 @@ export function applyText(d: EventDraft, text: string, now = new Date()): { draf
     }
     case "place": return t.length < 2 || t.length > 80 ? { error: "Место — от 2 до 80 символов." } : { draft: advance({ ...d, online: /^онлайн|^online$/i.test(t), location: /^онлайн|^online$/i.test(t) ? "Онлайн" : t }) };
     case "organizer": return t.length < 2 || t.length > 120 ? { error: "Организатор — от 2 до 120 символов." } : { draft: advance({ ...d, organizer: t }) };
-    case "description": return t.length < 20 ? { error: "Опиши подробнее — хотя бы пару предложений." } : { draft: advance({ ...d, description: t.slice(0, 1000) }) };
+    case "description": return t.length < 20 ? { error: "Опиши подробнее — хотя бы пару предложений." } : { draft: advance({ ...d, description: t.replace(/\n{3,}/g, "\n\n").slice(0, DESC_MAX) }) };
     case "url": {
       const u = parseUrl(t);
       return u ? { draft: advance({ ...d, externalUrl: u }) } : { error: "Это не похоже на ссылку. Пришли адрес вида https://…" };
@@ -172,16 +224,25 @@ export function applyText(d: EventDraft, text: string, now = new Date()): { draf
 /** Ивент для ленты из готового черновика. */
 export function buildEvent(d: EventDraft, id: string): EventItem {
   return {
-    id, title: d.title!, type: d.type!, organizer: d.organizer!, location: d.location!, online: Boolean(d.online), startsAt: new Date(d.startsAt!).toISOString(),
+    id, title: d.title!, type: d.type!, ...(d.type === "other" && d.typeLabel ? { typeLabel: d.typeLabel } : {}), organizer: d.organizer!, location: d.location!, online: Boolean(d.online), startsAt: new Date(d.startsAt!).toISOString(),
     tags: d.tags?.length ? d.tags : ["any"], registrationMode: d.registrationMode!, ...(d.registrationMode === "external" ? { externalUrl: d.externalUrl } : {}),
     capacity: d.registrationMode === "unihelper" ? d.capacity ?? 0 : 0, registered: 0, questions: d.registrationMode === "unihelper" ? d.questions ?? [] : [],
     isPromoted: false, description: d.description!, ...(d.cover ? { cover: d.cover } : {}),
   };
 }
 
+/** Черновик из опубликованного ивента — для правки. */
+export function eventToDraft(e: EventItem): EventDraft {
+  return {
+    step: "preview", eventId: e.id, origCover: e.cover ?? null, cover: e.cover ?? null, title: e.title, type: e.type, typeLabel: e.typeLabel,
+    startsAt: e.startsAt, online: e.online, location: e.location, organizer: e.organizer, description: e.description, tags: e.tags, tagsDone: true,
+    registrationMode: e.registrationMode, externalUrl: e.externalUrl, capacity: e.capacity || undefined, questions: e.questions, questionsDone: true,
+  };
+}
+
 export function previewText(d: EventDraft): string {
-  const type = EVENT_TYPES.find(([k]) => k === d.type)?.[1] ?? "";
-  const tags = (d.tags?.length ? d.tags : ["any"]).map((k) => EVENT_TAGS.find(([t]) => t === k)?.[1] ?? k).join(", ");
+  const type = d.type ? typeName({ type: d.type, typeLabel: d.type === "other" ? d.typeLabel : undefined }) : "";
+  const tags = (d.tags?.length ? d.tags : ["any"]).map(tagName).join(", ");
   const reg = d.registrationMode === "external" ? `по ссылке: ${escapeHtml(d.externalUrl ?? "")}` : `через UniHelper, мест: ${d.capacity}${d.questions?.length ? `, вопросов: ${d.questions.length}` : ""}`;
   return [
     `<b>${escapeHtml(d.title ?? "")}</b>`,
@@ -194,7 +255,9 @@ export function previewText(d: EventDraft): string {
   ].join("\n");
 }
 
-export const PREVIEW_KB: Keyboard = { inline_keyboard: [[{ text: "Опубликовать", callback_data: "st:pub" }], [{ text: "Изменить", callback_data: "st:edit" }, { text: "Отмена", callback_data: "st:cancel" }]] };
+export const previewKeyboard = (d: EventDraft): Keyboard => ({
+  inline_keyboard: [[{ text: d.eventId ? "Сохранить изменения" : "Опубликовать", callback_data: "st:pub" }], [{ text: "Изменить", callback_data: "st:edit" }, { text: "Отмена", callback_data: "st:cancel" }]],
+});
 export const EDIT_FIELDS: [string, string][] = [
   ["cover", "Обложка"], ["title", "Название"], ["type", "Тип"], ["date", "Дата"], ["place", "Место"], ["organizer", "Организатор"], ["description", "Описание"], ["tags", "Направления"], ["reg", "Запись"],
 ];
@@ -209,7 +272,7 @@ export function clearField(d: EventDraft, field: string): EventDraft {
   const x: EventDraft = { ...d, editing: true };
   if (field === "cover") delete x.cover;
   if (field === "title") delete x.title;
-  if (field === "type") delete x.type;
+  if (field === "type") { delete x.type; delete x.typeLabel; }
   if (field === "date") delete x.startsAt;
   if (field === "place") { delete x.online; delete x.location; }
   if (field === "organizer") delete x.organizer;

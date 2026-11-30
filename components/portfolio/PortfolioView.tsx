@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PortfolioSnapshot } from "@/lib/portfolio";
+import { External } from "@/components/icons";
 
 // Отрисовка сайта-портфолио по публичному снимку. Без хуков — работает и на сервере (/p/[slug]), и в превью.
 
@@ -56,8 +57,8 @@ export default function PortfolioView({ s, preview = false }: { s: PortfolioSnap
             {sec.kind === "links" && (
               <div className="mt-3 flex flex-wrap gap-2" translate="no">
                 {sec.links?.map((l, i) => (
-                  <a key={i} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="rounded-xl px-4 py-2.5 text-sm font-bold" style={{ background: th.card, border: `1px solid ${th.line}`, color: th.ink }}>
-                    {l.label} ↗
+                  <a key={i} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold" style={{ background: th.card, border: `1px solid ${th.line}`, color: th.ink }}>
+                    {l.label} <External size={14} />
                   </a>
                 ))}
               </div>

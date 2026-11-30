@@ -105,8 +105,8 @@ export default function WorldCatalog(props: {
             <div className="font-extrabold leading-snug">{h.name}</div>
             <div className="text-xs text-muted">{countryName(h.country)}</div>
             {h.web && (
-              <a href={h.web} target="_blank" rel="noopener noreferrer nofollow" className="truncate text-xs font-bold text-primary">
-                {h.web.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
+              <a href={h.web} target="_blank" rel="noopener noreferrer nofollow" className="flex min-w-0 items-center gap-1 text-xs font-bold text-primary">
+                <span className="truncate">{h.web.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span> <I.External size={12} className="flex-none" />
               </a>
             )}
             <div className="mt-auto flex flex-wrap gap-2 pt-2">

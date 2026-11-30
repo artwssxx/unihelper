@@ -14,7 +14,7 @@ export default function AdminEvents() {
         { label: "Регистрация", render: (d) => (d.registrationMode === "unihelper" ? `Unihelper · ${d.registered}/${d.capacity}` : "у организатора") },
       ]}
       template={() => ({
-        id: "new-event", title: "", type: "olympiad", organizer: "", location: "Ташкент", online: false,
+        id: "new-event", title: "", type: "olympiad", typeLabel: "", organizer: "", location: "Ташкент", online: false,
         startsAt: new Date(Date.now() + 14 * 86400000).toISOString(), tags: ["any"], registrationMode: "unihelper",
         capacity: 50, registered: 0, questions: [], isPromoted: false, description: "",
       })}
