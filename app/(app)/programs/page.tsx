@@ -15,16 +15,22 @@ import { countryName } from "@/lib/countries";
 import { t } from "@/lib/i18n/ru";
 import type { ContactInfo } from "@/lib/profileSchema";
 import { MAJORS } from "@/lib/profileConst";
-import { FIT_LABEL_NAMES, FUNDING_LABEL_NAMES, totalCost } from "@/lib/scoring/fit";
+import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES, totalCost } from "@/lib/scoring/fit";
 import { matchPrograms, type MatchItem } from "@/lib/scoring/match";
 import type { FitLabel, Major, Profile, Program } from "@/lib/types";
 import { useContent } from "@/lib/useContent";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
-import { External } from "@/components/icons";
+import { Close, External } from "@/components/icons";
 
 type Tab = "match" | "mine" | "custom" | "world";
+type LabelFilter = FitLabel | "all" | "eligible";
+type Where = "all" | "abroad" | "local";
+/** Строка выдачи: outside — программа из списка ученика, которая не проходит общий фильтр подбора (страны или направления). */
+type Row = MatchItem & { outside?: boolean };
+/** По умолчанию в подборе скрыты «не соответствует», а в своих списках видно всё, что ученик добавил сам. */
+const LABEL_DEFAULT: Record<Tab, LabelFilter> = { match: "eligible", mine: "all", custom: "all", world: "all" };
 type Sort = "fit" | "cost" | "funding";
 const ADM_ORDER: Record<FitLabel, number> = { high: 0, realistic: 1, ambitious: 2, not_eligible: 3 };
 const FUND_ORDER = { self_funded: 0, high: 1, medium: 2, low: 3, none: 4 } as const;
@@ -40,7 +46,10 @@ export default function ProgramsPage() {
   const [major, setMajor] = useState<Major | null>(null);
   const [maxCost, setMaxCost] = useState<number | "">("");
   const [funding, setFunding] = useState<"any" | "full" | "some">("any");
-  const [label, setLabel] = useState<FitLabel | "all" | "eligible">("eligible");
+  const [labels, setLabels] = useState<Record<Tab, LabelFilter>>(LABEL_DEFAULT);
+  const label = labels[tab];
+  const setLabel = (v: LabelFilter) => setLabels((x) => ({ ...x, [tab]: v }));
+  const [where, setWhere] = useState<Where>("all");
   const [backupOnly, setBackupOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("fit");
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -48,7 +57,8 @@ export default function ProgramsPage() {
   const [leadFor, setLeadFor] = useState<MatchItem | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
-  const activeFilters = countries.length + (major ? 1 : 0) + (maxCost !== "" ? 1 : 0) + (funding !== "any" ? 1 : 0) + (label !== "eligible" ? 1 : 0) + (backupOnly ? 1 : 0);
+  // «Ещё фильтры»: направление, стоимость, финансирование, страны (метки и «где» — быстрыми кнопками).
+  const activeFilters = countries.length + (major ? 1 : 0) + (maxCost !== "" ? 1 : 0) + (funding !== "any" ? 1 : 0);
 
   // Свои вузы ученика; вузы из общей базы, которые он добавил в список, хранятся рядом (pooled) и в лимит не входят.
   const custom = useMemo(() => (store?.customUnis ?? []).filter((p) => Number.isFinite(p.tuitionUsd) && !p.pooled), [store?.customUnis]);
@@ -92,24 +102,46 @@ export default function ProgramsPage() {
   if (profile === null || !effProfile) return <NeedProfile text="Подбор вузов считается по твоему профилю." />;
 
   const mine = store?.myPrograms ?? [];
-  const presentCountries = [...new Set(all.map((i) => i.program.country))].sort((a, b) => countryName(a).localeCompare(countryName(b), "ru"));
-  const detail = detailId ? all.find((i) => i.program.id === detailId) ?? null : null;
+  // Свои вузы и «Мой список» видны всегда: даже если вуз не по направлениям или странам ученика, оценка считается.
+  const have = new Set(all.map((i) => i.program.id));
+  const outside: Row[] = [...programs, ...custom, ...pooled]
+    .filter((p, i, arr) => !have.has(p.id) && (p.isCustom || mine.includes(p.id)) && arr.findIndex((x) => x.id === p.id) === i)
+    .map((p) => ({ program: p, fit: evaluateProgram(effProfile, p), outside: true }));
+  const rows: Row[] = tab === "match" ? all : [...all, ...outside];
+  const tabRows = rows.filter((i) => (tab === "mine" ? mine.includes(i.program.id) : tab === "custom" ? i.program.isCustom : true));
+  const presentCountries = [...new Set(tabRows.map((i) => i.program.country))].sort((a, b) => countryName(a).localeCompare(countryName(b), "ru"));
+  const detail = detailId ? [...all, ...outside].find((i) => i.program.id === detailId) ?? null : null;
 
-  const filtered = all
-    .filter((i) => {
-      const p = i.program;
-      if (tab === "mine" && !mine.includes(p.id)) return false;
-      if (tab === "custom" && !p.isCustom) return false;
-      if (q && !`${p.university} ${p.name} ${p.city}`.toLowerCase().includes(q.toLowerCase())) return false;
-      if (countries.length && !countries.includes(p.country)) return false;
-      if (maxCost !== "" && totalCost(p) > maxCost) return false;
-      if (funding === "full" && p.funding.type !== "full") return false;
-      if (funding === "some" && p.funding.type === "none") return false;
-      if (tab === "match" && label === "eligible" && i.fit.admission.label === "not_eligible") return false;
-      if (label !== "all" && label !== "eligible" && i.fit.admission.label !== label) return false;
-      if (backupOnly && !i.fit.isBackup) return false;
-      return true;
-    })
+  // Все фильтры, кроме метки и «запасных», — чтобы быстрые кнопки показывали честные числа.
+  const base = tabRows.filter((i) => {
+    const p = i.program;
+    if (q && !`${p.university} ${p.name} ${p.city}`.toLowerCase().includes(q.toLowerCase())) return false;
+    if (countries.length && !countries.includes(p.country)) return false;
+    if (where === "abroad" && p.isLocal) return false;
+    if (where === "local" && !p.isLocal) return false;
+    if (major && p.majors !== "any" && !p.majors.includes(major)) return false;
+    if (maxCost !== "" && totalCost(p) > maxCost) return false;
+    if (funding === "full" && p.funding.type !== "full") return false;
+    if (funding === "some" && p.funding.type === "none") return false;
+    return true;
+  });
+  const byLabel = (l: LabelFilter, i: Row) => (l === "all" ? true : l === "eligible" ? i.fit.admission.label !== "not_eligible" : i.fit.admission.label === l);
+  const counts = {
+    eligible: base.filter((i) => byLabel("eligible", i)).length,
+    all: base.length,
+    high: base.filter((i) => byLabel("high", i)).length,
+    realistic: base.filter((i) => byLabel("realistic", i)).length,
+    ambitious: base.filter((i) => byLabel("ambitious", i)).length,
+    not_eligible: base.filter((i) => byLabel("not_eligible", i)).length,
+    backup: base.filter((i) => i.fit.isBackup).length,
+  };
+  const tabCount = (k: Tab) =>
+    k === "match" ? all.filter((i) => i.fit.admission.label !== "not_eligible").length
+      : k === "mine" ? [...all, ...outside].filter((i) => mine.includes(i.program.id)).length
+        : [...all, ...outside].filter((i) => i.program.isCustom).length;
+
+  const filtered = base
+    .filter((i) => byLabel(label, i) && (!backupOnly || i.fit.isBackup))
     .sort((a, b) =>
       sort === "cost"
         ? totalCost(a.program) - totalCost(b.program)
@@ -155,8 +187,9 @@ export default function ProgramsPage() {
     setDetailId(null);
   };
   const resetFilters = () => {
-    setQ(""); setCountries([]); setMajor(null); setMaxCost(""); setFunding("any"); setLabel("eligible"); setBackupOnly(false);
+    setQ(""); setCountries([]); setMajor(null); setMaxCost(""); setFunding("any"); setLabels(LABEL_DEFAULT); setBackupOnly(false); setWhere("all");
   };
+  const anyFilter = Boolean(q) || activeFilters > 0 || label !== LABEL_DEFAULT[tab] || backupOnly || where !== "all";
 
   return (
     <div className="space-y-6">
@@ -181,7 +214,7 @@ export default function ProgramsPage() {
         <div className="rounded-2xl bg-green-soft px-5 py-3 text-sm text-ink" role="status">
           <div className="flex items-start justify-between gap-3">
             <b>Подбор обновился после изменений в профиле</b>
-            <button className="text-muted" aria-label="Скрыть" onClick={() => setChanges(null)}>×</button>
+            <button className="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-muted" aria-label="Скрыть" onClick={() => setChanges(null)}><Close size={16} /></button>
           </div>
           <ul className="mt-1 space-y-0.5">
             {[...changes.up, ...changes.down].slice(0, 4).map((c) => (
@@ -195,9 +228,9 @@ export default function ProgramsPage() {
       <div className="tabs-row" role="tablist">
         {(
           [
-            ["match", `Подбор (${all.filter((i) => i.fit.admission.label !== "not_eligible").length})`],
-            ["mine", `Мой список (${mine.length}${isPro ? "" : `/${limits.myPrograms}`})`],
-            ["custom", `Свои вузы (${custom.length})`],
+            ["match", `Подбор (${tabCount("match")})`],
+            ["mine", `Мой список (${tabCount("mine")}${isPro ? "" : `/${limits.myPrograms}`})`],
+            ["custom", `Свои вузы (${tabCount("custom")})`],
             ["world", "Все вузы мира (10 000+)"],
           ] as const
         ).map(([k, l]) => (
@@ -218,76 +251,124 @@ export default function ProgramsPage() {
         />
       ) : (
       <>
-      <section className="card space-y-4 p-4 sm:p-5" aria-label="Фильтры">
-        {/* На телефоне виден поиск, остальные фильтры — по кнопке */}
-        <div className="flex gap-2">
-          <input className="input min-w-0 flex-1" placeholder="Поиск по названию или городу" aria-label="Поиск" value={q} onChange={(e) => setQ(e.target.value)} />
-          <button className="btn-secondary flex-none px-4 md:hidden" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
-            Фильтры{activeFilters ? ` · ${activeFilters}` : ""}
-          </button>
-        </div>
-        <div className={`space-y-4 ${showFilters ? "" : "hidden md:block"}`}>
-        <div className="grid gap-3 md:grid-cols-3">
-          <select className="input" aria-label="Специальность" value={major ?? ""} onChange={(e) => setMajor((e.target.value || null) as Major | null)}>
-            <option value="">Все мои направления</option>
-            {MAJORS.map((m) => <option key={m} value={m}>{t.majors[m]}</option>)}
-          </select>
-          <input className="input" type="number" min={0} step={1000} placeholder="Макс. стоимость, $/год" aria-label="Максимальная стоимость в год" value={maxCost} onChange={(e) => setMaxCost(e.target.value === "" ? "" : Number(e.target.value))} />
-          <select className="input" aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+      <section className="card space-y-3 p-4 sm:p-5" aria-label="Фильтры">
+        <div className="flex flex-wrap gap-2">
+          <input className="input min-w-0 flex-[1_1_220px]" placeholder="Поиск по вузу, программе или городу" aria-label="Поиск" value={q} onChange={(e) => setQ(e.target.value)} />
+          <select className="input w-auto flex-none" aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
             <option value="fit">Сначала лучшее соответствие</option>
             <option value="funding">Сначала с финансированием</option>
             <option value="cost">Сначала дешевле</option>
           </select>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {presentCountries.map((c) => (
-            <button key={c} className="chip px-3 py-1.5 text-sm" data-on={countries.includes(c)} aria-pressed={countries.includes(c)} onClick={() => setCountries(countries.includes(c) ? countries.filter((x) => x !== c) : [...countries, c])}>
-              {countryName(c)}
+
+        {/* Быстрые фильтры: метка поступления с числом программ и запасные варианты */}
+        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Соответствие">
+          {(
+            [
+              ["eligible", "Подходящие", counts.eligible],
+              ["high", FIT_LABEL_NAMES.high, counts.high],
+              ["realistic", FIT_LABEL_NAMES.realistic, counts.realistic],
+              ["ambitious", FIT_LABEL_NAMES.ambitious, counts.ambitious],
+              ["not_eligible", FIT_LABEL_NAMES.not_eligible, counts.not_eligible],
+              ["all", "Все", counts.all],
+            ] as const
+          ).map(([k, l, n]) => (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={label === k && !backupOnly}
+              className="chip flex items-center gap-1.5 px-3 py-2 text-sm"
+              data-on={label === k && !backupOnly}
+              onClick={() => { setLabel(k); setBackupOnly(false); }}
+            >
+              {l} <span className="tabular-nums text-muted">{n}</span>
             </button>
           ))}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={backupOnly}
+            className="chip flex items-center gap-1.5 px-3 py-2 text-sm"
+            data-on={backupOnly}
+            onClick={() => setBackupOnly(!backupOnly)}
+            title="Куда ты проходишь и что семья может оплатить без гранта"
+          >
+            Запасные <span className="tabular-nums text-muted">{counts.backup}</span>
+          </button>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <select className="input w-auto py-2" aria-label="Финансирование" value={funding} onChange={(e) => setFunding(e.target.value as typeof funding)}>
-            <option value="any">Любое финансирование</option>
-            <option value="some">Есть финансирование</option>
-            <option value="full">Только полный грант</option>
-          </select>
-          <select className="input w-auto py-2" aria-label="Метка поступления" value={label} onChange={(e) => setLabel(e.target.value as typeof label)}>
-            <option value="eligible">Все, кроме «не соответствует»</option>
-            <option value="all">Все программы</option>
-            <option value="high">{FIT_LABEL_NAMES.high}</option>
-            <option value="realistic">{FIT_LABEL_NAMES.realistic}</option>
-            <option value="ambitious">{FIT_LABEL_NAMES.ambitious}</option>
-            <option value="not_eligible">{FIT_LABEL_NAMES.not_eligible}</option>
-          </select>
-          <label className="flex items-center gap-2 font-semibold">
-            <input type="checkbox" className="h-4 w-4" checked={backupOnly} onChange={(e) => setBackupOnly(e.target.checked)} />
-            Только запасные варианты
-          </label>
-          <button className="ml-auto font-bold text-primary" onClick={resetFilters}>Сбросить</button>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-xl bg-bg p-1" role="radiogroup" aria-label="Где учиться">
+            {([["all", "Везде"], ["abroad", "За рубежом"], ["local", "Узбекистан"]] as const).map(([k, l]) => (
+              <button key={k} type="button" role="radio" aria-checked={where === k} onClick={() => setWhere(k)} className={`min-h-9 rounded-lg px-3 text-sm font-bold ${where === k ? "bg-primary text-white" : "text-muted"}`}>{l}</button>
+            ))}
+          </div>
+          <button type="button" className="btn-secondary min-h-9 px-3 py-2 text-sm" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
+            Ещё фильтры{activeFilters ? ` · ${activeFilters}` : ""}
+          </button>
+          {anyFilter && <button type="button" className="min-h-9 px-2 text-sm font-bold text-primary" onClick={resetFilters}>Сбросить</button>}
         </div>
-        </div>
+
+        {showFilters && (
+          <div className="space-y-3 border-t border-line pt-3">
+            <div className="grid gap-3 md:grid-cols-3">
+              <select className="input" aria-label="Направление" value={major ?? ""} onChange={(e) => setMajor((e.target.value || null) as Major | null)}>
+                <option value="">Все мои направления</option>
+                {MAJORS.map((m) => <option key={m} value={m}>{t.majors[m]}</option>)}
+              </select>
+              <input className="input" type="number" min={0} step={1000} placeholder="Макс. стоимость, $/год" aria-label="Максимальная стоимость в год" value={maxCost} onChange={(e) => setMaxCost(e.target.value === "" ? "" : Number(e.target.value))} />
+              <select className="input" aria-label="Финансирование" value={funding} onChange={(e) => setFunding(e.target.value as typeof funding)}>
+                <option value="any">Любое финансирование</option>
+                <option value="some">Есть финансирование</option>
+                <option value="full">Только полный грант</option>
+              </select>
+            </div>
+            {presentCountries.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2" aria-label="Страны">
+                {presentCountries.map((c) => (
+                  <button key={c} type="button" className="chip px-3 py-1.5 text-sm" data-on={countries.includes(c)} aria-pressed={countries.includes(c)} onClick={() => setCountries(countries.includes(c) ? countries.filter((x) => x !== c) : [...countries, c])}>
+                    {countryName(c)}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
-      <p className="text-sm text-muted">
+      <p className="text-sm text-muted" role="status">
         Найдено: {filtered.length}
         {tab === "match" && pooled.length > 0 && ` · из них из общей базы вузов: ${filtered.filter((i) => i.program.pooled).length}`}
         {tab === "match" && pool.loading && " · подгружаем вузы из общей базы…"}
         {tab === "match" && !pool.loading && pool.growing && " · база по твоим странам пополняется, новые вузы появятся сами"}
       </p>
       {filtered.length === 0 && (
-        <div className="card text-sm text-muted">
-          {tab === "mine"
-            ? "Добавь программы из подбора — они появятся здесь, на главной и в дорожной карте."
-            : tab === "custom"
-              ? "Своих вузов пока нет. Нажми «Добавить свой вуз» — найдём его в справочнике из 10 000+ вузов."
-              : "Нет программ под фильтры. Попробуй сбросить фильтры."}
+        <div className="card space-y-3 text-sm text-body">
+          {tabRows.length > 0 ? (
+            <>
+              <p>Под эти фильтры ничего нет.</p>
+              <button type="button" className="btn-secondary py-2.5 text-sm" onClick={resetFilters}>Сбросить фильтры</button>
+            </>
+          ) : tab === "mine" ? (
+            <>
+              <p>Добавь программы из подбора — они появятся здесь, на главной и в дорожной карте.</p>
+              <button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setTab("match")}>Открыть подбор</button>
+            </>
+          ) : tab === "custom" ? (
+            <>
+              <p>Своих вузов пока нет. Найди вуз в справочнике из 10 000+ вузов — данные соберутся сами.</p>
+              <button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setAdding(true)}>Добавить свой вуз</button>
+            </>
+          ) : (
+            <p>Под твои страны и направления программ пока нет. Посмотри «Все вузы мира» или поменяй страны в профиле.</p>
+          )}
         </div>
       )}
 
       <div className="grid gap-4 xl:grid-cols-2">
         {filtered.map((item) => (
-          <ProgramCard key={item.program.id} item={item} inList={mine.includes(item.program.id)} onToggle={() => toggleMine(item.program.id)} onOpen={() => setDetailId(item.program.id)} />
+          <ProgramCard key={item.program.id} item={item} outside={item.outside} inList={mine.includes(item.program.id)} onToggle={() => toggleMine(item.program.id)} onOpen={() => setDetailId(item.program.id)} />
         ))}
       </div>
       </>
@@ -328,16 +409,18 @@ export default function ProgramsPage() {
   );
 }
 
-function ProgramCard({ item, inList, onToggle, onOpen }: { item: MatchItem; inList: boolean; onToggle: () => void; onOpen: () => void }) {
+function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchItem; inList: boolean; onToggle: () => void; onOpen: () => void; outside?: boolean }) {
   const { program: p, fit } = item;
+  const grant = p.isFullGrant || p.funding.type === "full" ? "Полный грант" : p.funding.type === "partial" ? "Частичное финансирование" : "Без гранта";
   return (
     <article className="card flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <button className="min-w-0 text-left" onClick={onOpen}>
-          <h2 className="text-lg font-extrabold hover:text-primary">{p.university}</h2>
-          <p className="text-[13px] text-muted">{p.name} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
+        <button className="min-w-0 flex-1 text-left" onClick={onOpen}>
+          <h2 className="text-lg font-extrabold leading-snug hover:text-primary" translate="no">{p.university}</h2>
+          <p className="text-[13px] text-muted"><span translate="no">{p.name}</span> · {countryName(p.country)}{p.city ? <>, <span translate="no">{p.city}</span></> : ""}</p>
         </button>
         <div className="flex flex-wrap gap-1.5">
+          {inList && <span className="pill bg-primary-soft text-primary-ink">в моём списке</span>}
           {p.isCustom && <span className="pill bg-line-3 text-muted">{p.aiDraft ? "свой · черновик ИИ" : "свой вуз"}</span>}
           {p.pooled && <span className="pill bg-line-3 text-muted">общая база · собрано ИИ</span>}
           {p.isPartner && <span className="pill border border-line text-muted">партнёр</span>}
@@ -345,10 +428,16 @@ function ProgramCard({ item, inList, onToggle, onOpen }: { item: MatchItem; inLi
         </div>
       </div>
       <FitPills fit={fit} />
-      <p className="text-sm text-body">
-        ≈ ${totalCost(p).toLocaleString("ru-RU")}/год без гранта · уверенность: {t.confidence[fit.admission.confidence]}
-        {fit.admission.unknown.length > 0 && <> · не оценено: {fit.admission.unknown.join(", ")}</>}
+      <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
+        <div><dt className="inline text-muted">Стоимость: </dt><dd className="inline font-semibold">≈ ${totalCost(p).toLocaleString("ru-RU")}/год без гранта</dd></div>
+        <div><dt className="inline text-muted">Грант: </dt><dd className="inline font-semibold">{grant}</dd></div>
+        {p.deadlineNote && <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline" translate="no">{p.deadlineNote.length > 90 ? `${p.deadlineNote.slice(0, 88)}…` : p.deadlineNote}</dd></div>}
+      </dl>
+      <p className="text-xs text-muted">
+        Надёжность оценки: {t.confidence[fit.admission.confidence]}
+        {fit.admission.unknown.length > 0 && <> · не хватает данных: {fit.admission.unknown.join(", ")}</>}
       </p>
+      {outside && <p className="rounded-xl bg-line-3 px-3 py-2 text-xs text-body">Не по твоим странам или направлениям из профиля — в подборе не показывается, но оценка посчитана.</p>}
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
         <button className={inList ? "btn-secondary py-2.5 text-sm" : "btn-primary py-2.5 text-sm"} onClick={onToggle}>{inList ? "Убрать из списка" : "В мой список"}</button>
         <button className="btn-secondary py-2.5 text-sm" onClick={onOpen}>Подробнее</button>

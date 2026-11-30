@@ -1,17 +1,20 @@
+import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
-// Простое оформление ответа ИИ без HTML: абзацы, списки («- », «• », «1. »), **жирный**, ссылки https.
+// Простое оформление ответа ИИ без HTML: абзацы, списки («- », «• », «1. »), **жирный**, ссылки https
+// и пути разделов сайта (/programs, /mocks/speaking…) — ссылки внутри сайта.
 // Никакого dangerouslySetInnerHTML — текст ИИ остаётся текстом.
 
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|(https:\/\/[^\s)\]]+)/g;
+  const re = /\*\*([^*]+)\*\*|(https:\/\/[^\s)\]]+)|(?<![\w/.])(\/(?:programs|roadmap|mocks|lessons|flashcards|essays|activities|review|events|diary|profile|coins|portfolio|community|dashboard)(?:\/[a-z-]+)?)(?![\w/])/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1]) out.push(<b key={`${key}-b${i++}`}>{m[1]}</b>);
+    else if (m[3]) out.push(<Link key={`${key}-l${i++}`} href={m[3]} className="font-semibold text-primary underline underline-offset-2">{m[3]}</Link>);
     else out.push(<a key={`${key}-a${i++}`} href={m[2]} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-primary underline underline-offset-2 [overflow-wrap:anywhere]">{m[2].replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>);
     last = m.index + m[0].length;
   }
