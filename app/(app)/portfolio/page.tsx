@@ -1,5 +1,6 @@
 "use client";
 
+import { portfolioLines } from "@/lib/activities";
 import { track } from "@/lib/analytics";
 import { majorsLabel } from "@/components/MajorPicker";
 import Link from "next/link";
@@ -72,8 +73,9 @@ export default function PortfolioPage() {
       name: store?.contact?.fullName || user?.name || "Ученик",
       majorLabel: majorsLabel(profile),
       city: profile.city,
-      achievementsText: profile.achievementsText ?? "",
-      activities: attended,
+      // Список «Активности и награды» точнее анкеты: награды — в достижения, активности — перед ивентами.
+      achievementsText: [...portfolioLines(store?.activities ?? []).honors, profile.achievementsText ?? ""].filter(Boolean).join("\n"),
+      activities: [...portfolioLines(store?.activities ?? []).activities, ...attended].slice(0, 16),
       tests,
       contact: store?.contact ?? null,
       canHideBadge,

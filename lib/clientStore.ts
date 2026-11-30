@@ -87,6 +87,12 @@ export interface Stored {
   essays?: EssayVersion[];
   /** Эссе с версиями и разборами (проверка, глубокое чтение, под программы). Заменяют старый список essays. */
   essayDocs?: import("./essayKit").EssayDoc[];
+  /** Удалённые записи (id эссе и активностей): при слиянии с другим устройством они не возвращаются. */
+  removed?: string[];
+  /** Последний разбор всей заявки (оценки разделов — код, сводка — ИИ). */
+  appReview?: import("./appReview").AppReview;
+  /** Активности и награды в формате Common App с оценкой A–E. */
+  activities?: import("./activities").ActivityItem[];
   /** Практика письма: тексты по теме дня и их оценки. */
   practice?: import("./essayKit").PracticeState;
   /** id вопросов из прошлых моков — чтобы давать новые. */

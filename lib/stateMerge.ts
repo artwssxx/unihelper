@@ -25,6 +25,8 @@ const byKey = <T,>(a: T[] = [], b: T[] = [], key: (x: T) => string) => {
 export function mergeStates(local: Stored, remote: Stored, preferLocal = false): Stored {
   const l = local.demo?.active ? {} : local; // демо в аккаунт не переносим
   const pick = <K extends keyof Stored>(k: K): Stored[K] => (preferLocal ? l[k] ?? remote[k] : remote[k] ?? l[k]);
+  const removed = [...new Set([...(remote.removed ?? []), ...(l.removed ?? [])])].slice(-300);
+  const alive = <T extends { id: string }>(xs: T[] | undefined) => xs?.filter((x) => !removed.includes(x.id));
   return {
     ...l,
     ...remote,
@@ -38,7 +40,9 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     events: { ...(l.events ?? {}), ...(remote.events ?? {}) },
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     essays: byKey(remote.essays, l.essays, (x) => x.id),
-    essayDocs: remote.essayDocs || l.essayDocs ? newest(remote.essayDocs, l.essayDocs, (x) => x.id) : undefined,
+    removed: removed.length ? removed : undefined,
+    activities: remote.activities || l.activities ? alive(newest(remote.activities, l.activities, (x) => x.id)) : undefined,
+    essayDocs: remote.essayDocs || l.essayDocs ? alive(newest(remote.essayDocs, l.essayDocs, (x) => x.id)) : undefined,
     practice: remote.practice || l.practice
       ? { entries: newest(remote.practice?.entries, l.practice?.entries, (x) => x.day).sort((x, y) => x.day.localeCompare(y.day)).slice(-60), ideas: [...new Set([...(remote.practice?.ideas ?? []), ...(l.practice?.ideas ?? [])])].slice(-40) }
       : undefined,

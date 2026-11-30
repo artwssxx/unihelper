@@ -60,7 +60,7 @@ export default function EssaysPage() {
   }
   function remove(id: string) {
     if (!confirm("Удалить эссе вместе с версиями и разборами?")) return;
-    update((s) => ({ essayDocs: (s.essayDocs ?? []).filter((d) => d.id !== id) }));
+    update((s) => ({ essayDocs: (s.essayDocs ?? []).filter((d) => d.id !== id), removed: [...(s.removed ?? []), id].slice(-300) }));
   }
 
   if (open && tab === "essays") return <EssayEditor key={open.id} doc={open} programs={programs} onBack={() => go({ id: null })} />;

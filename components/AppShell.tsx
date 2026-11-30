@@ -25,6 +25,8 @@ const MAIN = [
 const TOOLS = [
   { href: "/assistant", label: "AI Advisor", icon: I.Spark },
   { href: "/essays", label: "Эссе", icon: I.Pen },
+  { href: "/activities", label: "Активности", icon: I.Target },
+  { href: "/review", label: "Разбор заявки", icon: I.Chart },
   { href: "/portfolio", label: "Сайт-портфолио", icon: I.Globe },
   { href: "/coins", label: "UniCoins", icon: I.Coin },
   { href: "/profile", label: "Профиль", icon: I.User },
