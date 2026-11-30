@@ -1,15 +1,16 @@
 import { randomUUID, randomInt } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import cfg from "@/config/mocks.json";
 import { recordStart } from "@/lib/mocks/attemptStore";
 import { PASSAGES } from "@/lib/mocks/bank/ieltsReading";
+import { buildProcReadingTest } from "@/lib/mocks/bank/readingProc";
 import { pickWritingIds, writingTasks } from "@/lib/mocks/bank/ieltsWriting";
 import { isMobileUA } from "@/lib/mocks/device";
 import { buildReadingTest, buildSatModule1, getQuestion, toPublic } from "@/lib/mocks/engine";
 import { sign, type AttemptState } from "@/lib/mocks/token";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
-import { pickPoolTest } from "@/lib/server/readingPool";
+import { freshPoolCount, growPoolStep, pickPoolTest } from "@/lib/server/readingPool";
 import { limitsFor } from "@/lib/server/plan";
 import { hasUnlockFromRequest, consumeUnlock } from "@/lib/server/coins";
 
@@ -23,6 +24,8 @@ const body = z.object({
 });
 
 const rand = () => randomInt(0, 1_000_000) / 1_000_000;
+
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   if (!takeQuota(clientKey(req) + ":mockstart", 60).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
@@ -59,9 +62,17 @@ export async function POST(req: Request) {
   } else if (section === "reading") {
     // Сначала — новый тест из пула (ИИ + проверка), которого ученик ещё не видел; иначе — тест из банка.
     const pool = await pickPoolTest(new Set(seen ?? [])).catch(() => null);
+    const seenSet = new Set(seen ?? []);
+    // Пул почти исчерпан для этого ученика — в фоне делаем ещё один шаг генерации нового теста.
+    if ((await freshPoolCount(seenSet).catch(() => 0)) <= 2) after(() => growPoolStep().then((r) => console.log("[reading-pool]", r)).catch(() => {}));
     if (pool) {
       qids = pool.questions.map((q) => q.id);
       passages = pool.passages;
+    } else if ([...seenSet].some((id) => /^r\d\d/.test(id))) {
+      // Готовый тест уже был, невиденных в пуле нет — новый процедурный тест (тексты и вопросы по сиду).
+      const t = buildProcReadingTest(rand);
+      qids = t.questions.map((q) => q.id);
+      passages = t.passages;
     } else qids = buildReadingTest(rand);
     minutes = cfg.ielts.reading.minutes;
   } else {

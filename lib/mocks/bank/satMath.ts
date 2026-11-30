@@ -19,6 +19,16 @@ type R = () => number;
 const int = (r: R, lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1));
 const pick = <T,>(r: R, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
 const LETTERS = ["A", "B", "C", "D"];
+const NAMES = ["Азиз", "Дильноза", "Мария", "Рустам", "Нодира", "Сардор", "Зарина", "Тимур", "Лейла", "Бобур"];
+function shuffleList<T>(r: R, xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
 
 /** Подписанный коэффициент: «+ 5», «− 5». */
@@ -457,6 +467,225 @@ const TEMPLATES: Template[] = [
         correct: n, distractors: [Math.round(total / per), n + 1, Math.round((total + fee) / per)],
         explanation: `${fee} + ${per}·n = ${total} → ${per}·n = ${total - fee} → n = ${n}.`,
         hint: "Составьте уравнение: постоянная часть + цена за единицу × количество.",
+      };
+    },
+  },
+  // ── Новые шаблоны: разные сюжеты и навыки, чтобы моки не повторялись ──
+  {
+    key: "rate",
+    make: (r) => {
+      const who = pick(r, NAMES), km = int(r, 3, 9) * 4, min = pick(r, [15, 20, 30, 40, 45]), t = int(r, 2, 5);
+      const speed = (km * 60) / min;
+      if (!Number.isInteger(speed)) return null;
+      const dist = speed * t;
+      return {
+        domain: "Problem-Solving and Data Analysis", skill: "Скорость и единицы", difficulty: 1,
+        stem: `${who} проезжает на велосипеде ${km} км за ${min} минут. С той же скоростью сколько километров ${who} проедет за ${t} часа?`,
+        correct: dist, distractors: [km * t, speed, Math.round((km / min) * t * 10) || dist + km],
+        explanation: `${min} минут — это ${min}/60 часа, скорость ${km} ÷ (${min}/60) = ${speed} км/ч. За ${t} ч: ${speed}·${t} = ${dist} км.`,
+        hint: "Сначала переведите минуты в часы и найдите скорость в км/ч.",
+      };
+    },
+  },
+  {
+    key: "twoway",
+    make: (r) => {
+      const a = int(r, 8, 30), b = int(r, 8, 30), c = int(r, 8, 30), d = int(r, 8, 30);
+      const club = pick(r, ["робототехники", "дебатов", "шахмат", "волонтёров"]);
+      const g = gcd(a, a + b);
+      return {
+        domain: "Problem-Solving and Data Analysis", skill: "Условная вероятность", difficulty: 2,
+        stem: `Результаты опроса учеников 10 и 11 классов о клубе ${club}:\n• 10 класс: в клубе — ${a}, не в клубе — ${b}\n• 11 класс: в клубе — ${c}, не в клубе — ${d}\nКакова вероятность, что случайно выбранный ученик 10 класса состоит в клубе?`,
+        correct: `${a / g}/${(a + b) / g}`, distractors: [`${a}/${a + b + c + d}`, `${a}/${a + c}`, `${b}/${a + b}`].map((x) => { const [n, m] = x.split("/").map(Number); const k = gcd(n, m); return `${n / k}/${m / k}`; }),
+        explanation: `Условие «ученик 10 класса» — знаменатель только десятиклассники: ${a} + ${b} = ${a + b}. Из них в клубе ${a}: ${a}/${a + b}.`,
+        hint: "При условной вероятности знаменатель — только группа из условия.",
+      };
+    },
+  },
+  {
+    key: "range",
+    make: (r) => {
+      const xs = Array.from({ length: 6 }, () => int(r, 10, 60));
+      const add = int(r, 61, 95);
+      const before = Math.max(...xs) - Math.min(...xs);
+      const after = add - Math.min(...xs);
+      return {
+        domain: "Problem-Solving and Data Analysis", skill: "Статистика", difficulty: 2,
+        stem: `Баллы шести учеников за тест: ${xs.join(", ")}. Седьмой ученик получил ${add} баллов. На сколько увеличился размах (разность наибольшего и наименьшего значений)?`,
+        correct: after - before, distractors: [after, add - Math.max(...xs) === after - before ? add : add - Math.max(...xs) + 1, before],
+        explanation: `Размах до: ${Math.max(...xs)} − ${Math.min(...xs)} = ${before}. После: ${add} − ${Math.min(...xs)} = ${after}. Увеличение: ${after - before}.`,
+        hint: "Размах зависит только от наибольшего и наименьшего значений.",
+      };
+    },
+  },
+  {
+    key: "poly",
+    make: (r) => {
+      const a = int(r, 1, 3), b = int(r, -6, 6), c = int(r, -9, 9), k = int(r, -3, 4);
+      if (b === 0) return null;
+      const v = a * k * k + b * k + c;
+      const ax = a === 1 ? "" : String(a);
+      return {
+        domain: "Advanced Math", skill: "Многочлены", difficulty: 2,
+        stem: `Функция задана формулой p(x) = ${ax}x² ${sg(b)}x ${sg(c)}. Чему равно p(${k})?`,
+        correct: v, distractors: [a * k * 2 + b * k + c, a * k * k - b * k + c, -(a * k * k) + b * k + c],
+        explanation: `p(${k}) = ${a}·${par(k)}² ${sg(b)}·${par(k)} ${sg(c)} = ${a * k * k} ${sg(b * k)} ${sg(c)} = ${v}.`,
+        hint: "Подставьте значение вместо x; квадрат отрицательного числа положителен.",
+      };
+    },
+  },
+  {
+    key: "roots",
+    make: (r) => {
+      const p = int(r, -7, 7), q = int(r, -7, 7);
+      if (p === q || p === -q || p === 0 || q === 0) return null;
+      const s = p + q, m = p * q;
+      return {
+        domain: "Advanced Math", skill: "Квадратные уравнения", difficulty: 3,
+        stem: `Уравнение x² ${sg(-s)}x ${sg(m)} = 0 имеет два корня. Чему равна сумма квадратов корней?`,
+        correct: p * p + q * q, distractors: [s * s, s * s + 2 * m === p * p + q * q ? s * s + 1 : s * s + 2 * m, Math.abs(m)],
+        explanation: `По теореме Виета x₁ + x₂ = ${s}, x₁x₂ = ${m}. x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = ${s * s} − ${2 * m} = ${p * p + q * q}.`,
+        hint: "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
+      };
+    },
+  },
+  {
+    key: "tickets",
+    make: (r) => {
+      const pa = int(r, 3, 9) * 5, pc = int(r, 1, 5) * 5, na = int(r, 10, 60), nc = int(r, 10, 60);
+      if (pa <= pc) return null;
+      const n = na + nc, total = pa * na + pc * nc;
+      return {
+        domain: "Algebra", skill: "Системы линейных уравнений", difficulty: 2,
+        stem: `На школьный концерт продали ${n} билетов: взрослые по ${pa} тыс. сум и детские по ${pc} тыс. сум. Выручка составила ${total} тыс. сум. Сколько продали взрослых билетов?`,
+        correct: na, distractors: [nc, Math.round(total / pa), n - Math.round(total / pa) > 0 ? n - Math.round(total / pa) : na + 2],
+        explanation: `a + d = ${n}, ${pa}a + ${pc}d = ${total}. Вычтем ${pc}·(a + d) = ${pc * n}: ${pa - pc}a = ${total - pc * n}, a = ${na}.`,
+        hint: "Обозначьте количество билетов двух видов и составьте два уравнения.",
+      };
+    },
+  },
+  {
+    key: "volume",
+    make: (r) => {
+      const l = int(r, 3, 12), w = int(r, 2, 9), h = int(r, 2, 10), k = pick(r, [2, 3]);
+      return {
+        domain: "Geometry and Trigonometry", skill: "Объём", difficulty: 2,
+        stem: `Коробка в форме прямоугольного параллелепипеда имеет размеры ${l} × ${w} × ${h} см. Каждый размер увеличили в ${k} раза. Каков объём новой коробки (см³)?`,
+        correct: l * w * h * k ** 3, distractors: [l * w * h * k, l * w * h * k * k, (l + k) * (w + k) * (h + k)],
+        explanation: `Исходный объём ${l}·${w}·${h} = ${l * w * h}. При увеличении всех измерений в ${k} раза объём растёт в ${k}³ = ${k ** 3} раз: ${l * w * h * k ** 3}.`,
+        hint: "Объём зависит от трёх измерений — множитель возводится в куб.",
+      };
+    },
+  },
+  {
+    key: "sector",
+    make: (r) => {
+      const rad = int(r, 2, 12), ang = pick(r, [30, 45, 60, 90, 120, 150, 180]);
+      const num = rad * rad * ang, den = 360, g = gcd(num, den);
+      const coef = (x: number, y: number) => (y === 1 ? `${x}π` : `${x}π/${y}`);
+      const area = coef(num / g, den / g);
+      const arcN = 2 * rad * ang, ag = gcd(arcN, 360);
+      return {
+        domain: "Geometry and Trigonometry", skill: "Окружность", difficulty: 3,
+        stem: `Радиус окружности равен ${rad}. Центральный угол сектора — ${ang}°. Чему равна площадь сектора?`,
+        correct: area, distractors: [coef(arcN / ag, 360 / ag), coef(rad * rad, 1), coef((rad * ang) / gcd(rad * ang, 360), 360 / gcd(rad * ang, 360))],
+        explanation: `Площадь сектора = (угол/360)·πr² = (${ang}/360)·${rad * rad}π = ${area}.`,
+        hint: "Доля сектора от круга равна угол/360.",
+      };
+    },
+  },
+  {
+    key: "radical",
+    make: (r) => {
+      // Сначала корень, потом x — чтобы под корнем всегда был точный квадрат.
+      const root = int(r, 2, 9), a = int(r, -6, 8);
+      const x = root * root - a;
+      if (x <= 0 || a === 0) return null;
+      const inside = x + a;
+      const b = int(r, 1, 5);
+      return {
+        domain: "Advanced Math", skill: "Уравнения с корнем", difficulty: 2,
+        stem: `Решите уравнение √(x ${sg(a)}) + ${b} = ${root + b}. Чему равен x?`,
+        correct: x, distractors: [root, root * root, x + a + b],
+        explanation: `√(x ${sg(a)}) = ${root} → x ${sg(a)} = ${root * root} → x = ${x}. Проверка: √${inside} + ${b} = ${root + b}.`,
+        hint: "Уединим корень, потом возведём обе части в квадрат и проверим ответ.",
+      };
+    },
+  },
+  {
+    key: "linf",
+    make: (r) => {
+      const m = int(r, -5, 6), b = int(r, -9, 9), x1 = int(r, -4, 3), x2 = x1 + int(r, 1, 5);
+      if (m === 0) return null;
+      const y1 = m * x1 + b, y2 = m * x2 + b;
+      return {
+        domain: "Algebra", skill: "Линейные функции", difficulty: 2,
+        stem: `Линейная функция f такова, что f(${x1}) = ${y1} и f(${x2}) = ${y2}. Чему равно f(0)?`,
+        correct: b, distractors: [m, y1 - m, y2 - y1],
+        explanation: `Угловой коэффициент: (${y2} − ${par(y1)}) / (${x2} − ${par(x1)}) = ${m}. f(0) = f(${x1}) − ${m}·${par(x1)} = ${b}.`,
+        hint: "Найдите наклон по двум точкам, затем вычислите значение при x = 0.",
+      };
+    },
+  },
+  {
+    key: "pctpct",
+    make: (r) => {
+      const p = pick(r, [10, 20, 25, 30, 40, 50]), q = pick(r, [10, 20, 25, 30, 40, 50]);
+      const f = (100 + p) * (100 - q);
+      if (f % 100 !== 0) return null;
+      const res = f / 100 - 100;
+      const item = pick(r, ["наушников", "рюкзака", "учебника", "самоката"]);
+      return {
+        domain: "Problem-Solving and Data Analysis", skill: "Проценты", difficulty: 3,
+        stem: `Цену ${item} сначала повысили на ${p}%, а затем снизили на ${q}%. На сколько процентов итоговая цена отличается от исходной? (Повышение — положительное число, снижение — отрицательное.)`,
+        correct: res, distractors: [p - q, res + 1 === p - q ? res - 1 : res + 1, -(res) === res ? res + 2 : -res],
+        explanation: `Множители: ${(100 + p) / 100} и ${(100 - q) / 100}. Итог: ${f / 10000}, то есть изменение ${res}%.`,
+        hint: "Проценты по очереди перемножаются как множители, а не складываются.",
+      };
+    },
+  },
+  {
+    key: "budget",
+    make: (r) => {
+      const money = int(r, 6, 20) * 10, ticket = int(r, 2, 6) * 5, snack = int(r, 2, 6);
+      const max = Math.floor((money - ticket) / snack);
+      if (max < 3) return null;
+      return {
+        domain: "Algebra", skill: "Линейные неравенства", difficulty: 2,
+        stem: `У ученика есть ${money} тыс. сум. Билет в музей стоит ${ticket} тыс. сум, одна открытка — ${snack} тыс. сум. Какое наибольшее число открыток можно купить вместе с билетом?`,
+        correct: max, distractors: [Math.floor(money / snack), max + 1, Math.ceil((money - ticket) / snack) === max ? max - 1 : Math.ceil((money - ticket) / snack)],
+        explanation: `${ticket} + ${snack}n ≤ ${money} → n ≤ ${(money - ticket) / snack}. Наибольшее целое n = ${max}.`,
+        hint: "Составьте неравенство и возьмите наибольшее целое решение.",
+      };
+    },
+  },
+  {
+    key: "rational",
+    make: (r) => {
+      const x = int(r, 2, 12), a = int(r, 1, 6), k = int(r, 2, 6);
+      const rhs = k * (x + a);
+      return {
+        domain: "Advanced Math", skill: "Рациональные уравнения", difficulty: 2,
+        stem: `Если ${rhs}/(x + ${a}) = ${k}, чему равен x?`,
+        correct: x, distractors: [x + a, x > a ? x - a : x + 2 * a, rhs - a],
+        explanation: `${rhs} = ${k}(x + ${a}) → x + ${a} = ${rhs / k} → x = ${x}.`,
+        hint: "Умножьте обе части на знаменатель.",
+      };
+    },
+  },
+  {
+    key: "median2",
+    make: (r) => {
+      const xs = Array.from({ length: 7 }, () => int(r, 1, 30)).sort((a, b) => a - b);
+      if (new Set(xs).size < 7) return null;
+      const med = xs[3];
+      const mean = xs.reduce((a, b) => a + b, 0) / 7;
+      return {
+        domain: "Problem-Solving and Data Analysis", skill: "Медиана и среднее", difficulty: 1,
+        stem: `Число прочитанных за месяц книг у семи учеников: ${shuffleList(r, xs).join(", ")}. Чему равна медиана?`,
+        correct: med, distractors: [Math.round(mean) === med ? med + 1 : Math.round(mean), xs[6] - xs[0], xs[2] === med ? med - 1 : xs[2]],
+        explanation: `Упорядочим: ${xs.join(", ")}. Медиана — четвёртое значение: ${med}.`,
+        hint: "Сначала расположите значения по возрастанию.",
       };
     },
   },

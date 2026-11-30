@@ -187,3 +187,58 @@ export async function ensurePoolQuestions(ids: string[]): Promise<void> {
   const { data } = await db.from("mock_reading_tests").select("questions").in("id", testIds);
   for (const t of data ?? []) registerQuestions(t.questions as Question[]);
 }
+
+
+// ── Фоновое пополнение пула: один шаг за вызов (текст или вопросы с проверкой), чтобы уложиться в лимит функции ──
+
+/** Сколько ещё невиденных учеником тестов в пуле (для решения, пополнять ли). */
+export async function freshPoolCount(seen: Set<string>): Promise<number> {
+  const db = supabaseAdmin();
+  if (!db) return 0;
+  const { data } = await db.from("mock_reading_tests").select("questions").in("status", ["auto", "verified"]).order("created_at", { ascending: false }).limit(50);
+  return (data ?? []).filter((t) => !(t.questions as Question[]).some((q) => seen.has(q.id))).length;
+}
+
+/**
+ * Один шаг генерации нового теста в пул. Строка-задание mock_reading_jobs хранит черновики; блокировка на 70 с
+ * не даёт двум серверам генерировать одновременно, после ошибки — пауза 5 минут.
+ */
+export async function growPoolStep(): Promise<string> {
+  const db = supabaseAdmin();
+  if (!db || !llm()) return "skip";
+  const nowIso = new Date().toISOString();
+  const { data: row } = await db.from("mock_reading_jobs")
+    .update({ locked_until: new Date(Date.now() + 70_000).toISOString() })
+    .eq("id", "main").or(`locked_until.is.null,locked_until.lt.${nowIso}`)
+    .select("drafts,pending,steps").maybeSingle();
+  if (!row) return "busy";
+  let drafts = (row.drafts ?? []) as PassageDraft[];
+  let pending = row.pending as { title: string; text: string } | null;
+  const n = (drafts.length + 1) as 1 | 2 | 3;
+  try {
+    let note: string;
+    if (!pending) {
+      const { data: recent } = await db.from("mock_reading_tests").select("title").order("created_at", { ascending: false }).limit(12);
+      const avoid = [...(recent ?? []).flatMap((t) => String(t.title).split(" · ")), ...drafts.map((d) => d.title)];
+      pending = await generateText(n, avoid.slice(0, 30));
+      note = `text ${n}`;
+    } else {
+      const g = await generateQuestions(n, pending.text);
+      const d = await verifyQuestions(pending.title, pending.text, g.raw, g);
+      pending = null;
+      if (d.questions.length >= 10) drafts = [...drafts, d];
+      note = `questions ${n}: kept ${d.questions.length}`;
+      if (drafts.length === 3) {
+        const saved = await saveTest(drafts);
+        // Не хватило вопросов — убираем самый слабый текст и генерируем его заново.
+        drafts = saved.ok ? [] : drafts.filter((x) => x !== [...drafts].sort((a, b) => a.questions.length - b.questions.length)[0]);
+        note += saved.ok ? ` → test ${saved.id}` : " → regenerate weakest";
+      }
+    }
+    await db.from("mock_reading_jobs").update({ drafts, pending, locked_until: null, steps: (row.steps ?? 0) + 1, last_error: null, updated_at: new Date().toISOString() }).eq("id", "main");
+    return note;
+  } catch (e) {
+    await db.from("mock_reading_jobs").update({ locked_until: new Date(Date.now() + 5 * 60_000).toISOString(), last_error: (e as Error).message.slice(0, 300), updated_at: new Date().toISOString() }).eq("id", "main");
+    return `error: ${(e as Error).message.slice(0, 100)}`;
+  }
+}

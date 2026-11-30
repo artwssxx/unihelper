@@ -3,6 +3,8 @@ import satScale from "@/config/sat-scale.json";
 import readingScale from "@/config/ielts-reading-scale.json";
 import { buildMathBank, makeMath, MATH_KEYS, rng } from "./bank/satMath";
 import { makeRw, rwGeneratorBases } from "./bank/rwGen";
+import { makeRwProc, RW_PROC_KINDS } from "./bank/rwProc";
+import { makeReadingProc } from "./bank/readingProc";
 import { buildRwBank } from "./bank/satRw";
 import { buildReadingBank } from "./bank/ieltsReading";
 import type { Difficulty, DomainStat, MockResult, Mode, PublicQuestion, Question, ReviewItem, Section } from "./types";
@@ -41,12 +43,18 @@ export function getQuestion(id: string): Question | undefined {
   if (fixed) return fixed;
   const cached = GEN.get(id);
   if (cached) return cached;
+  if (id.startsWith("rdp-")) {
+    const q = makeReadingProc(id);
+    if (q) GEN.set(id, q);
+    return q ?? undefined;
+  }
   const [base, s] = id.split("~");
   if (!s || !/^[0-9a-z]{1,8}$/.test(s)) return undefined;
   const seed = parseInt(s, 36);
   let q: Question | null | undefined;
   if (base.startsWith("m-")) q = makeMath(base.slice(2), seed);
   else if (base.startsWith("rwg-")) q = makeRw(id);
+  else if (base.startsWith("rwp-")) q = makeRwProc(id);
   else {
     const orig = bank().get(base);
     if (orig && permutable(orig)) q = permuted(orig, seed, id);
@@ -63,6 +71,7 @@ export function registerQuestions(qs: Question[]) {
   for (const q of qs) GEN.set(q.id, q);
 }
 
+const PROCEDURAL = /^(rwp-|rdp-)/;
 const newSeed = (rand: Rand) => (Math.floor(rand() * 2_000_000_000) + 1).toString(36);
 
 /** Пул вопросов одной попытки SAT: свежие варианты всех шаблонов и вопросов банка. */
@@ -79,6 +88,8 @@ export function satPool(section: "math" | "rw", rand: Rand): Question[] {
   else {
     for (const q of sectionQuestions("rw")) add(q.id, 1);
     for (const b of rwGeneratorBases()) add(b, 1);
+    // Процедурные вопросы: каждый сид — новый текст, поэтому их всегда хватает.
+    for (const k of RW_PROC_KINDS) add(`rwp-${k}`, 6);
   }
   return out;
 }
@@ -132,7 +143,8 @@ export function pickQuestions(
   const exclude = opts.exclude ?? new Set();
   const seen = opts.seen ?? new Set();
   // Сравниваем по базе: вариант уже виденного вопроса тоже считается виденным.
-  const isSeen = (q: Question) => seen.has(q.id) || seen.has(baseOf(q.id));
+  // Процедурные вопросы (новый текст на каждый сид) по базе не «стареют» — только по точному ID.
+  const isSeen = (q: Question) => seen.has(q.id) || (!PROCEDURAL.test(q.id) && seen.has(baseOf(q.id)));
   const avail = pool.filter((q) => !exclude.has(q.id) && !exclude.has(baseOf(q.id)));
   const byDiff = (d: number) =>
     [...diversify(shuffle(avail.filter((q) => q.difficulty === d && !isSeen(q)), opts.rand)),
