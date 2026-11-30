@@ -7,7 +7,9 @@ import { PASSAGES } from "@/lib/mocks/bank/ieltsReading";
 import { buildProcReadingTest } from "@/lib/mocks/bank/readingProc";
 import { pickWritingIds, writingTasks } from "@/lib/mocks/bank/ieltsWriting";
 import { isMobileUA } from "@/lib/mocks/device";
-import { buildReadingTest, buildSatModule1, getQuestion, toPublic } from "@/lib/mocks/engine";
+import { buildReadingTest, buildSatModule1, buildSatTopic, getQuestion, readingPart, toPublic } from "@/lib/mocks/engine";
+import { isPartial, parseScope, scopeMinutes, TOPIC_QUESTIONS } from "@/lib/mocks/scope";
+import type { Question } from "@/lib/mocks/types";
 import { sign, type AttemptState } from "@/lib/mocks/token";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
 import { freshPoolCount, growPoolStep, pickPoolTest } from "@/lib/server/readingPool";
@@ -21,6 +23,8 @@ const body = z.object({
   seen: z.array(z.string().max(40)).max(3000).optional(),
   device: z.object({ telegram: z.boolean(), coarse: z.boolean() }).optional(),
   profileId: z.string().max(64).nullish(),
+  /** Часть мока: один модуль, тема, пассаж или задание (см. lib/mocks/scope.ts). */
+  scope: z.object({ part: z.string().max(20).nullish(), topic: z.string().max(60).nullish(), n: z.union([z.number(), z.string().max(2)]).nullish() }).nullish(),
 });
 
 const rand = () => randomInt(0, 1_000_000) / 1_000_000;
@@ -33,6 +37,9 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const { exam, section, mode, seen, device, profileId } = parsed.data;
   if ((exam === "sat") !== (section === "math" || section === "rw")) return NextResponse.json({ error: "invalid" }, { status: 400 });
+  const scope = parseScope(exam, section, parsed.data.scope ?? {});
+  // Часть мока — тренировка: только лёгкий режим.
+  if (isPartial(scope) && mode === "hard") return NextResponse.json({ error: "partial_light_only" }, { status: 400 });
 
   // Тариф: хард-режим и IELTS Writing — в Pro.
   const limits = limitsFor(req);
@@ -56,9 +63,24 @@ export async function POST(req: Request) {
   let passages = section === "reading" ? PASSAGES : undefined;
   if (exam === "sat") {
     const spec = cfg.sat[section as "math" | "rw"];
-    qids = buildSatModule1(section as "math" | "rw", new Set(seen ?? []), rand);
-    minutes = spec.minutesPerModule;
-    totalModules = spec.modules;
+    if (scope.kind === "topic") {
+      qids = buildSatTopic(section as "math" | "rw", scope.topic, TOPIC_QUESTIONS, new Set(seen ?? []), rand);
+      minutes = scopeMinutes(section, scope, qids.length, { minutes: spec.minutesPerModule, questions: spec.questionsPerModule });
+    } else {
+      qids = buildSatModule1(section as "math" | "rw", new Set(seen ?? []), rand);
+      minutes = spec.minutesPerModule;
+      totalModules = scope.kind === "module" ? 1 : spec.modules;
+    }
+  } else if (section === "reading" && scope.kind === "topic") {
+    // Тип вопросов: из нового процедурного теста, а если там такого типа мало — из банка.
+    const proc = buildProcReadingTest(rand);
+    const fromProc = readingPart(proc.questions, proc.passages, { skill: scope.topic });
+    const bankQs = buildReadingTest(rand).map((id) => getQuestion(id)).filter((q): q is Question => Boolean(q));
+    const fromBank = readingPart(bankQs, PASSAGES, { skill: scope.topic });
+    const part = fromProc.qids.length >= 6 ? fromProc : fromBank.qids.length ? fromBank : fromProc;
+    qids = part.qids;
+    passages = part.passages;
+    minutes = scopeMinutes(section, scope, qids.length, { minutes: cfg.ielts.reading.minutes, questions: 40 });
   } else if (section === "reading") {
     // Сначала — новый тест из пула (ИИ + проверка), которого ученик ещё не видел; иначе — тест из банка.
     const pool = await pickPoolTest(new Set(seen ?? [])).catch(() => null);
@@ -75,15 +97,24 @@ export async function POST(req: Request) {
       passages = t.passages;
     } else qids = buildReadingTest(rand);
     minutes = cfg.ielts.reading.minutes;
+    if (scope.kind === "passage") {
+      // Один пассаж из того же теста: его текст и его вопросы.
+      const qs = pool ? pool.questions : qids.map((id) => getQuestion(id)).filter((q): q is Question => Boolean(q));
+      const part = readingPart(qs, passages ?? PASSAGES, { n: scope.n });
+      qids = part.qids;
+      passages = part.passages;
+      minutes = scopeMinutes(section, scope, qids.length, { minutes, questions: 40 });
+    }
   } else {
     // Writing: новая диаграмма Task 1 и тема Task 2, которой ещё не было у ученика.
     qids = pickWritingIds(rand, new Set(seen ?? []));
-    minutes = cfg.ielts.writing.minutes;
+    minutes = scope.kind === "task" ? scopeMinutes(section, scope, 1, { minutes: cfg.ielts.writing.minutes, questions: 2 }) : cfg.ielts.writing.minutes;
   }
 
   const st: AttemptState = {
     v: 1, id: randomUUID(), exam, section, mode, module: 1, totalModules, qids,
     startedAt: now, deadlineAt: mode === "hard" ? now + minutes * 60_000 : null, done: [],
+    ...(isPartial(scope) ? { scope } : {}),
   };
   await recordStart(st, profileId);
 
@@ -99,5 +130,6 @@ export async function POST(req: Request) {
     passages,
     writing: section === "writing" ? writingTasks(qids) : undefined,
     taskIds: section === "writing" ? qids : undefined,
+    scope,
   });
 }

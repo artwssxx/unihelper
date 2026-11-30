@@ -5,6 +5,7 @@ import { use, useEffect, useState } from "react";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { SECTION_TITLE, fmtTime, loadResult, type StoredResult, type WritingResult } from "@/lib/mocks/client";
+import { isPartial, scopeLabel } from "@/lib/mocks/scope";
 import type { ReviewItem } from "@/lib/mocks/types";
 
 const L = "ABCDEFGH";
@@ -47,8 +48,11 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
         <div className="min-w-0 flex-[1_1_300px] pt-2">
           <div className="eyebrow">РЕЗУЛЬТАТ МОКА</div>
           <h1 className="mt-3 text-[34px] font-extrabold leading-tight tracking-tight sm:text-[42px]">{SECTION_TITLE[res.section]}</h1>
+          {isPartial(res.scope) && <p className="mt-1 text-lg font-bold text-primary">{scopeLabel(res.scope)}</p>}
           <p className="mt-3 text-body">
-            {res.mode === "hard"
+            {isPartial(res.scope)
+              ? "Часть мока: уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир — полный балл экзамена по части не считается, в профиль и графики она не идёт."
+              : res.mode === "hard"
               ? "Хард-режим: балл добавлен в Profile Strength с пометкой «по моку». Для формальных требований вузов он не используется."
               : "Лёгкий режим: балл тренировочный и в профиль не идёт."}
           </p>
@@ -60,16 +64,16 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
         <div className="relative min-w-0 flex-[1.4_1_420px] overflow-hidden rounded-[26px] bg-primary p-7 text-white">
           <div className="absolute -right-12 -top-12 h-[200px] w-[200px] rounded-full bg-white/10" aria-hidden />
           <span className="inline-block rounded-[10px] bg-white px-3 py-1.5 text-[13px] font-extrabold text-[#111834]">
-            {res.exam === "sat" ? "Примерный балл секции" : "Примерный band"}
+            {isPartial(res.scope) ? "Уровень по части, 1–9" : res.exam === "sat" ? "Примерный балл секции" : "Примерный band"}
           </span>
           <div className="relative mt-4 text-[48px] font-extrabold tracking-tight">
-            {res.exam === "sat" ? `≈ ${res.scoreLow}–${res.scoreHigh}` : `≈ ${res.band}`}
+            {isPartial(res.scope) ? `≈ ${String(res.level ?? "—").replace(".", ",")}` : res.exam === "sat" ? `≈ ${res.scoreLow}–${res.scoreHigh}` : `≈ ${res.band}`}
           </div>
-          <p className="relative text-sm opacity-90">примерная оценка, не официальный балл</p>
+          <p className="relative text-sm opacity-90">{isPartial(res.scope) ? "примерная оценка по части, не балл экзамена" : "примерная оценка, не официальный балл"}</p>
           <div className="relative mt-5 grid grid-cols-3 gap-3 text-sm">
             <Stat label="Верно" value={`${res.raw.correct} / ${res.raw.total}`} />
             <Stat label="Время на вопрос" value={fmtTime(res.avgTimeSec)} />
-            <Stat label={res.exam === "sat" ? "Модуль 2" : "Режим"} value={res.exam === "sat" ? (res.module2Path === "hard" ? "сложный" : "лёгкий") : res.mode === "hard" ? "хард" : "лёгкий"} />
+            <Stat label={res.exam === "sat" && !isPartial(res.scope) ? "Модуль 2" : "Режим"} value={res.exam === "sat" && !isPartial(res.scope) ? (res.module2Path === "hard" ? "сложный" : "лёгкий") : res.mode === "hard" ? "хард" : "лёгкий"} />
           </div>
         </div>
       </section>

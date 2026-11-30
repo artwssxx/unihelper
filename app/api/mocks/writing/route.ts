@@ -27,7 +27,10 @@ export async function POST(req: Request) {
     await markInterrupted(st.id, "unload");
     return NextResponse.json({ error: "time_over" }, { status: 409 });
   }
-  const { task1, task2 } = parsed.data;
+  // Часть мока: только выбранное задание.
+  const only = st.scope?.kind === "task" ? st.scope.n : null;
+  const task1 = only === 2 ? "" : parsed.data.task1;
+  const task2 = only === 1 ? "" : parsed.data.task2;
   const { task1: TASK1, task2: TASK2 } = writingTasks(st.qids);
   const counts = { task1: words(task1), task2: words(task2) };
   const base = {

@@ -5,9 +5,9 @@ import type { ActiveAttempt } from "@/lib/mocks/client";
 
 const words = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
 
-export default function WritingView(props: { a: ActiveAttempt; setEssay: (t: "task1" | "task2", v: string) => void; hard: boolean }) {
+export default function WritingView(props: { a: ActiveAttempt; setEssay: (t: "task1" | "task2", v: string) => void; hard: boolean; only?: "task1" | "task2" }) {
   const w = props.a.att.writing!;
-  const [tab, setTab] = useState<"task1" | "task2">("task1");
+  const [tab, setTab] = useState<"task1" | "task2">(props.only ?? "task1");
   const task = w[tab];
   const text = props.a.essays?.[tab] ?? "";
   const n = words(text);
@@ -15,7 +15,7 @@ export default function WritingView(props: { a: ActiveAttempt; setEssay: (t: "ta
   return (
     <main className="mx-auto max-w-[1300px] px-4 pb-10 pt-5 sm:px-6">
       <div className="mb-4 flex gap-2" role="tablist">
-        {(["task1", "task2"] as const).map((k) => (
+        {(props.only ? [props.only] : (["task1", "task2"] as const)).map((k) => (
           <button
             key={k}
             role="tab"

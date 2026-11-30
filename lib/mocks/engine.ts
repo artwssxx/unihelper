@@ -8,6 +8,7 @@ import { makeReadingProc } from "./bank/readingProc";
 import { buildRwBank } from "./bank/satRw";
 import { buildReadingBank } from "./bank/ieltsReading";
 import type { Difficulty, DomainStat, MockResult, Mode, PublicQuestion, Question, ReviewItem, Section } from "./types";
+import { isPartial, partLevel, type MockScope } from "./scope";
 
 // Чистая логика моков: подбор вопросов, проверка, подсчёт. Без сети и хранилища — покрыта тестами.
 
@@ -197,6 +198,19 @@ export function buildSatModule2(section: "math" | "rw", path: "easy" | "hard", e
   return pickQuestions(satPool(section, rand), satSpec(section).questionsPerModule, cfg.sat.module2Mix[path], { exclude, seen: avoid, rand });
 }
 
+/** Практика по одной теме SAT: вопросы одного домена, простые → сложные. */
+export function buildSatTopic(section: "math" | "rw", domain: string, count: number, seen: Set<string>, rand: Rand): string[] {
+  const pool = satPool(section, rand).filter((q) => q.domain === domain);
+  return pickQuestions(pool, count, { "1": 0.3, "2": 0.4, "3": 0.3 }, { seen, rand });
+}
+
+/** Часть теста IELTS Reading: вопросы одного пассажа или одного типа и только нужные им тексты. */
+export function readingPart<P extends { id: string }>(qs: Pick<Question, "id" | "passageId" | "skill">[], passages: P[], part: { n?: number; skill?: string }, limit = 15): { qids: string[]; passages: P[] } {
+  const pick = part.n ? qs.filter((q) => q.passageId === passages[part.n! - 1]?.id) : qs.filter((q) => q.skill === part.skill).slice(0, limit);
+  const used = new Set(pick.map((q) => q.passageId));
+  return { qids: pick.map((q) => q.id), passages: passages.filter((p) => used.has(p.id)) };
+}
+
 /** IELTS Reading: варианты в multiple choice перемешиваются при каждой попытке. */
 export function buildReadingTest(rand: Rand = Math.random): string[] {
   return sectionQuestions("reading").map((q) => (permutable(q) ? `${q.id}~${newSeed(rand)}` : q.id));
@@ -287,6 +301,7 @@ export function buildResult(args: {
   mode: Mode;
   modules: ModuleRecord[];
   path?: "easy" | "hard";
+  scope?: MockScope;
 }): MockResult {
   const review: ReviewItem[] = [];
   const stats = new Map<string, DomainStat>();
@@ -325,14 +340,19 @@ export function buildResult(args: {
     avgTimeSec: review.length ? Math.round(totalTime / review.length) : 0,
     review, tips: [],
   };
-  if (args.exam === "sat" && args.path) {
+  const partial = isPartial(args.scope);
+  if (partial) {
+    res.scope = args.scope;
+    res.level = partLevel(args.exam, args.section, { correct: g.correct, total: g.total }, g.fraction, ieltsReadingBand);
+  }
+  if (args.exam === "sat" && args.path && !partial) {
     const s = satSectionScore(g.fraction, args.path);
     res.scoreLow = s.low;
     res.scoreHigh = s.high;
     res.module2Path = args.path;
   }
   // Тест из пула может содержать чуть меньше 40 вопросов: приводим к шкале из 40.
-  if (args.section === "reading") res.band = ieltsReadingBand(g.total === 40 || !g.total ? g.correct : Math.round((g.correct * 40) / g.total));
+  if (args.section === "reading" && !partial) res.band = ieltsReadingBand(g.total === 40 || !g.total ? g.correct : Math.round((g.correct * 40) / g.total));
   res.tips = ruleTips(res);
   return res;
 }

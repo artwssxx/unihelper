@@ -55,7 +55,7 @@ export async function POST(req: Request) {
     });
   }
 
-  const result = buildResult({ attemptId: st.id, exam: st.exam, section: st.section, mode: st.mode, modules: done, path: st.path });
+  const result = buildResult({ attemptId: st.id, exam: st.exam, section: st.section, mode: st.mode, modules: done, path: st.path, scope: st.scope });
   await awardMock(req, st.id).catch(() => {});
   await recordFinish({ ...st, done }, result);
   return NextResponse.json({ result, late });

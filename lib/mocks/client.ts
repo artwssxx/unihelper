@@ -37,6 +37,8 @@ export interface ActiveAttempt {
   /** Лёгкий режим: оставшееся время (мягкий таймер, можно паузу). */
   lightRemaining: number;
   essays?: { task1: string; task2: string };
+  /** Часть мока (нет — полный мок). */
+  scope?: import("./scope").MockScope;
 }
 
 const ACTIVE = "unihelper:attempt";

@@ -80,4 +80,8 @@ export interface MockResult {
   avgTimeSec: number;
   review: ReviewItem[];
   tips: string[];
+  /** Часть мока: результат — только «верно X из Y» по темам, без балла секции и band. */
+  scope?: import("./scope").MockScope;
+  /** Часть мока: уровень 1–9 по этой части (ориентир, не балл экзамена). */
+  level?: number;
 }

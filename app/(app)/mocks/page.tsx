@@ -12,6 +12,14 @@ import { usePlan } from "@/lib/auth";
 import { useStore } from "@/lib/clientStore";
 import { SECTION_TITLE, hardModeAvailable, loadResult } from "@/lib/mocks/client";
 import type { Section } from "@/lib/mocks/types";
+import { isPartial, parseScope, scopeQuery, TOPICS, type MockScope } from "@/lib/mocks/scope";
+
+/** Варианты «части мока» для карточки: значение — параметры адреса (part/topic/n). */
+function partOptions(section: Section): [string, string][] {
+  if (section === "math" || section === "rw") return [["", "Полный мок (2 модуля)"], ["part=module", "Один модуль"], ...TOPICS[section]!.map((t): [string, string] => [`part=topic&topic=${encodeURIComponent(t)}`, `Тема: ${t}`])];
+  if (section === "reading") return [["", "Полный мок (3 текста)"], ["part=passage&n=1", "Пассаж 1"], ["part=passage&n=2", "Пассаж 2"], ["part=passage&n=3", "Пассаж 3"], ...TOPICS.reading!.map((t): [string, string] => [`part=topic&topic=${encodeURIComponent(t)}`, `Тип вопросов: ${t}`])];
+  return [["", "Оба задания"], ["part=task&n=1", "Только Task 1"], ["part=task&n=2", "Только Task 2"]];
+}
 
 const CARDS: { exam: "sat" | "ielts"; section: Section; title: string; text: string; meta: string }[] = [
   { exam: "sat", section: "math", title: "SAT Math", text: "Алгебра, Advanced Math, данные и геометрия. Второй модуль подстраивается под результат первого.", meta: "2 модуля · 22 вопроса · 35 мин" },
@@ -23,6 +31,7 @@ const CARDS: { exam: "sat" | "ielts"; section: Section; title: string; text: str
 export default function MocksHub() {
   const store = useStore();
   const [modes, setModes] = useState<Record<string, "light" | "hard">>({});
+  const [parts, setParts] = useState<Record<string, string>>({});
   const [canHard, setCanHard] = useState(true);
   useEffect(() => setCanHard(hardModeAvailable()), []);
   const history = [...(store?.mocks ?? [])].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt));
@@ -34,10 +43,12 @@ export default function MocksHub() {
   const writingOk = limits.writingAi || (credits.writing_ai ?? 0) > 0;
   // Лимит Free считается по попыткам этого месяца.
   const month = new Date().toISOString().slice(0, 7);
-  const thisMonth = history.filter((h) => h.finishedAt.startsWith(month));
+  // Части мока — тренировка: в месячный лимит Free не входят.
+  const thisMonth = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
   const used = { sat: thisMonth.filter((h) => h.exam === "sat").length, reading: thisMonth.filter((h) => h.section === "reading").length };
-  const blocked = (s: Section): string | null => {
+  const blocked = (s: Section, partial = false): string | null => {
     if (s === "writing" && !writingOk) return "IELTS Writing с ИИ-оценкой — в Pro или за UniCoins.";
+    if (partial) return null;
     if ((s === "math" || s === "rw") && used.sat >= limits.satMocksPerMonth) return `В Free — ${limits.satMocksPerMonth} SAT-мок в месяц. Этот месяц уже использован.`;
     if (s === "reading" && used.reading >= limits.ieltsReadingPerMonth) return `В Free — ${limits.ieltsReadingPerMonth} IELTS Reading в месяц. Этот месяц уже использован.`;
     return null;
@@ -63,9 +74,13 @@ export default function MocksHub() {
       <section className="grid gap-5 md:grid-cols-2">
         {CARDS.map((c) => {
           const key = c.section;
-          const mode = modes[key] ?? "light";
-          const hardOff = !canHard;
-          const lock = blocked(c.section);
+          const partQ = parts[key] ?? "";
+          const scope: MockScope = parseScope(c.exam, c.section, Object.fromEntries(new URLSearchParams(partQ).entries()));
+          const partial = isPartial(scope);
+          const mode = partial ? "light" : modes[key] ?? "light";
+          const hardOff = !canHard || partial;
+          const lock = blocked(c.section, partial);
+          const dark = c.section === "math";
           return (
             <div key={key} className={`lift rounded-[28px] p-7 ${c.section === "math" ? "bg-inv text-white" : "border border-line bg-surface"}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -73,7 +88,18 @@ export default function MocksHub() {
                 <span className={`pill whitespace-normal ${c.section === "math" ? "bg-navy-2 text-navy-text" : "bg-bg text-muted"}`}>{c.meta}</span>
               </div>
               <p className={`mt-3 text-[15px] leading-relaxed ${c.section === "math" ? "text-navy-text" : "text-body"}`}>{c.text}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <label className={`mt-4 block text-sm font-semibold ${dark ? "text-navy-text" : "text-body"}`}>
+                Что пройти
+                <select
+                  className={`input mt-1.5 py-2.5 text-[15px] ${dark ? "border-navy-line bg-navy-2 text-white" : ""}`}
+                  value={partQ}
+                  onChange={(e) => setParts({ ...parts, [key]: e.target.value })}
+                >
+                  {partOptions(c.section).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+              </label>
+              {partial && <p className={`mt-2 text-xs ${dark ? "text-navy-text" : "text-muted"}`}>Часть мока — тренировка в лёгком режиме: уровень 1–9 по части и разбор по темам. В месячный лимит не входит.</p>}
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className={`flex rounded-xl p-1 ${c.section === "math" ? "bg-navy-2" : "bg-bg"}`} role="radiogroup" aria-label={`Режим ${c.title}`}>
                   {(["light", "hard"] as const).map((m) => (
                     <button
@@ -94,10 +120,10 @@ export default function MocksHub() {
                   <Link href="/pricing" className="btn-primary"><I.Lock size={16} /> Открыть в Pro</Link>
                 ) : (
                 <Link
-                  href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=${mode}`}
+                  href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=${mode}${scopeQuery(scope)}`}
                   className={c.section === "math" ? "inline-flex items-center justify-center rounded-xl bg-white px-[18px] py-[13px] text-[15px] font-extrabold text-[#2446B5]" : "btn-primary"}
                 >
-                  Начать мок
+                  {partial ? "Начать" : "Начать мок"}
                 </Link>
                 )}
               </div>
@@ -181,11 +207,13 @@ export default function MocksHub() {
                 {history.map((h) => (
                   <tr key={h.attemptId} className="border-t border-line-3">
                     <td className="py-3">{new Date(h.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}</td>
-                    <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}</td>
+                    <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}{h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}</td>
                     <td className="py-3">{h.mode === "hard" ? <span className="pill bg-orange-soft text-orange-ink-2">хард</span> : <span className="pill bg-bg text-muted">лёгкий</span>}</td>
                     <td className="py-3 font-bold">
                       {h.status === "interrupted" ? (
                         <span className="text-red">прервано</span>
+                      ) : h.part && (h.level != null || h.raw) ? (
+                        <>{h.level != null ? `уровень ≈ ${String(h.level).replace(".", ",")}` : ""}{h.raw && <span className="block text-xs font-semibold text-muted">{h.raw.correct} из {h.raw.total}</span>}</>
                       ) : h.scoreLow ? (
                         `≈ ${h.scoreLow}–${h.scoreHigh}`
                       ) : h.band != null ? (

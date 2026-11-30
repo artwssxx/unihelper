@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { ModuleRecord } from "./engine";
+import type { MockScope } from "./scope";
 import type { Exam, Mode, Section } from "./types";
 
 // Состояние попытки живёт в подписанном токене: сервер не доверяет клиенту
@@ -20,6 +21,8 @@ export interface AttemptState {
   deadlineAt: number | null;
   done: ModuleRecord[];
   path?: "easy" | "hard";
+  /** Часть мока (нет — полный мок). */
+  scope?: MockScope;
 }
 
 function secret(): string {

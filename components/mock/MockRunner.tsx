@@ -10,6 +10,7 @@ import {
   SECTION_TITLE, deviceInfo, fmtTime, hardModeAvailable, loadActive, pushHistory, saveActive, saveResult, seenQuestions,
   type ActiveAttempt, type AttemptPayload, type WritingResult,
 } from "@/lib/mocks/client";
+import { isPartial, scopeLabel, scopeQuery, type MockScope } from "@/lib/mocks/scope";
 import type { Exam, Mode, MockResult, Section } from "@/lib/mocks/types";
 import { clearMarks } from "./PassageMarker";
 import ReadingView from "./ReadingView";
@@ -28,7 +29,7 @@ const VIOLATION_TEXT: Record<Violation, string> = {
   unload: "Страница была закрыта или перезагружена.",
 };
 
-export default function MockRunner({ exam, section, mode }: { exam: Exam; section: Section; mode: Mode }) {
+export default function MockRunner({ exam, section, mode, scope = { kind: "full" } }: { exam: Exam; section: Section; mode: Mode; scope?: MockScope }) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("rules");
   const [a, setA] = useState<ActiveAttempt | null>(null);
@@ -57,7 +58,7 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
   useEffect(() => {
     setCanHard(hardModeAvailable());
     const act = loadActive();
-    if (!act || act.exam !== exam || act.section !== section || act.mode !== mode) return;
+    if (!act || act.exam !== exam || act.section !== section || act.mode !== mode || scopeQuery(act.scope ?? { kind: "full" }) !== scopeQuery(scope)) return;
     if (mode === "hard") {
       setA(act);
       setViolation("unload");
@@ -68,6 +69,7 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
     setA(act);
     setPhase("running");
     qStart.current = Date.now();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exam, section, mode]);
 
   // Тик таймера.
@@ -162,7 +164,10 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
       const res = await apiFetch("/api/mocks/start", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ exam, section, mode, seen: seenQuestions(), device: deviceInfo(), profileId: load().profileId ?? null }),
+        body: JSON.stringify({
+          exam, section, mode, seen: seenQuestions(), device: deviceInfo(), profileId: load().profileId ?? null,
+          scope: scope.kind === "full" ? null : { part: scope.kind, topic: scope.kind === "topic" ? scope.topic : null, n: scope.kind === "passage" || scope.kind === "task" ? scope.n : null },
+        }),
       });
       const json = await res.json();
       if (res.status === 402 && (json.coins === "hard_mock" || json.coins === "writing_ai")) setCoinOffer(json.coins);
@@ -172,9 +177,10 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
       const act: ActiveAttempt = {
         exam, section, mode, att, receivedAt: Date.now(), answers: {}, times: {}, flags: [], cur: 0,
         lightRemaining: att.durationSec, essays: section === "writing" ? { task1: "", task2: "" } : undefined,
+        ...(isPartial(scope) ? { scope } : {}),
       };
       persist(act);
-      track("mock_start", { exam, section, mode });
+      track("mock_start", { exam, section, mode, part: scope.kind });
       qStart.current = Date.now();
       finishing.current = false;
       setPhase("running");
@@ -206,7 +212,9 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
         const bands = [wr.task1, wr.task2].filter(Boolean).map((t) => (t!.overallLow + t!.overallHigh) / 2);
         pushHistory({
           attemptId: cur.att.attemptId, exam: "ielts", section: "writing", mode: cur.mode, status: "completed", finishedAt: new Date().toISOString(),
-          band: bands.length ? Math.round((bands.reduce((s, b) => s + b, 0) / bands.length) * 2) / 2 : undefined,
+          // Одно задание — не полный Writing: band в историю не пишем.
+          band: bands.length && !isPartial(cur.scope) ? Math.round((bands.reduce((s, b) => s + b, 0) / bands.length) * 2) / 2 : undefined,
+          ...(isPartial(cur.scope) ? { part: scopeLabel(cur.scope), level: bands.length ? Math.round(bands[0] * 2) / 2 : undefined } : {}),
         }, cur.att.taskIds ?? []);
         return done(cur.att.attemptId);
       }
@@ -241,6 +249,7 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
         {
           attemptId: r.attemptId, exam: r.exam, section: r.section as "math" | "rw" | "reading", mode: r.mode, status: "completed",
           finishedAt: new Date().toISOString(), scoreLow: r.scoreLow, scoreHigh: r.scoreHigh, band: r.band, weakDomains: r.weakDomains,
+          ...(r.scope && isPartial(r.scope) ? { part: scopeLabel(r.scope), raw: r.raw, level: r.level } : {}),
         },
         r.review.map((x) => x.id),
       );
@@ -313,7 +322,7 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
 
   // ───── Экраны ─────
   if (phase === "rules" || phase === "starting") {
-    return <Rules exam={exam} section={section} mode={mode} canHard={canHard} error={error} busy={phase === "starting"} onStart={start} coinOffer={coinOffer} />;
+    return <Rules exam={exam} section={section} mode={mode} scope={scope} canHard={canHard} error={error} busy={phase === "starting"} onStart={start} coinOffer={coinOffer} />;
   }
 
   if (phase === "interrupted") {
@@ -401,7 +410,7 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
       ) : section === "reading" ? (
         <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} />
       ) : isWriting ? (
-        <WritingView a={a} setEssay={setEssay} hard={mode === "hard"} />
+        <WritingView a={a} setEssay={setEssay} hard={mode === "hard"} only={a.scope?.kind === "task" ? (a.scope.n === 1 ? "task1" : "task2") : undefined} />
       ) : (
         <SatView
           a={a}
@@ -438,9 +447,14 @@ export default function MockRunner({ exam, section, mode }: { exam: Exam; sectio
   );
 }
 
-function Rules(props: { exam: Exam; section: Section; mode: Mode; canHard: boolean; error: string | null; busy: boolean; onStart: () => void; coinOffer: "hard_mock" | "writing_ai" | null }) {
-  const { section, mode } = props;
-  const spec =
+function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockScope; canHard: boolean; error: string | null; busy: boolean; onStart: () => void; coinOffer: "hard_mock" | "writing_ai" | null }) {
+  const { section, mode, scope } = props;
+  const partSpec =
+    scope.kind === "module" ? "Только первый модуль: 35 минут на Math, 32 — на Reading & Writing." :
+    scope.kind === "topic" ? (section === "reading" ? "Вопросы одного типа из разных текстов, около 20 минут." : "10 вопросов одной темы — от простых к сложным.") :
+    scope.kind === "passage" ? "Один текст и его вопросы (около 13), 20 минут." :
+    scope.kind === "task" ? (scope.n === 1 ? "Только Task 1: описание диаграммы, от 150 слов, 20 минут." : "Только Task 2: эссе, от 250 слов, 40 минут.") : null;
+  const spec = partSpec ??
     section === "math" ? "2 адаптивных модуля по 22 вопроса, 35 минут на модуль." :
     section === "rw" ? "2 адаптивных модуля по 27 вопросов, 32 минуты на модуль." :
     section === "reading" ? "3 текста, 40 вопросов, 60 минут." :
@@ -452,10 +466,11 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; canHard: boole
         <div className="card space-y-5">
           <div>
             <div className="eyebrow">{mode === "hard" ? "ХАРД-РЕЖИМ" : "ЛЁГКИЙ РЕЖИМ"}</div>
-            <h1 className="mt-2 text-[32px] font-extrabold tracking-tight">{SECTION_TITLE[section]}</h1>
+            <h1 className="mt-2 text-[32px] font-extrabold tracking-tight">{SECTION_TITLE[section]}{isPartial(scope) ? ` · ${scopeLabel(scope)}` : ""}</h1>
             <p className="mt-2 text-body">{spec}</p>
+            {isPartial(scope) && <p className="mt-2 text-sm text-muted">Это часть мока: в результате — уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир, а не балл экзамена; в профиль и графики не идёт.</p>}
           </div>
-          {props.exam === "sat" && (
+          {props.exam === "sat" && scope.kind === "full" && (
             <p className="text-sm text-body">
               Второй модуль собирается по результату первого: лёгкая или сложная ветка. Внутри модуля можно возвращаться к вопросам и ставить флажок, к прошлому модулю — нельзя.
             </p>

@@ -36,6 +36,11 @@ export interface MockHistoryItem {
   scoreHigh?: number;
   band?: number;
   weakDomains?: string[];
+  /** Часть мока (один модуль, тема, пассаж, задание): подпись; балла секции и band нет. */
+  part?: string;
+  /** Часть мока: верно из всего и уровень 1–9 по части. */
+  raw?: { correct: number; total: number };
+  level?: number;
 }
 
 export interface EventRegistration {
