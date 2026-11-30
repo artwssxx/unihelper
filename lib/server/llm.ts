@@ -366,14 +366,15 @@ export const sttAvailable = () => Boolean(process.env.GROQ_API_KEY || process.en
 // Подсказка для Whisper: с ней он не вычищает «um», «uh» и повторы — они важны для оценки беглости.
 const STT_PROMPT = "Umm, let me think... uh, well, I, I mean, like, it's, hmm, it's quite interesting.";
 
-async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: string }): Promise<Transcript> {
+async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false): Promise<Transcript> {
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(audio.bytes)], { type: audio.mime }), audio.name);
   form.append("model", process.env.GROQ_STT_MODEL || "whisper-large-v3-turbo");
   form.append("response_format", "verbose_json");
   form.append("language", "en");
   form.append("temperature", "0");
-  form.append("prompt", STT_PROMPT);
+  // Строгий режим (чтение вслух): без подсказки, чтобы модель меньше «додумывала» правильные слова.
+  if (!strict) form.append("prompt", STT_PROMPT);
   const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
     method: "POST", headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` }, body: form, signal: AbortSignal.timeout(30_000),
   });
@@ -387,7 +388,9 @@ async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: strin
   return { text: (j.text ?? "").trim(), durationSec: j.duration ?? null, confidence: confidence === null ? null : Math.round(confidence * 100) / 100, longPauses, provider: "groq" };
 }
 
-async function geminiStt(audio: { bytes: Uint8Array; mime: string }): Promise<Transcript> {
+const STT_STRICT = "Transcribe exactly what the speaker says, word by word, as it sounds. The speaker is a language learner reading a text: if a word is mispronounced so that it sounds like a different word or a non-word (for example 'tree' instead of 'three', 'wery' instead of 'very'), write what you actually hear. Never correct the speaker and never complete the text from memory. Output only the transcript.";
+
+async function geminiStt(audio: { bytes: Uint8Array; mime: string }, strict = false): Promise<Transcript> {
   // OpenAI-совместимый endpoint Gemini (как у остальных вызовов): аудио — частью сообщения (input_audio).
   const models = list(process.env.GEMINI_STT_MODELS, ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]);
   const format = audio.mime.includes("wav") ? "wav" : audio.mime.includes("mpeg") ? "mp3" : audio.mime.split("/")[1];
@@ -399,7 +402,7 @@ async function geminiStt(audio: { bytes: Uint8Array; mime: string }): Promise<Tr
       body: JSON.stringify({
         model, temperature: 0,
         messages: [{ role: "user", content: [
-          { type: "text", text: "Transcribe this English speech verbatim. Keep filler words (um, uh, er), repetitions and self-corrections exactly as spoken. Do not correct grammar or add words. Output only the transcript. If there is no speech, output nothing." },
+          { type: "text", text: strict ? STT_STRICT : "Transcribe this English speech verbatim. Keep filler words (um, uh, er), repetitions and self-corrections exactly as spoken. Do not correct grammar or add words. Output only the transcript. If there is no speech, output nothing." },
           { type: "input_audio", input_audio: { data: Buffer.from(audio.bytes).toString("base64"), format } },
         ] }],
       }),
@@ -416,22 +419,53 @@ async function geminiStt(audio: { bytes: Uint8Array; mime: string }): Promise<Tr
   throw new Error(last || "gemini stt failed");
 }
 
-/** Распознать речь: сначала Groq Whisper, при ошибке — Gemini. */
-export async function transcribe(audio: { bytes: Uint8Array; mime: string; name: string }): Promise<Transcript> {
+/** Распознать речь: сначала Groq Whisper, при ошибке — Gemini. strict — для чтения вслух (без исправлений). */
+export async function transcribe(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false): Promise<Transcript> {
   const errors: string[] = [];
   if (process.env.GROQ_API_KEY) {
     try {
-      return await groqWhisper(audio);
+      return await groqWhisper(audio, strict);
     } catch (e) {
       errors.push((e as Error).message);
     }
   }
   if (process.env.GEMINI_API_KEY) {
     try {
-      return await geminiStt(audio);
+      return await geminiStt(audio, strict);
     } catch (e) {
       errors.push((e as Error).message);
     }
   }
   throw new Error(errors.join("; ") || "no stt provider");
+}
+
+/** ИИ слушает запись (Gemini, аудио во входе) и отвечает JSON по схеме. null — нет ключа Gemini. */
+export async function listenJson<T>(o: { audio: { bytes: Uint8Array; mime: string }; system: string; user: string; schema: z.ZodType<T>; timeoutMs?: number }): Promise<T | null> {
+  if (!process.env.GEMINI_API_KEY) return null;
+  const models = list(process.env.GEMINI_AUDIO_MODELS, ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]);
+  const format = o.audio.mime.includes("wav") ? "wav" : o.audio.mime.includes("mpeg") ? "mp3" : o.audio.mime.split("/")[1];
+  const sys = `${o.system}\n\nОтвечай ТОЛЬКО валидным JSON без пояснений и без markdown, строго по этой JSON Schema:\n${JSON.stringify(z.toJSONSchema(o.schema))}`;
+  let last = "";
+  for (const model of models) {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GEMINI_API_KEY}` },
+      body: JSON.stringify({
+        model, temperature: 0, response_format: { type: "json_object" },
+        messages: [{ role: "system", content: sys }, { role: "user", content: [{ type: "text", text: o.user }, { type: "input_audio", input_audio: { data: Buffer.from(o.audio.bytes).toString("base64"), format } }] }],
+      }),
+      signal: AbortSignal.timeout(o.timeoutMs ?? 45_000),
+    }).catch((e) => ({ ok: false, status: 0, statusText: (e as Error).message }) as Response);
+    if (!res.ok) {
+      last = `listen ${model} ${res.status}`;
+      if (res.status === 429) await new Promise((r) => setTimeout(r, 1500));
+      continue;
+    }
+    const j = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = (j.choices?.[0]?.message?.content ?? "").replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
+    const parsed = o.schema.safeParse(JSON.parse(text));
+    if (parsed.success) return parsed.data;
+    last = `listen ${model}: схема не совпала`;
+  }
+  throw new Error(last || "listen failed");
 }

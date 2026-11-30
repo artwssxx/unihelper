@@ -8,14 +8,14 @@ import { track } from "@/lib/analytics";
 import { toWav16k } from "@/lib/audio";
 import { apiFetch } from "@/lib/auth";
 import { update, useStore } from "@/lib/clientStore";
-import { ANSWER_SEC, buildSpeakingTest, PREP_SEC, type SpeakingQuestion, type SpeakingTest } from "@/lib/mocks/bank/ieltsSpeaking";
+import { ANSWER_SEC, buildSpeakingTest, pickReadAloud, PREP_SEC, READ_ALOUD_SEC, type ReadAloud, type SpeakingQuestion, type SpeakingTest } from "@/lib/mocks/bank/ieltsSpeaking";
 import type { SpeakingAnswer, SpeakingResult } from "@/lib/speaking";
 
 // Мок IELTS Speaking голосом: вопросы читает «экзаменатор» (синтез речи браузера), ответ записывается,
 // переводится в текст на сервере (аудио не хранится) и оценивается по 4 критериям. Без микрофона — ответы текстом.
 
 type Ans = { status: "processing" | "done" | "error"; transcript: string; durationSec: number; confidence: number | null; longPauses: number | null; typed: boolean };
-type Phase = "intro" | "run" | "review" | "result";
+type Phase = "intro" | "run" | "read" | "review" | "result";
 
 const fmtSec = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -36,6 +36,10 @@ export default function SpeakingMock() {
   const [result, setResult] = useState<SpeakingResult | null>(null);
   const [busy, setBusy] = useState(false);
   const streamRef = useRef<MediaStream | null>(null);
+  // Запись Part 2 держим только в памяти браузера: ИИ прослушает её для оценки произношения.
+  const part2Wav = useRef<Blob | null>(null);
+  const [reading, setReading] = useState<ReadAloud | null>(null);
+  const [readAns, setReadAns] = useState<{ status: "processing" | "done" | "error" | "skipped"; transcript: string; flagged?: { word: string; heard?: string | null; note?: string | null }[] } | null>(null);
 
   const steps: SpeakingQuestion[] = useMemo(() => (test ? [...test.part1, test.part2, ...test.part3] : []), [test]);
 
@@ -56,6 +60,9 @@ export default function SpeakingMock() {
     }
     setTypedMode(typed);
     setTest(buildSpeakingTest(Math.random, new Set(store?.seenQuestions ?? [])));
+    setReading(typed ? null : pickReadAloud(Math.random));
+    setReadAns(null);
+    part2Wav.current = null;
     setStep(0);
     setAnswers({});
     setPhase("run");
@@ -66,6 +73,7 @@ export default function SpeakingMock() {
     setAnswers((a) => ({ ...a, [q.id]: { status: "processing", transcript: "", durationSec: 0, confidence: null, longPauses: null, typed: false } }));
     try {
       const { wav, durationSec } = await toWav16k(blob);
+      if (q.part === 2 && wav.size <= 4_000_000) part2Wav.current = wav;
       const form = new FormData();
       form.append("qid", q.id);
       form.append("audio", wav, "answer.wav");
@@ -80,7 +88,25 @@ export default function SpeakingMock() {
 
   function next() {
     if (step + 1 < steps.length) setStep(step + 1);
-    else setPhase("review");
+    else setPhase(typedMode || !reading ? "review" : "read");
+  }
+
+  async function uploadReading(blob: Blob) {
+    if (!reading) return;
+    setReadAns({ status: "processing", transcript: "" });
+    setPhase("review");
+    try {
+      const { wav } = await toWav16k(blob);
+      const form = new FormData();
+      form.append("qid", reading.id);
+      form.append("audio", wav, "reading.wav");
+      const res = await apiFetch("/api/mocks/speaking/transcribe", { method: "POST", body: form });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? "stt");
+      setReadAns({ status: "done", transcript: j.text ?? "", flagged: j.flagged ?? [] });
+    } catch {
+      setReadAns({ status: "error", transcript: "" });
+    }
   }
 
   async function evaluate() {
@@ -90,7 +116,10 @@ export default function SpeakingMock() {
       const a = answers[q.id];
       return { qid: q.id, part: q.part, transcript: a?.transcript ?? "", durationSec: a?.durationSec ?? 0, typed: a?.typed ?? typedMode, confidence: a?.confidence ?? null, longPauses: a?.longPauses ?? null };
     });
-    const res = await apiFetch("/api/mocks/speaking/evaluate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ answers: list }) }).catch(() => null);
+    const form = new FormData();
+    form.append("data", JSON.stringify({ answers: list, read: reading && readAns?.status === "done" ? { qid: reading.id, transcript: readAns.transcript, flagged: readAns.flagged ?? [] } : null }));
+    if (part2Wav.current && !typedMode) form.append("audio", part2Wav.current, "part2.wav");
+    const res = await apiFetch("/api/mocks/speaking/evaluate", { method: "POST", body: form }).catch(() => null);
     const j = await res?.json().catch(() => null);
     setBusy(false);
     if (!j?.result) return;
@@ -107,11 +136,12 @@ export default function SpeakingMock() {
     }));
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
+    part2Wav.current = null;
   }
 
   if (!store) return null;
   const q = steps[step];
-  const pending = steps.filter((x) => answers[x.id]?.status === "processing").length;
+  const pending = steps.filter((x) => answers[x.id]?.status === "processing").length + (readAns?.status === "processing" ? 1 : 0);
   const failed = steps.filter((x) => answers[x.id]?.status === "error");
 
   return (
@@ -130,8 +160,8 @@ export default function SpeakingMock() {
           </section>
           <section className="card space-y-3 text-sm text-body">
             <p className="flex gap-2"><I.Mic size={18} className="mt-0.5 flex-none text-primary" /> Нужен микрофон и тихое место. Говори как с экзаменатором: развёрнуто, с примерами.</p>
-            <p className="flex gap-2"><I.Lock size={18} className="mt-0.5 flex-none text-primary" /> Запись уходит только на распознавание речи и нигде не сохраняется. В истории остаются только баллы.</p>
-            <p className="flex gap-2"><I.Chart size={18} className="mt-0.5 flex-none text-primary" /> Оценка по 4 критериям IELTS — примерная: произношение оценивается по распознанному тексту, а не по звуку напрямую.</p>
+            <p className="flex gap-2"><I.Lock size={18} className="mt-0.5 flex-none text-primary" /> Запись уходит только на распознавание речи и оценку произношения и нигде не сохраняется. В истории остаются только баллы.</p>
+            <p className="flex gap-2"><I.Chart size={18} className="mt-0.5 flex-none text-primary" /> Оценка по 4 критериям IELTS — примерная. Произношение ИИ оценивает по звуку твоего ответа в Part 2, а в конце — 30 секунд чтения вслух: так видно, какие слова звучат непонятно.</p>
             <label className="flex items-center gap-3 font-semibold text-ink">
               <input type="checkbox" className="h-5 w-5 accent-[var(--pri)]" checked={voiceOn} onChange={(e) => setVoiceOn(e.target.checked)} />
               Экзаменатор читает вопросы вслух
@@ -160,6 +190,10 @@ export default function SpeakingMock() {
         />
       )}
 
+      {phase === "read" && reading && (
+        <ReadStep r={reading} stream={streamRef.current} onDone={uploadReading} onSkip={() => { setReadAns({ status: "skipped", transcript: "" }); setPhase("review"); }} />
+      )}
+
       {phase === "review" && (
         <>
           <section>
@@ -181,6 +215,14 @@ export default function SpeakingMock() {
                 </li>
               );
             })}
+            {reading && readAns && readAns.status !== "skipped" && (
+              <li className="card space-y-1 py-4">
+                <div className="text-xs font-extrabold tracking-[0.12em] text-muted">ЧТЕНИЕ ВСЛУХ</div>
+                {readAns.status === "processing" ? <p className="animate-pulse text-sm text-muted">Распознаём…</p>
+                  : readAns.status === "error" ? <p className="text-sm text-muted">Не удалось распознать — произношение оценим по записи Part 2.</p>
+                  : <p className="text-sm text-body" translate="no">{readAns.transcript || "(тишина)"}</p>}
+              </li>
+            )}
           </ol>
           {failed.length > 0 && <p className="text-sm text-body">Не все ответы удалось распознать — впиши их текстом или оцени остальные.</p>}
           <button type="button" className="btn-primary" disabled={busy || pending > 0} onClick={evaluate}>{busy ? "Оцениваем…" : "Получить оценку"}</button>
@@ -400,6 +442,56 @@ function SpeakingHistory() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Чтение вслух: известный текст с трудными звуками — по распознанному видно, какие слова звучат непонятно. */
+function ReadStep({ r, stream, onDone, onSkip }: { r: ReadAloud; stream: MediaStream | null; onDone: (b: Blob) => void; onSkip: () => void }) {
+  const [rec, setRec] = useState<MediaRecorder | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const chunks = useRef<Blob[]>([]);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  });
+  useEffect(() => {
+    if (!rec) return;
+    const t0 = Date.now();
+    const id = setInterval(() => {
+      const s = (Date.now() - t0) / 1000;
+      setElapsed(s);
+      if (s >= READ_ALOUD_SEC && rec.state !== "inactive") rec.stop();
+    }, 250);
+    return () => clearInterval(id);
+  }, [rec]);
+  function start() {
+    if (!stream) return onSkip();
+    const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+    const m = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    chunks.current = [];
+    m.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
+    m.onstop = () => done.current(new Blob(chunks.current, { type: m.mimeType || "audio/webm" }));
+    m.start(1000);
+    setRec(m);
+  }
+  return (
+    <section className="card space-y-4">
+      <div className="text-xs font-extrabold tracking-[0.12em] text-muted">ПРОИЗНОШЕНИЕ · ЧТЕНИЕ ВСЛУХ</div>
+      <p className="text-body">Прочитай текст вслух в обычном темпе. Мы сравним распознанное с оригиналом и покажем слова, которые звучат непонятно. Это не часть IELTS — так оценка произношения точнее.</p>
+      <p className="rounded-2xl border border-line bg-line-3 p-4 text-lg font-semibold leading-relaxed" translate="no">{r.text}</p>
+      {rec ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-red text-white" aria-hidden><I.Mic size={20} /></span>
+          <b className="tabular-nums" role="timer">Запись {fmtSec(elapsed)} из {fmtSec(READ_ALOUD_SEC)}</b>
+          <button type="button" className="btn-primary" onClick={() => rec.state !== "inactive" && rec.stop()}>Закончить чтение</button>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-primary" onClick={start}><I.Mic size={18} /> Начать чтение</button>
+          <button type="button" className="btn-secondary" onClick={onSkip}>Пропустить</button>
+        </div>
+      )}
     </section>
   );
 }

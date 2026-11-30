@@ -124,3 +124,20 @@ export function buildSpeakingTest(rand: () => number, seen: Set<string> = new Se
   const part3 = [1, 2, 3, 4].map((n) => speakingQuestion(`sp3-${card}-${n}`)!);
   return { part1, part2: speakingQuestion(`sp2-${card}`)!, part3 };
 }
+
+// ── Чтение вслух (проверка произношения, не часть IELTS) ──
+// Короткие тексты с трудными звуками для говорящих на узбекском и русском: th, w/v, окончания -ed,
+// ударение в длинных словах. Распознанное сравнивается с текстом — так видно, какие слова не поняты.
+
+export interface ReadAloud { id: string; text: string }
+const READ: string[] = [
+  "Three thin brothers thought about the weather while they walked to the village. Very soon the wind became stronger, so they visited a warm cafe and ordered vegetable soup. Although it was crowded, they decided to stay there until the evening.",
+  "Our photographer developed a comfortable method for taking photographs of wild animals. She waited quietly behind the trees, watched every movement and never worried about the rain. Her photography won three international awards last year.",
+  "I usually travel with my family in the summer. Last July we walked through the old city, which was full of interesting buildings, and we tried a delicious local dish. The weather was hot, but the views were worth the journey.",
+];
+export const READ_ALOUD_SEC = 45;
+export const readAloud = (id: string): ReadAloud | null => {
+  const m = id.match(/^spr-(\d)$/);
+  return m && READ[+m[1] - 1] ? { id, text: READ[+m[1] - 1] } : null;
+};
+export const pickReadAloud = (rand: () => number): ReadAloud => readAloud(`spr-${1 + Math.floor(rand() * READ.length)}`)!;

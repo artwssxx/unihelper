@@ -4,6 +4,7 @@
 // Это примерная оценка, не официальный балл.
 
 import type { SpeakingPart } from "./mocks/bank/ieltsSpeaking";
+import { pronunciationBand, type ReadCheck } from "./pronunciation";
 
 export type CriterionKey = "fc" | "lr" | "gra" | "p";
 export const CRITERIA: [CriterionKey, string][] = [
@@ -41,6 +42,13 @@ export interface SpeakingMetrics {
 }
 
 export interface CriterionResult { key: CriterionKey; name: string; band: number | null; comment: string; quotes: string[] }
+/** Произношение по звуку (ИИ слушал запись) и по чтению вслух. */
+export interface PronInput {
+  audio: { band: number; comment: string; issues: { word: string; note: string }[]; features: { sounds: number; stress: number; intonation: number; connected: number } | null; tips: string[] } | null;
+  read: ReadCheck | null;
+}
+export interface PronDetail extends PronInput { basis: "audio+read" | "audio" | "read" }
+
 export interface SpeakingResult {
   overall: number;
   low: number;
@@ -51,6 +59,8 @@ export interface SpeakingResult {
   tips: string[];
   source: "ai" | "rules";
   notes: string[];
+  /** Подробности произношения, если оно оценено по звуку или чтению вслух. */
+  pronunciation?: PronDetail;
 }
 
 const WORD = /[a-z]+(?:'[a-z]+)?/gi;
@@ -151,7 +161,7 @@ export interface AiSpeaking {
 }
 
 /** Итог: оценки ИИ (если есть) с проверкой цитат и потолками, иначе — правила; band считает код. */
-export function speakingResult(answers: SpeakingAnswer[], ai: AiSpeaking | null): SpeakingResult {
+export function speakingResult(answers: SpeakingAnswer[], ai: AiSpeaking | null, pron: PronInput | null = null): SpeakingResult {
   const m = speakingMetrics(answers);
   const rules = ruleBands(m);
   const lim = caps(m);
@@ -167,13 +177,35 @@ export function speakingResult(answers: SpeakingAnswer[], ai: AiSpeaking | null)
       quotes: (fromAi?.quotes ?? []).filter((q) => quoteFound(q, texts)).slice(0, 3),
     };
   });
+  // Произношение по звуку и чтению вслух точнее оценки по тексту — заменяет её.
+  let pronunciation: PronDetail | undefined;
+  const pc = criteria.find((c) => c.key === "p")!;
+  // Чтение почти не совпало с текстом (прочитан другой текст или запись не вышла) — не учитываем его.
+  const readOff = Boolean(pron?.read && pron.read.wer > 0.6);
+  if (pron && readOff) pron = { ...pron, read: null };
+  if (pron && pc.band !== null && (pron.audio || pron.read)) {
+    const fc = criteria.find((c) => c.key === "fc")!.band;
+    const band = pronunciationBand({ audioBand: pron.audio?.band ?? null, read: pron.read, fcBand: fc });
+    if (band !== null) {
+      pc.band = lim.p !== undefined ? Math.min(band, lim.p) : band;
+      const read = pron.read ? `Чтение вслух: понято ${pron.read.correct} из ${pron.read.total} слов.` : "";
+      pc.comment = [pron.audio?.comment, read].filter(Boolean).join(" ");
+      pc.quotes = [];
+      pronunciation = { ...pron, basis: pron.audio && pron.read ? "audio+read" : pron.audio ? "audio" : "read" };
+    }
+  }
+  if (readOff) notes.push("Чтение вслух не учтено: распознанное почти не совпало с текстом — возможно, запись не получилась.");
   if (m.typed) notes.push("Часть ответов напечатана: темп и произношение по ним не оценивались.");
   if (m.words < 150) notes.push("Ответов мало для надёжной оценки — на экзамене говорят 11–14 минут.");
-  notes.push("Произношение оценено по распознанному тексту, а не по звуку напрямую — это самая приблизительная часть.");
+  if (pronunciation?.basis === "audio+read") notes.push("Произношение: ИИ прослушал запись Part 2, а разборчивость проверена чтением вслух.");
+  else if (pronunciation?.basis === "audio") notes.push("Произношение: ИИ прослушал запись Part 2. Чтение вслух сделает оценку точнее.");
+  else if (pronunciation?.basis === "read") notes.push("Произношение оценено по чтению вслух: какая доля слов распознана верно.");
+  else if (pc.band !== null) notes.push("Произношение оценено по распознанному тексту, а не по звуку напрямую — это самая приблизительная часть.");
   const bands = criteria.map((c) => c.band).filter((b): b is number => b !== null);
   const overall = overallBand(bands);
   return {
     overall, low: Math.max(0, overall - 0.5), high: Math.min(9, overall + 0.5), criteria, metrics: m,
     strengths: (ai?.strengths ?? []).slice(0, 3), tips: (ai?.tips ?? []).slice(0, 4), source: ai ? "ai" : "rules", notes,
+    ...(pronunciation ? { pronunciation } : {}),
   };
 }

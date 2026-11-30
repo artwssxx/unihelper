@@ -68,3 +68,29 @@ describe("метрики и оценка Speaking", () => {
     expect(r.overall).toBeLessThanOrEqual(7.5);
   });
 });
+
+describe("произношение по звуку и чтению вслух", () => {
+  const answers = [ans(1, LONG, 30), ans(2, `${LONG} ${LONG}`, 75), ans(3, LONG, 32)];
+  it("звук + чтение заменяют оценку по тексту; итог пересчитан", () => {
+    const read = { total: 40, correct: 31, wer: 0.23, mismatches: [{ expected: "three", heard: "tree", sound: "th" as const }], extra: 0 };
+    const r = speakingResult(answers, null, { audio: { band: 7, comment: "Clear overall.", issues: [{ word: "three", note: "th → t" }], features: null, tips: [] }, read });
+    const p = r.criteria.find((c) => c.key === "p")!;
+    expect(p.band).toBe(5.5); // звук 7, но чтение понято на 77% → потолок 5.5
+    expect(p.comment).toContain("понято 31 из 40");
+    expect(r.pronunciation?.basis).toBe("audio+read");
+    expect(r.notes.join(" ")).toContain("прослушал запись");
+  });
+  it("напечатанные ответы: произношение всё равно не оценивается", () => {
+    const r = speakingResult([ans(2, LONG, 0, true)], null, { audio: null, read: { total: 40, correct: 40, wer: 0, mismatches: [], extra: 0 } });
+    expect(r.criteria.find((c) => c.key === "p")!.band).toBeNull();
+    expect(r.pronunciation).toBeUndefined();
+  });
+  it("чтение почти не совпало с текстом — не учитывается", () => {
+    const read = { total: 35, correct: 2, wer: 0.94, mismatches: [{ expected: "our", heard: "the", sound: "other" as const }], extra: 3 };
+    const r = speakingResult(answers, null, { audio: { band: 6.5, comment: "Clear.", issues: [], features: null, tips: [] }, read });
+    expect(r.pronunciation?.read).toBeNull();
+    expect(r.pronunciation?.basis).toBe("audio");
+    expect(r.criteria.find((c) => c.key === "p")!.band).toBe(6.5);
+    expect(r.notes.join(" ")).toContain("не учтено");
+  });
+});

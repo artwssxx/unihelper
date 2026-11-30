@@ -1,7 +1,8 @@
 "use client";
 
-import { Check, Spark, Warn } from "@/components/icons";
-import type { SpeakingResult } from "@/lib/speaking";
+import { Check, Mic, Spark, Warn } from "@/components/icons";
+import { SOUND_LABEL, soundSummary } from "@/lib/pronunciation";
+import type { PronDetail, SpeakingResult } from "@/lib/speaking";
 
 const fmt = (b: number) => (Number.isInteger(b) ? String(b) : b.toFixed(1)).replace(".", ",");
 const dec = (x: number) => String(x).replace(".", ",");
@@ -42,6 +43,8 @@ export default function SpeakingResultView({ r }: { r: SpeakingResult }) {
           </div>
         ))}
       </section>
+
+      {r.pronunciation && <PronunciationBlock p={r.pronunciation} />}
 
       <section className="card">
         <h3 className="m-0 text-lg font-extrabold">Что посчитал код</h3>
@@ -88,5 +91,55 @@ function Metric({ label, value, hint }: { label: string; value: string; hint?: s
       <dd className="mt-0.5 font-extrabold tabular-nums">{value}</dd>
       {hint && <dd className="text-[11px] text-muted">{hint}</dd>}
     </div>
+  );
+}
+
+const FEATURES: [keyof NonNullable<NonNullable<PronDetail["audio"]>["features"]>, string][] = [
+  ["sounds", "Отдельные звуки"], ["stress", "Ударение"], ["intonation", "Интонация и ритм"], ["connected", "Слитность речи"],
+];
+
+/** Произношение подробно: что услышал ИИ в записи Part 2 и какие слова при чтении вслух распознались неверно. */
+function PronunciationBlock({ p }: { p: PronDetail }) {
+  const groups = p.read ? soundSummary(p.read.mismatches) : [];
+  return (
+    <section className="card space-y-4">
+      <h3 className="m-0 flex items-center gap-2 text-lg font-extrabold"><Mic size={18} className="text-primary" /> Произношение подробно</h3>
+      {p.audio?.features && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {FEATURES.map(([k, label]) => (
+            <div key={k}>
+              <div className="flex justify-between text-sm"><span>{label}</span><b className="tabular-nums">{fmt(p.audio!.features![k])}</b></div>
+              <div className="mt-1 h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${(p.audio!.features![k] / 9) * 100}%` }} /></div>
+            </div>
+          ))}
+        </div>
+      )}
+      {p.audio?.issues.length ? (
+        <div>
+          <div className="text-sm font-bold">Что было трудно понять в записи</div>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {p.audio.issues.map((x) => <li key={x.word} className="rounded-lg bg-line-3 px-3 py-1.5"><b translate="no">{x.word}</b> — <span translate="no">{x.note}</span></li>)}
+          </ul>
+        </div>
+      ) : null}
+      {p.read && (
+        <div>
+          <div className="text-sm font-bold">Чтение вслух: понято {p.read.correct} из {p.read.total} слов</div>
+          <div className="mt-1 h-[6px] rounded-full bg-line-2" aria-hidden><div className={`h-[6px] rounded-full ${p.read.wer <= 0.1 ? "bg-green" : p.read.wer <= 0.25 ? "bg-primary" : "bg-orange"}`} style={{ width: `${(p.read.correct / Math.max(1, p.read.total)) * 100}%` }} /></div>
+          {groups.length ? (
+            <ul className="mt-3 space-y-2 text-sm">
+              {groups.map((g) => (
+                <li key={g.sound}>
+                  <b>{SOUND_LABEL[g.sound]}:</b>{" "}
+                  <span translate="no">{p.read!.mismatches.filter((m) => m.sound === g.sound).slice(0, 5).map((m) => `${m.heard ? `${m.expected} → ${m.heard}` : m.note ? m.expected : `${m.expected} (пропущено)`}${m.note ? ` (${m.note})` : ""}`).join(", ")}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-2 text-sm text-green">Все слова распознаны верно.</p>}
+          <p className="mt-2 text-xs text-muted">«→» — как слово прозвучало. Ошибки нашли распознавание речи и ИИ, который слушал чтение с текстом перед глазами.</p>
+        </div>
+      )}
+      {p.audio?.tips.length ? <ul className="list-disc space-y-1 pl-5 text-sm text-body" translate="no">{p.audio.tips.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+    </section>
   );
 }
