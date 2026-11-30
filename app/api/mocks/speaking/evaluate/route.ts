@@ -20,7 +20,7 @@ const answer = z.object({
 });
 const body = z.object({ answers: z.array(answer).min(1).max(16), read: z.object({
   qid: z.string().max(20), transcript: z.string().max(2000),
-  flagged: z.array(z.object({ word: z.string().max(40), heard: z.string().max(40).nullish(), note: z.string().max(200).nullish() })).max(20).nullish(),
+  flagged: z.array(z.object({ word: z.string().max(40), heard: z.string().max(40).nullish(), note: z.string().max(200).nullish() })).max(30).nullish(),
 }).nullish() });
 const MAX_AUDIO = 4_000_000;
 

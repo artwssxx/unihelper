@@ -469,3 +469,13 @@ export async function listenJson<T>(o: { audio: { bytes: Uint8Array; mime: strin
   }
   throw new Error(last || "listen failed");
 }
+
+/** Для чтения вслух: все доступные распознаватели параллельно (строгий режим). У каждого свои «исправления» —
+ *  ошибки, услышанные хотя бы одним, объединяются в коде. Неудачные пропускаются. */
+export async function transcribeAll(audio: { bytes: Uint8Array; mime: string; name: string }): Promise<Transcript[]> {
+  const jobs: Promise<Transcript>[] = [];
+  if (process.env.GROQ_API_KEY) jobs.push(groqWhisper(audio, true));
+  if (process.env.GEMINI_API_KEY) jobs.push(geminiStt(audio, true));
+  const res = await Promise.allSettled(jobs);
+  return res.filter((r): r is PromiseFulfilledResult<Transcript> => r.status === "fulfilled").map((r) => r.value);
+}

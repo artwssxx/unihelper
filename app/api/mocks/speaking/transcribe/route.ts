@@ -3,7 +3,8 @@ import { readAloud, speakingQuestion } from "@/lib/mocks/bank/ieltsSpeaking";
 import { getUser } from "@/lib/server/auth";
 import { langOf } from "@/lib/server/replyLang";
 import { listenReading } from "@/lib/server/speakingAi";
-import { sttAvailable, transcribe } from "@/lib/server/llm";
+import { checkReading } from "@/lib/pronunciation";
+import { sttAvailable, transcribe, transcribeAll } from "@/lib/server/llm";
 import { takeQuota } from "@/lib/server/rateLimit";
 
 export const maxDuration = 60;
@@ -26,12 +27,21 @@ export async function POST(req: Request) {
   try {
     const audio = { bytes: new Uint8Array(await file.arrayBuffer()), mime, name: `answer.${mime.split("/")[1].replace("x-", "")}` };
     const ref = readAloud(qid);
-    // Чтение вслух: строгое распознавание и, параллельно, ИИ слушает чтение с текстом перед глазами.
-    const [t, flagged] = await Promise.all([
-      transcribe(audio, Boolean(ref)),
-      ref ? listenReading(audio, ref.text, langOf(req)).catch((e) => (console.error("[read]", (e as Error).message.slice(0, 160)), null)) : null,
+    if (!ref) {
+      const t = await transcribe(audio);
+      return NextResponse.json({ text: t.text.slice(0, 4000), durationSec: t.durationSec, confidence: t.confidence, longPauses: t.longPauses, provider: t.provider.split(":")[0] });
+    }
+    // Чтение вслух: все распознаватели в строгом режиме и, параллельно, ИИ слушает чтение с текстом перед глазами.
+    // Основной текст — первый распознаватель; ошибки, услышанные другими, добавляются как найденные слова.
+    const [all, listened] = await Promise.all([
+      transcribeAll(audio),
+      listenReading(audio, ref.text, langOf(req)).catch((e) => (console.error("[read]", (e as Error).message.slice(0, 160)), null)),
     ]);
-    return NextResponse.json({ text: t.text.slice(0, 4000), durationSec: t.durationSec, confidence: t.confidence, longPauses: t.longPauses, provider: t.provider.split(":")[0], ...(ref ? { flagged } : {}) });
+    if (!all.length) throw new Error("no transcript");
+    const [main, ...others] = all;
+    const fromOthers = others.flatMap((t) => checkReading(ref.text, t.text).mismatches.map((m) => ({ word: m.expected, heard: m.heard, note: null })));
+    const flagged = [...(listened ?? []), ...fromOthers].slice(0, 30);
+    return NextResponse.json({ text: main.text.slice(0, 4000), durationSec: main.durationSec, confidence: main.confidence, longPauses: main.longPauses, provider: all.map((t) => t.provider.split(":")[0]).join("+"), flagged });
   } catch (err) {
     console.error("[stt]", (err as Error).message.slice(0, 200));
     return NextResponse.json({ error: "stt_failed" }, { status: 502 });

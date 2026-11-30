@@ -8,7 +8,9 @@ export const SOUND_LABEL: Record<SoundKey, string> = {
   th: "Звук th (think, weather)", wv: "W и V (very, west)", ed: "Окончание -ed (walked, decided)", stress: "Ударение в длинных словах", other: "Другие слова",
 };
 
-const words = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+// Распознаватели пишут числа цифрами («3»): для сравнения с текстом приводим их к словам.
+const words = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).map((w) => (/^\d+$/.test(w) && +w <= 20 ? NUM[+w] : w));
 
 export interface Mismatch { expected: string; heard: string | null; sound: SoundKey; /** Что не так (от ИИ, который слушал чтение). */ note?: string }
 export interface ReadCheck { total: number; correct: number; wer: number; mismatches: Mismatch[]; extra: number }

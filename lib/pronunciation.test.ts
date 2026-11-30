@@ -8,6 +8,7 @@ describe("чтение вслух: разборчивость", () => {
   it("точное чтение — без ошибок, регистр и знаки не важны", () => {
     const r = checkReading(REF, "three thin brothers thought about the weather, while they walked to the village");
     expect(r).toMatchObject({ total: 13, correct: 13, wer: 0, mismatches: [] });
+    expect(checkReading(REF, "3 thin brothers thought about the weather while they walked to the village").wer).toBe(0);
   });
   it("замены, пропуски и лишние слова", () => {
     const r = checkReading(REF, "tree sin brothers sought about the wedder while they walk to the the village");
