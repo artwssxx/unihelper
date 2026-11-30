@@ -2,10 +2,12 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { stripThoughts, thoughtFilter } from "@/lib/thoughts";
 
 // Слой ИИ, не привязанный к провайдеру.
 //  - gemini (по умолчанию, бесплатный тариф Google AI Studio) — через OpenAI-совместимый endpoint;
 //  - groq, mistral, cerebras, openrouter — бесплатные тарифы с OpenAI-совместимым API (ключи GROQ_API_KEY и т. д.);
+//  - gemma — бесплатные Gemma 4 через тот же ключ Gemini (лимиты намного выше, чем у Flash; медленнее, рассуждения вырезаем);
 //  - compat — любой другой OpenAI-совместимый API (OPENAI_COMPAT_*);
 //  - anthropic — Claude API.
 // Основной: AI_PROVIDER, иначе первый, для которого задан ключ. Остальные с ключами — запасные по цепочке
@@ -41,7 +43,9 @@ const alive = (provider: string, models: string[]) => {
   return ok.length ? ok : models;
 };
 
-function compatProvider(cfg: { name: string; baseUrl: string; key: string; models: Record<Tier, string[]>; visionModels?: string[]; extraHeaders?: Record<string, string> }): LLM {
+function compatProvider(cfg: { name: string; baseUrl: string; key: string; models: Record<Tier, string[]>; visionModels?: string[]; extraHeaders?: Record<string, string>; thoughts?: boolean }): LLM {
+  // Модели, которые пишут рассуждения в ответ: им нужно больше токенов, а <thought>…</thought> вырезаем.
+  const budget = (n: number) => (cfg.thoughts ? n + 1500 : n);
   const headers = { authorization: `Bearer ${cfg.key}`, "content-type": "application/json", ...cfg.extraHeaders };
 
   // Бюджет каждого запроса: укладываемся в лимит функции Vercel (maxDuration = 60 с).
@@ -54,7 +58,8 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
         method: "POST",
         headers,
         body: JSON.stringify({ model, ...body }),
-        signal: AbortSignal.timeout(Math.max(3_000, Math.min(timeoutMs ?? (tier === "fast" ? 20_000 : 28_000), budgetLeft()))),
+        // Модели с рассуждениями отвечают дольше: им — больше времени (в пределах общего бюджета запроса).
+        signal: AbortSignal.timeout(Math.max(3_000, Math.min(timeoutMs ?? (cfg.thoughts ? 45_000 : tier === "fast" ? 20_000 : 28_000), budgetLeft()))),
       });
     } catch (e) {
       throw new RetryableError(`${model}: ${(e as Error).message}`);
@@ -84,10 +89,11 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
           const res = await call(model, {
             messages: [{ role: "system", content: sys }, { role: "user", content }],
             response_format: { type: "json_object" },
-            max_tokens: maxTokens,
+            max_tokens: budget(maxTokens),
           }, tier, deadline, timeoutMs);
           const data = await res.json();
-          const text: string = data.choices?.[0]?.message?.content ?? "";
+          const raw: string = data.choices?.[0]?.message?.content ?? "";
+          const text = cfg.thoughts ? stripThoughts(raw) : raw;
           const cleaned = text.replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
           const parsed = schema.safeParse(JSON.parse(cleaned));
           if (parsed.success) return parsed.data;
@@ -106,7 +112,7 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
       for (const model of alive(cfg.name, cfg.models[tier])) {
         let res: Response;
         try {
-          res = await call(model, { messages: [{ role: "system", content: system }, ...messages], stream: true, max_tokens: maxTokens }, tier, deadline);
+          res = await call(model, { messages: [{ role: "system", content: system }, ...messages], stream: true, max_tokens: budget(maxTokens) }, tier, deadline);
         } catch (e) {
           if (!(e instanceof RetryableError)) throw e;
           errors.push((e as Error).message);
@@ -118,6 +124,7 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
         let got = false;
         let streamErr = "";
         let head = "";
+        const filter = cfg.thoughts ? thoughtFilter() : null;
         read: for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
@@ -138,7 +145,8 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
               continue; // неполная строка — пропускаем
             }
             if (j.error) streamErr = (typeof j.error === "string" ? j.error : j.error.message ?? "error").slice(0, 160);
-            const delta = j.choices?.[0]?.delta?.content;
+            const raw = j.choices?.[0]?.delta?.content;
+            const delta = raw && filter ? filter.feed(raw) : raw;
             if (delta) {
               got = true;
               yield delta;
@@ -146,12 +154,18 @@ function compatProvider(cfg: { name: string; baseUrl: string; key: string; model
           }
         }
         reader.cancel().catch(() => {});
+        const tail = filter?.flush();
+        if (tail) {
+          got = true;
+          yield tail;
+        }
         if (got) return;
         // Не поток, а обычный JSON (провайдер проигнорировал stream) — берём текст из него.
         if (!head.includes("data:")) {
           try {
             const j = JSON.parse(head + buf);
-            const text = j.choices?.[0]?.message?.content;
+            const full = j.choices?.[0]?.message?.content;
+            const text = typeof full === "string" && cfg.thoughts ? stripThoughts(full) : full;
             if (typeof text === "string" && text.trim()) {
               yield text;
               return;
@@ -289,7 +303,7 @@ const PRESETS: Record<string, { env: string; baseUrl: string; fast: string[]; sm
 /** Какие провайдеры настроены (имена, без ключей) — для админки. */
 export function providerNames(): string[] {
   const out: string[] = [];
-  if (process.env.GEMINI_API_KEY) out.push("gemini");
+  if (process.env.GEMINI_API_KEY) out.push("gemini", "gemma");
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) out.push("anthropic");
   if (process.env.OPENAI_COMPAT_API_KEY && process.env.OPENAI_COMPAT_BASE_URL) out.push("compat");
   for (const [name, pre] of Object.entries(PRESETS)) if (process.env[pre.env]) out.push(name);
@@ -314,6 +328,19 @@ function makeProvider(name: string): LLM | null {
         fast: list(process.env.GEMINI_MODELS_FAST, ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"]),
         smart: list(process.env.GEMINI_MODELS_SMART, ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-flash-lite-latest"]),
       },
+    });
+  }
+  if (name === "gemma" && gemini) {
+    return compatProvider({
+      name: "gemma",
+      baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+      key: gemini,
+      models: {
+        fast: list(process.env.GEMMA_MODELS, ["gemma-4-26b-a4b-it", "gemma-4-31b-it"]),
+        smart: list(process.env.GEMMA_MODELS, ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]),
+      },
+      visionModels: [],
+      thoughts: true,
     });
   }
   const pre = PRESETS[name];
@@ -349,7 +376,7 @@ export function llm(): LLM | null {
   const order = ["gemini", "anthropic", "compat", "groq", "mistral", "cerebras", "github", "sambanova", "openrouter"];
   const primary = want ? makeProvider(want) : order.map(makeProvider).find(Boolean) ?? null;
   if (!primary) return (cached = null);
-  const fallbackOrder = list(process.env.AI_FALLBACKS, ["groq", "mistral", "cerebras", "github", "sambanova", "openrouter", "compat", "gemini", "anthropic"]);
+  const fallbackOrder = list(process.env.AI_FALLBACKS, ["groq", "gemma", "mistral", "cerebras", "github", "sambanova", "openrouter", "compat", "gemini", "anthropic"]);
   const fallbacks = fallbackOrder.filter((n) => n !== primary.name).map(makeProvider).filter((x): x is LLM => Boolean(x));
   cached = chain([primary, ...fallbacks]);
   return cached;
