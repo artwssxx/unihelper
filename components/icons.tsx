@@ -102,3 +102,25 @@ export const Book = ({ size = 18, className, color }: P) => (
 export const External = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
 );
+export const ChevronUp = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="m6 15 6-6 6 6" /></svg>
+);
+export const ChevronDown = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="m6 9 6 6 6-6" /></svg>
+);
+/** Колода карточек (флеш-карточки). */
+export const Cards = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="7" y="4" width="13" height="16" rx="2" /><path d="M4 7v11a2 2 0 0 0 2 2" /></svg>
+);
+/** Переворот карточки. */
+export const Flip = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 21v-5h5" /></svg>
+);
+/** Микрофон (IELTS Speaking). */
+export const Mic = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v3" /></svg>
+);
+/** Сертификат. */
+export const Award = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="9" r="6" /><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7" /></svg>
+);

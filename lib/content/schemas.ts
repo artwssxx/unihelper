@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MAJORS } from "@/lib/profileSchema";
+import { QUIZ_TYPES, quizProblems } from "@/lib/quiz";
 
 // Схемы контента, который редактируется в админке. Совпадают с типами в коде.
 
@@ -58,6 +59,28 @@ export const eventSchema = z.object({
   cover: z.string().url().max(500).optional(),
 });
 
+/** Вопрос урока одного из типов IHT LMS (см. lib/quiz.ts); содержательные ошибки ловит quizProblems. */
+export const quizQuestionSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]{1,40}$/),
+    type: z.enum(QUIZ_TYPES),
+    prompt: z.string().min(1).max(2000),
+    explanation: z.string().max(1500).optional(),
+    domain: z.string().max(80).optional(),
+    options: z.array(z.object({ id: z.string().max(20), text: z.string().min(1).max(300), correct: z.boolean().optional() })).max(10).optional(),
+    accepted: z.array(z.string().max(120)).max(20).optional(),
+    value: z.number().optional(),
+    tolerance: z.number().min(0).optional(),
+    pairs: z.array(z.object({ id: z.string().max(20), left: z.string().min(1).max(200), right: z.string().min(1).max(200) })).max(12).optional(),
+    table: z.object({ rows: z.array(z.string().max(120)).max(12), columns: z.array(z.string().max(60)).max(6), correct: z.array(z.array(z.boolean())) }).optional(),
+    blanks: z.array(z.object({ accepted: z.array(z.string().max(80)).min(1).max(10) })).max(10).optional(),
+    random: z.object({ variables: z.array(z.object({ name: z.string().regex(/^[a-z]$/), min: z.number(), max: z.number(), integer: z.boolean().optional() })).max(6), formula: z.string().max(200), tolerance: z.number().min(0).optional() }).optional(),
+    formula: z.object({ expression: z.string().max(200), variables: z.array(z.string().regex(/^[a-z]$/)).max(4).optional() }).optional(),
+  })
+  .superRefine((q, ctx) => {
+    for (const problem of quizProblems(q)) ctx.addIssue({ code: "custom", message: `вопрос ${q.id}: ${problem}` });
+  });
+
 export const lessonSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{2,40}$/),
   courseId: z.string().max(40),
@@ -66,6 +89,10 @@ export const lessonSchema = z.object({
   domains: z.array(z.string().max(80)).max(10),
   summary: z.array(z.string().max(500)).max(10),
   quiz: z.array(z.string().max(40)).max(10),
+  /** Вопросы разных типов прямо в уроке (сортировка, сопоставление, пропуски…). */
+  questions: z.array(quizQuestionSchema).max(15).optional(),
+  /** Флеш-карточки урока: термин — значение (учатся в разделе «Карточки» с расписанием FSRS). */
+  cards: z.array(z.object({ front: z.string().min(1).max(200), back: z.string().min(1).max(600) })).max(60).optional(),
   isPro: z.boolean(),
   videoId: z.string().max(80).nullable(),
 });

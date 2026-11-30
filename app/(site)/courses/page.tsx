@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   description: "Короткие уроки с конспектом и мини-тестом: SAT Math, Reading & Writing, IELTS Reading и эссе для грантов. Без регистрации.",
 };
 
+const quizCount = (l: { quiz: string[]; questions?: unknown[] }) => l.quiz.length + (l.questions?.length ?? 0);
+
 export default async function CoursesPage() {
   const lessons = (await getContent("lessons")) as Lesson[];
   const free = lessons.filter((l) => !l.isPro).length;
@@ -45,7 +47,7 @@ export default async function CoursesPage() {
                         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-line-3 text-sm font-extrabold tabular-nums">{i + 1}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-bold">{l.title}</span>
-                          <span className="text-xs text-muted">{l.minutes} мин · {l.quiz.length ? `${l.quiz.length} вопроса в тесте` : "конспект"}</span>
+                          <span className="text-xs text-muted">{l.minutes} мин · {quizCount(l) ? `вопросов в тесте: ${quizCount(l)}` : "конспект"}</span>
                         </span>
                         {l.isPro ? <span className="pill bg-line-3 text-muted">Pro</span> : <span className="pill bg-green-soft text-green">бесплатно</span>}
                       </Link>

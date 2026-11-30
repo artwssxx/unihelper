@@ -6,6 +6,8 @@ import { useState } from "react";
 import * as I from "@/components/icons";
 import { useStore } from "@/lib/clientStore";
 import { COURSES } from "@/lib/content/lessons";
+import { certificateEnabled, lessonPassed } from "@/lib/certificates";
+import CourseCertificate from "@/components/lessons/CourseCertificate";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 
 export default function LessonsPage() {
@@ -27,6 +29,16 @@ export default function LessonsPage() {
         </p>
       </section>
       <ReviewBanner />
+      <Link href="/flashcards" className="card flex items-center justify-between gap-3 p-4 hover:border-primary-mid">
+        <span className="flex items-center gap-3">
+          <I.Cards size={22} className="flex-none text-primary" />
+          <span>
+            <b className="block">Флеш-карточки</b>
+            <span className="text-sm text-muted">Слова IELTS и SAT, связки для эссе, формулы и свои колоды — с повторением по расписанию.</span>
+          </span>
+        </span>
+        <span className="btn-secondary flex-none px-4 py-2 text-sm">Открыть</span>
+      </Link>
 
       {recommended.length > 0 && (
         <section className="rounded-[26px] bg-inv p-6 text-white">
@@ -54,7 +66,7 @@ export default function LessonsPage() {
       <div className="space-y-6">
         {courses.map((c) => {
           const ls = LESSONS.filter((l) => l.courseId === c.id);
-          const done = ls.filter((l) => progress[l.id]?.watched && (progress[l.id]?.quizScore ?? 0) >= 0.6).length;
+          const done = ls.filter((l) => lessonPassed(l, progress)).length;
           return (
             <section key={c.id} className="card">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -67,7 +79,7 @@ export default function LessonsPage() {
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {ls.map((l) => {
                   const p = progress[l.id];
-                  const passed = p?.watched && (p.quizScore ?? 0) >= 0.6;
+                  const passed = lessonPassed(l, progress);
                   return (
                     <Link key={l.id} href={`/lessons/${l.id}`} className="lift flex items-center gap-4 rounded-2xl border border-line p-4">
                       <div className={`flex h-11 w-11 flex-none items-center justify-center rounded-xl ${passed ? "bg-green-soft text-green" : "bg-primary-soft text-primary"}`}>
@@ -84,6 +96,7 @@ export default function LessonsPage() {
                   );
                 })}
               </div>
+              {certificateEnabled(c) && <CourseCertificate courseId={c.id} done={done} total={ls.length} />}
             </section>
           );
         })}

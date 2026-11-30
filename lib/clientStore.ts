@@ -92,6 +92,10 @@ export interface Stored {
   /** Карточки повторения ошибок (FSRS) и общие длинные тексты к ним. */
   cards?: import("./reviewCards").ReviewCard[];
   cardTexts?: Record<string, string>;
+  /** Свои колоды флеш-карточек (встроенные — в коде), прогресс по карточкам (ключ «колода:карточка») и учёт дней. */
+  flashDecks?: import("./flashcards").Deck[];
+  flash?: Record<string, import("./flashcards").CardProgress>;
+  flashDays?: Record<string, import("./flashcards").FlashDay>;
   /** Последний разбор всей заявки (оценки разделов — код, сводка — ИИ). */
   appReview?: import("./appReview").AppReview;
   /** Активности и награды в формате Common App с оценкой A–E. */

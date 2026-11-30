@@ -71,7 +71,7 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
               </ol>
               {!lesson.videoId && <p className="text-xs text-muted">Видео к уроку снимается. Пока — конспект и тест.</p>}
             </section>
-            {lesson.quiz.length > 0 && (
+            {lesson.quiz.length + (lesson.questions?.length ?? 0) > 0 && (
               <section className="space-y-3" aria-labelledby="quiz">
                 <h2 id="quiz" className="text-xl font-extrabold">Проверь себя</h2>
                 <LessonQuiz lessonId={lesson.id} />

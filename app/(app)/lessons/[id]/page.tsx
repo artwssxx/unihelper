@@ -2,17 +2,15 @@
 
 import { addLessonMistakes } from "@/lib/reviewSync";
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { use } from "react";
 import * as I from "@/components/icons";
 import { update, useStore } from "@/lib/clientStore";
 import { COURSES } from "@/lib/content/lessons";
 import { useContent } from "@/lib/useContent";
-import { usePlan, apiFetch } from "@/lib/auth";
-import type { PublicQuestion } from "@/lib/mocks/types";
+import { usePlan } from "@/lib/auth";
 import { ProGate } from "@/components/ProLock";
-
-const L = "ABCDEFGH";
-type Res = { id: string; correct: boolean; answer: string; explanation: string };
+import LessonQuiz, { type QuizChecked } from "@/components/lessons/LessonQuiz";
+import { lessonPassed } from "@/lib/certificates";
 
 export default function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -20,15 +18,6 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   const { limits } = usePlan();
   const lesson = LESSONS.find((l) => l.id === id);
   const store = useStore();
-  const [qs, setQs] = useState<PublicQuestion[]>([]);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [results, setResults] = useState<{ results: Res[]; score: number } | null>(null);
-
-  useEffect(() => {
-    if (!lesson?.quiz.length) return;
-    fetch(`/api/lessons?id=${lesson.id}`).then((r) => r.json()).then((j) => setQs(j.questions ?? []));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lesson?.id]);
 
   if (!lesson) {
     return <div className="card">Урок не найден. <Link href="/lessons" className="font-bold text-primary">К урокам</Link></div>;
@@ -41,20 +30,18 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   const setProgress = (patch: { watched?: boolean; quizScore?: number }) =>
     update((s) => ({ lessons: { ...(s.lessons ?? {}), [lesson.id]: { watched: false, ...(s.lessons?.[lesson.id] ?? {}), ...patch } } }));
 
-  async function check() {
-    const res = await apiFetch("/api/lessons", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: lesson!.id, answers }) });
-    const j = await res.json();
-    setResults(j);
-    setProgress({ quizScore: j.score });
+  function onChecked(r: QuizChecked) {
+    setProgress({ quizScore: r.score });
     // Ошибки — в карточки повторения: вернутся по расписанию, пока не закрепятся.
-    const wrong = ((j.results ?? []) as Res[]).filter((r) => !r.correct);
-    addLessonMistakes(lesson!.courseId.startsWith("ielts") ? "ielts" : "sat", wrong.map((r) => {
-      const q = qs.find((x) => x.id === r.id);
-      return { id: r.id, domain: q?.domain ?? lesson!.domains[0] ?? "Другое", skill: q?.skill, stem: q?.stem ?? "", choices: q?.choices, answer: r.answer, explanation: r.explanation ?? "" };
-    }));
+    const exam = lesson!.courseId.startsWith("ielts") ? "ielts" : lesson!.courseId.startsWith("sat") ? "sat" : "other";
+    addLessonMistakes(exam, [
+      ...r.bank.filter((x) => !x.r.correct).map(({ q, r: res }) => ({ id: res.id, domain: q.domain ?? lesson!.domains[0] ?? "Другое", skill: q.skill, stem: q.stem, choices: q.choices, answer: res.answer, explanation: res.explanation ?? "" })),
+      ...r.typed.filter((g) => !g.correct).map((g) => ({ id: `${lesson!.id}:${g.id}`, domain: g.question.domain ?? lesson!.domains[0] ?? course.title, stem: g.question.prompt, answer: g.expected, explanation: g.explanation, quiz: g.question })),
+    ]);
   }
 
-  const passed = progress?.watched && (progress.quizScore ?? (lesson.quiz.length ? 0 : 1)) >= 0.6;
+  const hasQuiz = lesson.quiz.length + (lesson.questions?.length ?? 0) > 0;
+  const passed = lessonPassed(lesson, store?.lessons);
 
   return (
     <div className="mx-auto max-w-[880px] space-y-6">
@@ -100,44 +87,23 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
         </label>
       </section>
 
-      {qs.length > 0 && (
+      {lesson.cards?.length ? (
+        <Link href={`/flashcards/lesson-${lesson.id}`} className="card flex items-center justify-between gap-3 hover:border-primary">
+          <span className="flex items-center gap-3">
+            <I.Cards size={22} className="flex-none text-primary" />
+            <span>
+              <span className="block font-extrabold">Карточки урока: {lesson.cards.length}</span>
+              <span className="text-sm text-body">Термины урока — в карточках с повторением по расписанию.</span>
+            </span>
+          </span>
+          <span className="text-primary">→</span>
+        </Link>
+      ) : null}
+
+      {hasQuiz && (
         <section className="card space-y-5">
           <h2 className="m-0 text-xl font-extrabold">Мини-тест</h2>
-          {qs.map((q, n) => {
-            const r = results?.results.find((x) => x.id === q.id);
-            return (
-              <div key={q.id} className="space-y-3">
-                {q.passage && <p className="whitespace-pre-line text-[15px] leading-relaxed text-body">{q.passage}</p>}
-                <p className="whitespace-pre-line font-semibold">{n + 1}. {q.stem}</p>
-                {q.choices ? (
-                  <div className="grid gap-2">
-                    {q.choices.map((c, i) => (
-                      <button
-                        key={i}
-                        className="opt py-3 text-[15px]"
-                        data-on={answers[q.id] === L[i] && !r}
-                        data-state={r ? (L[i] === r.answer ? "correct" : answers[q.id] === L[i] ? "wrong" : undefined) : undefined}
-                        onClick={() => !results && setAnswers({ ...answers, [q.id]: L[i] })}
-                      >
-                        <b>{L[i]}</b>{c}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <input className="input max-w-xs" aria-label={`Ответ на вопрос ${n + 1}`} disabled={Boolean(results)} value={answers[q.id] ?? ""} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })} />
-                )}
-                {r && <p className={`rounded-xl px-4 py-3 text-sm ${r.correct ? "bg-green-soft" : "bg-red-soft"}`}><b>{r.correct ? "Верно. " : `Неверно, ответ: ${r.answer}. `}</b>{r.explanation}</p>}
-              </div>
-            );
-          })}
-          {!results ? (
-            <button className="btn-primary" onClick={check} disabled={Object.keys(answers).length < qs.length}>Проверить</button>
-          ) : (
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-lg font-extrabold">{Math.round(results.score * 100)}%</span>
-              <button className="btn-secondary" onClick={() => { setResults(null); setAnswers({}); }}>Пройти ещё раз</button>
-            </div>
-          )}
+          <LessonQuiz lessonId={lesson.id} framed={false} onChecked={onChecked} />
         </section>
       )}
       </>

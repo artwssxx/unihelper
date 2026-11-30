@@ -3,11 +3,12 @@
 // поэтому ответы не уходят на клиент раньше времени. Идея и алгоритм — из IHT LMS (с разрешения автора).
 
 import { AGAIN, GOOD, newItem, recallNow, review, type FsrsState } from "./fsrs";
+import type { QuizQuestion } from "./quiz";
 
 export interface ReviewCard extends FsrsState {
   id: string; // id вопроса
   source: "mock" | "lesson";
-  exam: "sat" | "ielts";
+  exam: "sat" | "ielts" | "other";
   domain: string;
   skill?: string;
   stem: string;
@@ -15,10 +16,12 @@ export interface ReviewCard extends FsrsState {
   choices?: string[];
   answer: string;
   explanation: string;
+  /** Вопрос урока другого типа (порядок, пары, пропуски…) целиком — проверяется как в уроке (lib/quiz.ts). */
+  quiz?: QuizQuestion;
   addedAt: string;
   updatedAt: string;
 }
-export interface CardSource { id: string; domain: string; skill?: string; stem: string; passage?: string; choices?: string[]; answer: string; explanation: string }
+export interface CardSource { id: string; domain: string; skill?: string; stem: string; passage?: string; choices?: string[]; answer: string; explanation: string; quiz?: QuizQuestion }
 
 export const MAX_CARDS = 150;
 export const SESSION_SIZE = 15;
@@ -44,7 +47,7 @@ export function addCards(
       passageRef = hash(q.passage);
       t[passageRef] = q.passage.slice(0, 8000);
     }
-    next.push({ ...newItem(now), id: q.id, ...meta, domain: q.domain || "Другое", skill: q.skill, stem: q.stem.slice(0, 2000), passageRef, choices: q.choices?.slice(0, 6), answer: q.answer, explanation: (q.explanation ?? "").slice(0, 1500), addedAt: now.toISOString(), updatedAt: now.toISOString() });
+    next.push({ ...newItem(now), id: q.id, ...meta, domain: q.domain || "Другое", skill: q.skill, stem: q.stem.slice(0, 2000), passageRef, choices: q.choices?.slice(0, 6), answer: q.answer, explanation: (q.explanation ?? "").slice(0, 1500), ...(q.quiz ? { quiz: q.quiz } : {}), addedAt: now.toISOString(), updatedAt: now.toISOString() });
     known.add(q.id);
     added++;
   }
@@ -53,6 +56,9 @@ export function addCards(
   const refs = new Set(kept.map((c) => c.passageRef).filter(Boolean) as string[]);
   return { cards: kept, texts: Object.fromEntries(Object.entries(t).filter(([k]) => refs.has(k))), added };
 }
+
+/** Подпись экзамена карточки. */
+export const examLabel = (e: ReviewCard["exam"]) => (e === "other" ? "Уроки" : e.toUpperCase());
 
 /** Карточки к повторению сейчас: сначала самые просроченные. */
 export const dueCards = (cards: ReviewCard[], now = new Date()) => cards.filter((c) => Date.parse(c.dueAt) <= now.getTime()).sort((a, b) => a.dueAt.localeCompare(b.dueAt));

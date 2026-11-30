@@ -18,6 +18,22 @@ const byKey = <T,>(a: T[] = [], b: T[] = [], key: (x: T) => string) => {
   return [...m.values()];
 };
 
+type FlashMap = NonNullable<Stored["flash"]>;
+type DaysMap = NonNullable<Stored["flashDays"]>;
+/** Прогресс карточки — с более поздним ответом. */
+function mergeFlash(a: FlashMap, b: FlashMap): FlashMap {
+  const out: FlashMap = { ...a };
+  for (const [k, v] of Object.entries(b)) if (!out[k] || (v.lastReviewAt ?? "") > (out[k].lastReviewAt ?? "")) out[k] = v;
+  return out;
+}
+/** Учёт дня — максимум с двух устройств (лимиты новых не превышаются). */
+function mergeDays(a: DaysMap, b: DaysMap): DaysMap {
+  const out: DaysMap = { ...a };
+  const max = (x: Record<string, number> = {}, y: Record<string, number> = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map((k) => [k, Math.max(x[k] ?? 0, y[k] ?? 0)]));
+  for (const [d, v] of Object.entries(b)) out[d] = out[d] ? { n: Math.max(out[d].n, v.n), newBy: max(out[d].newBy, v.newBy), revBy: max(out[d].revBy, v.revBy) } : v;
+  return Object.fromEntries(Object.keys(out).sort().slice(-120).map((k) => [k, out[k]]));
+}
+
 /**
  * preferLocal — в браузере есть изменения, которые ещё не дошли до аккаунта (сохранили и сразу обновили
  * страницу): тогда профиль, контакты и портфолио берём из браузера, иначе — из аккаунта.
@@ -48,6 +64,9 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     practice: remote.practice || l.practice
       ? { entries: newest(remote.practice?.entries, l.practice?.entries, (x) => x.day).sort((x, y) => x.day.localeCompare(y.day)).slice(-60), ideas: [...new Set([...(remote.practice?.ideas ?? []), ...(l.practice?.ideas ?? [])])].slice(-40) }
       : undefined,
+    flashDecks: remote.flashDecks || l.flashDecks ? alive(newest(remote.flashDecks, l.flashDecks, (x) => x.id)) : undefined,
+    flash: remote.flash || l.flash ? mergeFlash(remote.flash ?? {}, l.flash ?? {}) : undefined,
+    flashDays: remote.flashDays || l.flashDays ? mergeDays(remote.flashDays ?? {}, l.flashDays ?? {}) : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),
     portfolio: pick("portfolio"),
     role: pick("role"),

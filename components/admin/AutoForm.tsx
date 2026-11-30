@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { COUNTRIES, MAJORS } from "@/lib/profileSchema";
 
 // Универсальная форма для объектов контента: строит поля по значению и подсказкам ниже.
@@ -63,6 +64,11 @@ function Fields({ obj, path, onChange, lockId }: { obj: Obj; path: string; onCha
               <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} />
             </fieldset>
           );
+        }
+        // Списки объектов (вопросы урока разных типов) — JSON с проверкой при вводе.
+        if (Array.isArray(v) && ((k === "questions" && "courseId" in obj) || v.some((x) => x !== null && typeof x === "object"))) {
+          const jsonLabel = k === "questions" ? "Вопросы разных типов (JSON): single, multiple, text, number, sorting, matching, table, blanks, random_number, formula — формат в lib/quiz.ts" : label;
+          return <JsonField key={k} label={jsonLabel} v={v} set={(x) => set(k, x)} />;
         }
         if (Array.isArray(v)) {
           return (
@@ -168,5 +174,32 @@ function Majors({ v, set }: { v: V; set: (x: V) => void }) {
         </div>
       )}
     </fieldset>
+  );
+}
+
+function JsonField({ label, v, set }: { label: string; v: unknown[]; set: (x: unknown[]) => void }) {
+  const [raw, setRaw] = useState(() => JSON.stringify(v, null, 2));
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <label className="block text-sm font-semibold sm:col-span-2">
+      {label}
+      <textarea
+        className="input mt-1.5 min-h-56 font-mono text-[13px] font-normal"
+        spellCheck={false}
+        value={raw}
+        onChange={(e) => {
+          setRaw(e.target.value);
+          try {
+            const x = JSON.parse(e.target.value || "[]");
+            if (!Array.isArray(x)) throw new Error("нужен список [ … ]");
+            setErr(null);
+            set(x);
+          } catch (ex) {
+            setErr((ex as Error).message);
+          }
+        }}
+      />
+      {err && <span className="mt-1 block text-xs text-red">Ошибка JSON: {err}. Сохранится последняя верная версия.</span>}
+    </label>
   );
 }

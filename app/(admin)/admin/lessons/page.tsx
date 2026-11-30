@@ -14,7 +14,7 @@ export default function AdminLessons() {
         { label: "Доступ", render: (d) => (d.isPro ? "Pro" : "бесплатно") },
         { label: "Видео", render: (d) => (d.videoId ? "есть" : "нет") },
       ]}
-      template={() => ({ id: "new-lesson", courseId: "sat-math", title: "", minutes: 8, domains: [], summary: [""], quiz: [], isPro: false, videoId: null })}
+      template={() => ({ id: "new-lesson", courseId: "sat-math", title: "", minutes: 8, domains: [], summary: [""], quiz: [], questions: [], isPro: false, videoId: null })}
     />
   );
 }
