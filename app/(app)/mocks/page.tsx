@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ReviewBanner from "@/components/review/ReviewBanner";
 import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
 import IeltsTrend from "@/components/IeltsTrend";
@@ -51,6 +52,7 @@ export default function MocksHub() {
           Лёгкий режим — с подсказками и паузой, на любом устройстве. Хард — как на экзамене: жёсткий таймер, полный экран, вышел из вкладки — попытка закончена.
         </p>
       </section>
+      <ReviewBanner />
 
       {!canHard && (
         <p className="rounded-2xl bg-orange-soft px-5 py-3 text-sm font-semibold text-orange-ink-2">

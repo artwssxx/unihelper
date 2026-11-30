@@ -89,6 +89,9 @@ export interface Stored {
   essayDocs?: import("./essayKit").EssayDoc[];
   /** Удалённые записи (id эссе и активностей): при слиянии с другим устройством они не возвращаются. */
   removed?: string[];
+  /** Карточки повторения ошибок (FSRS) и общие длинные тексты к ним. */
+  cards?: import("./reviewCards").ReviewCard[];
+  cardTexts?: Record<string, string>;
   /** Последний разбор всей заявки (оценки разделов — код, сводка — ИИ). */
   appReview?: import("./appReview").AppReview;
   /** Активности и награды в формате Common App с оценкой A–E. */

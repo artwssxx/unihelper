@@ -79,6 +79,20 @@ export function saveResult(id: string, r: StoredResult) {
     localStorage.setItem(RESULT + id, JSON.stringify(r));
   } catch {}
 }
+/** Все сохранённые на этом устройстве результаты моков (для карточек повторения). */
+export function allResults(): StoredResult[] {
+  const out: StoredResult[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k?.startsWith(RESULT)) continue;
+      const r = JSON.parse(localStorage.getItem(k) || "null") as StoredResult | null;
+      if (r) out.push(r);
+    }
+  } catch {}
+  return out;
+}
+
 export function loadResult(id: string): StoredResult | null {
   try {
     return JSON.parse(localStorage.getItem(RESULT + id) || "null");

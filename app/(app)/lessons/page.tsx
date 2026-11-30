@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ReviewBanner from "@/components/review/ReviewBanner";
 import { useState } from "react";
 import * as I from "@/components/icons";
 import { useStore } from "@/lib/clientStore";
@@ -25,6 +26,7 @@ export default function LessonsPage() {
           5–15 минут на урок и мини-тест из того же банка, что и моки. Урок засчитан, когда конспект прочитан и тест сдан от 60%. Видео записывают менторы, поступившие на грант, — они появятся постепенно.
         </p>
       </section>
+      <ReviewBanner />
 
       {recommended.length > 0 && (
         <section className="rounded-[26px] bg-inv p-6 text-white">

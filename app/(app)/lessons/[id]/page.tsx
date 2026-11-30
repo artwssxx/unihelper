@@ -1,5 +1,6 @@
 "use client";
 
+import { addLessonMistakes } from "@/lib/reviewSync";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import * as I from "@/components/icons";
@@ -45,6 +46,12 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
     const j = await res.json();
     setResults(j);
     setProgress({ quizScore: j.score });
+    // Ошибки — в карточки повторения: вернутся по расписанию, пока не закрепятся.
+    const wrong = ((j.results ?? []) as Res[]).filter((r) => !r.correct);
+    addLessonMistakes(lesson!.courseId.startsWith("ielts") ? "ielts" : "sat", wrong.map((r) => {
+      const q = qs.find((x) => x.id === r.id);
+      return { id: r.id, domain: q?.domain ?? lesson!.domains[0] ?? "Другое", skill: q?.skill, stem: q?.stem ?? "", choices: q?.choices, answer: r.answer, explanation: r.explanation ?? "" };
+    }));
   }
 
   const passed = progress?.watched && (progress.quizScore ?? (lesson.quiz.length ? 0 : 1)) >= 0.6;

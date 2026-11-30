@@ -41,6 +41,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     essays: byKey(remote.essays, l.essays, (x) => x.id),
     removed: removed.length ? removed : undefined,
+    cards: remote.cards || l.cards ? newest(remote.cards, l.cards, (x) => x.id) : undefined,
+    cardTexts: remote.cardTexts || l.cardTexts ? { ...(l.cardTexts ?? {}), ...(remote.cardTexts ?? {}) } : undefined,
     activities: remote.activities || l.activities ? alive(newest(remote.activities, l.activities, (x) => x.id)) : undefined,
     essayDocs: remote.essayDocs || l.essayDocs ? alive(newest(remote.essayDocs, l.essayDocs, (x) => x.id)) : undefined,
     practice: remote.practice || l.practice
