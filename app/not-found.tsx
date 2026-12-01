@@ -1,5 +1,8 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import FoxMascot from "@/components/brand/FoxMascot";
+
+export const metadata: Metadata = { title: "Страница не найдена · UniHelper" };
 
 // 404: Юни «ищет» страницу (смотрит вверх, над головой точки).
 export default function NotFound() {

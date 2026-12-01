@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth, usePlan } from "@/lib/auth";
 import { useStore } from "@/lib/clientStore";
 import AuthGate from "./auth/AuthGate";
@@ -53,6 +53,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ready } = useAuth();
   const [open, setOpen] = useState(false);
   const current = ALL.find((n) => path === n.href || path.startsWith(n.href + "/"));
+  // Заголовок вкладки браузера — по разделу, чтобы вкладки и история различались.
+  useEffect(() => {
+    if (current) document.title = `${current.label} · UniHelper`;
+  }, [current]);
 
   const nav = (
     <nav className="flex flex-col gap-0.5" aria-label="Разделы">

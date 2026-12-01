@@ -161,9 +161,15 @@ button:disabled {
 }
 
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-[14px] px-[18px] py-[13px] text-[15px] font-extrabold text-white transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0;
+  @apply inline-flex items-center justify-center gap-2 rounded-[14px] px-[18px] py-[13px] text-[15px] font-extrabold text-white transition hover:-translate-y-0.5 disabled:hover:translate-y-0;
   background: var(--grad);
   box-shadow: 0 10px 28px color-mix(in srgb, var(--pri) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  &:disabled {
+    background: var(--line);
+    color: var(--muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
 }
 @utility btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-[14px] border border-line bg-surface px-[18px] py-[13px] text-[15px] font-bold text-ink transition hover:-translate-y-0.5 hover:border-primary-mid disabled:opacity-50 disabled:hover:translate-y-0;
@@ -218,7 +224,7 @@ button:disabled {
   @apply w-full rounded-xl border border-line-2 bg-surface-solid px-4 py-3 text-[15px] text-ink outline-none focus:border-primary;
 }
 @utility chip {
-  @apply rounded-[14px] border-[1.5px] border-line bg-surface-solid px-4 py-3 text-left text-[15px] font-semibold text-ink transition hover:border-primary-mid;
+  @apply inline-flex items-center gap-2 rounded-[14px] border-[1.5px] border-line bg-surface-solid px-4 py-3 text-left text-[15px] font-semibold text-ink transition hover:border-primary-mid;
   &[data-on="true"] {
     @apply border-primary bg-primary-soft;
   }
