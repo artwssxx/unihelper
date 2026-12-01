@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import * as I from "@/components/icons";
 import { Cover, PostMeta as Meta } from "@/components/site/Blog";
 import { ProfileCta, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import StickyCta from "@/components/site/StickyCta";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { publishedPosts } from "@/lib/server/blog";
 
 export const revalidate = 300;
@@ -23,39 +27,46 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   return (
     <div className="min-h-screen">
       <SiteHeader active="/blog" />
-      <main className="mx-auto max-w-[1180px] space-y-8 px-4 pt-6 sm:px-6">
-        <section>
-          <div className="eyebrow">БЛОГ</div>
-          <h1 data-i18n-phrase className="mt-3 text-[38px] font-extrabold leading-[1.05] tracking-tight sm:text-[52px]">
-            Поступление без <span className="serif-accent text-primary">мифов</span>
-          </h1>
-          <p className="mt-3 max-w-[640px] text-lg text-body">Тесты, эссе, гранты и стратегия — коротко и по делу. Суммы и сроки всегда сверяй на официальных сайтах.</p>
-        </section>
+      <main className="mx-auto max-w-[1180px] space-y-8 px-4 pt-4 sm:px-6 sm:pt-6">
+        <PageHeader
+          title={<span data-i18n-phrase>Поступление без <span className="serif-accent text-primary">мифов</span></span>}
+          lead="Тесты, эссе, гранты и стратегия — коротко и по делу. Суммы и сроки всегда сверяй на официальных сайтах."
+        />
 
-        <nav className="flex flex-wrap gap-2" aria-label="Темы">
-          <Link href="/blog" className="chip px-3.5 py-1.5 text-sm" data-on={!cat}>Все</Link>
+        <nav className="tabs-row" aria-label="Темы">
+          <Link href="/blog" className="chip min-h-10 px-3.5 py-1.5 text-sm" data-on={!cat} aria-current={!cat ? "page" : undefined}>Все</Link>
           {CATS.map((x) => (
-            <Link key={x} href={`/blog?c=${encodeURIComponent(x)}`} className="chip px-3.5 py-1.5 text-sm" data-on={cat === x}>{x}</Link>
+            <Link key={x} href={`/blog?c=${encodeURIComponent(x)}`} className="chip min-h-10 px-3.5 py-1.5 text-sm" data-on={cat === x} aria-current={cat === x ? "page" : undefined}>{x}</Link>
           ))}
         </nav>
 
         {!lead ? (
-          <p className="card text-body">В этой теме пока нет статей.</p>
+          <EmptyState
+            icon={<I.Book size={22} />}
+            title="В этой теме пока нет статей"
+            text="Загляни в другие темы — новые статьи выходят регулярно."
+            action={<Link href="/blog" className="btn-secondary px-4 py-2.5 text-sm">Все статьи</Link>}
+          />
         ) : (
           <>
+            {/* Главная статья: обложка сверху (на lg — справа), на телефоне без обложки — сразу текст. */}
             <Link href={`/blog/${lead.id}`} className="card group grid gap-5 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr]">
+              <Cover p={lead} big className="hidden sm:block lg:order-last" />
               <div>
                 <Meta p={lead} />
-                <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight group-hover:text-primary sm:text-[34px]">{lead.title}</h2>
+                <h2 className="mt-3 text-[26px] font-extrabold leading-tight tracking-tight group-hover:text-primary sm:text-[34px]">{lead.title}</h2>
                 <p className="mt-3 text-body">{lead.excerpt}</p>
-                <span className="mt-5 inline-block font-bold text-primary">Читать →</span>
+                <span className="mt-4 inline-flex min-h-9 items-center gap-1.5 font-bold text-primary">
+                  Читать
+                  <I.ArrowRight size={16} />
+                </span>
               </div>
-              <Cover p={lead} big />
             </Link>
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {/* Остальные — «2 × 2»: на десктопе не остаётся одинокой карточки в ряду из трёх. */}
+            <div className="grid gap-5 md:grid-cols-2">
               {rest.map((p) => (
                 <Link key={p.id} href={`/blog/${p.id}`} className="card group flex flex-col gap-3">
-                  <Cover p={p} />
+                  <Cover p={p} className="hidden sm:block" />
                   <Meta p={p} />
                   <h2 className="text-xl font-extrabold leading-snug group-hover:text-primary">{p.title}</h2>
                   <p className="line-clamp-3 text-sm text-body">{p.excerpt}</p>
@@ -67,6 +78,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         <ProfileCta />
       </main>
       <SiteFooter />
+      <StickyCta />
     </div>
   );
 }

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import * as I from "@/components/icons";
 import LessonQuiz from "@/components/lessons/LessonQuiz";
-import { ProfileCta, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { ProfileCta, ShareTelegram, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import StickyCta from "@/components/site/StickyCta";
+import PageHeader from "@/components/ui/PageHeader";
 import { COURSES, type Lesson } from "@/lib/content/lessons";
 import { getContent } from "@/lib/server/contentStore";
 import { SITE_URL } from "@/lib/site";
@@ -38,16 +41,16 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
   return (
     <div className="min-h-screen">
       <SiteHeader active="/courses" />
-      <main className="mx-auto max-w-[860px] space-y-6 px-4 pt-6 sm:px-6">
-        <Link href="/courses" className="text-sm font-bold text-primary">← {course?.title ?? "Курсы"}</Link>
-        <div>
-          <div className="eyebrow">{course?.topic.toUpperCase()} · {lesson.minutes} МИН</div>
-          <h1 className="mt-2 text-[32px] font-extrabold leading-tight tracking-tight sm:text-[40px]">{lesson.title}</h1>
-        </div>
+      <main className="mx-auto max-w-[860px] space-y-6 px-4 pt-4 sm:px-6 sm:pt-6">
+        <PageHeader
+          back={{ href: "/courses", label: course?.title ?? "Курсы" }}
+          eyebrow={<span className="uppercase">{`${course?.topic ?? "Урок"} · ${lesson.minutes} мин`}</span>}
+          title={lesson.title}
+        />
 
         {lesson.isPro ? (
           <div className="card space-y-3">
-            <span className="pill bg-line-3 text-muted">Урок Pro</span>
+            <span className="pill gap-1 bg-line-3 text-muted"><I.Lock size={12} />Урок Pro</span>
             <p className="text-body">Этот урок входит в тариф Pro: полный конспект, мини-тест с разбором и рекомендации по твоим ошибкам в моках.</p>
             <ul className="list-disc space-y-1 pl-5 text-sm text-body">
               {lesson.summary.slice(0, 1).map((s, i) => <li key={i}>{s}</li>)}
@@ -60,7 +63,7 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
         ) : (
           <>
             <section className="card space-y-3" aria-labelledby="summary">
-              <h2 id="summary" className="text-xl font-extrabold">Главное за {lesson.minutes} минут</h2>
+              <h2 id="summary" className="text-lg font-extrabold">{`Главное за ${lesson.minutes} минут`}</h2>
               <ol className="space-y-3">
                 {lesson.summary.map((s, i) => (
                   <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-body">
@@ -77,21 +80,26 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
                 <LessonQuiz lessonId={lesson.id} />
               </section>
             )}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-body">Урок пригодится другу? Отправь ссылку — урок открывается без регистрации.</p>
+              <ShareTelegram url={`${SITE_URL}/courses/${lesson.id}`} text={`${lesson.title} — бесплатный урок UniHelper`} />
+            </div>
           </>
         )}
 
         {next && (
           <Link href={`/courses/${next.id}`} className="card flex items-center justify-between gap-3 hover:border-primary">
-            <span>
-              <span className="block text-xs font-bold text-muted">СЛЕДУЮЩИЙ УРОК</span>
-              <span className="font-extrabold">{next.title}</span>
+            <span className="min-w-0">
+              <span className="block text-xs font-bold uppercase tracking-[0.1em] text-muted">Следующий урок</span>
+              <span className="mt-0.5 block font-extrabold">{next.title}</span>
             </span>
-            <span className="text-primary">→</span>
+            <I.ChevronRight className="flex-none text-primary" />
           </Link>
         )}
         <ProfileCta text="Сохраняй прогресс, получай уроки по своим ошибкам в моках и план подготовки по месяцам — бесплатно." />
       </main>
       <SiteFooter />
+      <StickyCta />
     </div>
   );
 }

@@ -3,6 +3,8 @@
 import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SiteFooter } from "@/components/site/SiteChrome";
+import PageHeader from "@/components/ui/PageHeader";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
 import { FEATURE_ROWS } from "@/lib/plans";
 
@@ -30,24 +32,23 @@ export default function PricingPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">ТАРИФЫ</div>
-        <h1 className="mt-3 text-[34px] font-extrabold tracking-tight sm:text-[44px]">
-          Free и <span className="serif-accent text-primary">Pro</span>
-        </h1>
-        {user ? (
-          <p className="mt-2 max-w-[680px] text-body">Сейчас у тебя: <b>{plan === "pro" ? "Pro" : "Free"}</b>{isPro && planExpiresAt ? ` до ${new Date(planExpiresAt).toLocaleDateString("ru-RU")}` : ""}.</p>
-        ) : (
-          <p className="mt-2 max-w-[680px] text-body">Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro снимает лимиты и открывает хард-режим и больше проверок ИИ.</p>
-        )}
-      </section>
+      <PageHeader
+        title={<>Free и <span className="serif-accent text-primary">Pro</span></>}
+        lead={
+          user ? (
+            <>Сейчас у тебя: <b>{plan === "pro" ? "Pro" : "Free"}</b>{isPro && planExpiresAt ? ` до ${new Date(planExpiresAt).toLocaleDateString("ru-RU")}` : ""}.</>
+          ) : (
+            "Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro снимает лимиты и открывает хард-режим и больше проверок ИИ."
+          )
+        }
+      />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="card flex flex-col gap-3">
           <div className="font-extrabold">Free</div>
           <div className="text-[32px] font-extrabold">0 сум</div>
           <p className="text-sm text-body">Чтобы увидеть силу профиля и подходящие программы и начать готовиться.</p>
-          {!user && <Link href="/quiz?next=/pricing" className="btn-secondary mt-auto self-start">Начать бесплатно</Link>}
+          {!user && <Link href="/quiz?next=/pricing" className="btn-secondary mt-auto self-start">Оценить профиль</Link>}
         </div>
         <div className="inv-card flex flex-col gap-3 rounded-[24px] p-6">
           <div className="flex items-center justify-between"><span className="font-extrabold">Pro</span><span className="rounded-full bg-orange-strong px-2.5 py-1 text-xs font-extrabold text-white">популярный</span></div>
@@ -56,7 +57,7 @@ export default function PricingPage() {
           {testProAllowed && (
             <div className="mt-2 rounded-2xl bg-navy-2 p-4">
               <p className="text-sm text-navy-text">
-                <b className="text-white">Попробовать бесплатно:</b> Pro на 30 дней{user ? " — сохранится в аккаунте" : " — после входа"}.
+                <b className="text-white">Попробовать бесплатно:</b> {user ? "в честь открытия — Pro на 30 дней, сохранится в аккаунте." : "в честь открытия — Pro на 30 дней после входа."}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {!user ? (
@@ -114,6 +115,8 @@ export default function PricingPage() {
         </table>
       </section>
       <p className="text-sm text-muted">Для школ — от 30 000 сум за ученика в месяц: кабинет консультанта и классные пробники. <Link href="/demo#partners" className="font-bold text-primary">Написать нам</Link></p>
+      {/* Гость пришёл с лендинга или блога: внизу — подвал сайта, чтобы было куда идти дальше. */}
+      <div className="guest-only -mx-4 sm:-mx-8"><SiteFooter /></div>
     </div>
   );
 }

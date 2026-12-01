@@ -4,6 +4,7 @@ import ConsentLink from "@/components/ConsentLink";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
+import * as I from "@/components/icons";
 import FoxMark from "@/components/brand/FoxMark";
 import FoxMascot from "@/components/brand/FoxMascot";
 import { LANDING, LANGS, type Lang } from "@/lib/i18n/landing";
@@ -11,6 +12,8 @@ import { setLang, useLang } from "@/lib/i18n/lang";
 import s from "./landing.module.css";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
+/** Десятичные: в русском и узбекском — запятая («6,5»), в английском — точка. */
+const dec = (x: number, lang: Lang) => (lang === "en" ? x.toFixed(1) : x.toFixed(1).replace(".", ","));
 
 function useReducedMotion() {
   const [r, setR] = useState(false);
@@ -47,11 +50,12 @@ export default function LandingV4() {
   return (
     <div className={s.root}>
       <Nav t={t} lang={lang} chooseLang={chooseLang} />
-      <Hero t={t} reduce={reduce} />
-      <Playground t={t} />
+      <Hero t={t} lang={lang} reduce={reduce} />
+      <Playground t={t} lang={lang} />
       <Fit t={t} />
       <Path t={t} reduce={reduce} />
       <Features t={t} reduce={reduce} />
+      <More t={t} />
       <Pricing t={t} />
       <Faq t={t} />
       <Cta t={t} />
@@ -66,35 +70,37 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
   return (
     <nav className={s.nav} aria-label="Главное меню">
       <div className={cx(s.navIn, s.glass)}>
-        <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <a href="#top" className={s.brandLink} aria-label="UniHelper">
           <FoxMark size={36} />
           <span className={s.brand} translate="no">Uni<span className="wm-helper">Helper</span></span>
         </a>
+        {/* Тот же набор, что в шапке остальных публичных страниц (SiteHeader), и «Демо» для инвесторов. */}
         <div className={s.navLinks}>
-          <a href="#play">{t.nav.play}</a>
-          <a href="#path">{t.nav.path}</a>
           <a href="#features">{t.nav.features}</a>
           <a href="#pricing">{t.nav.pricing}</a>
           <Link href="/courses">{t.nav.courses}</Link>
           <Link href="/blog">{t.nav.blog}</Link>
+          <Link href="/team">{t.nav.team}</Link>
           <Link href="/demo">{t.nav.demo}</Link>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <div className={s.lang} role="group" aria-label="Язык / Til / Language">
+        <div className={s.navAct}>
+          <div className={s.lang} role="group" aria-label="Язык / Til / Language" translate="no">
             {LANGS.map((l) => (
               <button key={l.id} aria-pressed={lang === l.id} onClick={() => chooseLang(l.id)}>{l.label}</button>
             ))}
           </div>
           <span className={s.hideM}><ThemeToggle /></span>
-          <Link href="/login" className={cx(s.btn, s.btnGhost, s.btnSm, s.hideM)}>{t.nav.login}</Link>
-          <Link href="/quiz" className={cx(s.btn, s.btnPri, s.btnSm)}>{t.nav.start}</Link>
+          {/* «Войти» видна и на телефоне — компактная. Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
+          <Link href="/login" className={cx(s.btn, s.btnGhost, s.btnSm, "guest-only")}>{t.nav.login}</Link>
+          <Link href="/quiz" className={cx(s.btn, s.btnPri, s.btnSm, "guest-only")}>{t.nav.start}</Link>
+          <Link href="/dashboard" className={cx(s.btn, s.btnPri, s.btnSm, "member-only")}>{t.nav.cabinet}</Link>
         </div>
       </div>
     </nav>
   );
 }
 
-function Hero({ t, reduce }: { t: T; reduce: boolean }) {
+function Hero({ t, lang, reduce }: { t: T; lang: Lang; reduce: boolean }) {
   const [wi, setWi] = useState(0);
   useEffect(() => setWi(0), [t]);
   useEffect(() => {
@@ -103,12 +109,12 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
     return () => clearInterval(id);
   }, [reduce, t]);
   const outer = ["GKS Korea", "Stipendium Hungaricum", "DAAD", "Türkiye Bursları", "Need-based aid"];
-  const inner = ["IELTS 7.0", "SAT ≈ 1300", `${t.hero.essay} ✎`];
+  const inner = [`IELTS ${dec(7, lang)}`, "SAT ≈ 1300", t.hero.essay];
   return (
     <header id="top" className={s.heroBg}>
       <div className={cx(s.wrap, s.hero)}>
         <div style={{ flex: "1 1 520px", minWidth: 0 }}>
-          <span className={cx(s.glass, s.badge)}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
+          <span className={cx(s.surfSolid, s.badge)}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
           <h1>
             {t.hero.pre}
             <span className={s.rot}>
@@ -127,16 +133,18 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
             <Link href="/quiz" className={cx(s.btn, s.btnPri)}>
               {t.hero.cta}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <I.ArrowRight size={18} />
             </Link>
             <a href="#path" className={cx(s.btn, s.btnGhost)}>{t.hero.how}</a>
           </div>
         </div>
         <div style={{ flex: "1 1 460px", minWidth: 0, position: "relative" }}>
+          {/* Радиусы колец и размер подписей — в CSS (--r1/--r2): на телефоне подписи ближе к центру и мельче,
+              чтобы не обрезались краем экрана. Лис — в центре синего круга, под подписями орбиты. */}
           <div className={s.orbit} aria-hidden="true">
-            <div className={s.ring}>
+            <div className={cx(s.ring, s.r1)}>
               {outer.map((c, i) => (
-                <div key={c} className={s.chip} style={{ ["--a" as string]: `${i * 72}deg`, transform: `rotate(${i * 72}deg) translateX(min(280px,46vw))` }}>
+                <div key={c} className={s.chip} style={{ ["--a" as string]: `${i * 72}deg` }}>
                   <span><i style={{ background: i % 2 ? "var(--acc)" : "var(--pri)" }} />{c}</span>
                 </div>
               ))}
@@ -145,8 +153,8 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
               {inner.map((c, i) => {
                 const a = [30, 150, 270][i];
                 return (
-                  <div key={i} className={s.chip} style={{ ["--a" as string]: `${a}deg`, transform: `rotate(${a}deg) translateX(min(185px,30vw))` }}>
-                    <span>{c}</span>
+                  <div key={i} className={s.chip} style={{ ["--a" as string]: `${a}deg` }}>
+                    <span>{c}{i === 2 && <I.Pen size={14} />}</span>
                   </div>
                 );
               })}
@@ -154,7 +162,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
             <div className={s.core}>
               <div className={s.coreLabel}><b>{t.hero.core}</b> {t.hero.coreSub}</div>
             </div>
-            <div className={s.sticker} style={{ right: "4%", top: "12%" }}>{t.hero.sticker}</div>
+            <div className={cx(s.sticker, s.heroSticker)}>{t.hero.sticker}</div>
           </div>
           <div className={s.foxStage}>
             <FoxMascot className="fx-on-blue" label={t.hero.foxLabel} />
@@ -162,7 +170,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
         </div>
       </div>
       <div className={s.wrap} style={{ position: "relative", zIndex: 1, marginTop: 28 }}>
-        <div className={cx(s.marquee, s.glass)}>
+        <div className={cx(s.marquee, s.surfSolid)}>
           <div className={s.track}>
             {[...t.marquee, ...t.marquee].map((m, i) => <span key={i}>{m}</span>)}
           </div>
@@ -172,7 +180,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
   );
 }
 
-function Playground({ t }: { t: T }) {
+function Playground({ t, lang }: { t: T; lang: Lang }) {
   const [g, setG] = useState(4.6);
   const [ie, setIe] = useState(6.5);
   const [sa, setSa] = useState(1250);
@@ -196,9 +204,9 @@ function Playground({ t }: { t: T }) {
         <h2 className={s.h2}>{p.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{p.titleAccent}</span>{p.titlePost}</h2>
       </div>
       <div className={cx(s.play, s.reveal)}>
-        <div className={cx(s.ctrl, s.glass)}>
-          <Range id="gpa" label={p.gpa} v={g} set={setG} min={3} max={5} step={0.1} fmt={(x) => x.toFixed(1)} />
-          <Range id="ielts" label={p.ielts} v={ie} set={setIe} min={4} max={9} step={0.5} fmt={(x) => x.toFixed(1)} />
+        <div className={cx(s.ctrl, s.surf)}>
+          <Range id="gpa" label={p.gpa} v={g} set={setG} min={3} max={5} step={0.1} fmt={(x) => dec(x, lang)} />
+          <Range id="ielts" label={p.ielts} v={ie} set={setIe} min={4} max={9} step={0.5} fmt={(x) => dec(x, lang)} />
           <Range id="sat" label={p.sat} v={sa} set={setSa} min={800} max={1600} step={10} fmt={(x) => String(x)} />
           <Range id="act" label={p.act} v={ac} set={setAc} min={0} max={8} step={1} fmt={(x) => String(x)} />
           <div className={s.toggle}>
@@ -223,7 +231,7 @@ function Playground({ t }: { t: T }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 26 }}>
             <div className={cx(s.prog, s.glassInv)}>
               <div><div style={{ fontWeight: 800 }}>{p.p1}</div><div style={{ fontSize: 12, color: "var(--inv-muted)" }}>{p.p1s}</div></div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><P k={p1} label={p.pills[p1]} /><span className={s.pill} style={{ background: "#fff", color: "#111834" }}>{p.pills.backup}</span></div>
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><P k={p1} label={p.pills[p1]} /><span className={cx(s.pill, s.tWhite)}>{p.pills.backup}</span></div>
             </div>
             <div className={cx(s.prog, s.glassInv)}>
               <div><div style={{ fontWeight: 800 }}>{p.p2}</div><div style={{ fontSize: 12, color: "var(--inv-muted)" }}>{p.p2s}</div></div>
@@ -257,21 +265,26 @@ function Fit({ t }: { t: T }) {
         <div className={s.reveal} style={{ flex: "1 1 420px", minWidth: 0 }}>
           <div className={s.eyebrow}>{t.fit.eyebrow}</div>
           <h2 className={s.h2}>{t.fit.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{t.fit.titleAccent}</span>{t.fit.titlePost}</h2>
-          <p className={s.muted} style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.65, maxWidth: 460 }}>{t.fit.text}</p>
+          <p className={s.muted} style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.65, maxWidth: 460 }}>
+            {t.fit.text}
+            {/* Подсказка про наведение — только там, где есть мышь и карточки стоят веером. */}
+            <span className={s.hoverHint}> {t.fit.hover}</span>
+          </p>
         </div>
         <div className={s.reveal} style={{ flex: "1 1 460px", minWidth: 0 }}>
+          {/* Порядок 01, 02, 03 и в разметке (на телефоне карточки идут столбиком); веер на десктопе держит z-index. */}
           <div className={s.fan}>
-            <div className={cx(s.sc, s.s1, s.glass)}>
+            <div className={cx(s.sc, s.s1, s.surf)}>
               <div style={{ fontSize: 12, fontWeight: 800, color: "var(--soft)", letterSpacing: ".1em" }}>01</div>
               <h3>{c1.title}</h3><p className={s.muted}>{c1.text}</p>
+            </div>
+            <div className={cx(s.sc, s.s2)}>
+              <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.75, letterSpacing: ".1em" }}>02</div>
+              <h3>{c2.title}</h3><p style={{ opacity: 0.9 }}>{c2.text}</p>
             </div>
             <div className={cx(s.sc, s.s3)}>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".1em", opacity: 0.7 }}>03</div>
               <h3>{c3.title}</h3><p style={{ opacity: 0.85 }}>{c3.text}</p>
-            </div>
-            <div className={cx(s.sc, s.s2)}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: "#FFD2BC", letterSpacing: ".1em" }}>02</div>
-              <h3>{c2.title}</h3><p style={{ opacity: 0.9 }}>{c2.text}</p>
             </div>
           </div>
         </div>
@@ -302,7 +315,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
   ];
   const d = "M80 60 C 420 60, 700 40, 900 150 S 1150 330, 820 390 S 200 380, 160 520 S 500 720, 1120 700";
   return (
-    <section id="path" className={cx(s.glass, s.pathSec)}>
+    <section id="path" className={s.pathSec}>
       <div className={s.wrap}>
         <div className={s.reveal} style={{ textAlign: "center", maxWidth: 760, margin: "0 auto" }}>
           <div className={s.eyebrow}>{t.path.eyebrow}</div>
@@ -383,6 +396,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
         <div className={s.eyebrow}>{f.eyebrow}</div>
         <h2 className={s.h2}>{f.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{f.titleAccent}</span>{f.titlePost}</h2>
       </div>
+      {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету, уроки — на бесплатные курсы. */}
       <div className={s.bento}>
         <div className={cx(s.b, s.c4, s.inv, s.reveal)}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center" }}>
@@ -393,13 +407,16 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
                 <button className={cx(!hard && s.on)} aria-pressed={!hard} onClick={() => setHard(false)}>{f.mocks.light}</button>
                 <button className={cx(s.h, hard && s.on)} aria-pressed={hard} onClick={() => setHard(true)}>{f.mocks.hard}</button>
               </div>
-              <div style={{ marginTop: 18 }}>
-                <Link href="/mocks" style={{ fontWeight: 800, color: "var(--acc-soft)" }}>→ /mocks</Link>
+              <div style={{ marginTop: 12 }}>
+                <Link href="/quiz" className={s.textLink} style={{ color: "var(--acc-soft)" }}>
+                  {f.mocks.cta}
+                  <I.ArrowRight size={16} />
+                </Link>
               </div>
             </div>
             <div className={s.glassInv} style={{ flex: "1 1 260px", borderRadius: 20, padding: 20, transition: "box-shadow .3s", boxShadow: hard ? "0 0 0 2px var(--acc)" : "none" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, fontWeight: 800 }}>
-                <span style={{ background: hard ? "var(--acc)" : "var(--pri)", color: "#fff", borderRadius: 8, padding: "4px 10px" }}>{hard ? f.mocks.hardTag : f.mocks.lightTag}</span>
+                <span style={{ background: hard ? "var(--acc-strong)" : "var(--pri)", color: "#fff", borderRadius: 8, padding: "4px 10px" }}>{hard ? f.mocks.hardTag : f.mocks.lightTag}</span>
                 <span style={{ fontVariantNumeric: "tabular-nums", fontSize: 18 }}>{mm}</span>
               </div>
               <div style={{ fontSize: 13, color: "var(--inv-muted)", marginTop: 14 }}>{f.mocks.progress}</div>
@@ -411,7 +428,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           </div>
         </div>
 
-        <Link href="/assistant" className={cx(s.b, s.c2, s.glass, s.reveal)}>
+        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
           <h3>{f.advisor.title}</h3>
           <p>{f.advisor.text}</p>
           <div className={s.mini}>
@@ -423,7 +440,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           </div>
         </Link>
 
-        <Link href="/roadmap" className={cx(s.b, s.c2, s.glass, s.reveal)}>
+        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
           <h3>{f.roadmap.title}</h3>
           <p>{f.roadmap.text}</p>
           <div className={s.mini}>
@@ -433,7 +450,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           </div>
         </Link>
 
-        <Link href="/events" className={cx(s.b, s.c2, s.glass, s.reveal)}>
+        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
           <h3>{f.events.title}</h3>
           <p>{f.events.text}</p>
           <div className={s.mini} style={{ display: "flex", gap: 14, alignItems: "center", borderStyle: "dashed" }}>
@@ -446,7 +463,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
         </Link>
 
         <Link
-          href="/lessons"
+          href="/courses"
           className={cx(s.b, s.c2, s.reveal)}
           style={{ background: "linear-gradient(155deg,color-mix(in srgb,var(--acc) 22%,var(--surface-solid)),color-mix(in srgb,var(--acc) 55%,var(--surface-solid)))", border: "1px solid var(--line)" }}
         >
@@ -463,18 +480,18 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           </div>
         </Link>
 
-        <Link href="/portfolio" className={cx(s.b, s.c3, s.glass, s.reveal)}>
+        <Link href="/quiz" className={cx(s.b, s.c3, s.surf, s.reveal)}>
           <h3>{f.portfolio.title}</h3>
           <p>{f.portfolio.text}</p>
           <div style={{ marginTop: 18, border: "1px solid var(--line)", borderRadius: 14, overflow: "hidden", background: "color-mix(in srgb,var(--text) 3%,transparent)" }}>
             <div style={{ display: "flex", gap: 6, alignItems: "center", padding: "9px 12px", borderBottom: "1px solid var(--line)", fontSize: 12, fontWeight: 700, color: "var(--soft)" }}>
               {[0, 1, 2].map((i) => <i key={i} style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--line)" }} />)}
-              <span style={{ marginLeft: 8 }}>unihelper.uz/p/aziz</span>
+              <span style={{ marginLeft: 8 }} translate="no">unihelper.uz/p/aziz</span>
             </div>
             <div style={{ padding: 18, display: "flex", gap: 14, alignItems: "center" }}>
               <div style={{ width: 52, height: 52, borderRadius: "50%", background: "linear-gradient(135deg,var(--pri),var(--pri2) 55%,var(--acc))", flex: "none" }} />
               <div>
-                <div style={{ fontWeight: 800 }}>Азиз К.</div>
+                <div style={{ fontWeight: 800 }} translate="no">Азиз К.</div>
                 <div className={s.muted} style={{ fontSize: 13 }}>{f.portfolio.bio}</div>
               </div>
             </div>
@@ -486,7 +503,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           </div>
         </Link>
 
-        <Link href="/programs" className={cx(s.b, s.c3, s.reveal)} style={{ background: "var(--grad)", color: "#fff", border: "1px solid var(--line)" }}>
+        <Link href="/quiz?country=UZ" className={cx(s.b, s.c3, s.reveal)} style={{ background: "var(--grad)", color: "#fff", border: "1px solid var(--line)" }}>
           <h3>{f.local.title}</h3>
           <p style={{ color: "#fff", opacity: 0.85 }}>{f.local.text}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
@@ -500,6 +517,38 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
   );
 }
 
+const MORE_ICONS = { speaking: I.Mic, diary: I.Book, flash: I.Cards, community: I.Users, parents: I.Shield, coins: I.Coin } as const;
+
+/** «Ещё возможности»: разделы кабинета, которых нет в сетке выше. Гостю они закрыты — ведём на анкету. */
+function More({ t }: { t: T }) {
+  const m = t.more;
+  const keys = Object.keys(MORE_ICONS) as (keyof typeof MORE_ICONS)[];
+  return (
+    <section id="more" className={s.wrap} style={{ padding: "50px 24px 60px" }}>
+      <div className={s.reveal} style={{ maxWidth: 760 }}>
+        <div className={s.eyebrow}>{m.eyebrow}</div>
+        <h2 className={s.h2}>{m.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{m.titleAccent}</span>{m.titlePost}</h2>
+      </div>
+      <div className={s.moreGrid}>
+        {keys.map((k, i) => {
+          const Icon = MORE_ICONS[k];
+          return (
+            <Link key={k} href="/quiz" className={cx(s.b, s.surf, s.reveal)}>
+              <span className={cx(s.moreIcon, i % 2 === 1 && s.moreIconAcc)}><Icon size={22} /></span>
+              <h3 style={{ marginTop: 16 }}>{m[k].title}</h3>
+              <p>{m[k].text}</p>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// Куда ведут кнопки тарифов: Free — анкета, Pro — вход и бесплатный Pro на /pricing, Сезон — сравнение тарифов,
+// школы — форма для партнёров.
+const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/pricing", "/demo#partners"];
+
 function Pricing({ t }: { t: T }) {
   return (
     <section id="pricing" className={s.wrap} style={{ padding: "80px 24px" }}>
@@ -509,12 +558,13 @@ function Pricing({ t }: { t: T }) {
       </div>
       <div className={s.price}>
         {t.pricing.plans.map((p, i) => (
-          <div key={i} className={cx(s.pc, i === 1 ? s.inv : s.glass, s.reveal)}>
+          <div key={i} className={cx(s.pc, i === 1 ? cx(s.inv, s.pcPro) : s.surf, s.reveal)}>
             {i === 1 && <span className={s.sticker} style={{ right: 18, top: 18, transform: "rotate(6deg)" }}>{t.pricing.popular}</span>}
             <div style={{ fontWeight: 800 }}>{p.name}</div>
             <div className={s.amt}>{p.amt}{p.per && <span>{p.per}</span>}</div>
+            {p.promo && <p className={s.promo}>{p.promo}</p>}
             <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
-            <Link href={i === 3 ? "/demo" : "/quiz"} className={cx(s.btn, i === 1 ? s.btnPri : s.btnGhost)} style={{ marginTop: "auto" }}>{p.cta}</Link>
+            <Link href={PLAN_HREF[i]} className={cx(s.btn, i === 1 ? s.btnPri : s.btnGhost)} style={{ marginTop: "auto" }}>{p.cta}</Link>
           </div>
         ))}
       </div>
@@ -528,7 +578,7 @@ function Faq({ t }: { t: T }) {
       <h2 className={cx(s.h2, s.reveal)} style={{ textAlign: "center", marginBottom: 36 }}>{t.faq.title}</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {t.faq.items.map((f, i) => (
-          <details key={i} className={cx(s.faq, s.glass, s.reveal)} open={i === 0}>
+          <details key={i} className={cx(s.faq, s.surf, s.reveal)} open={i === 0}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
           </details>
@@ -546,7 +596,7 @@ function Cta({ t }: { t: T }) {
       <div className={cx(s.cta, s.reveal)}>
         <div style={{ position: "absolute", right: -60, top: -60, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,.08)" }} />
         <h2 className={s.h2} style={{ position: "relative", maxWidth: 820, margin: "0 auto" }}>
-          {t.cta.titlePre}<span className={s.serif} style={{ color: "#FFD2BC" }}>{t.cta.titleAccent}</span>{t.cta.titlePost}
+          {t.cta.titlePre}<span className={cx(s.serif, s.ctaAccent)}>{t.cta.titleAccent}</span>{t.cta.titlePost}
         </h2>
         <div className={s.ask} role="group">
           {t.cta.countries.map((x) => (
@@ -555,6 +605,7 @@ function Cta({ t }: { t: T }) {
         </div>
         <Link href={c ? `/quiz?country=${c}` : "/quiz"} className={s.btn} style={{ position: "relative", marginTop: 30, background: "#fff", color: "var(--pri2)" }}>
           {label ? t.cta.goFor.replace("{c}", label) : t.cta.go}
+          <I.ArrowRight size={18} />
         </Link>
         <p style={{ position: "relative", margin: "16px 0 0", fontSize: 14, opacity: 0.85 }}>{t.cta.note}</p>
       </div>
@@ -563,6 +614,7 @@ function Cta({ t }: { t: T }) {
 }
 
 function Footer({ t }: { t: T }) {
+  const col = { display: "flex", flexDirection: "column", alignItems: "flex-start" } as const;
   return (
     <footer className={s.wrap} style={{ padding: "60px 24px 30px" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between", fontSize: 14, color: "var(--muted)" }}>
@@ -570,26 +622,30 @@ function Footer({ t }: { t: T }) {
           <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, color: "var(--text)" }}><FoxMark size={30} /><span translate="no">Uni<span className="wm-helper">Helper</span></span></div>
           {t.footer.tagline}
         </div>
-        <div style={{ display: "flex", gap: 56, flexWrap: "wrap" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        {/* Колонки — как в SiteFooter остальных публичных страниц. Разделы кабинета гостю закрыты — туда не ведём. */}
+        <div className={s.footCols}>
+          <div style={col}>
             <b style={{ color: "var(--text)" }}>{t.footer.product}</b>
             <a href="#features">{t.nav.features}</a>
             <a href="#pricing">{t.nav.pricing}</a>
             <a href="#faq">{t.nav.faq}</a>
             <Link href="/courses">{t.nav.courses}</Link>
             <Link href="/blog">{t.nav.blog}</Link>
-            <ConsentLink />
+            <Link href="/login" className="guest-only">{t.nav.login}</Link>
+            <ConsentLink className={s.footBtn} />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={col}>
             <b style={{ color: "var(--text)" }}>{t.footer.partners}</b>
-            <Link href="/demo">{t.footer.schools}</Link>
-            <Link href="/demo">{t.footer.unis}</Link>
-            <Link href="/events">{t.footer.organizers}</Link>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <b style={{ color: "var(--text)" }}>{t.footer.demo}</b>
+            <Link href="/demo#partners">{t.footer.schools}</Link>
+            <Link href="/demo#partners">{t.footer.unis}</Link>
+            <Link href="/demo#partners">{t.footer.organizers}</Link>
             <Link href="/demo">{t.footer.investors}</Link>
-            <Link href="/mocks">SAT / IELTS</Link>
+          </div>
+          <div style={col}>
+            <b style={{ color: "var(--text)" }}>{t.footer.company}</b>
+            <Link href="/team">{t.footer.team}</Link>
+            <Link href="/privacy">{t.footer.privacy}</Link>
+            <Link href="/demo#partners">{t.footer.contacts}</Link>
           </div>
         </div>
       </div>

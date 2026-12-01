@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import LoginCard from "@/components/auth/LoginCard";
+import { SiteFooter, SiteHeaderSimple } from "@/components/site/SiteChrome";
 import { supabaseBrowser } from "@/lib/supabaseClient";
 
 // Возврат после входа по ссылке из письма или через Google (PKCE).
@@ -21,26 +22,30 @@ export default function AuthCallback() {
       // Ссылка из письма (неявный поток): токены — в #фрагменте адреса.
       const hash = new URLSearchParams(location.hash.slice(1));
       const errDesc = sp.get("error_description") || hash.get("error_description");
-      if (errDesc) return setErr("Ссылка устарела или уже использована. Запросите новое письмо или войдите через Telegram.");
+      if (errDesc) return setErr("Ссылка устарела или уже использована. Запроси новое письмо или войди другим способом.");
       const at = hash.get("access_token"), rt = hash.get("refresh_token");
       if (sb && at && rt) {
         history.replaceState(null, "", location.pathname + location.search);
         const { error } = await sb.auth.setSession({ access_token: at, refresh_token: rt });
-        if (error) return setErr("Не получилось войти по ссылке. Запросите новое письмо.");
+        if (error) return setErr("Не получилось войти по ссылке. Запроси новое письмо.");
         return router.replace(dest);
       }
       if (!sb || !code) return setErr("Ссылка для входа неполная или устарела.");
       const { error } = await sb.auth.exchangeCodeForSession(code);
-      if (error) setErr("Не получилось завершить вход — ссылка открылась в другом браузере или устарела. Войдите ещё раз.");
+      if (error) setErr("Не получилось завершить вход — ссылка открылась в другом браузере или устарела. Войди ещё раз.");
       else router.replace(dest);
     })();
   }, [router]);
   // Ссылка не сработала (частый случай на телефоне: письмо открылось в другом браузере) — вход по коду.
   if (err) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-4">
-        <p className="max-w-md rounded-2xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">{err}</p>
-        <LoginCard next={dest} haveCode={process.env.NEXT_PUBLIC_EMAIL_OTP === "1"} />
+      <div className="flex min-h-screen flex-col">
+        <SiteHeaderSimple home />
+        <main className="flex flex-1 flex-col items-center gap-4 px-4 pb-6 pt-2">
+          <p className="w-full max-w-md rounded-2xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2" role="alert">{err}</p>
+          <LoginCard next={dest} haveCode={process.env.NEXT_PUBLIC_EMAIL_OTP === "1"} />
+        </main>
+        <SiteFooter short />
       </div>
     );
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import LoginCard from "@/components/auth/LoginCard";
@@ -35,7 +36,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-10">
-      <div className="flex items-center gap-2.5"><I.Logo /><Wordmark className="text-xl" /></div>
+      <Link href="/" aria-label="UniHelper — на главную" className="flex min-h-11 items-center gap-2.5 self-start"><I.Logo /><Wordmark className="text-xl" /></Link>
       {info === undefined ? (
         <div className="h-40 animate-pulse rounded-[24px] bg-line-3" role="status" aria-label="Загружаем" />
       ) : info === null ? (
@@ -63,7 +64,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
               )}
             </div>
           ) : (
-            <LoginCard next={`/join/${code}`} mode="register" signupHint={false} />
+            <LoginCard next={`/join/${code}`} mode="register" signupHint={false} heading="h2" />
           )}
         </>
       )}

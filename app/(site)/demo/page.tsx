@@ -2,7 +2,7 @@ import Link from "next/link";
 import * as I from "@/components/icons";
 import StartDemoButton from "@/components/landing/StartDemoButton";
 import PartnerForm from "@/components/site/PartnerForm";
-import Wordmark from "@/components/brand/Wordmark";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 
 export const metadata = {
   title: "UniHelper — демо для инвесторов",
@@ -13,7 +13,7 @@ export const metadata = {
 // Цифры — только из плана (цены, цели беты), без выдуманной статистики.
 
 const BUILT = [
-  ["Оценка профиля", "Profile Strength по 5 осям, Admission Fit и Funding Fit по экспертным правилам, запасной вариант"],
+  ["Оценка профиля", "Сила профиля по 5 осям, Admission Fit и Funding Fit по экспертным правилам, запасной вариант"],
   ["Моки SAT и IELTS", "SAT Math и Reading & Writing с адаптивным модулем, IELTS Reading и Writing, лёгкий и хард-режим"],
   ["ИИ-консультант", "Чат с контекстом профиля, проверка эссе, оценка Writing по 4 критериям — работает вживую"],
   ["Дорожная карта", "План по месяцам до подачи: тесты, активности, документы, заявки"],
@@ -32,20 +32,31 @@ const MODEL = [
 
 export default function DemoPage() {
   return (
-    <div className="bg-bg text-ink">
-      <header className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-6 py-5">
-        <Link href="/" className="flex items-center gap-2.5">
-          <I.Logo size={30} />
-          <Wordmark className="text-xl" />
-        </Link>
-        <span className="pill bg-orange-soft text-orange-ink-2">Для инвесторов</span>
-      </header>
+    <div className="min-h-screen text-ink">
+      <SiteHeader />
 
-      <section className="mx-auto max-w-[1240px] px-6 pb-16 pt-10">
-        <div className="relative overflow-hidden rounded-[32px] bg-inv px-8 py-14 text-white md:px-14">
+      {/* Страница для инвесторов, но сюда приходят и ученики из меню — для них короткий вход в живое демо. */}
+      <section className="mx-auto max-w-[1240px] px-4 pt-2 sm:px-6">
+        <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
+          <div className="flex min-w-0 flex-[1_1_320px] items-center gap-3">
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary-soft text-primary"><I.User /></span>
+            <div className="min-w-0">
+              <p className="font-extrabold">Ты ученик? Посмотри кабинет изнутри</p>
+              <p className="mt-0.5 text-sm text-body">Живое демо с вымышленным учеником и туром по экранам. Свой профиль — в анкете на 3 минуты.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <StartDemoButton compact />
+            <Link href="/quiz" className="btn-secondary">Оценить профиль</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1240px] px-4 pb-16 pt-6 sm:px-6">
+        <div className="inv-card relative overflow-hidden rounded-[24px] px-6 py-10 sm:px-8 sm:py-14 md:px-14">
           <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border-[40px] border-primary/40" aria-hidden />
-          <div className="eyebrow relative text-peach">ЖИВОЕ ДЕМО</div>
-          <h1 className="relative mt-4 max-w-[820px] text-[38px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[60px]">
+          <div className="eyebrow relative text-peach">ДЛЯ ИНВЕСТОРОВ · ЖИВОЕ ДЕМО</div>
+          <h1 className="relative mt-4 max-w-[820px] text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[38px] md:text-[60px] md:leading-[1.05]">
             Консультант по поступлению на грант — за 120 000 сум в месяц вместо $2–5 тыс. агентству.
           </h1>
           <p className="relative mt-5 max-w-[640px] text-[18px] leading-relaxed text-navy-text">
@@ -53,14 +64,14 @@ export default function DemoPage() {
           </p>
           <div className="relative mt-8 flex flex-wrap gap-3">
             <StartDemoButton />
-            <Link href="/quiz" className="rounded-[14px] border border-navy-line px-6 py-4 text-base font-bold text-white">Пройти как новый ученик</Link>
+            <Link href="/quiz" className="inline-flex items-center rounded-[14px] border border-navy-line px-6 py-4 text-base font-bold text-white">Пройти как новый ученик</Link>
           </div>
           <p className="relative mt-4 text-sm text-navy-text">Демо откроет кабинет вымышленного ученика с историей за 3 месяца и пошаговым туром на 10 экранов. ИИ отвечает вживую.</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1240px] gap-5 px-6 pb-16 md:grid-cols-2">
-        <div className="card p-8">
+      <section className="mx-auto grid max-w-[1240px] gap-5 px-4 pb-16 sm:px-6 md:grid-cols-2">
+        <div className="card sm:p-8">
           <div className="eyebrow">ПРОБЛЕМА</div>
           <h2 className="mt-3 text-[28px] font-extrabold leading-tight">Поступить на грант сложно и дорого</h2>
           <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-body">
@@ -70,7 +81,7 @@ export default function DemoPage() {
             <li>Агентства стоят $2–5 тыс. — недоступно большинству семей.</li>
           </ul>
         </div>
-        <div className="card p-8">
+        <div className="card sm:p-8">
           <div className="eyebrow">РЕШЕНИЕ</div>
           <h2 className="mt-3 text-[28px] font-extrabold leading-tight">Экспертная система + ИИ, а не «шансы в процентах»</h2>
           <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-body">
@@ -82,12 +93,12 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pb-16">
+      <section className="mx-auto max-w-[1240px] px-4 pb-16 sm:px-6">
         <div className="eyebrow">УЖЕ РАБОТАЕТ</div>
-        <h2 className="mt-3 text-[32px] font-extrabold tracking-[-0.03em] md:text-[44px]">Что можно потрогать прямо сейчас</h2>
+        <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-[-0.03em] md:text-[44px]">Что можно потрогать прямо сейчас</h2>
         <div className="mt-8 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
           {BUILT.map(([t, d]) => (
-            <div key={t} className="flex gap-4 rounded-3xl border border-line bg-surface p-6">
+            <div key={t} className="card flex gap-4">
               <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-green-soft text-green"><I.Check /></span>
               <div>
                 <h3 className="font-extrabold">{t}</h3>
@@ -98,11 +109,11 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <section id="business" className="mx-auto max-w-[1240px] scroll-mt-6 px-6 pb-16">
+      <section id="business" className="mx-auto max-w-[1240px] scroll-mt-6 px-4 pb-16 sm:px-6">
         <div className="eyebrow">БИЗНЕС-МОДЕЛЬ</div>
-        <h2 className="mt-3 text-[32px] font-extrabold tracking-[-0.03em] md:text-[44px]">Подписка, школы и вузы</h2>
+        <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-[-0.03em] md:text-[44px]">Подписка, школы и вузы</h2>
         <p className="mt-3 max-w-[720px] text-body">На старте включаем подписку, остальные источники — после беты. Цены — стартовые гипотезы, проверяются в интервью с родителями.</p>
-        <div className="mt-8 overflow-x-auto rounded-3xl border border-line bg-surface">
+        <div className="card-flush mt-8 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-[15px]">
             <thead className="text-sm text-muted">
               <tr><th className="px-6 py-4 font-semibold">Источник</th><th className="px-6 py-4 font-semibold">Цена</th><th className="px-6 py-4 font-semibold">Что входит</th></tr>
@@ -130,8 +141,8 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1240px] gap-5 px-6 pb-16 md:grid-cols-2">
-        <div className="card p-8">
+      <section className="mx-auto grid max-w-[1240px] gap-5 px-4 pb-16 sm:px-6 md:grid-cols-2">
+        <div className="card sm:p-8">
           <div className="eyebrow">ВЫХОД НА РЫНОК</div>
           <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-body">
             <li>Telegram-канал и TikTok/Reels: истории «как я поступил на грант», разборы профилей.</li>
@@ -140,7 +151,7 @@ export default function DemoPage() {
             <li>Рефералка: привёл друга — неделя Pro обоим. Запуск перед сезоном дедлайнов.</li>
           </ul>
         </div>
-        <div className="card p-8">
+        <div className="card sm:p-8">
           <div className="eyebrow">ЦЕЛИ БЕТЫ</div>
           <p className="mt-2 text-sm text-muted">Целевые значения из плана, а не текущие результаты.</p>
           <table className="mt-3 w-full text-[15px]">
@@ -153,7 +164,7 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <section id="partners" className="mx-auto max-w-[1240px] scroll-mt-6 px-6 pb-16">
+      <section id="partners" className="mx-auto max-w-[1240px] scroll-mt-6 px-4 pb-16 sm:px-6">
         <div className="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <div className="eyebrow">ПАРТНЁРАМ</div>
@@ -164,15 +175,16 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1240px] px-6 pb-20">
-        <div className="grad-card rounded-[24px] px-8 py-12 text-center">
-          <h2 className="text-[30px] font-extrabold tracking-[-0.03em] md:text-[40px]">Посмотрите продукт изнутри</h2>
+      <section className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="grad-card rounded-[24px] px-6 py-10 text-center sm:px-8 sm:py-12">
+          <h2 className="text-[26px] font-extrabold tracking-[-0.03em] sm:text-[30px] md:text-[40px]">Посмотрите продукт изнутри</h2>
           <div className="mt-6 flex justify-center"><StartDemoButton light /></div>
           <p className="mx-auto mt-4 max-w-[620px] text-sm text-white/90">
             Честно о демо: ученик вымышленный, данные о вузах ориентировочные и проходят проверку экспертом, ивенты — примеры. Моки, оценки и ИИ работают по-настоящему.
           </p>
         </div>
       </section>
+      <SiteFooter />
     </div>
   );
 }

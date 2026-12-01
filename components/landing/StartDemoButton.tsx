@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { startDemo } from "@/lib/demo";
 
-export default function StartDemoButton({ light = false }: { light?: boolean }) {
+/** Запуск живого демо. light — белая кнопка на синем фоне; compact — обычного размера (плашка для учеников на /demo). */
+export default function StartDemoButton({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
@@ -25,11 +26,17 @@ export default function StartDemoButton({ light = false }: { light?: boolean }) 
             setBusy(false);
           }
         }}
-        className={`rounded-[14px] px-6 py-4 text-base font-extrabold disabled:opacity-60 ${light ? "bg-white text-pri-deep" : "bg-primary text-white hover:bg-primary-ink"}`}
+        className={
+          compact
+            ? "btn-primary"
+            : `rounded-[14px] px-6 py-4 text-base font-extrabold disabled:opacity-60 ${light ? "bg-white text-pri-deep" : "bg-primary text-white hover:bg-primary-ink"}`
+        }
       >
-        {busy ? "Готовим демо…" : "Запустить живое демо"}
+        {busy ? "Готовим демо…" : compact ? "Запустить демо" : "Запустить живое демо"}
       </button>
-      {err && <p className="mt-2 text-sm text-peach">Не удалось загрузить демо. Попробуйте ещё раз.</p>}
+      {err && (compact
+        ? <p className="mt-2 text-sm font-semibold text-red">Не удалось загрузить демо. Попробуй ещё раз.</p>
+        : <p className="mt-2 text-sm text-peach">Не удалось загрузить демо. Попробуйте ещё раз.</p>)}
     </div>
   );
 }

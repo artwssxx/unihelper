@@ -58,6 +58,8 @@ export default function PartnerForm() {
       </label>
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <button className="btn-primary" disabled={!ok || state === "busy"}>{state === "busy" ? "Отправляем…" : "Отправить заявку"}</button>
+        {/* Почему кнопка серая — подсказка рядом (обращение на «вы»: форма для школ, вузов и организаторов). */}
+        {!ok && state !== "err" && <span className="text-sm text-muted">Заполните организацию, имя и контакт и отметьте согласие.</span>}
         {state === "err" && <span className="text-sm font-semibold text-red">Не получилось отправить. Попробуйте ещё раз через минуту.</span>}
       </div>
     </form>

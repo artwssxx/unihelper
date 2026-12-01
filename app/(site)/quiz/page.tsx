@@ -3,6 +3,7 @@
 import { track } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
 import LoginCard from "@/components/auth/LoginCard";
+import * as I from "@/components/icons";
 import MajorPicker from "@/components/MajorPicker";
 import { useAuth } from "@/lib/auth";
 import { useEffect, useState } from "react";
@@ -137,8 +138,8 @@ export default function Quiz() {
   async function submit() {
     const prof = profileSchema.safeParse(p);
     const cont = contactSchema.safeParse(contact);
-    if (!prof.success) return setError("Проверьте ответы анкеты.");
-    if (!cont.success) return setError("Укажите имя и телефон в формате +998 90 123 45 67.");
+    if (!prof.success) return setError("Проверь ответы анкеты.");
+    if (!cont.success) return setError("Укажи имя и телефон в формате +998 90 123 45 67.");
     if (!consent) return setError("Нужно согласие на обработку данных.");
     setBusy(true);
     try {
@@ -158,7 +159,7 @@ export default function Quiz() {
         window.scrollTo({ top: 0 });
       }
     } catch {
-      setError("Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.");
+      setError("Не удалось сохранить. Проверь интернет и попробуй ещё раз.");
       setBusy(false);
     }
   }
@@ -171,7 +172,7 @@ export default function Quiz() {
           <div className="font-extrabold">Анкета сохранена</div>
           <p className="mt-1 text-sm">Последний шаг — регистрация. Профиль, подбор и план сохранятся в аккаунте; кабинет откроется сразу после входа.</p>
         </div>
-        <div className="flex justify-center"><LoginCard next={next} mode="register" /></div>
+        <div className="flex justify-center"><LoginCard next={next} mode="register" lead="Без пароля, за минуту. Ответы анкеты перенесутся в аккаунт." /></div>
       </div>
     );
   }
@@ -180,14 +181,16 @@ export default function Quiz() {
   // Аккаунт уже с анкетой (вошёл тем же Google/Telegram/почтой) — анкету не повторяем, сразу в кабинет.
   if (enabled && (!ready || (user && !stateReady))) return <div className="card h-64 animate-pulse" aria-busy />;
   if (enabled && user && hasProfile && !editing) return <div className="card h-64 animate-pulse" aria-busy />;
+  // Один заголовок и один абзац — в самой карточке входа (раньше над ней дублировались заголовок и текст).
   if (enabled && !user) {
     return (
-      <div className="space-y-5 pt-2">
-        <div>
-          <h1 className="text-[26px] font-extrabold leading-tight sm:text-[34px]">Создай аккаунт — это минута</h1>
-          <p className="mt-2 text-body">Войди через Telegram, Google или почту. Потом короткая анкета: класс, оценки, тесты и цели. Оценки и имя можно подтянуть из eMaktab или EMIS, а сертификаты IELTS и SAT — загрузить файлом.</p>
-        </div>
-        <div className="flex justify-center"><LoginCard next={self} mode="register" /></div>
+      <div className="flex justify-center pt-2">
+        <LoginCard
+          next={self}
+          mode="register"
+          title="Создай аккаунт — это минута"
+          lead="Без пароля. Потом короткая анкета: класс, оценки, тесты и цели. Оценки можно подтянуть из eMaktab или EMIS, сертификаты IELTS и SAT — загрузить файлом."
+        />
       </div>
     );
   }
@@ -288,8 +291,9 @@ export default function Quiz() {
                 onChange={(v) => set({ activitiesCount: Math.max(0, Math.min(30, v ?? 0)) })}
               />
             </label>
-            <button className="chip w-full" data-on={p.ledSomething} onClick={() => set({ ledSomething: !p.ledSomething })}>
-              {p.ledSomething ? "✓ " : ""}Я сам(а) запустил(а) или вёл(а) проект, клуб или команду
+            <button className="chip w-full" data-on={p.ledSomething} aria-pressed={p.ledSomething} onClick={() => set({ ledSomething: !p.ledSomething })}>
+              {p.ledSomething && <I.Check size={16} className="flex-none text-primary" />}
+              Я сам(а) запустил(а) или вёл(а) проект, клуб или команду
             </button>
           </Q>
         )}
@@ -370,12 +374,14 @@ function TestStep(props: { exam: "ielts" | "sat"; title: string; placeholder: st
       <button
         className="chip w-full"
         data-on={notTaken}
+        aria-pressed={notTaken}
         onClick={() => {
           setNotTaken(!notTaken);
           if (!notTaken) props.onChange(null);
         }}
       >
-        {notTaken ? "✓ " : ""}Ещё не сдавал(а)
+        {notTaken && <I.Check size={16} className="flex-none text-primary" />}
+        Ещё не сдавал(а)
       </button>
       {!notTaken && (
         <>

@@ -34,7 +34,7 @@ export default function TelegramReturn() {
       <div className="card max-w-md text-center" role="status">
         {err ? (
           <>
-            <p className="font-semibold">Не получилось войти через Telegram. Попробуйте ещё раз.</p>
+            <p className="font-semibold">Не получилось войти через Telegram. Попробуй ещё раз.</p>
             <a href="/login" className="btn-primary mt-4">Войти снова</a>
           </>
         ) : (
