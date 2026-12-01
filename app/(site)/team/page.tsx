@@ -4,6 +4,7 @@ import FoxMascot from "@/components/brand/FoxMascot";
 import * as I from "@/components/icons";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import TeamGrid from "@/components/team/TeamGrid";
+import TeamTitle from "@/components/team/TeamTitle";
 import type { TeamMember } from "@/lib/content/team";
 import { getContent } from "@/lib/server/contentStore";
 
@@ -30,9 +31,7 @@ export default async function TeamPage() {
         <section className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <div className="eyebrow">КОМАНДА</div>
-            <h1 data-i18n-phrase className="mt-3 text-balance text-[36px] font-extrabold leading-[1.05] tracking-tight sm:text-[52px]">
-              Люди, которые стоят за <span className="serif-accent text-primary">UniHelper</span>
-            </h1>
+            <TeamTitle />
             <p className="mt-4 max-w-[560px] text-base leading-relaxed text-body sm:text-lg">
               Мы делаем поступление за рубеж понятным для школьников и студентов из Узбекистана: честная оценка профиля, план по шагам и подготовка к экзаменам — в одном месте.
             </p>
