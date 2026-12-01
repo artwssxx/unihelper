@@ -64,12 +64,22 @@ export default function PortfolioPage() {
     );
   }, [store, pf]);
 
+  // Ивенты в портфолио — только с отметкой присутствия от организатора (по QR билета), а не по факту записи.
+  const [attendedIds, setAttendedIds] = useState<string[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    apiFetch("/api/events/ticket", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { tickets?: { event_id: string; status: string }[] } | null) => setAttendedIds((d?.tickets ?? []).filter((t) => t.status === "attended").map((t) => t.event_id)))
+      .catch(() => {});
+  }, [user]);
+
   const snap = useMemo(() => {
     if (!pf || !profile) return null;
-    const attended = Object.entries(store?.events ?? {})
-      .filter(([, r]) => r.status === "registered")
-      .map(([id]) => events.find((e) => e.id === id)?.title)
-      .filter((x): x is string => Boolean(x));
+    const attended = attendedIds
+      .map((id) => events.find((e) => e.id === id)?.title)
+      .filter((x): x is string => Boolean(x))
+      .map((t) => `${t} (участие подтверждено организатором)`);
     const tests = [profile.ielts ? `IELTS ${profile.ielts}` : null, profile.sat ? `SAT ${profile.sat}` : null].filter(Boolean).join(" · ") || null;
     return buildSnapshot({
       pf,
@@ -83,7 +93,7 @@ export default function PortfolioPage() {
       contact: store?.contact ?? null,
       canHideBadge,
     });
-  }, [pf, profile, store, events, user, canHideBadge]);
+  }, [pf, profile, store, events, user, canHideBadge, attendedIds]);
 
   if (profile === undefined) return null;
   if (profile === null) return <NeedProfile text="Сайт-портфолио собирается из данных профиля." />;

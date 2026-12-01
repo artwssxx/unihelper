@@ -163,3 +163,6 @@ export const QrIcon = ({ size = 18, className, color }: P) => (
 export const Compare = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M8 3v18M16 3v18M3 8h5M16 8h5M3 16h5M16 16h5" /></svg>
 );
+export const Family = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="8" cy="7" r="3" /><circle cx="17" cy="9" r="2.2" /><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13a5.5 5.5 0 0 1 5.5 5.5V20M14 20v-1a4 4 0 0 1 7.5-1.9" /></svg>
+);

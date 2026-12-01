@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import FoxMascot from "@/components/brand/FoxMascot";
 import GpaCard from "@/components/diary/GpaCard";
 import TodayLessons from "@/components/diary/TodayLessons";
@@ -21,6 +21,8 @@ import { scoreProfile } from "@/lib/scoring/strength";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
 import { useUniPool } from "@/lib/useUniPool";
+import { diffMatch } from "@/lib/matchDiff";
+import { whatChanged, type Change } from "@/lib/whatChanged";
 
 export default function Dashboard() {
   const { profile, store } = useProfile();
@@ -50,7 +52,8 @@ export default function Dashboard() {
     const upcoming = (myEvents.length ? myEvents : EVENTS.filter((e) => e.registrationMode === "unihelper")).slice(0, 2);
     const lastMock = [...(store.mocks ?? [])].filter((m) => m.status === "completed").sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0];
     const weak = lastMock?.weakDomains?.[0];
-    return { strength, picks, steps, weekCount, upcoming, myEventIds: new Set(myEvents.map((e) => e!.id)), weak, lessons: weak ? lessonsForDomainsIn(LESSONS, [weak], 1) : [] };
+    const matchDiff = diffMatch(store.matchSnap, all);
+    return { matchDiff, strength, picks, steps, weekCount, upcoming, myEventIds: new Set(myEvents.map((e) => e!.id)), weak, lessons: weak ? lessonsForDomainsIn(LESSONS, [weak], 1) : [] };
   }, [profile, store, PROGRAMS, EVENTS, LESSONS, pool.programs]);
 
   // История силы профиля: запоминаем новое значение, чтобы показать рост «+N с даты».
@@ -62,6 +65,25 @@ export default function Dashboard() {
     if (cur == null || store?.demo?.active || lastSaved?.score === cur) return;
     update((st) => ({ strengthHistory: [...(st.strengthHistory ?? []), { score: cur, at: new Date().toISOString() }].slice(-30) }));
   }, [cur, lastSaved?.score, store?.demo?.active]);
+
+  // «Что изменилось с прошлого входа»: момент прошлого визита запоминаем один раз и обновляем через пару секунд.
+  const [since, setSince] = useState<string | null | undefined>(undefined);
+  const saved = useRef(false);
+  useEffect(() => {
+    if (store && since === undefined) setSince(store.dashSeenAt ?? null);
+  }, [store, since]);
+  useEffect(() => {
+    if (since === undefined || saved.current || store?.demo?.active) return;
+    saved.current = true;
+    const t = setTimeout(() => update(() => ({ dashSeenAt: new Date().toISOString() })), 2000);
+    return () => clearTimeout(t);
+  }, [since, store?.demo?.active]);
+  const changes = useMemo(
+    () => (since === undefined || !data ? [] : whatChanged({ since, strengthHistory: store?.strengthHistory, currentScore: data.strength.score, mocks: store?.mocks, diarySubjects: store?.diary?.subjects, match: data.matchDiff })),
+    // История силы меняется на этом же визите — считаем по состоянию на открытие главной.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [since, data],
+  );
 
   if (profile === undefined) return null;
   if (profile === null || !data) return <NeedProfile />;
@@ -94,6 +116,8 @@ export default function Dashboard() {
         </div>
         <StrengthCard s={data.strength} prev={prevStrength} className="flex-[1.4_1_460px]" />
       </section>
+
+      {changes.length > 0 && <WhatChanged changes={changes} />}
 
       <section className="mt-6 grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
         <div className="card min-w-0 xl:col-span-2">
@@ -203,5 +227,37 @@ export default function Dashboard() {
       </section>
       <TodayLessons />
     </div>
+  );
+}
+
+/** С прошлого визита: только факты из аккаунта (сила профиля, моки, отметки дневника, сдвиги подбора). */
+function WhatChanged({ changes }: { changes: Change[] }) {
+  const row = (c: Change): { href: string; text: string; icon: React.ReactNode } => {
+    if (c.kind === "strength")
+      return { href: "/profile", icon: <I.Chart size={18} />, text: c.to > c.from ? `Сила профиля выросла с ${c.from} до ${c.to} из 100` : `Сила профиля изменилась с ${c.from} до ${c.to} из 100` };
+    if (c.kind === "mocks") return { href: "/mocks", icon: <I.Timer size={18} />, text: `Новых моков: ${c.count}` };
+    if (c.kind === "marks") return { href: "/diary", icon: <I.Book size={18} />, text: `Новых отметок в дневнике: ${c.count}` };
+    const parts = [c.up.length ? `поднялись: ${c.up.length}` : null, c.down.length ? `опустились: ${c.down.length}` : null].filter(Boolean).join(", ");
+    return { href: "/programs", icon: <I.ListIcon size={18} />, text: `Подбор обновился — программы ${parts}` };
+  };
+  return (
+    <section className="card mt-6">
+      <h2 className="m-0 text-lg font-extrabold">С прошлого визита</h2>
+      <ul className="mt-2 divide-y divide-line-3">
+        {changes.map((c) => {
+          const r = row(c);
+          return (
+            <li key={c.kind}>
+              <Link href={r.href} className="flex min-h-[48px] items-center gap-3 py-2.5">
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-primary-soft text-primary">{r.icon}</span>
+                <span className="min-w-0 flex-1 text-[15px] font-semibold">{r.text}</span>
+                {c.kind === "marks" && c.subjects.length > 0 && <span className="hidden text-sm text-muted sm:inline" translate="no">{c.subjects.join(", ")}</span>}
+                <I.ChevronRight size={18} className="flex-none text-muted" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

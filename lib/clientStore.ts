@@ -133,6 +133,8 @@ export interface Stored {
   diary?: import("./diary").Diary;
   /** Метки подбора с прошлого визита — показать, что изменилось после правок профиля. */
   matchSnap?: import("./matchDiff").MatchSnap;
+  /** Когда ученик в прошлый раз открывал главную — для блока «Что изменилось». */
+  dashSeenAt?: string;
   /** Аккаунт родителя: без своей анкеты, кабинет — /parent. */
   role?: "parent";
 }

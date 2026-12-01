@@ -168,7 +168,7 @@ export async function coinState(db: SupabaseClient, userId: string): Promise<Coi
     tasks: visibleTasks().map((t) => ({ ...t, status: claimed.has(t.id) ? "claimed" : t.kind === "auto" && t.id !== "telegram_channel" && done[t.id] ? "ready" : "todo" })),
     refCode,
     invited: ledger.filter((r) => r.reason === "invite").length,
-    history: ledger.slice(0, 30).map((r) => ({ delta: r.delta, reason: r.reason === "task" ? `task:${r.ref}` : r.reason === "spend" ? `spend:${r.ref.split(":")[0]}` : r.reason, at: r.created_at })),
+    history: ledger.slice(0, 30).map((r) => ({ delta: r.delta, reason: r.reason === "task" ? `task:${r.ref}` : r.reason === "spend" ? `spend:${r.ref.split(":")[0]}` : r.reason === "ach" ? `ach:${r.ref}` : r.reason, at: r.created_at })),
     unlocks: {
       fitReasons: (unlocks ?? []).filter((u) => u.kind === "fit_reasons").map((u) => u.ref),
       portfolioPro: (unlocks ?? []).some((u) => u.kind === "portfolio_pro"),

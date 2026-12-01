@@ -206,4 +206,5 @@ export function gradeFromGroup(name: string | null | undefined): number | null {
 }
 
 /** Подпись оценки: «4.6 из 5». */
-export const gradeText = (v: number, scale: GradeScale) => `${round2(v)} из ${scale}`;
+/** «4,49 из 5» — с запятой, как все числа в интерфейсе. */
+export const gradeText = (v: number, scale: GradeScale) => `${String(round2(v)).replace(".", ",")} из ${scale}`;

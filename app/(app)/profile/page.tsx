@@ -6,6 +6,7 @@ import GradesCard from "@/components/grades/GradesCard";
 import NumberInput from "@/components/NumberInput";
 import CertificateUpload from "@/components/quiz/CertificateUpload";
 import PageHeader from "@/components/ui/PageHeader";
+import DeleteAccount from "@/components/account/DeleteAccount";
 import { fmtNum } from "@/lib/format";
 import { gradesGpa100, gradesSummary } from "@/lib/grades";
 import MajorPicker from "@/components/MajorPicker";
@@ -161,6 +162,7 @@ export default function ProfilePage() {
       <ParentsCard />
 
       <LocalDataCard />
+      <DeleteAccount />
     </div>
   );
 }

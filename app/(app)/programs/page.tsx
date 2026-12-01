@@ -17,9 +17,10 @@ import type { ContactInfo } from "@/lib/profileSchema";
 import { MAJORS } from "@/lib/profileConst";
 import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES, totalCost } from "@/lib/scoring/fit";
 import { matchPrograms, type MatchItem } from "@/lib/scoring/match";
-import type { FitLabel, Major, Profile, Program } from "@/lib/types";
+import type { FitLabel, FitResult, Major, Profile, Program } from "@/lib/types";
 import { useContent } from "@/lib/useContent";
 import { uniKey } from "@/lib/uniName";
+import CompareTable from "@/components/compare/CompareTable";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
@@ -397,6 +398,8 @@ export default function ProgramsPage() {
           />
         ))}
 
+      {tab === "mine" && tabRows.length >= 2 && <ComparePanel rows={tabRows} />}
+
       <div className="grid gap-4 xl:grid-cols-2">
         {filtered.map((item) => (
           <ProgramCard key={item.program.id} item={item} outside={item.outside} inList={mine.includes(item.program.id)} onToggle={() => toggleMine(item.program.id)} onOpen={() => setDetailId(item.program.id)} />
@@ -621,5 +624,36 @@ function LeadModal(props: { item: MatchItem; profile: Profile; profileId: string
         )}
       </div>
     </div>
+  );
+}
+
+/** «Сравнить» в «Моём списке»: выбрать 2–3 программы и посмотреть деньги, метки, требования и сроки рядом. */
+function ComparePanel({ rows }: { rows: { program: Program; fit: FitResult }[] }) {
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState<string[]>(() => rows.slice(0, 3).map((r) => r.program.id));
+  const chosen = rows.filter((r) => picked.includes(r.program.id));
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= 3 ? [...p.slice(1), id] : [...p, id]));
+  if (!open)
+    return (
+      <button type="button" className="btn-secondary self-start" onClick={() => setOpen(true)}>
+        <I.Compare size={18} /> Сравнить программы
+      </button>
+    );
+  return (
+    <section className="card space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="m-0 text-xl font-extrabold">Сравнение</h2>
+        <button type="button" className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-muted" onClick={() => setOpen(false)}><I.Close size={16} /> Скрыть</button>
+      </div>
+      <p className="text-sm text-body">Выбери до трёх программ из своего списка.</p>
+      <div className="tabs-row flex gap-2">
+        {rows.map((r) => (
+          <button key={r.program.id} type="button" className="chip flex-none px-3 py-2 text-sm" data-on={picked.includes(r.program.id)} aria-pressed={picked.includes(r.program.id)} onClick={() => toggle(r.program.id)}>
+            <span translate="no">{r.program.university}</span>
+          </button>
+        ))}
+      </div>
+      {chosen.length >= 2 ? <CompareTable items={chosen} /> : <p className="text-sm text-muted">Отметь хотя бы две программы.</p>}
+    </section>
   );
 }

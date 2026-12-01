@@ -54,7 +54,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
 ];
 const PROFILE: NavItem = { href: "/profile", label: "Профиль", icon: I.User };
 const COINS: NavItem = { href: "/coins", label: "UniCoins", icon: I.Coin };
-const PARENT: NavItem = { href: "/parent", label: "Родителям", icon: I.Shield };
+const PARENT: NavItem = { href: "/parent", label: "Родителям", icon: I.Family };
 const PRICING: NavItem = { href: "/pricing", label: "Тарифы", icon: I.Card };
 const ALL = [...GROUPS.flatMap((g) => g.items), PROFILE, COINS, PARENT, PRICING];
 

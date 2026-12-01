@@ -5,9 +5,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { update, useStore, type EventRegistration } from "@/lib/clientStore";
 import { TYPE_LABEL, eventGroups, isForYou, tagName, typeName, type EventItem } from "@/lib/content/events";
 import { useContent } from "@/lib/useContent";
+import { apiFetch, useAuth } from "@/lib/auth";
+import { checkinLink } from "@/lib/telegram/staff";
 import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou";
 import EventText from "@/components/events/EventText";
-import { Calendar, Close, External } from "@/components/icons";
+import { Calendar, Check, Close, External } from "@/components/icons";
 import DateBadge, { TZ } from "@/components/ui/DateBadge";
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
@@ -59,6 +61,16 @@ export default function EventsPage() {
   const tags = useMemo(() => [...new Set(EVENTS.flatMap((e) => e.tags).filter((t) => t !== "any"))].sort((a, b) => tagName(a).localeCompare(tagName(b))), [EVENTS]);
 
   const regs = useMemo(() => store?.events ?? {}, [store?.events]);
+  // Отметки присутствия от организатора (сервер): такие ивенты идут в портфолио с пометкой «подтверждено».
+  const { user } = useAuth();
+  const [attended, setAttended] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!user) return;
+    apiFetch("/api/events/ticket", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { tickets?: { event_id: string; status: string }[] } | null) => setAttended(new Set((d?.tickets ?? []).filter((t) => t.status === "attended").map((t) => t.event_id))))
+      .catch(() => {});
+  }, [user]);
   const isMine = useCallback((e: EventItem) => Boolean(regs[e.id] && regs[e.id].status !== "cancelled"), [regs]);
   const list = useMemo(
     () =>
@@ -106,9 +118,11 @@ export default function EventsPage() {
             </p>
             <p className="mt-0.5 text-[13px] text-muted">
               <span translate="no">{e.organizer}</span> · <span translate="no">{e.location}</span>
-              {reg && reg.status !== "cancelled" && (
+              {attended.has(e.id) ? (
+                <> · <span className="inline-flex items-center gap-1 font-bold text-green"><Check size={14} />участие подтверждено</span></>
+              ) : reg && reg.status !== "cancelled" ? (
                 <> · <span className="font-bold text-green">{reg.status === "waitlist" ? "в листе ожидания" : "ты записан(а)"}</span></>
-              )}
+              ) : null}
             </p>
             {shownTags.length > 0 && (
               <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Направления">
@@ -121,12 +135,15 @@ export default function EventsPage() {
                 <a href={e.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary py-2.5 text-sm">
                   Регистрация у организатора <External size={15} />
                 </a>
-              ) : reg && reg.status !== "cancelled" ? (
+              ) : attended.has(e.id) ? null : reg && reg.status !== "cancelled" ? (
                 <>
                   <button className="btn-primary py-2.5 text-sm" onClick={() => setTicketFor(e)}>Мой билет</button>
                   <button
                     className="btn-secondary py-2.5 text-sm"
-                    onClick={() => update((s) => ({ events: { ...(s.events ?? {}), [e.id]: { ...reg, status: "cancelled" } } }))}
+                    onClick={() => {
+                      update((s) => ({ events: { ...(s.events ?? {}), [e.id]: { ...reg, status: "cancelled" } } }));
+                      syncTicket(e.id, reg.ticket, "cancelled");
+                    }}
                   >
                     Отменить запись
                   </button>
@@ -283,6 +300,13 @@ function CoverZoom({ e, onClose }: { e: EventItem; onClose: () => void }) {
   );
 }
 
+const BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
+
+/** Билет — на сервер: по нему организатор отметит присутствие (в демо и без входа просто не уйдёт). */
+function syncTicket(eventId: string, ticket: string, status: "registered" | "waitlist" | "cancelled") {
+  void apiFetch("/api/events/ticket", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ eventId, ticket, status }) }).catch(() => {});
+}
+
 function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: NonNullable<ReturnType<typeof useStore>>; onClose: () => void; onDone: () => void }) {
   const [answers, setAnswers] = useState<string[]>(e.questions.map(() => ""));
   const [shared, setShared] = useState<string[]>(["name"]);
@@ -297,6 +321,7 @@ function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: Non
       at: new Date().toISOString(),
     };
     update((s) => ({ events: { ...(s.events ?? {}), [e.id]: reg } }));
+    syncTicket(e.id, reg.ticket, reg.status as "registered" | "waitlist");
     onDone();
   }
 
@@ -345,8 +370,12 @@ function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: Non
 function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onClose: () => void }) {
   const [svg, setSvg] = useState("");
   useEffect(() => {
-    QRCode.toString(`unihelper:ticket:${e.id}:${reg.ticket}`, { type: "svg", margin: 1, color: { dark: "#0E1A3A", light: "#FFFFFF" } }).then(setSvg);
-  }, [e.id, reg.ticket]);
+    // QR открывает бота: организатор из команды бота сканирует камерой и отмечает присутствие.
+    const value = BOT ? checkinLink(BOT, reg.ticket) : `unihelper:ticket:${e.id}:${reg.ticket}`;
+    QRCode.toString(value, { type: "svg", margin: 1, color: { dark: "#0E1A3A", light: "#FFFFFF" } }).then(setSvg);
+    // Записи, сделанные до серверных билетов, тоже должны находиться по QR.
+    if (reg.status !== "cancelled") syncTicket(e.id, reg.ticket, reg.status);
+  }, [e.id, reg.ticket, reg.status]);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,14,28,.5)] p-4" onClick={onClose}>
       <div role="dialog" aria-modal aria-labelledby="tT" className="card w-full max-w-sm space-y-4 text-center" onClick={(ev) => ev.stopPropagation()}>
@@ -355,7 +384,7 @@ function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onC
         {reg.status === "registered" && (
           <div className="mx-auto w-48" role="img" aria-label="QR-код билета для отметки присутствия" dangerouslySetInnerHTML={{ __html: svg }} />
         )}
-        <p className="text-xs text-muted">Покажи QR организатору на входе. Если подключить Telegram-бота в профиле, он напомнит об ивенте в недельной сводке.</p>
+        <p className="text-xs text-muted">Покажи QR организатору на входе: он отсканирует его камерой телефона и отметит присутствие — участие появится в портфолио с пометкой «подтверждено». Telegram-бот из профиля напомнит об ивенте в недельной сводке.</p>
         <button className="btn-primary w-full" onClick={onClose}>Готово</button>
       </div>
     </div>
