@@ -1,6 +1,7 @@
 import Link from "next/link";
 import * as I from "@/components/icons";
 import StartDemoButton from "@/components/landing/StartDemoButton";
+import Wordmark from "@/components/brand/Wordmark";
 
 export const metadata = {
   title: "UniHelper — демо для инвесторов",
@@ -34,7 +35,7 @@ export default function DemoPage() {
       <header className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-6 py-5">
         <Link href="/" className="flex items-center gap-2.5">
           <I.Logo size={30} />
-          <span className="text-xl font-extrabold tracking-tight">UniHelper</span>
+          <Wordmark className="text-xl" />
         </Link>
         <span className="pill bg-orange-soft text-orange-ink-2">Для инвесторов</span>
       </header>

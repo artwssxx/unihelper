@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import * as I from "@/components/icons";
+import Wordmark from "@/components/brand/Wordmark";
 
 export default function AdminLogin({ configured }: { configured: boolean }) {
   const [pw, setPw] = useState("");
@@ -21,7 +22,7 @@ export default function AdminLogin({ configured }: { configured: boolean }) {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <form onSubmit={submit} className="card w-full max-w-sm space-y-4">
-        <div className="flex items-center gap-2.5"><I.Logo /><span className="text-lg font-extrabold">UniHelper · админка</span></div>
+        <div className="flex items-center gap-2.5"><I.Logo /><span className="text-lg font-extrabold"><Wordmark /> · админка</span></div>
         {!configured ? (
           <p className="text-sm text-body">Админка не настроена: задайте переменную окружения <b>ADMIN_PASSWORD</b> в настройках Vercel и сделайте повторный деплой.</p>
         ) : (

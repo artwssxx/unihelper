@@ -1,4 +1,5 @@
 // Штриховые иконки в стиле макетов (stroke 2, round caps).
+import FoxMark from "@/components/brand/FoxMark";
 type P = { size?: number; className?: string; color?: string };
 
 const base = (size: number, color: string | undefined, className: string | undefined) => ({
@@ -14,12 +15,8 @@ const base = (size: number, color: string | undefined, className: string | undef
   "aria-hidden": true,
 });
 
-export const Logo = ({ size = 28, className }: P) => (
-  <svg {...base(size, "#E8652B", className)}>
-    <path d="M22 10 12 5 2 10l10 5 10-5z" />
-    <path d="M6 12v5c3 2 9 2 12 0v-5" />
-  </svg>
-);
+// Логотип — живой лис (components/brand/FoxMark.tsx); чуть крупнее строки иконок, чтобы читалась мордочка.
+export const Logo = ({ size = 28, className }: P) => <FoxMark size={Math.round(size * 1.25)} className={className} />;
 export const Home = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /></svg>
 );

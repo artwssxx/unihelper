@@ -3,7 +3,9 @@
 import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import CatMascot, { type CatMood } from "@/components/advisor/CatMascot";
+import FoxMark from "@/components/brand/FoxMark";
+import FoxMascot from "@/components/brand/FoxMascot";
+import type { FoxMood } from "@/components/brand/foxParts";
 import RichText from "@/components/advisor/RichText";
 import { Globe, Pen, Send, Spark, Target } from "@/components/icons";
 import NeedProfile from "@/components/NeedProfile";
@@ -35,7 +37,7 @@ export default function Assistant() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [mood, setMood] = useState<CatMood>("wave");
+  const [mood, setMood] = useState<FoxMood>("wave");
   const [tip, setTip] = useState(0);
   const bottom = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -151,7 +153,7 @@ export default function Assistant() {
           </div>
           <div className="relative flex flex-none flex-col items-center self-end sm:self-center">
             <div key={bubble} className="tip-in mb-1 hidden max-w-[170px] rounded-2xl bg-surface-solid px-3 py-2 text-center text-xs font-semibold text-ink shadow-lg sm:block" aria-live="polite">{bubble}</div>
-            <CatMascot mood={mood} size={128} className="h-auto w-[78px] sm:w-[128px]" />
+            <FoxMascot variant="solo" mood={mood} className="fx-on-dark h-auto w-[92px] sm:w-[150px]" />
           </div>
         </div>
       </section>
@@ -179,7 +181,7 @@ export default function Assistant() {
             </div>
           ) : (
             <div key={i} className="msg-in flex items-end gap-2">
-              <span className="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-orange-soft"><CatMascot head size={30} mood={busy && i === messages.length - 1 ? "thinking" : "idle"} /></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center overflow-hidden rounded-full bg-orange-soft"><FoxMark size={32} mood={busy && i === messages.length - 1 ? "thinking" : "idle"} /></span>
               <div translate="no" className="max-w-[85%] rounded-[20px] rounded-bl-md border border-line bg-surface-solid px-4 py-3 text-[15px] leading-relaxed shadow-sm">
                 {m.content ? <RichText text={m.content} /> : waiting && i === messages.length - 1 ? (
                   <span className="flex items-center gap-2 text-muted"><span className="flex gap-1"><i className="typing-dot" /><i className="typing-dot" /><i className="typing-dot" /></span> Юни думает…</span>

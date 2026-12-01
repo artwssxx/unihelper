@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { Logo } from "@/components/icons";
 import PrintButton from "@/components/PrintButton";
 import { findCertificate } from "@/lib/server/certificates";
 import { SITE_URL } from "@/lib/site";
+import FoxMark from "@/components/brand/FoxMark";
+import Wordmark from "@/components/brand/Wordmark";
 
 // Сертификат курса: бланк A4 (альбомный) для печати или PDF и проверка подлинности по коду.
 // Страница открыта по ссылке, но не индексируется.
@@ -34,7 +35,7 @@ export default async function CertificatePage({ params }: P) {
       <article className="mx-auto aspect-[297/210] w-full max-w-[1000px] overflow-hidden rounded-[18px] border border-line bg-surface-solid p-[3%] shadow-[var(--shadow)] print:max-w-none print:rounded-none print:border-0 print:shadow-none">
         <div className="flex h-full flex-col justify-between rounded-[12px] border-2 border-primary-mid p-[5%] text-center">
           <div className="flex items-center justify-center gap-2 text-[clamp(14px,2.2vw,22px)] font-extrabold">
-            <Logo size={30} /> UniHelper
+            <FoxMark size={40} animated={false} /> <Wordmark />
           </div>
           <div>
             <div className="text-[clamp(11px,1.5vw,15px)] font-extrabold tracking-[0.3em] text-orange-ink">СЕРТИФИКАТ</div>

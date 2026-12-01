@@ -11,6 +11,7 @@ import DemoTour from "./DemoTour";
 import LangSwitch from "./LangSwitch";
 import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
+import Wordmark from "@/components/brand/Wordmark";
 
 const MAIN = [
   { href: "/dashboard", label: "Главная", icon: I.Home },
@@ -177,7 +178,7 @@ function Brand() {
     <Link href="/" className="flex items-center gap-2.5 px-2 pb-[22px]">
       <I.Logo />
       <div>
-        <div className="text-[17px] font-extrabold">UniHelper</div>
+        <div className="text-[17px]"><Wordmark /></div>
         <div className="text-xs text-muted">Admissions workspace</div>
       </div>
     </Link>

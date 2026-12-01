@@ -5,11 +5,14 @@ import Analytics from "@/components/Analytics";
 import I18n from "@/components/I18n";
 import TelegramBridge from "@/components/TelegramBridge";
 import { AuthProvider } from "@/lib/auth";
+import { SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin", "cyrillic"], weight: ["400", "500", "600", "700", "800"] });
 const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: "italic" });
 
 export const metadata: Metadata = {
+  // Абсолютные ссылки на превью (app/opengraph-image.png) и иконки.
+  metadataBase: new URL(SITE_URL),
   title: "UniHelper — поступление за рубеж по плану",
   description:
     "Портфолио, честная оценка, подбор программ и грантов, моки SAT и IELTS и дорожная карта — в одном месте.",

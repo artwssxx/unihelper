@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as I from "@/components/icons";
 import ThemeToggle from "@/components/ThemeToggle";
+import Wordmark from "@/components/brand/Wordmark";
 
 const NAV = [
   { href: "/admin", label: "Обзор", icon: I.Home },
@@ -31,7 +32,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <Link href="/admin" className="flex items-center gap-2.5">
             <I.Logo />
             <div>
-              <div className="font-extrabold">UniHelper</div>
+              <div><Wordmark /></div>
               <div className="text-xs text-muted">Админка</div>
             </div>
           </Link>

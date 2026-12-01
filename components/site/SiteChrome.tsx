@@ -2,6 +2,7 @@ import Link from "next/link";
 import ConsentLink from "@/components/ConsentLink";
 import * as I from "@/components/icons";
 import LangSwitch from "@/components/LangSwitch";
+import Wordmark from "@/components/brand/Wordmark";
 
 // Шапка и подвал публичных страниц (блог, курсы). Рендерится на сервере; переключатель языка — клиентский.
 
@@ -16,7 +17,7 @@ export function SiteHeader({ active }: { active?: "/blog" | "/courses" }) {
     <header className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
       <Link href="/" className="flex items-center gap-2.5">
         <I.Logo size={30} />
-        <span className="text-xl font-extrabold tracking-tight">UniHelper</span>
+        <Wordmark className="text-xl" />
       </Link>
       <nav aria-label="Разделы сайта" className="flex items-center gap-1 text-sm font-bold">
         {NAV.map((n) => (

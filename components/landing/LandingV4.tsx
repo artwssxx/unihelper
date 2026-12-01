@@ -4,17 +4,13 @@ import ConsentLink from "@/components/ConsentLink";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
+import FoxMark from "@/components/brand/FoxMark";
+import FoxMascot from "@/components/brand/FoxMascot";
 import { LANDING, LANGS, type Lang } from "@/lib/i18n/landing";
 import { setLang, useLang } from "@/lib/i18n/lang";
 import s from "./landing.module.css";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
-const Logo = ({ size = 28, color = "var(--acc)" }: { size?: number; color?: string }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={{ stroke: color }} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M22 10 12 5 2 10l10 5 10-5z" />
-    <path d="M6 12v5c3 2 9 2 12 0v-5" />
-  </svg>
-);
 
 function useReducedMotion() {
   const [r, setR] = useState(false);
@@ -71,8 +67,8 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
     <nav className={s.nav} aria-label="Главное меню">
       <div className={cx(s.navIn, s.glass)}>
         <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Logo />
-          <span className={s.brand}>UniHelper</span>
+          <FoxMark size={36} />
+          <span className={s.brand} translate="no">Uni<span className="wm-helper">Helper</span></span>
         </a>
         <div className={s.navLinks}>
           <a href="#play">{t.nav.play}</a>
@@ -156,11 +152,12 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
               })}
             </div>
             <div className={s.core}>
-              <Logo size={40} color="#FFD2BC" />
-              <div style={{ fontWeight: 800, fontSize: "clamp(16px,2.2vw,22px)", marginTop: 8 }}>{t.hero.core}</div>
-              <div style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{t.hero.coreSub}</div>
+              <div className={s.coreLabel}><b>{t.hero.core}</b> {t.hero.coreSub}</div>
             </div>
             <div className={s.sticker} style={{ right: "4%", top: "12%" }}>{t.hero.sticker}</div>
+          </div>
+          <div className={s.foxStage}>
+            <FoxMascot className="fx-on-blue" label={t.hero.foxLabel} />
           </div>
         </div>
       </div>
@@ -570,7 +567,7 @@ function Footer({ t }: { t: T }) {
     <footer className={s.wrap} style={{ padding: "60px 24px 30px" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between", fontSize: 14, color: "var(--muted)" }}>
         <div style={{ maxWidth: 300, lineHeight: 1.6 }}>
-          <div style={{ fontWeight: 800, fontSize: 18, color: "var(--text)" }}>UniHelper</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, color: "var(--text)" }}><FoxMark size={30} /><span translate="no">Uni<span className="wm-helper">Helper</span></span></div>
           {t.footer.tagline}
         </div>
         <div style={{ display: "flex", gap: 56, flexWrap: "wrap" }}>

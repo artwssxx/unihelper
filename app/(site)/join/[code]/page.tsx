@@ -5,6 +5,7 @@ import { use, useEffect, useState } from "react";
 import LoginCard from "@/components/auth/LoginCard";
 import * as I from "@/components/icons";
 import { apiFetch, useAuth } from "@/lib/auth";
+import Wordmark from "@/components/brand/Wordmark";
 
 // Приглашение от родителя: ребёнок входит (Telegram, Google, почта) и принимает — родитель начинает видеть прогресс.
 export default function JoinPage({ params }: { params: Promise<{ code: string }> }) {
@@ -34,7 +35,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-4 py-10">
-      <div className="flex items-center gap-2.5"><I.Logo /><span className="text-xl font-extrabold">UniHelper</span></div>
+      <div className="flex items-center gap-2.5"><I.Logo /><Wordmark className="text-xl" /></div>
       {info === undefined ? (
         <div className="h-40 animate-pulse rounded-[24px] bg-line-3" role="status" aria-label="Загружаем" />
       ) : info === null ? (

@@ -14,7 +14,7 @@ export interface LandingDict {
   hero: {
     badgeNew: string; badge: string;
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
-    sub: string; cta: string; how: string; core: string; coreSub: string; sticker: string; essay: string;
+    sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
   };
   marquee: string[];
   play: {
@@ -52,7 +52,7 @@ const ru: LandingDict = {
     badgeNew: "новое", badge: "Моки SAT и IELTS с хард-режимом",
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкенте"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
-    cta: "Собрать профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", sticker: "без «шансов в %»", essay: "Эссе",
+    cta: "Собрать профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", foxLabel: "Юни, лис-помощник UniHelper, играет с кубиками вузов", sticker: "без «шансов в %»", essay: "Эссе",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "Need-based aid США", "Частные вузы Узбекистана", "IELTS", "SAT"],
   play: {
@@ -131,7 +131,7 @@ const uz: LandingDict = {
     badgeNew: "yangi", badge: "Qattiq rejimli SAT va IELTS sinov testlari",
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
-    cta: "Profil yaratish", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", sticker: "«% imkoniyat»siz", essay: "Esse",
+    cta: "Profil yaratish", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", foxLabel: "Yuni — UniHelper tulki-yordamchisi universitet kubiklari bilan o‘ynayapti", sticker: "«% imkoniyat»siz", essay: "Esse",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "AQShda need-based aid", "O‘zbekistondagi xususiy OTMlar", "IELTS", "SAT"],
   play: {
@@ -210,7 +210,7 @@ const en: LandingDict = {
     badgeNew: "new", badge: "SAT and IELTS mocks with hard mode",
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
-    cta: "Build my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", sticker: "no “% chances”", essay: "Essay",
+    cta: "Build my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", foxLabel: "Yuni, the UniHelper fox, playing with university blocks", sticker: "no “% chances”", essay: "Essay",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "US need-based aid", "Private universities in Uzbekistan", "IELTS", "SAT"],
   play: {

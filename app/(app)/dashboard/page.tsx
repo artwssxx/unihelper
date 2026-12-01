@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
-import CatMascot from "@/components/advisor/CatMascot";
+import FoxMascot from "@/components/brand/FoxMascot";
 import GpaCard from "@/components/diary/GpaCard";
 import TodayLessons from "@/components/diary/TodayLessons";
 import FitPills from "@/components/FitPills";
@@ -179,7 +179,7 @@ export default function Dashboard() {
               <h2 className="m-0 text-xl font-extrabold">AI Advisor · Юни</h2>
               <p className="mb-4 mt-2.5 text-sm leading-relaxed text-navy-text">Спроси про программы, гранты или эссе — отвечаю с учётом твоего профиля.</p>
             </div>
-            <CatMascot size={76} className="-mb-2 -mt-1 flex-none" />
+            <FoxMascot variant="solo" className="fx-on-dark -mb-3 -mt-2 h-auto w-[96px] flex-none" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href={`/assistant?q=${encodeURIComponent("Хватит ли мне IELTS 6.5?")}`} className="rounded-full border border-navy-line bg-navy-2 px-3 py-2 text-[13px] font-semibold">Хватит ли мне IELTS 6.5?</Link>
