@@ -6,7 +6,7 @@ import { update, useStore, type EventRegistration } from "@/lib/clientStore";
 import { TYPE_LABEL, eventGroups, isForYou, tagName, typeName, type EventItem } from "@/lib/content/events";
 import { useContent } from "@/lib/useContent";
 import { apiFetch, useAuth } from "@/lib/auth";
-import { checkinLink } from "@/lib/telegram/staff";
+import { checkinLink } from "@/lib/telegram/checkin";
 import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou";
 import EventText from "@/components/events/EventText";
 import { Calendar, Check, Close, External } from "@/components/icons";
