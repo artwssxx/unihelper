@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 import ItemForm from "@/components/activities/ItemForm";
+import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { apiFetch } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { update, useStore } from "@/lib/clientStore";
@@ -11,6 +14,11 @@ import {
 } from "@/lib/activities";
 
 const TONE: Record<Letter, string> = { A: "bg-green-soft text-green", B: "bg-green-soft text-green", C: "bg-primary-soft text-primary-ink", D: "bg-orange-soft text-orange-ink", E: "bg-red-soft text-red" };
+// Примеры для пустого списка: нажатие открывает форму с уже выбранной категорией.
+const EXAMPLES: Record<ItemKind, [string, string][]> = {
+  activity: [["Клуб или кружок", "academic"], ["Волонтёрство", "leadership_service"], ["Спорт", "athletics"], ["IT-проект", "stem_research"], ["Помощь семье", "family"]],
+  honor: [["Олимпиада", "olympiad"], ["Сертификат", "academic"], ["Стипендия", "scholarship"], ["Конкурс по искусству", "arts"]],
+};
 
 /** Активности и награды как в Common App: список, порядок, оценка A–E и экспорт. */
 export default function ActivitiesPage() {
@@ -78,23 +86,22 @@ export default function ActivitiesPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">АКТИВНОСТИ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Активности и награды</h1>
-        <p className="mt-2 max-w-[720px] text-body">Как в Common App: до 10 активностей и 5 наград, самое важное — сверху. ИИ оценивает название и описание от A до E и подсказывает одно конкретное улучшение, но не переписывает текст за тебя. Список обновляет анкету: число активностей, уровень наград и лидерство.</p>
-      </section>
+      <PageHeader
+        title="Активности и награды"
+        lead="Как в Common App: до 10 активностей и 5 наград, самое важное — сверху. ИИ оценивает название и описание от A до E и подсказывает одно конкретное улучшение, но не переписывает текст за тебя. Список обновляет анкету: число активностей, уровень наград и лидерство."
+      />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="tabs-row" role="tablist">
           {(["activity", "honor"] as ItemKind[]).map((k) => (
             <button key={k} role="tab" aria-selected={tab === k} className="chip px-4 py-2.5 text-sm" data-on={tab === k} onClick={() => { setTab(k); setEditing(null); }}>
-              {k === "activity" ? "Активности" : "Награды"} ({count(k)}/{MAX_ITEMS[k]})
+              {k === "activity" ? `Активности: ${count(k)} из ${MAX_ITEMS[k]}` : `Награды: ${count(k)} из ${MAX_ITEMS[k]}`}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
-          {items.length > 0 && <button className="btn-secondary px-4 py-2 text-sm" onClick={copy}>Скопировать для Common App</button>}
-          <button className="btn-primary px-4 py-2 text-sm" disabled={full || Boolean(editing)} onClick={() => setEditing(emptyItem(tab))}>+ {tab === "activity" ? "Активность" : "Награда"}</button>
+          {items.length > 0 && <button className="btn-secondary py-2.5 text-sm" onClick={copy}>Скопировать для Common App</button>}
+          {(list.length > 0 || editing) && <button className="btn-primary py-2.5 text-sm" disabled={full || Boolean(editing)} onClick={() => setEditing(emptyItem(tab))}><I.Plus size={18} /> {tab === "activity" ? "Активность" : "Награда"}</button>}
         </div>
       </div>
       {note && <p className="text-sm font-semibold" role="status">{note}</p>}
@@ -105,11 +112,25 @@ export default function ActivitiesPage() {
       )}
 
       {!list.length && !editing ? (
-        <section className="card text-sm text-body">
-          {tab === "activity"
-            ? "Добавь всё, чем занимаешься вне уроков: клубы, проекты, волонтёрство, спорт, работу, помощь семье. Даже «помогаю младшим братьям с уроками» — это активность."
-            : "Добавь олимпиады, конкурсы, сертификаты и стипендии — с уровнем: школа, город, область, страна, международный."}
-        </section>
+        <EmptyState
+          icon={tab === "activity" ? <I.Target size={20} /> : <I.Award size={20} />}
+          title={tab === "activity" ? "Активностей пока нет" : "Наград пока нет"}
+          text={
+            <>
+              {tab === "activity"
+                ? "Добавь всё, чем занимаешься вне уроков: клубы, проекты, волонтёрство, спорт, работу, помощь семье. Даже «помогаю младшим братьям с уроками» — это активность."
+                : "Добавь олимпиады, конкурсы, сертификаты и стипендии — с уровнем: школа, город, область, страна, международный."}
+              <span className="mt-3 flex flex-wrap gap-2">
+                {EXAMPLES[tab].map(([label, category]) => (
+                  <button key={label} type="button" className="chip px-3 py-2 text-sm" onClick={() => setEditing({ ...emptyItem(tab), category })}>
+                    {label}
+                  </button>
+                ))}
+              </span>
+            </>
+          }
+          action={<button className="btn-primary py-2.5 text-sm" onClick={() => setEditing(emptyItem(tab))}><I.Plus size={18} /> {tab === "activity" ? "Добавить активность" : "Добавить награду"}</button>}
+        />
       ) : (
         <ol className="space-y-3">
           {list.map((i, n) => {
@@ -138,16 +159,16 @@ export default function ActivitiesPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <button className="btn-primary px-3.5 py-2 text-sm" disabled={busy === i.id} onClick={() => grade(i)}>{busy === i.id ? "Оцениваем…" : i.grade ? "Оценить заново" : "Оценить"}</button>
                   <button className="btn-secondary px-3.5 py-2 text-sm" onClick={() => setEditing(i)}>Изменить</button>
-                  <button className="btn-secondary px-3 py-2 text-sm" disabled={n === 0} onClick={() => move(i.id, -1)} aria-label="Выше">↑</button>
-                  <button className="btn-secondary px-3 py-2 text-sm" disabled={n === list.length - 1} onClick={() => move(i.id, 1)} aria-label="Ниже">↓</button>
-                  <button className="ml-auto px-2 py-2 text-sm font-bold text-muted hover:text-red" onClick={() => remove(i.id)}>Удалить</button>
+                  <button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:border-primary-mid disabled:opacity-40" disabled={n === 0} onClick={() => move(i.id, -1)} aria-label="Выше"><I.ChevronUp size={18} /></button>
+                  <button className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:border-primary-mid disabled:opacity-40" disabled={n === list.length - 1} onClick={() => move(i.id, 1)} aria-label="Ниже"><I.ChevronDown size={18} /></button>
+                  <button className="ml-auto inline-flex min-h-9 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:text-red" onClick={() => remove(i.id)}>Удалить</button>
                 </div>
               </li>
             );
           })}
         </ol>
       )}
-      <p className="text-xs text-muted">Шкала: A — отлично и хорошо написано, B — хорошо, есть небольшие пробелы, C — базово, D — расплывчато или не хватает фактов, E — нужно переписать. Итог считает код: описание весит больше названия.</p>
+      {items.some((i) => i.grade) && <p className="text-xs text-muted">Шкала: A — отлично и хорошо написано, B — хорошо, есть небольшие пробелы, C — базово, D — расплывчато или не хватает фактов, E — нужно переписать. Итог считает код: описание весит больше названия.</p>}
     </div>
   );
 }

@@ -18,13 +18,13 @@ export default function VersionsPanel({ doc, onRestore, onSave }: { doc: EssayDo
         <p className="text-sm text-body">Версия сохраняется при каждой проверке и по кнопке. Хранятся последние 15.</p>
         <button className="btn-secondary px-4 py-2 text-sm" onClick={onSave}>Сохранить версию</button>
       </div>
-      {!list.length ? <p className="text-sm text-muted">Версий пока нет.</p> : (
+      {!list.length ? <p className="text-sm text-muted">Версий пока нет — первая сохранится при проверке или по кнопке «Сохранить версию».</p> : (
         <ul className="divide-y divide-line-3 rounded-2xl border border-line">
           {list.map((x) => (
             <li key={x.v}>
               <button type="button" className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm ${sel === x.v ? "bg-primary-soft" : ""}`} onClick={() => setSel(x.v)} aria-pressed={sel === x.v}>
-                <span><b>Версия {x.v}</b> <span className="text-muted">· {fmtDate(x.at)} · {wordCount(x.text)} слов</span></span>
-                {x.score != null && <span className="pill bg-line-3 text-ink-2">{x.score} из 100</span>}
+                <span><b>{`Версия ${x.v}`}</b> <span className="text-muted">{`· ${fmtDate(x.at)} · ${wordCount(x.text)} слов`}</span></span>
+                {x.score != null && <span className="pill bg-line-3 text-ink-2">{`${x.score} из 100`}</span>}
               </button>
             </li>
           ))}
@@ -33,7 +33,7 @@ export default function VersionsPanel({ doc, onRestore, onSave }: { doc: EssayDo
       {v && (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <b className="text-sm">Версия {v.v} → текущий текст</b>
+            <b className="text-sm">{`Версия ${v.v} и текущий текст`}</b>
             <button className="btn-secondary px-3 py-1.5 text-sm" disabled={!changed} onClick={() => onRestore(v.text)}>Вернуть эту версию</button>
           </div>
           <div className="flex flex-wrap gap-3 text-xs"><span className="rounded bg-green-soft px-1.5 text-green">добавлено</span><span className="rounded bg-red-soft px-1.5 text-red line-through">удалено</span></div>

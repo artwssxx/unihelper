@@ -1,8 +1,10 @@
-// Повторение ошибок: вопросы, где ученик ошибся в моках и мини-тестах уроков, становятся карточками с расписанием FSRS.
+// Повторение ошибок: вопросы, где ученик ошибся в моках и мини-тестах уроков, становятся карточками с расписанием FSRS
+// (в интерфейсе — «по расписанию повторений», без названия алгоритма).
 // Карточка хранит условие, правильный ответ и объяснение — их показывают уже после завершения модуля или урока,
 // поэтому ответы не уходят на клиент раньше времени. Идея и алгоритм — из IHT LMS (с разрешения автора).
 
 import { AGAIN, GOOD, newItem, recallNow, review, type FsrsState } from "./fsrs";
+import { DOMAIN_LABEL } from "./mocks/labels";
 import type { QuizQuestion } from "./quiz";
 
 export interface ReviewCard extends FsrsState {
@@ -58,7 +60,16 @@ export function addCards(
 }
 
 /** Подпись экзамена карточки. */
-export const examLabel = (e: ReviewCard["exam"]) => (e === "other" ? "Уроки" : e.toUpperCase());
+export const examLabel = (e: ReviewCard["exam"]) => (e === "other" ? "Уроки" : e === "sat" ? "SAT" : "IELTS");
+
+/**
+ * Тема карточки для подписи — как в разборе мока: домены SAT — из DOMAIN_LABEL, у IELTS Reading тема — тип вопроса
+ * (в моке домен — «Passage 1/2/3», это не тема), без типа — просто «IELTS Reading».
+ */
+export function topicLabel(c: Pick<ReviewCard, "domain" | "skill">): string {
+  if (/^Passage \d+$/.test(c.domain)) return c.skill?.trim() || "IELTS Reading";
+  return DOMAIN_LABEL[c.domain] ?? c.domain;
+}
 
 /** Карточки к повторению сейчас: сначала самые просроченные. */
 export const dueCards = (cards: ReviewCard[], now = new Date()) => cards.filter((c) => Date.parse(c.dueAt) <= now.getTime()).sort((a, b) => a.dueAt.localeCompare(b.dueAt));
@@ -82,17 +93,25 @@ export function answerCard(c: ReviewCard, correct: boolean, now = new Date()): R
   return { ...c, ...review(c, correct ? GOOD : AGAIN, now), updatedAt: now.toISOString() };
 }
 
-/** Освоение тем: удержится ли тема в памяти через неделю — средняя вероятность по карточкам, из 100. */
-export function mastery(cards: ReviewCard[], now = new Date()): { domain: string; exam: ReviewCard["exam"]; cards: number; due: number; score: number }[] {
+/**
+ * Освоение тем: удержится ли тема в памяти через неделю — средняя вероятность по карточкам, из 100.
+ * domain — подпись темы (topicLabel); reviewed — сколько карточек уже повторяли (0 — оценки ещё нет).
+ */
+export function mastery(cards: ReviewCard[], now = new Date()): { domain: string; exam: ReviewCard["exam"]; cards: number; due: number; score: number; reviewed: number }[] {
   const by = new Map<string, ReviewCard[]>();
-  for (const c of cards) by.set(`${c.exam}|${c.domain}`, [...(by.get(`${c.exam}|${c.domain}`) ?? []), c]);
+  for (const c of cards) {
+    const k = `${c.exam}|${topicLabel(c)}`;
+    by.set(k, [...(by.get(k) ?? []), c]);
+  }
   return [...by.entries()]
     .map(([k, list]) => ({
-      exam: k.split("|")[0] as ReviewCard["exam"], domain: k.split("|")[1], cards: list.length,
+      exam: k.split("|")[0] as ReviewCard["exam"], domain: k.slice(k.indexOf("|") + 1), cards: list.length,
       due: list.filter((c) => Date.parse(c.dueAt) <= now.getTime()).length,
       score: Math.round((list.reduce((a, c) => a + recallNow(c, now, 7), 0) / list.length) * 100),
+      reviewed: list.filter((c) => c.lastReviewAt).length,
     }))
-    .sort((a, b) => a.score - b.score);
+    // Сначала темы, которые уже повторяли (слабые — выше), потом ещё не начатые.
+    .sort((a, b) => Number(!a.reviewed) - Number(!b.reviewed) || a.score - b.score);
 }
 
 /** Когда следующее повторение (для подписи после сессии). */

@@ -2,17 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Warn } from "@/components/icons";
+import * as I from "@/components/icons";
+import { ScoreBar } from "@/components/ScoreHero";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { track } from "@/lib/analytics";
 import { update, useStore } from "@/lib/clientStore";
-import { answerCard, checkAnswer, dueCards, examLabel, mastery, nextDue, SESSION_SIZE, type ReviewCard } from "@/lib/reviewCards";
+import { fmtOf } from "@/lib/format";
+import { answerCard, checkAnswer, dueCards, examLabel, mastery, nextDue, SESSION_SIZE, topicLabel, type ReviewCard } from "@/lib/reviewCards";
 import { gradeQuestion, isAnswered, publicQuestion, type QuizAnswer, type QuizGrade } from "@/lib/quiz";
 import QuizQuestionView from "@/components/quiz/QuizQuestionView";
 import { syncMockMistakes } from "@/lib/reviewSync";
 
 const L = ["A", "B", "C", "D", "E", "F"];
 
-/** Повторение ошибок по FSRS: карточка за карточкой, верно — вернётся через дни, ошибка — через 10 минут. */
+/** Повторение ошибок по расписанию повторений: карточка за карточкой, верно — вернётся через дни, ошибка — через 10 минут. */
 export default function ReviewPage() {
   const store = useStore();
   const [now, setNow] = useState<Date | null>(null);
@@ -72,39 +76,54 @@ export default function ReviewPage() {
   if (!now) return <div className="card h-64 animate-pulse" aria-busy />;
   const finished = queue && pos >= queue.length;
   const m = mastery(cards, now);
+  const nd = nextDue(cards, now);
 
   return (
     <div className="space-y-6">
-      <section>
-        <Link href="/lessons" className="text-sm font-bold text-primary">← Уроки</Link>
-        <div className="eyebrow mt-3">ПОВТОРЕНИЕ</div>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Повторение ошибок</h1>
-        <p className="mt-2 max-w-[720px] text-body">Вопросы, где ты ошибся в моках и мини-тестах уроков, возвращаются по расписанию FSRS: ответил верно — следующий раз через несколько дней, ошибся — через 10 минут. Так ошибки закрепляются, а не забываются.</p>
-        {added > 0 && <p className="mt-2 text-sm font-semibold text-green" role="status">Добавлено новых карточек из моков: {added}.</p>}
-      </section>
+      <PageHeader
+        back={{ href: "/lessons", label: "Уроки" }}
+        title="Повторение ошибок"
+        lead={
+          <>
+            <p>Вопросы, где ты ошибся в моках и мини-тестах уроков, возвращаются по расписанию повторений: ответил верно — следующий раз через несколько дней, ошибся — через 10 минут. Так ошибки закрепляются, а не забываются.</p>
+            {added > 0 && <p className="mt-2 text-sm font-semibold text-green" role="status">{`Добавлено новых карточек из моков: ${added}.`}</p>}
+          </>
+        }
+      />
 
       {!cards.length ? (
-        <section className="card space-y-2 text-sm text-body">
-          <p>Карточек пока нет. Они появятся после мока или мини-теста урока — из вопросов, где был неверный ответ.</p>
-          <div className="flex flex-wrap gap-2"><Link className="btn-primary px-4 py-2 text-sm" href="/mocks">Пройти мок</Link><Link className="btn-secondary px-4 py-2 text-sm" href="/lessons">Уроки</Link></div>
-        </section>
+        <EmptyState
+          icon={<I.Flip size={20} />}
+          title="Карточек пока нет"
+          text="Они появятся после мока или мини-теста урока — из вопросов, где был неверный ответ."
+          action={<Link className="btn-primary px-4 py-2.5 text-sm" href="/mocks">Пройти мок</Link>}
+        />
       ) : !queue || finished ? (
         <section className="card space-y-3">
-          {finished && (
-            <p className="text-lg font-extrabold">Сессия закончена: {stats.right} из {stats.done} верно.</p>
-          )}
-          <p className="text-body">{due.length ? `К повторению сейчас: ${due.length}. За раз — до ${SESSION_SIZE}.` : `На сейчас всё повторено.${nextDue(cards, now) ? ` Следующие карточки — ${new Date(nextDue(cards, now)!).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.` : ""}`}</p>
-          <button className="btn-primary" disabled={!due.length} onClick={() => { setNow(new Date()); start(); }}>{finished ? "Ещё сессию" : "Начать повторение"}</button>
+          {finished && <p className="text-lg font-extrabold">{`Занятие закончено: верно ${fmtOf(stats.right, stats.done)}.`}</p>}
+          <p className="text-body">
+            {due.length
+              ? `Ошибки к повторению: ${due.length}. За одно занятие — до ${SESSION_SIZE}.`
+              : nd
+              ? `Ошибки на сегодня повторены. Следующие — ${new Date(nd).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}.`
+              : "Ошибки на сегодня повторены."}
+          </p>
+          <button className="btn-primary" disabled={!due.length} onClick={() => { setNow(new Date()); start(); }}>{finished ? "Ещё одно занятие" : "Начать повторение"}</button>
         </section>
       ) : card ? (
         <section className="card space-y-4">
-          <div className="flex items-center justify-between gap-2 text-sm text-muted">
-            <span>{pos + 1} из {queue.length} · {examLabel(card.exam)} · <span translate="no">{card.domain}</span></span>
-            <span>{card.source === "mock" ? "из мока" : "из урока"}</span>
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-muted">
+              <span className="font-bold text-ink">{fmtOf(pos + 1, queue.length)}</span>
+              <span>{`${examLabel(card.exam)} · ${topicLabel(card)} · ${card.source === "mock" ? "из мока" : "из урока"}`}</span>
+            </div>
+            <div className="h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${((pos + 1) / queue.length) * 100}%` }} /></div>
           </div>
           {passage && (
-            <details className="rounded-2xl bg-line-3 p-3 text-sm">
-              <summary className="cursor-pointer font-bold">Текст к вопросу</summary>
+            <details className="group rounded-2xl bg-line-3 p-3 text-sm">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-bold [&::-webkit-details-marker]:hidden">
+                Текст к вопросу <I.ChevronDown size={16} className="text-muted transition-transform group-open:rotate-180" />
+              </summary>
               <p className="mt-2 whitespace-pre-line leading-relaxed" translate="no">{passage}</p>
             </details>
           )}
@@ -140,7 +159,7 @@ export default function ReviewPage() {
           {shown && (
             <div className={`space-y-1.5 rounded-2xl p-3 text-sm ${shown.correct ? "bg-green-soft" : "bg-red-soft"}`} role="status">
               <b className={`flex items-center gap-1.5 ${shown.correct ? "text-green" : "text-red"}`}>
-                {shown.correct ? <Check size={16} /> : <Warn size={16} color="currentColor" />}
+                {shown.correct ? <I.Check size={16} /> : <I.Warn size={16} color="currentColor" />}
                 {shown.correct ? "Верно — вернётся через несколько дней" : card.quiz ? "Вернётся через 10 минут" : `Неверно. Правильный ответ: ${card.answer} — вернётся через 10 минут`}
               </b>
               {card.explanation && !card.quiz && <p className="text-ink-2" translate="no">{card.explanation}</p>}
@@ -156,21 +175,27 @@ export default function ReviewPage() {
           )}
         </section>
       ) : (
-        <section className="card text-sm text-muted">Карточка не найдена. <button className="font-bold text-primary" onClick={next}>Дальше</button></section>
+        <section className="card flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+          Карточка не найдена.
+          <button className="btn-secondary px-4 py-2 text-sm" onClick={next}>Дальше</button>
+        </section>
       )}
 
       {m.length > 0 && (
         <section className="card">
-          <h2 className="m-0 text-lg font-extrabold">Освоение тем</h2>
+          <h2 className="m-0 text-xl font-extrabold">Освоение тем</h2>
           <p className="mt-1 text-sm text-muted">Удержится ли тема в памяти через неделю, из 100 — по карточкам ошибок. Растёт, когда отвечаешь верно с перерывами в несколько дней.</p>
-          <ul className="mt-3 space-y-2.5">
+          <div className="mt-4 space-y-3.5">
             {m.map((x) => (
-              <li key={`${x.exam}${x.domain}`}>
-                <div className="flex items-center justify-between gap-2 text-sm"><span><b translate="no">{x.domain}</b> <span className="text-muted">· {examLabel(x.exam)} · карточек {x.cards}{x.due ? `, к повторению ${x.due}` : ""}</span></span><b className="tabular-nums">{x.score} из 100</b></div>
-                <div className="mt-1 h-[6px] rounded-full bg-line-2"><div className={`h-[6px] rounded-full ${x.score >= 70 ? "bg-green" : x.score >= 40 ? "bg-primary" : "bg-orange"}`} style={{ width: `${x.score}%` }} /></div>
-              </li>
+              <ScoreBar
+                key={`${x.exam}${x.domain}`}
+                label={x.domain}
+                value={x.reviewed ? `${x.score} из 100` : "ещё не повторял"}
+                share={x.reviewed ? x.score / 100 : null}
+                note={x.due ? `${examLabel(x.exam)} · карточек: ${x.cards}, к повторению: ${x.due}` : `${examLabel(x.exam)} · карточек: ${x.cards}`}
+              />
             ))}
-          </ul>
+          </div>
         </section>
       )}
     </div>

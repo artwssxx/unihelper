@@ -122,8 +122,8 @@ export function ruleReview(sections: SectionScore[], now = new Date()): AppRevie
   const strong = known.filter((s) => s.score >= 7);
   return {
     headline: "ИИ сейчас недоступен — ниже сводка по оценкам разделов.",
-    strengths: strong.map((s) => ({ section: s.section, text: `${SECTION_RU[s.section].name}: ${s.score}/10 — ${s.note}`, evidence: [] })),
-    risks: weak.filter((s) => s.score < 6).map((s) => ({ section: s.section, text: `${SECTION_RU[s.section].name}: ${s.score}/10 — ${s.note}`, evidence: [] })),
+    strengths: strong.map((s) => ({ section: s.section, text: `${SECTION_RU[s.section].name}: ${s.score} из 10 — ${s.note}`, evidence: [] })),
+    risks: weak.filter((s) => s.score < 6).map((s) => ({ section: s.section, text: `${SECTION_RU[s.section].name}: ${s.score} из 10 — ${s.note}`, evidence: [] })),
     spike: "",
     actions: weak.map((s, i) => ({ priority: (i + 1) as 1 | 2 | 3, section: s.section, title: `Подтянуть раздел «${SECTION_RU[s.section].name}»`, why: s.note })),
     views: {}, sections, source: "rules", at: now.toISOString(),

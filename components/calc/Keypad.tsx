@@ -2,9 +2,12 @@
 
 // Экранная клавиатура (на телефоне без неё не набрать ^, √, |x|, ≤). Кнопки не забирают фокус у строки.
 
+import type { ReactNode } from "react";
+import * as I from "@/components/icons";
+
 export type KeyAction = { insert: string; caret?: number } | { cmd: "left" | "right" | "back" | "enter" };
 
-const KEYS: { label: string; a: KeyAction; wide?: boolean; tone?: "num" | "op" | "fn" }[][] = [
+const KEYS: { label: string; a: KeyAction; wide?: boolean; tone?: "num" | "op" | "fn"; name?: string; icon?: ReactNode; text?: string }[][] = [
   [
     { label: "x", a: { insert: "x" } }, { label: "y", a: { insert: "y" } }, { label: "a²", a: { insert: "^2" } }, { label: "aᵇ", a: { insert: "^" } },
     { label: "√", a: { insert: "sqrt()", caret: -1 } }, { label: "π", a: { insert: "π" } }, { label: "(", a: { insert: "(" } }, { label: ")", a: { insert: ")" } },
@@ -23,22 +26,24 @@ const KEYS: { label: string; a: KeyAction; wide?: boolean; tone?: "num" | "op" |
   ],
   [
     { label: "0", a: { insert: "0" }, tone: "num" }, { label: ".", a: { insert: "." }, tone: "num" }, { label: ",", a: { insert: ", " } }, { label: "+", a: { insert: "+" }, tone: "op" },
-    { label: "←", a: { cmd: "left" } }, { label: "→", a: { cmd: "right" } }, { label: "⌫", a: { cmd: "back" } }, { label: "⏎", a: { cmd: "enter" } },
+    { label: "left", a: { cmd: "left" }, name: "Курсор влево", icon: <I.ChevronLeft size={18} /> }, { label: "right", a: { cmd: "right" }, name: "Курсор вправо", icon: <I.ChevronRight size={18} /> },
+    { label: "⌫", a: { cmd: "back" }, name: "Стереть" }, { label: "enter", a: { cmd: "enter" }, name: "Новая строка", text: "Ввод" },
   ],
 ];
 
 export default function Keypad({ onKey }: { onKey: (a: KeyAction) => void }) {
   return (
-    <div className="grid grid-cols-8 gap-1 border-t border-line bg-bg p-2" role="group" aria-label="Клавиатура калькулятора" translate="no">
+    <div className="grid grid-cols-8 gap-1 border-t border-line bg-line-3 p-2" role="group" aria-label="Клавиатура калькулятора">
       {KEYS.flat().map((k) => (
         <button
           key={k.label}
-          className={`h-10 rounded-lg text-[15px] font-bold active:scale-95 ${k.tone === "num" ? "bg-surface-solid" : k.tone === "op" ? "bg-line-3" : k.tone === "fn" ? "bg-surface-solid text-[13px]" : "bg-surface-solid"} border border-line`}
+          className={`flex h-10 items-center justify-center rounded-lg border border-line text-[15px] font-bold active:scale-95 ${k.tone === "op" ? "bg-line-2" : k.tone === "fn" || k.text ? "bg-surface-solid text-[13px]" : "bg-surface-solid"}`}
+          translate={k.text ? undefined : "no"}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => onKey(k.a)}
-          aria-label={k.label === "⌫" ? "Стереть" : k.label === "⏎" ? "Новая строка" : k.label === "←" ? "Курсор влево" : k.label === "→" ? "Курсор вправо" : k.label}
+          aria-label={k.name ?? k.label}
         >
-          {k.label}
+          {k.icon ?? k.text ?? k.label}
         </button>
       ))}
     </div>

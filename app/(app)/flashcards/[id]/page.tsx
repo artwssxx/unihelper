@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { use, useEffect, useMemo, useState } from "react";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { track } from "@/lib/analytics";
 import { update, useStore } from "@/lib/clientStore";
 import { AGAIN, EASY, GOOD, HARD, type Rating } from "@/lib/fsrs";
 import { BACK_MAX, checkTyped, choicesFor, FRONT_MAX, intervals, MAX_CARDS_PER_DECK, modeFor, parseCards, pkey, planStudy, rateCard, studyDay, type Deck, type Flashcard, type StudyMode } from "@/lib/flashcards";
+import { fmtOf } from "@/lib/format";
 import { useLang } from "@/lib/i18n/lang";
 import { useDecks } from "@/components/flashcards/useDecks";
 
@@ -26,30 +29,51 @@ export default function DeckPage({ params }: { params: Promise<{ id: string }> }
   useEffect(() => setNow(new Date()), []);
 
   if (!store || !now) return <div className="card h-64 animate-pulse" aria-busy />;
-  if (!deck) return <div className="card">Колода не найдена. <Link href="/flashcards" className="font-bold text-primary">К карточкам</Link></div>;
+  if (!deck) {
+    return (
+      <div className="mx-auto max-w-[820px] space-y-5">
+        <PageHeader back={{ href: "/flashcards", label: "Все колоды" }} title="Колода не найдена" />
+        <EmptyState icon={<I.Cards size={20} />} title="Такой колоды нет" text="Возможно, её удалили на другом устройстве." action={<Link href="/flashcards" className="btn-primary px-4 py-2.5 text-sm">Все колоды</Link>} />
+      </div>
+    );
+  }
   const own = deck.source === "manual" || deck.source === "ai";
   const studyDeck = extraNew ? { ...deck, newPerDay: deck.newPerDay + extraNew } : deck;
   const plan = planStudy(studyDeck, store.flash ?? {}, store.flashDays?.[studyDay(now)], now);
+  // Прогресс занятия: сколько ответил за этот заход из всех карточек на сегодня.
+  const left = plan.counts.learning + plan.counts.review + plan.counts.new;
+  const total = session + left;
 
   return (
-    <div className="mx-auto max-w-[760px] space-y-5">
-      <Link href="/flashcards" className="text-sm font-bold text-primary">← Все колоды</Link>
-      <section>
-        <div className="eyebrow">{(deck.topic ?? "КАРТОЧКИ").toUpperCase()} · {deck.cards.length} КАРТОЧЕК</div>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[36px]" translate={own ? "no" : undefined}>{deck.title}</h1>
-        {deck.source === "ai" && <p className="mt-1 text-sm text-muted">Собрано ИИ — проверь карточки перед тем, как учить.</p>}
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <span><b className="tabular-nums text-orange-ink">{plan.counts.learning}</b> изучаются</span>
-          <span><b className="tabular-nums text-primary">{plan.counts.review}</b> к повторению</span>
-          <span><b className="tabular-nums">{plan.counts.new}</b> новых</span>
-        </div>
-      </section>
+    <div className="mx-auto max-w-[820px] space-y-5">
+      <PageHeader
+        back={{ href: "/flashcards", label: "Все колоды" }}
+        eyebrow={<span className="uppercase">{`${deck.topic ?? "Карточки"} · карточек: ${deck.cards.length}`}</span>}
+        title={<span translate={own ? "no" : undefined}>{deck.title}</span>}
+        lead={
+          <>
+            {deck.source === "ai" && <p className="text-sm text-muted">Собрано ИИ — проверь карточки перед тем, как учить.</p>}
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <span>{`Изучаются: ${plan.counts.learning}`}</span>
+              <span>{`К повторению: ${plan.counts.review}`}</span>
+              <span>{`Новых: ${plan.counts.new}`}</span>
+            </p>
+          </>
+        }
+      />
 
       <div className="tabs-row" role="radiogroup" aria-label="Вид вопросов">
         {MODES.map(([m, label]) => (
           <button key={m} type="button" role="radio" aria-checked={mode === m} className="chip whitespace-nowrap px-3 py-2 text-sm" data-on={mode === m} onClick={() => setMode(m)}>{label}</button>
         ))}
       </div>
+
+      {plan.card && total > 0 && (
+        <div className="space-y-1.5" aria-live="polite">
+          <div className="flex justify-between text-sm font-semibold text-muted"><span>Занятие</span><span className="tabular-nums text-ink">{fmtOf(session, total)}</span></div>
+          <div className="h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${(session / total) * 100}%` }} /></div>
+        </div>
+      )}
 
       {plan.card ? (
         <StudyCard
@@ -96,8 +120,10 @@ export default function DeckPage({ params }: { params: Promise<{ id: string }> }
         </section>
       )}
 
-      <details className="card">
-        <summary className="cursor-pointer font-extrabold">Все карточки ({deck.cards.length})</summary>
+      <details className="group card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-extrabold [&::-webkit-details-marker]:hidden">
+          {`Все карточки: ${deck.cards.length}`} <I.ChevronDown size={18} className="text-muted transition-transform group-open:rotate-180" />
+        </summary>
         <ul className="mt-3 divide-y divide-line">
           {deck.cards.map((c) => {
             const p = store.flash?.[pkey(deck.id, c.id)];
@@ -149,7 +175,7 @@ function StudyCard({ deck, card, isNew, mode, onRate }: { deck: Deck; card: Flas
   return (
     <section className="card space-y-4" aria-live="polite">
       <div className="flex items-center justify-between text-xs font-extrabold tracking-[0.12em] text-muted">
-        <span>{mode === "flip" ? "ВСПОМНИ ОТВЕТ" : mode === "reverse" ? "ВСПОМНИ ТЕРМИН" : mode === "choice" ? "ВЫБЕРИ ВЕРНОЕ" : "ВПИШИ СЛОВО"}</span>
+        <span className="uppercase">{mode === "flip" ? "Вспомни ответ" : mode === "reverse" ? "Вспомни термин" : mode === "choice" ? "Выбери верное" : "Впиши слово"}</span>
         {isNew && <span className="pill bg-primary-soft text-primary-ink">новая</span>}
       </div>
 

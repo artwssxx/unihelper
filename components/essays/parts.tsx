@@ -1,13 +1,19 @@
 "use client";
 
 // Общие мелочи разборов эссе: шкала 0–5, кольцо 0–100, цитата из текста ученика, пометка «текст изменился».
+// Тона оценок — общий порог toneFor (как на всех экранах балла).
+
+import { toneFor, type Tone } from "@/lib/format";
+
+/** Тон для оценки 0–100. */
+export const tone100 = (v: number | null | undefined): Tone => toneFor(v == null ? null : v / 100);
 
 /** Пять делений: сколько из 5. */
 export function Dots({ score, label }: { score: number; label: string }) {
   return (
     <span className="flex flex-none items-center gap-1" role="img" aria-label={`${label}: ${score} из 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <i key={i} className={`h-2 w-4 rounded-full ${i <= score ? (score >= 4 ? "bg-green" : score >= 3 ? "bg-primary" : "bg-orange") : "bg-line-2"}`} />
+        <i key={i} className={`h-2 w-4 rounded-full ${i <= score ? { green: "bg-green", primary: "bg-primary", orange: "bg-orange" }[toneFor(score / 5)] : "bg-line-2"}`} />
       ))}
     </span>
   );

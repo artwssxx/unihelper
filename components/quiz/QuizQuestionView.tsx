@@ -136,7 +136,7 @@ function Matching({ q, value, set, done }: Part) {
               <option value="">Выбери пару</option>
               {q.right!.map((r) => <option key={r.id} value={r.id}>{r.text}</option>)}
             </select>
-            {done && pairs[l.id] !== l.id && <span className="text-xs font-semibold text-ink-2 sm:col-span-2" translate="no">→ {q.right!.find((r) => r.id === l.id)?.text}</span>}
+            {done && pairs[l.id] !== l.id && <span className="text-xs font-semibold text-ink-2 sm:col-span-2">Верная пара: <span translate="no">{q.right!.find((r) => r.id === l.id)?.text}</span></span>}
           </label>
         );
       })}

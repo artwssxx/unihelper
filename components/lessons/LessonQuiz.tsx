@@ -80,7 +80,7 @@ export default function LessonQuiz({ lessonId, onScore, onChecked, framed = true
         const r = res(q.id);
         return (
           <div key={q.id} className={box}>
-            <div className="text-xs font-extrabold tracking-[0.14em] text-muted">ВОПРОС {i + 1}</div>
+            <div className="lbl uppercase">{`Вопрос ${i + 1}`}</div>
             {q.passage && <p className="whitespace-pre-line rounded-xl bg-line-3 px-4 py-3 text-[15px] text-body" translate="no">{q.passage}</p>}
             <p className="whitespace-pre-line font-semibold" translate="no">{q.stem}</p>
             {q.choices ? (
@@ -116,14 +116,14 @@ export default function LessonQuiz({ lessonId, onScore, onChecked, framed = true
       })}
       {typedQs.map((q, i) => (
         <div key={q.id} className={box}>
-          <div className="text-xs font-extrabold tracking-[0.14em] text-muted">ВОПРОС {qs.length + i + 1}</div>
+          <div className="lbl uppercase">{`Вопрос ${qs.length + i + 1}`}</div>
           <QuizQuestionView q={q} value={typed[q.id]} onChange={(a) => setTyped((t) => ({ ...t, [q.id]: a }))} grade={results?.typed.find((g) => g.id === q.id)} />
         </div>
       ))}
       {error && <p className="text-sm font-semibold text-red" role="alert">Не получилось проверить. Проверь интернет и попробуй ещё раз.</p>}
       {results ? (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-lg font-extrabold">Результат: {right} из {total}</p>
+          <p className="text-lg font-extrabold">{`Результат: ${right} из ${total}`}</p>
           <button type="button" className="btn-secondary py-2.5 text-sm" onClick={load}>Пройти ещё раз</button>
         </div>
       ) : (

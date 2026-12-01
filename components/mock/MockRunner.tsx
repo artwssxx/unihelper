@@ -18,13 +18,14 @@ import SatView from "./SatView";
 import WritingView from "./WritingView";
 import { apiFetch } from "@/lib/auth";
 import { CoinUnlockButton } from "@/components/ProLock";
+import { BackLink } from "@/components/ui/PageHeader";
 
 type Phase = "rules" | "starting" | "running" | "submitting" | "interrupted" | "error";
 type Violation = "fullscreen_exit" | "tab_hidden" | "blur" | "unload";
 
 const VIOLATION_TEXT: Record<Violation, string> = {
-  fullscreen_exit: "Вы вышли из полноэкранного режима.",
-  tab_hidden: "Вы перешли в другую вкладку или свернули окно.",
+  fullscreen_exit: "Ты вышел из полноэкранного режима.",
+  tab_hidden: "Ты перешёл в другую вкладку или свернул окно.",
   blur: "Окно теста потеряло фокус.",
   unload: "Страница была закрыта или перезагружена.",
 };
@@ -156,7 +157,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       try {
         await document.documentElement.requestFullscreen();
       } catch {
-        return setError("Не удалось включить полноэкранный режим. Разрешите его в браузере и попробуйте снова.");
+        return setError("Не удалось включить полноэкранный режим. Разреши его в браузере и попробуй снова.");
       }
     }
     setPhase("starting");
@@ -171,7 +172,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       });
       const json = await res.json();
       if (res.status === 402 && (json.coins === "hard_mock" || json.coins === "writing_ai")) setCoinOffer(json.coins);
-      if (!res.ok) throw new Error(json.error === "hard_desktop_only" ? "Хард-режим доступен только в браузере на компьютере." : json.error === "pro_required" ? "Этот режим доступен в Pro — или откройте одну попытку за UniCoins." : "Не удалось начать мок.");
+      if (!res.ok) throw new Error(json.error === "hard_desktop_only" ? "Хард-режим доступен только в браузере на компьютере." : json.error === "pro_required" ? "Этот режим доступен в Pro — или открой одну попытку за UniCoins." : "Не удалось начать мок.");
       setCoinOffer(null);
       const att = json as AttemptPayload;
       const act: ActiveAttempt = {
@@ -229,7 +230,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         setPhase("interrupted");
         return;
       }
-      if (!res.ok) throw new Error("Не удалось отправить ответы. Проверьте интернет — ответы сохранены.");
+      if (!res.ok) throw new Error("Не удалось отправить ответы. Проверь интернет — ответы сохранены.");
       if (json.next) {
         const next: ActiveAttempt = {
           ...cur, att: { ...cur.att, ...json.next }, receivedAt: Date.now(), answers: {}, times: {}, flags: [], cur: 0,
@@ -330,7 +331,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       <div className="flex min-h-screen items-center justify-center bg-[rgba(14,26,58,.72)] p-6">
         <div role="alertdialog" aria-labelledby="stopT" className="max-w-[460px] rounded-[28px] bg-surface p-10 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-soft">
-            <I.Close size={30} color="#B2461A" />
+            <I.Close size={30} className="text-orange-ink" />
           </div>
           <h2 id="stopT" className="mt-5 text-[28px] font-extrabold">Попытка прервана</h2>
           <p className="mt-3 text-base leading-relaxed text-body">
@@ -357,12 +358,12 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         <div className="flex flex-wrap items-center gap-3.5">
           <span className="font-extrabold">{SECTION_TITLE[section]}</span>
           {exam === "sat" && <span className="text-sm text-navy-text">Модуль {a.att.module} из {a.att.totalModules}</span>}
-          <span className={`rounded-lg px-2.5 py-1 text-[13px] font-extrabold ${mode === "hard" ? "bg-orange" : "bg-navy-2"}`}>
+          <span className={`rounded-lg px-2.5 py-1 text-[13px] font-extrabold ${mode === "hard" ? "bg-orange-strong" : "bg-navy-2"}`}>
             {mode === "hard" ? "Хард-режим" : "Лёгкий режим"}
           </span>
         </div>
         <div className={`flex items-center gap-2.5 text-[22px] font-extrabold tabular-nums ${low ? "text-peach" : ""}`} aria-live="off">
-          <I.Timer size={20} color="#F6B48E" />
+          <I.Timer size={20} className="text-peach" />
           <span>{fmtTime(remaining)}</span>
           {mode === "light" && (
             <button
@@ -462,7 +463,7 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
   return (
     <div className="min-h-screen bg-bg px-4 py-10">
       <div className="mx-auto max-w-[720px] space-y-6">
-        <Link href="/mocks" className="text-sm font-bold text-primary">← К мокам</Link>
+        <BackLink href="/mocks" label="К мокам" />
         <div className="card space-y-5">
           <div>
             <div className="eyebrow">{mode === "hard" ? "ХАРД-РЕЖИМ" : "ЛЁГКИЙ РЕЖИМ"}</div>
@@ -489,14 +490,14 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
                 <li>Обязателен полноэкранный режим.</li>
                 <li><b className="text-ink">Выход из полного экрана, переход в другую вкладку, сворачивание или закрытие страницы сразу завершают попытку без балла.</b></li>
                 <li>Копирование, вставка и правый клик запрещены.</li>
-                <li>Разбор — только после завершения. Результат идёт в Profile Strength с пометкой «по моку».</li>
+                <li>Разбор — только после завершения. Результат идёт в силу профиля с пометкой «по моку».</li>
               </ul>
-              <p className="rounded-xl bg-bg px-4 py-3 text-sm text-muted">
+              <p className="rounded-xl bg-line-3 px-4 py-3 text-sm text-muted">
                 Честно: хард-режим не видит телефон в руках, второе устройство и скриншоты. Это тренировка самодисциплины, а не прокторинг.
               </p>
               {!props.canHard && (
                 <p className="rounded-xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">
-                  Хард-режим доступен только в браузере на компьютере. На телефоне и в Telegram пройдите мок в лёгком режиме.
+                  Хард-режим доступен только в браузере на компьютере. На телефоне и в Telegram пройди мок в лёгком режиме.
                 </p>
               )}
             </>

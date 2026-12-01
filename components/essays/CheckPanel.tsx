@@ -2,13 +2,13 @@
 
 import { Check as CheckIcon, Warn } from "@/components/icons";
 import { BAND_RU, CHECK_DIM_RU, FIT_RU, type EssayCheck } from "@/lib/essayKit";
-import { Dots, Quote, Ring, SourceNote, StaleNote } from "./parts";
+import { Dots, Quote, Ring, SourceNote, StaleNote, tone100 } from "./parts";
 
 const FIT_TONE = { yes: "bg-green-soft text-green", partial: "bg-orange-soft text-orange-ink", no: "bg-red-soft text-red", unknown: "bg-line-3 text-muted" } as const;
 
 /** Проверка по 6 критериям: балл и уровень посчитаны кодом, цитаты сверены с текстом. */
 export default function CheckPanel({ check, stale, limited }: { check: EssayCheck; stale: boolean; limited?: boolean }) {
-  const tone = check.score >= 60 ? "green" : check.score >= 35 ? "primary" : "orange";
+  const tone = tone100(check.score);
   return (
     <div className="space-y-4">
       <StaleNote stale={stale} what="проверки" />

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import * as I from "@/components/icons";
 import { useAuth } from "@/lib/auth";
@@ -13,13 +14,15 @@ import { useCoins } from "@/lib/useCoins";
 export function CoinUnlockButton({ item, refId, onUnlocked, className = "" }: { item: ShopItemId; refId?: string; onUnlocked?: () => void; className?: string }) {
   const it = shopItem(item);
   const { user } = useAuth();
+  // Путь — из роутера, а не из location: так одинаково на сервере и в браузере (без ошибки гидратации).
+  const path = usePathname() || "/coins";
   const { enabled, state, buy } = useCoins();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   if (!it) return null;
   if (!user) {
     return (
-      <Link href={`/login?next=${encodeURIComponent(typeof location !== "undefined" ? location.pathname : "/coins")}`} className={`btn-secondary gap-1.5 ${className}`}>
+      <Link href={`/login?next=${encodeURIComponent(path)}`} className={`btn-secondary gap-1.5 ${className}`}>
         <I.Coin size={16} className="text-orange" /> Войти и открыть за {it.price}
       </Link>
     );
@@ -52,12 +55,21 @@ export function CoinUnlockButton({ item, refId, onUnlocked, className = "" }: { 
   );
 }
 
-/** Бейдж «PRO» с замком (компактно) или плашка с кнопками (полная форма). */
+/** Пометка «Pro» с замком для строк списка (не кнопка): видно, что пункт закрыт, ещё до нажатия. */
+export function ProBadge({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-flex flex-none items-center gap-1 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-extrabold text-primary-ink ${className}`}>
+      <I.Lock size={12} /> Pro
+    </span>
+  );
+}
+
+/** Бейдж «PRO» с замком (компактно, ссылка на тарифы) или плашка с кнопками (полная форма). */
 export default function ProLock({ title, text, compact = false, coins, refId, onUnlocked }: { title: string; text?: string; compact?: boolean; coins?: ShopItemId; refId?: string; onUnlocked?: () => void }) {
   if (compact) {
     return (
-      <Link href={coins ? "/coins" : "/pricing"} className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-extrabold text-white" style={{ background: "var(--grad)" }} title={`Доступно в Pro${coins ? " или за UniCoins" : ""}`}>
-        <I.Lock size={12} /> PRO · {title}
+      <Link href={coins ? "/coins" : "/pricing"} className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 py-1 text-xs font-extrabold text-white" style={{ background: "var(--grad)" }} aria-label={`${title}: доступно в Pro${coins ? " или за UniCoins" : ""}`}>
+        <I.Lock size={12} /> <span className="uppercase">Pro</span> · {title}
       </Link>
     );
   }

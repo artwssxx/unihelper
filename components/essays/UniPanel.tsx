@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ListIcon } from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
 import { ALIGN_RU, GOALS, goalFamily, type UniEssayReview } from "@/lib/essayKit";
-import { Quote, Ring, SourceNote, StaleNote } from "./parts";
+import { Quote, Ring, SourceNote, StaleNote, tone100 } from "./parts";
 
 export type ProgramLite = { id: string; name: string; university: string; country: string };
 const ALIGN_TONE = { strong: "bg-green-soft text-green", partial: "bg-orange-soft text-orange-ink", missing: "bg-red-soft text-red" } as const;
@@ -24,10 +26,12 @@ export default function UniPanel({ programs, reviews, hash, busy, limited, onRun
 
   if (!programs.length) {
     return (
-      <div className="space-y-2 text-sm text-body">
-        <p>Добавь программы в «Мой список» — и здесь можно будет проверить, отвечает ли эссе на то, что каждая из них ждёт от мотивационного письма.</p>
-        <Link href="/programs" className="btn-secondary px-4 py-2 text-sm">Открыть подбор</Link>
-      </div>
+      <EmptyState
+        icon={<ListIcon size={20} />}
+        title="В «Моём списке» пока нет программ"
+        text="Добавь программы — и здесь можно будет проверить, отвечает ли эссе на то, что каждая из них ждёт от мотивационного письма."
+        action={<Link href="/programs" className="btn-secondary px-4 py-2 text-sm">Открыть подбор</Link>}
+      />
     );
   }
   return (
@@ -53,7 +57,7 @@ export default function UniPanel({ programs, reviews, hash, busy, limited, onRun
         <div className="tabs-row" role="tablist">
           {done.map((p) => (
             <button key={p.id} role="tab" aria-selected={cur?.programId === p.id} className="chip px-3 py-2 text-sm" data-on={cur?.programId === p.id} onClick={() => setOpen(p.id)}>
-              <span translate="no">{p.university || p.name}</span> · {reviews[p.id].source === "ai" ? reviews[p.id].alignment : "—"}
+              <span translate="no">{p.university || p.name}</span>{reviews[p.id].source === "ai" ? ` · ${reviews[p.id].alignment} из 100` : ""}
             </button>
           ))}
         </div>
@@ -64,7 +68,7 @@ export default function UniPanel({ programs, reviews, hash, busy, limited, onRun
           <StaleNote stale={cur.textHash !== hash} what="проверки под программу" />
           <SourceNote source={cur.source} limited={limited} />
           <div className="flex items-center gap-4">
-            <Ring value={cur.source === "ai" ? cur.alignment : null} caption="соответствие" tone={cur.alignment >= 60 ? "green" : cur.alignment >= 35 ? "primary" : "orange"} />
+            <Ring value={cur.source === "ai" ? cur.alignment : null} caption="соответствие" tone={tone100(cur.alignment)} />
             <div className="min-w-0 text-sm">
               <b className="block" translate="no">{cur.name}</b>
               <span className="text-xs text-muted">{GOALS[cur.family].label}</span>

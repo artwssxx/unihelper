@@ -26,8 +26,17 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
   const active = useRef<HTMLInputElement | null>(null);
   const model = useMemo(() => buildModel(st.lines, st.deg), [st.lines, st.deg]);
 
-  // На телефоне клавиатура нужна сразу
-  useEffect(() => setKeypad(matchMedia("(pointer: coarse)").matches), []);
+  // На телефоне клавиатура открывается, когда ставишь курсор в строку (без неё не набрать ^, √, |x|, ≤),
+  // а до этого свёрнута — график виден сразу под строками. Если ученик сам закрыл клавиатуру, больше не навязываем.
+  const coarse = useRef(false);
+  const keypadTouched = useRef(false);
+  useEffect(() => {
+    coarse.current = matchMedia("(pointer: coarse)").matches;
+  }, []);
+  const toggleKeypad = () => {
+    keypadTouched.current = true;
+    setKeypad((k) => !k);
+  };
 
   // Ctrl+Z / Ctrl+Shift+Z — отмена и повтор
   useEffect(() => {
@@ -72,27 +81,29 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
   const addTable = () => st.setLines((ls) => [...ls.filter((l) => l.kind !== "expr" || l.text.trim()), { id: uid(), kind: "table", xs: ["", "", ""], ys: ["", "", ""], color: nextColor(ls) }, { id: uid(), kind: "expr", text: "", color: nextColor([...ls, ls[0]]) }]);
 
   const focusIdx = st.lines.findIndex((l) => l.id === focusId);
-  const tool = "flex h-9 items-center justify-center rounded-lg px-2 text-sm font-bold text-body hover:bg-line-3 disabled:opacity-35";
+  const tool = "flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-bold text-body hover:bg-line-3 disabled:opacity-35 aria-pressed:bg-primary-soft aria-pressed:text-primary-ink";
+  // Подписи у значков: на странице — видны с планшета, в панели мока — для экранного диктора (места мало).
+  const cap = mode === "page" ? "hidden sm:inline" : "sr-only";
   const header = (
     <header className="flex flex-wrap items-center justify-between gap-1 border-b border-line px-3 py-2">
       <b className="mr-1">Калькулятор</b>
       <div className="flex flex-wrap items-center gap-0.5">
         {engine === "uh" && (
           <>
-            <button className={tool} onClick={st.undo} disabled={!st.canUndo} aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
-            <button className={tool} onClick={st.redo} disabled={!st.canRedo} aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)">↷</button>
-            <button className={tool} onClick={addTable} title="Добавить таблицу">Таблица</button>
-            <button className={tool} onClick={() => st.setOpt({ deg: !st.deg })} title="Градусы или радианы для sin, cos, tan" aria-pressed={st.deg}>{st.deg ? "DEG" : "RAD"}</button>
-            <button className={tool} onClick={() => st.setOpt({ grid: !st.grid })} aria-pressed={st.grid} title="Сетка">#</button>
-            <button className={tool} onClick={() => setKeypad(!keypad)} aria-pressed={keypad} title="Клавиатура">⌨</button>
-            <button className={tool} onClick={st.clear} title="Очистить всё">Очистить</button>
+            <button className={tool} onClick={st.undo} disabled={!st.canUndo} aria-label="Отменить"><I.Undo size={18} /></button>
+            <button className={tool} onClick={st.redo} disabled={!st.canRedo} aria-label="Повторить"><I.Redo size={18} /></button>
+            <button className={tool} onClick={addTable}>Таблица</button>
+            <button className={tool} onClick={() => st.setOpt({ deg: !st.deg })} aria-label={st.deg ? "Углы в градусах — переключить на радианы" : "Углы в радианах — переключить на градусы"}>{st.deg ? "Градусы" : "Радианы"}</button>
+            <button className={tool} onClick={() => st.setOpt({ grid: !st.grid })} aria-pressed={st.grid}><I.Grid size={18} /><span className={cap}>Сетка</span></button>
+            <button className={tool} onClick={toggleKeypad} aria-pressed={keypad}><I.Keyboard size={18} /><span className={cap}>Клавиатура</span></button>
+            <button className={tool} onClick={st.clear}>Очистить</button>
           </>
         )}
         {DESMOS_KEY && (
-          <button className={tool} onClick={() => setEngine(engine === "uh" ? "desmos" : "uh")} title="Переключить на официальный Desmos">{engine === "uh" ? "Desmos" : "UniHelper"}</button>
+          <button className={tool} onClick={() => setEngine(engine === "uh" ? "desmos" : "uh")} aria-label={engine === "uh" ? "Переключить на официальный Desmos" : "Переключить на калькулятор UniHelper"}>{engine === "uh" ? "Desmos" : "UniHelper"}</button>
         )}
         {mode === "panel" && (
-          <button className={`${tool} hidden sm:flex`} onClick={() => setWide(!wide)} aria-pressed={wide} title={wide ? "Свернуть" : "Развернуть"}>{wide ? "⤡" : "⤢"}</button>
+          <button className={`${tool} hidden sm:flex`} onClick={() => setWide(!wide)} aria-pressed={wide}>{wide ? "Свернуть" : "Развернуть"}</button>
         )}
         {onClose && <button className={tool} aria-label="Закрыть калькулятор" onClick={onClose}><I.Close size={18} /></button>}
       </div>
@@ -107,7 +118,7 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
       <div className={`flex min-h-0 flex-1 flex-col ${wide || mode === "page" ? "md:flex-row" : ""}`}>
         <div className={`flex min-h-0 flex-col ${wide || mode === "page" ? "md:w-[380px] md:flex-none md:border-r md:border-line" : ""}`}>
           <div className={`overflow-y-auto ${mode === "page" ? "max-h-[45vh] md:max-h-none md:flex-1" : wide ? "max-h-[32vh] md:max-h-none md:flex-1" : "max-h-[32vh]"}`}>
-            <ExprList lines={st.lines} items={model.items} setLines={st.setLines} focusId={focusId} onFocus={(id, el) => { setFocusId(id); active.current = el; setSelected(null); }} />
+            <ExprList lines={st.lines} items={model.items} setLines={st.setLines} focusId={focusId} onFocus={(id, el) => { setFocusId(id); active.current = el; setSelected(null); if (coarse.current && !keypadTouched.current) setKeypad(true); }} />
           </div>
           {keypad && <Keypad onKey={key} />}
         </div>
@@ -131,7 +142,7 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
     );
 
   if (mode === "page") {
-    return <div className="flex min-h-[70vh] flex-col overflow-hidden rounded-[22px] border border-line bg-surface-solid">{header}{body}</div>;
+    return <div className="card-flush flex min-h-[70vh] flex-col">{header}{body}</div>;
   }
   return (
     <aside

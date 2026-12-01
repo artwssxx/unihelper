@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Pen } from "@/components/icons";
+import { Pen, Plus } from "@/components/icons";
+import PageHeader from "@/components/ui/PageHeader";
 import EssayEditor from "@/components/essays/EssayEditor";
 import PracticePanel from "@/components/essays/PracticePanel";
 import type { ProgramLite } from "@/components/essays/UniPanel";
 import { fmtDate } from "@/components/essays/parts";
 import { track } from "@/lib/analytics";
 import { update, useStore } from "@/lib/clientStore";
+import { TONE_CLASS, toneFor } from "@/lib/format";
 import { BAND_RU, ESSAY_TEMPLATES, MAX_ESSAYS, migrateEssays, wordCount, type EssayDoc } from "@/lib/essayKit";
 import { useContent } from "@/lib/useContent";
 
@@ -67,14 +69,13 @@ export default function EssaysPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">ЭССЕ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Эссе, которые звучат как ты</h1>
-        <p className="mt-2 max-w-[720px] text-body">Проверка по 6 критериям с цитатами из текста, чтение по абзацам глазами приёмной комиссии, сверка с тем, что ждёт программа, история версий и ежедневная практика. ИИ не пишет текст за тебя.</p>
-      </section>
+      <PageHeader
+        title="Эссе, которые звучат как ты"
+        lead="Проверка по 6 критериям с цитатами из текста, чтение по абзацам глазами приёмной комиссии, сверка с тем, что ждёт программа, история версий и ежедневная практика. ИИ не пишет текст за тебя."
+      />
 
       <div className="tabs-row" role="tablist">
-        <button role="tab" aria-selected={tab === "essays"} className="chip px-4 py-2.5 text-sm" data-on={tab === "essays"} onClick={() => go({ tab: "essays", id: null })}>Мои эссе ({docs.length})</button>
+        <button role="tab" aria-selected={tab === "essays"} className="chip px-4 py-2.5 text-sm" data-on={tab === "essays"} onClick={() => go({ tab: "essays", id: null })}>{`Мои эссе: ${docs.length}`}</button>
         <button role="tab" aria-selected={tab === "practice"} className="chip px-4 py-2.5 text-sm" data-on={tab === "practice"} onClick={() => go({ tab: "practice", id: null })}>Практика дня</button>
       </div>
 
@@ -82,7 +83,10 @@ export default function EssaysPage() {
         <>
           {(creating || !docs.length) && (
             <section className="card space-y-3">
-              <h2 className="m-0 text-lg font-extrabold">Новое эссе</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="m-0 text-xl font-extrabold">Новое эссе</h2>
+                {creating && docs.length > 0 && <button type="button" className="inline-flex min-h-9 items-center px-1 text-sm font-bold text-muted hover:text-ink" onClick={() => setCreating(false)}>Отмена</button>}
+              </div>
               <p className="text-sm text-body">Выбери тему — лимит слов подставится из требований, если он есть. Тему можно поменять в редакторе.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {ESSAY_TEMPLATES.map((t) => (
@@ -96,9 +100,9 @@ export default function EssaysPage() {
           )}
           {docs.length > 0 && (
             <section className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="m-0 text-lg font-extrabold">Мои эссе</h2>
-                {!creating && docs.length < MAX_ESSAYS && <button className="btn-primary px-4 py-2 text-sm" onClick={() => setCreating(true)}>+ Новое эссе</button>}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="m-0 text-xl font-extrabold">Мои эссе</h2>
+                {!creating && docs.length < MAX_ESSAYS && <button className="btn-primary py-2.5 text-sm" onClick={() => setCreating(true)}><Plus size={18} /> Новое эссе</button>}
               </div>
               <ul className="grid gap-3 md:grid-cols-2">
                 {docs.map((d) => (
@@ -106,14 +110,14 @@ export default function EssaysPage() {
                     <button type="button" className="text-left" onClick={() => go({ id: d.id })}>
                       <div className="flex items-start justify-between gap-2">
                         <b className="flex items-center gap-2 text-[16px]"><Pen size={16} /> <span translate="no">{d.title}</span></b>
-                        {d.check ? <span className={`pill flex-none ${d.check.score >= 60 ? "bg-green-soft text-green" : d.check.score >= 35 ? "bg-primary-soft text-primary-ink" : "bg-orange-soft text-orange-ink"}`}>{d.check.score} из 100 · {BAND_RU[d.check.band]}</span> : <span className="pill flex-none bg-line-3 text-muted">не проверено</span>}
+                        {d.check ? <span className={`pill flex-none ${TONE_CLASS[toneFor(d.check.score / 100)].soft}`}>{`${d.check.score} из 100 · ${BAND_RU[d.check.band]}`}</span> : <span className="pill flex-none bg-line-3 text-muted">не проверено</span>}
                       </div>
                       {d.prompt && <p className="mt-1 line-clamp-2 text-sm text-body" translate="no">{d.prompt}</p>}
-                      <p className="mt-1.5 text-xs text-muted">{wordCount(d.text)}{d.wordLimit ? ` / ${d.wordLimit}` : ""} слов · версий: {d.versions.length} · {fmtDate(d.updatedAt)}</p>
+                      <p className="mt-1.5 text-xs text-muted">{`${d.wordLimit ? `${wordCount(d.text)} из ${d.wordLimit} слов` : `${wordCount(d.text)} слов`} · версий: ${d.versions.length} · ${fmtDate(d.updatedAt)}`}</p>
                     </button>
-                    <div className="mt-auto flex gap-2 pt-1">
-                      <button className="btn-secondary px-3 py-1.5 text-sm" onClick={() => go({ id: d.id })}>Открыть</button>
-                      <button className="px-3 py-1.5 text-sm font-bold text-muted hover:text-red" onClick={() => remove(d.id)}>Удалить</button>
+                    <div className="mt-auto flex items-center gap-2 pt-1">
+                      <button className="btn-secondary px-4 py-2 text-sm" onClick={() => go({ id: d.id })}>Открыть</button>
+                      <button className="ml-auto inline-flex min-h-9 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:text-red" onClick={() => remove(d.id)} aria-label={`Удалить эссе «${d.title}»`}>Удалить</button>
                     </div>
                   </li>
                 ))}

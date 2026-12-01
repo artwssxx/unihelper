@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Close } from "@/components/icons";
+import PageHeader from "@/components/ui/PageHeader";
 import { track } from "@/lib/analytics";
 import { apiFetch } from "@/lib/auth";
 import { update, useStore } from "@/lib/clientStore";
@@ -47,13 +47,9 @@ export default function NewDeckPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[760px] space-y-5">
-      <Link href="/flashcards" className="text-sm font-bold text-primary">← Все колоды</Link>
-      <section>
-        <div className="eyebrow">НОВАЯ КОЛОДА</div>
-        <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[36px]">Своя колода карточек</h1>
-      </section>
-      {full && <p className="card text-sm text-body">Уже {MAX_DECKS} колод — удали ненужную, чтобы создать новую.</p>}
+    <div className="mx-auto max-w-[820px] space-y-5">
+      <PageHeader back={{ href: "/flashcards", label: "Все колоды" }} title="Новая колода" lead="Списком «термин — значение» или с ИИ — по теме или по твоему конспекту." />
+      {full && <p className="rounded-2xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">{`Уже ${MAX_DECKS} колод — удали ненужную, чтобы создать новую.`}</p>}
 
       <div className="tabs-row" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "list"} className="chip px-3 py-2 text-sm" data-on={tab === "list"} onClick={() => { setTab("list"); setDraft(null); }}>Списком</button>
@@ -76,7 +72,7 @@ export default function NewDeckPage() {
             ))}
           </ul>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" disabled={!draft.cards.length || full} onClick={() => create(draft.title, draft.cards, draft.ai)}>Создать колоду ({draft.cards.length})</button>
+            <button type="button" className="btn-primary" disabled={!draft.cards.length || full} onClick={() => create(draft.title, draft.cards, draft.ai)}>{`Создать колоду (карточек: ${draft.cards.length})`}</button>
             <button type="button" className="btn-secondary" onClick={() => setDraft(null)}>Назад</button>
           </div>
         </section>
@@ -90,7 +86,8 @@ export default function NewDeckPage() {
             Карточки: «термин — значение», каждая с новой строки
             <textarea className="input mt-1.5 min-h-48 font-normal" value={text} onChange={(e) => setText(e.target.value)} placeholder={"mitochondria — the part of a cell that produces energy\nosmosis: movement of water through a membrane"} />
           </label>
-          <p className="text-sm text-muted">Разделитель — тире, двоеточие или табуляция (можно скопировать две колонки из таблицы). Найдено карточек: {parsed.length}.</p>
+          <p className="text-sm text-muted">Разделитель — тире, двоеточие или табуляция (можно скопировать две колонки из таблицы).</p>
+          <p className="text-sm font-semibold">{`Найдено карточек: ${parsed.length}`}</p>
           <button type="button" className="btn-primary" disabled={!parsed.length || full} onClick={() => create(title, parsed, false)}>Создать колоду</button>
         </section>
       ) : (

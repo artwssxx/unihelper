@@ -35,7 +35,7 @@ export default function ReadingView(props: {
               onClick={() => props.goTo(first)}
               className={`rounded-xl px-4 py-2.5 text-sm font-bold ${on ? "bg-primary text-white" : "border border-line bg-surface text-ink"}`}
             >
-              Passage {idx + 1} · {ans}/{cnt.length}
+              {`Passage ${idx + 1} · ${ans} из ${cnt.length}`}
             </button>
           );
         })}
@@ -92,7 +92,7 @@ export default function ReadingView(props: {
                   ) : (
                     <input
                       className="input mt-3"
-                      placeholder="Ваш ответ"
+                      placeholder="Твой ответ"
                       autoComplete="off"
                       spellCheck={false}
                       aria-label={`Ответ на вопрос ${i + 1}`}
@@ -115,7 +115,7 @@ export default function ReadingView(props: {
             className={`h-9 w-9 rounded-lg border text-xs font-bold ${
               i === a.cur ? "border-primary bg-primary text-white" : (a.answers[q.id] ?? "") !== "" ? "border-primary-soft-2 bg-primary-soft text-primary-ink" : "border-line bg-surface"
             }`}
-            style={a.flags.includes(q.id) ? { boxShadow: "inset 0 -3px 0 #E8652B" } : undefined}
+            style={a.flags.includes(q.id) ? { boxShadow: "inset 0 -3px 0 var(--acc)" } : undefined}
           >
             {i + 1}
           </button>

@@ -1,39 +1,35 @@
 "use client";
 
 import { Check, Mic, Spark, Warn } from "@/components/icons";
+import ScoreHero, { ScoreBar } from "@/components/ScoreHero";
+import { fmtNum, fmtOf } from "@/lib/format";
 import { SOUND_LABEL, soundSummary } from "@/lib/pronunciation";
 import type { PronDetail, SpeakingResult } from "@/lib/speaking";
 
-const fmt = (b: number) => (Number.isInteger(b) ? String(b) : b.toFixed(1)).replace(".", ",");
-const dec = (x: number) => String(x).replace(".", ",");
+const fmt = (b: number) => fmtNum(b);
+const dec = (x: number) => fmtNum(x, 2);
 
 /** Результат IELTS Speaking: band диапазоном («примерная оценка»), 4 критерия с цитатами, метрики и советы. */
 export default function SpeakingResultView({ r }: { r: SpeakingResult }) {
   const m = r.metrics;
   return (
     <div className="space-y-5">
-      <section className="card flex flex-wrap items-center gap-5">
-        <div className="flex h-28 w-28 flex-none flex-col items-center justify-center rounded-[26px] bg-inv text-white">
-          <span className="text-xs font-bold text-navy-text">BAND</span>
-          <span className="text-4xl font-extrabold tabular-nums">{fmt(r.overall)}</span>
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="lbl">ПРИМЕРНАЯ ОЦЕНКА</div>
-          <p className="mt-1 text-2xl font-extrabold">Диапазон {fmt(r.low)}–{fmt(r.high)}</p>
-          <p className="mt-1 text-sm text-body">
-            {r.source === "ai" ? "Критерии оценил ИИ-экзаменатор, итог посчитан по правилу IELTS." : "Оценка по правилам — по темпу, словарю и сложности фраз; без ИИ она грубее."} Это не официальный балл.
-          </p>
-        </div>
-      </section>
+      <ScoreHero
+        label="Примерный band"
+        value={`≈ ${fmt(r.overall)}`}
+        note={r.source === "ai" ? "Примерная оценка, не официальный балл. Критерии оценил ИИ-экзаменатор, итог посчитан по правилу IELTS." : "Примерная оценка, не официальный балл. Оценка по правилам — по темпу, словарю и сложности фраз; без ИИ она грубее."}
+        tiles={[
+          { label: "Диапазон", value: `${fmt(r.low)}–${fmt(r.high)}` },
+          { label: "Слов в ответах", value: String(m.words) },
+          { label: "Оценка", value: r.source === "ai" ? "ИИ" : "по правилам" },
+        ]}
+      />
 
       <section className="grid gap-3 md:grid-cols-2">
         {r.criteria.map((c) => (
           <div key={c.key} className="card space-y-2">
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="m-0 text-base font-extrabold">{c.name}</h3>
-              <span className="pill flex-none bg-primary-soft text-[15px] tabular-nums text-primary-ink">{c.band === null ? "—" : fmt(c.band)}</span>
-            </div>
-            {c.band !== null && <div className="h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${(c.band / 9) * 100}%` }} /></div>}
+            <h3 className="sr-only">{c.name}</h3>
+            <ScoreBar label={c.name} value={c.band === null ? "—" : fmt(c.band)} share={c.band === null ? null : c.band / 9} />
             {c.comment && <p className="text-sm text-body" translate="no">{c.comment}</p>}
             {c.quotes.length > 0 && (
               <ul className="space-y-1">
@@ -108,8 +104,7 @@ function PronunciationBlock({ p }: { p: PronDetail }) {
         <div className="grid gap-3 sm:grid-cols-2">
           {FEATURES.map(([k, label]) => (
             <div key={k}>
-              <div className="flex justify-between text-sm"><span>{label}</span><b className="tabular-nums">{fmt(p.audio!.features![k])}</b></div>
-              <div className="mt-1 h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${(p.audio!.features![k] / 9) * 100}%` }} /></div>
+              <ScoreBar label={label} value={fmt(p.audio!.features![k])} share={p.audio!.features![k] / 9} />
             </div>
           ))}
         </div>
@@ -124,19 +119,18 @@ function PronunciationBlock({ p }: { p: PronDetail }) {
       ) : null}
       {p.read && (
         <div>
-          <div className="text-sm font-bold">Чтение вслух: понято {p.read.correct} из {p.read.total} слов</div>
-          <div className="mt-1 h-[6px] rounded-full bg-line-2" aria-hidden><div className={`h-[6px] rounded-full ${p.read.wer <= 0.1 ? "bg-green" : p.read.wer <= 0.25 ? "bg-primary" : "bg-orange"}`} style={{ width: `${(p.read.correct / Math.max(1, p.read.total)) * 100}%` }} /></div>
+          <ScoreBar label="Чтение вслух" value={`понято ${fmtOf(p.read.correct, p.read.total)} слов`} share={p.read.correct / Math.max(1, p.read.total)} />
           {groups.length ? (
             <ul className="mt-3 space-y-2 text-sm">
               {groups.map((g) => (
                 <li key={g.sound}>
                   <b>{SOUND_LABEL[g.sound]}:</b>{" "}
-                  <span translate="no">{p.read!.mismatches.filter((m) => m.sound === g.sound).slice(0, 5).map((m) => `${m.heard ? `${m.expected} → ${m.heard}` : m.note ? m.expected : `${m.expected} (пропущено)`}${m.note ? ` (${m.note})` : ""}`).join(", ")}</span>
+                  <span translate="no">{p.read!.mismatches.filter((m) => m.sound === g.sound).slice(0, 5).map((m) => `${m.heard ? `${m.expected} (прозвучало как ${m.heard})` : m.note ? m.expected : `${m.expected} (пропущено)`}${m.note ? ` (${m.note})` : ""}`).join(", ")}</span>
                 </li>
               ))}
             </ul>
           ) : <p className="mt-2 text-sm text-green">Все слова распознаны верно.</p>}
-          <p className="mt-2 text-xs text-muted">«→» — как слово прозвучало. Ошибки нашли распознавание речи и ИИ, который слушал чтение с текстом перед глазами.</p>
+          <p className="mt-2 text-xs text-muted">Ошибки нашли распознавание речи и ИИ, который слушал чтение с текстом перед глазами.</p>
         </div>
       )}
       {p.audio?.tips.length ? <ul className="list-disc space-y-1 pl-5 text-sm text-body" translate="no">{p.audio.tips.map((t) => <li key={t}>{t}</li>)}</ul> : null}

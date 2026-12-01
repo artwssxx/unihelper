@@ -4,6 +4,8 @@ import { addLessonMistakes } from "@/lib/reviewSync";
 import Link from "next/link";
 import { use } from "react";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { update, useStore } from "@/lib/clientStore";
 import { COURSES } from "@/lib/content/lessons";
 import { useContent } from "@/lib/useContent";
@@ -20,12 +22,18 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   const store = useStore();
 
   if (!lesson) {
-    return <div className="card">Урок не найден. <Link href="/lessons" className="font-bold text-primary">К урокам</Link></div>;
+    return (
+      <div className="mx-auto max-w-[820px] space-y-6">
+        <PageHeader back={{ href: "/lessons", label: "Уроки" }} title="Урок не найден" />
+        <EmptyState icon={<I.Play size={20} />} title="Такого урока нет" text="Возможно, его переименовали или убрали. Все уроки — в списке курсов." action={<Link href="/lessons" className="btn-primary px-4 py-2.5 text-sm">К урокам</Link>} />
+      </div>
+    );
   }
   const course = COURSES.find((c) => c.id === lesson.courseId)!;
   const progress = store?.lessons?.[lesson.id];
-  const idx = LESSONS.filter((l) => l.courseId === lesson.courseId).findIndex((l) => l.id === lesson.id);
-  const next = LESSONS.filter((l) => l.courseId === lesson.courseId)[idx + 1];
+  const inCourse = LESSONS.filter((l) => l.courseId === lesson.courseId);
+  const idx = inCourse.findIndex((l) => l.id === lesson.id);
+  const next = inCourse[idx + 1];
 
   const setProgress = (patch: { watched?: boolean; quizScore?: number }) =>
     update((s) => ({ lessons: { ...(s.lessons ?? {}), [lesson.id]: { watched: false, ...(s.lessons?.[lesson.id] ?? {}), ...patch } } }));
@@ -44,18 +52,29 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   const passed = lessonPassed(lesson, store?.lessons);
 
   return (
-    <div className="mx-auto max-w-[880px] space-y-6">
-      <Link href="/lessons" className="text-sm font-bold text-primary">← {course.title}</Link>
-      <div>
-        <div className="eyebrow">{course.topic.toUpperCase()} · {lesson.minutes} МИН</div>
-        <h1 className="mt-2 text-[32px] font-extrabold tracking-tight">{lesson.title}</h1>
-      </div>
+    <div className="mx-auto max-w-[820px] space-y-6">
+      <PageHeader
+        back={{ href: "/lessons", label: course.title }}
+        eyebrow={<span className="uppercase">{`${course.topic} · урок ${idx + 1} из ${inCourse.length} · ${lesson.minutes} мин`}</span>}
+        title={lesson.title}
+      />
 
-      <div className="flex aspect-video flex-col items-center justify-center gap-3 rounded-[26px] bg-inv p-6 text-center text-white">
-        <I.Play size={40} color="#F6B48E" />
-        <p className="font-bold">Видео ментора скоро появится</p>
-        <p className="max-w-sm text-sm text-navy-text">Пока — конспект урока ниже. {lesson.isPro ? "Полный курс будет доступен в Pro." : "Вводные уроки бесплатны."}</p>
-      </div>
+      {lesson.videoId ? (
+        <div className="aspect-video overflow-hidden rounded-[24px] bg-inv">
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(lesson.videoId)}`}
+            title={`Видео к уроку «${lesson.title}»`}
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <p className="flex items-center gap-2.5 rounded-2xl bg-line-3 px-4 py-3 text-sm text-body">
+          <I.Play size={18} className="flex-none text-primary" />
+          Видео к этому уроку пока нет — всё главное в конспекте и мини-тесте.
+        </p>
+      )}
 
       {lesson.isPro && !limits.proLessons ? (
         <ProGate
@@ -81,7 +100,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
             </li>
           ))}
         </ul>
-        <label className="mt-5 flex items-center gap-3 text-sm font-semibold">
+        <label className="mt-5 flex min-h-9 items-center gap-3 text-sm font-semibold">
           <input type="checkbox" className="h-5 w-5 accent-[var(--pri)]" checked={Boolean(progress?.watched)} onChange={(e) => setProgress({ watched: e.target.checked })} />
           Конспект прочитан
         </label>
@@ -89,14 +108,14 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
       {lesson.cards?.length ? (
         <Link href={`/flashcards/lesson-${lesson.id}`} className="card flex items-center justify-between gap-3 hover:border-primary">
-          <span className="flex items-center gap-3">
+          <span className="flex min-w-0 items-center gap-3">
             <I.Cards size={22} className="flex-none text-primary" />
-            <span>
-              <span className="block font-extrabold">Карточки урока: {lesson.cards.length}</span>
+            <span className="min-w-0">
+              <span className="block font-extrabold">{`Карточки урока: ${lesson.cards.length}`}</span>
               <span className="text-sm text-body">Термины урока — в карточках с повторением по расписанию.</span>
             </span>
           </span>
-          <span className="text-primary">→</span>
+          <I.ChevronRight size={18} className="flex-none text-muted" />
         </Link>
       ) : null}
 
@@ -110,8 +129,8 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className={`pill ${passed ? "bg-green-soft text-green" : "bg-bg text-muted"}`}>{passed ? "Урок засчитан" : "Урок засчитывается при прочитанном конспекте и тесте от 60%"}</span>
-        {next && <Link href={`/lessons/${next.id}`} className="btn-primary">Следующий урок →</Link>}
+        <span className={`pill whitespace-normal ${passed ? "bg-green-soft text-green" : "bg-line-3 text-muted"}`}>{passed ? "Урок засчитан" : "Урок засчитывается при прочитанном конспекте и тесте от 60%"}</span>
+        {next && <Link href={`/lessons/${next.id}`} className="btn-primary">Следующий урок <I.ArrowRight size={18} /></Link>}
       </div>
     </div>
   );

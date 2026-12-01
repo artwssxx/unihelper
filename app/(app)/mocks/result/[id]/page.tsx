@@ -2,26 +2,37 @@
 
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
+import * as I from "@/components/icons";
+import ScoreHero, { ScoreBar } from "@/components/ScoreHero";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
+import { useStore, type MockHistoryItem } from "@/lib/clientStore";
+import { fmtNum, fmtOf } from "@/lib/format";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { SECTION_TITLE, fmtTime, loadResult, type StoredResult, type WritingResult } from "@/lib/mocks/client";
 import { isPartial, scopeLabel } from "@/lib/mocks/scope";
-import type { ReviewItem } from "@/lib/mocks/types";
+import type { MockResult, ReviewItem } from "@/lib/mocks/types";
 
 const L = "ABCDEFGH";
+const BACK = { href: "/mocks", label: "Моки" };
+
+/** Тема вопроса для подписи: SAT — домен, IELTS Reading — тип вопроса (как в «Точности по темам»). */
+const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^Passage \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
 
 export default function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [r, setR] = useState<StoredResult | null | undefined>(undefined);
   const { lessons: LESSONS } = useContent();
+  const store = useStore();
   useEffect(() => setR(loadResult(id)), [id]);
 
   if (r === undefined) return null;
   if (!r) {
     return (
-      <div className="card space-y-3 text-center">
-        <p>Результат не найден на этом устройстве.</p>
-        <Link href="/mocks" className="btn-primary">К мокам</Link>
+      <div className="space-y-6">
+        <PageHeader back={BACK} title="Результат не найден" />
+        <EmptyState icon={<I.Timer size={20} />} title="Результата нет на этом устройстве" text="Разбор хранится в браузере, где ты проходил мок. Балл есть в истории попыток." action={<Link href="/mocks#history" className="btn-primary px-4 py-2.5 text-sm">История попыток</Link>} />
       </div>
     );
   }
@@ -29,74 +40,67 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
   if (r.kind === "interrupted") {
     return (
       <div className="space-y-6">
-        <div className="card space-y-3">
-          <div className="eyebrow">ПОПЫТКА ПРЕРВАНА</div>
-          <h1 className="text-3xl font-extrabold">{SECTION_TITLE[r.section]}</h1>
-          <p className="text-body">В хард-режиме выход из полного экрана или смена вкладки завершает попытку. Балл не засчитан и в профиль не идёт.</p>
-          <Link href="/mocks" className="btn-primary w-fit">Новая попытка</Link>
-        </div>
+        <PageHeader
+          back={BACK}
+          eyebrow={<span className="uppercase">Попытка прервана</span>}
+          title={SECTION_TITLE[r.section]}
+          lead="В хард-режиме выход из полного экрана или смена вкладки завершает попытку. Балл не засчитан и в профиль не идёт."
+          actions={<Link href="/mocks#mocks" className="btn-primary">Новая попытка</Link>}
+        />
         {r.review && <Review items={r.review} />}
       </div>
     );
   }
 
   const res = r.result;
+  const partial = isPartial(res.scope);
   const lessons = lessonsForDomainsIn(LESSONS, res.weakDomains);
+  const prev = previousAttempt(store?.mocks ?? [], res, r.finishedAt);
+  const value = partial ? `≈ ${fmtNum(res.level)}` : res.exam === "sat" ? `≈ ${res.scoreLow}–${res.scoreHigh}` : `≈ ${fmtNum(res.band)}`;
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap gap-6">
-        <div className="min-w-0 flex-[1_1_300px] pt-2">
-          <div className="eyebrow">РЕЗУЛЬТАТ МОКА</div>
-          <h1 className="mt-3 text-[34px] font-extrabold leading-tight tracking-tight sm:text-[42px]">{SECTION_TITLE[res.section]}</h1>
-          {isPartial(res.scope) && <p className="mt-1 text-lg font-bold text-primary">{scopeLabel(res.scope)}</p>}
-          <p className="mt-3 text-body">
-            {isPartial(res.scope)
-              ? "Часть мока: уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир — полный балл экзамена по части не считается, в профиль и графики она не идёт."
-              : res.mode === "hard"
-              ? "Хард-режим: балл добавлен в Profile Strength с пометкой «по моку». Для формальных требований вузов он не используется."
-              : "Лёгкий режим: балл тренировочный и в профиль не идёт."}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <Link href="/mocks" className="btn-primary">Ещё один мок</Link>
-            <Link href="/lessons" className="btn-secondary">Уроки</Link>
-          </div>
-        </div>
-        <div className="relative min-w-0 flex-[1.4_1_420px] overflow-hidden rounded-[26px] bg-primary p-7 text-white">
-          <div className="absolute -right-12 -top-12 h-[200px] w-[200px] rounded-full bg-white/10" aria-hidden />
-          <span className="inline-block rounded-[10px] bg-white px-3 py-1.5 text-[13px] font-extrabold text-[#111834]">
-            {isPartial(res.scope) ? "Уровень по части, 1–9" : res.exam === "sat" ? "Примерный балл секции" : "Примерный band"}
-          </span>
-          <div className="relative mt-4 text-[48px] font-extrabold tracking-tight">
-            {isPartial(res.scope) ? `≈ ${String(res.level ?? "—").replace(".", ",")}` : res.exam === "sat" ? `≈ ${res.scoreLow}–${res.scoreHigh}` : `≈ ${res.band}`}
-          </div>
-          <p className="relative text-sm opacity-90">{isPartial(res.scope) ? "примерная оценка по части, не балл экзамена" : "примерная оценка, не официальный балл"}</p>
-          <div className="relative mt-5 grid grid-cols-3 gap-3 text-sm">
-            <Stat label="Верно" value={`${res.raw.correct} / ${res.raw.total}`} />
-            <Stat label="Время на вопрос" value={fmtTime(res.avgTimeSec)} />
-            <Stat label={res.exam === "sat" && !isPartial(res.scope) ? "Модуль 2" : "Режим"} value={res.exam === "sat" && !isPartial(res.scope) ? (res.module2Path === "hard" ? "сложный" : "лёгкий") : res.mode === "hard" ? "хард" : "лёгкий"} />
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        back={BACK}
+        eyebrow={<span className="uppercase">{partial ? `Результат мока · ${scopeLabel(res.scope)}` : "Результат мока"}</span>}
+        title={SECTION_TITLE[res.section]}
+        lead={
+          partial
+            ? "Часть мока: уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир — балл экзамена по части не считается, в профиль и графики она не идёт."
+            : res.mode === "hard"
+            ? "Хард-режим: балл добавлен в силу профиля с пометкой «по моку». Для требований вузов он не используется."
+            : "Лёгкий режим: балл тренировочный и в профиль не идёт."
+        }
+        actions={
+          <>
+            <Link href="/mocks#mocks" className="btn-primary">Ещё один мок</Link>
+            <Link href="/mocks#history" className="btn-secondary">Все попытки</Link>
+          </>
+        }
+      />
+
+      <ScoreHero
+        label={partial ? "Уровень по части, 1–9" : res.exam === "sat" ? "Примерный балл секции" : "Примерный band"}
+        value={value}
+        note={partial ? "Примерная оценка по части, не балл экзамена." : "Примерная оценка, не официальный балл."}
+        tiles={[
+          { label: "Верно", value: fmtOf(res.raw.correct, res.raw.total) },
+          { label: "Время на вопрос", value: fmtTime(res.avgTimeSec) },
+          res.exam === "sat" && !partial
+            ? { label: "Модуль 2", value: res.module2Path === "hard" ? "сложный" : "лёгкий" }
+            : { label: "Режим", value: res.mode === "hard" ? "хард" : "лёгкий" },
+        ]}
+      >
+        {prev && <p className="mt-4 border-t border-navy-line pt-3 text-sm font-semibold text-navy-text">{prev}</p>}
+      </ScoreHero>
 
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="card">
           <h2 className="m-0 text-xl font-extrabold">Точность по темам</h2>
-          <ul className="mt-4 space-y-3">
-            {res.domains.map((d) => {
-              const pct = Math.round((d.correct / d.total) * 100);
-              return (
-                <li key={d.domain}>
-                  <div className="flex justify-between text-sm font-semibold">
-                    <span>{DOMAIN_LABEL[d.domain] ?? d.domain}</span>
-                    <span className={pct < 60 ? "text-orange-ink" : "text-muted"}>{d.correct}/{d.total}</span>
-                  </div>
-                  <div className="mt-1.5 h-[7px] rounded-full bg-line">
-                    <div className={`h-[7px] rounded-full ${pct < 60 ? "bg-orange" : "bg-primary"}`} style={{ width: `${pct}%` }} />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="mt-4 space-y-3.5">
+            {res.domains.map((d) => (
+              <ScoreBar key={d.domain} label={DOMAIN_LABEL[d.domain] ?? d.domain} value={fmtOf(d.correct, d.total)} share={d.total ? d.correct / d.total : null} />
+            ))}
+          </div>
         </div>
         <div className="card">
           <h2 className="m-0 text-xl font-extrabold">Что делать дальше</h2>
@@ -110,12 +114,13 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
           </ol>
           {lessons.length > 0 && (
             <>
-              <h3 className="mt-6 text-sm font-extrabold text-muted">ТЕБЕ НУЖНЫ ЭТИ УРОКИ</h3>
+              <h3 className="lbl mt-6 uppercase">Тебе нужны эти уроки</h3>
               <div className="mt-3 flex flex-col gap-2">
                 {lessons.map((l) => (
-                  <Link key={l.id} href={`/lessons/${l.id}`} className="flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-bold hover:border-primary-mid">
-                    {l.title}
-                    <span className="text-muted">{l.minutes} мин</span>
+                  <Link key={l.id} href={`/lessons/${l.id}`} className="flex min-h-12 items-center gap-3 rounded-xl border border-line px-4 py-2.5 text-sm font-bold hover:border-primary-mid">
+                    <span className="min-w-0 flex-1">{l.title}</span>
+                    <span className="flex-none whitespace-nowrap font-semibold text-muted">{`${l.minutes} мин`}</span>
+                    <I.ChevronRight size={18} className="flex-none text-muted" />
                   </Link>
                 ))}
               </div>
@@ -129,82 +134,122 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-[14px] bg-white/12 px-3 py-2.5" style={{ background: "rgba(255,255,255,.12)" }}>
-      <div className="text-xs opacity-85">{label}</div>
-      <div className="mt-0.5 font-extrabold">{value}</div>
-    </div>
-  );
+/** Прошлая попытка той же секции (и той же части) — одной фразой для сравнения. */
+function previousAttempt(history: MockHistoryItem[], res: MockResult, finishedAt: string): string | null {
+  const part = isPartial(res.scope) ? scopeLabel(res.scope) : undefined;
+  const prev = history
+    .filter((h) => h.attemptId !== res.attemptId && h.section === res.section && h.status === "completed" && (h.part ?? undefined) === part && h.finishedAt < finishedAt)
+    .sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0];
+  if (!prev) return null;
+  const date = new Date(prev.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+  if (part) {
+    if (prev.level == null || res.level == null) return null;
+    const d = res.level - prev.level;
+    return `Прошлая попытка (${date}): уровень ≈ ${fmtNum(prev.level)}${d ? `, сейчас ${d > 0 ? "выше" : "ниже"} на ${fmtNum(Math.abs(d))}` : ", столько же"}.`;
+  }
+  if (res.exam === "sat") {
+    if (!prev.scoreLow || !prev.scoreHigh || !res.scoreLow || !res.scoreHigh) return null;
+    const d = Math.round((res.scoreLow + res.scoreHigh) / 2 - (prev.scoreLow + prev.scoreHigh) / 2);
+    return `Прошлая попытка (${date}): ≈ ${prev.scoreLow}–${prev.scoreHigh}${d ? `, сейчас ${d > 0 ? "выше" : "ниже"} примерно на ${Math.abs(d)}` : ", примерно столько же"}.`;
+  }
+  if (prev.band == null || res.band == null) return null;
+  const d = res.band - prev.band;
+  return `Прошлая попытка (${date}): band ≈ ${fmtNum(prev.band)}${d ? `, сейчас ${d > 0 ? "выше" : "ниже"} на ${fmtNum(Math.abs(d))}` : ", столько же"}.`;
 }
 
 function Review({ items }: { items: ReviewItem[] }) {
   const [filter, setFilter] = useState<"wrong" | "all">("wrong");
+  const wrong = items.filter((i) => !i.correct).length;
   const shown = filter === "wrong" ? items.filter((i) => !i.correct) : items;
   return (
     <section className="card">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="m-0 text-xl font-extrabold">Разбор ответов</h2>
-        <div className="flex rounded-xl bg-bg p-1 text-sm font-bold">
+        <div className="flex rounded-xl bg-line-3 p-1 text-sm font-bold" role="radiogroup" aria-label="Какие вопросы показать">
           {(["wrong", "all"] as const).map((f) => (
-            <button key={f} onClick={() => setFilter(f)} className={`rounded-lg px-3 py-1.5 ${filter === f ? "bg-surface text-ink" : "text-muted"}`}>
-              {f === "wrong" ? `Ошибки (${items.filter((i) => !i.correct).length})` : `Все (${items.length})`}
+            <button key={f} role="radio" aria-checked={filter === f} onClick={() => setFilter(f)} className={`min-h-9 rounded-lg px-3 py-1.5 ${filter === f ? "bg-surface-solid text-ink shadow-sm" : "text-muted"}`}>
+              {f === "wrong" ? `Ошибки: ${wrong}` : `Все: ${items.length}`}
             </button>
           ))}
         </div>
       </div>
       {shown.length === 0 && <p className="mt-4 text-sm text-muted">Ошибок нет — отличная работа.</p>}
       <div className="mt-4 space-y-3">
-        {shown.map((it, n) => (
-          <details key={it.id} className="rounded-2xl border border-line p-4 open:bg-bg">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
-              <span className="text-[15px] font-semibold">
-                <span className={`mr-2 font-extrabold ${it.correct ? "text-green" : "text-red"}`}>{it.correct ? "✓" : "✗"}</span>
-                {n + 1}. {it.stem.split("\n")[0].slice(0, 110)}
-                {it.stem.length > 110 ? "…" : ""}
-              </span>
-              <span className="pill bg-bg text-muted">{DOMAIN_LABEL[it.domain] ?? it.domain} · {it.timeSec ? fmtTime(it.timeSec) : "—"}</span>
-            </summary>
-            <div className="mt-3 space-y-2 text-[15px] leading-relaxed">
-              {it.passage && <p className="whitespace-pre-line text-body">{it.passage}</p>}
-              <p className="whitespace-pre-line font-semibold">{it.stem}</p>
-              {it.choices && (
-                <ul className="space-y-1">
-                  {it.choices.map((c, i) => (
-                    <li key={i} className={L[i] === it.answer ? "font-bold text-green" : L[i] === it.given ? "text-red line-through" : ""}>
-                      {L[i]}. {c}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {!it.choices && (
-                <p>
-                  Ваш ответ: <b className={it.correct ? "text-green" : "text-red"}>{it.given || "—"}</b> · Правильный: <b className="text-green">{it.answer}</b>
-                </p>
-              )}
-              <p className="rounded-xl bg-primary-soft px-4 py-3 text-primary-ink">{it.explanation}</p>
-            </div>
-          </details>
-        ))}
+        {shown.map((it) => {
+          const n = items.indexOf(it) + 1;
+          const [first, ...rest] = it.stem.split("\n");
+          return (
+            <details key={it.id} className="group rounded-2xl border border-line p-4 open:bg-line-3">
+              <summary className="flex cursor-pointer list-none items-start gap-3 [&::-webkit-details-marker]:hidden">
+                <span className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full ${it.correct ? "bg-green-soft text-green" : "bg-red-soft text-red"}`}>
+                  {it.correct ? <I.Check size={14} /> : <I.Close size={14} />}
+                  <span className="sr-only">{it.correct ? "Верно" : "Ошибка"}</span>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 text-[15px] font-semibold group-open:line-clamp-none">{`${n}. ${first}`}</span>
+                  <span className="mt-1 block text-xs font-semibold text-muted">{it.timeSec ? `${topicOf(it)} · ${fmtTime(it.timeSec)}` : topicOf(it)}</span>
+                </span>
+                <I.ChevronDown size={18} className="mt-0.5 flex-none text-muted transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-3 space-y-2 text-[15px] leading-relaxed">
+                {it.passage && <p className="whitespace-pre-line text-body">{it.passage}</p>}
+                {rest.join("\n").trim() && <p className="whitespace-pre-line font-semibold">{rest.join("\n")}</p>}
+                {it.choices && (
+                  <ul className="space-y-1">
+                    {it.choices.map((c, i) => (
+                      <li key={i} className={L[i] === it.answer ? "font-bold text-green" : L[i] === it.given ? "text-red line-through" : ""}>
+                        {L[i]}. {c}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {!it.choices && (
+                  <p>
+                    Твой ответ: <b className={it.correct ? "text-green" : "text-red"}>{it.given || "—"}</b> · Правильный: <b className="text-green">{it.answer}</b>
+                  </p>
+                )}
+                <p className="rounded-xl bg-primary-soft px-4 py-3 text-primary-ink">{it.explanation}</p>
+              </div>
+            </details>
+          );
+        })}
       </div>
     </section>
   );
 }
 
 function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "hard" }) {
+  const tasks = (["task1", "task2"] as const).filter((k) => r[k]);
+  const range = (t: { overallLow: number; overallHigh: number }) => (t.overallLow === t.overallHigh ? fmtNum(t.overallLow) : `${fmtNum(t.overallLow)}–${fmtNum(t.overallHigh)}`);
+  // Итог двух заданий — как в истории попыток: среднее середин диапазонов, с шагом 0,5.
+  const mids = tasks.map((k) => (r[k]!.overallLow + r[k]!.overallHigh) / 2);
+  const both = tasks.length === 2 ? Math.round((mids.reduce((a, b) => a + b, 0) / mids.length) * 2) / 2 : null;
   return (
     <div className="space-y-6">
-      <div>
-        <div className="eyebrow">IELTS WRITING · {mode === "hard" ? "ХАРД" : "ЛЁГКИЙ"} РЕЖИМ</div>
-        <h1 className="mt-3 text-[34px] font-extrabold tracking-tight">Оценка Writing</h1>
-        <p className="mt-2 text-body">Примерная оценка ИИ по 4 официальным критериям, диапазоном. Не официальный балл.</p>
-      </div>
+      <PageHeader
+        back={BACK}
+        eyebrow={<span className="uppercase">{mode === "hard" ? "IELTS Writing · хард-режим" : "IELTS Writing · лёгкий режим"}</span>}
+        title="Оценка Writing"
+        lead="Примерная оценка ИИ по 4 официальным критериям, диапазоном. Не официальный балл."
+        actions={<Link href="/mocks#history" className="btn-secondary">Все попытки</Link>}
+      />
       {!r.ai && (
         <p className="rounded-2xl bg-orange-soft px-5 py-4 text-sm font-semibold text-orange-ink-2">
           {r.limit
-            ? "Лимит ИИ-проверок Writing на сегодня исчерпан. Тексты сохранены — проверьте завтра."
-            : "ИИ-оценка сейчас недоступна (не подключён ключ Claude API). Тексты сохранены, ниже — подсчёт слов."}
+            ? "Лимит ИИ-проверок Writing на сегодня исчерпан. Тексты сохранены — проверь завтра."
+            : "ИИ-оценка сейчас недоступна. Тексты сохранены, ниже — подсчёт слов."}
         </p>
+      )}
+      {tasks.length > 0 && (
+        <ScoreHero
+          label={both != null ? "Примерный band за два задания" : "Примерный band задания"}
+          value={both != null ? `≈ ${fmtNum(both)}` : `≈ ${range(r[tasks[0]]!)}`}
+          note="Примерная оценка, не официальный балл."
+          tiles={[
+            ...tasks.map((k) => ({ label: k === "task1" ? "Task 1" : "Task 2", value: range(r[k]!) })),
+            { label: "Режим", value: mode === "hard" ? "хард" : "лёгкий" },
+          ]}
+        />
       )}
       {(["task1", "task2"] as const).map((k) => {
         const ev = r[k];
@@ -212,28 +257,27 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
           <section key={k} className="card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="m-0 text-xl font-extrabold">{k === "task1" ? "Task 1" : "Task 2"}</h2>
-              <span className={`pill ${r.counts[k] >= r.minWords[k] ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>
-                {r.counts[k]} слов (минимум {r.minWords[k]})
-              </span>
+              <div className="flex flex-wrap gap-2">
+                {ev && <span className="pill bg-primary-soft text-primary-ink">{`band ≈ ${range(ev)}`}</span>}
+                <span className={`pill ${r.counts[k] >= r.minWords[k] ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>
+                  {`${r.counts[k]} слов, минимум ${r.minWords[k]}`}
+                </span>
+              </div>
             </div>
             {ev ? (
               <>
-                <div className="text-[36px] font-extrabold">band ≈ {ev.overallLow === ev.overallHigh ? ev.overallLow : `${ev.overallLow}–${ev.overallHigh}`}</div>
                 <div className="grid gap-3 md:grid-cols-2">
                   {ev.criteria.map((c) => (
                     <div key={c.name} className="rounded-2xl border border-line p-4">
-                      <div className="flex justify-between gap-2 font-bold">
-                        <span>{c.name}</span>
-                        <span className="text-primary-ink">{c.band}</span>
-                      </div>
-                      <p className="mt-2 text-sm text-body">{c.comment}</p>
+                      <ScoreBar label={c.name} value={fmtNum(c.band)} share={c.band / 9} />
+                      <p className="mt-2 text-sm text-body" translate="no">{c.comment}</p>
                       {c.quotes.map((q, i) => (
-                        <blockquote key={i} className="mt-2 border-l-0 rounded-lg bg-bg px-3 py-2 text-sm italic text-ink-2">«{q}»</blockquote>
+                        <blockquote key={i} className="mt-2 rounded-lg bg-line-3 px-3 py-2 text-sm italic text-ink-2" translate="no">«{q}»</blockquote>
                       ))}
                     </div>
                   ))}
                 </div>
-                <ol className="list-decimal space-y-1 pl-5 text-[15px]">
+                <ol className="list-decimal space-y-1 pl-5 text-[15px]" translate="no">
                   {ev.tips.map((t, i) => <li key={i}>{t}</li>)}
                 </ol>
               </>
@@ -241,15 +285,17 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
               <p className="text-sm text-muted">{r.texts?.[k]?.trim() ? "Оценки нет." : "Задание не выполнено."}</p>
             )}
             {r.texts?.[k] && (
-              <details className="rounded-xl bg-bg p-4 text-sm">
-                <summary className="cursor-pointer font-bold">Ваш текст</summary>
-                <p className="mt-2 whitespace-pre-line leading-relaxed">{r.texts[k]}</p>
+              <details className="group rounded-xl bg-line-3 p-4 text-sm">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-bold [&::-webkit-details-marker]:hidden">
+                  Твой текст <I.ChevronDown size={16} className="text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2 whitespace-pre-line leading-relaxed" translate="no">{r.texts[k]}</p>
               </details>
             )}
           </section>
         );
       })}
-      <Link href="/mocks" className="btn-primary">К мокам</Link>
+      <Link href="/mocks#mocks" className="btn-primary">Ещё один мок</Link>
     </div>
   );
 }

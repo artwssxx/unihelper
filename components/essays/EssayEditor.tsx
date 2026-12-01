@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronLeft } from "@/components/icons";
 import { CoinUnlockButton } from "@/components/ProLock";
 import { apiFetch } from "@/lib/auth";
 import { track } from "@/lib/analytics";
@@ -85,7 +86,9 @@ export default function EssayEditor({ doc, programs, onBack }: { doc: EssayDoc; 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button className="btn-secondary px-4 py-2 text-sm" onClick={onBack}>← Все эссе</button>
+        <button type="button" className="-ml-1 inline-flex min-h-9 items-center gap-1 rounded-lg pr-2 text-sm font-bold text-primary hover:text-primary-ink" onClick={onBack}>
+          <ChevronLeft size={18} /> Все эссе
+        </button>
         <span className="text-xs text-muted">Сохраняется автоматически · {fmtDate(doc.updatedAt)}</span>
       </div>
 
@@ -102,7 +105,7 @@ export default function EssayEditor({ doc, programs, onBack }: { doc: EssayDoc; 
           </label>
           <textarea className="input min-h-[380px] leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} placeholder="Вставь или пиши черновик. Абзацы разделяй пустой строкой." aria-label="Текст эссе" translate="no" />
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className={wordLimit && words > wordLimit ? "font-bold text-red" : "text-muted"}>{words}{wordLimit ? ` / ${wordLimit}` : ""} слов · {paragraphs(text).length} абз.</span>
+            <span className={wordLimit && words > wordLimit ? "font-bold text-red" : "text-muted"}>{`${wordLimit ? `${words} из ${wordLimit} слов` : `${words} слов`} · абзацев: ${paragraphs(text).length}`}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary" disabled={!!busy || tooShort} onClick={() => run("check")}>{busy === "check" ? "Проверяем… до 30 с" : "Проверить"}</button>

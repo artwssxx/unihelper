@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import SpeakingResultView from "@/components/speaking/SpeakingResultView";
+import PageHeader, { BackLink } from "@/components/ui/PageHeader";
+import { fmtNum, fmtOf } from "@/lib/format";
 import { track } from "@/lib/analytics";
 import { toWav16k } from "@/lib/audio";
 import { apiFetch } from "@/lib/auth";
@@ -146,18 +148,15 @@ export default function SpeakingMock() {
 
   return (
     <div className="mx-auto max-w-[820px] space-y-5">
-      <Link href="/mocks" className="text-sm font-bold text-primary">← Моки</Link>
+      <BackLink href="/mocks" label="Моки" />
 
       {phase === "intro" && (
         <>
-          <section>
-            <div className="eyebrow">IELTS SPEAKING · ГОЛОСОМ</div>
-            <h1 className="mt-2 text-[30px] font-extrabold leading-tight tracking-tight sm:text-[40px]">Мок IELTS Speaking</h1>
-            <p className="mt-2 text-body">
-              Как на экзамене: Part 1 — вопросы о тебе, Part 2 — карточка (минута на подготовку и до двух минут речи), Part 3 — обсуждение.
-              Около 12 минут. Экзаменатор читает вопросы вслух, ответы записываются и переводятся в текст.
-            </p>
-          </section>
+          <PageHeader
+            eyebrow={<span className="uppercase">Голосом · около 12 минут</span>}
+            title="Мок IELTS Speaking"
+            lead="Как на экзамене: Part 1 — вопросы о тебе, Part 2 — карточка (минута на подготовку и до двух минут речи), Part 3 — обсуждение. Экзаменатор читает вопросы вслух, ответы записываются и переводятся в текст."
+          />
           <section className="card space-y-3 text-sm text-body">
             <p className="flex gap-2"><I.Mic size={18} className="mt-0.5 flex-none text-primary" /> Нужен микрофон и тихое место. Говори как с экзаменатором: развёрнуто, с примерами.</p>
             <p className="flex gap-2"><I.Lock size={18} className="mt-0.5 flex-none text-primary" /> Запись уходит только на распознавание речи и оценку произношения и нигде не сохраняется. В истории остаются только баллы.</p>
@@ -196,17 +195,13 @@ export default function SpeakingMock() {
 
       {phase === "review" && (
         <>
-          <section>
-            <div className="eyebrow">ГОТОВО</div>
-            <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight">Твои ответы</h1>
-            <p className="mt-1 text-body">{pending ? `Распознаём речь: осталось ${pending}.` : "Проверь, что ответы распознаны, и получи оценку."}</p>
-          </section>
+          <PageHeader title="Твои ответы" lead={pending ? `Распознаём речь: осталось ${pending}.` : "Проверь, что ответы распознаны, и получи оценку."} />
           <ol className="space-y-2">
             {steps.map((x) => {
               const a = answers[x.id];
               return (
                 <li key={x.id} className="card space-y-1 py-4">
-                  <div className="text-xs font-extrabold tracking-[0.12em] text-muted">PART {x.part}</div>
+                  <div className="lbl uppercase">{`Part ${x.part}`}</div>
                   <p className="font-semibold" translate="no">{x.text}</p>
                   {!a ? <p className="text-sm text-muted">Нет ответа</p>
                     : a.status === "processing" ? <p className="animate-pulse text-sm text-muted">Распознаём…</p>
@@ -217,7 +212,7 @@ export default function SpeakingMock() {
             })}
             {reading && readAns && readAns.status !== "skipped" && (
               <li className="card space-y-1 py-4">
-                <div className="text-xs font-extrabold tracking-[0.12em] text-muted">ЧТЕНИЕ ВСЛУХ</div>
+                <div className="lbl uppercase">Чтение вслух</div>
                 {readAns.status === "processing" ? <p className="animate-pulse text-sm text-muted">Распознаём…</p>
                   : readAns.status === "error" ? <p className="text-sm text-muted">Не удалось распознать — произношение оценим по записи Part 2.</p>
                   : <p className="text-sm text-body" translate="no">{readAns.transcript || "(тишина)"}</p>}
@@ -231,13 +226,12 @@ export default function SpeakingMock() {
 
       {phase === "result" && result && (
         <>
-          <section>
-            <div className="eyebrow">РЕЗУЛЬТАТ</div>
-            <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight">IELTS Speaking: {test?.part2.topic}</h1>
-          </section>
+          <PageHeader eyebrow={<span className="uppercase">Результат IELTS Speaking</span>} title={<span translate="no">{test?.part2.topic}</span>} />
           <SpeakingResultView r={result} />
-          <details className="card">
-            <summary className="cursor-pointer font-extrabold">Расшифровка ответов</summary>
+          <details className="group card">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-extrabold [&::-webkit-details-marker]:hidden">
+              Расшифровка ответов <I.ChevronDown size={18} className="text-muted transition-transform group-open:rotate-180" />
+            </summary>
             <ol className="mt-3 space-y-3 text-sm">
               {steps.map((x) => (
                 <li key={x.id}>
@@ -360,8 +354,8 @@ function QuestionStep({ q, index, total, typedMode, voiceOn, stream, onRecorded,
   return (
     <section className="card space-y-5">
       <div className="flex items-center justify-between gap-3 text-xs font-extrabold tracking-[0.12em] text-muted">
-        <span>{partTitle.toUpperCase()}</span>
-        <span>{index + 1} / {total}</span>
+        <span className="uppercase">{partTitle}</span>
+        <span className="whitespace-nowrap">{`Вопрос ${fmtOf(index + 1, total)}`}</span>
       </div>
       <div className="h-[6px] rounded-full bg-line-2" aria-hidden><div className="h-[6px] rounded-full bg-primary" style={{ width: `${((index + 1) / total) * 100}%` }} /></div>
 
@@ -373,7 +367,7 @@ function QuestionStep({ q, index, total, typedMode, voiceOn, stream, onRecorded,
             <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[15px]">{q.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
           </div>
         )}
-        {voiceOn && <button type="button" className="text-sm font-bold text-primary" onClick={() => say(q.text)}>Повторить вопрос вслух</button>}
+        {voiceOn && <button type="button" className="inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary" onClick={() => say(q.text)}><I.Undo size={16} /> Повторить вопрос вслух</button>}
       </div>
 
       {stage === "prep" && (
@@ -430,7 +424,7 @@ function SpeakingHistory() {
   const store = useStore();
   const list = [...(store?.speaking ?? [])].reverse().slice(0, 5);
   if (!list.length) return null;
-  const fmt = (b: number) => String(b).replace(".", ",");
+  const fmt = (b: number) => fmtNum(b);
   return (
     <section className="card">
       <h2 className="m-0 text-lg font-extrabold">Прошлые попытки</h2>
@@ -477,7 +471,7 @@ function ReadStep({ r, stream, onDone, onSkip }: { r: ReadAloud; stream: MediaSt
   }
   return (
     <section className="card space-y-4">
-      <div className="text-xs font-extrabold tracking-[0.12em] text-muted">ПРОИЗНОШЕНИЕ · ЧТЕНИЕ ВСЛУХ</div>
+      <div className="lbl uppercase">Произношение · чтение вслух</div>
       <p className="text-body">Прочитай текст вслух в обычном темпе. Мы сравним распознанное с оригиналом и покажем слова, которые звучат непонятно. Это не часть IELTS — так оценка произношения точнее.</p>
       <p className="rounded-2xl border border-line bg-line-3 p-4 text-lg font-semibold leading-relaxed" translate="no">{r.text}</p>
       {rec ? (

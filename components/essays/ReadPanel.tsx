@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { findQuote, MOMENT_RU, paragraphSpans, READ_DIM_RU, ROLE_RU, STRENGTH_RU, type DeepRead } from "@/lib/essayKit";
-import { Quote, Ring, SourceNote, StaleNote } from "./parts";
+import { Quote, Ring, SourceNote, StaleNote, tone100 } from "./parts";
 
 const STRENGTH_BAR = { strong: "bg-green", ok: "bg-primary-mid", weak: "bg-orange" } as const;
 const MOMENT_TONE = { surprising: "bg-primary-soft", fresh: "bg-green-soft", earned: "bg-orange-soft" } as const;
@@ -29,7 +29,7 @@ export default function ReadPanel({ read, text, stale, limited }: { read: DeepRe
       <StaleNote stale={stale} what="чтения" />
       <SourceNote source={read.source} limited={limited} />
       <div className="flex items-center gap-4">
-        <Ring value={read.uniqueness} caption="уникальность" tone={(read.uniqueness ?? 0) >= 60 ? "green" : (read.uniqueness ?? 0) >= 35 ? "primary" : "orange"} />
+        <Ring value={read.uniqueness} caption="уникальность" tone={tone100(read.uniqueness)} />
         <div className="min-w-0 text-sm text-body">
           <b className="block text-ink">Насколько это эссе мог написать только ты</b>
           <span translate="no">{read.uniquenessNote}</span>

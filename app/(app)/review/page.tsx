@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ScoreBar } from "@/components/ScoreHero";
+import PageHeader from "@/components/ui/PageHeader";
 import { apiFetch } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { refHref, reviewInput, SECTION_RU, sectionScores, type AppReview } from "@/lib/appReview";
@@ -11,6 +13,9 @@ import { scoreProfile } from "@/lib/scoring/strength";
 import { useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
 
+// Подписи разделов приходят из силы профиля (lib/scoring) с точкой и «94/100» — показываем по правилам интерфейса:
+// десятичная запятая и «X из Y».
+const fmtNote = (s: string) => s.replace(/(\d)\.(\d)/g, "$1,$2").replace(/(\d+)\s?\/\s?(\d+)/g, "$1 из $2");
 const REF_LABEL = (ref: string, names: Map<string, string>) => names.get(ref) ?? (ref === "grades" ? "оценки" : ref === "tests" ? "тесты" : ref === "profile" ? "анкета" : ref);
 
 /** Разбор всей заявки: оценки разделов считает код, ИИ пишет сводку глазами одного читателя приёмной комиссии. */
@@ -63,26 +68,25 @@ export default function ReviewPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">РАЗБОР ЗАЯВКИ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Заявка глазами читателя</h1>
-        <p className="mt-2 max-w-[720px] text-body">Учёба, тесты, активности, эссе и список вузов вместе: что уже сильное, где риски и что сделать первым. Оценки разделов считает код по твоим данным, ИИ пишет сводку как один читатель приёмной комиссии. Это не шанс поступления.</p>
-      </section>
+      <PageHeader
+        title="Заявка глазами читателя"
+        lead="Учёба, тесты, активности, эссе и список вузов вместе: что уже сильное, где риски и что сделать первым. Оценки разделов считает код по твоим данным, ИИ пишет сводку как один читатель приёмной комиссии. Это не шанс поступления."
+      />
 
-      <section className="card space-y-3">
+      <section className="card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="m-0 text-lg font-extrabold">Разделы</h2>
+          <h2 className="m-0 text-xl font-extrabold">Разделы</h2>
           <button className="btn-primary" disabled={busy} onClick={run}>{busy ? "Читаем заявку… до 40 с" : review ? "Обновить разбор" : "Сделать разбор"}</button>
         </div>
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((s) => (
-            <li key={s.section} className="rounded-2xl border border-line p-3">
-              <div className="flex items-center justify-between gap-2">
-                <Link href={SECTION_RU[s.section].href} className="font-bold hover:text-primary">{SECTION_RU[s.section].name}</Link>
-                <b className="tabular-nums">{s.score == null ? "—" : `${s.score}/10`}</b>
-              </div>
-              <div className="mt-1.5 h-[6px] rounded-full bg-line-2"><div className={`h-[6px] rounded-full ${s.score == null ? "" : s.score >= 7 ? "bg-green" : s.score >= 4 ? "bg-primary" : "bg-orange"}`} style={{ width: `${(s.score ?? 0) * 10}%` }} /></div>
-              <p className="mt-1.5 text-xs text-muted">{s.note || "нет данных"}</p>
+            <li key={s.section}>
+              <ScoreBar
+                label={<Link href={SECTION_RU[s.section].href} className="inline-flex min-h-7 items-center font-bold hover:text-primary">{SECTION_RU[s.section].name}</Link>}
+                value={s.score == null ? "нет данных" : `${s.score} из 10`}
+                share={s.score == null ? null : s.score / 10}
+                note={s.note ? fmtNote(s.note) : undefined}
+              />
             </li>
           ))}
         </ul>
@@ -114,7 +118,7 @@ export default function ReviewPage() {
 
           {review.actions.length > 0 && (
             <section className="card">
-              <h2 className="m-0 text-lg font-extrabold">Что сделать</h2>
+              <h2 className="m-0 text-xl font-extrabold">Что сделать</h2>
               <ol className="mt-3 space-y-2.5">
                 {review.actions.map((a, i) => (
                   <li key={i} className="flex gap-3">
@@ -133,7 +137,7 @@ export default function ReviewPage() {
           <div className="grid gap-4 lg:grid-cols-2">
             {([["strengths", "Сильные стороны", "text-green"], ["risks", "Риски", "text-red"]] as const).map(([k, title, tone]) => (
               <section key={k} className="card">
-                <h2 className={`m-0 text-lg font-extrabold ${tone}`}>{title}</h2>
+                <h2 className={`m-0 text-xl font-extrabold ${tone}`}>{title}</h2>
                 {!review[k].length ? <p className="mt-2 text-sm text-muted">Нет.</p> : (
                   <ul className="mt-3 space-y-3">
                     {review[k].map((p, i) => (
@@ -155,7 +159,7 @@ export default function ReviewPage() {
 
           {Object.keys(review.views).length > 0 && (
             <section className="card">
-              <h2 className="m-0 text-lg font-extrabold">Как может прочитать один читатель</h2>
+              <h2 className="m-0 text-xl font-extrabold">Как может прочитать один читатель</h2>
               <dl className="mt-3 space-y-2.5">
                 {Object.entries(review.views).map(([s, v]) => (
                   <div key={s}>

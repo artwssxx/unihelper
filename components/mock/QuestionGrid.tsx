@@ -21,7 +21,7 @@ export default function QuestionGrid({ a, goTo }: { a: ActiveAttempt; goTo: (i: 
               className={`h-10 w-10 rounded-[10px] border text-sm font-bold ${
                 cur ? "border-primary bg-primary text-white" : done ? "border-primary-soft-2 bg-primary-soft text-primary-ink" : "border-line bg-surface text-ink"
               }`}
-              style={flag ? { boxShadow: "inset 0 -3px 0 #E8652B" } : undefined}
+              style={flag ? { boxShadow: "inset 0 -3px 0 var(--acc)" } : undefined}
             >
               {i + 1}
             </button>
@@ -33,7 +33,7 @@ export default function QuestionGrid({ a, goTo }: { a: ActiveAttempt; goTo: (i: 
           <span className="h-3.5 w-3.5 rounded border border-primary-soft-2 bg-primary-soft" />Отвечено
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-3.5 w-3.5 rounded border border-line bg-surface" style={{ boxShadow: "inset 0 -3px 0 #E8652B" }} />
+          <span className="h-3.5 w-3.5 rounded border border-line bg-surface" style={{ boxShadow: "inset 0 -3px 0 var(--acc)" }} />
           Отмечено на проверку
         </span>
       </div>

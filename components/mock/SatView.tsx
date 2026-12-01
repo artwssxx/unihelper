@@ -49,8 +49,8 @@ export default function SatView(props: {
       {calc && a.section === "math" && <Calculator onClose={() => setCalc(false)} />}
       <section className="min-w-0 flex-[999_1_560px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm font-extrabold tracking-[0.08em] text-muted">
-            ВОПРОС {a.cur + 1} ИЗ {a.att.questions.length}
+          <span className="text-sm font-extrabold uppercase tracking-[0.08em] text-muted">
+            {`Вопрос ${a.cur + 1} из ${a.att.questions.length}`}
           </span>
           <div className="flex flex-wrap gap-2">
             {a.section === "math" && (
@@ -103,7 +103,7 @@ export default function SatView(props: {
             </div>
           ) : (
             <div className="mt-7 max-w-xs">
-              <label className="text-sm font-semibold text-muted" htmlFor={`spr-${q.id}`}>Введите ответ (число)</label>
+              <label className="text-sm font-semibold text-muted" htmlFor={`spr-${q.id}`}>Впиши ответ (число)</label>
               <input
                 id={`spr-${q.id}`}
                 className="input mt-2 text-lg font-bold"
@@ -151,21 +151,21 @@ export default function SatView(props: {
         </div>
 
         <div className="mt-5 flex justify-between gap-3">
-          <button className="btn-secondary" disabled={a.cur === 0} onClick={() => props.goTo(a.cur - 1)}>← Назад</button>
+          <button className="btn-secondary" disabled={a.cur === 0} onClick={() => props.goTo(a.cur - 1)}><I.ChevronLeft size={18} /> Назад</button>
           {last ? (
             <button className="btn-primary" onClick={props.onFinish}>Завершить модуль</button>
           ) : (
-            <button className="btn-primary" onClick={() => props.goTo(a.cur + 1)}>Далее →</button>
+            <button className="btn-primary" onClick={() => props.goTo(a.cur + 1)}>Далее <I.ChevronRight size={18} /></button>
           )}
         </div>
       </section>
 
       <aside className="min-w-0 flex-[1_1_280px]">
         <QuestionGrid a={a} goTo={props.goTo} />
-        <p className="mt-4 rounded-[18px] border border-dashed border-line-2 bg-bg p-4 text-[13px] leading-relaxed text-body">
+        <p className="mt-4 rounded-[18px] border border-dashed border-line-2 bg-line-3 p-4 text-[13px] leading-relaxed text-body">
           {a.exam === "sat" && a.att.module === 1
-            ? "Чем лучше вы решите модуль 1, тем сложнее будет модуль 2 — и тем выше потолок балла."
-            : "Не оставляйте вопросы пустыми: за неверный ответ баллы не снимаются."}
+            ? "Чем лучше ты решишь модуль 1, тем сложнее будет модуль 2 — и тем выше потолок балла."
+            : "Не оставляй вопросы пустыми: за неверный ответ баллы не снимаются."}
         </p>
       </aside>
     </main>

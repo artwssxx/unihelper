@@ -34,19 +34,19 @@ export default function WritingView(props: { a: ActiveAttempt; setEssay: (t: "ta
           {tab === "task1" && <BarChart chart={w.task1.chart} />}
         </article>
         <div className="flex flex-col">
-          <label htmlFor={`essay-${tab}`} className="sr-only">Ваш ответ на {task.title}</label>
+          <label htmlFor={`essay-${tab}`} className="sr-only">{`Твой ответ: ${task.title}`}</label>
           <textarea
             id={`essay-${tab}`}
             className="input min-h-[420px] flex-1 resize-y text-[16px] leading-[1.7]"
             spellCheck={false}
-            placeholder="Пишите здесь…"
+            placeholder="Пиши здесь…"
             value={text}
             onPaste={(e) => props.hard && e.preventDefault()}
             onChange={(e) => props.setEssay(tab, e.target.value)}
           />
           <div className="mt-2 flex justify-between text-sm">
             <span className={n >= task.minWords ? "font-bold text-green" : "text-muted"}>
-              {n} / {task.minWords} слов
+              {`${n} слов, минимум ${task.minWords}`}
             </span>
             {props.hard && <span className="text-muted">Вставка текста отключена</span>}
           </div>
@@ -64,7 +64,8 @@ function BarChart({ chart }: { chart: { unit: string; series: string[]; categori
   const step = [1, 2, 5, 10].map((m) => m * pow).find((x) => x >= raw) ?? raw;
   const max = Math.ceil(top / step) * step;
   const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, i) => Math.round(i * step * 100) / 100);
-  const colors = ["#9DBBF5", "#2E6BE6"];
+  // Цвета серий — токены (в SVG — через style: атрибуты var() не понимают).
+  const colors = ["var(--primary-mid)", "var(--pri)"];
   const W = 520, H = 260, pad = 44, bw = 26;
   const groupW = (W - pad * 2) / chart.categories.length;
   const label = `Столбчатая диаграмма (${chart.unit}): ${chart.categories.map((c) => `${c.label} — ${c.values.join(" и ")}`).join("; ")}; годы ${chart.series.join(" и ")}`;
@@ -88,7 +89,7 @@ function BarChart({ chart }: { chart: { unit: string; series: string[]; categori
                 const h = (v / max) * (H - 20);
                 return (
                   <g key={si}>
-                    <rect x={x0 + si * bw} y={H - h} width={bw - 4} height={h} rx="4" fill={colors[si]} />
+                    <rect x={x0 + si * bw} y={H - h} width={bw - 4} height={h} rx="4" style={{ fill: colors[si] }} />
                     <text x={x0 + si * bw + (bw - 4) / 2} y={H - h - 5} fontSize="11" textAnchor="middle" fontWeight="700" style={{ fill: "var(--text)" }}>{v}</text>
                   </g>
                 );

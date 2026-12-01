@@ -41,14 +41,14 @@ export const LESSONS: Lesson[] = [
   {
     id: "l-linear", courseId: "sat-math", title: "Линейные уравнения и системы", minutes: 8, domains: ["Algebra"], isPro: false, videoId: null,
     summary: [
-      "Ищите, что спрашивают: часто не нужен x, а нужно выражение вроде 6x − 4 — умножьте всё уравнение.",
-      "Систему решайте сложением, если коэффициенты удобно уравнять, и подстановкой — если переменная уже выражена.",
+      "Ищи, что спрашивают: часто нужен не x, а выражение вроде 6x − 4 — умножь всё уравнение.",
+      "Систему решай сложением, если коэффициенты удобно уравнять, и подстановкой — если переменная уже выражена.",
       "Нет решений — прямые параллельны: коэффициенты при x и y пропорциональны, а свободные члены нет.",
     ],
     quiz: ["m-lin-1", "m-system-1", "m-nosol-1"],
     questions: [
-      { id: "rn-path", type: "random_number", domain: "Algebra", prompt: "Решение системы: x = {a}, y = {b}. Чему равно 2x + 3y?", random: { variables: [{ name: "a", min: 2, max: 12 }, { name: "b", min: -6, max: 9 }], formula: "2a+3b" }, explanation: "Подставьте значения: 2·x + 3·y. Систему заново решать не нужно." },
-      { id: "fx-simplify", type: "formula", domain: "Algebra", prompt: "Упростите выражение 3(x + 2) − x.", formula: { expression: "2x+6" }, explanation: "3x + 6 − x = 2x + 6." },
+      { id: "rn-path", type: "random_number", domain: "Algebra", prompt: "Решение системы: x = {a}, y = {b}. Чему равно 2x + 3y?", random: { variables: [{ name: "a", min: 2, max: 12 }, { name: "b", min: -6, max: 9 }], formula: "2a+3b" }, explanation: "Подставь значения: 2·x + 3·y. Систему заново решать не нужно." },
+      { id: "fx-simplify", type: "formula", domain: "Algebra", prompt: "Упрости выражение 3(x + 2) − x.", formula: { expression: "2x+6" }, explanation: "3x + 6 − x = 2x + 6." },
     ],
   },
   {
@@ -56,11 +56,11 @@ export const LESSONS: Lesson[] = [
     summary: [
       "Сумма корней x² + bx + c = 0 равна −b, произведение равно c.",
       "Вершина параболы ax² + bx + c — в точке x = −b/(2a); при a > 0 это минимум.",
-      "В композиции f(g(x)) сначала вычисляйте внутреннюю функцию.",
+      "В композиции f(g(x)) сначала вычисляй внутреннюю функцию.",
     ],
     quiz: ["m-quadsum-1", "m-vertex-1", "m-compose-1"],
     questions: [
-      { id: "mu-root2", type: "multiple", domain: "Advanced Math", prompt: "У каких функций есть корень x = 2?", options: [{ id: "a", text: "f(x) = x² − 4", correct: true }, { id: "b", text: "f(x) = x² − 5x + 6", correct: true }, { id: "c", text: "f(x) = x² + 4" }, { id: "d", text: "f(x) = (x − 2)(x + 3)", correct: true }], explanation: "Подставьте x = 2: получается 0 в первой, второй и четвёртой. У x² + 4 корней нет." },
+      { id: "mu-root2", type: "multiple", domain: "Advanced Math", prompt: "У каких функций есть корень x = 2?", options: [{ id: "a", text: "f(x) = x² − 4", correct: true }, { id: "b", text: "f(x) = x² − 5x + 6", correct: true }, { id: "c", text: "f(x) = x² + 4" }, { id: "d", text: "f(x) = (x − 2)(x + 3)", correct: true }], explanation: "Подставь x = 2: получается 0 в первой, второй и четвёртой. У x² + 4 корней нет." },
       { id: "nu-vieta", type: "number", domain: "Advanced Math", prompt: "Чему равна сумма корней уравнения x² − 7x + 10 = 0?", value: 7, explanation: "По Виету сумма корней равна −b/a = 7 (корни 2 и 5)." },
     ],
   },
@@ -68,8 +68,8 @@ export const LESSONS: Lesson[] = [
     id: "l-data", courseId: "sat-math", title: "Проценты, среднее и медиана", minutes: 9, domains: ["Problem-Solving and Data Analysis"], isPro: true, videoId: null,
     summary: [
       "Последовательные изменения в процентах перемножаются: +25% и −50% дают ×1,25 × 0,5.",
-      "С вопросами про среднее работайте через суммы: сумма = среднее × количество.",
-      "Медиана — середина упорядоченного списка; не забудьте отсортировать.",
+      "С вопросами про среднее работай через суммы: сумма = среднее × количество.",
+      "Медиана — середина упорядоченного списка; не забудь отсортировать.",
     ],
     quiz: ["m-percent-1", "m-mean-1", "m-median-1"],
     questions: [
@@ -80,14 +80,14 @@ export const LESSONS: Lesson[] = [
   {
     id: "l-geometry", courseId: "sat-math", title: "Геометрия: Пифагор, окружность, подобие", minutes: 9, domains: ["Geometry and Trigonometry"], isPro: true, videoId: null,
     summary: [
-      "Запомните тройки 3-4-5, 5-12-13, 8-15-17, 7-24-25 и их кратные.",
-      "Длина окружности 2πr, площадь πr²: из одной величины находите радиус.",
+      "Запомни тройки 3-4-5, 5-12-13, 8-15-17, 7-24-25 и их кратные.",
+      "Длина окружности 2πr, площадь πr²: из одной величины находи радиус.",
       "У подобных треугольников отношения соответствующих сторон равны.",
     ],
     quiz: ["m-pyth-1", "m-circle-1", "m-similar-2"],
     questions: [
-      { id: "mt-formulas", type: "matching", domain: "Geometry and Trigonometry", prompt: "Сопоставьте величину и формулу.", pairs: [{ id: "1", left: "Площадь круга", right: "πr²" }, { id: "2", left: "Длина окружности", right: "2πr" }, { id: "3", left: "Площадь треугольника", right: "½ · a · h" }, { id: "4", left: "Теорема Пифагора", right: "a² + b² = c²" }], explanation: "Площадь круга — πr², длина окружности — 2πr. Эти формулы даны в справке SAT, но их лучше знать." },
-      { id: "nu-hyp", type: "number", domain: "Geometry and Trigonometry", prompt: "Катеты прямоугольного треугольника равны 9 и 12. Найдите гипотенузу.", value: 15, explanation: "√(81 + 144) = √225 = 15 (тройка 3-4-5, умноженная на 3)." },
+      { id: "mt-formulas", type: "matching", domain: "Geometry and Trigonometry", prompt: "Сопоставь величину и формулу.", pairs: [{ id: "1", left: "Площадь круга", right: "πr²" }, { id: "2", left: "Длина окружности", right: "2πr" }, { id: "3", left: "Площадь треугольника", right: "½ · a · h" }, { id: "4", left: "Теорема Пифагора", right: "a² + b² = c²" }], explanation: "Площадь круга — πr², длина окружности — 2πr. Эти формулы даны в справке SAT, но их лучше знать." },
+      { id: "nu-hyp", type: "number", domain: "Geometry and Trigonometry", prompt: "Катеты прямоугольного треугольника равны 9 и 12. Найди гипотенузу.", value: 15, explanation: "√(81 + 144) = √225 = 15 (тройка 3-4-5, умноженная на 3)." },
     ],
   },
   {
@@ -112,26 +112,26 @@ export const LESSONS: Lesson[] = [
   {
     id: "l-transitions", courseId: "sat-rw", title: "Переходы и логика текста", minutes: 6, domains: ["Expression of Ideas"], isPro: false, videoId: null,
     summary: [
-      "Сначала определите связь между предложениями: контраст, следствие, пример, добавление, последовательность.",
-      "Только потом смотрите на варианты: However — контраст, Therefore — следствие, For example — пример.",
-      "В Rhetorical Synthesis выбирайте вариант, который отвечает именно на цель из вопроса.",
+      "Сначала определи связь между предложениями: контраст, следствие, пример, добавление, последовательность.",
+      "Только потом смотри на варианты: However — контраст, Therefore — следствие, For example — пример.",
+      "В Rhetorical Synthesis выбирай вариант, который отвечает именно на цель из вопроса.",
     ],
     quiz: ["rw-005", "rw-033", "rw-049"],
     questions: [
-      { id: "mt-trans", type: "matching", domain: "Expression of Ideas", prompt: "Сопоставьте переход и его логику.", pairs: [{ id: "1", left: "However", right: "контраст" }, { id: "2", left: "Therefore", right: "следствие" }, { id: "3", left: "Moreover", right: "добавление" }, { id: "4", left: "For example", right: "пример" }], explanation: "Сначала определите связь двух предложений, потом выбирайте слово." },
+      { id: "mt-trans", type: "matching", domain: "Expression of Ideas", prompt: "Сопоставь переход и его логику.", pairs: [{ id: "1", left: "However", right: "контраст" }, { id: "2", left: "Therefore", right: "следствие" }, { id: "3", left: "Moreover", right: "добавление" }, { id: "4", left: "For example", right: "пример" }], explanation: "Сначала определи связь двух предложений, потом выбирай слово." },
       { id: "bl-trans", type: "blanks", domain: "Expression of Ideas", prompt: "The team expected the new design to fail. {{1}}, it doubled the battery life. The results were promising; {{2}}, the team applied for a patent.", blanks: [{ accepted: ["however", "nevertheless", "nonetheless", "instead"] }, { accepted: ["therefore", "consequently", "thus", "accordingly", "as a result"] }], explanation: "Первый переход — контраст ожиданию, второй — следствие." },
     ],
   },
   {
     id: "l-context", courseId: "sat-rw", title: "Слова в контексте и структура текста", minutes: 7, domains: ["Craft and Structure"], isPro: true, videoId: null,
     summary: [
-      "Предскажите слово своими словами, прежде чем читать варианты.",
+      "Предскажи слово своими словами, прежде чем читать варианты.",
       "Сигналы although, yet, far from показывают контраст — ответ противоположен соседней части.",
       "Вопрос о функции предложения — это вопрос «зачем оно здесь», а не «о чём оно».",
     ],
     quiz: ["rw-001", "rw-020", "rw-040"],
     questions: [
-      { id: "so-structure", type: "sorting", domain: "Craft and Structure", prompt: "Расставьте шаги решения вопроса «слово в контексте».", options: [{ id: "a", text: "Закрыть варианты и прочитать предложение" }, { id: "b", text: "Подставить своё простое слово вместо пропуска" }, { id: "c", text: "Найти вариант, близкий по смыслу к своему слову" }, { id: "d", text: "Проверить вариант в предложении целиком" }], explanation: "Своё слово до вариантов защищает от ловушек с похожими, но неверными по смыслу словами." },
+      { id: "so-structure", type: "sorting", domain: "Craft and Structure", prompt: "Расставь шаги решения вопроса «слово в контексте».", options: [{ id: "a", text: "Закрыть варианты и прочитать предложение" }, { id: "b", text: "Подставить своё простое слово вместо пропуска" }, { id: "c", text: "Найти вариант, близкий по смыслу к своему слову" }, { id: "d", text: "Проверить вариант в предложении целиком" }], explanation: "Своё слово до вариантов защищает от ловушек с похожими, но неверными по смыслу словами." },
     ],
   },
   {
@@ -139,7 +139,7 @@ export const LESSONS: Lesson[] = [
     summary: [
       "Правильный ответ всегда подтверждается конкретной фразой из текста.",
       "Чтобы поддержать причинную связь, нужно сравнение с контрольной группой.",
-      "Остерегайтесь слишком сильных формулировок: proves, always, only.",
+      "Остерегайся слишком сильных формулировок: proves, always, only.",
     ],
     quiz: ["rw-008", "rw-023", "rw-042"],
     questions: [
@@ -151,7 +151,7 @@ export const LESSONS: Lesson[] = [
     summary: [
       "FALSE — текст прямо противоречит утверждению. NOT GIVEN — текст об этом молчит.",
       "Yes/No/Not Given проверяет мнение автора, True/False/Not Given — факты.",
-      "Вопросы идут в порядке текста: ищите ответ после места предыдущего.",
+      "Вопросы идут в порядке текста: ищи ответ после места предыдущего.",
     ],
     quiz: ["r02", "r04", "r07"],
     cards: [
@@ -162,32 +162,32 @@ export const LESSONS: Lesson[] = [
       { front: "Qualifiers: all, some, never, usually", back: "Слова-ограничители: одно такое слово меняет ответ с TRUE на FALSE." },
     ],
     questions: [
-      { id: "tb-tfng", type: "table", domain: "True/False/Not Given", prompt: "Текст: «The city library opened in 1998. It is open every day except Sunday, and entry is free for students.»\nОтметьте ответ для каждого утверждения.", table: { rows: ["The library opens on Sundays.", "Students do not pay to enter.", "The library has a café."], columns: ["TRUE", "FALSE", "NOT GIVEN"], correct: [[false, true, false], [true, false, false], [false, false, true]] }, explanation: "Воскресенье — прямо противоречит тексту (FALSE); бесплатный вход — то же другими словами (TRUE); про кафе в тексте ничего нет (NOT GIVEN)." },
+      { id: "tb-tfng", type: "table", domain: "True/False/Not Given", prompt: "Текст: «The city library opened in 1998. It is open every day except Sunday, and entry is free for students.»\nОтметь ответ для каждого утверждения.", table: { rows: ["The library opens on Sundays.", "Students do not pay to enter.", "The library has a café."], columns: ["TRUE", "FALSE", "NOT GIVEN"], correct: [[false, true, false], [true, false, false], [false, false, true]] }, explanation: "Воскресенье — прямо противоречит тексту (FALSE); бесплатный вход — то же другими словами (TRUE); про кафе в тексте ничего нет (NOT GIVEN)." },
     ],
   },
   {
     id: "l-completion", courseId: "ielts-reading", title: "Заполнение пропусков и заголовки", minutes: 7, domains: ["Sentence completion", "Summary completion", "Matching headings"], isPro: true, videoId: null,
     summary: [
-      "Соблюдайте лимит слов: NO MORE THAN TWO WORDS — значит один или два.",
+      "Соблюдай лимит слов: NO MORE THAN TWO WORDS — значит один или два.",
       "Слово копируется из текста без изменения формы.",
-      "Для заголовка абзаца читайте первое и последнее предложения.",
+      "Для заголовка абзаца читай первое и последнее предложения.",
     ],
     quiz: ["r09", "r12", "r16"],
     questions: [
-      { id: "bl-bees", type: "blanks", domain: "Sentence completion", prompt: "Текст: «Honeybees tell other bees where to find food by performing a special dance near the hive.»\nЗаполните пропуски словами из текста (ONE WORD): Bees use a {{1}} to show where {{2}} is.", blanks: [{ accepted: ["dance"] }, { accepted: ["food"] }], explanation: "Слова берутся из текста без изменений формы." },
+      { id: "bl-bees", type: "blanks", domain: "Sentence completion", prompt: "Текст: «Honeybees tell other bees where to find food by performing a special dance near the hive.»\nЗаполни пропуски словами из текста (ONE WORD): Bees use a {{1}} to show where {{2}} is.", blanks: [{ accepted: ["dance"] }, { accepted: ["food"] }], explanation: "Слова берутся из текста без изменений формы." },
     ],
   },
   {
     id: "l-essay", courseId: "essays", title: "Личное эссе без клише", minutes: 12, domains: [], isPro: false, videoId: null,
     summary: [
-      "Одна конкретная история лучше списка достижений: покажите, как вы думаете и что изменилось.",
-      "Уберите клише: «с детства мечтал», «изменить мир», «моя страсть».",
-      "Заканчивайте тем, что вы будете делать в программе — связь с грантом или вузом.",
+      "Одна конкретная история лучше списка достижений: покажи, как ты думаешь и что изменилось.",
+      "Убери клише: «с детства мечтал», «изменить мир», «моя страсть».",
+      "Заканчивай тем, что ты будешь делать в программе — связь с грантом или вузом.",
     ],
     quiz: [],
     questions: [
-      { id: "so-essay", type: "sorting", domain: "Эссе", prompt: "Расставьте части личного эссе в удачном порядке.", options: [{ id: "a", text: "Сцена-зацепка: конкретный момент" }, { id: "b", text: "Контекст: кто вы и что происходило" }, { id: "c", text: "Действие: что вы сделали" }, { id: "d", text: "Изменение: что поняли о себе" }, { id: "e", text: "Связь с программой: что будете делать дальше" }], explanation: "Начните с живой сцены, а заканчивайте связью с грантом или вузом." },
-      { id: "mu-cliche", type: "multiple", domain: "Эссе", prompt: "Какие фразы — клише, которые лучше убрать?", options: [{ id: "a", text: "«С детства я мечтал стать врачом»", correct: true }, { id: "b", text: "«Я хочу изменить мир»", correct: true }, { id: "c", text: "«В 7 утра я в третий раз переписывал код датчика»" }, { id: "d", text: "«Моя страсть — наука»", correct: true }], explanation: "Конкретная деталь показывает вас лучше общих слов." },
+      { id: "so-essay", type: "sorting", domain: "Эссе", prompt: "Расставь части личного эссе в удачном порядке.", options: [{ id: "a", text: "Сцена-зацепка: конкретный момент" }, { id: "b", text: "Контекст: кто ты и что происходило" }, { id: "c", text: "Действие: что ты сделал" }, { id: "d", text: "Изменение: что понял о себе" }, { id: "e", text: "Связь с программой: что будешь делать дальше" }], explanation: "Начни с живой сцены, а заканчивай связью с грантом или вузом." },
+      { id: "mu-cliche", type: "multiple", domain: "Эссе", prompt: "Какие фразы — клише, которые лучше убрать?", options: [{ id: "a", text: "«С детства я мечтал стать врачом»", correct: true }, { id: "b", text: "«Я хочу изменить мир»", correct: true }, { id: "c", text: "«В 7 утра я в третий раз переписывал код датчика»" }, { id: "d", text: "«Моя страсть — наука»", correct: true }], explanation: "Конкретная деталь показывает тебя лучше общих слов." },
     ],
   },
 ];
