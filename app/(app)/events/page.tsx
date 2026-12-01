@@ -1,13 +1,16 @@
 "use client";
 
 import QRCode from "qrcode";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { update, useStore, type EventRegistration } from "@/lib/clientStore";
-import { TYPE_LABEL, rankEvents, tagName, typeName, type EventItem } from "@/lib/content/events";
+import { TYPE_LABEL, eventGroups, isForYou, tagName, typeName, type EventItem } from "@/lib/content/events";
 import { useContent } from "@/lib/useContent";
-import OnlineForYou from "@/components/events/OnlineForYou";
+import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou";
 import EventText from "@/components/events/EventText";
 import { Calendar, Close, External } from "@/components/icons";
+import DateBadge, { TZ } from "@/components/ui/DateBadge";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 
 const FIELDS = [
   { id: "name", label: "Имя" },
@@ -16,7 +19,7 @@ const FIELDS = [
   { id: "school", label: "Город" },
 ];
 
-const TZ = "Asia/Tashkent";
+type Scope = "all" | "mine" | "online" | "offline";
 const isExample = (e: EventItem) => e.organizer.startsWith("[Пример]");
 /** Фильтр по типу: стандартный ключ или свой тип (`own:Конференция`). */
 const typeKey = (e: EventItem) => (e.type === "other" && e.typeLabel ? `own:${e.typeLabel}` : e.type);
@@ -24,140 +27,194 @@ const typeKey = (e: EventItem) => (e.type === "other" && e.typeLabel ? `own:${e.
 export default function EventsPage() {
   const store = useStore();
   const { events: EVENTS } = useContent();
+  const [scope, setScope] = useState<Scope>("all");
   const [type, setType] = useState("all");
   const [tag, setTag] = useState("all");
-  const [place, setPlace] = useState<"all" | "online" | "offline">("all");
   const [open, setOpen] = useState<EventItem | null>(null);
   const [ticketFor, setTicketFor] = useState<EventItem | null>(null);
   const [zoom, setZoom] = useState<EventItem | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
 
-  // Ссылка из бота или уведомления (/events#ev-…): раскрыть описание этого ивента и подсветить карточку.
+  // Ссылка из бота, уведомления или с главной (/events#ev-…): раскрыть описание этого ивента и подсветить карточку.
   useEffect(() => {
     const read = () => setFocus(decodeURIComponent(location.hash.slice(1)) || null);
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
+  // Карточка из ссылки может быть скрыта фильтром — сбрасываем фильтры, чтобы она была на экране.
+  useEffect(() => {
+    if (!focus) return;
+    setScope("all");
+    setType("all");
+    setTag("all");
+  }, [focus]);
 
+  // Типы и направления — только те, что есть в ленте: пустых фильтров не показываем.
   const types = useMemo(() => {
+    const present = new Set(EVENTS.map(typeKey));
     const own = [...new Set(EVENTS.filter((e) => e.type === "other" && e.typeLabel).map((e) => e.typeLabel!))].sort();
-    return [...Object.entries(TYPE_LABEL).filter(([k]) => k !== "other"), ...own.map((l) => [`own:${l}`, l] as [string, string])];
+    return [...Object.entries(TYPE_LABEL).filter(([k]) => k !== "other" && present.has(k)), ...own.map((l) => [`own:${l}`, l] as [string, string])];
   }, [EVENTS]);
   const tags = useMemo(() => [...new Set(EVENTS.flatMap((e) => e.tags).filter((t) => t !== "any"))].sort((a, b) => tagName(a).localeCompare(tagName(b))), [EVENTS]);
 
-  const list = useMemo(() => {
-    if (!store) return [];
-    const ranked = rankEvents(EVENTS, store.profile?.major, store.profile?.city);
-    return ranked.filter((e) => (type === "all" || typeKey(e) === type) && (tag === "all" || e.tags.includes(tag) || e.tags.includes("any")) && (place === "all" || (place === "online") === e.online));
-  }, [store, type, tag, place, EVENTS]);
+  const regs = useMemo(() => store?.events ?? {}, [store?.events]);
+  const isMine = useCallback((e: EventItem) => Boolean(regs[e.id] && regs[e.id].status !== "cancelled"), [regs]);
+  const list = useMemo(
+    () =>
+      EVENTS.filter(
+        (e) =>
+          (type === "all" || typeKey(e) === type) &&
+          (tag === "all" || e.tags.includes(tag) || e.tags.includes("any")) &&
+          (scope === "all" || (scope === "mine" ? isMine(e) : (scope === "online") === e.online)),
+      ),
+    [EVENTS, type, tag, scope, isMine],
+  );
+  const groups = useMemo(() => eventGroups(list), [list]);
 
   if (!store) return null;
-  const regs = store.events ?? {};
+  const mineCount = EVENTS.filter(isMine).length;
+  const major = store.profile?.major;
+  const anyFilter = scope !== "all" || type !== "all" || tag !== "all";
+  const reset = () => {
+    setScope("all");
+    setType("all");
+    setTag("all");
+  };
+
+  const card = (e: EventItem) => {
+    const reg = regs[e.id];
+    const date = new Date(e.startsAt);
+    const full = e.registrationMode === "unihelper" && e.registered >= e.capacity;
+    const shownTags = e.tags.filter((t) => t !== "any");
+    return (
+      <article key={e.id} id={e.id} className={`card-flush flex scroll-mt-24 flex-col ${focus === e.id ? "ring-2 ring-primary" : ""}`}>
+        {e.cover && <EventCover e={e} date={date} onZoom={() => setZoom(e)} />}
+        <div className="flex gap-4 p-5 sm:p-6">
+          {!e.cover && <DateBadge date={date} tone={e.online ? "orange" : "primary"} />}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="pill bg-line-3 text-muted">{typeName(e)}</span>
+              <span className="pill bg-line-3 text-muted">{e.online ? "Онлайн" : "Офлайн"}</span>
+              {isForYou(e, major) && <span className="pill bg-primary-soft text-primary-ink">по твоему направлению</span>}
+              {e.isPromoted && <span className="pill bg-orange-soft text-orange-ink-2">реклама</span>}
+            </div>
+            <h3 className="mt-2 text-lg font-extrabold leading-snug" translate="no">{e.title}</h3>
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
+              <Calendar size={14} className="flex-none text-muted" />
+              {date.toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ })}
+            </p>
+            <p className="mt-0.5 text-[13px] text-muted">
+              <span translate="no">{e.organizer}</span> · <span translate="no">{e.location}</span>
+              {reg && reg.status !== "cancelled" && (
+                <> · <span className="font-bold text-green">{reg.status === "waitlist" ? "в листе ожидания" : "ты записан(а)"}</span></>
+              )}
+            </p>
+            {shownTags.length > 0 && (
+              <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Направления">
+                {shownTags.map((t) => <li key={t} className="rounded-full bg-line-3 px-2.5 py-1 text-[12px] font-semibold text-body">{tagName(t)}</li>)}
+              </ul>
+            )}
+            <EventText text={e.description} defaultOpen={focus === e.id} />
+            <div className="mt-4 flex flex-wrap gap-2">
+              {e.registrationMode === "external" ? (
+                <a href={e.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary py-2.5 text-sm">
+                  Регистрация у организатора <External size={15} />
+                </a>
+              ) : reg && reg.status !== "cancelled" ? (
+                <>
+                  <button className="btn-primary py-2.5 text-sm" onClick={() => setTicketFor(e)}>Мой билет</button>
+                  <button
+                    className="btn-secondary py-2.5 text-sm"
+                    onClick={() => update((s) => ({ events: { ...(s.events ?? {}), [e.id]: { ...reg, status: "cancelled" } } }))}
+                  >
+                    Отменить запись
+                  </button>
+                </>
+              ) : (
+                <button className="btn-primary py-2.5 text-sm" onClick={() => setOpen(e)}>
+                  {full ? "В лист ожидания" : "Записаться"}
+                </button>
+              )}
+              {e.registrationMode === "unihelper" && (
+                <span className="self-center text-xs text-muted">
+                  {full ? "мест нет" : `осталось мест: ${e.capacity - e.registered}`}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  };
+  const group = (title: string, items: EventItem[]) =>
+    items.length > 0 && (
+      <section className="space-y-3" aria-label={title}>
+        <h2 className="text-xl font-extrabold">{title}</h2>
+        <div className="grid items-start gap-4 md:grid-cols-2">{items.map(card)}</div>
+      </section>
+    );
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">ИВЕНТЫ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Олимпиады, волонтёрство, летние школы</h1>
-        <p className="mt-2 max-w-[680px] text-body">
-          Подобраны под твою специальность и город. Запись в один клик — если организатор подключён к Unihelper. Участие, подтверждённое организатором, само попадает в портфолио.
-        </p>
-      </section>
+      <PageHeader
+        title="Олимпиады, волонтёрство, летние школы"
+        lead={<span className="line-clamp-2 sm:line-clamp-none">Ивенты по датам: запись в один клик, если организатор подключён к UniHelper. Участие, подтверждённое организатором, само попадает в портфолио.</span>}
+      />
 
-      <OnlineForYou />
+      {/* Один ряд фильтров: формат и «Мои записи», тип ивента, направление. */}
+      <div className="tabs-row items-center" role="toolbar" aria-label="Фильтры ивентов">
+        {(
+          [
+            ["all", "Все"],
+            ...(mineCount > 0 || scope === "mine" ? [["mine", `Мои записи · ${mineCount}`] as const] : []),
+            ["online", "Онлайн"],
+            ["offline", "Офлайн"],
+          ] as [Scope, string][]
+        ).map(([k, l]) => (
+          <button key={k} type="button" className="chip whitespace-nowrap px-3.5 py-2 text-sm" data-on={scope === k} aria-pressed={scope === k} onClick={() => setScope(k)}>{l}</button>
+        ))}
+        {types.length > 1 && <span className="mx-1 h-6 w-px bg-line-2" aria-hidden />}
+        {types.length > 1 &&
+          types.map(([k, v]) => (
+            <button key={k} type="button" className="chip whitespace-nowrap px-3.5 py-2 text-sm" data-on={type === k} aria-pressed={type === k} onClick={() => setType(type === k ? "all" : k)}>{v}</button>
+          ))}
+        {tags.length > 0 && (
+          <select className="input w-auto py-2 text-sm" aria-label="Направление" value={tag} onChange={(e) => setTag(e.target.value)}>
+            <option value="all">Все направления</option>
+            {tags.map((t) => <option key={t} value={t}>{tagName(t)}</option>)}
+          </select>
+        )}
+      </div>
 
-      <h2 className="pt-2 text-2xl font-extrabold">Лента ивентов UniHelper</h2>
       {EVENTS.some(isExample) && (
-        <p className="rounded-2xl border border-dashed border-line-2 bg-surface px-5 py-3 text-sm text-body">
+        <p className="text-sm text-muted">
           Ивенты с пометкой «[Пример]» — <b>демонстрационные</b>. Остальные добавляют организаторы и команда UniHelper.
         </p>
       )}
 
-      <div className="flex flex-wrap gap-2">
-        <select className="input w-auto max-w-full" aria-label="Тип ивента" value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="all">Все типы</option>
-          {types.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-        </select>
-        <select className="input w-auto max-w-full" aria-label="Направление" value={tag} onChange={(e) => setTag(e.target.value)}>
-          <option value="all">Все направления</option>
-          {tags.map((t) => <option key={t} value={t}>{tagName(t)}</option>)}
-        </select>
-        <select className="input w-auto max-w-full" aria-label="Формат" value={place} onChange={(e) => setPlace(e.target.value as typeof place)}>
-          <option value="all">Онлайн и офлайн</option>
-          <option value="online">Онлайн</option>
-          <option value="offline">Офлайн</option>
-        </select>
-      </div>
+      {!list.length &&
+        (scope === "mine" && !anyFilterBesidesMine(type, tag) ? (
+          <EmptyState
+            icon={<Calendar size={20} />}
+            title="Ты пока никуда не записан(а)"
+            text="Выбери ивент в ленте и нажми «Записаться» — билет появится здесь."
+            action={<button className="btn-primary py-2.5 text-sm" onClick={reset}>Смотреть все ивенты</button>}
+          />
+        ) : (
+          <EmptyState
+            icon={<Calendar size={20} />}
+            title="Под эти фильтры ивентов нет"
+            text="Попробуй другой тип или направление."
+            action={anyFilter ? <button className="btn-secondary py-2.5 text-sm" onClick={reset}>Сбросить фильтры</button> : undefined}
+          />
+        ))}
 
-      {!list.length && <p className="card text-sm text-body">Под эти фильтры ивентов нет. Попробуй другой тип или направление.</p>}
+      {group("Скоро — в ближайшие 2 недели", groups.soon)}
+      {group("Позже", groups.later)}
+      {group("Уже прошли", groups.past)}
 
-      <section className="grid items-start gap-4 md:grid-cols-2">
-        {list.map((e) => {
-          const reg = regs[e.id];
-          const date = new Date(e.startsAt);
-          const full = e.registrationMode === "unihelper" && e.registered >= e.capacity;
-          const shownTags = e.tags.filter((t) => t !== "any");
-          return (
-            <article key={e.id} id={e.id} className={`card-flush flex scroll-mt-24 flex-col ${focus === e.id ? "ring-2 ring-primary" : ""}`}>
-              {e.cover && <EventCover e={e} date={date} onZoom={() => setZoom(e)} />}
-              <div className="flex gap-4 p-5 sm:p-6">
-                {!e.cover && <DateBadge date={date} online={e.online} />}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="pill bg-bg text-muted">{typeName(e)}</span>
-                    <span className="pill bg-bg text-muted">{e.online ? "Онлайн" : "Офлайн"}</span>
-                    {e.isPromoted && <span className="pill bg-orange-soft text-orange-ink-2">реклама</span>}
-                  </div>
-                  <h2 className="mt-2 text-lg font-extrabold leading-snug" translate="no">{e.title}</h2>
-                  <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
-                    <Calendar size={14} className="flex-none text-muted" />
-                    {date.toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ })}
-                  </p>
-                  <p className="mt-0.5 text-[13px] text-muted">
-                    <span translate="no">{e.organizer}</span> · <span translate="no">{e.location}</span>
-                    {reg && reg.status !== "cancelled" && (
-                      <> · <span className="font-bold text-green">{reg.status === "waitlist" ? "в листе ожидания" : "вы записаны"}</span></>
-                    )}
-                  </p>
-                  {shownTags.length > 0 && (
-                    <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Направления">
-                      {shownTags.map((t) => <li key={t} className="rounded-full bg-line-3 px-2.5 py-1 text-[12px] font-semibold text-body">{tagName(t)}</li>)}
-                    </ul>
-                  )}
-                  <EventText text={e.description} defaultOpen={focus === e.id} />
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {e.registrationMode === "external" ? (
-                      <a href={e.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary py-2.5 text-sm">
-                        Регистрация у организатора <External size={15} />
-                      </a>
-                    ) : reg && reg.status !== "cancelled" ? (
-                      <>
-                        <button className="btn-primary py-2.5 text-sm" onClick={() => setTicketFor(e)}>Мой билет</button>
-                        <button
-                          className="btn-secondary py-2.5 text-sm"
-                          onClick={() => update((s) => ({ events: { ...(s.events ?? {}), [e.id]: { ...reg, status: "cancelled" } } }))}
-                        >
-                          Отменить запись
-                        </button>
-                      </>
-                    ) : (
-                      <button className="btn-primary py-2.5 text-sm" onClick={() => setOpen(e)}>
-                        {full ? "В лист ожидания" : "Записаться"}
-                      </button>
-                    )}
-                    {e.registrationMode === "unihelper" && (
-                      <span className="self-center text-xs text-muted">
-                        {full ? "мест нет" : `осталось мест: ${e.capacity - e.registered}`}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </section>
+      {scope !== "mine" && scope !== "offline" && <OnlineForYou kind={onlineKind(type)} />}
 
       <section className="card flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -176,14 +233,15 @@ export default function EventsPage() {
   );
 }
 
-function DateBadge({ date, online, onCover }: { date: Date; online: boolean; onCover?: boolean }) {
-  const tone = onCover ? "bg-surface-solid text-ink shadow-[var(--shadow)] ring-1 ring-line" : online ? "bg-orange-soft text-orange-ink-2" : "bg-primary-soft text-primary-ink";
-  return (
-    <div className={`flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-xl ${tone}`}>
-      <span className="text-lg font-extrabold leading-none">{date.toLocaleDateString("ru-RU", { day: "numeric", timeZone: TZ }).padStart(2, "0")}</span>
-      <span className="mt-1 text-[11px] font-bold uppercase leading-none">{date.toLocaleDateString("ru-RU", { month: "short", timeZone: TZ }).replace(".", "")}</span>
-    </div>
-  );
+const anyFilterBesidesMine = (type: string, tag: string) => type !== "all" || tag !== "all";
+
+/** Тип ленты → вид онлайн-ивента, чтобы один фильтр работал для обоих блоков. */
+function onlineKind(type: string): OnlineKind {
+  if (type === "all") return "all";
+  if (type === "hackathon") return "hackathon";
+  if (type === "olympiad") return "contest";
+  if (type === "webinar") return "webinar";
+  return "other";
 }
 
 /**
@@ -202,7 +260,7 @@ function EventCover({ e, date, onZoom }: { e: EventItem; date: Date; onZoom: () 
         <img src={e.cover} alt="" loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-contain" />
       </button>
       <div className="pointer-events-none absolute left-3 top-3">
-        <DateBadge date={date} online={e.online} onCover />
+        <DateBadge date={date} tone="plain" />
       </div>
     </div>
   );
@@ -245,8 +303,8 @@ function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: Non
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(10,14,28,.5)] p-4 sm:items-center" onClick={onClose}>
       <div role="dialog" aria-modal aria-labelledby="regT" className="card w-full max-w-md space-y-4" onClick={(ev) => ev.stopPropagation()}>
-        <h2 id="regT" className="text-xl font-extrabold">{full ? "Лист ожидания" : "Запись"}: {e.title}</h2>
-        {full && <p className="text-sm text-body">Мест нет. Если кто-то отменит запись, вы автоматически перейдёте в список участников.</p>}
+        <h2 id="regT" className="text-xl font-extrabold">{full ? "Лист ожидания" : "Запись"}: <span translate="no">{e.title}</span></h2>
+        {full && <p className="text-sm text-body">Мест нет. Если кто-то отменит запись, ты автоматически перейдёшь в список участников.</p>}
         {e.questions.map((q, i) => (
           <label key={q} className="block text-sm font-semibold">
             {q}
@@ -269,7 +327,7 @@ function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: Non
               </button>
             ))}
           </div>
-          {!store.contact && <p className="mt-2 text-xs text-muted">Контактов в профиле нет — передастся только то, что вы выберете и укажете позже.</p>}
+          {!store.contact && <p className="mt-2 text-xs text-muted">Контактов в профиле нет — передастся только то, что ты выберешь и укажешь позже.</p>}
         </fieldset>
         <label className="flex items-start gap-3 text-sm">
           <input type="checkbox" className="mt-1 h-4 w-4" checked={consent} onChange={(ev) => setConsent(ev.target.checked)} />
@@ -292,12 +350,12 @@ function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onC
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,14,28,.5)] p-4" onClick={onClose}>
       <div role="dialog" aria-modal aria-labelledby="tT" className="card w-full max-w-sm space-y-4 text-center" onClick={(ev) => ev.stopPropagation()}>
-        <h2 id="tT" className="text-xl font-extrabold">{reg.status === "waitlist" ? "Вы в листе ожидания" : "Ваш билет"}</h2>
-        <p className="text-sm text-body">{e.title} · {new Date(e.startsAt).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</p>
+        <h2 id="tT" className="text-xl font-extrabold">{reg.status === "waitlist" ? "Ты в листе ожидания" : "Твой билет"}</h2>
+        <p className="text-sm text-body"><span translate="no">{e.title}</span> · {new Date(e.startsAt).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ })}</p>
         {reg.status === "registered" && (
           <div className="mx-auto w-48" role="img" aria-label="QR-код билета для отметки присутствия" dangerouslySetInnerHTML={{ __html: svg }} />
         )}
-        <p className="text-xs text-muted">Покажите QR организатору на входе. Напоминания в Telegram за день и за час — когда подключим бота.</p>
+        <p className="text-xs text-muted">Покажи QR организатору на входе. Если подключить Telegram-бота в профиле, он напомнит об ивенте в недельной сводке.</p>
         <button className="btn-primary w-full" onClick={onClose}>Готово</button>
       </div>
     </div>

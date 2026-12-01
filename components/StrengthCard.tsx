@@ -1,4 +1,5 @@
 import Link from "next/link";
+import * as I from "@/components/icons";
 import { t } from "@/lib/i18n/ru";
 import { LEVEL_NAMES, nextBand } from "@/lib/scoring/strength";
 import type { StrengthResult } from "@/lib/types";
@@ -6,24 +7,24 @@ import type { StrengthResult } from "@/lib/types";
 const SHORT: Record<string, string> = { academics: "Учёба", tests: "Тесты", activities: "Активности", leadership: "Лидерство", essays: "Эссе" };
 const ADVERB = ["начально", "развивается", "сильно", "очень сильно"];
 
-/** Синяя карточка Profile Strength — из макетов landing и dashboard. */
+/** Синяя карточка «Сила профиля» — из макетов landing и dashboard. Цвета — токены, без размытия. */
 export default function StrengthCard({ s, cta = true, className = "", prev }: { s: StrengthResult; cta?: boolean; className?: string; prev?: { score: number; at: string } | null }) {
   const unknown = s.axes.filter((a) => a.level == null).map((a) => t.axes[a.axis].toLowerCase());
   const next = nextBand(s.score);
   const delta = prev ? s.score - prev.score : 0;
   return (
-    <div className={`relative overflow-hidden rounded-[26px] grad-card p-7 text-white ${className}`}>
+    <div className={`grad-card relative overflow-hidden rounded-[24px] p-6 text-white sm:p-7 ${className}`}>
       <div className="absolute -right-12 -top-12 h-[200px] w-[200px] rounded-full bg-white/[.08]" aria-hidden />
-      <span className="inline-block rounded-[10px] bg-white px-3 py-1.5 text-[13px] font-extrabold text-[#111834]">Profile Strength</span>
+      <span className="inline-block rounded-[10px] bg-surface-solid px-3 py-1.5 text-[13px] font-extrabold text-ink">Сила профиля</span>
       <div className="relative mt-5 flex flex-wrap items-center gap-7">
         <div className="flex flex-none flex-col items-center gap-2">
           <div
             className="flex h-[140px] w-[140px] items-center justify-center rounded-full"
-            style={{ background: `conic-gradient(#FFD9C4 ${s.score * 3.6}deg, rgba(255,255,255,.2) 0deg)` }}
+            style={{ background: `conic-gradient(var(--acc-soft) ${s.score * 3.6}deg, rgba(255,255,255,.2) 0deg)` }}
             role="img"
             aria-label={`Сила профиля ${s.score} из 100, уровень «${LEVEL_NAMES[s.overall]}»`}
           >
-            <div className="flex h-[112px] w-[112px] flex-col items-center justify-center rounded-full bg-[#2E52D6]/60 text-center backdrop-blur">
+            <div className="flex h-[112px] w-[112px] flex-col items-center justify-center rounded-full bg-primary text-center">
               <span className="text-[40px] font-extrabold leading-none tabular-nums">{s.score}</span>
               <span className="mt-0.5 text-[11px] opacity-85">из 100</span>
               <span className="mt-1 px-2 text-[12px] font-extrabold leading-tight first-letter:uppercase">{LEVEL_NAMES[s.overall]}</span>
@@ -51,9 +52,9 @@ export default function StrengthCard({ s, cta = true, className = "", prev }: { 
         </div>
       </div>
       {cta && (
-        <div className="relative mt-5 flex flex-wrap justify-between gap-3 rounded-[14px] bg-white/[.12] px-4 py-3 text-sm">
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-[14px] bg-white/[.12] px-4 py-2 text-sm">
           <span>{unknown.length ? `Не оценено: ${unknown.join(", ")}` : "Все оси оценены"}. Это сила профиля, а не шанс поступления.</span>
-          <Link href="/profile" className="font-extrabold text-white">Что прокачать →</Link>
+          <Link href="/profile" className="inline-flex min-h-9 items-center gap-1 font-extrabold text-white">Что прокачать <I.ChevronRight size={16} /></Link>
         </div>
       )}
     </div>

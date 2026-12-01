@@ -9,6 +9,10 @@ import FitPills from "@/components/FitPills";
 import MockTrend from "@/components/MockTrend";
 import NeedProfile from "@/components/NeedProfile";
 import StrengthCard from "@/components/StrengthCard";
+import * as I from "@/components/icons";
+import DateBadge from "@/components/ui/DateBadge";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { update } from "@/lib/clientStore";
 import { buildRoadmap, effectiveStatus } from "@/lib/roadmap";
 import { countryName } from "@/lib/countries";
@@ -63,7 +67,7 @@ export default function Dashboard() {
   if (profile === null || !data) return <NeedProfile />;
 
   const first = store?.contact?.fullName?.split(/\s+/)[0];
-  const today = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
+  const today = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
   const hour = new Date().getHours();
   const hello = hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
   const top = data.steps[0]?.i;
@@ -72,15 +76,19 @@ export default function Dashboard() {
     <div>
       <section className="flex flex-wrap gap-6">
         <div className="min-w-0 flex-[1_1_300px] pt-2">
-          <div className="eyebrow">{today}</div>
-          <h1 className="mt-3.5 text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[48px]">{hello}{first ? `, ${first}` : ""}!</h1>
-          <p className="mt-3.5 max-w-[420px] text-base leading-relaxed text-body">
-            {data.weekCount > 0 ? `В этом месяце ${data.weekCount} шаг${data.weekCount === 1 ? "" : data.weekCount < 5 ? "а" : "ов"} по плану.` : "На этот месяц шагов по плану нет."}
-            {top ? ` Самый важный — «${top.title}».` : ""}
-          </p>
-          <div className="mt-[22px] flex flex-wrap gap-2.5">
+          <PageHeader
+            eyebrow={<span className="uppercase">{today}</span>}
+            title={<>{hello}{first ? <>, <span translate="no">{first}</span></> : null}!</>}
+            lead={
+              <span className="block max-w-[420px]">
+                {data.weekCount > 0 ? <span>{`В этом месяце шагов по плану: ${data.weekCount}.`}</span> : <span>На этот месяц шагов по плану нет.</span>}
+                {top ? <> <span>{`Самый важный — «${top.title}».`}</span></> : null}
+              </span>
+            }
+          />
+          <div className="mt-5 flex flex-wrap gap-2.5">
             <Link href={top?.link ?? "/mocks"} className="btn-primary">{top?.link === "/mocks" ? "Начать мок" : "Сделать шаг"}</Link>
-            <Link href="/roadmap" className="btn-secondary">Открыть карту</Link>
+            <Link href="/roadmap" className="btn-secondary">Открыть план</Link>
           </div>
           <GpaCard className="mt-5 max-w-[520px]" />
         </div>
@@ -91,18 +99,28 @@ export default function Dashboard() {
         <div className="card min-w-0 xl:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="m-0 text-xl font-extrabold">Мои программы</h2>
-            <Link href="/programs" className="text-sm font-bold text-primary">Подобрать ещё</Link>
+            <Link href="/programs" className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-primary">Подобрать ещё <I.ChevronRight size={16} /></Link>
           </div>
-          <div className="mt-4 flex flex-col">
-            {data.picks.length === 0 && <p className="text-sm text-muted">Нет программ под выбранные страны.</p>}
+          <div className="mt-3 flex flex-col">
+            {data.picks.length === 0 && (
+              <EmptyState
+                icon={<I.ListIcon size={20} />}
+                title="Нет программ под выбранные страны"
+                text="Добавь страны в профиле или посмотри все вузы мира в подборе."
+                action={<Link href="/programs" className="btn-secondary py-2.5 text-sm">Открыть подбор</Link>}
+              />
+            )}
             {data.picks.map((i) => (
-              <div key={i.program.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-line-3 py-3.5">
-                <div className="min-w-0">
-                  <div className="font-extrabold">{i.program.university}</div>
-                  <div className="mt-0.5 text-[13px] text-muted">{countryName(i.program.country)} · {i.program.name}</div>
+              <Link key={i.program.id} href={`/programs?open=${encodeURIComponent(i.program.id)}`} className="group flex items-center gap-3 border-t border-line-3 py-3.5 first:border-t-0">
+                <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="font-extrabold group-hover:text-primary" translate="no">{i.program.university}</div>
+                    <div className="mt-0.5 text-[13px] text-muted">{countryName(i.program.country)} · <span translate="no">{i.program.name}</span></div>
+                  </div>
+                  <FitPills fit={i.fit} />
                 </div>
-                <FitPills fit={i.fit} />
-              </div>
+                <I.ChevronRight size={18} className="flex-none text-muted" />
+              </Link>
             ))}
           </div>
         </div>
@@ -128,20 +146,20 @@ export default function Dashboard() {
                 </span>
               </label>
             ))}
-            {data.steps.length === 0 && <p className="text-sm text-muted">Все шаги выполнены.</p>}
+            {data.steps.length === 0 && <p className="text-sm text-muted">Все шаги выполнены. Новые появятся в плане ближе к срокам.</p>}
           </div>
         </div>
 
         <div className="card">
           <div className="flex items-center justify-between">
             <h2 className="m-0 text-xl font-extrabold">SAT по мокам</h2>
-            <span className="pill bg-bg text-muted">примерно</span>
+            <span className="pill bg-line-3 text-muted">примерно</span>
           </div>
           <MockTrend history={store?.mocks ?? []} compact />
           {data.weak && (
-            <p className="mt-3 text-[13px] text-muted">
-              Слабая тема: {data.weak}
-              {data.lessons[0] && <> → <Link href={`/lessons/${data.lessons[0].id}`} className="font-bold text-primary">урок</Link></>}
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-muted">
+              <span>{`Слабая тема: ${data.weak}`}</span>
+              {data.lessons[0] && <Link href={`/lessons/${data.lessons[0].id}`} className="inline-flex min-h-9 items-center gap-1 font-bold text-primary">Урок по теме <I.ChevronRight size={14} /></Link>}
             </p>
           )}
         </div>
@@ -149,41 +167,37 @@ export default function Dashboard() {
         <div className="card">
           <div className="flex items-center justify-between">
             <h2 className="m-0 text-xl font-extrabold">Ивенты</h2>
-            <Link href="/events" className="text-sm font-bold text-primary">Все</Link>
+            <Link href="/events" className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-primary">Все <I.ChevronRight size={16} /></Link>
           </div>
-          <div className="mt-4 flex flex-col gap-3">
-            {data.upcoming.map((e) => {
-              const d = new Date(e!.startsAt);
-              return (
-                <div key={e!.id} className="flex items-center gap-3.5">
-                  <div className={`flex h-14 w-[52px] flex-none flex-col items-center justify-center rounded-xl ${e!.online ? "bg-orange-soft text-orange-ink-2" : "bg-primary-soft text-primary-ink"}`}>
-                    <span className="text-lg font-extrabold">{String(d.getDate()).padStart(2, "0")}</span>
-                    <span className="text-[11px] font-bold uppercase">{d.toLocaleDateString("ru-RU", { month: "short" }).replace(".", "")}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-bold">{e!.title}</div>
-                    <div className="text-[13px] text-muted">
-                      {e!.location} ·{" "}
-                      {data.myEventIds.has(e!.id) ? <span className="font-bold text-green">вы записаны</span> : `${Math.max(0, e!.capacity - e!.registered)} мест осталось`}
-                    </div>
+          <div className="mt-3 flex flex-col gap-1">
+            {data.upcoming.length === 0 && <p className="text-sm text-muted">Ближайших ивентов пока нет.</p>}
+            {data.upcoming.map((e) => (
+              <Link key={e!.id} href={`/events#${e!.id}`} className="group -mx-2 flex items-center gap-3.5 rounded-2xl px-2 py-1.5 hover:bg-line-3">
+                <DateBadge date={new Date(e!.startsAt)} tone={e!.online ? "orange" : "primary"} />
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold group-hover:text-primary" translate="no">{e!.title}</div>
+                  <div className="text-[13px] text-muted">
+                    <span translate="no">{e!.location}</span> ·{" "}
+                    {data.myEventIds.has(e!.id) ? <span className="font-bold text-green">ты записан(а)</span> : <span>{`мест осталось: ${Math.max(0, e!.capacity - e!.registered)}`}</span>}
                   </div>
                 </div>
-              );
-            })}
+                <I.ChevronRight size={18} className="flex-none text-muted" />
+              </Link>
+            ))}
           </div>
         </div>
 
-        <div className="advisor-hero relative overflow-hidden rounded-[22px] p-6 text-white">
+        <div className="advisor-hero relative overflow-hidden rounded-[24px] p-6 text-white">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <h2 className="m-0 text-xl font-extrabold">AI Advisor · Юни</h2>
+              <h2 className="m-0 text-xl font-extrabold">Юни — ИИ-советник</h2>
               <p className="mb-4 mt-2.5 text-sm leading-relaxed text-navy-text">Спроси про программы, гранты или эссе — отвечаю с учётом твоего профиля.</p>
             </div>
             <FoxMascot variant="solo" className="fx-on-dark -mb-3 -mt-2 h-auto w-[96px] flex-none" />
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/assistant?q=${encodeURIComponent("Хватит ли мне IELTS 6.5?")}`} className="rounded-full border border-navy-line bg-navy-2 px-3 py-2 text-[13px] font-semibold">Хватит ли мне IELTS 6.5?</Link>
-            <Link href="/essays" className="rounded-full border border-navy-line bg-navy-2 px-3 py-2 text-[13px] font-semibold">Проверь моё эссе</Link>
+            <Link href={`/assistant?q=${encodeURIComponent("Хватит ли мне IELTS 6,5?")}`} className="inline-flex min-h-9 items-center rounded-full border border-navy-line bg-navy-2 px-3 py-2 text-[13px] font-semibold">Хватит ли мне IELTS 6,5?</Link>
+            <Link href="/essays" className="inline-flex min-h-9 items-center rounded-full border border-navy-line bg-navy-2 px-3 py-2 text-[13px] font-semibold">Проверь моё эссе</Link>
           </div>
         </div>
       </section>

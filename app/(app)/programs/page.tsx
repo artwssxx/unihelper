@@ -23,7 +23,9 @@ import { uniKey } from "@/lib/uniName";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
-import { Close, External } from "@/components/icons";
+import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 
 type Tab = "match" | "mine" | "custom" | "world";
 type LabelFilter = FitLabel | "all" | "eligible";
@@ -34,6 +36,8 @@ type Row = MatchItem & { outside?: boolean };
 const LABEL_DEFAULT: Record<Tab, LabelFilter> = { match: "eligible", mine: "all", custom: "all", world: "all" };
 type Sort = "fit" | "cost" | "funding";
 const ADM_ORDER: Record<FitLabel, number> = { high: 0, realistic: 1, ambitious: 2, not_eligible: 3 };
+/** Надёжность оценки — целой фразой, чтобы словарь переводил её без склейки кусков. */
+const CONFIDENCE_TEXT = { low: "Надёжность оценки низкая", medium: "Надёжность оценки средняя", high: "Надёжность оценки высокая" } as const;
 const FUND_ORDER = { self_funded: 0, high: 1, medium: 2, low: 3, none: 4 } as const;
 
 export default function ProgramsPage() {
@@ -80,6 +84,12 @@ export default function ProgramsPage() {
     return [...m.abroad, ...m.local];
   }, [effProfile, programs, custom, pooled]);
 
+  // Ссылка с главной (/programs?open=<id>) — сразу открыть подробности программы.
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("open");
+    if (id) setDetailId(id);
+  }, []);
+
   // «Подбор обновился»: сравниваем метки с прошлым визитом (оценки, IELTS, страны изменились — метки тоже).
   const [changes, setChanges] = useState<ReturnType<typeof diffMatch> | null>(null);
   const fullMatch = useMemo(() => {
@@ -113,6 +123,11 @@ export default function ProgramsPage() {
   const tabRows = rows.filter((i) => (tab === "mine" ? mine.includes(i.program.id) : tab === "custom" ? i.program.isCustom : true));
   const presentCountries = [...new Set(tabRows.map((i) => i.program.country))].sort((a, b) => countryName(a).localeCompare(countryName(b), "ru"));
   const detail = detailId ? [...all, ...outside].find((i) => i.program.id === detailId) ?? null : null;
+  const closeDetail = () => {
+    setDetailId(null);
+    // Убираем ?open= из адреса, чтобы карточка не открывалась снова при обновлении страницы.
+    if (location.search.includes("open=")) history.replaceState(null, "", location.pathname);
+  };
 
   // Все фильтры, кроме метки и «запасных», — чтобы быстрые кнопки показывали честные числа.
   const base = tabRows.filter((i) => {
@@ -193,19 +208,25 @@ export default function ProgramsPage() {
     setQ(""); setCountries([]); setMajor(null); setMaxCost(""); setFunding("any"); setLabels(LABEL_DEFAULT); setBackupOnly(false); setWhere("all");
   };
   const anyFilter = Boolean(q) || activeFilters > 0 || label !== LABEL_DEFAULT[tab] || backupOnly || where !== "all";
+  const moreCount = activeFilters + (sort !== "fit" ? 1 : 0);
+  // Быстрые фильтры меток: чипы без программ не показываем (кроме выбранного сейчас).
+  const labelChips = (
+    [
+      ["eligible", "Подходящие", counts.eligible],
+      ["high", FIT_LABEL_NAMES.high, counts.high],
+      ["realistic", FIT_LABEL_NAMES.realistic, counts.realistic],
+      ["ambitious", FIT_LABEL_NAMES.ambitious, counts.ambitious],
+      ["not_eligible", FIT_LABEL_NAMES.not_eligible, counts.not_eligible],
+      ["all", "Все", counts.all],
+    ] as const
+  ).filter(([k, , n]) => n > 0 || (label === k && !backupOnly));
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="eyebrow">ПОДБОР ВУЗОВ</div>
-          <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">Программы и <span className="serif-accent text-primary">гранты</span></h1>
-          <p className="mt-2 max-w-[700px] text-body">
-            Две отдельные оценки — поступление и финансирование — по каждой программе, без процентов. Каталог обновляет эксперт; свои вузы ты можешь добавить сам.
-          </p>
-        </div>
-        <button className="btn-primary" onClick={() => setAdding(true)}>+ Добавить свой вуз</button>
-      </section>
+      <PageHeader
+        title={<>Программы и <span className="serif-accent text-primary">гранты</span></>}
+        lead={<span className="line-clamp-2 sm:line-clamp-none">Две отдельные оценки — поступление и финансирование — по каждой программе, без процентов. Каталог обновляет эксперт; свои вузы ты можешь добавить сам.</span>}
+      />
 
       {!hasBackup && (
         <p className="rounded-2xl bg-orange-soft px-5 py-3 text-sm font-semibold text-orange-ink-2">
@@ -217,27 +238,27 @@ export default function ProgramsPage() {
         <div className="rounded-2xl bg-green-soft px-5 py-3 text-sm text-ink" role="status">
           <div className="flex items-start justify-between gap-3">
             <b>Подбор обновился после изменений в профиле</b>
-            <button className="flex h-8 w-8 flex-none items-center justify-center rounded-lg text-muted" aria-label="Скрыть" onClick={() => setChanges(null)}><Close size={16} /></button>
+            <button className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-muted" aria-label="Скрыть" onClick={() => setChanges(null)}><I.Close size={16} /></button>
           </div>
           <ul className="mt-1 space-y-0.5">
             {[...changes.up, ...changes.down].slice(0, 4).map((c) => (
-              <li key={c.id}><span translate="no">{c.university}</span>: {FIT_LABEL_NAMES[c.from]} → <b>{FIT_LABEL_NAMES[c.to]}</b></li>
+              <li key={c.id} className="flex flex-wrap items-center gap-x-1.5"><span translate="no">{c.university}</span>: <span>{FIT_LABEL_NAMES[c.from]}</span> <I.ArrowRight size={14} className="flex-none" aria-hidden /> <b>{FIT_LABEL_NAMES[c.to]}</b></li>
             ))}
           </ul>
-          {changes.up.length + changes.down.length > 4 && <p className="mt-1 text-muted">и ещё {changes.up.length + changes.down.length - 4}</p>}
+          {changes.up.length + changes.down.length > 4 && <p className="mt-1 text-muted">{`и ещё ${changes.up.length + changes.down.length - 4}`}</p>}
         </div>
       )}
 
       <div className="tabs-row" role="tablist">
         {(
           [
-            ["match", `Подбор (${tabCount("match")})`],
-            ["mine", `Мой список (${tabCount("mine")}${isPro ? "" : `/${limits.myPrograms}`})`],
-            ["custom", `Свои вузы (${tabCount("custom")})`],
-            ["world", "Все вузы мира (10 000+)"],
+            ["match", `Подбор · ${tabCount("match")}`],
+            ["mine", isPro ? `Мой список · ${tabCount("mine")}` : `Мой список · ${tabCount("mine")} из ${limits.myPrograms}`],
+            ["custom", `Свои вузы · ${tabCount("custom")}`],
+            ["world", "Все вузы мира · 10 000+"],
           ] as const
         ).map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} className="chip px-4 py-2.5 text-sm" data-on={tab === k} onClick={() => setTab(k)}>{l}</button>
+          <button key={k} role="tab" aria-selected={tab === k} className="chip whitespace-nowrap px-4 py-2.5 text-sm" data-on={tab === k} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
 
@@ -254,68 +275,67 @@ export default function ProgramsPage() {
         />
       ) : (
       <>
-      <section className="card space-y-3 p-4 sm:p-5" aria-label="Фильтры">
-        <div className="flex flex-wrap gap-2">
-          <input className="input min-w-0 flex-[1_1_220px]" placeholder="Поиск по вузу, программе или городу" aria-label="Поиск" value={q} onChange={(e) => setQ(e.target.value)} />
-          <select className="input w-auto flex-none" aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            <option value="fit">Сначала лучшее соответствие</option>
-            <option value="funding">Сначала с финансированием</option>
-            <option value="cost">Сначала дешевле</option>
-          </select>
+      {/* «Добавить свой вуз» — во вкладке «Свои вузы» (пустая вкладка показывает ту же кнопку в пустом состоянии). */}
+      {tab === "custom" && tabRows.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-body">Вуза нет в подборе? Найди его в справочнике — стоимость и требования соберутся сами.</p>
+          <button className="btn-primary py-2.5 text-sm" onClick={() => setAdding(true)}><I.Plus size={16} /> Добавить свой вуз</button>
         </div>
+      )}
 
-        {/* Быстрые фильтры: метка поступления с числом программ и запасные варианты */}
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Соответствие">
-          {(
-            [
-              ["eligible", "Подходящие", counts.eligible],
-              ["high", FIT_LABEL_NAMES.high, counts.high],
-              ["realistic", FIT_LABEL_NAMES.realistic, counts.realistic],
-              ["ambitious", FIT_LABEL_NAMES.ambitious, counts.ambitious],
-              ["not_eligible", FIT_LABEL_NAMES.not_eligible, counts.not_eligible],
-              ["all", "Все", counts.all],
-            ] as const
-          ).map(([k, l, n]) => (
+      <section className="card space-y-3 p-4 sm:p-5" aria-label="Фильтры">
+        <input className="input" placeholder="Поиск по вузу, программе или городу" aria-label="Поиск" value={q} onChange={(e) => setQ(e.target.value)} />
+
+        {/* Быстрые фильтры: метка поступления с числом программ и запасные варианты — одной строкой */}
+        <div className="tabs-row" role="radiogroup" aria-label="Соответствие">
+          {labelChips.map(([k, l, n]) => (
             <button
               key={k}
               type="button"
               role="radio"
               aria-checked={label === k && !backupOnly}
-              className="chip flex items-center gap-1.5 px-3 py-2 text-sm"
+              className="chip gap-1.5 whitespace-nowrap px-3 py-2 text-sm"
               data-on={label === k && !backupOnly}
               onClick={() => { setLabel(k); setBackupOnly(false); }}
             >
               {l} <span className="tabular-nums text-muted">{n}</span>
             </button>
           ))}
-          <button
-            type="button"
-            role="radio"
-            aria-checked={backupOnly}
-            className="chip flex items-center gap-1.5 px-3 py-2 text-sm"
-            data-on={backupOnly}
-            onClick={() => setBackupOnly(!backupOnly)}
-            title="Куда ты проходишь и что семья может оплатить без гранта"
-          >
-            Запасные <span className="tabular-nums text-muted">{counts.backup}</span>
-          </button>
+          {(counts.backup > 0 || backupOnly) && (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={backupOnly}
+              className="chip gap-1.5 whitespace-nowrap px-3 py-2 text-sm"
+              data-on={backupOnly}
+              onClick={() => setBackupOnly(!backupOnly)}
+              title="Куда ты проходишь и что семья может оплатить без гранта"
+            >
+              Запасные <span className="tabular-nums text-muted">{counts.backup}</span>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-xl bg-bg p-1" role="radiogroup" aria-label="Где учиться">
+          <div className="flex rounded-xl bg-line-3 p-1" role="radiogroup" aria-label="Где учиться">
             {([["all", "Везде"], ["abroad", "За рубежом"], ["local", "Узбекистан"]] as const).map(([k, l]) => (
               <button key={k} type="button" role="radio" aria-checked={where === k} onClick={() => setWhere(k)} className={`min-h-9 rounded-lg px-3 text-sm font-bold ${where === k ? "bg-primary text-white" : "text-muted"}`}>{l}</button>
             ))}
           </div>
           <button type="button" className="btn-secondary min-h-9 px-3 py-2 text-sm" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
-            Ещё фильтры{activeFilters ? ` · ${activeFilters}` : ""}
+            {moreCount ? `Ещё фильтры · ${moreCount}` : "Ещё фильтры"} {showFilters ? <I.ChevronUp size={16} /> : <I.ChevronDown size={16} />}
           </button>
-          {anyFilter && <button type="button" className="min-h-9 px-2 text-sm font-bold text-primary" onClick={resetFilters}>Сбросить</button>}
+          {(anyFilter || sort !== "fit") && <button type="button" className="min-h-9 px-2 text-sm font-bold text-primary" onClick={() => { resetFilters(); setSort("fit"); }}>Сбросить</button>}
         </div>
 
         {showFilters && (
           <div className="space-y-3 border-t border-line pt-3">
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+              <select className="input" aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+                <option value="fit">Сначала лучшее соответствие</option>
+                <option value="funding">Сначала с финансированием</option>
+                <option value="cost">Сначала дешевле</option>
+              </select>
               <select className="input" aria-label="Направление" value={major ?? ""} onChange={(e) => setMajor((e.target.value || null) as Major | null)}>
                 <option value="">Все мои направления</option>
                 {MAJORS.map((m) => <option key={m} value={m}>{t.majors[m]}</option>)}
@@ -341,33 +361,41 @@ export default function ProgramsPage() {
       </section>
 
       <p className="text-sm text-muted" role="status">
-        Найдено: {filtered.length}
-        {tab === "match" && pooled.length > 0 && ` · из них из общей базы вузов: ${filtered.filter((i) => i.program.pooled).length}`}
-        {tab === "match" && pool.loading && " · подгружаем вузы из общей базы…"}
-        {tab === "match" && !pool.loading && pool.growing && " · база по твоим странам пополняется, новые вузы появятся сами"}
+        <span>{`Найдено: ${filtered.length}`}</span>
+        {tab === "match" && pooled.length > 0 && <> · <span>{`из них из общей базы вузов: ${filtered.filter((i) => i.program.pooled).length}`}</span></>}
+        {tab === "match" && pool.loading && <> · <span>подгружаем вузы из общей базы…</span></>}
+        {tab === "match" && !pool.loading && pool.growing && <> · <span>база по твоим странам пополняется, новые вузы появятся сами</span></>}
       </p>
-      {filtered.length === 0 && (
-        <div className="card space-y-3 text-sm text-body">
-          {tabRows.length > 0 ? (
-            <>
-              <p>Под эти фильтры ничего нет.</p>
-              <button type="button" className="btn-secondary py-2.5 text-sm" onClick={resetFilters}>Сбросить фильтры</button>
-            </>
-          ) : tab === "mine" ? (
-            <>
-              <p>Добавь программы из подбора — они появятся здесь, на главной и в дорожной карте.</p>
-              <button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setTab("match")}>Открыть подбор</button>
-            </>
-          ) : tab === "custom" ? (
-            <>
-              <p>Своих вузов пока нет. Найди вуз в справочнике из 10 000+ вузов — данные соберутся сами.</p>
-              <button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setAdding(true)}>Добавить свой вуз</button>
-            </>
-          ) : (
-            <p>Под твои страны и направления программ пока нет. Посмотри «Все вузы мира» или поменяй страны в профиле.</p>
-          )}
-        </div>
-      )}
+      {filtered.length === 0 &&
+        (tabRows.length > 0 ? (
+          <EmptyState
+            icon={<I.ListIcon size={20} />}
+            title="Под эти фильтры ничего нет"
+            text="Сними часть фильтров или поищи по-другому."
+            action={<button type="button" className="btn-secondary py-2.5 text-sm" onClick={() => { resetFilters(); setSort("fit"); }}>Сбросить фильтры</button>}
+          />
+        ) : tab === "mine" ? (
+          <EmptyState
+            icon={<I.ListIcon size={20} />}
+            title="В твоём списке пока пусто"
+            text="Добавь программы из подбора — они появятся здесь, на главной и в дорожной карте."
+            action={<button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setTab("match")}>Открыть подбор</button>}
+          />
+        ) : tab === "custom" ? (
+          <EmptyState
+            icon={<I.Globe size={20} />}
+            title="Своих вузов пока нет"
+            text="Найди вуз в справочнике из 10 000+ вузов — данные соберутся сами."
+            action={<button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setAdding(true)}><I.Plus size={16} /> Добавить свой вуз</button>}
+          />
+        ) : (
+          <EmptyState
+            icon={<I.Globe size={20} />}
+            title="Под твои страны и направления программ пока нет"
+            text="Посмотри все вузы мира или поменяй страны в профиле."
+            action={<button type="button" className="btn-primary py-2.5 text-sm" onClick={() => setTab("world")}>Все вузы мира</button>}
+          />
+        ))}
 
       <div className="grid gap-4 xl:grid-cols-2">
         {filtered.map((item) => (
@@ -383,7 +411,7 @@ export default function ProgramsPage() {
           canSeeReasons={limits.fitReasons || Boolean(coins.state?.unlocks.fitReasons.includes(detail.program.id))}
           inList={mine.includes(detail.program.id)}
           onToggle={() => toggleMine(detail.program.id)}
-          onClose={() => setDetailId(null)}
+          onClose={closeDetail}
           onLead={() => setLeadFor(detail)}
           onEdit={() => {
             setAdding(detail.program);
@@ -401,7 +429,7 @@ export default function ProgramsPage() {
           onOpenCatalog={(id) => {
             setAdding(null);
             if (all.some((i) => i.program.id === id)) setDetailId(id);
-            else setNote("Этот вуз уже есть в каталоге, но не подходит под выбранную специальность или страны — поменяйте фильтры.");
+            else setNote("Этот вуз уже есть в каталоге, но не подходит под выбранную специальность или страны — поменяй их в профиле или в фильтрах.");
           }}
         />
       )}
@@ -415,14 +443,19 @@ export default function ProgramsPage() {
 function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchItem; inList: boolean; onToggle: () => void; onOpen: () => void; outside?: boolean }) {
   const { program: p, fit } = item;
   const grant = p.isFullGrant || p.funding.type === "full" ? "Полный грант" : p.funding.type === "partial" ? "Частичное финансирование" : "Без гранта";
+  // Сроки — только если в них есть дата; «сверить на сайте» без даты в списке не повторяем (есть в «Подробнее»).
+  const deadline = p.deadlineNote && /\d/.test(p.deadlineNote) ? p.deadlineNote : null;
+  // «Мало данных» — только при низкой надёжности: средняя у большинства программ и не должна повторяться на каждой карточке.
+  const unsure = fit.admission.confidence === "low";
   return (
     <article className="card flex flex-col gap-3">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <button className="min-w-0 flex-1 text-left" onClick={onOpen}>
           <h2 className="text-lg font-extrabold leading-snug hover:text-primary" translate="no">{p.university}</h2>
           <p className="text-[13px] text-muted"><span translate="no">{p.name}</span> · {countryName(p.country)}{p.city ? <>, <span translate="no">{p.city}</span></> : ""}</p>
         </button>
-        <div className="flex flex-wrap gap-1.5">
+        {/* Плашки — отдельной строкой на телефоне, чтобы не сжимать подзаголовок в столбик. */}
+        <div className="flex basis-full flex-wrap gap-1.5 empty:hidden sm:basis-auto">
           {inList && <span className="pill bg-primary-soft text-primary-ink">в моём списке</span>}
           {p.isCustom && <span className="pill bg-line-3 text-muted">{p.aiDraft ? "свой · черновик ИИ" : "свой вуз"}</span>}
           {p.pooled && <span className="pill bg-line-3 text-muted">общая база · собрано ИИ</span>}
@@ -430,16 +463,12 @@ function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchI
           {p.verifiedAt && <span className="pill bg-green-soft text-green">проверено</span>}
         </div>
       </div>
-      <FitPills fit={fit} />
+      <FitPills fit={fit}>{unsure && <span className="pill bg-line-3 text-muted" title="Подробности — в «Подробнее»">мало данных</span>}</FitPills>
       <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
-        <div><dt className="inline text-muted">Стоимость: </dt><dd className="inline font-semibold">≈ ${totalCost(p).toLocaleString("ru-RU")}/год без гранта</dd></div>
+        <div><dt className="inline text-muted">Стоимость: </dt><dd className="inline font-semibold">{`≈ $${totalCost(p).toLocaleString("ru-RU")}/год без гранта`}</dd></div>
         <div><dt className="inline text-muted">Грант: </dt><dd className="inline font-semibold">{grant}</dd></div>
-        {p.deadlineNote && <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline" translate="no">{p.deadlineNote.length > 90 ? `${p.deadlineNote.slice(0, 88)}…` : p.deadlineNote}</dd></div>}
+        {deadline && <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline" translate="no">{deadline.length > 90 ? `${deadline.slice(0, 88)}…` : deadline}</dd></div>}
       </dl>
-      <p className="text-xs text-muted">
-        Надёжность оценки: {t.confidence[fit.admission.confidence]}
-        {fit.admission.unknown.length > 0 && <> · не хватает данных: {fit.admission.unknown.join(", ")}</>}
-      </p>
       {outside && <p className="rounded-xl bg-line-3 px-3 py-2 text-xs text-body">Не по твоим странам или направлениям из профиля — в подборе не показывается, но оценка посчитана.</p>}
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
         <button className={inList ? "btn-secondary py-2.5 text-sm" : "btn-primary py-2.5 text-sm"} onClick={onToggle}>{inList ? "Убрать из списка" : "В мой список"}</button>
@@ -457,7 +486,7 @@ function Detail(props: {
   const [sent, setSent] = useState<string | null>(null);
   async function suggest() {
     const r = await apiFetch("/api/universities/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ program: p }) }).catch(() => null);
-    setSent(r?.ok ? "Отправлено эксперту. После проверки вуз появится в общем каталоге для всех." : "Не удалось отправить. Проверьте, что заполнены сайт (https://…) и страна.");
+    setSent(r?.ok ? "Отправлено эксперту. После проверки вуз появится в общем каталоге для всех." : "Не удалось отправить. Проверь, что заполнены сайт (https://…) и страна.");
   }
   const row = (k: string, v: React.ReactNode) => (
     <div className="flex justify-between gap-4 border-t border-line-3 py-2 text-sm"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></div>
@@ -471,18 +500,18 @@ function Detail(props: {
             <h2 id="detT" className="text-2xl font-extrabold">{p.university}</h2>
             <p className="text-sm text-muted">{p.name} · {countryName(p.country)}{p.city ? `, ${p.city}` : ""}</p>
           </div>
-          <button className="rounded-lg px-2 py-1 text-xl text-muted" aria-label="Закрыть" onClick={props.onClose}>×</button>
+          <button className="flex h-10 w-10 flex-none items-center justify-center rounded-xl text-muted hover:bg-line-3" aria-label="Закрыть" onClick={props.onClose}><I.Close size={20} /></button>
         </div>
         <div className="mt-4"><FitPills fit={fit} /></div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-primary-soft p-4">
-            <div className="text-xs font-bold text-primary-ink">ПОСТУПЛЕНИЕ</div>
+            <div className="text-xs font-bold uppercase text-primary-ink">Поступление</div>
             <div className="mt-1 text-lg font-extrabold text-primary-ink">{FIT_LABEL_NAMES[fit.admission.label]}</div>
-            <div className="text-xs text-body">уверенность: {t.confidence[fit.admission.confidence]}</div>
+            <div className="text-xs text-body">{CONFIDENCE_TEXT[fit.admission.confidence]}</div>
           </div>
           <div className="rounded-2xl bg-orange-soft p-4">
-            <div className="text-xs font-bold text-orange-ink-2">ФИНАНСИРОВАНИЕ</div>
+            <div className="text-xs font-bold uppercase text-orange-ink-2">Финансирование</div>
             <div className="mt-1 text-lg font-extrabold text-orange-ink-2">{FUNDING_LABEL_NAMES[fit.funding.label]}</div>
             <div className="text-xs text-body">{p.funding.note || "—"}</div>
           </div>
@@ -510,29 +539,29 @@ function Detail(props: {
             }
           />
         )}
-        {fit.admission.unknown.length > 0 && <p className="mt-2 text-sm text-muted">Не оценено: {fit.admission.unknown.join(", ")}</p>}
+        {fit.admission.unknown.length > 0 && <p className="mt-2 text-sm text-muted">{`Не хватает данных: ${fit.admission.unknown.join(", ")}.`}</p>}
 
         <h3 className="mt-6 font-extrabold">Требования и стоимость</h3>
         <div className="mt-2">
           {row("Минимальный IELTS", p.requirements.minIelts ?? nd)}
           {row("SAT", p.requirements.satRequired ? "обязателен" : "не обязателен / нет данных")}
           {row("Типичный профиль поступивших", [p.typical.gpa100 ? `GPA ${p.typical.gpa100}` : null, p.typical.ielts ? `IELTS ${p.typical.ielts}` : null, p.typical.sat ? `SAT ${p.typical.sat}` : null].filter(Boolean).join(" · ") || nd)}
-          {row("Acceptance rate", p.acceptanceRate != null ? `≈ ${Math.round(p.acceptanceRate * 100)}%` : nd)}
+          {row("Доля принятых", p.acceptanceRate != null ? `≈ ${Math.round(p.acceptanceRate * 100)}%` : nd)}
           {row("Обучение", `$${p.tuitionUsd.toLocaleString("ru-RU")}/год`)}
           {row("Проживание", `≈ $${p.livingUsd.toLocaleString("ru-RU")}/год`)}
           {row("Сроки", p.deadlineNote || nd)}
-          {row("Данные", p.verifiedAt ? `проверены ${p.verifiedAt.slice(0, 10)}` : p.pooled ? "собрано ИИ, не проверено экспертом — сверить" : p.isCustom ? (p.aiDraft ? "черновик ИИ — сверить" : "введены вами") : "ориентировочно — сверить")}
+          {row("Данные", p.verifiedAt ? `проверены ${p.verifiedAt.slice(0, 10)}` : p.pooled ? "собрано ИИ, не проверено экспертом — сверить" : p.isCustom ? (p.aiDraft ? "черновик ИИ — сверить" : "введены тобой") : "ориентировочно — сверить")}
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
           <button className={props.inList ? "btn-secondary" : "btn-primary"} onClick={props.onToggle}>{props.inList ? "Убрать из списка" : "В мой список"}</button>
-          {p.url && <a className="btn-secondary" href={p.url} target="_blank" rel="noopener noreferrer">Официальный сайт <External size={15} /></a>}
+          {p.url && <a className="btn-secondary" href={p.url} target="_blank" rel="noopener noreferrer">Официальный сайт <I.External size={15} /></a>}
           {p.isLocal && !p.isCustom && <button className="btn-secondary" onClick={props.onLead}>Хочу консультацию</button>}
         </div>
         {p.isCustom && (
           <div className="mt-6 rounded-2xl border border-line p-4">
             <h3 className="font-extrabold">Свой вуз</h3>
-            <p className="mt-1 text-sm text-body">Данные собраны автоматически (или введены вами) и не проверены экспертом. Чтобы вуз появился у всех с проверенными цифрами — отправьте его эксперту.</p>
+            <p className="mt-1 text-sm text-body">Данные собраны автоматически (или введены тобой) и не проверены экспертом. Чтобы вуз появился у всех с проверенными цифрами — отправь его эксперту.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className="btn-secondary py-2.5 text-sm" onClick={props.onEdit}>Изменить данные</button>
               <button className="btn-secondary py-2.5 text-sm" onClick={suggest}>Предложить в каталог</button>

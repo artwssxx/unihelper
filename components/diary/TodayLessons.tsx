@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronRight } from "@/components/icons";
 import { dayLessons, shiftIso, todayIso } from "@/lib/diary";
+import { fmtNum } from "@/lib/format";
 import { useProfile } from "@/lib/useProfile";
 
 /** Главная, внизу: уроки на сегодня (или следующий учебный день) с отметками за урок и текущей оценкой по предмету. */
@@ -25,7 +27,7 @@ export default function TodayLessons() {
     <section className="card mt-5" aria-labelledby="todayT">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="todayT" className="m-0 text-xl font-extrabold">{label}</h2>
-        <Link href="/diary" className="text-sm font-bold text-primary">Весь дневник →</Link>
+        <Link href="/diary" className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-primary">Весь дневник <ChevronRight size={16} /></Link>
       </div>
       {projected && <p className="mt-1 text-xs text-muted">По обычному расписанию — обнови дневник, чтобы увидеть темы и домашку.</p>}
       <ol className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -45,7 +47,7 @@ export default function TodayLessons() {
               </div>
               <div className="flex flex-none items-center gap-1">
                 {l.marks.map((v, j) => <span key={j} className="rounded-lg bg-primary px-2 py-0.5 text-sm font-extrabold text-white" title="Отметка за урок">{v}</span>)}
-                {g != null && <span className="rounded-lg bg-line-3 px-2 py-0.5 text-sm font-bold text-ink-2" title="Текущая оценка по предмету">{g}</span>}
+                {g != null && <span className="rounded-lg bg-line-3 px-2 py-0.5 text-sm font-bold text-ink-2" title="Текущая оценка по предмету">{fmtNum(g)}</span>}
               </div>
             </li>
           );

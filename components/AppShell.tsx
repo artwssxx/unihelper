@@ -13,29 +13,50 @@ import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
 import Wordmark from "@/components/brand/Wordmark";
 
-const MAIN = [
-  { href: "/dashboard", label: "Главная", icon: I.Home },
-  { href: "/diary", label: "Дневник", icon: I.Book },
-  { href: "/programs", label: "Подбор вузов", icon: I.ListIcon },
-  { href: "/roadmap", label: "Дорожная карта", icon: I.MapIcon },
-  { href: "/mocks", label: "Моки SAT / IELTS", icon: I.Timer },
-  { href: "/events", label: "Ивенты", icon: I.Calendar },
-  { href: "/lessons", label: "Уроки", icon: I.Play },
-  { href: "/flashcards", label: "Карточки", icon: I.Cards },
-  { href: "/community", label: "Комьюнити", icon: I.Users },
+type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
+
+// Меню — по задачам ученика: что выбрать, как подготовиться, что подать. Аккаунт — компактно внизу.
+const GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Поступление",
+    items: [
+      { href: "/dashboard", label: "Главная", icon: I.Home },
+      { href: "/programs", label: "Подбор вузов", icon: I.ListIcon },
+      { href: "/roadmap", label: "Дорожная карта", icon: I.MapIcon },
+      { href: "/events", label: "Ивенты", icon: I.Calendar },
+    ],
+  },
+  {
+    title: "Подготовка",
+    items: [
+      { href: "/diary", label: "Дневник", icon: I.Book },
+      { href: "/mocks", label: "Моки SAT / IELTS", icon: I.Timer },
+      { href: "/lessons", label: "Уроки", icon: I.Play },
+      { href: "/flashcards", label: "Карточки", icon: I.Cards },
+    ],
+  },
+  {
+    title: "Заявка",
+    items: [
+      { href: "/essays", label: "Эссе", icon: I.Pen },
+      { href: "/activities", label: "Активности", icon: I.Target },
+      { href: "/review", label: "Разбор заявки", icon: I.Chart },
+      { href: "/portfolio", label: "Сайт-портфолио", icon: I.Globe },
+    ],
+  },
+  {
+    title: "Ещё",
+    items: [
+      { href: "/assistant", label: "AI Advisor", icon: I.Spark },
+      { href: "/community", label: "Комьюнити", icon: I.Users },
+    ],
+  },
 ];
-const TOOLS = [
-  { href: "/assistant", label: "AI Advisor", icon: I.Spark },
-  { href: "/essays", label: "Эссе", icon: I.Pen },
-  { href: "/activities", label: "Активности", icon: I.Target },
-  { href: "/review", label: "Разбор заявки", icon: I.Chart },
-  { href: "/portfolio", label: "Сайт-портфолио", icon: I.Globe },
-  { href: "/coins", label: "UniCoins", icon: I.Coin },
-  { href: "/profile", label: "Профиль", icon: I.User },
-  { href: "/parent", label: "Родителям", icon: I.Users },
-  { href: "/pricing", label: "Тарифы", icon: I.Card },
-];
-const ALL = [...MAIN, ...TOOLS];
+const PROFILE: NavItem = { href: "/profile", label: "Профиль", icon: I.User };
+const COINS: NavItem = { href: "/coins", label: "UniCoins", icon: I.Coin };
+const PARENT: NavItem = { href: "/parent", label: "Родителям", icon: I.Shield };
+const PRICING: NavItem = { href: "/pricing", label: "Тарифы", icon: I.Card };
+const ALL = [...GROUPS.flatMap((g) => g.items), PROFILE, COINS, PARENT, PRICING];
 
 export function initials(name?: string): string {
   if (!name) return "UH";
@@ -54,44 +75,86 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const current = ALL.find((n) => path === n.href || path.startsWith(n.href + "/"));
   // Заголовок вкладки браузера — по разделу, чтобы вкладки и история различались.
+  // Next подставляет <title> из метаданных позже (потоком) и перетирает наш — следим за <head> и возвращаем свой.
   useEffect(() => {
-    if (current) document.title = `${current.label} · UniHelper`;
+    if (!current) return;
+    const want = `${current.label} · UniHelper`;
+    const fix = () => {
+      if (document.title !== want) document.title = want;
+    };
+    fix();
+    const mo = new MutationObserver(fix);
+    mo.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
   }, [current]);
 
+  // Мобильное меню закрывается по Esc, как любое окно.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
+  // «Родителям» — только в кабинете родителя; ученик подключает родителей в профиле (блок «Родители»).
+  const account = store?.role === "parent" ? [PARENT, PROFILE, COINS] : [PROFILE, COINS];
   const nav = (
     <nav className="flex flex-col gap-0.5" aria-label="Разделы">
-      <div className="lbl px-[14px] py-1.5">ГЛАВНОЕ</div>
-      {MAIN.map((n) => (
-        <NavLink key={n.href} {...n} on={current?.href === n.href} onClick={() => setOpen(false)} />
+      {GROUPS.map((g, gi) => (
+        <div key={g.title} className="flex flex-col gap-0.5">
+          <div className={`lbl px-3 pb-1 text-[11px] uppercase ${gi ? "pt-4" : "pt-1"}`}>{g.title}</div>
+          {g.items.map((n) => (
+            <NavLink key={n.href} {...n} on={current?.href === n.href} onClick={close} />
+          ))}
+        </div>
       ))}
-      <div className="lbl px-[14px] pb-1.5 pt-[18px]">ИНСТРУМЕНТЫ</div>
-      {TOOLS.map((n) => (
-        <NavLink key={n.href} {...n} on={current?.href === n.href} onClick={() => setOpen(false)} />
-      ))}
+      <div className={`mt-3 grid gap-1.5 border-t border-line pt-3 ${account.length > 2 ? "grid-cols-3" : "grid-cols-2"}`} aria-label="Аккаунт">
+        {account.map((n) => (
+          <Link
+            key={n.href}
+            href={n.href}
+            onClick={close}
+            aria-current={current?.href === n.href ? "page" : undefined}
+            className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold ${current?.href === n.href ? "bg-primary-soft text-primary-ink" : "text-ink-2 hover:bg-primary-soft"}`}
+          >
+            <n.icon size={18} />
+            {n.label}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 
   return (
     <div className="flex min-h-screen">
-      <aside className="member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-[22px] shadow-none lg:block">
+      <aside className="member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-5 shadow-none lg:block">
         <Brand />
         {nav}
-        <PlanCard />
+        <PlanCard on={current?.href === PRICING.href} />
       </aside>
 
       {open && (
-        <div className="fixed inset-0 z-40 bg-[rgba(10,14,28,.5)] lg:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-40 bg-[rgba(10,14,28,.5)] lg:hidden" onClick={close}>
           <aside
-            className="h-full w-[280px] overflow-y-auto bg-surface-solid px-4 py-[22px]"
+            role="dialog"
+            aria-modal
+            aria-label="Меню"
+            className="h-full w-[280px] max-w-[calc(100vw-48px)] overflow-y-auto bg-surface-solid px-4 py-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <Brand />
+            <div className="flex items-start justify-between gap-2">
+              <Brand />
+              <button className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-line text-muted" aria-label="Закрыть меню" onClick={close}>
+                <I.Close size={18} />
+              </button>
+            </div>
             {nav}
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-4 flex items-center gap-2.5">
               <LangSwitch />
               <ThemeToggle />
             </div>
-            <PlanCard />
+            <PlanCard on={current?.href === PRICING.href} onClick={close} />
           </aside>
         </div>
       )}
@@ -178,24 +241,24 @@ function TabBar({ path, onMenu }: { path: string; onMenu: () => void }) {
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 px-2 pb-[22px]">
+    <Link href="/" className="flex items-center gap-2.5 px-2 pb-4">
       <I.Logo />
       <div>
         <div className="text-[17px]"><Wordmark /></div>
-        <div className="text-xs text-muted">Admissions workspace</div>
+        <div className="text-xs text-muted">Кабинет поступающего</div>
       </div>
     </Link>
   );
 }
 
-function NavLink(props: { href: string; label: string; icon: (p: { size?: number }) => React.ReactNode; on: boolean; onClick: () => void }) {
+function NavLink(props: NavItem & { on: boolean; onClick: () => void }) {
   const Icon = props.icon;
   return (
     <Link
       href={props.href}
       onClick={props.onClick}
       aria-current={props.on ? "page" : undefined}
-      className={`flex items-center gap-3 rounded-xl px-[14px] py-[11px] text-[15px] font-semibold ${
+      className={`flex min-h-9 items-center gap-3 rounded-xl px-3 py-1.5 text-[15px] font-semibold ${
         props.on ? "bg-primary-soft text-primary-ink" : "text-ink-2 hover:bg-primary-soft"
       }`}
     >
@@ -205,14 +268,23 @@ function NavLink(props: { href: string; label: string; icon: (p: { size?: number
   );
 }
 
-function PlanCard() {
+/** Тариф и вход в «Тарифы»: одна компактная строка внизу меню. */
+function PlanCard({ on, onClick }: { on?: boolean; onClick?: () => void }) {
   const { isPro, planExpiresAt } = usePlan();
+  const until = isPro && planExpiresAt ? new Date(planExpiresAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : null;
   return (
-    <Link href="/pricing" className="mt-6 block rounded-2xl p-4" style={isPro ? { background: "var(--grad)", color: "#fff" } : { background: "var(--line-3)" }}>
-      <div className="text-sm font-extrabold">{isPro ? "Pro" : "Тариф Free"}{isPro && planExpiresAt ? ` до ${new Date(planExpiresAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}` : ""}</div>
-      <div className={`mt-1 text-[13px] leading-relaxed ${isPro ? "opacity-90" : "text-muted"}`}>
-        {isPro ? "Хард-режим, все уроки, ИИ-проверки и шаблоны открыты." : "Лёгкий режим моков и базовая оценка. Хард-режим и все уроки — в Pro."}
-      </div>
+    <Link
+      href="/pricing"
+      onClick={onClick}
+      aria-current={on ? "page" : undefined}
+      className={`mt-3 flex items-center gap-3 rounded-2xl px-3 py-2.5 ${isPro ? "grad-card" : on ? "bg-primary-soft text-primary-ink" : "bg-line-3 text-ink"}`}
+    >
+      <I.Card size={18} className="flex-none" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-extrabold">{until ? `Pro до ${until}` : isPro ? "Pro" : "Тариф Free"}</span>
+        <span className={`block text-xs leading-snug ${isPro ? "opacity-90" : "text-muted"}`}>{isPro ? "Все функции открыты" : "Что даёт Pro"}</span>
+      </span>
+      <I.ChevronRight size={16} className="flex-none opacity-70" />
     </Link>
   );
 }

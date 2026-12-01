@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROGRAMS } from "../data/programs";
-import { dayLessons, diaryInsights, gpaLabel, upcomingHomework, type Diary, type DiaryLesson } from "./diary";
+import { dayLessons, diaryInsights, gpaLabel, homeworkAhead, upcomingHomework, type Diary, type DiaryLesson } from "./diary";
 import { subjectKey } from "./grades";
 import type { Profile } from "./types";
 
@@ -35,6 +35,12 @@ describe("дневник", () => {
     expect(upcomingHomework(diary, "2026-11-25").map((h) => h.subject)).toEqual(["Ingliz tili"]);
     expect(upcomingHomework(diary, "2026-11-20").map((h) => h.subject)).toEqual(["Algebra", "Ingliz tili"]);
   });
+  it("домашка на неделю: одно число с сегодняшнего дня, без вчерашней и без обрезки списком", () => {
+    expect(homeworkAhead(diary, "2026-11-23")).toBe(2);
+    expect(homeworkAhead(diary, "2026-11-24")).toBe(1); // вчерашняя алгебра не считается
+    expect(homeworkAhead(diary, "2026-11-16")).toBe(0); // 23-е — уже восьмой день
+    expect(homeworkAhead(diary, "2026-11-16", 8)).toBe(1);
+  });
   it("разбор: GPA, что даст рост слабого профильного предмета, что ухудшит, контрольные и пропуски", () => {
     const items = [["Matematika", 3.6], ["Informatika", 5], ["Fizika", 4.8], ["Ona tili", 4.5], ["Tarix", 4.4]].map(([s, g]) => ({ subject: s as string, key: subjectKey(s as string), grade: g as number }));
     const p: Profile = {
@@ -43,11 +49,14 @@ describe("дневник", () => {
       grades: { items, scale: 5, source: "emis", updatedAt: "" },
     };
     const ins = diaryInsights(p, PROGRAMS, diary);
-    expect(ins[0].title).toMatch(/^GPA 4\.46 из 5 — хорошо$/);
-    expect(ins.find((i) => i.title.startsWith("Что даст рост"))!.title).toContain("Matematika 3.6 → 4.1");
-    expect(ins.find((i) => i.title.startsWith("Что даст рост"))!.text.join(" ")).toMatch(/Сила профиля \+\d+/);
-    expect(ins.some((i) => i.title.startsWith("Что ухудшит: Informatika"))).toBe(true);
-    expect(ins.find((i) => i.title === "Контрольные ниже текущих оценок")!.text.join(" ")).toContain("Fizika: текущие 4.5, контрольная 3");
+    expect(ins[0].title).toBe("GPA 4,46 из 5 — хорошо");
+    expect(ins[0].text.join(" ")).toContain("по 100-балльной шкале");
+    const up = ins.find((i) => i.title.startsWith("Что даст рост"))!;
+    expect(up.title).toBe("Что даст рост оценки с 3,6 до 4,1");
+    expect(up.subject).toBe("Matematika");
+    expect(up.text.join(" ")).toMatch(/Сила профиля \+\d+/);
+    expect(ins.some((i) => i.subject === "Informatika" && i.title.startsWith("Что будет, если оценка упадёт с 5 до 4,5"))).toBe(true);
+    expect(ins.find((i) => i.title === "Контрольные ниже текущих оценок")!.text.join(" ")).toContain("Fizika: текущие 4,5, контрольная 3");
     expect(ins.find((i) => i.title === "Пропусков: 3")!.text.join(" ")).toContain("Informatika (2)");
   });
 });

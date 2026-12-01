@@ -54,9 +54,9 @@ export function useUniProfile(ref: UniRef | null) {
 }
 
 const ERR: Record<string, string> = {
-  unknown: "Про этот вуз пока мало проверенных данных. Откройте официальный сайт — там требования и стоимость.",
-  ai_unavailable: "Не получилось собрать данные — ИИ сейчас перегружен. Попробуйте через минуту.",
-  login_required: "Войдите, чтобы собрать карточку вуза.",
+  unknown: "Про этот вуз пока мало проверенных данных. Открой официальный сайт — там требования и стоимость.",
+  ai_unavailable: "Не получилось собрать данные — ИИ сейчас перегружен. Попробуй через минуту.",
+  login_required: "Войди, чтобы собрать карточку вуза.",
 };
 
 const money = (v: number | null) => (v == null ? "нет данных" : `$${v.toLocaleString("ru-RU")}`);
@@ -87,7 +87,7 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
   return (
     <div className="space-y-5">
       <p className="rounded-xl bg-line-3 px-3 py-2 text-xs text-muted">
-        Собрано ИИ {new Date(data.updatedAt).toLocaleDateString("ru-RU")}, не проверено экспертом{p.confidence === "low" ? " · уверенность низкая" : ""}. Цифры и сроки сверьте на официальном сайте.
+        Собрано ИИ {new Date(data.updatedAt).toLocaleDateString("ru-RU")}, не проверено экспертом{p.confidence === "low" ? " · уверенность низкая" : ""}. Цифры и сроки сверь на официальном сайте.
       </p>
       <p className="text-body" translate="no">{p.summary}</p>
 
@@ -134,14 +134,14 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted">Известных стипендий для иностранцев нет — проверьте раздел финансирования на сайте вуза.</p>
+            <p className="text-sm text-muted">Известных стипендий для иностранцев нет — проверь раздел финансирования на сайте вуза.</p>
           )}
         </Section>
       ) : null}
 
       <Section title="Сроки">
         {p.intakes.length > 0 && row("Начало учёбы", <span translate="no">{p.intakes.join(", ")}</span>)}
-        {p.deadlines.length ? p.deadlines.map((d, i) => <div key={i}>{row(d.round, d.date)}</div>) : <p className="text-sm text-muted">Сроки сверьте на официальном сайте.</p>}
+        {p.deadlines.length ? p.deadlines.map((d, i) => <div key={i}>{row(d.round, d.date)}</div>) : <p className="text-sm text-muted">Сроки сверь на официальном сайте.</p>}
       </Section>
 
       <Section title="Как подавать">
@@ -176,7 +176,7 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h3 className="mb-1.5 text-xs font-extrabold tracking-[0.14em] text-muted">{title.toUpperCase()}</h3>
+      <h3 className="mb-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-muted">{title}</h3>
       <div>{children}</div>
     </section>
   );

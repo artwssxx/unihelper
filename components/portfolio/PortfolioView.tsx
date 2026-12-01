@@ -15,6 +15,7 @@ const THEMES: Record<PortfolioSnapshot["template"], { page: string; ink: string;
 export default function PortfolioView({ s, preview = false }: { s: PortfolioSnapshot; preview?: boolean }) {
   const th = THEMES[s.template] ?? THEMES.minimal;
   const serif = s.font === "serif" ? { fontFamily: "var(--font-instrument), Georgia, serif", fontStyle: "italic" as const, fontWeight: 400 } : {};
+  const Name = preview ? "h2" : "h1";
   const initials = s.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
   return (
     <article style={{ background: th.page, color: th.ink }} className={`overflow-hidden ${preview ? "rounded-[26px] border border-line" : "min-h-screen"}`}>
@@ -23,7 +24,8 @@ export default function PortfolioView({ s, preview = false }: { s: PortfolioSnap
           <div className="flex h-16 w-16 items-center justify-center rounded-full text-xl font-extrabold text-white" style={{ background: s.template === "minimal" ? s.accent : "rgba(255,255,255,.18)", border: "2px solid rgba(255,255,255,.35)" }} aria-hidden>
             {initials}
           </div>
-          <h1 className="mt-5 text-[40px] font-extrabold leading-tight tracking-tight sm:text-[52px]" style={serif} translate="no">{s.name}</h1>
+          {/* В предпросмотре кабинета заголовок — h2: h1 страницы один («Твоя страница…»). */}
+          <Name className="mt-5 text-[40px] font-extrabold leading-tight tracking-tight sm:text-[52px]" style={serif} translate="no">{s.name}</Name>
           {s.headline && <p className="mt-2 text-lg opacity-90" translate="no">{s.headline}</p>}
         </div>
       </header>

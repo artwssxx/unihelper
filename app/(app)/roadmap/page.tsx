@@ -5,7 +5,9 @@ import * as I from "@/components/icons";
 import { refreshCoins } from "@/lib/useCoins";
 import { useMemo, useState } from "react";
 import NeedProfile from "@/components/NeedProfile";
+import PageHeader from "@/components/ui/PageHeader";
 import { update } from "@/lib/clientStore";
+import { fmtOf } from "@/lib/format";
 import { TRACKS, buildRoadmap, effectiveStatus, monthLabel, type RoadmapItem, type StepStatus, type Track } from "@/lib/roadmap";
 import { useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
@@ -48,19 +50,16 @@ export default function RoadmapPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="eyebrow">ДОРОЖНАЯ КАРТА</div>
-          <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">План до поступления</h1>
-          <p className="mt-2 max-w-[640px] text-body">
-            Строится из твоего класса, целей и силы профиля по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяй на официальных сайтах.
-          </p>
-        </div>
-        <div className="card py-4">
-          <div className="lbl">ГОТОВО</div>
-          <div className="mt-1 text-2xl font-extrabold">{doneCount} / {items.length}</div>
-        </div>
-      </section>
+      <PageHeader
+        title="План до поступления"
+        lead={<span className="line-clamp-2 sm:line-clamp-none">Строится из твоего класса, целей и силы профиля по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяй на официальных сайтах.</span>}
+        actions={
+          <div className="flex items-center gap-3 rounded-2xl bg-green-soft px-4 py-2.5 text-green" role="status">
+            <I.Check size={18} />
+            <span className="text-sm font-extrabold">{`Готово: ${fmtOf(doneCount, items.length)}`}</span>
+          </div>
+        }
+      />
 
       {/* Десктоп: шкала по месяцам с 4 дорожками */}
       <div className="relative hidden md:block">

@@ -42,7 +42,7 @@ export default function ChildForm({ busy, onSubmit }: { busy: boolean; onSubmit:
             <option value={5}>1–5</option><option value={100}>0–100</option>
           </select>
         </label>
-        <label className="block text-sm font-semibold">Средний балл<NumberInput className="input mt-1.5 font-normal" value={p.gpa} onChange={(v) => set({ gpa: v })} placeholder={p.gpaScale === 5 ? "4.6" : "88"} /></label>
+        <label className="block text-sm font-semibold">Средний балл<NumberInput className="input mt-1.5 font-normal" value={p.gpa} onChange={(v) => set({ gpa: v })} placeholder={p.gpaScale === 5 ? "4,6" : "88"} /></label>
         <label className="block text-sm font-semibold">IELTS<NumberInput className="input mt-1.5 font-normal" value={p.ielts} onChange={(v) => set({ ielts: v })} placeholder="не сдавал" /></label>
         <label className="block text-sm font-semibold">SAT<NumberInput className="input mt-1.5 font-normal" decimals={false} value={p.sat} onChange={(v) => set({ sat: v })} placeholder="не сдавал" /></label>
       </div>

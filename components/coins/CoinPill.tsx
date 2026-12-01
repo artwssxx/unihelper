@@ -60,7 +60,8 @@ export default function CoinPill() {
         )}
       </Link>
       {toast && (
-        <div role="status" className="coin-pop fixed right-4 top-4 z-[80] flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-2xl border border-line bg-surface-solid px-4 py-3 text-sm font-bold shadow-2xl">
+        // На телефоне — над нижней панелью, чтобы не закрывать название страницы и баланс; на компьютере — под шапкой справа.
+        <div role="status" className="coin-pop fixed inset-x-4 bottom-[calc(76px+env(safe-area-inset-bottom))] z-[80] flex items-center gap-2 rounded-2xl border border-line bg-surface-solid px-4 py-3 text-sm font-bold shadow-2xl lg:inset-x-auto lg:bottom-auto lg:right-6 lg:top-20 lg:max-w-[380px]">
           <I.Coin size={18} className="text-orange" />
           {toast}
         </div>

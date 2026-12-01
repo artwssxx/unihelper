@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api, Avatar, Chips, personMeta, ReportButton, SafetyNote, timeAgo } from "@/components/community/ui";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { useAuth, usePlan } from "@/lib/auth";
 import { ORG_KINDS, plural, POST_KINDS, type ChatSummary, type Org, type Post, type PostKind, type PublicProfile } from "@/lib/community";
 import { MAJORS } from "@/lib/profileConst";
@@ -41,23 +43,22 @@ export default function CommunityPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <div className="eyebrow">КОМЬЮНИТИ</div>
-          <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]" data-i18n-phrase>
-            Найди <span className="serif-accent text-primary">команду</span> для проекта
-          </h1>
-          <p className="mt-2 max-w-[640px] text-body">Школьники и студенты, которые тоже поступают за рубеж: проекты, олимпиадные команды, клубы и волонтёрство.</p>
-        </div>
-        <Link href="/community/chats" className="btn-secondary relative">
-          <I.Chat size={18} /> Чаты
-          {unread > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-6 rounded-full bg-orange-strong px-1.5 text-center text-xs font-extrabold leading-6 text-white">{unread}</span>}
-        </Link>
-      </section>
+      <PageHeader
+        title={<span data-i18n-phrase>Найди <span className="serif-accent text-primary">команду</span> для проекта</span>}
+        lead={<span className="line-clamp-2 sm:line-clamp-none">Школьники и студенты, которые тоже поступают за рубеж: проекты, олимпиадные команды, клубы и волонтёрство.</span>}
+        actions={
+          <Link href="/community/chats" className="btn-secondary relative">
+            <I.Chat size={18} /> Чаты
+            {unread > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-6 rounded-full bg-orange-strong px-1.5 text-center text-xs font-extrabold leading-6 text-white">{unread}</span>}
+          </Link>
+        }
+      />
 
       {err && <p className="rounded-2xl bg-orange-soft px-5 py-3 text-sm font-semibold text-orange-ink-2">{err}</p>}
-      {me && (!me.profile || editing) ? (
-        <ProfileForm me={me} onSaved={() => { setEditing(false); loadMe(); }} onCancel={me.profile ? () => setEditing(false) : undefined} />
+      {me && editing ? (
+        <ProfileForm me={me} onSaved={() => { setEditing(false); loadMe(); }} onCancel={() => setEditing(false)} />
+      ) : me && !me.profile ? (
+        <QuickCard me={me} onCreated={loadMe} onEdit={() => setEditing(true)} />
       ) : me?.profile ? (
         <div className="card flex flex-wrap items-center gap-4">
           <Avatar name={me.profile.name} size={48} />
@@ -81,7 +82,7 @@ export default function CommunityPage() {
         ))}
       </div>
 
-      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} /> : tab === "people" ? <People /> : <Orgs hasProfile={Boolean(me.profile)} />)}
+      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} onPeople={() => setTab("people")} /> : tab === "people" ? <People /> : <Orgs hasProfile={Boolean(me.profile)} />)}
     </div>
   );
 }
@@ -89,13 +90,10 @@ export default function CommunityPage() {
 function Intro({ demo }: { demo: boolean }) {
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">КОМЬЮНИТИ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]" data-i18n-phrase>
-          Найди <span className="serif-accent text-primary">команду</span> для проекта
-        </h1>
-        <p className="mt-2 max-w-[640px] text-body">Проекты для портфолио, олимпиадные команды, клубы и волонтёрство — с теми, кто тоже поступает за рубеж.</p>
-      </section>
+      <PageHeader
+        title={<span data-i18n-phrase>Найди <span className="serif-accent text-primary">команду</span> для проекта</span>}
+        lead="Проекты для портфолио, олимпиадные команды, клубы и волонтёрство — с теми, кто тоже поступает за рубеж."
+      />
       <div className="grid gap-4 md:grid-cols-3">
         {[
           ["Ищу команду", "Опиши идею и кого не хватает — программиста, дизайнера, спикера. Тебе напишут прямо здесь."],
@@ -117,12 +115,13 @@ function Intro({ demo }: { demo: boolean }) {
   );
 }
 
-function ProfileForm({ me, onSaved, onCancel }: { me: Me; onSaved: () => void; onCancel?: () => void }) {
+/** Черновик карточки: имя и первая буква фамилии, класс, город и направление — из анкеты. */
+function useCardDraft(me: Me) {
   const { profile: local, store } = useProfile();
   const { user } = useAuth();
   const p = me.profile;
   const first = (store?.contact?.fullName || user?.name || "").split(/\s+/);
-  const [f, setF] = useState({
+  return {
     name: p?.name ?? (first[0] ? `${first[0]}${first[1] ? ` ${first[1][0]}.` : ""}` : ""),
     grade: p?.grade ?? local?.grade ?? null,
     city: p?.city ?? local?.city ?? "",
@@ -130,8 +129,51 @@ function ProfileForm({ me, onSaved, onCancel }: { me: Me; onSaved: () => void; o
     bio: p?.bio ?? "",
     skills: (p?.skills ?? []).join(", "),
     lookingFor: p?.lookingFor ?? "",
-    visible: p ? me.profile!.visible : true,
-  });
+    visible: p ? p.visible : true,
+  };
+}
+type CardDraft = ReturnType<typeof useCardDraft>;
+const saveCard = (f: CardDraft) =>
+  api("/api/community/me", { method: "PUT", json: { ...f, city: f.city || null, major: f.major || null, skills: f.skills.split(",").map((x) => x.trim()).filter(Boolean) } });
+
+/** Нет карточки — короткий блок вместо формы из 8 полей: данные из анкеты уже подставлены. */
+function QuickCard({ me, onCreated, onEdit }: { me: Me; onCreated: () => void; onEdit: () => void }) {
+  const d = useCardDraft(me);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const meta = personMeta({ grade: d.grade, city: d.city || null, major: d.major || null } as PublicProfile);
+  const ok = d.name.trim().length >= 2;
+  async function create() {
+    setBusy(true);
+    setMsg(null);
+    const r = await saveCard(d);
+    setBusy(false);
+    if (r.ok) onCreated();
+    else setMsg(r.data.message ?? "Не удалось сохранить.");
+  }
+  return (
+    <section className="card flex flex-wrap items-center gap-4" aria-labelledby="quickT">
+      <Avatar name={d.name || "U"} size={48} />
+      <div className="min-w-0 flex-[1_1_240px]">
+        <h2 id="quickT" className="text-lg font-extrabold">Создай карточку участника</h2>
+        <p className="mt-0.5 text-sm text-body">
+          {ok ? <><span>Данные из анкеты уже подставлены:</span> <b translate="no">{d.name}</b>{meta ? <> · <span>{meta}</span></> : null}<span>. Телефон и почта не показываются.</span></> : "Укажи имя — остальное подставим из анкеты. Телефон и почта не показываются."}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button className="btn-secondary py-2.5 text-sm" onClick={onEdit}>Изменить</button>
+        {ok && <button className="btn-primary py-2.5 text-sm" disabled={busy} onClick={create}>{busy ? "Создаём…" : "Создать"}</button>}
+      </div>
+      {msg && <p className="basis-full text-sm font-semibold text-red">{msg}</p>}
+    </section>
+  );
+}
+
+function ProfileForm({ me, onSaved, onCancel }: { me: Me; onSaved: () => void; onCancel?: () => void }) {
+  const { profile: local } = useProfile();
+  const p = me.profile;
+  const draft = useCardDraft(me);
+  const [f, setF] = useState(draft);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Профиль из анкеты может загрузиться позже формы — дозаполняем пустые поля.
@@ -141,10 +183,7 @@ function ProfileForm({ me, onSaved, onCancel }: { me: Me; onSaved: () => void; o
   }, [p, local]);
   async function save() {
     setBusy(true);
-    const r = await api("/api/community/me", {
-      method: "PUT",
-      json: { ...f, city: f.city || null, major: f.major || null, skills: f.skills.split(",").map((x) => x.trim()).filter(Boolean) },
-    });
+    const r = await saveCard(f);
     setBusy(false);
     if (r.ok) onSaved();
     else setMsg(r.data.message ?? "Не удалось сохранить.");
@@ -203,7 +242,7 @@ function useStartChat() {
   return { start, err };
 }
 
-function Posts({ hasProfile }: { hasProfile: boolean }) {
+function Posts({ hasProfile, onPeople }: { hasProfile: boolean; onPeople: () => void }) {
   const { limits } = usePlan();
   const [items, setItems] = useState<Post[] | null>(null);
   const [kind, setKind] = useState<PostKind | "all">("all");
@@ -244,12 +283,12 @@ function Posts({ hasProfile }: { hasProfile: boolean }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="tabs-row min-w-0 flex-1" role="radiogroup" aria-label="Тип публикаций">
           {[{ id: "all", label: "Все" } as const, ...POST_KINDS].map((k) => (
-            <button key={k.id} className="chip px-3 py-1.5 text-sm" data-on={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</button>
+            <button key={k.id} role="radio" aria-checked={kind === k.id} className="chip whitespace-nowrap px-3 py-2 text-sm" data-on={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</button>
           ))}
         </div>
-        {hasProfile && !creating && <button className="btn-primary px-4 py-2.5 text-sm" onClick={() => setCreating(true)}>+ Новый проект или вопрос</button>}
+        {hasProfile && !creating && <button className="btn-primary px-4 py-2.5 text-sm" onClick={() => setCreating(true)}><I.Plus size={16} /> Новый проект или вопрос</button>}
       </div>
 
       {creating && (
@@ -270,13 +309,24 @@ function Posts({ hasProfile }: { hasProfile: boolean }) {
           </div>
         </div>
       )}
-      {!hasProfile && <p className="text-sm text-muted">Чтобы публиковать и писать авторам, заполни карточку участника выше.</p>}
+      {!hasProfile && <p className="text-sm text-muted">Чтобы публиковать и писать авторам, создай карточку участника выше.</p>}
       {err && <p className="text-sm font-semibold text-red">{err}</p>}
 
       {items === null ? (
         <p className="text-muted">Загрузка…</p>
       ) : items.length === 0 ? (
-        <div className="card text-center text-body">Пока пусто. Начни первым — опиши проект, и к тебе присоединятся.</div>
+        <EmptyState
+          icon={<I.Users size={20} />}
+          title={kind === "all" ? "Пока пусто — начни первым" : "В этом разделе пока пусто"}
+          text={hasProfile ? "Опиши проект или задай вопрос — к тебе присоединятся." : "Посмотри, кто уже есть в комьюнити, и напиши им."}
+          action={
+            hasProfile ? (
+              !creating && <button className="btn-primary py-2.5 text-sm" onClick={() => setCreating(true)}><I.Plus size={16} /> Новый проект или вопрос</button>
+            ) : (
+              <button className="btn-secondary py-2.5 text-sm" onClick={onPeople}>Посмотреть людей</button>
+            )
+          }
+        />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {items.map((p) => (
@@ -290,20 +340,20 @@ function Posts({ hasProfile }: { hasProfile: boolean }) {
               <p translate="no" className="whitespace-pre-line text-sm text-body">{p.body}</p>
               {p.roles.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-xs font-bold text-muted">ИЩЕМ</div>
-                  <Chips items={p.roles} tone="primary" />
+                  <div className="text-xs font-bold uppercase text-muted">Ищем</div>
+                  <div translate="no"><Chips items={p.roles} tone="primary" /></div>
                 </div>
               )}
               <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line-3 pt-3">
                 {p.author && <Avatar name={p.author.name} size={32} />}
                 <div className="min-w-0 flex-1 text-sm">
-                  <div className="truncate font-bold">{p.author?.name ?? "Участник"}</div>
+                  <div className="truncate font-bold" translate={p.author ? "no" : undefined}>{p.author?.name ?? "Участник"}</div>
                   <div className="truncate text-xs text-muted">{p.author ? personMeta(p.author) : ""}</div>
                 </div>
                 {p.mine ? (
                   <>
-                    <button className="text-xs font-bold text-primary" onClick={() => setStatus(p.id, p.status === "open" ? "closed" : "open")}>{p.status === "open" ? "Закрыть набор" : "Открыть снова"}</button>
-                    <button className="text-xs font-bold text-red" onClick={() => remove(p.id)}>Удалить</button>
+                    <button className="inline-flex min-h-9 items-center text-xs font-bold text-primary" onClick={() => setStatus(p.id, p.status === "open" ? "closed" : "open")}>{p.status === "open" ? "Закрыть набор" : "Открыть снова"}</button>
+                    <button className="inline-flex min-h-9 items-center text-xs font-bold text-red" onClick={() => remove(p.id)}>Удалить</button>
                   </>
                 ) : (
                   <>
@@ -354,7 +404,12 @@ function People() {
       {items === null ? (
         <p className="text-muted">Загрузка…</p>
       ) : list.length === 0 ? (
-        <div className="card text-center text-body">Никого не нашли. Попробуй другое слово.</div>
+        <EmptyState
+          icon={<I.Users size={20} />}
+          title="Никого не нашли"
+          text="Попробуй другое слово или любое направление."
+          action={q || major ? <button className="btn-secondary py-2.5 text-sm" onClick={() => { setQ(""); setMajor(""); }}>Сбросить поиск</button> : undefined}
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {list.map((p) => (
@@ -362,18 +417,18 @@ function People() {
               <div className="flex items-center gap-3">
                 <Avatar name={p.name} size={44} />
                 <div className="min-w-0">
-                  <div className="truncate font-extrabold">{p.name}{p.me ? <span className="ml-1.5 text-xs font-semibold text-muted">это ты</span> : null}</div>
+                  <div className="truncate font-extrabold"><span translate="no">{p.name}</span>{p.me ? <span className="ml-1.5 text-xs font-semibold text-muted">это ты</span> : null}</div>
                   <div className="truncate text-xs text-muted">{personMeta(p)}</div>
                 </div>
               </div>
-              {p.lookingFor && <p className="text-sm"><b>Ищет:</b> {p.lookingFor}</p>}
-              {p.bio && <p className="line-clamp-3 text-sm text-body">{p.bio}</p>}
-              <Chips items={p.skills} />
+              {p.lookingFor && <p className="text-sm"><b>Ищет:</b> <span translate="no">{p.lookingFor}</span></p>}
+              {p.bio && <p className="line-clamp-3 text-sm text-body" translate="no">{p.bio}</p>}
+              <div translate="no"><Chips items={p.skills} /></div>
               {!p.me && (
                 <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line-3 pt-3">
                   <button className="btn-primary px-3.5 py-2 text-sm" onClick={() => start(p.userId)}>Написать</button>
                   <ReportButton type="profile" id={p.userId} />
-                  <button className="text-xs font-bold text-muted hover:text-red" onClick={() => block(p.userId)}>Заблокировать</button>
+                  <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={() => block(p.userId)}>Заблокировать</button>
                 </div>
               )}
             </article>
@@ -417,7 +472,7 @@ function Orgs({ hasProfile }: { hasProfile: boolean }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-body">Клубы, олимпиадные команды, волонтёрские и медиа-проекты. У каждой — общий чат участников.</p>
-        {hasProfile && !creating && <button className="btn-primary px-4 py-2.5 text-sm" onClick={() => setCreating(true)}>+ Создать организацию</button>}
+        {hasProfile && !creating && <button className="btn-primary px-4 py-2.5 text-sm" onClick={() => setCreating(true)}><I.Plus size={16} /> Создать организацию</button>}
       </div>
       {creating && (
         <div className="card space-y-3">
@@ -443,19 +498,27 @@ function Orgs({ hasProfile }: { hasProfile: boolean }) {
       {items === null ? (
         <p className="text-muted">Загрузка…</p>
       ) : items.length === 0 ? (
-        <div className="card text-center text-body">Организаций пока нет. Создай первую — например, клуб своей школы.</div>
+        <EmptyState
+          icon={<I.Users size={20} />}
+          title="Организаций пока нет"
+          text={hasProfile ? "Создай первую — например, клуб своей школы." : "Создай карточку участника выше — и сможешь открыть клуб своей школы."}
+          action={hasProfile && !creating ? <button className="btn-primary py-2.5 text-sm" onClick={() => setCreating(true)}><I.Plus size={16} /> Создать организацию</button> : undefined}
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {items.map((o) => (
             <Link key={o.id} href={`/community/org/${o.id}`} className="card flex flex-col gap-2 transition hover:-translate-y-0.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="pill bg-line-3 text-body">{ORG_KINDS.find((k) => k.id === o.kind)?.label}</span>
-                {o.verified && <span className="pill bg-green-soft text-green"><I.Check size={12} /> проверена</span>}
+                {o.verified && <span className="pill gap-1 bg-green-soft text-green"><I.Check size={12} /> проверена</span>}
                 {o.isMember && <span className="pill bg-primary-soft text-primary-ink">ты участник</span>}
               </div>
               <h3 translate="no" className="text-lg font-extrabold">{o.name}</h3>
-              <p className="line-clamp-3 text-sm text-body">{o.description}</p>
-              <div className="mt-auto text-xs text-muted">{[o.city, `${o.members} ${plural(o.members)}`].filter(Boolean).join(" · ")}</div>
+              <p className="line-clamp-3 text-sm text-body" translate="no">{o.description}</p>
+              <div className="mt-auto flex items-center justify-between gap-2 text-xs text-muted">
+                <span>{[o.city, `${o.members} ${plural(o.members)}`].filter(Boolean).join(" · ")}</span>
+                <I.ChevronRight size={16} className="flex-none" />
+              </div>
             </Link>
           ))}
         </div>

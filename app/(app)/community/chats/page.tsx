@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { api, Avatar, ReportButton, timeAgo } from "@/components/community/ui";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { useAuth } from "@/lib/auth";
 import { looksLikeContact, type ChatSummary, type Message } from "@/lib/community";
 
@@ -40,10 +42,9 @@ function Chats() {
   if (!ready) return null;
   if (!user) {
     return (
-      <div className="card space-y-3">
-        <h1 className="text-2xl font-extrabold">Чаты</h1>
-        <p className="text-body">Войди, чтобы переписываться с участниками комьюнити.</p>
-        <Link href="/login?next=/community/chats" className="btn-primary w-fit">Войти</Link>
+      <div className="space-y-5">
+        <PageHeader back={{ href: "/community", label: "Комьюнити" }} title="Чаты" />
+        <EmptyState icon={<I.Chat size={20} />} title="Войди, чтобы переписываться с участниками комьюнити" action={<Link href="/login?next=/community/chats" className="btn-primary py-2.5 text-sm">Войти</Link>} />
       </div>
     );
   }
@@ -51,18 +52,16 @@ function Chats() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Link href="/community" className="text-sm font-bold text-primary">← Комьюнити</Link>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-tight">Чаты</h1>
-        </div>
-      </div>
+      <PageHeader back={{ href: "/community", label: "Комьюнити" }} title="Чаты" />
       <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
         <aside className={`card min-w-0 p-2 ${active ? "hidden lg:block" : ""}`} aria-label="Список чатов">
           {list === null ? (
             <p className="p-3 text-muted">Загрузка…</p>
           ) : list.length === 0 ? (
-            <p className="p-3 text-sm text-body">Чатов пока нет. Напиши автору проекта или участнику из раздела «Люди», или вступи в организацию.</p>
+            <div className="space-y-3 p-3">
+              <p className="text-sm text-body">Чатов пока нет. Напиши автору проекта или участнику из раздела «Люди», или вступи в организацию.</p>
+              <Link href="/community" className="btn-primary py-2.5 text-sm">Найти людей и проекты</Link>
+            </div>
           ) : (
             <ul className="space-y-1">
               {list.map((c) => (
@@ -78,11 +77,11 @@ function Chats() {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
-                        <span className="truncate font-bold">{c.title}</span>
+                        <span className="truncate font-bold" translate="no">{c.title}</span>
                         <span className="flex-none text-[11px] text-muted">{timeAgo(c.lastMessageAt)}</span>
                       </span>
                       <span className="flex items-center justify-between gap-2">
-                        <span className="truncate text-sm text-muted">{c.lastMessage ?? "Нет сообщений"}</span>
+                        {c.lastMessage ? <span className="truncate text-sm text-muted" translate="no">{c.lastMessage}</span> : <span className="truncate text-sm text-muted">Нет сообщений</span>}
                         {c.unread > 0 && <span className="min-w-5 flex-none rounded-full bg-orange-strong px-1.5 text-center text-xs font-extrabold leading-5 text-white">{c.unread}</span>}
                       </span>
                     </span>
@@ -162,15 +161,15 @@ function Conversation({ chatId, summary, onBack, onSent }: { chatId: string; sum
   return (
     <div className="card flex h-[calc(100dvh-220px)] min-h-[420px] flex-col p-0">
       <header className="flex items-center gap-3 border-b border-line-3 px-4 py-3">
-        <button className="text-primary lg:hidden" onClick={onBack} aria-label="Назад к списку">←</button>
+        <button className="-ml-2 flex h-10 w-10 flex-none items-center justify-center rounded-xl text-primary lg:hidden" onClick={onBack} aria-label="Назад к списку"><I.ChevronLeft size={20} /></button>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-extrabold">{summary?.title ?? "Чат"}</div>
+          <div className="truncate font-extrabold" translate={summary ? "no" : undefined}>{summary?.title ?? "Чат"}</div>
           <div className="text-xs text-muted">{summary?.kind === "org" ? "общий чат организации" : "личные сообщения"}</div>
         </div>
         {summary?.kind === "direct" && summary.peerId && !blocked && (
           <>
             <ReportButton type="profile" id={summary.peerId} />
-            <button className="text-xs font-bold text-muted hover:text-red" onClick={block}>Заблокировать</button>
+            <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={block}>Заблокировать</button>
           </>
         )}
       </header>
@@ -185,7 +184,7 @@ function Conversation({ chatId, summary, onBack, onSent }: { chatId: string; sum
           msgs.map((m) => (
             <div key={m.id} className={`flex ${m.mine ? "justify-end" : "justify-start"}`}>
               <div className={`group max-w-[82%] rounded-2xl px-3.5 py-2 ${m.mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-line-3"}`}>
-                {!m.mine && summary?.kind === "org" && <div className="text-xs font-bold text-primary">{m.author}</div>}
+                {!m.mine && summary?.kind === "org" && <div className="text-xs font-bold text-primary" translate="no">{m.author}</div>}
                 <p translate="no" className="whitespace-pre-line break-words text-[15px]">{m.body}</p>
                 <div className={`mt-0.5 flex items-center gap-2 text-[11px] ${m.mine ? "text-white/75" : "text-muted"}`}>
                   {new Date(m.createdAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}
@@ -200,10 +199,10 @@ function Conversation({ chatId, summary, onBack, onSent }: { chatId: string; sum
         {blocked && <p className="text-sm font-semibold text-muted">Участник заблокирован. Переписка недоступна.</p>}
         {warn && (
           <div className="rounded-xl bg-orange-soft px-3 py-2.5 text-sm text-orange-ink-2">
-            Похоже, в сообщении телефон, адрес или контакт. Лучше общаться здесь, пока вы не знакомы.
+            Похоже, в сообщении телефон, адрес или контакт. Лучше общаться здесь, пока вы лично не знакомы.
             <div className="mt-1.5 flex gap-3">
-              <button className="font-bold" onClick={() => setWarn(false)}>Исправить</button>
-              <button className="font-bold underline" onClick={() => send(true)}>Всё равно отправить</button>
+              <button className="inline-flex min-h-9 items-center font-bold" onClick={() => setWarn(false)}>Исправить</button>
+              <button className="inline-flex min-h-9 items-center font-bold underline" onClick={() => send(true)}>Всё равно отправить</button>
             </div>
           </div>
         )}

@@ -31,9 +31,9 @@ const d = (days: number, h = 10) => {
 };
 
 export const EVENTS: EventItem[] = [
-  { id: "ev-hack", title: "Хакатон для школьников", type: "hackathon", organizer: "[Пример] IT-клуб школы", location: "Ташкент", online: false, startsAt: d(5), tags: ["cs", "engineering", "design"], registrationMode: "unihelper", capacity: 60, registered: 41, questions: ["Есть ли у вас команда?", "Какой язык программирования знаете?"], isPromoted: false, description: "48 часов, команды по 3–4 человека, менторы из IT-компаний. Итог — прототип и защита перед жюри." },
-  { id: "ev-gks-webinar", title: "Вебинар: эссе для GKS", type: "webinar", organizer: "[Пример] Менторы Unihelper", location: "Онлайн", online: true, startsAt: d(12, 19), tags: ["any"], registrationMode: "unihelper", capacity: 50, registered: 48, questions: [], isPromoted: false, description: "Разбор структуры эссе для GKS и типичных ошибок. Вопросы в конце." },
-  { id: "ev-volunteer", title: "Волонтёрство: уроки английского для младших", type: "volunteering", organizer: "[Пример] НКО «Билим»", location: "Самарканд", online: false, startsAt: d(9, 15), tags: ["any", "ir", "business"], registrationMode: "unihelper", capacity: 20, registered: 20, questions: ["Ваш уровень английского?"], isPromoted: false, description: "Два занятия в неделю с учениками 5–7 классов. Подтверждение часов от организатора." },
+  { id: "ev-hack", title: "Хакатон для школьников", type: "hackathon", organizer: "[Пример] IT-клуб школы", location: "Ташкент", online: false, startsAt: d(5), tags: ["cs", "engineering", "design"], registrationMode: "unihelper", capacity: 60, registered: 41, questions: ["Есть ли у тебя команда?", "Какие языки программирования знаешь?"], isPromoted: false, description: "48 часов, команды по 3–4 человека, менторы из IT-компаний. Итог — прототип и защита перед жюри." },
+  { id: "ev-gks-webinar", title: "Вебинар: эссе для GKS", type: "webinar", organizer: "[Пример] Менторы UniHelper", location: "Онлайн", online: true, startsAt: d(12, 19), tags: ["any"], registrationMode: "unihelper", capacity: 50, registered: 48, questions: [], isPromoted: false, description: "Разбор структуры эссе для GKS и типичных ошибок. Вопросы в конце." },
+  { id: "ev-volunteer", title: "Волонтёрство: уроки английского для младших", type: "volunteering", organizer: "[Пример] НКО «Билим»", location: "Самарканд", online: false, startsAt: d(9, 15), tags: ["any", "ir", "business"], registrationMode: "unihelper", capacity: 20, registered: 20, questions: ["Твой уровень английского?"], isPromoted: false, description: "Два занятия в неделю с учениками 5–7 классов. Подтверждение часов от организатора." },
   { id: "ev-math", title: "Городская олимпиада по математике", type: "olympiad", organizer: "[Пример] Городской отдел образования", location: "Ташкент", online: false, startsAt: d(20, 9), tags: ["cs", "economics", "engineering", "natural_sciences"], registrationMode: "external", externalUrl: "https://example.org", capacity: 0, registered: 0, questions: [], isPromoted: false, description: "Регистрация — на сайте организатора." },
   { id: "ev-bio", title: "Летняя школа по биологии", type: "summer_school", organizer: "[Пример] Университет-партнёр", location: "Онлайн", online: true, startsAt: d(200), tags: ["medicine", "natural_sciences"], registrationMode: "external", externalUrl: "https://example.org", capacity: 0, registered: 0, questions: [], isPromoted: false, description: "Две недели лекций и лабораторных онлайн. Отбор по мотивационному письму." },
   { id: "ev-business", title: "Кейс-чемпионат для старшеклассников", type: "club", organizer: "[Пример] Бизнес-школа", location: "Ташкент", online: false, startsAt: d(30, 11), tags: ["business", "economics"], registrationMode: "unihelper", capacity: 40, registered: 12, questions: ["Название команды"], isPromoted: true, description: "Решение реального бизнес-кейса командами по 4 человека." },
@@ -53,7 +53,25 @@ export const EVENT_TAG_LABEL: Record<string, string> = {
 };
 export const tagName = (t: string) => EVENT_TAG_LABEL[t] ?? t;
 
-/** Релевантность: совпадение тегов со специальностью, близость даты, город. */
+/** Ивент по направлению ученика (или в его городе) — для пометки «по твоему направлению». */
+export const isForYou = (e: Pick<EventItem, "tags">, major: string | undefined) => Boolean(major && e.tags.includes(major));
+
+/**
+ * Лента по датам: «Скоро» (ближайшие 14 дней), «Позже» и «Прошли» (закончились больше суток назад).
+ * Внутри групп — по дате, чтобы ближайшее было сверху; прошедшие — сначала недавние.
+ */
+export function eventGroups<T extends Pick<EventItem, "startsAt">>(events: T[], now = new Date()): { soon: T[]; later: T[]; past: T[] } {
+  const t = now.getTime();
+  const at = (e: T) => new Date(e.startsAt).getTime();
+  const byDate = [...events].sort((a, b) => at(a) - at(b));
+  return {
+    soon: byDate.filter((e) => at(e) >= t - 86_400_000 && at(e) < t + 14 * 86_400_000),
+    later: byDate.filter((e) => at(e) >= t + 14 * 86_400_000),
+    past: byDate.filter((e) => at(e) < t - 86_400_000).reverse(),
+  };
+}
+
+/** Релевантность: совпадение тегов со специальностью, близость даты, город. При равенстве — что раньше. */
 export function rankEvents(events: EventItem[], major: string | undefined, city: string | undefined, now = new Date()): EventItem[] {
   const score = (e: EventItem) => {
     let s = 0;
@@ -65,5 +83,5 @@ export function rankEvents(events: EventItem[], major: string | undefined, city:
     s += days < 14 ? 2 : days < 45 ? 1 : 0;
     return s;
   };
-  return [...events].sort((a, b) => score(b) - score(a));
+  return [...events].sort((a, b) => score(b) - score(a) || a.startsAt.localeCompare(b.startsAt));
 }

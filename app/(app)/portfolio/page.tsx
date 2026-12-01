@@ -6,6 +6,7 @@ import { majorsLabel } from "@/components/MajorPicker";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import NeedProfile from "@/components/NeedProfile";
+import PageHeader from "@/components/ui/PageHeader";
 import PortfolioView from "@/components/portfolio/PortfolioView";
 import ProLock from "@/components/ProLock";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
@@ -43,6 +44,8 @@ export default function PortfolioPage() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const drag = useRef<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
+  // Телефон и узкий экран: редактор и предпросмотр — вкладками (на широком — рядом).
+  const [view, setView] = useState<"edit" | "preview">("edit");
 
   useEffect(() => {
     if (!store || pf) return;
@@ -93,6 +96,12 @@ export default function PortfolioPage() {
     update(() => ({ portfolio: next }));
   };
   const minor = profile.grade <= 11;
+  const needConsent = minor && !consent;
+  // PDF печатается из предпросмотра — на телефоне сначала переключаемся на него.
+  const printPdf = () => {
+    setView("preview");
+    setTimeout(() => window.print(), 50);
+  };
   const isDemo = Boolean(store?.demo?.active);
   const allTemplates = portfolioPro;
   const labelOf = (id: string) => BUILTIN_SECTIONS.find((s) => s.id === id)?.label ?? p.blocks.find((b) => b.id === id)?.title ?? id;
@@ -126,7 +135,7 @@ export default function PortfolioPage() {
       const j = await res.json();
       set({ about: j.about ?? p.about, projects: j.projects?.length ? j.projects : p.projects });
     } catch {
-      setMsg({ ok: false, text: "ИИ сейчас недоступен. Напишите текст сами." });
+      setMsg({ ok: false, text: "ИИ сейчас недоступен. Напиши текст сам." });
     } finally {
       setBusy(false);
     }
@@ -143,7 +152,7 @@ export default function PortfolioPage() {
     setBusy(false);
     const j = res ? await res.json().catch(() => ({})) : {};
     if (!res?.ok) {
-      const text = j?.message ?? (res?.status === 401 ? "Войдите, чтобы опубликовать." : res?.status === 409 ? "Этот адрес уже занят — выберите другой." : "Не удалось опубликовать. Проверьте адрес страницы.");
+      const text = j?.message ?? (res?.status === 401 ? "Войди, чтобы опубликовать." : res?.status === 409 ? "Этот адрес уже занят — выбери другой." : "Не удалось опубликовать. Проверь адрес страницы.");
       return setMsg({ ok: false, text });
     }
     track("portfolio_publish", { visibility });
@@ -162,33 +171,96 @@ export default function PortfolioPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">САЙТ-ПОРТФОЛИО</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">
-          Твоя страница для <span className="serif-accent text-primary">приёмной комиссии</span>
-        </h1>
-        <p className="mt-2 max-w-[680px] text-body">
-          Собирается из профиля. Меняй шаблон и цвет, перетаскивай разделы, добавляй свои блоки и публикуй по ссылке. Контакты и баллы скрыты, пока ты сам их не включишь, — скрытое даже не уходит на сервер.
-        </p>
-      </section>
+      <PageHeader
+        title={<>Твоя страница для приёмной <span className="serif-accent text-primary">комиссии</span></>}
+        lead={<span className="line-clamp-2 sm:line-clamp-none">Собирается из профиля. Меняй шаблон и цвет, перетаскивай разделы, добавляй свои блоки и публикуй по ссылке. Контакты и баллы скрыты, пока ты сам их не включишь, — скрытое даже не уходит на сервер.</span>}
+      />
+
+      <div className="tabs-row xl:hidden" role="tablist" aria-label="Редактор и предпросмотр">
+        {([["edit", "Редактор"], ["preview", "Предпросмотр"]] as const).map(([k, l]) => (
+          <button key={k} role="tab" aria-selected={view === k} className="chip px-4 py-2.5 text-sm" data-on={view === k} onClick={() => setView(k)}>{l}</button>
+        ))}
+      </div>
 
       <div className="grid gap-5 xl:grid-cols-[420px_1fr] 2xl:grid-cols-[460px_1fr]">
-        <section className="min-w-0 space-y-5">
+        <section className={`min-w-0 space-y-5 ${view === "preview" ? "hidden xl:block" : ""}`}>
+          <Card title="Публикация" action={<span className={`pill ${p.published ? "bg-green-soft text-green" : "bg-line-3 text-muted"}`}>{!p.published ? "черновик" : p.visibility === "public" ? "опубликовано для всех" : "опубликовано по ссылке"}</span>}>
+            <label className="block text-sm font-semibold">
+              Адрес страницы
+              <div className="mt-1.5 flex items-center gap-1 text-sm">
+                <span className="text-muted">/p/</span>
+                <input className="input py-2" value={p.slug} onChange={(e) => set({ slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 31) })} />
+              </div>
+              <span className="mt-1 block text-xs font-normal text-muted">Латиница, цифры и дефис, от 3 символов.</span>
+            </label>
+            {minor && (
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" className="mt-1 h-4 w-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                Родитель согласен на публикацию (обязательно до 18 лет)
+              </label>
+            )}
+            {isDemo ? (
+              <p className="rounded-xl bg-orange-soft px-3 py-2.5 text-sm text-orange-ink-2">В демо страница не публикуется: ученик вымышленный.</p>
+            ) : !user ? (
+              <Link href="/login?next=/portfolio" className="btn-primary w-full">
+                Войти, чтобы опубликовать
+              </Link>
+            ) : (
+              <div className="space-y-2">
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <button className="btn-secondary" disabled={busy || needConsent} onClick={() => publish("link")}>
+                    Опубликовать по ссылке
+                  </button>
+                  <button className="btn-primary" disabled={busy || needConsent} onClick={() => publish("public")}>
+                    Опубликовать для всех
+                  </button>
+                </div>
+                {/* Почему кнопки неактивны — словами, а не только бледным цветом. */}
+                {needConsent ? (
+                  <p className="text-xs font-semibold text-orange-ink-2">Нужна отметка согласия родителя — до 18 лет без неё страницу не публикуем.</p>
+                ) : (
+                  <p className="text-xs text-muted">По ссылке — страницу видят только те, кому ты её дашь, поисковики её не находят. Для всех — страницу можно найти в поиске.</p>
+                )}
+              </div>
+            )}
+            {p.published && (
+              <div className="rounded-xl bg-green-soft px-3 py-2.5 text-sm">
+                <a className="inline-flex items-center gap-1 break-all font-bold text-green underline" href={p.published.url} target="_blank" rel="noopener noreferrer" translate="no">
+                  {p.published.url} <I.External size={14} className="flex-none" />
+                </a>
+                <div className="mt-1 flex gap-3">
+                  <button className="inline-flex min-h-9 items-center text-xs font-bold text-green" onClick={() => navigator.clipboard?.writeText(p.published!.url).catch(() => {})}>
+                    Скопировать
+                  </button>
+                  <button className="inline-flex min-h-9 items-center text-xs font-bold text-red" onClick={unpublish} disabled={busy}>
+                    Снять с публикации
+                  </button>
+                </div>
+                <p className="text-xs text-body">После правок опубликуй ещё раз — страница обновится.</p>
+              </div>
+            )}
+            {msg && <p className={`text-sm font-semibold ${msg.ok ? "text-green" : "text-red"}`}>{msg.text}</p>}
+            <button className="btn-secondary w-full" onClick={printPdf}>
+              Скачать PDF
+            </button>
+          </Card>
+
           <Card title="Шаблон и стиль">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3">
               {TEMPLATES.map((tp) => {
                 const locked = tp.pro && !allTemplates;
                 return (
                   <button
                     key={tp.id}
-                    className="chip justify-center px-2 py-2.5 text-center text-sm"
+                    className="chip justify-center gap-1.5 px-2 py-2.5 text-center text-sm disabled:cursor-not-allowed disabled:opacity-70"
                     data-on={p.template === tp.id}
                     disabled={locked}
                     title={locked ? "Шаблон доступен в Pro" : undefined}
                     onClick={() => set({ template: tp.id })}
                   >
-                    {locked && <I.Lock size={13} className="mr-1 inline" />}
+                    {locked && <I.Lock size={14} className="flex-none text-muted" />}
                     {tp.label}
+                    {locked && <span className="hidden rounded-full bg-orange-soft px-1.5 py-0.5 text-[10px] font-bold text-orange-ink-2 sm:inline">Pro</span>}
                   </button>
                 );
               })}
@@ -250,13 +322,13 @@ export default function PortfolioPage() {
               <div key={i} className="space-y-2 rounded-xl border border-line p-3">
                 <input className="input" aria-label="Название проекта" value={pr.title} onChange={(e) => set({ projects: p.projects.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)) })} />
                 <textarea className="input min-h-16" aria-label="Описание проекта" value={pr.text} onChange={(e) => set({ projects: p.projects.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
-                <button className="text-xs font-bold text-red" onClick={() => set({ projects: p.projects.filter((_, j) => j !== i) })}>
+                <button className="inline-flex min-h-9 items-center text-xs font-bold text-red" onClick={() => set({ projects: p.projects.filter((_, j) => j !== i) })}>
                   Удалить проект
                 </button>
               </div>
             ))}
-            <button className="text-sm font-bold text-primary" onClick={() => set({ projects: [...p.projects, { title: "Новый проект", text: "" }] })}>
-              + Проект
+            <button className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-primary" onClick={() => set({ projects: [...p.projects, { title: "Новый проект", text: "" }] })}>
+              <I.Plus size={16} /> Проект
             </button>
           </Card>
 
@@ -301,10 +373,10 @@ export default function PortfolioPage() {
                         {block ? <span className="ml-1.5 text-xs font-semibold text-muted">свой блок</span> : null}
                       </span>
                       <button className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-line-3 disabled:opacity-30" aria-label={`${labelOf(id)} выше`} disabled={idx === 0} onClick={() => move(id, -1)}>
-                        ↑
+                        <I.ChevronUp size={18} />
                       </button>
                       <button className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-line-3 disabled:opacity-30" aria-label={`${labelOf(id)} ниже`} disabled={idx === p.order.length - 1} onClick={() => move(id, 1)}>
-                        ↓
+                        <I.ChevronDown size={18} />
                       </button>
                       {block ? (
                         <button className="min-h-9 px-1 text-xs font-bold text-red" onClick={() => removeBlock(id)}>
@@ -330,13 +402,13 @@ export default function PortfolioPage() {
                               <div key={i} className="flex gap-2">
                                 <input className="input w-1/3 min-w-0 py-2 text-sm" aria-label="Название ссылки" value={l.label} onChange={(e) => setBlock(block.id, { links: (block.links ?? []).map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} />
                                 <input className="input min-w-0 flex-1 py-2 text-sm" aria-label="Адрес ссылки" value={l.url} onChange={(e) => setBlock(block.id, { links: (block.links ?? []).map((x, j) => (j === i ? { ...x, url: e.target.value } : x)) })} />
-                                <button className="px-1 text-muted" aria-label="Убрать ссылку" onClick={() => setBlock(block.id, { links: (block.links ?? []).filter((_, j) => j !== i) })}>
-                                  ×
+                                <button className="flex h-9 w-9 flex-none items-center justify-center rounded-lg text-muted hover:bg-line-3" aria-label="Убрать ссылку" onClick={() => setBlock(block.id, { links: (block.links ?? []).filter((_, j) => j !== i) })}>
+                                  <I.Close size={16} />
                                 </button>
                               </div>
                             ))}
-                            <button className="text-xs font-bold text-primary" onClick={() => setBlock(block.id, { links: [...(block.links ?? []), { label: "Сайт", url: "https://" }] })}>
-                              + Ссылка
+                            <button className="inline-flex min-h-9 items-center gap-1 text-xs font-bold text-primary" onClick={() => setBlock(block.id, { links: [...(block.links ?? []), { label: "Сайт", url: "https://" }] })}>
+                              <I.Plus size={14} /> Ссылка
                             </button>
                           </div>
                         )}
@@ -346,11 +418,11 @@ export default function PortfolioPage() {
                 );
               })}
             </ul>
-            <div className="flex flex-wrap gap-3 text-sm">
+            <div className="flex flex-wrap items-center gap-x-3 text-sm">
               <span className="font-semibold">Добавить блок:</span>
-              <button className="font-bold text-primary" onClick={() => addBlock("text")}>+ Текст</button>
-              <button className="font-bold text-primary" onClick={() => addBlock("links")}>+ Ссылки</button>
-              <button className="font-bold text-primary" onClick={() => addBlock("skills")}>+ Навыки</button>
+              <button className="inline-flex min-h-9 items-center gap-1 font-bold text-primary" onClick={() => addBlock("text")}><I.Plus size={16} /> Текст</button>
+              <button className="inline-flex min-h-9 items-center gap-1 font-bold text-primary" onClick={() => addBlock("links")}><I.Plus size={16} /> Ссылки</button>
+              <button className="inline-flex min-h-9 items-center gap-1 font-bold text-primary" onClick={() => addBlock("skills")}><I.Plus size={16} /> Навыки</button>
             </div>
           </Card>
 
@@ -368,61 +440,9 @@ export default function PortfolioPage() {
             <p className="text-xs text-muted">Точный адрес не публикуется никогда.</p>
           </Card>
 
-          <Card title="Публикация">
-            <label className="block text-sm font-semibold">
-              Адрес страницы
-              <div className="mt-1.5 flex items-center gap-1 text-sm">
-                <span className="text-muted">/p/</span>
-                <input className="input py-2" value={p.slug} onChange={(e) => set({ slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 31) })} />
-              </div>
-              <span className="mt-1 block text-xs font-normal text-muted">Латиница, цифры и дефис, от 3 символов.</span>
-            </label>
-            {minor && (
-              <label className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-1 h-4 w-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                Родитель согласен на публикацию (обязательно до 18 лет)
-              </label>
-            )}
-            {isDemo ? (
-              <p className="rounded-xl bg-orange-soft px-3 py-2.5 text-sm text-orange-ink-2">В демо страница не публикуется: ученик вымышленный.</p>
-            ) : !user ? (
-              <Link href="/login?next=/portfolio" className="btn-primary w-full">
-                Войти, чтобы опубликовать
-              </Link>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <button className="btn-secondary" disabled={busy || (minor && !consent)} onClick={() => publish("link")}>
-                  По ссылке
-                </button>
-                <button className="btn-primary" disabled={busy || (minor && !consent)} onClick={() => publish("public")}>
-                  Публично
-                </button>
-              </div>
-            )}
-            {p.published && (
-              <div className="rounded-xl bg-green-soft px-3 py-2.5 text-sm">
-                <a className="break-all font-bold text-green underline" href={p.published.url} target="_blank" rel="noopener noreferrer">
-                  {p.published.url}
-                </a>
-                <div className="mt-1 flex gap-3">
-                  <button className="text-xs font-bold text-green" onClick={() => navigator.clipboard?.writeText(p.published!.url).catch(() => {})}>
-                    Скопировать
-                  </button>
-                  <button className="text-xs font-bold text-red" onClick={unpublish} disabled={busy}>
-                    Снять с публикации
-                  </button>
-                </div>
-                <p className="mt-1 text-xs text-body">После правок опубликуй ещё раз — страница обновится.</p>
-              </div>
-            )}
-            {msg && <p className={`text-sm font-semibold ${msg.ok ? "text-green" : "text-red"}`}>{msg.text}</p>}
-            <button className="btn-secondary w-full" onClick={() => window.print()}>
-              Скачать PDF
-            </button>
-          </Card>
         </section>
 
-        <section id="pf-preview" aria-label="Предпросмотр портфолио" className="min-w-0 xl:sticky xl:top-4 xl:self-start">
+        <section id="pf-preview" aria-label="Предпросмотр портфолио" className={`min-w-0 xl:sticky xl:top-4 xl:self-start ${view === "edit" ? "hidden xl:block" : ""}`}>
           <style>{`@media print { body * { visibility: hidden !important; } #pf-preview, #pf-preview * { visibility: visible !important; } #pf-preview { position: absolute; inset: 0; } }`}</style>
           <PortfolioView s={snap} preview />
         </section>

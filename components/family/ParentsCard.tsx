@@ -34,7 +34,7 @@ export default function ParentsCard() {
       <p className="text-sm text-body">Родитель увидит силу профиля, моки, план и вузы — но не переписку и не тексты эссе. Подключить можно только по твоему коду, отключить — в любой момент.</p>
       {code ? (
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-xl border border-line bg-bg px-4 py-2 font-mono text-2xl font-extrabold tracking-[0.3em]" translate="no">{code}</span>
+          <span className="rounded-xl border border-line bg-line-3 px-4 py-2 font-mono text-2xl font-extrabold tracking-[0.3em]" translate="no">{code}</span>
           <span className="text-sm text-muted">Родитель вводит код в «Кабинете родителя».</span>
         </div>
       ) : (
@@ -45,7 +45,7 @@ export default function ParentsCard() {
           {parents.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-3 py-2">
               <span><b translate="no">{p.name}</b>{p.since && <span className="ml-2 text-xs text-muted">с {new Date(p.since).toLocaleDateString("ru-RU")}</span>}</span>
-              <button className="text-xs font-bold text-muted hover:text-red" onClick={() => revoke(p.id, p.name)}>Отключить</button>
+              <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={() => revoke(p.id, p.name)}>Отключить</button>
             </li>
           ))}
         </ul>

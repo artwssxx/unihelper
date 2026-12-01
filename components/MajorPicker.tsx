@@ -36,7 +36,7 @@ export default function MajorPicker({ value, onChange }: { value: Value; onChang
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             <span className="text-muted">Сделать основным:</span>
             {chosen.slice(1).map((m) => (
-              <button key={m} type="button" className="rounded-full border border-line px-2.5 py-1 font-bold text-primary" onClick={() => makeMain(m)}>{t.majors[m]}</button>
+              <button key={m} type="button" className="inline-flex min-h-9 items-center rounded-full border border-line px-3 font-bold text-primary" onClick={() => makeMain(m)}>{t.majors[m]}</button>
             ))}
           </div>
         )}

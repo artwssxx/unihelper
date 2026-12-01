@@ -111,7 +111,7 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
 
   // 5. Конкурентность.
   const ar = program.acceptanceRate;
-  if (ar == null) unknown.push("acceptance rate");
+  if (ar == null) unknown.push("доля принятых");
   else if (ar < FIT_RULES.veryCompetitiveBelow) reasons.push(`очень высокая конкурентность (принимают ~${Math.round(ar * 100)}%)`);
   else if (ar < FIT_RULES.competitiveBelow) reasons.push(`высокая конкурентность (~${Math.round(ar * 100)}%)`);
 

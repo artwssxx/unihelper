@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import UniDetails, { loadUniProfileRetry } from "@/components/programs/UniDetails";
+import EmptyState from "@/components/ui/EmptyState";
+import { fmtOf } from "@/lib/format";
 import { countryName } from "@/lib/countries";
 import type { Major, Program } from "@/lib/types";
 import { programFromProfile } from "@/lib/uniProfile";
@@ -85,7 +87,7 @@ export default function WorldCatalog(props: {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted">Твои страны:</span>
             {props.myCountries!.map((c) => (
-              <button key={c} className="chip px-3 py-1 text-sm" data-on={country === c} onClick={() => { setCountry(country === c ? "" : c); setPage(1); }}>{countryName(c)}</button>
+              <button key={c} className="chip min-h-9 px-3 py-1 text-sm" data-on={country === c} onClick={() => { setCountry(country === c ? "" : c); setPage(1); }}>{countryName(c)}</button>
             ))}
           </div>
         )}
@@ -124,14 +126,21 @@ export default function WorldCatalog(props: {
               )}
               {failed === keyOf(h) && (
                 <p className="w-full text-xs text-muted">
-                  Не удалось собрать данные автоматически. <button className="font-bold text-primary" onClick={() => props.onManual(h)}>Заполнить вручную</button>
+                  Не удалось собрать данные автоматически. <button className="inline-flex min-h-9 items-center font-bold text-primary" onClick={() => props.onManual(h)}>Заполнить вручную</button>
                 </p>
               )}
             </div>
           </article>
         ))}
       </div>
-      {res && res.total === 0 && <p className="card text-center text-body">Ничего не нашли. Попробуй другое написание или убери фильтр страны.</p>}
+      {res && res.total === 0 && (
+        <EmptyState
+          icon={<I.Globe size={20} />}
+          title="Ничего не нашли"
+          text="Попробуй другое написание или убери фильтр страны."
+          action={country ? <button className="btn-secondary py-2.5 text-sm" onClick={() => { setCountry(""); setPage(1); }}>Все страны</button> : undefined}
+        />
+      )}
 
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-[rgba(10,14,28,.5)]" onClick={() => setOpen(null)}>
@@ -141,7 +150,7 @@ export default function WorldCatalog(props: {
                 <h2 id="uniT" className="text-2xl font-extrabold leading-tight" translate="no">{open.name}</h2>
                 <p className="text-sm text-muted">{countryName(open.country)}</p>
               </div>
-              <button className="rounded-lg p-2 text-muted hover:bg-line-3" aria-label="Закрыть" onClick={() => setOpen(null)}><I.Close size={20} /></button>
+              <button className="flex h-10 w-10 flex-none items-center justify-center rounded-xl text-muted hover:bg-line-3" aria-label="Закрыть" onClick={() => setOpen(null)}><I.Close size={20} /></button>
             </div>
             <div className="sticky top-0 z-10 -mx-5 mt-4 border-b border-line bg-surface-solid px-5 py-3 sm:-mx-6 sm:px-6">
               <button className="btn-primary w-full" disabled={adding === keyOf(open)} onClick={() => add(open)}>
@@ -155,9 +164,9 @@ export default function WorldCatalog(props: {
 
       {res && res.pages > 1 && (
         <nav className="flex flex-wrap items-center justify-center gap-2" aria-label="Страницы">
-          <button className="btn-secondary px-3 py-2 text-sm" disabled={res.page <= 1} onClick={() => go(res.page - 1)}>← Назад</button>
-          <span className="text-sm tabular-nums text-muted">{res.page} / {res.pages}</span>
-          <button className="btn-secondary px-3 py-2 text-sm" disabled={res.page >= res.pages} onClick={() => go(res.page + 1)}>Дальше →</button>
+          <button className="btn-secondary px-3 py-2 text-sm" disabled={res.page <= 1} onClick={() => go(res.page - 1)}><I.ChevronLeft size={16} /> Назад</button>
+          <span className="text-sm tabular-nums text-muted">{`Страница ${fmtOf(res.page, res.pages)}`}</span>
+          <button className="btn-secondary px-3 py-2 text-sm" disabled={res.page >= res.pages} onClick={() => go(res.page + 1)}>Дальше <I.ChevronRight size={16} /></button>
         </nav>
       )}
     </section>

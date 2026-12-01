@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Close } from "@/components/icons";
 import { loadUniProfileRetry } from "@/components/programs/UniDetails";
 import { countryName } from "@/lib/countries";
 import { t } from "@/lib/i18n/ru";
@@ -61,7 +62,7 @@ export default function AddUniversity(props: {
     setMsg(null);
     const r = await loadUniProfileRetry({ name: base.university, country: base.country, web: base.url });
     setBusy(false);
-    if ("error" in r) return setMsg("Данных об этом вузе пока нет — заполните главное по официальному сайту: стоимость и требования.");
+    if ("error" in r) return setMsg("Данных об этом вузе пока нет — заполни главное по официальному сайту: стоимость и требования.");
     const filled = programFromProfile({ name: base.university, country: base.country, web: base.url }, r.profile, props.major);
     setConfidence(r.profile.confidence);
     setP({ ...filled, id: base.id, name: base.name || filled.name });
@@ -76,12 +77,15 @@ export default function AddUniversity(props: {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(10,14,28,.5)] p-3 sm:items-center" onClick={props.onClose}>
       <div role="dialog" aria-modal aria-labelledby="addT" className="max-h-[92vh] w-full max-w-[680px] overflow-y-auto rounded-[24px] bg-surface-solid p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <h2 id="addT" className="text-xl font-extrabold">{props.initial && !(props.initial as { fresh?: boolean }).fresh ? "Изменить свой вуз" : "Добавить свой вуз"}</h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 id="addT" className="text-xl font-extrabold">{props.initial && !(props.initial as { fresh?: boolean }).fresh ? "Изменить свой вуз" : "Добавить свой вуз"}</h2>
+          <button className="-mr-2 -mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-xl text-muted hover:bg-line-3" aria-label="Закрыть" onClick={props.onClose}><Close size={20} /></button>
+        </div>
         {!p ? (
           <div className="mt-4 space-y-3">
             <label className="block text-sm font-semibold">
               Название вуза
-              <input className="input mt-1.5" autoFocus placeholder="Начните вводить: Seoul, Westminster, Budapest…" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input className="input mt-1.5" autoFocus placeholder="Начни вводить: Seoul, Westminster, Budapest…" value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
             <ul className="divide-y divide-line-3 overflow-hidden rounded-2xl border border-line" role="listbox" aria-label="Подсказки">
               {hits.map((h) => (
@@ -106,7 +110,7 @@ export default function AddUniversity(props: {
                 </li>
               )}
             </ul>
-            <p className="text-xs text-muted">Подсказки — из справочника вузов мира (10 000+). Стоимость, требования и стипендии UniHelper подтянет сам — вам останется проверить.</p>
+            <p className="text-xs text-muted">Подсказки — из справочника вузов мира (10 000+). Стоимость, требования и стипендии UniHelper подтянет сам — тебе останется проверить.</p>
           </div>
         ) : (
           <div className="mt-4 space-y-4">
@@ -136,7 +140,7 @@ export default function AddUniversity(props: {
               <F label="Обучение, $ в год *"><input className="input" type="number" min={0} value={Number.isFinite(p.tuitionUsd) ? p.tuitionUsd : ""} placeholder="обязательно, примерно" onChange={(e) => set({ tuitionUsd: e.target.value === "" ? NaN : Number(e.target.value) })} /></F>
               <F label="Проживание, $ в год"><input className="input" type="number" min={0} value={p.livingUsd} onChange={(e) => set({ livingUsd: Number(e.target.value) || 0 })} /></F>
               <F label="Мин. IELTS"><input className="input" type="number" step="0.5" value={p.requirements.minIelts ?? ""} placeholder="нет данных" onChange={(e) => set({ requirements: { ...p.requirements, minIelts: num(e.target.value) } })} /></F>
-              <F label="Acceptance rate, %"><input className="input" type="number" min={0} max={100} value={p.acceptanceRate == null ? "" : Math.round(p.acceptanceRate * 100)} placeholder="нет данных" onChange={(e) => set({ acceptanceRate: e.target.value === "" ? null : Number(e.target.value) / 100 })} /></F>
+              <F label="Доля принятых, %"><input className="input" type="number" min={0} max={100} value={p.acceptanceRate == null ? "" : Math.round(p.acceptanceRate * 100)} placeholder="нет данных" onChange={(e) => set({ acceptanceRate: e.target.value === "" ? null : Number(e.target.value) / 100 })} /></F>
               <F label="Типичный IELTS поступивших"><input className="input" type="number" step="0.5" value={p.typical.ielts ?? ""} placeholder="нет данных" onChange={(e) => set({ typical: { ...p.typical, ielts: num(e.target.value) } })} /></F>
               <F label="Типичный GPA (из 100)"><input className="input" type="number" value={p.typical.gpa100 ?? ""} placeholder="нет данных" onChange={(e) => set({ typical: { ...p.typical, gpa100: num(e.target.value) } })} /></F>
               <F label="Финансирование">

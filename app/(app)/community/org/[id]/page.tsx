@@ -5,6 +5,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api, Avatar, personMeta, ReportButton } from "@/components/community/ui";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import { BackLink } from "@/components/ui/PageHeader";
 import { useAuth } from "@/lib/auth";
 import { ORG_KINDS, plural, type Org, type PublicProfile } from "@/lib/community";
 
@@ -39,33 +41,33 @@ export default function OrgPage() {
   if (!ready) return null;
   if (!user) {
     return (
-      <div className="card space-y-3">
-        <p className="text-body">Войди, чтобы смотреть организации и вступать в них.</p>
-        <Link href={`/login?next=/community/org/${id}`} className="btn-primary w-fit">Войти</Link>
+      <div className="space-y-4">
+        <BackLink href="/community" label="Комьюнити" />
+        <EmptyState icon={<I.Users size={20} />} title="Войди, чтобы смотреть организации и вступать в них" action={<Link href={`/login?next=/community/org/${id}`} className="btn-primary py-2.5 text-sm">Войти</Link>} />
       </div>
     );
   }
   if (d === undefined) return <p className="text-muted">Загрузка…</p>;
   if (d === null) {
     return (
-      <div className="card space-y-2">
-        <p className="font-bold">Организация не найдена.</p>
-        <Link href="/community" className="text-sm font-bold text-primary">← Комьюнити</Link>
+      <div className="space-y-4">
+        <BackLink href="/community" label="Комьюнити" />
+        <EmptyState icon={<I.Users size={20} />} title="Организация не найдена" text="Возможно, её удалили или ссылка неверная." action={<Link href="/community" className="btn-secondary py-2.5 text-sm">К комьюнити</Link>} />
       </div>
     );
   }
   const o = d.org;
   return (
     <div className="space-y-5">
-      <Link href="/community" className="text-sm font-bold text-primary">← Комьюнити</Link>
+      <BackLink href="/community" label="Комьюнити" />
       <section className="card space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="pill bg-line-3 text-body">{ORG_KINDS.find((k) => k.id === o.kind)?.label}</span>
-          {o.verified ? <span className="pill bg-green-soft text-green"><I.Check size={12} /> проверена модератором</span> : <span className="pill bg-line-3 text-muted">не проверена</span>}
+          {o.verified ? <span className="pill gap-1 bg-green-soft text-green"><I.Check size={12} /> проверена модератором</span> : <span className="pill bg-line-3 text-muted">не проверена</span>}
         </div>
-        <h1 translate="no" className="text-[30px] font-extrabold tracking-tight">{o.name}</h1>
+        <h1 translate="no" className="text-balance text-[28px] font-extrabold leading-[1.1] tracking-tight sm:text-[40px]">{o.name}</h1>
         <p className="text-sm text-muted">{[o.city, `${o.members} ${plural(o.members)}`].filter(Boolean).join(" · ")}</p>
-        <p className="whitespace-pre-line text-body">{o.description}</p>
+        <p className="whitespace-pre-line text-body" translate="no">{o.description}</p>
         {msg && <p className="text-sm font-semibold text-red">{msg}</p>}
         <div className="flex flex-wrap items-center gap-3">
           {o.isMember ? (
@@ -87,7 +89,7 @@ export default function OrgPage() {
             <div key={m.profile.userId} className="card flex items-center gap-3">
               <Avatar name={m.profile.name} />
               <div className="min-w-0">
-                <div className="truncate font-bold">{m.profile.name}{m.role === "owner" && <span className="ml-1.5 text-xs font-semibold text-muted">создатель</span>}</div>
+                <div className="truncate font-bold"><span translate="no">{m.profile.name}</span>{m.role === "owner" && <span className="ml-1.5 text-xs font-semibold text-muted">создатель</span>}</div>
                 <div className="truncate text-xs text-muted">{personMeta(m.profile)}</div>
               </div>
             </div>

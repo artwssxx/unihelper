@@ -5,7 +5,9 @@ import ParentsCard from "@/components/family/ParentsCard";
 import GradesCard from "@/components/grades/GradesCard";
 import NumberInput from "@/components/NumberInput";
 import CertificateUpload from "@/components/quiz/CertificateUpload";
-import { gradesGpa100 } from "@/lib/grades";
+import PageHeader from "@/components/ui/PageHeader";
+import { fmtNum } from "@/lib/format";
+import { gradesGpa100, gradesSummary } from "@/lib/grades";
 import MajorPicker from "@/components/MajorPicker";
 import { useCallback, useEffect, useState } from "react";
 import NeedProfile from "@/components/NeedProfile";
@@ -34,14 +36,22 @@ export default function ProfilePage() {
   const s = scoreProfile(profile);
   const set = (patch: Partial<Profile>) => { setDraft({ ...p, ...patch }); setSaved(false); };
   const valid = profileSchema.safeParse(p).success;
+  // GPA по оценкам предметов: поле только для чтения, чтобы не путать с числом из анкеты.
+  const byGrades = gradesGpa100(store?.profile?.grades) != null ? gradesSummary(store?.profile?.grades, []) : null;
+  const save = () => {
+    update((st) => ({ profile: { ...p, grades: st.profile?.grades } }));
+    setDraft(null);
+    setSaved(true);
+  };
 
   return (
     <div className="space-y-6">
       <section className="flex flex-wrap gap-6">
         <div className="min-w-0 flex-[1_1_300px] pt-2">
-          <div className="eyebrow">ПРОФИЛЬ</div>
-          <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">{store?.contact?.fullName ?? "Мой профиль"}</h1>
-          <p className="mt-2 text-body">Изменения пересчитывают Profile Strength, подборку программ и дорожную карту.</p>
+          <PageHeader
+            title={store?.contact?.fullName ? <span translate="no">{store.contact.fullName}</span> : "Мой профиль"}
+            lead="Изменения пересчитывают силу профиля, подборку программ и дорожную карту."
+          />
           <ol className="mt-5 space-y-2.5">
             {s.tips.map((tip, i) => (
               <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
@@ -63,15 +73,25 @@ export default function ProfilePage() {
             </select>
           </Field>
           <Field label="Город"><input className="input" value={p.city} onChange={(e) => set({ city: e.target.value })} /></Field>
-          <Field label={`GPA (шкала ${p.gpaScale === 5 ? "1–5" : "0–100"})`}>
-            <NumberInput aria-label="GPA" value={p.gpa} onChange={(v) => set({ gpa: v })} />
-            {gradesGpa100(store?.profile?.grades) != null && <span className="mt-1 block text-xs font-normal text-muted">Сейчас GPA считается по оценкам предметов (ниже).</span>}
-          </Field>
-          <Field label="Шкала GPA">
-            <select className="input" value={p.gpaScale} onChange={(e) => set({ gpaScale: Number(e.target.value) as 5 | 100, gpa: null })}>
-              <option value={5}>1–5</option><option value={100}>0–100</option>
-            </select>
-          </Field>
+          {byGrades ? (
+            <Field label="GPA по оценкам предметов">
+              <div className="input flex items-baseline gap-1 bg-line-3 font-extrabold" aria-readonly>
+                {fmtNum(byGrades.average, 2)}<span className="text-sm font-semibold text-muted">{` из ${byGrades.scale}`}</span>
+              </div>
+              <span className="mt-1 block text-xs font-normal text-muted">Считается по оценкам ниже. Ввести вручную — сними галочку «Считать GPA по этим оценкам».</span>
+            </Field>
+          ) : (
+            <>
+              <Field label={`GPA (шкала ${p.gpaScale === 5 ? "1–5" : "0–100"})`}>
+                <NumberInput aria-label="GPA" value={p.gpa} onChange={(v) => set({ gpa: v })} />
+              </Field>
+              <Field label="Шкала GPA">
+                <select className="input" value={p.gpaScale} onChange={(e) => set({ gpaScale: Number(e.target.value) as 5 | 100, gpa: null })}>
+                  <option value={5}>1–5</option><option value={100}>0–100</option>
+                </select>
+              </Field>
+            </>
+          )}
           <Field label="IELTS (официальный)">
             <NumberInput aria-label="IELTS" value={p.ielts} placeholder="не сдавал" onChange={(v) => set({ ielts: v })} />
             {p.testProof?.ielts && <Proof official={p.testProof.ielts.official} date={p.testProof.ielts.date} />}
@@ -117,10 +137,21 @@ export default function ProfilePage() {
           <div className="mt-2"><CountryPicker value={p.targetCountries} onChange={(v) => set({ targetCountries: v })} /></div>
         </fieldset>
         <p className="text-xs text-muted">Эссе оценивается в разделе «Эссе». Баллы моков учитываются в силе профиля автоматически («по моку») и не заменяют официальные.</p>
-        <div className="flex flex-wrap items-center gap-3">
-          <button className="btn-primary" disabled={!draft || !valid} onClick={() => { update((st) => ({ profile: { ...p, grades: st.profile?.grades } })); setDraft(null); setSaved(true); }}>Сохранить</button>
-          {saved && <span className="text-sm font-bold text-green">Сохранено</span>}
-          {!valid && <span className="text-sm text-red">Проверьте поля</span>}
+        {/* Есть черновик — панель «Сохранить» липнет к низу экрана (над нижней панелью на телефоне): форма длинная. */}
+        <div
+          className={
+            draft
+              ? "sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 -mx-2 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface-solid px-4 py-3 shadow-lg lg:bottom-4"
+              : "flex flex-wrap items-center gap-3"
+          }
+          role={draft ? "region" : undefined}
+          aria-label={draft ? "Несохранённые изменения" : undefined}
+        >
+          {draft && <span className="mr-auto text-sm font-bold">Есть изменения</span>}
+          {draft && <button className="btn-secondary hidden py-2.5 text-sm sm:inline-flex" onClick={() => setDraft(null)}>Отменить</button>}
+          <button className="btn-primary py-2.5 text-sm" disabled={!draft || !valid} onClick={save}>Сохранить</button>
+          {saved && !draft && <span className="text-sm font-bold text-green">Сохранено</span>}
+          {!valid && <span className="basis-full text-sm text-red sm:basis-auto">Проверь поля</span>}
         </div>
       </section>
 
@@ -185,11 +216,11 @@ function AccountCard() {
         <h2 className="m-0 text-lg font-extrabold">Аккаунт</h2>
         {user ? (
           <p className="mt-1 text-sm text-body">
-            Вы вошли через {via}{user.email ? ` (${user.email})` : ""}. Профиль, моки и прогресс синхронизируются между устройствами.
+            Вход через {via}{user.email ? <> (<span translate="no">{user.email}</span>)</> : ""}. Профиль, моки и прогресс синхронизируются между устройствами.
             {" "}Тариф: <b>{isPro ? `Pro${planExpiresAt ? ` до ${new Date(planExpiresAt).toLocaleDateString("ru-RU")}` : ""}` : "Free"}</b>.
           </p>
         ) : (
-          <p className="mt-1 text-sm text-body">Войдите, чтобы не потерять профиль и историю моков и открыть их на телефоне и в Telegram.</p>
+          <p className="mt-1 text-sm text-body">Войди, чтобы не потерять профиль и историю моков и открыть их на телефоне и в Telegram.</p>
         )}
       </div>
       <div className="flex gap-2">

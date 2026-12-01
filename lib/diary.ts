@@ -2,6 +2,7 @@
 // домашние задания, пропуски — и разбор, как это влияет на поступление. Только чистые функции (с тестами).
 // Данные приходят снимком при входе ученика (пароль не хранится); обновить — войти ещё раз.
 
+import { fmtNum } from "./format";
 import type { GradeItem, Grades, SubjectKey } from "./grades";
 import { gradesSummary, to100 } from "./grades";
 import { profileMajors } from "./profileConst";
@@ -101,10 +102,21 @@ export function upcomingHomework(diary: Pick<Diary, "days">, today: string, limi
     .slice(0, limit);
 }
 
+/** Сколько заданий на ближайшие дни (с сегодняшнего, всего days дней) — одно число для главной и дневника. */
+export function homeworkAhead(diary: Pick<Diary, "days">, today: string, days = 7): number {
+  const end = shiftIso(today, days - 1);
+  return diary.days
+    .filter((d) => d.date >= today && d.date <= end)
+    .reduce((n, d) => n + d.lessons.filter((l) => l.homework || l.homeworkUrl).length, 0);
+}
+
 // ── Как это влияет на поступление ──
 
-/** text — отдельные предложения: каждое переводится словарём само по себе. */
-export interface Insight { tone: "good" | "warn" | "bad" | "info"; title: string; text: string[] }
+/**
+ * text — отдельные предложения: каждое переводится словарём само по себе.
+ * subject — название предмета отдельно от заголовка: оно не переводится, а заголовок остаётся целой фразой с числами.
+ */
+export interface Insight { tone: "good" | "warn" | "bad" | "info"; title: string; subject?: string; text: string[] }
 
 const RANK: Record<FitLabel, number> = { not_eligible: 0, ambitious: 1, realistic: 2, high: 3 };
 const fitCount = (p: Profile, programs: Program[]) => {
@@ -132,8 +144,9 @@ export function diaryInsights(profile: Profile, programs: Program[], diary?: Pic
   const lab = gpaLabel(g100);
   out.push({
     tone: lab.tone === "great" || lab.tone === "good" ? "good" : lab.tone === "ok" ? "info" : "bad",
-    title: `GPA ${s.average} из ${s.scale} — ${lab.label}`,
-    text: [`${lab.hint[0].toUpperCase()}${lab.hint.slice(1)}.`, `Это ≈ ${Math.round(g100)} из 100.`, ...(known.length ? [`На уровне типичных поступивших или выше — в ${atOrAbove} из ${known.length} программ твоего подбора.`] : [])],
+    title: `GPA ${fmtNum(s.average, 2)} из ${s.scale} — ${lab.label}`,
+    // Что значит оценка («проходит в большинство программ…») уже написано рядом с GPA — здесь только цифры.
+    text: [`Это ≈ ${Math.round(g100)} по 100-балльной шкале.`, ...(known.length ? [`На уровне типичных поступивших или выше — в ${atOrAbove} из ${known.length} программ твоего подбора.`] : [])],
   });
 
   // 2. Что улучшит: слабейший профильный (или общий) предмет +0.5.
@@ -148,7 +161,8 @@ export function diaryInsights(profile: Profile, programs: Program[], diary?: Pic
     const rose = after.filter((i) => { const was = now.find((x) => x.program.id === i.program.id); return was && RANK[i.fit.admission.label] > RANK[was.fit.admission.label]; }).length;
     out.push({
       tone: "good",
-      title: `Что даст рост: ${weakest.subject} ${weakest.grade} → ${up}`,
+      title: `Что даст рост оценки с ${fmtNum(weakest.grade, 2)} до ${fmtNum(up, 2)}`,
+      subject: weakest.subject,
       text: [
         delta > 0 ? `Сила профиля +${delta} (с ${base} до ${base + delta} из 100).` : "Сила профиля почти не изменится.",
         ...(rose ? [`Вузов, где оценка поступления станет выше: ${rose}.`] : []),
@@ -167,7 +181,7 @@ export function diaryInsights(profile: Profile, programs: Program[], diary?: Pic
     const after = fitCount(worse, programs);
     const fell = after.filter((i) => { const was = now.find((x) => x.program.id === i.program.id); return was && RANK[i.fit.admission.label] < RANK[was.fit.admission.label]; }).length;
     if (delta > 0 || fell)
-      out.push({ tone: "warn", title: `Что ухудшит: ${strongest.subject} ${strongest.grade} → ${down}`, text: [`Сила профиля −${delta}.`, ...(fell ? [`Вузов, которые опустятся по оценке поступления: ${fell}.`] : []), "Держи этот предмет на уровне."] });
+      out.push({ tone: "warn", title: `Что будет, если оценка упадёт с ${fmtNum(strongest.grade, 2)} до ${fmtNum(down, 2)}`, subject: strongest.subject, text: [`Сила профиля −${delta}.`, ...(fell ? [`Вузов, которые опустятся по оценке поступления: ${fell}.`] : []), "Держи этот предмет на уровне."] });
   }
 
   // 4. Контрольные хуже текущих оценок (EMIS: текущий и промежуточный контроль).
@@ -175,7 +189,7 @@ export function diaryInsights(profile: Profile, programs: Program[], diary?: Pic
     .map((x) => ({ x, cur: x.parts.find((p) => /joriy|текущ/i.test(p.name))?.avg, mid: x.parts.find((p) => /oraliq|промежут/i.test(p.name))?.avg }))
     .filter((v) => v.cur != null && v.mid != null && (v.cur as number) - (v.mid as number) >= 1);
   if (gap.length)
-    out.push({ tone: "warn", title: "Контрольные ниже текущих оценок", text: [`${gap.map((v) => `${v.x.subject}: текущие ${v.cur}, контрольная ${v.mid}`).join("; ")}.`, "Итоговый контроль весит больше — готовься к нему отдельно."] });
+    out.push({ tone: "warn", title: "Контрольные ниже текущих оценок", text: [`${gap.map((v) => `${v.x.subject}: текущие ${fmtNum(v.cur)}, контрольная ${fmtNum(v.mid)}`).join("; ")}.`, "Итоговый контроль весит больше — готовься к нему отдельно."] });
 
   // 5. Пропуски.
   const abs = diary?.absences;

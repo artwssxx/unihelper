@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Close } from "@/components/icons";
+import { Check, Close, Plus } from "@/components/icons";
+import { fmtNum } from "@/lib/format";
 import GradesImport, { type ImportResult } from "@/components/grades/GradesImport";
 import NumberInput from "@/components/NumberInput";
 import { update } from "@/lib/clientStore";
-import { gradesSummary, gradeText, NON_ACADEMIC, SUBJECT_RU, subjectKey, to100, type GradeItem, type Grades, type GradeScale } from "@/lib/grades";
+import { gradesSummary, NON_ACADEMIC, SUBJECT_RU, subjectKey, to100, type GradeItem, type Grades, type GradeScale } from "@/lib/grades";
 import { majorsLabel } from "@/lib/majorsLabel";
 import { profileMajors } from "@/lib/profileConst";
 import { useProfile } from "@/lib/useProfile";
@@ -74,28 +75,28 @@ export default function GradesCard() {
       {s && g && !draft && (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
-            <Stat label="Средний балл" value={gradeText(s.average, s.scale)} hint={`${s.count} предметов, без физкультуры и музыки`} />
+            <Stat label="Средний балл" value={`${fmtNum(s.average, 2)} из ${s.scale}`} hint={`Предметов: ${s.count}, без физкультуры и музыки`} hintIsUi />
             <Stat label={`Профильные: ${majorsLabel(profile)}`} value={s.core.average100 == null ? "нет оценок" : `${Math.round(s.core.average100)} из 100`} hint={s.core.items.length ? s.core.items.map((i) => i.subject).join(", ") : "добавь профильные предметы"} tone={s.weakCore.length ? "warn" : s.core.average100 != null && s.core.average100 >= 90 ? "good" : undefined} />
             <Stat label="Спецпредметы" value={s.special.length ? String(s.special.length) : "не отмечены"} hint={s.special.length ? s.special.map((i) => i.subject).join(", ") : "отметь углублённые предметы в «Изменить»"} />
           </div>
           {s.weakCore.length > 0 && (
             <p className="rounded-2xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">
-              Профильный предмет ниже 3.5 из 5: <span translate="no">{s.weakCore.map((i) => i.subject).join(", ")}</span>. Пока он такой, «Высокое соответствие» вузам не ставим — подтяни его в этом полугодии.
+              Профильный предмет ниже 3,5 из 5: <span translate="no">{s.weakCore.map((i) => i.subject).join(", ")}</span>. Пока он такой, «Высокое соответствие» вузам не ставим — подтяни его в этом полугодии.
             </p>
           )}
           <div className="flex flex-wrap gap-2" translate="no">
             {g.items.map((i) => (
               <span key={i.subject} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${s.core.keys.includes(i.key) ? "bg-primary-soft text-primary-ink" : "bg-line-3 text-ink-2"} ${NON_ACADEMIC.has(i.key) ? "opacity-60" : ""}`}>
-                {i.subject} <b>{i.grade}</b>{i.special ? " · спец" : ""}
+                {i.subject} <b>{fmtNum(i.grade, 2)}</b>{i.special ? " · спец" : ""}
               </span>
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
             <label className="flex items-center gap-2 font-semibold">
               <input type="checkbox" className="h-5 w-5" checked={g.useForGpa !== false} onChange={(e) => toggleGpa(e.target.checked)} />
-              <span>{`Считать GPA по этим оценкам (сейчас ≈ ${Math.round(s.average100)} из 100)`}</span>
+              <span>{`Считать GPA по этим оценкам (сейчас ≈ ${Math.round(s.average100)} по 100-балльной шкале)`}</span>
             </label>
-            <button className="text-sm font-semibold text-muted underline" onClick={remove}>Удалить оценки</button>
+            <button className="inline-flex min-h-9 items-center text-sm font-semibold text-muted underline" onClick={remove}>Удалить оценки</button>
           </div>
         </>
       )}
@@ -116,12 +117,13 @@ export default function GradesCard() {
   );
 }
 
-function Stat({ label, value, hint, tone }: { label: string; value: string; hint: string; tone?: "good" | "warn" }) {
+/** hintIsUi — подсказка из интерфейса (переводится); иначе это названия предметов из дневника. */
+function Stat({ label, value, hint, hintIsUi, tone }: { label: string; value: string; hint: string; hintIsUi?: boolean; tone?: "good" | "warn" }) {
   return (
     <div className={`rounded-2xl p-4 ${tone === "warn" ? "bg-orange-soft" : tone === "good" ? "bg-green-soft" : "bg-line-3"}`}>
       <div className="text-xs font-bold uppercase tracking-wide text-muted">{label}</div>
       <div className="mt-1 text-2xl font-extrabold">{value}</div>
-      <div className="mt-1 truncate text-xs text-muted" translate="no" title={hint}>{hint}</div>
+      <div className="mt-1 truncate text-xs text-muted" translate={hintIsUi ? undefined : "no"} title={hint}>{hint}</div>
     </div>
   );
 }
@@ -156,7 +158,7 @@ function Editor({ draft, setDraft, onSave, onCancel, gradeHint }: { draft: Draft
           );
         })}
       </ul>
-      <button type="button" className="btn-secondary" onClick={() => setDraft({ ...draft, items: [...draft.items, { subject: "", key: "other", grade: null }] })}>+ Предмет</button>
+      <button type="button" className="btn-secondary" onClick={() => setDraft({ ...draft, items: [...draft.items, { subject: "", key: "other", grade: null }] })}><Plus size={16} /> Предмет</button>
       {gradeHint}
       {bad && <p className="text-sm font-semibold text-red">Оценка должна быть от 1 до {draft.scale}.</p>}
       <div className="flex flex-wrap gap-2">

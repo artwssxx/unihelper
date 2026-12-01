@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import ChildForm from "@/components/family/ChildForm";
 import * as I from "@/components/icons";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHeader from "@/components/ui/PageHeader";
 import { apiFetch } from "@/lib/auth";
+import { fmtOf } from "@/lib/format";
 import { update, useStore } from "@/lib/clientStore";
 import type { ChildSummary } from "@/lib/family";
 import type { Profile } from "@/lib/types";
@@ -53,13 +56,10 @@ export default function ParentPage() {
 
   return (
     <div className="space-y-6">
-      <section>
-        <div className="eyebrow">ДЛЯ РОДИТЕЛЕЙ</div>
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]" data-i18n-phrase>Прогресс <span className="serif-accent text-primary">вашего ребёнка</span></h1>
-        <p className="mt-2 max-w-[720px] text-body">
-          Сила профиля, моки, план поступления, уроки и подобранные вузы — в одном месте. Ребёнок сам решает, кого подключить: он даёт код или принимает приглашение и может отключить родителя в любой момент. Переписку и тексты эссе родитель не видит.
-        </p>
-      </section>
+      <PageHeader
+        title={<span data-i18n-phrase>Прогресс вашего <span className="serif-accent text-primary">ребёнка</span></span>}
+        lead={<span className="line-clamp-3 sm:line-clamp-none">Сила профиля, моки, план поступления, уроки и подобранные вузы — в одном месте. Ребёнок сам решает, кого подключить: он даёт код или принимает приглашение и может отключить родителя в любой момент. Переписку и тексты эссе родитель не видит.</span>}
+      />
 
       {msg && <p className={`rounded-2xl px-5 py-3 text-sm font-semibold ${msg.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{msg.text}</p>}
       {invite && <InviteBox url={invite} />}
@@ -69,7 +69,7 @@ export default function ParentPage() {
           <button className="card text-left transition-colors hover:border-primary" onClick={() => setMode("code")}>
             <I.Users size={24} className="text-primary" />
             <div className="mt-2 text-lg font-extrabold">У ребёнка уже есть аккаунт</div>
-            <p className="mt-1 text-sm text-body">Попросите его открыть «Профиль» → «Родители» и продиктовать код из 6 символов.</p>
+            <p className="mt-1 text-sm text-body">Попросите его открыть «Профиль», блок «Родители», и продиктовать код из 6 символов.</p>
           </button>
           <button className="card text-left transition-colors hover:border-primary" onClick={() => setMode("new")}>
             <I.User size={24} className="text-primary" />
@@ -81,7 +81,7 @@ export default function ParentPage() {
         <section className="card space-y-4">
           <div className="flex items-center justify-between gap-3">
             <h2 className="m-0 text-xl font-extrabold">{mode === "code" ? "Добавить по коду ребёнка" : "Регистрация ребёнка"}</h2>
-            <button className="text-sm font-bold text-muted" onClick={() => setMode(null)}>Отмена</button>
+            <button className="inline-flex min-h-9 items-center text-sm font-bold text-muted" onClick={() => setMode(null)}>Отмена</button>
           </div>
           {mode === "code" ? (
             <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); add({ mode: "code", code }); }}>
@@ -97,7 +97,12 @@ export default function ParentPage() {
       {items === null ? (
         <div className="h-48 animate-pulse rounded-[24px] bg-line-3" role="status" aria-label="Загружаем" />
       ) : items.length === 0 ? (
-        <p className="card text-center text-body">Детей пока нет — добавьте ребёнка одним из способов выше.</p>
+        <EmptyState
+          icon={<I.Users size={20} />}
+          title="Детей пока нет"
+          text="Добавьте ребёнка по коду из его профиля или зарегистрируйте его сами."
+          action={mode === null ? <button className="btn-primary py-2.5 text-sm" onClick={() => setMode("code")}>Добавить по коду</button> : undefined}
+        />
       ) : (
         <div className="space-y-5">
           {items.map((c) => <ChildCard key={c.linkId} c={c} onRemove={() => remove(c)} />)}
@@ -132,7 +137,7 @@ function ChildCard({ c, onRemove }: { c: ChildSummary; onRemove: () => void }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className={`pill ${c.status === "active" ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{c.status === "active" ? "подключён" : "ждём ребёнка"}</span>
           {c.lastActive && <span className="pill bg-line-3 text-muted">был(а) {fmt(c.lastActive)}</span>}
-          <button className="text-xs font-bold text-muted hover:text-red" onClick={onRemove}>убрать</button>
+          <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={onRemove}>убрать</button>
         </div>
       </header>
 
@@ -151,16 +156,17 @@ function ChildCard({ c, onRemove }: { c: ChildSummary; onRemove: () => void }) {
             </div>
           )}
         </Stat>
-        <Stat title="Дорожная карта" value={c.roadmap ? `${c.roadmap.done} / ${c.roadmap.total}` : "—"} sub={c.roadmap ? (c.roadmap.overdue ? `просрочено: ${c.roadmap.overdue}` : "без просрочек") : ""}>
+        <Stat title="Дорожная карта" value={c.roadmap ? fmtOf(c.roadmap.done, c.roadmap.total) : "—"} sub={c.roadmap ? (c.roadmap.overdue ? `просрочено: ${c.roadmap.overdue}` : "без просрочек") : ""}>
           {c.roadmap && <div className="mt-2 h-2 overflow-hidden rounded-full bg-line-3"><div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} /></div>}
         </Stat>
-        <Stat title="Оценки в школе" value={c.grades ? c.grades.average : "—"} sub={c.grades ? `${c.grades.core100 != null ? `профильные ${c.grades.core100} из 100` : "профильных нет"}${c.grades.weak.length ? ` · подтянуть: ${c.grades.weak.join(", ")}` : ""}` : "ребёнок ещё не загрузил оценки"} />
+        {/* Средний приходит строкой «4.49 из 5» — показываем с запятой, как все числа в интерфейсе. */}
+        <Stat title="Оценки в школе" value={c.grades ? c.grades.average.replace(".", ",") : "—"} sub={c.grades ? `${c.grades.core100 != null ? `профильные ${c.grades.core100} из 100` : "профильных нет"}${c.grades.weak.length ? ` · подтянуть: ${c.grades.weak.join(", ")}` : ""}` : "ребёнок ещё не загрузил оценки"} />
         <Stat title="Активность" value={c.coins ? `уровень ${c.coins.level}` : "—"} sub={c.coins ? `${c.coins.title} · серия ${c.coins.streak} · уроков: ${c.lessons}` : `уроков: ${c.lessons}`} />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section>
-          <h3 className="mb-2 text-xs font-extrabold tracking-[0.14em] text-muted">БЛИЖАЙШИЕ ШАГИ</h3>
+          <h3 className="mb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-muted">Ближайшие шаги</h3>
           {c.roadmap?.next.length ? (
             <ul className="space-y-1.5 text-sm">
               {c.roadmap.next.map((s, i) => <li key={i} className="flex justify-between gap-3 rounded-xl border border-line px-3 py-2"><span>{s.title}</span><span className="flex-none text-muted">{month(s.due)}</span></li>)}
@@ -168,7 +174,7 @@ function ChildCard({ c, onRemove }: { c: ChildSummary; onRemove: () => void }) {
           ) : <p className="text-sm text-muted">Нет данных.</p>}
         </section>
         <section>
-          <h3 className="mb-2 text-xs font-extrabold tracking-[0.14em] text-muted">МОКИ</h3>
+          <h3 className="mb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-muted">Моки</h3>
           {c.mocks.length ? (
             <ul className="space-y-1.5 text-sm">
               {c.mocks.map((m, i) => <li key={i} className="flex justify-between gap-3 rounded-xl border border-line px-3 py-2"><span>{m.label}{m.hard ? " · хард" : ""}</span><span className="flex-none font-bold">{m.result} <span className="font-normal text-muted">· {fmt(m.at)}</span></span></li>)}
@@ -179,7 +185,7 @@ function ChildCard({ c, onRemove }: { c: ChildSummary; onRemove: () => void }) {
       </div>
 
       <section>
-        <h3 className="mb-2 text-xs font-extrabold tracking-[0.14em] text-muted">{c.programsMine ? "ВУЗЫ В СПИСКЕ" : "ПОДХОДЯЩИЕ ВУЗЫ"}</h3>
+        <h3 className="mb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-muted">{c.programsMine ? "Вузы в списке" : "Подходящие вузы"}</h3>
         {c.programs.length ? (
           <div className="grid gap-2 sm:grid-cols-2">
             {c.programs.map((p, i) => (
@@ -202,7 +208,7 @@ function ChildCard({ c, onRemove }: { c: ChildSummary; onRemove: () => void }) {
 function Stat({ title, value, sub, children }: { title: string; value: string; sub?: string; children?: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-line p-4">
-      <div className="text-xs font-extrabold tracking-[0.14em] text-muted">{title.toUpperCase()}</div>
+      <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-muted">{title}</div>
       <div className="mt-1 text-3xl font-extrabold">{value}</div>
       {sub && <div className="text-xs text-muted">{sub}</div>}
       {children}

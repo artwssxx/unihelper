@@ -7,9 +7,10 @@ import FoxMark from "@/components/brand/FoxMark";
 import FoxMascot from "@/components/brand/FoxMascot";
 import type { FoxMood } from "@/components/brand/foxParts";
 import RichText from "@/components/advisor/RichText";
-import { Globe, Pen, Send, Spark, Target } from "@/components/icons";
+import { Globe, Pen, Plus, Send, Spark, Target } from "@/components/icons";
 import NeedProfile from "@/components/NeedProfile";
 import { countryName } from "@/lib/countries";
+import { fmtNum } from "@/lib/format";
 import { majorsLabel } from "@/lib/majorsLabel";
 import { useProfile } from "@/lib/useProfile";
 import { apiFetch } from "@/lib/auth";
@@ -18,7 +19,7 @@ import { CoinUnlockButton } from "@/components/ProLock";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const STARTERS = [
-  { q: "Хватит ли мне IELTS 6.5?", hint: "сравню с требованиями твоих вузов", Icon: Target, tone: "bg-primary-soft text-primary-ink" },
+  { q: "Хватит ли мне IELTS 6,5?", hint: "сравню с требованиями твоих вузов", Icon: Target, tone: "bg-primary-soft text-primary-ink" },
   { q: "С чего начать подготовку к Stipendium Hungaricum?", hint: "шаги и документы по порядку", Icon: Globe, tone: "bg-orange-soft text-orange-ink-2" },
   { q: "Что мне подтянуть в первую очередь?", hint: "по силе профиля и оценкам", Icon: Spark, tone: "bg-green-soft text-green" },
 ];
@@ -126,7 +127,7 @@ export default function Assistant() {
 
   const context = [
     profile.grade <= 11 ? `${profile.grade} класс` : `${profile.grade - 11} курс`,
-    profile.ielts != null ? `IELTS ${profile.ielts}` : null,
+    profile.ielts != null ? `IELTS ${fmtNum(profile.ielts)}` : null,
     profile.sat != null ? `SAT ${profile.sat}` : null,
     majorsLabel(profile),
     profile.targetCountries.slice(0, 3).map(countryName).join(", ") + (profile.targetCountries.length > 3 ? ` +${profile.targetCountries.length - 3}` : ""),
@@ -139,16 +140,15 @@ export default function Assistant() {
 
   return (
     <div className="mx-auto flex min-h-[72vh] max-w-[880px] flex-col gap-4">
-      <section className="advisor-hero relative overflow-hidden rounded-[26px] p-5 text-white sm:p-7">
+      <section className="advisor-hero relative overflow-hidden rounded-[24px] p-5 text-white sm:p-7">
         <div className="flex items-center gap-3 sm:gap-6">
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-extrabold uppercase tracking-[0.14em] text-navy-text">AI Advisor</div>
-            <h1 className="mt-2 text-[24px] font-extrabold leading-tight sm:text-[34px]">Привет! Я Юни — помогу с поступлением</h1>
-            <p className="mt-2 max-w-[520px] text-sm leading-relaxed text-navy-text">
+            <h1 className="text-balance text-[28px] font-extrabold leading-[1.1] tracking-tight sm:text-[40px]">Привет! Я Юни — помогу с поступлением</h1>
+            <p className="mt-2.5 line-clamp-3 max-w-[520px] text-sm leading-relaxed text-navy-text sm:line-clamp-none">
               Отвечаю с учётом твоего профиля и подборки. Не выдумываю дедлайны и суммы — если данных нет, отправлю на официальный сайт. Эссе за тебя не пишу, но помогу сделать его сильнее.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5" aria-label="Что я учитываю">
-              {context.map((c) => <span key={c} className="rounded-full bg-navy-2 px-2.5 py-1 text-xs font-semibold text-white">{c}</span>)}
+              {context.map((c) => <span key={c} className="rounded-full bg-navy-2 px-2.5 py-1 text-xs font-semibold text-white" translate="no">{c}</span>)}
             </div>
           </div>
           <div className="relative flex flex-none flex-col items-center self-end sm:self-center">
@@ -211,12 +211,14 @@ export default function Assistant() {
           <textarea
             id="ask" ref={box} rows={1} maxLength={4000}
             className="max-h-36 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] outline-none placeholder:text-muted"
-            placeholder="Спроси Юни про вузы, гранты, эссе…" value={input}
+            placeholder="Спроси Юни…" value={input}
             onChange={(e) => { setInput(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(144, e.target.scrollHeight)}px`; }}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(input); } }}
           />
           {messages.length > 0 && !busy && (
-            <button type="button" className="btn-secondary hidden h-11 flex-none px-3 text-sm sm:inline-flex" onClick={() => { setMessages([]); setNotice(null); setMood("wave"); setTimeout(() => setMood("idle"), 3400); }}>Новый чат</button>
+            <button type="button" className="btn-secondary h-11 w-11 flex-none p-0 text-sm sm:w-auto sm:px-3" aria-label="Новый чат" title="Новый чат" onClick={() => { setMessages([]); setNotice(null); setMood("wave"); setTimeout(() => setMood("idle"), 3400); }}>
+              <Plus size={18} /><span className="hidden sm:inline">Новый чат</span>
+            </button>
           )}
           <button className="btn-primary h-11 w-11 flex-none rounded-full p-0" disabled={busy || !input.trim()} aria-label="Отправить"><Send size={18} /></button>
         </div>
