@@ -29,7 +29,8 @@ export default function LandingV4() {
   const reduce = useReducedMotion();
   const chooseLang = (l: Lang) => setLang(l);
 
-  // Появление блоков при прокрутке.
+  // Появление блоков при прокрутке. Перезапускается при смене языка: блоки, созданные заново, тоже должны появиться
+  // (иначе они остаются прозрачными — так пропадал FAQ на английском).
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -40,12 +41,12 @@ export default function LandingV4() {
       }),
       { threshold: 0.12 },
     );
-    document.querySelectorAll(`.${s.reveal}`).forEach((el, i) => {
+    document.querySelectorAll(`.${s.reveal}:not(.${s.in})`).forEach((el, i) => {
       (el as HTMLElement).style.transitionDelay = `${(i % 4) * 80}ms`;
       io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [lang]);
 
   return (
     <div className={s.root}>
@@ -511,7 +512,7 @@ function Pricing({ t }: { t: T }) {
       </div>
       <div className={s.price}>
         {t.pricing.plans.map((p, i) => (
-          <div key={p.name} className={cx(s.pc, i === 1 ? s.inv : s.glass, s.reveal)}>
+          <div key={i} className={cx(s.pc, i === 1 ? s.inv : s.glass, s.reveal)}>
             {i === 1 && <span className={s.sticker} style={{ right: 18, top: 18, transform: "rotate(6deg)" }}>{t.pricing.popular}</span>}
             <div style={{ fontWeight: 800 }}>{p.name}</div>
             <div className={s.amt}>{p.amt}{p.per && <span>{p.per}</span>}</div>
@@ -530,7 +531,7 @@ function Faq({ t }: { t: T }) {
       <h2 className={cx(s.h2, s.reveal)} style={{ textAlign: "center", marginBottom: 36 }}>{t.faq.title}</h2>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {t.faq.items.map((f, i) => (
-          <details key={f.q} className={cx(s.faq, s.glass, s.reveal)} open={i === 0}>
+          <details key={i} className={cx(s.faq, s.glass, s.reveal)} open={i === 0}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
           </details>
