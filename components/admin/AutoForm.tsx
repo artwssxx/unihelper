@@ -41,27 +41,29 @@ const ENUMS: Record<string, { v: string; l: string }[]> = {
 
 /** Поля, которые могут быть null: число или строка. */
 const NULLABLE_NUM = new Set(["qsRank", "acceptanceRate", "gpa100", "ielts", "sat", "minIelts", "minGpa100"]);
-const NULLABLE_STR = new Set(["url", "verifiedAt", "videoId"]);
+const NULLABLE_STR = new Set(["url", "verifiedAt", "videoId", "photo", "telegram", "linkedin", "instagram", "email"]);
 const NULLABLE_BOOL = new Set(["needBlindIntl"]);
-const LONG = new Set(["description", "note", "deadlineNote", "excerpt", "body"]);
+const LONG = new Set(["description", "note", "deadlineNote", "excerpt", "body", "bio"]);
 
-export default function AutoForm({ value, onChange, lockId }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean }) {
-  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} />;
+/** labels — подписи полей для этого типа контента поверх общих (одно имя поля в разных типах значит разное). */
+export default function AutoForm({ value, onChange, lockId, labels }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string> }) {
+  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} labels={labels} />;
 }
 
-function Fields({ obj, path, onChange, lockId }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean }) {
+function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string> }) {
   const set = (k: string, v: V) => onChange({ ...obj, [k]: v });
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {Object.entries(obj).map(([k, v]) => {
         const full = path ? `${path}.${k}` : k;
-        const label = LABELS[k] ?? k;
+        const label = labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
+        if (k === "photo") return <PhotoField key={k} label={label} v={v as string | null} set={(x) => set(k, x)} />;
         if (k === "majors") return <Majors key={k} v={v} set={(x) => set(k, x)} />;
         if (v !== null && typeof v === "object" && !Array.isArray(v)) {
           return (
             <fieldset key={k} className="rounded-2xl border border-line p-4 sm:col-span-2">
               <legend className="px-1 text-sm font-extrabold">{label}</legend>
-              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} />
+              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} labels={labels} />
             </fieldset>
           );
         }
@@ -144,6 +146,39 @@ function Fields({ obj, path, onChange, lockId }: { obj: Obj; path: string; onCha
           </label>
         );
       })}
+    </div>
+  );
+}
+
+/** Фото: ссылка или загрузка файла в хранилище сайта (JPG, PNG, WebP до 5 МБ). */
+function PhotoField({ label, v, set }: { label: string; v: string | null; set: (x: string | null) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  async function upload(f: File) {
+    setBusy(true);
+    setErr("");
+    const fd = new FormData();
+    fd.append("file", f);
+    const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).catch(() => null);
+    const j = r?.ok ? ((await r.json()) as { url?: string }) : null;
+    if (j?.url) set(j.url);
+    else setErr("Не получилось загрузить: нужен JPG, PNG или WebP до 5 МБ.");
+    setBusy(false);
+  }
+  return (
+    <div className="space-y-2 sm:col-span-2">
+      <div className="text-sm font-semibold">{label}</div>
+      <div className="flex flex-wrap items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element -- превью в админке */}
+        {v ? <img src={v} alt="" className="h-20 w-16 rounded-xl object-cover" /> : <div className="flex h-20 w-16 items-center justify-center rounded-xl bg-line-3 text-xs text-muted">нет</div>}
+        <label className="btn-secondary cursor-pointer py-2.5 text-sm">
+          {busy ? "Загружаем…" : "Загрузить фото"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+        </label>
+        {v && <button type="button" className="text-sm font-bold text-red" onClick={() => set(null)}>Убрать</button>}
+      </div>
+      <input className="input font-normal" value={v ?? ""} placeholder="или ссылка на картинку" onChange={(e) => set(e.target.value || null)} />
+      {err && <p className="text-xs font-semibold text-red">{err}</p>}
     </div>
   );
 }

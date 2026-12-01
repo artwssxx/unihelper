@@ -109,5 +109,21 @@ export const postSchema = z.object({
   published: z.boolean(),
 });
 
-export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema } as const;
+/** Участник команды для страницы /team. Роль и текст о себе — по-русски; uz/en — по желанию (пусто — показываем русский). */
+const handle = z.string().max(120).nullable();
+export const teamMemberSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]{2,60}$/),
+  name: z.string().min(2).max(80),
+  role: z.string().min(2).max(80),
+  bio: z.string().min(10).max(1200),
+  photo: z.string().url().max(500).nullable(),
+  highlights: z.array(z.string().min(1).max(80)).max(6),
+  links: z.object({ telegram: handle, linkedin: handle, instagram: handle, email: handle }),
+  uz: z.object({ role: z.string().max(80), bio: z.string().max(1200) }),
+  en: z.object({ role: z.string().max(80), bio: z.string().max(1200) }),
+  order: z.number().int().min(0).max(99),
+  published: z.boolean(),
+});
+
+export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema, team: teamMemberSchema } as const;
 export type ContentKind = keyof typeof CONTENT_KINDS;

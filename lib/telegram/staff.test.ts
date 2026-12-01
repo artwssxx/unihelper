@@ -151,3 +151,20 @@ describe("команда", () => {
     expect(flat("admin")).toEqual(expect.arrayContaining(["st:new", "st:events", "st:stats", "st:pays", "st:reports", "st:team"]));
   });
 });
+
+describe("отметка присутствия по QR", () => {
+  const t = "0b6f0c2e-1a2b-4c3d-8e9f-0123456789ab";
+  it("ссылка и разбор кода билета", async () => {
+    const { checkinLink, checkinTicket } = await import("./staff");
+    const link = checkinLink("@unihelper_bot", t);
+    expect(link).toBe(`https://t.me/unihelper_bot?start=ci_${t}`);
+    expect(checkinTicket(new URL(link).searchParams.get("start"))).toBe(t);
+    expect(checkinTicket(`ci_${t.toUpperCase()}`)).toBe(t);
+  });
+  it("не путает с привязкой аккаунта и мусором", async () => {
+    const { checkinTicket } = await import("./staff");
+    expect(checkinTicket("l123abc")).toBeNull();
+    expect(checkinTicket("ci_123")).toBeNull();
+    expect(checkinTicket(null)).toBeNull();
+  });
+});

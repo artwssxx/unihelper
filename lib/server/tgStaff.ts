@@ -5,10 +5,11 @@ import type { EventItem } from "@/lib/content/events";
 import { SITE_URL } from "@/lib/site";
 import { escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  applyText, advance, buildEvent, clearField, editKeyboard, eventToDraft, fmtWhen, parseWho, previewKeyboard, previewText, prompt, staffMenu, tagsKeyboard,
+  applyText, advance, buildEvent, checkinTicket, clearField, editKeyboard, eventToDraft, fmtWhen, parseWho, previewKeyboard, previewText, prompt, staffMenu, tagsKeyboard,
   withLinks, type EventDraft, type StaffRole,
 } from "@/lib/telegram/staff";
 import { deleteItem, getContent, saveItem } from "./contentStore";
+import { checkIn } from "./eventTickets";
 import { applyReport, reportPreview, reviewPayment, type ReportTarget } from "./moderation";
 import { supabaseAdmin } from "./supabase";
 import { send, tg, tgFileBytes, tgUpload } from "./tgBot";
@@ -266,6 +267,28 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
   const m = u.message;
   if (!m?.from || m.chat.type !== "private") return false;
   const cmd = parseCommand(m.text);
+  // QR билета ученика: /start ci_<билет> — отметка присутствия (только команда бота).
+  const ticket = cmd?.cmd === "start" ? checkinTicket(cmd.arg) : null;
+  if (ticket) {
+    const role = await staffRole(db, m.from);
+    if (!role) {
+      await send(m.chat.id, "Это билет на ивент UniHelper. Отметить присутствие может только организатор из команды бота.");
+      return true;
+    }
+    const own = role === "admin" ? null : await ownEventIds(db, m.from.id);
+    const r = await checkIn(ticket, `tg:${m.from.id}`, own);
+    await send(
+      m.chat.id,
+      r.ok
+        ? r.already ? `Уже отмечено: «${escapeHtml(r.event)}».` : `<b>Присутствие отмечено.</b> «${escapeHtml(r.event)}» — участие появится в портфолио ученика.`
+        : r.reason === "not_found" ? "Билет не найден. Попроси ученика открыть билет на сайте ещё раз (раздел «Ивенты»)."
+        : r.reason === "cancelled" ? "Запись по этому билету отменена."
+        : r.reason === "not_yours" ? "Это билет на чужой ивент: отмечать можно только на своих."
+        : "Не получилось отметить. Попробуй ещё раз через минуту.",
+    );
+    await log(db, m.from, role, "event_checkin", ticket);
+    return true;
+  }
   const STAFF_CMDS = ["staff", "admin", "event", "events", "cancel", "draft", "stats", "pays", "reports", "team", "mod", "unmod"];
   if (cmd && !STAFF_CMDS.includes(cmd.cmd)) return false;
   const role = await staffRole(db, m.from);

@@ -305,3 +305,18 @@ export function parseWho(arg: string): { telegramId: number } | { username: stri
   const u = s.replace(/^@/, "").toLowerCase();
   return /^[a-z][a-z0-9_]{4,31}$/.test(u) ? { username: u } : null;
 }
+
+// ── Отметка присутствия на ивенте: QR билета ученика открывает бота с /start ci_<билет> ──
+
+const TICKET = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Ссылка для QR билета: камера телефона открывает бота, организатор отмечает присутствие. */
+export function checkinLink(botUsername: string, ticket: string): string {
+  return `https://t.me/${botUsername.replace(/^@/, "")}?start=ci_${ticket}`;
+}
+
+/** «ci_<uuid>» → билет; всё остальное — null (обычный /start, привязка аккаунта). */
+export function checkinTicket(arg: string | null | undefined): string | null {
+  const m = arg?.trim().match(/^ci_(.+)$/);
+  return m && TICKET.test(m[1]) ? m[1].toLowerCase() : null;
+}

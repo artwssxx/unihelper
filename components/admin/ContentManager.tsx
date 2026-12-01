@@ -19,6 +19,7 @@ export default function ContentManager(props: {
   subtitle: string;
   columns: { label: string; render: (d: Record<string, unknown>) => React.ReactNode }[];
   template: () => Record<string, unknown>;
+  labels?: Record<string, string>;
 }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [storage, setStorage] = useState<string>("");
@@ -174,7 +175,7 @@ export default function ContentManager(props: {
             {msg && !msg.ok && <p className="mt-4 rounded-xl bg-red-soft px-4 py-3 text-sm font-semibold text-red">{msg.text}</p>}
             <div className="mt-5">
               {mode === "form" ? (
-                <AutoForm value={edit.value} lockId={!edit.isNew} onChange={(v) => setEdit({ ...edit, value: v })} />
+                <AutoForm value={edit.value} lockId={!edit.isNew} labels={props.labels} onChange={(v) => setEdit({ ...edit, value: v })} />
               ) : (
                 <textarea className="input min-h-[60vh] font-mono text-[13px]" spellCheck={false} value={json} onChange={(e) => setJson(e.target.value)} aria-label="JSON" />
               )}

@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, lessons] = await Promise.all([publishedPosts(), getContent("lessons") as Promise<Lesson[]>]);
-  const fixed = ["", "/blog", "/courses", "/quiz", "/demo", "/pricing"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const }));
+  const fixed = ["", "/blog", "/courses", "/quiz", "/demo", "/pricing", "/team", "/privacy"].map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const }));
   return [
     ...fixed,
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.id}`, lastModified: p.publishedAt, changeFrequency: "monthly" as const })),
