@@ -34,6 +34,7 @@ export async function POST(req: Request) {
   const res = NextResponse.json({ ok: true });
   if (parsed.data.action === "activate-test") {
     if (!testProAllowed()) return NextResponse.json({ error: "test_disabled" }, { status: 403 });
+    if (!user) return NextResponse.json({ error: "login_required" }, { status: 401 });
     const exp = Date.now() + 30 * 86400_000;
     res.cookies.set(PLAN_COOKIE, signPlan("pro", exp), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", expires: new Date(exp) });
     if (user) await savePlanForUser(user.id, "pro", exp, "test");

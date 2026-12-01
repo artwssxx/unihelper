@@ -101,7 +101,7 @@ function activities(p: Profile): AxisResult {
   const note =
     p.bestAchievementLevel === "none"
       ? "пока нет активностей и проектов"
-      : `${p.activitiesCount} активн., высший уровень: ${levelWord(p.bestAchievementLevel)}`;
+      : `Активностей: ${p.activitiesCount}, высший уровень: ${levelWord(p.bestAchievementLevel)}`;
   const pts = Math.min(100, SP.activityBase[p.bestAchievementLevel] + Math.min(SP.perActivityMax, p.activitiesCount * SP.perActivity));
   return { axis: "activities", level: lvl as StrengthLevel, points: pts, note };
 }

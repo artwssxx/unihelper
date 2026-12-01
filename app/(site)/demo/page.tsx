@@ -1,6 +1,7 @@
 import Link from "next/link";
 import * as I from "@/components/icons";
 import StartDemoButton from "@/components/landing/StartDemoButton";
+import PartnerForm from "@/components/site/PartnerForm";
 import Wordmark from "@/components/brand/Wordmark";
 
 export const metadata = {
@@ -48,7 +49,7 @@ export default function DemoPage() {
             Консультант по поступлению на грант — за 120 000 сум в месяц вместо $2–5 тыс. агентству.
           </h1>
           <p className="relative mt-5 max-w-[640px] text-[18px] leading-relaxed text-navy-text">
-            Школьники 9–11 классов Узбекистана получают честную оценку шансов, план до подачи, моки SAT и IELTS и ИИ-консультанта. Платит чаще родитель.
+            Школьники 9–11 классов Узбекистана получают честную оценку профиля и соответствия программам, план до подачи, моки SAT и IELTS и ИИ-консультанта. Платит чаще родитель.
           </p>
           <div className="relative mt-8 flex flex-wrap gap-3">
             <StartDemoButton />
@@ -135,7 +136,7 @@ export default function DemoPage() {
           <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-body">
             <li>Telegram-канал и TikTok/Reels: истории «как я поступил на грант», разборы профилей.</li>
             <li>Бесплатная оценка профиля как вирусный крючок — картинка с результатом для сторис.</li>
-            <li>Партнёрства с IELTS/SAT-центрами, вебинары в частных школах и лицеях → пилот B2B.</li>
+            <li>Партнёрства с IELTS/SAT-центрами, вебинары в частных школах и лицеях, затем пилот B2B.</li>
             <li>Рефералка: привёл друга — неделя Pro обоим. Запуск перед сезоном дедлайнов.</li>
           </ul>
         </div>
@@ -144,19 +145,30 @@ export default function DemoPage() {
           <p className="mt-2 text-sm text-muted">Целевые значения из плана, а не текущие результаты.</p>
           <table className="mt-3 w-full text-[15px]">
             <tbody>
-              {[["Регистрация → завершённый онбординг", "≥ 60%"], ["Добавили хотя бы 1 вуз", "≥ 50%"], ["Вернулись через 7 дней", "≥ 30%"], ["Free → платный", "≥ 3–5%"], ["Школы на пилоте", "3"]].map(([k, v]) => (
-                <tr key={k} className="border-t border-line-3"><td className="py-2.5 text-body">{k}</td><td className="py-2.5 text-right font-extrabold">{v}</td></tr>
+              {[["Дошли от регистрации до конца анкеты", "≥ 60%"], ["Добавили хотя бы 1 вуз", "≥ 50%"], ["Вернулись через 7 дней", "≥ 30%"], ["Перешли с Free на платный тариф", "≥ 3–5%"], ["Школы на пилоте", "3"]].map(([k, v]) => (
+                <tr key={k} className="border-t border-line-3"><td className="py-2.5 text-body">{k}</td><td className="whitespace-nowrap py-2.5 text-right font-extrabold">{v}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
       </section>
 
+      <section id="partners" className="mx-auto max-w-[1240px] scroll-mt-6 px-6 pb-16">
+        <div className="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <div className="eyebrow">ПАРТНЁРАМ</div>
+            <h2 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">Школам, вузам и организаторам</h2>
+            <p className="mt-3 text-body">Кабинет консультанта и классные пробники для школ, размещение ивентов для организаторов, честная карточка программы для вузов. Расскажите, что вам нужно, — ответим в течение двух рабочих дней.</p>
+          </div>
+          <PartnerForm />
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1240px] px-6 pb-20">
-        <div className="rounded-[32px] bg-primary px-8 py-12 text-center text-white">
+        <div className="grad-card rounded-[24px] px-8 py-12 text-center">
           <h2 className="text-[30px] font-extrabold tracking-[-0.03em] md:text-[40px]">Посмотрите продукт изнутри</h2>
           <div className="mt-6 flex justify-center"><StartDemoButton light /></div>
-          <p className="mx-auto mt-4 max-w-[620px] text-sm text-[#E6EDFD]">
+          <p className="mx-auto mt-4 max-w-[620px] text-sm text-white/90">
             Честно о демо: ученик вымышленный, данные о вузах ориентировочные и проходят проверку экспертом, ивенты — примеры. Моки, оценки и ИИ работают по-настоящему.
           </p>
         </div>

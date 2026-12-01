@@ -69,7 +69,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-[22px] shadow-none lg:block">
+      <aside className="member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-[22px] shadow-none lg:block">
         <Brand />
         {nav}
         <PlanCard />
@@ -95,17 +95,16 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <main className={`min-w-0 flex-1 px-4 pb-28 pt-4 sm:px-8 sm:pt-6 lg:pb-12 ${store?.demo?.active && store.demo.tour ? "xl:pr-[400px]" : ""}`}>
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
+            {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}
+            <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg" /></Link>
             <button
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
+              className="member-only flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
               aria-label="Открыть меню"
               onClick={() => setOpen(true)}
             >
               <I.Menu />
             </button>
-            <div className="min-w-0">
-              <div className="text-[13px] text-muted">UniHelper</div>
-              <div className="truncate text-[17px] font-extrabold">{current?.label ?? "UniHelper"}</div>
-            </div>
+            <div className="member-only min-w-0 truncate text-[17px] font-extrabold">{current?.label ?? "UniHelper"}</div>
           </div>
           {/* На телефоне — только монеты и аватар; язык, тема и уведомления — в меню */}
           <div className="flex flex-none items-center gap-2 sm:gap-2.5">
@@ -113,7 +112,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="hidden items-center gap-2.5 sm:flex">
               <LangSwitch />
               <ThemeToggle />
-              <Link href="/roadmap" aria-label="Уведомления и ближайшие шаги" className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface">
+              <Link href="/roadmap" aria-label="Уведомления и ближайшие шаги" className="member-only flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface">
                 <I.Bell />
               </Link>
             </div>
@@ -123,7 +122,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               href="/profile"
               aria-label="Профиль"
-              className="flex h-11 w-11 items-center justify-center rounded-full font-extrabold text-white"
+              className="member-only flex h-11 w-11 items-center justify-center rounded-full font-extrabold text-white"
               style={{ background: "var(--grad)" }}
             >
               {initials(user?.name ?? store?.contact?.fullName ?? user?.email ?? undefined)}

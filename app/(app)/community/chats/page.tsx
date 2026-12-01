@@ -83,7 +83,7 @@ function Chats() {
                       </span>
                       <span className="flex items-center justify-between gap-2">
                         <span className="truncate text-sm text-muted">{c.lastMessage ?? "Нет сообщений"}</span>
-                        {c.unread > 0 && <span className="min-w-5 flex-none rounded-full bg-orange px-1.5 text-center text-xs font-extrabold leading-5 text-white">{c.unread}</span>}
+                        {c.unread > 0 && <span className="min-w-5 flex-none rounded-full bg-orange-strong px-1.5 text-center text-xs font-extrabold leading-5 text-white">{c.unread}</span>}
                       </span>
                     </span>
                   </button>

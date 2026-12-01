@@ -51,7 +51,7 @@ export default function CommunityPage() {
         </div>
         <Link href="/community/chats" className="btn-secondary relative">
           <I.Chat size={18} /> Чаты
-          {unread > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-6 rounded-full bg-orange px-1.5 text-center text-xs font-extrabold leading-6 text-white">{unread}</span>}
+          {unread > 0 && <span className="absolute -right-1.5 -top-1.5 min-w-6 rounded-full bg-orange-strong px-1.5 text-center text-xs font-extrabold leading-6 text-white">{unread}</span>}
         </Link>
       </section>
 

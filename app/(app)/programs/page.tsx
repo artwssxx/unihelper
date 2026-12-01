@@ -19,6 +19,7 @@ import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES, totalCost } from
 import { matchPrograms, type MatchItem } from "@/lib/scoring/match";
 import type { FitLabel, Major, Profile, Program } from "@/lib/types";
 import { useContent } from "@/lib/useContent";
+import { uniKey } from "@/lib/uniName";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
@@ -66,10 +67,11 @@ export default function ProgramsPage() {
   const pooled = useMemo(() => {
     const saved = (store?.customUnis ?? []).filter((p) => p.pooled);
     const fresh = new Map(pool.programs.map((p) => [p.id, p]));
-    const own = new Set(custom.map((p) => p.university.toLowerCase()));
-    // Свежая карточка из базы важнее сохранённой копии; вуз, который ученик добавил сам, не дублируем.
-    return [...new Map([...saved, ...fresh.values()].map((p) => [p.id, fresh.get(p.id) ?? p])).values()].filter((p) => !own.has(p.university.toLowerCase()));
-  }, [store?.customUnis, pool.programs, custom]);
+    // Вуз, который ученик добавил сам или который уже есть в каталоге, не дублируем («Akfa» = «Akfa University»).
+    const own = new Set([...custom, ...programs].map((p) => uniKey(p.university)));
+    // Свежая карточка из базы важнее сохранённой копии.
+    return [...new Map([...saved, ...fresh.values()].map((p) => [p.id, fresh.get(p.id) ?? p])).values()].filter((p) => !own.has(uniKey(p.university)));
+  }, [store?.customUnis, pool.programs, custom, programs]);
   // Фильтр направления: по умолчанию — все направления ученика, иначе одно выбранное.
   const effProfile = useMemo<Profile | null>(() => (profile ? (major ? { ...profile, major, majors: [major] } : profile) : null), [profile, major]);
   const all = useMemo(() => {
@@ -147,7 +149,8 @@ export default function ProgramsPage() {
         ? totalCost(a.program) - totalCost(b.program)
         : sort === "funding"
           ? FUND_ORDER[a.fit.funding.label] - FUND_ORDER[b.fit.funding.label] || ADM_ORDER[a.fit.admission.label] - ADM_ORDER[b.fit.admission.label]
-          : ADM_ORDER[a.fit.admission.label] - ADM_ORDER[b.fit.admission.label] || FUND_ORDER[a.fit.funding.label] - FUND_ORDER[b.fit.funding.label],
+          : // Запасные варианты — страховка: в общем порядке они после программ в целевых странах.
+            Number(a.fit.isBackup) - Number(b.fit.isBackup) || ADM_ORDER[a.fit.admission.label] - ADM_ORDER[b.fit.admission.label] || FUND_ORDER[a.fit.funding.label] - FUND_ORDER[b.fit.funding.label],
     );
 
   const hasBackup = all.some((i) => i.fit.isBackup);

@@ -18,6 +18,9 @@ import { useProfile } from "@/lib/useProfile";
 
 const fmtDay = (iso: string, opts: Intl.DateTimeFormatOptions) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("ru-RU", opts); };
 
+/** Средняя по виду контроля: одна цифра после запятой, без хвостов вроде 4.8999999999999995. */
+const grade1 = (x: number | null | undefined) => (typeof x === "number" ? String(Math.round(x * 10) / 10) : "—");
+
 export default function DiaryPage() {
   const { profile, store } = useProfile();
   const { programs } = useContent();
@@ -278,15 +281,15 @@ function Subjects({ subjects, scale, source }: { subjects: DiarySubject[]; scale
               <span className="min-w-0">
                 <b className="text-[15px]" translate="no">{x.subject}</b>
                 {x.special && <span className="pill ml-2 bg-primary-soft text-primary-ink">спецпредмет</span>}
-                {x.parts.length > 0 && <span className="block text-xs text-muted" translate="no">{x.parts.map((p) => `${p.name}: ${p.avg ?? "—"}`).join(" · ")}</span>}
+                {x.parts.length > 0 && <span className="block text-xs text-muted" translate="no">{x.parts.map((p) => `${p.name}: ${grade1(p.avg)}`).join(" · ")}</span>}
               </span>
-              <span className={`flex-none text-xl font-extrabold ${color(x.grade)}`}>{x.grade ?? "—"}</span>
+              <span className={`flex-none text-xl font-extrabold ${color(x.grade)}`}>{grade1(x.grade)}</span>
             </button>
             {open === x.subject && (
               <div className="space-y-2 pb-3">
                 {x.parts.map((p) => (
                   <div key={p.name}>
-                    <div className="text-xs font-bold uppercase tracking-wide text-muted" translate="no">{p.name} · среднее {p.avg ?? "—"}</div>
+                    <div className="text-xs font-bold uppercase tracking-wide text-muted" translate="no">{p.name} · среднее {grade1(p.avg)}</div>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {p.marks.map((m, i) => (
                         <span key={i} title={fmtDay(m.date, { day: "numeric", month: "long" })} className="rounded-lg border border-line px-2 py-1 text-center text-sm font-bold">

@@ -86,6 +86,9 @@ export default function ReviewPage() {
             </li>
           ))}
         </ul>
+        {data.counts.essays > 0 && data.sections.find((x) => x.section === "essays")?.score == null && (
+          <p className="text-sm text-body">Эссе есть, но ещё не проверено — <Link className="font-bold text-primary" href="/essays">проверь эссе</Link>, и раздел «Эссе» получит оценку.</p>
+        )}
         {(data.counts.items === 0 || data.counts.essays === 0 || data.counts.mine === 0) && (
           <p className="text-sm text-body">
             Разбор точнее, когда заполнено всё:{" "}

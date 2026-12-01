@@ -16,11 +16,14 @@ export async function GET() {
   const db = supabaseAdmin();
   let leads: { id: string; program_id: string; full_name: string; phone: string; status: string; created_at: string }[] | null = null;
   let mockAttempts: number | null = null;
+  let partners: { id: string; kind: string; org: string; name: string; contact: string; message: string; created_at: string }[] | null = null;
   if (db) {
     const l = await db.from("leads").select("id,program_id,full_name,phone,status,created_at").order("created_at", { ascending: false }).limit(50);
     leads = l.data ?? [];
     const m = await db.from("mock_attempts").select("id", { count: "exact", head: true });
     mockAttempts = m.count ?? 0;
+    const pr = await db.from("partner_requests").select("id,kind,org,name,contact,message,created_at").order("created_at", { ascending: false }).limit(50);
+    partners = pr.data ?? [];
   }
   return NextResponse.json({
     storage: storageMode(),
@@ -36,6 +39,7 @@ export async function GET() {
     pendingSuggestions: db ? (await db.from("uni_suggestions").select("id", { count: "exact", head: true }).eq("status", "pending")).count ?? 0 : null,
     bank,
     leads,
+    partners,
     mockAttempts,
   });
 }

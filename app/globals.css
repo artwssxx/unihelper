@@ -24,6 +24,8 @@
   --acc: #ee7f4f;
   --acc-tint: #fdebe2;
   --acc-text: #b0461a;
+  --acc-strong: #c4532a;
+  --pri-deep: #2446b5;
   --acc-soft: #f6b496;
   --glow1: rgba(47, 98, 232, 0.2);
   --glow2: rgba(238, 127, 79, 0.18);
@@ -63,6 +65,7 @@
   --acc: #f2966c;
   --acc-tint: rgba(242, 150, 108, 0.14);
   --acc-text: #f6b596;
+  --acc-strong: #c4532a;
   --acc-soft: #f2966c;
   --glow1: rgba(90, 128, 255, 0.22);
   --glow2: rgba(242, 150, 108, 0.13);
@@ -102,6 +105,9 @@
   --color-orange-ink: var(--acc-text);
   --color-orange-ink-2: var(--acc-text);
   --color-orange-soft: var(--acc-tint);
+  --color-orange-strong: var(--acc-strong);
+  /* Синий для текста на белой кнопке поверх градиента — одинаковый в обеих темах. */
+  --color-pri-deep: var(--pri-deep);
   --color-peach: var(--acc-soft);
   --color-inv: var(--inv);
   --color-navy-2: var(--inv-surface);
@@ -260,6 +266,10 @@ html[data-demo] [data-guest="auth"] {
 }
 /* Только для вошедших и демо (нижняя панель кабинета): гостю она ведёт лишь на экран входа. */
 html:not([data-auth]):not([data-demo]) .member-only {
+  display: none;
+}
+html[data-auth] .guest-only,
+html[data-demo] .guest-only {
   display: none;
 }
 

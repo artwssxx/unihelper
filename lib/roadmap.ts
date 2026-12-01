@@ -129,5 +129,6 @@ export function effectiveStatus(item: RoadmapItem, stored: "todo" | "doing" | "d
 }
 
 export function monthLabel(iso: string): string {
-  return new Date(iso).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+  const s = new Date(iso).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }

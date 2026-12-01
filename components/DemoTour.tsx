@@ -46,7 +46,7 @@ export default function DemoTour({ demo }: { demo: NonNullable<Stored["demo"]> }
       <div className="mt-4 flex items-center gap-2">
         <button className="rounded-xl border border-navy-line px-3.5 py-2 text-sm font-bold disabled:opacity-40" disabled={demo.step === 0} onClick={() => go(demo.step - 1)}>Назад</button>
         {!here ? (
-          <button className="flex-1 rounded-xl bg-white px-3.5 py-2 text-sm font-extrabold text-[#2446B5]" onClick={() => go(demo.step)}>Открыть этот экран</button>
+          <button className="flex-1 rounded-xl bg-white px-3.5 py-2 text-sm font-extrabold text-pri-deep" onClick={() => go(demo.step)}>Открыть этот экран</button>
         ) : demo.step < TOUR.length - 1 ? (
           <button className="flex-1 rounded-xl bg-primary px-3.5 py-2 text-sm font-extrabold text-white" onClick={() => go(demo.step + 1)}>Далее →</button>
         ) : (

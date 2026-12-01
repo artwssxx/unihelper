@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
 import { Achievements, LevelCard, ProgressRewards, Quests } from "@/components/coins/GameBlocks";
 import { apiFetch, useAuth } from "@/lib/auth";
@@ -23,6 +23,11 @@ export default function CoinsPage() {
   const store = useStore();
   const { enabled, state, buy, claim } = useCoins();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => {
+    if (!msg) return;
+    const t = setTimeout(() => setMsg(null), 4500);
+    return () => clearTimeout(t);
+  }, [msg]);
   const [busy, setBusy] = useState<string | null>(null);
   const [opened, setOpened] = useState<Set<string>>(new Set());
 
@@ -51,7 +56,7 @@ export default function CoinsPage() {
     setBusy(item.id);
     const r = await buy(item.id);
     setBusy(null);
-    setMsg(r.ok ? { ok: true, text: r.pro ? `${item.title} включён. Обновите страницу, если Pro не появился сразу.` : `Открыто: ${item.title}.` } : { ok: false, text: r.message ?? "Не получилось." });
+    setMsg(r.ok ? { ok: true, text: r.pro ? `${item.title} включён. Обнови страницу, если Pro не появился сразу.` : `Открыто: ${item.title}.` } : { ok: false, text: r.message ?? "Не получилось." });
     if (r.pro) setTimeout(() => location.reload(), 1200);
   }
 
@@ -85,7 +90,10 @@ export default function CoinsPage() {
         </div>
       </section>
 
-      {msg && <p className={`rounded-2xl px-5 py-3 text-sm font-semibold ${msg.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{msg.text}</p>}
+      {/* Результат действия — всплывашкой над нижней панелью: кнопки на телефоне далеко от верха страницы. */}
+      {msg && (
+        <p role="status" className={`coin-pop fixed inset-x-4 bottom-24 z-40 rounded-2xl px-5 py-3 text-sm font-semibold shadow-lg lg:bottom-6 lg:left-auto lg:right-6 lg:w-[380px] ${msg.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{msg.text}</p>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-2">
         <LevelCard s={state} />
@@ -122,7 +130,7 @@ export default function CoinsPage() {
                   <div className="font-extrabold">{t.title}</div>
                   <div className="text-xs text-muted">{t.hint}</div>
                 </div>
-                <span className="flex flex-none items-center gap-1 font-extrabold text-orange"><I.Coin size={16} />+{t.reward}</span>
+                <span className="flex flex-none items-center gap-1 font-extrabold text-orange-ink"><I.Coin size={16} />+{t.reward}</span>
                 {t.status === "claimed" ? (
                   <span className="pill bg-green-soft text-green"><I.Check size={12} /> получено</span>
                 ) : t.status === "ready" ? (
@@ -160,7 +168,7 @@ export default function CoinsPage() {
               <div key={it.id} className="card flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="font-extrabold">{it.title}</div>
-                  <span className="flex flex-none items-center gap-1 font-extrabold text-orange"><I.Coin size={16} />{it.price}</span>
+                  <span className="flex flex-none items-center gap-1 font-extrabold text-orange-ink"><I.Coin size={16} />{it.price}</span>
                 </div>
                 <p className="text-sm text-body">{it.hint}</p>
                 <div className="mt-auto flex items-center justify-between gap-2 pt-1">
@@ -231,7 +239,7 @@ function Feedback({ reward, onDone }: { reward: number; onDone: (n: number) => v
     <div className="card space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div className="font-extrabold">Отзыв о UniHelper</div>
-        <span className="flex items-center gap-1 font-extrabold text-orange"><I.Coin size={16} />+{reward}</span>
+        <span className="flex items-center gap-1 font-extrabold text-orange-ink"><I.Coin size={16} />+{reward}</span>
       </div>
       <div className="flex gap-1" role="radiogroup" aria-label="Оценка">
         {[1, 2, 3, 4, 5].map((n) => (

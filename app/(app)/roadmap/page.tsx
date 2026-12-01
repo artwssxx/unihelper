@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import * as I from "@/components/icons";
 import { refreshCoins } from "@/lib/useCoins";
 import { useMemo, useState } from "react";
 import NeedProfile from "@/components/NeedProfile";
@@ -9,13 +10,13 @@ import { TRACKS, buildRoadmap, effectiveStatus, monthLabel, type RoadmapItem, ty
 import { useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
 
-const STATUS: Record<StepStatus, { label: string; cls: string }> = {
-  todo: { label: "не начат", cls: "bg-bg text-muted" },
-  doing: { label: "в работе", cls: "bg-primary-soft text-primary-ink" },
-  done: { label: "готово", cls: "bg-green-soft text-green" },
-  overdue: { label: "просрочено", cls: "bg-orange-soft text-orange-ink-2" },
+
+// Галочка — «готово»; кнопка рядом переключает «в работе».
+const setStatus = (i: RoadmapItem, next: "todo" | "doing" | "done") => {
+  update((s) => ({ roadmap: { ...(s.roadmap ?? {}), [i.id]: next } }));
+  // Шаг выполнен — монеты начислит сервер, когда состояние уйдёт в аккаунт (~2 с).
+  if (next === "done") setTimeout(() => refreshCoins(), 3500);
 };
-const NEXT: Record<StepStatus, "todo" | "doing" | "done"> = { todo: "doing", doing: "done", done: "todo", overdue: "doing" };
 
 export default function RoadmapPage() {
   const { profile, store } = useProfile();
@@ -36,12 +37,7 @@ export default function RoadmapPage() {
 
   const months = [...new Set(items.map((i) => i.due))];
   const status = (i: RoadmapItem) => effectiveStatus(i, store?.roadmap?.[i.id]);
-  const toggle = (i: RoadmapItem) => {
-    const next = NEXT[status(i)];
-    update((s) => ({ roadmap: { ...(s.roadmap ?? {}), [i.id]: next } }));
-    // Шаг выполнен — монеты начислит сервер, когда состояние уйдёт в аккаунт (~2 с).
-    if (next === "done") setTimeout(() => refreshCoins(), 3500);
-  };
+  const toggle = setStatus;
   const doneCount = items.filter((i) => status(i) === "done").length;
 
   function addStep() {
@@ -57,7 +53,7 @@ export default function RoadmapPage() {
           <div className="eyebrow">ДОРОЖНАЯ КАРТА</div>
           <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight sm:text-[42px]">План до поступления</h1>
           <p className="mt-2 max-w-[640px] text-body">
-            Строится из твоего класса, целей и Profile Strength по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяйте на официальных сайтах.
+            Строится из твоего класса, целей и силы профиля по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяй на официальных сайтах.
           </p>
         </div>
         <div className="card py-4">
@@ -67,23 +63,27 @@ export default function RoadmapPage() {
       </section>
 
       {/* Десктоп: шкала по месяцам с 4 дорожками */}
-      <section className="hidden overflow-x-auto rounded-[22px] border border-line bg-surface md:block" aria-label="Дорожная карта по месяцам">
+      <div className="relative hidden md:block">
+      <section className="overflow-x-auto rounded-[24px] border border-line bg-surface" aria-label="Дорожная карта по месяцам">
         <div className="grid min-w-max" style={{ gridTemplateColumns: `140px repeat(${months.length}, 220px)` }}>
           <div className="sticky left-0 z-10 border-b border-r border-line bg-surface" />
           {months.map((m) => (
-            <div key={m} className="border-b border-line px-4 py-3 text-sm font-extrabold capitalize">{monthLabel(m)}</div>
+            <div key={m} className="border-b border-line px-4 py-3 text-sm font-extrabold">{monthLabel(m)}</div>
           ))}
           {TRACKS.map((t) => (
             <Lane key={t.id} label={t.label} months={months} items={items.filter((i) => i.track === t.id)} status={status} toggle={toggle} />
           ))}
         </div>
       </section>
+      {/* Подсказка, что таблицу можно листать вбок */}
+      {months.length > 4 && <div className="pointer-events-none absolute inset-y-px right-px w-16 rounded-r-[24px] bg-gradient-to-l from-surface-solid to-transparent" aria-hidden />}
+      </div>
 
       {/* Мобильный: список по месяцам */}
       <section className="space-y-4 md:hidden">
         {months.map((m) => (
           <div key={m} className="card p-5">
-            <h2 className="text-base font-extrabold capitalize">{monthLabel(m)}</h2>
+            <h2 className="text-lg font-extrabold">{monthLabel(m)}</h2>
             <div className="mt-3 space-y-2.5">
               {items.filter((i) => i.due === m).map((i) => (
                 <StepCard key={i.id} i={i} st={status(i)} toggle={toggle} showTrack />
@@ -106,13 +106,13 @@ export default function RoadmapPage() {
           <input id="st-month" className="input" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
           <button className="btn-primary" onClick={addStep} disabled={!title.trim() || !month}>Добавить</button>
         </div>
-        <p className="mt-3 text-xs text-muted">Напоминания о просроченных шагах и шагах на ближайшие 7 дней будут приходить в Telegram, когда подключим бота.</p>
+        <p className="mt-3 text-xs text-muted">Напоминания о просроченных шагах и шагах на ближайшие 7 дней приходят в Telegram — <Link href="/profile" className="font-bold text-primary">подключи бота в профиле</Link>.</p>
       </section>
     </div>
   );
 }
 
-function Lane(props: { label: string; months: string[]; items: RoadmapItem[]; status: (i: RoadmapItem) => StepStatus; toggle: (i: RoadmapItem) => void }) {
+function Lane(props: { label: string; months: string[]; items: RoadmapItem[]; status: (i: RoadmapItem) => StepStatus; toggle: typeof setStatus }) {
   return (
     <>
       <div className="sticky left-0 z-10 border-b border-r border-line bg-surface px-4 py-4 text-sm font-extrabold text-ink-2">{props.label}</div>
@@ -127,20 +127,32 @@ function Lane(props: { label: string; months: string[]; items: RoadmapItem[]; st
   );
 }
 
-function StepCard({ i, st, toggle, showTrack }: { i: RoadmapItem; st: StepStatus; toggle: (i: RoadmapItem) => void; showTrack?: boolean }) {
+function StepCard({ i, st, toggle, showTrack }: { i: RoadmapItem; st: StepStatus; toggle: typeof setStatus; showTrack?: boolean }) {
+  const done = st === "done";
   return (
-    <div className={`rounded-2xl border p-3 ${st === "done" ? "border-line bg-bg" : st === "overdue" ? "border-orange/40 bg-surface" : "border-line bg-surface"}`}>
-      <p className={`text-sm font-bold leading-snug ${st === "done" ? "text-muted line-through" : ""}`}>{i.title}</p>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <button onClick={() => toggle(i)} className={`pill min-h-8 px-3 ${STATUS[st].cls}`} aria-label={`Статус: ${STATUS[st].label}. Нажмите, чтобы изменить`}>
-          {STATUS[st].label}
-        </button>
-        {i.estimated && <span className="pill bg-bg text-muted">ориентировочно</span>}
-        {i.source === "manual" && <span className="pill bg-bg text-muted">мой шаг</span>}
-        {showTrack && <span className="pill bg-bg text-muted">{TRACKS.find((t) => t.id === i.track)?.label}</span>}
+    <div className={`rounded-2xl border p-3 ${done ? "border-line bg-line-3" : st === "overdue" ? "border-orange/40 bg-surface" : "border-line bg-surface"}`}>
+      <label className="flex cursor-pointer items-start gap-2.5">
+        <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-[var(--pri)]" checked={done} onChange={() => toggle(i, done ? "todo" : "done")} aria-label={`Готово: ${i.title}`} />
+        <span className={`text-sm font-bold leading-snug ${done ? "text-muted line-through" : ""}`}>{i.title}</span>
+      </label>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5 pl-[30px]">
+        {!done && (
+          <button
+            type="button"
+            onClick={() => toggle(i, st === "doing" ? "todo" : "doing")}
+            className={`pill min-h-8 border px-3 ${st === "doing" ? "border-primary-mid bg-primary-soft text-primary-ink" : st === "overdue" ? "border-orange/40 bg-orange-soft text-orange-ink-2" : "border-line bg-surface text-ink-2"}`}
+            aria-pressed={st === "doing"}
+          >
+            {st === "doing" ? "в работе" : st === "overdue" ? "просрочено · начать" : "начать"}
+          </button>
+        )}
+        {done && <span className="pill bg-green-soft text-green">готово</span>}
+        {i.estimated && <span className="pill bg-line-3 text-muted">ориентировочно</span>}
+        {i.source === "manual" && <span className="pill bg-line-3 text-muted">мой шаг</span>}
+        {showTrack && <span className="pill bg-line-3 text-muted">{TRACKS.find((t) => t.id === i.track)?.label}</span>}
       </div>
       {i.link && (
-        <Link href={i.link} className="mt-2 inline-block text-xs font-extrabold text-primary">Перейти →</Link>
+        <Link href={i.link} className="ml-[30px] mt-1 inline-flex min-h-9 items-center gap-1 text-xs font-extrabold text-primary">Перейти <I.ChevronRight size={14} /></Link>
       )}
     </div>
   );

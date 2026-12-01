@@ -94,8 +94,8 @@ function demoDiary(now: Date) {
   const subjects = DEMO_SUBJ.map(([subject, key, grade, special], i) => ({
     subject, key, grade, ...(special ? { special: true } : {}),
     parts: [
-      { name: "Ответ на уроке", avg: Math.min(5, grade + 0.1), marks: [0, 1, 2, 3].map((j) => ({ date: iso(new Date(now.getTime() - (j * 9 + i + 3) * 86400000)), value: j === 2 && grade < 4.5 ? 4 : 5 })) },
-      { name: "Контрольная работа", avg: Math.max(3, grade - 0.3), marks: [{ date: iso(new Date(now.getTime() - (20 + i) * 86400000)), value: grade >= 4.6 ? 5 : 4 }] },
+      { name: "Ответ на уроке", avg: Math.round(Math.min(5, grade + 0.1) * 10) / 10, marks: [0, 1, 2, 3].map((j) => ({ date: iso(new Date(now.getTime() - (j * 9 + i + 3) * 86400000)), value: j === 2 && grade < 4.5 ? 4 : 5 })) },
+      { name: "Контрольная работа", avg: Math.round(Math.max(3, grade - 0.3) * 10) / 10, marks: [{ date: iso(new Date(now.getTime() - (20 + i) * 86400000)), value: grade >= 4.6 ? 5 : 4 }] },
     ],
   }));
   return {

@@ -129,14 +129,36 @@ export default function ProfilePage() {
       <TelegramCard />
       <ParentsCard />
 
-      <section className="card flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="m-0 text-lg font-extrabold">Данные на этом устройстве</h2>
-          <p className="mt-1 text-sm text-body">Пока нет входа, профиль, история моков и прогресс хранятся в этом браузере.</p>
-        </div>
-        <button className="btn-secondary text-red" onClick={() => { if (confirm("Удалить все данные Unihelper с этого устройства?")) { reset(); location.href = "/"; } }}>Удалить данные</button>
-      </section>
+      <LocalDataCard />
     </div>
+  );
+}
+
+/** Копия данных в браузере: у вошедшего — только копия (аккаунт остаётся), у гостя — единственное место хранения. */
+function LocalDataCard() {
+  const { user } = useAuth();
+  return (
+    <section className="card flex flex-wrap items-center justify-between gap-3">
+      <div className="min-w-0 flex-[1_1_280px]">
+        <h2 className="m-0 text-lg font-extrabold">Данные на этом устройстве</h2>
+        <p className="mt-1 text-sm text-body">
+          {user
+            ? "В браузере хранится копия для быстрой работы. Если очистить её, аккаунт и весь прогресс останутся — подтянутся при следующем входе."
+            : "Пока нет входа, профиль, история моков и прогресс хранятся только в этом браузере."}
+        </p>
+      </div>
+      <button
+        className="btn-secondary text-red"
+        onClick={() => {
+          if (confirm(user ? "Очистить копию данных на этом устройстве? Аккаунт и прогресс сохранятся." : "Удалить все данные UniHelper с этого устройства?")) {
+            reset();
+            location.href = "/";
+          }
+        }}
+      >
+        {user ? "Очистить копию" : "Удалить данные"}
+      </button>
+    </section>
   );
 }
 

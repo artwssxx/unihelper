@@ -57,7 +57,7 @@ export default function DeckPage({ params }: { params: Promise<{ id: string }> }
           deck={deck}
           card={plan.card}
           isNew={plan.isNew}
-          mode={modeFor(mode, deck, plan.card, now)}
+          mode={plan.isNew && mode === "mix" ? "flip" : modeFor(mode, deck, plan.card, now)}
           onRate={(r) => {
             const at = new Date();
             update((s) => {
@@ -159,8 +159,9 @@ function StudyCard({ deck, card, isNew, mode, onRate }: { deck: Deck; card: Flas
           {masked && masked !== card.example && <p className="text-sm italic text-body" translate="no">{masked}</p>}
           {hint && <p className="text-sm text-muted" translate="no">{hint}</p>}
           <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (!verdict && typed.trim()) setVerdict(checkTyped(card.front, typed)); }}>
-            <input className="input max-w-xs" autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Слово" disabled={Boolean(verdict)} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Слово" />
+            <input className="input w-full sm:max-w-xs" autoFocus autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Слово" disabled={Boolean(verdict)} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Слово" />
             {!verdict && <button className="btn-primary" disabled={!typed.trim()}>Проверить</button>}
+            {!verdict && <button type="button" className="btn-secondary" onClick={() => setVerdict("wrong")}>Не знаю</button>}
           </form>
           {verdict && (
             <Verdict ok={verdict !== "wrong"} text={verdict === "right" ? "Верно" : verdict === "close" ? "Почти: одна опечатка" : "Неверно"} answer={card.front} />

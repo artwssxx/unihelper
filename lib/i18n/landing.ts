@@ -120,7 +120,7 @@ const ru: LandingDict = {
   cta: {
     titlePre: "Куда ты ", titleAccent: "хочешь", titlePost: " поступить?",
     countries: [{ id: "KR", label: "Корея" }, { id: "HU", label: "Венгрия" }, { id: "US", label: "США" }, { id: "DE", label: "Германия" }, { id: "TR", label: "Турция" }, { id: "UZ", label: "Узбекистан" }],
-    go: "Узнать за 3 минуты →", goFor: "Подобрать программы: {c} →", note: "Бесплатно. Регистрация нужна, только чтобы сохранить план.",
+    go: "Узнать за 3 минуты →", goFor: "Подобрать программы: {c} →", note: "Бесплатно. Вход через Telegram, Google или почту — минута, потом анкета на 3 минуты.",
   },
   footer: { tagline: "Помощник по поступлению за рубеж и в частные вузы Узбекистана.", product: "Продукт", partners: "Партнёрам", schools: "Школам", unis: "Вузам", organizers: "Организаторам", demo: "Демо", investors: "Для инвесторов" },
 };
@@ -199,7 +199,7 @@ const uz: LandingDict = {
   cta: {
     titlePre: "Qayerga o‘qishga ", titleAccent: "kirmoqchisan", titlePost: "?",
     countries: [{ id: "KR", label: "Koreya" }, { id: "HU", label: "Vengriya" }, { id: "US", label: "AQSh" }, { id: "DE", label: "Germaniya" }, { id: "TR", label: "Turkiya" }, { id: "UZ", label: "O‘zbekiston" }],
-    go: "3 daqiqada bilish →", goFor: "Dasturlarni tanlash: {c} →", note: "Bepul. Ro‘yxatdan o‘tish faqat rejani saqlash uchun kerak.",
+    go: "3 daqiqada bilish →", goFor: "Dasturlarni tanlash: {c} →", note: "Bepul. Telegram, Google yoki pochta orqali kirish — bir daqiqa, keyin 3 daqiqalik so‘rovnoma.",
   },
   footer: { tagline: "Xorijga va O‘zbekistondagi xususiy OTMlarga kirishda yordamchi.", product: "Mahsulot", partners: "Hamkorlarga", schools: "Maktablarga", unis: "OTMlarga", organizers: "Tashkilotchilarga", demo: "Demo", investors: "Investorlar uchun" },
 };
@@ -278,7 +278,7 @@ const en: LandingDict = {
   cta: {
     titlePre: "Where do you ", titleAccent: "want", titlePost: " to study?",
     countries: [{ id: "KR", label: "Korea" }, { id: "HU", label: "Hungary" }, { id: "US", label: "USA" }, { id: "DE", label: "Germany" }, { id: "TR", label: "Türkiye" }, { id: "UZ", label: "Uzbekistan" }],
-    go: "Find out in 3 minutes →", goFor: "Match programs: {c} →", note: "Free. Sign-up is only needed to save your plan.",
+    go: "Find out in 3 minutes →", goFor: "Match programs: {c} →", note: "Free. Sign in with Telegram, Google or email in a minute, then a 3-minute questionnaire.",
   },
   footer: { tagline: "Your guide to studying abroad and at private universities in Uzbekistan.", product: "Product", partners: "Partners", schools: "Schools", unis: "Universities", organizers: "Organizers", demo: "Demo", investors: "For investors" },
 };

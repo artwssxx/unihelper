@@ -54,9 +54,11 @@ export function sectionScores(p: Profile, strength: StrengthResult, items: Activ
   return [
     { section: "academics", score: ax10("academics"), note: axis("academics")?.note ?? "" },
     { section: "tests", score: ax10("tests"), note: axis("tests")?.note ?? "" },
-    { section: "activities", score: actScore, note: `${items.filter((i) => i.kind === "activity").length} активн., ${items.filter((i) => i.kind === "honor").length} наград${graded.length ? `, оценено ${graded.length}` : ""}` },
-    { section: "essays", score: essayScore, note: checks.length ? `лучшая проверка — ${Math.max(...checks)} из 100` : essays.length ? "эссе не проверены" : "эссе пока нет" },
-    { section: "universities", score: uniScore, note: mine.length ? `${mine.length} в списке, реалистичных ${realistic}${backup ? ", есть запасной" : ", нет запасного"}` : "список пуст" },
+    { section: "activities", score: actScore, note: items.length
+        ? `Активностей: ${items.filter((i) => i.kind === "activity").length}, наград: ${items.filter((i) => i.kind === "honor").length}${graded.length ? `, оценено: ${graded.length}` : ""}`
+        : "По анкете. Добавь активности списком — оценка станет точнее." },
+    { section: "essays", score: essayScore, note: checks.length ? `Лучшая проверка — ${Math.max(...checks)} из 100` : essays.length ? "Эссе ещё не проверены" : "Эссе пока нет" },
+    { section: "universities", score: uniScore, note: mine.length ? `В списке: ${mine.length}, реалистичных: ${realistic}${backup ? ", есть запасной" : ", нет запасного"}` : "Список пуст" },
   ];
 }
 

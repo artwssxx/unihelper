@@ -7,7 +7,8 @@ import type { UniProfile, UniRef } from "@/lib/uniProfile";
 import { getContent } from "./contentStore";
 import { llm } from "./llm";
 import { supabaseAdmin } from "./supabase";
-import { findInDirectory, uniNorm } from "./uniDirectory";
+import { findInDirectory } from "./uniDirectory";
+import { uniKey } from "@/lib/uniName";
 import { getUniProfile } from "./uniProfile";
 
 // Подбор из общей базы: все собранные карточки вузов (uni_profiles) по странам ученика.
@@ -24,12 +25,12 @@ export async function poolFor(countries: string[], lang: Lang): Promise<{ items:
   if (!db || !countries.length) return { items: [], counts: {} };
   const langs = lang === "ru" ? ["ru"] : [lang, "ru"];
   const { data } = await db.from("uni_profiles").select("name, country, lang, data, updated_at").in("country", countries).in("lang", langs).limit(600);
-  const catalog = new Set(((await getContent("programs")) as Program[]).map((p) => uniNorm(p.university)));
+  const catalog = new Set(((await getContent("programs")) as Program[]).map((p) => uniKey(p.university)));
   // Свой язык важнее русского; один вуз — один раз; вузы из проверенного каталога не дублируем.
   const best = new Map<string, PoolItem & { lang: string }>();
   for (const r of data ?? []) {
-    const k = `${r.country}:${uniNorm(r.name)}`;
-    if (catalog.has(uniNorm(r.name))) continue;
+    const k = `${r.country}:${uniKey(r.name)}`;
+    if (catalog.has(uniKey(r.name))) continue;
     const cur = best.get(k);
     if (!cur || (cur.lang !== lang && r.lang === lang)) {
       const prof = r.data as UniProfile;
@@ -79,12 +80,12 @@ export async function growPool(countries: string[], counts: Record<string, numbe
       const have = new Set<string>();
       if (db) {
         const { data } = await db.from("uni_profiles").select("name").eq("country", c).eq("lang", lang);
-        for (const r of data ?? []) have.add(uniNorm(r.name));
+        for (const r of data ?? []) have.add(uniKey(r.name));
       }
-      const catalog = new Set(((await getContent("programs")) as Program[]).filter((p) => p.country === c).map((p) => uniNorm(p.university)));
+      const catalog = new Set(((await getContent("programs")) as Program[]).filter((p) => p.country === c).map((p) => uniKey(p.university)));
       const todo = (await topNames(c))
         .map((n) => findInDirectory(n, c) ?? { name: n, country: c, web: null })
-        .filter((r) => !have.has(uniNorm(r.name)) && !catalog.has(uniNorm(r.name)))
+        .filter((r) => !have.has(uniKey(r.name)) && !catalog.has(uniKey(r.name)))
         .slice(0, GROW_PER_CALL);
       for (const ref of todo) await getUniProfile(ref, lang, true);
     } finally {

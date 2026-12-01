@@ -57,7 +57,7 @@ export function SiteFooter() {
 }
 
 /** Карточка-призыв: бесплатная оценка профиля. */
-export function ProfileCta({ text = "Узнай, куда ты проходишь и где реально получить грант, — за 3 минуты и без регистрации." }: { text?: string }) {
+export function ProfileCta({ text = "Узнай, какие программы и гранты тебе подходят и что усилить. Бесплатно: вход через Telegram, Google или почту, потом анкета на 3 минуты." }: { text?: string }) {
   return (
     <div className="rounded-[26px] bg-inv p-6 text-white sm:p-8">
       <div className="text-xs font-extrabold tracking-[0.16em] text-white/70">БЕСПЛАТНО</div>

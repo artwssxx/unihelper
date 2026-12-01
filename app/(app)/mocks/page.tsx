@@ -49,8 +49,8 @@ export default function MocksHub() {
   const blocked = (s: Section, partial = false): string | null => {
     if (s === "writing" && !writingOk) return "IELTS Writing с ИИ-оценкой — в Pro или за UniCoins.";
     if (partial) return null;
-    if ((s === "math" || s === "rw") && used.sat >= limits.satMocksPerMonth) return `В Free — ${limits.satMocksPerMonth} SAT-мок в месяц. Этот месяц уже использован.`;
-    if (s === "reading" && used.reading >= limits.ieltsReadingPerMonth) return `В Free — ${limits.ieltsReadingPerMonth} IELTS Reading в месяц. Этот месяц уже использован.`;
+    if ((s === "math" || s === "rw") && used.sat >= limits.satMocksPerMonth) return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, этот уже пройден. Модуль или тема — бесплатно и без лимита.`;
+    if (s === "reading" && used.reading >= limits.ieltsReadingPerMonth) return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, этот уже пройден. Один пассаж или тип вопросов — бесплатно и без лимита.`;
     return null;
   };
 
@@ -63,11 +63,9 @@ export default function MocksHub() {
           Лёгкий режим — с подсказками и паузой, на любом устройстве. Хард — как на экзамене: жёсткий таймер, полный экран, вышел из вкладки — попытка закончена.
         </p>
       </section>
-      <ReviewBanner />
-
       {!canHard && (
         <p className="rounded-2xl bg-orange-soft px-5 py-3 text-sm font-semibold text-orange-ink-2">
-          Вы на телефоне или в Telegram — здесь доступен только лёгкий режим. Хард-режим откройте в браузере на компьютере.
+          Ты на телефоне или в Telegram — здесь доступен лёгкий режим. Хард-режим открой в браузере на компьютере.
         </p>
       )}
 
@@ -80,14 +78,14 @@ export default function MocksHub() {
           const mode = partial ? "light" : modes[key] ?? "light";
           const hardOff = !canHard || partial;
           const lock = blocked(c.section, partial);
-          const dark = c.section === "math";
+          const dark = false;
           return (
-            <div key={key} className={`lift rounded-[28px] p-7 ${c.section === "math" ? "bg-inv text-white" : "border border-line bg-surface"}`}>
+            <div key={key} className="card lift flex flex-col">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h2 className="text-2xl font-extrabold">{c.title}</h2>
-                <span className={`pill whitespace-normal ${c.section === "math" ? "bg-navy-2 text-navy-text" : "bg-bg text-muted"}`}>{c.meta}</span>
+                <span className="pill whitespace-normal bg-line-3 text-muted">{c.meta}</span>
               </div>
-              <p className={`mt-3 text-[15px] leading-relaxed ${c.section === "math" ? "text-navy-text" : "text-body"}`}>{c.text}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-body">{c.text}</p>
               <label className={`mt-4 block text-sm font-semibold ${dark ? "text-navy-text" : "text-body"}`}>
                 Что пройти
                 <select
@@ -99,8 +97,9 @@ export default function MocksHub() {
                 </select>
               </label>
               {partial && <p className={`mt-2 text-xs ${dark ? "text-navy-text" : "text-muted"}`}>Часть мока — тренировка в лёгком режиме: уровень 1–9 по части и разбор по темам. В месячный лимит не входит.</p>}
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <div className={`flex rounded-xl p-1 ${c.section === "math" ? "bg-navy-2" : "bg-bg"}`} role="radiogroup" aria-label={`Режим ${c.title}`}>
+              <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
+                {canHard && (
+                <div className="flex rounded-xl bg-line-3 p-1" role="radiogroup" aria-label={`Режим ${c.title}`}>
                   {(["light", "hard"] as const).map((m) => (
                     <button
                       key={m}
@@ -109,20 +108,23 @@ export default function MocksHub() {
                       disabled={m === "hard" && hardOff}
                       onClick={() => (m === "hard" && !hardOk ? setModes({ ...modes, [key]: "light", [`${key}-lock`]: "hard" } as typeof modes) : setModes({ ...modes, [key]: m }))}
                       className={`rounded-lg px-3.5 py-2 text-sm font-bold transition disabled:opacity-40 ${
-                        mode === m ? (m === "hard" ? "bg-orange text-white" : "bg-primary text-white") : c.section === "math" ? "text-navy-text" : "text-muted"
+                        mode === m ? (m === "hard" ? "bg-orange-ink text-white" : "bg-primary text-white") : "text-muted"
                       }`}
                     >
                       {m === "light" ? "Лёгкий" : isPro ? "Хард" : hardOk ? `Хард · ${credits.hard_mock}` : <span className="inline-flex items-center gap-1"><I.Lock size={13} />Хард · Pro</span>}
                     </button>
                   ))}
                 </div>
+                )}
                 {lock && c.section === "writing" && !writingOk ? null : lock ? (
-                  <Link href="/pricing" className="btn-primary"><I.Lock size={16} /> Открыть в Pro</Link>
+                  <>
+                    <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : "part=module" })}>
+                      {c.section === "reading" ? "Пройти один пассаж" : "Пройти один модуль"}
+                    </button>
+                    <Link href="/pricing" className="btn-secondary"><I.Lock size={16} /> Полный мок в Pro</Link>
+                  </>
                 ) : (
-                <Link
-                  href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=${mode}${scopeQuery(scope)}`}
-                  className={c.section === "math" ? "inline-flex items-center justify-center rounded-xl bg-white px-[18px] py-[13px] text-[15px] font-extrabold text-[#2446B5]" : "btn-primary"}
-                >
+                <Link href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=${mode}${scopeQuery(scope)}`} className="btn-primary">
                   {partial ? "Начать" : "Начать мок"}
                 </Link>
                 )}
@@ -130,7 +132,7 @@ export default function MocksHub() {
               {lock && c.section === "writing" && !writingOk ? (
                 <div className="mt-4"><ProLock title="IELTS Writing с ИИ-оценкой" text="Band по 4 критериям с цитатами из твоего текста. Одна проверка — за UniCoins." coins="writing_ai" /></div>
               ) : lock ? (
-                <p className={`mt-3 text-sm ${c.section === "math" ? "text-navy-text" : "text-body"}`}>{lock}</p>
+                <p className="mt-3 text-sm text-body">{lock}</p>
               ) : null}
               {(modes as Record<string, string>)[`${key}-lock`] && !hardOk && (
                 <div className="mt-4"><ProLock title="Хард-режим — как на экзамене" text="Жёсткий таймер, полный экран, уход со вкладки прерывает попытку. Одну хард-попытку можно открыть за UniCoins." coins="hard_mock" onUnlocked={() => setModes({ ...modes, [key]: "hard" })} /></div>
@@ -141,8 +143,9 @@ export default function MocksHub() {
       </section>
 
       <SpeakingCard />
+      <ReviewBanner />
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-line bg-surface p-6">
+      <section className="card flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="m-0 text-xl font-extrabold">Уже сдавал IELTS или SAT?</h2>
           <p className="mt-1 max-w-[620px] text-sm text-body">Загрузи отчёт (PDF или фото) или опиши результат — разберём по секциям, сравним с требованиями твоих вузов и соберём план.</p>
@@ -171,7 +174,7 @@ export default function MocksHub() {
         <div className="card">
           <h2 className="m-0 text-xl font-extrabold">Официальные пробники</h2>
           <p className="mt-2 text-sm leading-relaxed text-body">
-            Наши моки — оригинальные вопросы в формате экзамена, а не задания из официальных материалов. Перед экзаменом пройдите и официальные пробники.
+            Наши моки — оригинальные вопросы в формате экзамена, а не задания из официальных материалов. Перед экзаменом пройди и официальные пробники.
           </p>
           <div className="mt-4 flex flex-col gap-2.5">
             <a className="btn-secondary justify-between" href="https://bluebook.collegeboard.org" target="_blank" rel="noopener noreferrer">
@@ -182,7 +185,7 @@ export default function MocksHub() {
             </a>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted">
-            Free: 1 SAT-мок и 1 IELTS Reading в месяц в лёгком режиме, Pro — без лимита и хард-режим. На время беты ограничения не включены.
+            Free: 1 полный SAT-мок и 1 IELTS Reading в месяц в лёгком режиме, части мока — без лимита. Pro — без лимита и хард-режим.
           </p>
         </div>
       </section>
@@ -190,10 +193,33 @@ export default function MocksHub() {
       <section className="card">
         <h2 className="m-0 text-xl font-extrabold">История попыток</h2>
         {history.length === 0 ? (
-          <p className="mt-3 text-sm text-muted">Пока пусто. Пройдите первый мок — результат появится здесь.</p>
+          <p className="mt-3 text-sm text-muted">Пока пусто. Пройди первый мок — результат появится здесь.</p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
+          <>
+          <ul className="mt-3 divide-y divide-line-3 md:hidden">
+            {history.map((h) => {
+              const has = loadResult(h.attemptId);
+              const body = (
+                <>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{SECTION_TITLE[h.section]}</span>
+                    <span className="block text-xs text-muted">
+                      {new Date(h.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })} · {h.mode === "hard" ? "хард" : "лёгкий"}{h.part ? ` · ${h.part}` : ""}
+                    </span>
+                  </span>
+                  <span className="flex-none text-right font-bold"><MockScore h={h} /></span>
+                  {has && <I.ChevronRight size={18} className="flex-none text-muted" />}
+                </>
+              );
+              return (
+                <li key={h.attemptId}>
+                  {has ? <Link href={`/mocks/result/${h.attemptId}`} className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</Link> : <div className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</div>}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-4 hidden md:block">
+            <table className="w-full text-left text-sm">
               <thead className="text-muted">
                 <tr>
                   <th className="pb-2 font-semibold">Дата</th>
@@ -210,22 +236,12 @@ export default function MocksHub() {
                     <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}{h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}</td>
                     <td className="py-3">{h.mode === "hard" ? <span className="pill bg-orange-soft text-orange-ink-2">хард</span> : <span className="pill bg-bg text-muted">лёгкий</span>}</td>
                     <td className="py-3 font-bold">
-                      {h.status === "interrupted" ? (
-                        <span className="text-red">прервано</span>
-                      ) : h.part && (h.level != null || h.raw) ? (
-                        <>{h.level != null ? `уровень ≈ ${String(h.level).replace(".", ",")}` : ""}{h.raw && <span className="block text-xs font-semibold text-muted">{h.raw.correct} из {h.raw.total}</span>}</>
-                      ) : h.scoreLow ? (
-                        `≈ ${h.scoreLow}–${h.scoreHigh}`
-                      ) : h.band != null ? (
-                        `band ≈ ${h.band}`
-                      ) : (
-                        "сдано"
-                      )}
+                      <MockScore h={h} />
                     </td>
                     <td className="py-3 text-right">
                       {loadResult(h.attemptId) && (
                       <Link className="inline-flex items-center gap-1 font-bold text-primary" href={`/mocks/result/${h.attemptId}`}>
-                        Разбор <I.Check size={14} />
+                        Разбор <I.ChevronRight size={16} />
                       </Link>
                       )}
                     </td>
@@ -234,10 +250,21 @@ export default function MocksHub() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </section>
     </div>
   );
+}
+
+/** Результат попытки: диапазон, уровень части или «прервано». */
+function MockScore({ h }: { h: NonNullable<ReturnType<typeof useStore>>["mocks"] extends (infer T)[] | undefined ? T : never }) {
+  if (h.status === "interrupted") return <span className="text-red">прервано</span>;
+  if (h.part && (h.level != null || h.raw))
+    return <>{h.level != null ? `уровень ≈ ${String(h.level).replace(".", ",")}` : ""}{h.raw && <span className="block text-xs font-semibold text-muted">{h.raw.correct} из {h.raw.total}</span>}</>;
+  if (h.scoreLow) return <>≈ {h.scoreLow}–{h.scoreHigh}</>;
+  if (h.band != null) return <>band ≈ {String(h.band).replace(".", ",")}</>;
+  return <>сдано</>;
 }
 
 /** IELTS Speaking голосом: отдельная карточка (свой экран, без хард-режима). */
@@ -246,7 +273,7 @@ function SpeakingCard() {
   const last = store?.speaking?.at(-1);
   const fmt = (b: number) => String(b).replace(".", ",");
   return (
-    <section className="lift flex flex-wrap items-center gap-5 rounded-[28px] border border-line bg-surface p-7">
+    <section className="card lift flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
       <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-primary-soft text-primary"><I.Mic size={26} /></span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -258,7 +285,7 @@ function SpeakingCard() {
           {last ? ` Последний результат: ≈ ${fmt(last.overall)} (${fmt(last.low)}–${fmt(last.high)}).` : ""}
         </p>
       </div>
-      <Link href="/mocks/speaking" className="btn-primary">Начать Speaking</Link>
+      <Link href="/mocks/speaking" className="btn-primary self-start sm:self-center">Начать Speaking</Link>
     </section>
   );
 }
