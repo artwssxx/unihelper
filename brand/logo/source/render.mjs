@@ -1,0 +1,13 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const [, , svgPath, pngPath, scale = "1", bg = ""] = process.argv;
+const svg = readFileSync(svgPath, "utf8");
+const m = svg.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+const w = Math.ceil(+m[1]), h = Math.ceil(+m[2]);
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: +scale });
+await p.setContent(`<html><body style="margin:0;background:${bg || "transparent"}">${svg}</body></html>`);
+await p.screenshot({ path: pngPath, omitBackground: !bg, clip: { x: 0, y: 0, width: w, height: h } });
+await b.close();
