@@ -40,7 +40,7 @@ export const FEATURE_ROWS: { label: string; free: string; pro: string }[] = [
   { label: "Свои вузы в подборке (данные собираются автоматически)", free: "до 5", pro: "до 50" },
   { label: "SAT-моки", free: "1 в месяц, лёгкий режим", pro: "без лимита, хард-режим" },
   { label: "IELTS Reading", free: "1 в месяц, лёгкий режим", pro: "без лимита, хард-режим" },
-  { label: "IELTS Writing с ИИ-оценкой", free: "—", pro: "да" },
+  { label: "IELTS Writing с ИИ-оценкой", free: "тренировка без ИИ", pro: "да" },
   { label: "ИИ-проверка эссе", free: "3 в месяц", pro: "30 в месяц" },
   { label: "AI Advisor", free: "20 сообщений в день", pro: "100 сообщений в день" },
   { label: "IELTS Speaking голосом с оценкой ИИ", free: "5 оценок в день", pro: "5 оценок в день" },

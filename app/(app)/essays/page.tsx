@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Pen, Plus } from "@/components/icons";
+import { Pen, Plus, Trash } from "@/components/icons";
 import PageHeader from "@/components/ui/PageHeader";
 import EssayEditor from "@/components/essays/EssayEditor";
 import PracticePanel from "@/components/essays/PracticePanel";
@@ -117,7 +117,7 @@ export default function EssaysPage() {
                     </button>
                     <div className="mt-auto flex items-center gap-2 pt-1">
                       <button className="btn-secondary px-4 py-2 text-sm" onClick={() => go({ id: d.id })}>Открыть</button>
-                      <button className="ml-auto inline-flex min-h-9 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:text-red" onClick={() => remove(d.id)} aria-label={`Удалить эссе «${d.title}»`}>Удалить</button>
+                      <button className="ml-auto inline-flex min-h-9 items-center rounded-lg px-2 text-sm font-semibold text-muted hover:text-red" onClick={() => remove(d.id)} aria-label={`Удалить эссе «${d.title}»`}><Trash size={16} /><span className="ml-1">Удалить</span></button>
                     </div>
                   </li>
                 ))}

@@ -215,7 +215,7 @@ button:disabled {
   @apply text-xs font-extrabold tracking-[0.1em] text-muted;
 }
 @utility eyebrow {
-  @apply text-[13px] font-extrabold tracking-[0.12em] text-orange-ink;
+  @apply text-[13px] font-extrabold uppercase tracking-[0.12em] text-orange-ink;
 }
 @utility pill {
   @apply inline-flex items-center rounded-full px-[10px] py-[5px] text-xs font-bold whitespace-nowrap;

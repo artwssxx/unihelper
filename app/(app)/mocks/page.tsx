@@ -137,7 +137,10 @@ export default function MocksHub() {
                   ))}
                 </div>
                 )}
-                {lock && c.section === "writing" && !writingOk ? null : lock ? (
+                {lock && c.section === "writing" && !writingOk ? (
+                  // Free: тренировка Writing без оценки ИИ — таймер, подсчёт слов и разбор по правилам.
+                  <Link href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=light${scopeQuery(scope)}`} className="btn-primary">Тренировка без ИИ</Link>
+                ) : lock ? (
                   <>
                     <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : "part=module" })}>
                       {c.section === "reading" ? "Пройти один текст" : "Пройти один модуль"}
@@ -151,7 +154,10 @@ export default function MocksHub() {
                 )}
               </div>
               {lock && c.section === "writing" && !writingOk ? (
-                <div className="mt-4"><ProLock title="IELTS Writing с ИИ-оценкой" text="Band по 4 критериям с цитатами из твоего текста. Одна проверка — за UniCoins." coins="writing_ai" /></div>
+                <div className="mt-4 space-y-3">
+                  <p className="text-sm text-body">Тренировка бесплатна: таймер, подсчёт слов и разбор по правилам. Band по 4 критериям от ИИ — в Pro или за UniCoins.</p>
+                  <ProLock title="IELTS Writing с ИИ-оценкой" text="Band по 4 критериям с цитатами из твоего текста. Одна проверка — за UniCoins." coins="writing_ai" />
+                </div>
               ) : lock ? (
                 <p className="mt-3 text-sm text-body">{lock}</p>
               ) : null}

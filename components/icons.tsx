@@ -166,3 +166,15 @@ export const Compare = ({ size = 18, className, color }: P) => (
 export const Family = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><circle cx="8" cy="7" r="3" /><circle cx="17" cy="9" r="2.2" /><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13a5.5 5.5 0 0 1 5.5 5.5V20M14 20v-1a4 4 0 0 1 7.5-1.9" /></svg>
 );
+export const Trash = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg>
+);
+export const Expand = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+);
+export const Collapse = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
+);
+export const Backspace = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M21 5H9l-6 7 6 7h12V5z" /><path d="m12 9 6 6M18 9l-6 6" /></svg>
+);

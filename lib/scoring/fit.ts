@@ -53,7 +53,7 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   if (req.minIelts != null && (profile.ielts == null || profile.ielts < req.minIelts))
     failed.push(profile.ielts == null ? `нужен IELTS ≥ ${req.minIelts} (ещё не сдан)` : `IELTS ${profile.ielts} < минимума ${req.minIelts}`);
   if (req.minGpa100 != null && g100 != null && g100 < req.minGpa100)
-    failed.push(`GPA ниже минимального (≈${req.minGpa100}/100)`);
+    failed.push(`GPA ниже минимального (≈${req.minGpa100} из 100)`);
   if (req.satRequired && profile.sat == null) failed.push("обязателен SAT (ещё не сдан)");
   if (!program.funding.availableToUz && program.isFullGrant) failed.push("грант недоступен гражданам Узбекистана");
   if (failed.length) {

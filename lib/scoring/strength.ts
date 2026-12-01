@@ -50,7 +50,7 @@ function academics(p: Profile): AxisResult {
   if (g == null) return { axis: "academics", level: null, points: null, note: "GPA не указан" };
   const level = levelByThresholds(g, STRENGTH_RULES.academics.gpa100);
   let points = piecewise(g, SP.gpa100.x, SP.gpa100.y);
-  let note = `GPA ≈ ${Math.round(g)}/100`;
+  let note = `GPA ≈ ${Math.round(g)} из 100`;
   // Оценки по предметам: профильные предметы весят больше среднего, спецпредметы по направлению — бонус.
   const s = gradesSummary(p.grades, profileMajors(p));
   if (s && gradesGpa100(p.grades) != null) {
@@ -58,7 +58,7 @@ function academics(p: Profile): AxisResult {
     if (s.core.average100 != null) {
       const shift = (s.core.average100 - s.average100) * SUBJECT_RULES.coreShift;
       points += Math.max(-SUBJECT_RULES.coreShiftMax, Math.min(SUBJECT_RULES.coreShiftMax, shift));
-      note += `, профильные ≈ ${Math.round(s.core.average100)}/100`;
+      note += `, профильные ≈ ${Math.round(s.core.average100)} из 100`;
     }
     const strongSpecial = s.special.filter((i) => s.core.keys.includes(i.key) && s.strongCore.includes(i)).length;
     points += Math.min(SUBJECT_RULES.specialBonusMax, strongSpecial * SUBJECT_RULES.specialBonus);

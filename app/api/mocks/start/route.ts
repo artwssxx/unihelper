@@ -14,7 +14,7 @@ import { sign, type AttemptState } from "@/lib/mocks/token";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
 import { freshPoolCount, growPoolStep, pickPoolTest } from "@/lib/server/readingPool";
 import { limitsFor } from "@/lib/server/plan";
-import { hasUnlockFromRequest, consumeUnlock } from "@/lib/server/coins";
+import { consumeUnlock } from "@/lib/server/coins";
 
 const body = z.object({
   exam: z.enum(["sat", "ielts"]),
@@ -44,9 +44,7 @@ export async function POST(req: Request) {
   // Тариф: хард-режим и IELTS Writing — в Pro.
   const limits = limitsFor(req);
   // Без Pro — можно открыть за UniCoins (купленное открытие тратится здесь).
-  if (section === "writing" && !limits.writingAi && !(await hasUnlockFromRequest(req, "writing_ai"))) {
-    return NextResponse.json({ error: "pro_required", coins: "writing_ai" }, { status: 402 });
-  }
+  // Writing без Pro — тренировка: без оценки ИИ (её решает /api/mocks/writing), хард-режим — по общим правилам ниже.
 
   // Хард-режим: только браузер на компьютере, вне Telegram (на телефоне уведомления дают ложные срабатывания).
   if (mode === "hard" && (isMobileUA(req.headers.get("user-agent") ?? "") || device?.telegram || device?.coarse)) {

@@ -103,7 +103,7 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
           <button className={tool} onClick={() => setEngine(engine === "uh" ? "desmos" : "uh")} aria-label={engine === "uh" ? "Переключить на официальный Desmos" : "Переключить на калькулятор UniHelper"}>{engine === "uh" ? "Desmos" : "UniHelper"}</button>
         )}
         {mode === "panel" && (
-          <button className={`${tool} hidden sm:flex`} onClick={() => setWide(!wide)} aria-pressed={wide}>{wide ? "Свернуть" : "Развернуть"}</button>
+          <button className={`${tool} hidden sm:flex`} onClick={() => setWide(!wide)} aria-pressed={wide}>{wide ? <><I.Collapse size={16} /> Свернуть</> : <><I.Expand size={16} /> Развернуть</>}</button>
         )}
         {onClose && <button className={tool} aria-label="Закрыть калькулятор" onClick={onClose}><I.Close size={18} /></button>}
       </div>

@@ -21,7 +21,7 @@ const LABELS: Record<string, string> = {
   typeLabel: "Свой тип (при типе «Свой тип»), например «Конференция»", cover: "Обложка (ссылка на картинку)",
   registrationMode: "Регистрация", externalUrl: "Ссылка на регистрацию", capacity: "Мест", registered: "Записалось", questions: "Вопросы анкеты (по строке)",
   isPromoted: "Реклама (продвижение)", description: "Описание", courseId: "Курс", minutes: "Минут", domains: "Темы мока (по строке)",
-  summary: "Конспект (пункт на строку)", quiz: "ID вопросов мини-теста (по строке)", isPro: "Только Pro", videoId: "ID видео",
+  summary: "Конспект (пункт на строку)", quiz: "ID вопросов мини-теста (по строке)", isPro: "Только Pro", videoId: "ID видео YouTube (из ссылки после v=)",
   excerpt: "Анонс (1–2 предложения)", category: "Тема", body: "Текст: абзацы через пустую строку, «## » — подзаголовок, «- » — пункт списка",
   readMinutes: "Минут чтения", publishedAt: "Дата публикации (ГГГГ-ММ-ДД)", author: "Автор", published: "Опубликовано",
 };

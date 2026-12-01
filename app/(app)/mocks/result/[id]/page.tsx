@@ -235,7 +235,9 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
       />
       {!r.ai && (
         <p className="rounded-2xl bg-orange-soft px-5 py-4 text-sm font-semibold text-orange-ink-2">
-          {r.limit
+          {r.pro
+            ? "Это тренировка без оценки ИИ: ниже — подсчёт слов и разбор по правилам. Band по 4 критериям — в Pro или за UniCoins."
+            : r.limit
             ? "Лимит ИИ-проверок Writing на сегодня исчерпан. Тексты сохранены — проверь завтра."
             : "ИИ-оценка сейчас недоступна. Тексты сохранены, ниже — подсчёт слов."}
         </p>

@@ -27,7 +27,7 @@ const KEYS: { label: string; a: KeyAction; wide?: boolean; tone?: "num" | "op" |
   [
     { label: "0", a: { insert: "0" }, tone: "num" }, { label: ".", a: { insert: "." }, tone: "num" }, { label: ",", a: { insert: ", " } }, { label: "+", a: { insert: "+" }, tone: "op" },
     { label: "left", a: { cmd: "left" }, name: "Курсор влево", icon: <I.ChevronLeft size={18} /> }, { label: "right", a: { cmd: "right" }, name: "Курсор вправо", icon: <I.ChevronRight size={18} /> },
-    { label: "⌫", a: { cmd: "back" }, name: "Стереть" }, { label: "enter", a: { cmd: "enter" }, name: "Новая строка", text: "Ввод" },
+    { label: "back", a: { cmd: "back" }, name: "Стереть", icon: <I.Backspace size={20} /> }, { label: "enter", a: { cmd: "enter" }, name: "Новая строка", text: "Ввод" },
   ],
 ];
 

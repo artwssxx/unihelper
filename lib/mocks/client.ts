@@ -69,6 +69,8 @@ export interface WritingResult {
   counts: { task1: number; task2: number };
   minWords: { task1: number; task2: number };
   ai: boolean;
+  /** Оценка ИИ закрыта тарифом (Free без попытки за UniCoins): показать «в Pro», а не «недоступна». */
+  pro?: boolean;
   limit?: boolean;
   error?: string;
   task1?: { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[] } | null;
