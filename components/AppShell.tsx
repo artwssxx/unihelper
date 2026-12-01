@@ -163,7 +163,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}
-            <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg" /></Link>
+            <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg max-[420px]:hidden" /></Link>
             <button
               className="member-only flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
               aria-label="Открыть меню"
@@ -183,6 +183,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <I.Bell />
               </Link>
             </div>
+            {/* Гость на телефоне: язык рядом с «Войти» (у вошедших язык — в меню). */}
+            <LangSwitch compact className="guest-only sm:hidden" />
             {ready && !user && (
               <Link href={`/login?next=${encodeURIComponent(path)}`} className="btn-secondary px-4 py-2.5 text-sm">Войти</Link>
             )}

@@ -34,7 +34,7 @@ export const LIMITS: Record<Plan, PlanLimits> = {
 
 /** Строки для сравнения тарифов на странице /pricing. */
 export const FEATURE_ROWS: { label: string; free: string; pro: string }[] = [
-  { label: "Profile Strength и подборка программ", free: "да", pro: "да" },
+  { label: "Сила профиля и подборка программ", free: "да", pro: "да" },
   { label: "Программ в моём списке", free: "до 3", pro: "без лимита" },
   { label: "Причины оценок и что усилить", free: "—", pro: "да" },
   { label: "Свои вузы в подборке (данные собираются автоматически)", free: "до 5", pro: "до 50" },

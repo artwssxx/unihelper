@@ -231,7 +231,7 @@ export default function ProgramsPage() {
 
       {!hasBackup && (
         <p className="rounded-2xl bg-orange-soft px-5 py-3 text-sm font-semibold text-orange-ink-2">
-          В подборке нет запасного варианта — программы, куда ты проходишь и которую семья может оплатить без гранта. Посмотри вузы Узбекистана или пересмотри бюджет в профиле.
+          В подборке нет запасного варианта — программы, которая тебе подходит по требованиям и которую семья может оплатить без гранта. Посмотри вузы Узбекистана или пересмотри бюджет в профиле.
         </p>
       )}
       {note && <p className="rounded-2xl bg-primary-soft px-5 py-3 text-sm font-semibold text-primary-ink">{note}</p>}

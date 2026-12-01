@@ -65,13 +65,13 @@ export default function QuizQuestionView({ q, value, onChange, grade, n }: {
       )}
 
       {q.type === "text" && (
-        <input className="input max-w-sm" aria-label="Ответ" disabled={done} value={value?.text ?? ""} onChange={(e) => set({ text: e.target.value })} placeholder="Ответ" />
+        <input className="input w-full sm:max-w-md" aria-label="Ответ" disabled={done} value={value?.text ?? ""} onChange={(e) => set({ text: e.target.value })} placeholder="Ответ" />
       )}
       {q.type === "formula" && (
-        <input className="input max-w-sm font-mono" aria-label="Выражение" autoCapitalize="off" autoCorrect="off" spellCheck={false} disabled={done} value={value?.text ?? ""} onChange={(e) => set({ text: e.target.value })} placeholder="2x + 6" />
+        <input className="input w-full font-mono sm:max-w-md" aria-label="Выражение" autoCapitalize="off" autoCorrect="off" spellCheck={false} disabled={done} value={value?.text ?? ""} onChange={(e) => set({ text: e.target.value })} placeholder="2x + 6" />
       )}
       {(q.type === "number" || q.type === "random_number") && (
-        <NumberInput className="input max-w-[200px]" aria-label="Ответ числом" disabled={done} value={toNumber(value?.number)} onChange={(v) => set({ number: v ?? undefined })} placeholder="Число" />
+        <NumberInput className="input w-full sm:max-w-[240px]" aria-label="Ответ числом" disabled={done} value={toNumber(value?.number)} onChange={(v) => set({ number: v ?? undefined })} placeholder="Число" />
       )}
 
       {q.type === "sorting" && <Sorting q={q} value={value} set={set} done={done} keyIds={key?.optionIds} />}

@@ -127,7 +127,10 @@ export default function LessonQuiz({ lessonId, onScore, onChecked, framed = true
           <button type="button" className="btn-secondary py-2.5 text-sm" onClick={load}>Пройти ещё раз</button>
         </div>
       ) : (
-        <button type="button" className="btn-primary" disabled={busy || !ready} onClick={check}>{busy ? "Проверяем…" : "Проверить ответы"}</button>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" className="btn-primary" disabled={busy || !ready} onClick={check}>{busy ? "Проверяем…" : "Проверить ответы"}</button>
+          {!ready && !busy && <span className="text-sm text-muted">Ответь на все вопросы, чтобы проверить.</span>}
+        </div>
       )}
     </div>
   );
