@@ -31,6 +31,27 @@ const ADAPTERS: Record<string, () => Promise<{ run: (ctx: Ctx) => Promise<Record
   mon_master: () => import("./monmaster"),
   cricos: () => import("./cricos"),
   scorecard_fos: () => import("./scorecardFos"),
+  // Источники-кандидаты аудита (факты — catalog_facts, программы — catalog_programs).
+  kr_academyinfo: () => import("./krAcademyinfo"),
+  degreeatlas: () => import("./degreeatlas"),
+  pl_radon: () => import("./plRadon"),
+  nl_duo: () => import("./nlDuo"),
+  studyinfo: () => import("./studyinfo"),
+  it_ustat: () => import("./itUstat"),
+  es_ruct: () => import("./esRuct"),
+  erasmus_mundus: () => import("./erasmusMundus"),
+  onisep: () => import("./onisep"),
+  open_institutions: () => import("./openInstitutions"),
+  recognition: () => import("./recognition"),
+  oecd_eag: () => import("./oecdEag"),
+  us_research: () => import("./usResearch"),
+  country_facts: () => import("./countryFacts"),
+  // Источники владельца (Узбекистан, Центральная Азия, Европа, Азия): часть — флагом --part=<id>.
+  uzbekistan: () => import("./uzbekistan"),
+  central_asia: () => import("./centralAsia"),
+  europe_registers: () => import("./europeRegisters"),
+  europe_national: () => import("./europeNational"),
+  asia_open: () => import("./asiaOpen"),
 };
 
 async function main() {

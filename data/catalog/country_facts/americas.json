@@ -1,0 +1,74 @@
+[
+  {
+    "country": "US",
+    "field": "intake_months",
+    "source_id": "educationusa",
+    "value": "Начало учёбы — сентябрь; заявки на бакалавриат обычно подают с ноября по январь",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/complete-your-application/undergraduate.html",
+    "excerpt": "It is typical for U.S. undergraduate applications to be due between November and January for students who wish to begin courses the following September.",
+    "note": "Типичные сроки по данным EducationUSA (Госдепартамент США); у каждого вуза свои даты.",
+    "retrieved_at": "2026-12-03"
+  },
+  {
+    "country": "US",
+    "field": "application_platform",
+    "source_id": "educationusa",
+    "value": "Требования и порядок подачи у каждого вуза свои — смотрите сайт его международной приёмной комиссии",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/complete-your-application/undergraduate.html",
+    "excerpt": "In the United States, application requirements can vary greatly from one institution to another. Check the specific requirements on the website of each institution’s international admissions office.",
+    "note": "Обычно нужны: школьные документы, результаты тестов (если требуются), рекомендации и эссе.",
+    "retrieved_at": "2026-12-03"
+  },
+  {
+    "country": "US",
+    "field": "school_certificate",
+    "source_id": "educationusa",
+    "value": "Нужен официальный транскрипт (табель) из школы с переводом на английский — отдельно в каждый вуз",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/complete-your-application/undergraduate.html",
+    "excerpt": "An original transcript or certified copy sent by your secondary/high school is generally required for each institution you apply to for admission, along with translations into English.",
+    "note": "Обычно это аттестат и табели оценок, а также результаты выпускных государственных экзаменов, если они есть в стране.",
+    "retrieved_at": "2026-12-03"
+  },
+  {
+    "country": "US",
+    "field": "entrance_exam",
+    "source_id": "educationusa",
+    "value": "Могут потребоваться стандартизированные тесты — для оценки академической подготовки и английского; требования у каждого вуза свои",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/complete-your-application/undergraduate.html",
+    "excerpt": "Standardized test scores: Scores may be required to assess your academic ability and English proficiency level.",
+    "note": "Какие именно тесты нужны — смотрите на сайте конкретного вуза.",
+    "retrieved_at": "2026-12-03"
+  },
+  {
+    "country": "US",
+    "field": "tuition_note",
+    "source_id": "educationusa",
+    "value": "Стоимость у каждого вуза своя; при планировании закладывайте рост платы на 6–10% в год; стипендии часто покрывают только часть расходов",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/finance-your-studies/undergraduate.html",
+    "excerpt": "When budgeting, you should estimate that tuition costs typically increase 6-10% each year. … most scholarship awards may cover only part of the total educational and living costs and may not be available to first-year international students",
+    "note": "Стипендии могут быть недоступны иностранцам на первом курсе. Помощь вуза обычно рассчитывается как разница между стоимостью и тем, что может оплатить семья.",
+    "retrieved_at": "2026-12-03"
+  },
+  {
+    "country": "US",
+    "field": "visa_note",
+    "source_id": "educationusa",
+    "value": "Сначала зачисление в вуз с сертификацией SEVP, затем учебная виза F (или J/M)",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/apply-your-student-visa/undergraduate.html",
+    "excerpt": "Before you can apply for an F, J, or M student visa, you must first apply and be accepted by a U.S. institution of higher education that is certified by the Student Exchange and Visitor Program (SEVP).",
+    "note": "F — учёба в аккредитованном колледже или университете; J — программы обмена; M — профессиональное обучение. Форму I-20 или DS-2019 выдаёт международный отдел вуза.",
+    "retrieved_at": "2026-12-03"
+  }
+]

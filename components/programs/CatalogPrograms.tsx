@@ -22,6 +22,8 @@ type Prog = {
   academic_year: string | null;
   source_id: string;
   extra: Record<string, unknown>;
+  /** Источник из реестра (для подписи, если нет своей). */
+  data_sources?: { name: string; license: string | null } | { name: string; license: string | null }[] | null;
 };
 type Res = { items: Prog[]; total: number; page: number; levels: Record<string, number> };
 
@@ -31,6 +33,14 @@ const SOURCE: Record<string, string> = {
   mon_master: "Mon Master, Минобрнауки Франции (Licence Ouverte 2.0)",
   cricos: "CRICOS, Australian Government Department of Education (CC BY 2.5 AU); стоимость — для иностранных студентов, в австралийских долларах",
   college_scorecard: "College Scorecard, Минобразования США",
+  uzbmb_otm: "Агентство по оценке знаний и навыков Узбекистана (my.uzbmb.uz)",
+  nl_duo: "DUO, Open onderwijsdata (CC BY 4.0)",
+};
+/** Подпись источника: своя или из реестра источников (название и лицензия). */
+const sourceLabel = (p: Prog) => {
+  if (SOURCE[p.source_id]) return SOURCE[p.source_id];
+  const ds = Array.isArray(p.data_sources) ? p.data_sources[0] : p.data_sources;
+  return ds?.name ? `${ds.name}${ds.license ? ` (${ds.license})` : ""}` : p.source_id;
 };
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const fmt = (v: number) => Math.round(v).toLocaleString("ru-RU");
@@ -97,7 +107,7 @@ export default function CatalogPrograms({ instId, total }: { instId: string; tot
   }, [instId, level, q, page]);
 
   const levels = Object.entries(res?.levels ?? {}) as [Prog["degree_level"], number][];
-  const sources = [...new Set(items.map((p) => p.source_id))];
+  const sources = [...new Map(items.map((p) => [p.source_id, sourceLabel(p)])).entries()];
   const pick = (l: string) => {
     setLevel(l);
     setPage(0);
@@ -160,7 +170,7 @@ export default function CatalogPrograms({ instId, total }: { instId: string; tot
       )}
       {loading && !items.length && <p className="py-2 text-sm text-muted" role="status">Загружаем программы…</p>}
       <div className="mt-3 space-y-1 text-xs text-muted">
-        {sources.map((s) => <p key={s}><span>Источник: </span><span>{SOURCE[s] ?? s}</span></p>)}
+        {sources.map(([id, label]) => <p key={id}><span>Источник: </span><span translate={SOURCE[id] ? undefined : "no"}>{label}</span></p>)}
         {items.some((p) => p.source_id === "parcoursup" || p.source_id === "mon_master") && <p>{FR_APPLY_NOTE}</p>}
         {items.some((p) => p.source_id === "parcoursup") && <p>«Предложение получили» — доля кандидатов основной фазы, которым программа предложила место; это не шанс поступления.</p>}
       </div>

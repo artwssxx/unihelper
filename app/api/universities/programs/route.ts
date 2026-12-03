@@ -6,7 +6,7 @@ import { supabaseAdmin } from "@/lib/server/supabase";
 // Только чтение каталога; данные официальные, ИИ не участвует. Уровень и поиск — фильтры, до 40 строк на страницу.
 
 const LEVELS = ["foundation", "bachelor", "master", "phd", "other"] as const;
-const COLS = "id, name, degree_level, field, city, languages, duration_months, study_mode, official_url, tuition_min, tuition_max, currency, tuition_note, academic_year, source_id, extra";
+const COLS = "id, name, degree_level, field, city, languages, duration_months, study_mode, official_url, tuition_min, tuition_max, currency, tuition_note, academic_year, source_id, extra, data_sources(name, license)";
 
 export async function GET(req: Request) {
   if (!takeQuota(clientKey(req) + ":uniprogs", 600).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });

@@ -36,6 +36,9 @@ export const FACT_FIELDS = {
   passing_score_min: { label: "Проходной балл (самый низкий по вузу)", kind: "text" },
   contract_fee: { label: "Контракт (плата за год)", kind: "range_money" },
   programs_count: { label: "Программ (направлений)", kind: "int" },
+  students_first_year: { label: "Студентов первого курса", kind: "int" },
+  graduates_year: { label: "Выпускников за год", kind: "int" },
+  dropout_rate_annual: { label: "Отчисляются за год (все курсы)", kind: "share" },
   // Страна
   tuition_public_bachelor: { label: "Обучение в государственных вузах (бакалавриат), в год", kind: "range_money" },
   tuition_public_master: { label: "Обучение в государственных вузах (магистратура), в год", kind: "range_money" },
@@ -48,6 +51,10 @@ export const FACT_FIELDS = {
   intake_months: { label: "Начало учёбы", kind: "text" },
   work_rights: { label: "Работа во время учёбы", kind: "text" },
   visa_note: { label: "Виза", kind: "text" },
+  proof_of_funds: { label: "Подтверждение средств для визы", kind: "money" },
+  tuition_public_semester: { label: "Плата в государственных вузах за семестр", kind: "range_money" },
+  application_deadline: { label: "Сроки подачи", kind: "text" },
+  post_study_work: { label: "Остаться после выпуска (поиск работы)", kind: "text" },
   tertiary_attainment: { label: "Взрослых с высшим образованием", kind: "share" },
 } as const satisfies Record<string, { label: string; kind: FactKind }>;
 
