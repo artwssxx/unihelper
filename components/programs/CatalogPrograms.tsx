@@ -8,6 +8,7 @@ import { FR_APPLY_NOTE } from "@/lib/ingest/programs";
 // Австралия — CRICOS (стоимость для иностранцев), США — College Scorecard по направлениям.
 
 type Prog = {
+  tuition_note?: string | null;
   id: string;
   name: string;
   degree_level: "foundation" | "bachelor" | "master" | "phd" | "other";
@@ -40,6 +41,12 @@ const SOURCE: Record<string, string> = {
   es_ruct: "RUCT, QEDU и SIIU, Министерство науки, инноваций и университетов Испании",
   onisep: "Onisep, Idéo (ODbL)",
   eacea_erasmus_mundus_catalogue: "Каталог Erasmus Mundus, EACEA (© European Union, CC BY 4.0)",
+  se_susa_navet: "Skolverket, Susa-navet (CC0)",
+  no_dbh: "HK-dir, DBH-data (NLOD 2.0)",
+  pt_infocursos: "DGEEC, Infocursos",
+  epvo: "ЕПВО, Министерство науки и высшего образования Казахстана",
+  kg_edugate: "EduGate, Министерство образования и науки Кыргызстана",
+  tj_ntc: "Национальный центр тестирования Таджикистана (ntc.tj)",
 };
 /** Подпись источника: своя или из реестра источников (название и лицензия). */
 const sourceLabel = (p: Prog) => {
@@ -78,9 +85,20 @@ function statsOf(p: Prog): { k: string; v: string }[] {
   if (num(e.passing_score_grant) != null) add("Проходной балл (грант)", String(num(e.passing_score_grant)));
   if (num(e.passing_score_contract) != null) add("Проходной балл (контракт)", String(num(e.passing_score_contract)));
   if (num(e.applicants) != null && p.source_id !== "parcoursup") add("Заявлений", fmt(num(e.applicants)!));
-  if (num(e.cutoff_score) != null) add(p.source_id === "es_ruct" ? "Проходная оценка (из 14)" : "Проходная оценка", `${String(num(e.cutoff_score)).replace(".", ",")}${num(e.cutoff_year) ? ` (${num(e.cutoff_year)})` : ""}`);
+  if (num(e.admitted) != null && p.source_id !== "parcoursup") add("Зачислено", fmt(num(e.admitted)!));
+  if (num(e.applicants_foreign_degree) != null) add("Заявлений с зарубежным дипломом", fmt(num(e.applicants_foreign_degree)!));
+  if (num(e.admitted_foreign_degree) != null) add("Зачислено с зарубежным дипломом", fmt(num(e.admitted_foreign_degree)!));
+  const studentsN = num(e.students) ?? num(e.students_enrolled);
+  if (studentsN != null) add("Студентов", fmt(studentsN));
+  if (e.international === true) add("Программа", "международная");
+  if (num(e.cutoff_score) != null) add(p.source_id === "es_ruct" ? "Проходная оценка (из 14)" : p.source_id === "no_dbh" ? "Проходной балл (Samordna opptak)" : "Проходная оценка", `${String(num(e.cutoff_score)).replace(".", ",")}${num(e.cutoff_year) ? ` (${num(e.cutoff_year)})` : ""}`);
   if (num(e.scholarship_percent) != null) add("Стипендия вуза", `до ${num(e.scholarship_percent)}% платы`);
-  if (p.source_id !== "cricos" && p.tuition_min != null && p.currency) add("Плата за год", `${fmt(p.tuition_min)}${p.tuition_max && p.tuition_max !== p.tuition_min ? `–${fmt(p.tuition_max)}` : ""} ${p.currency}`);
+  // Период платы — из источника: «за год» только если источник так говорит (иначе — «Плата» и пояснение источника).
+  if (p.source_id !== "cricos" && p.tuition_min != null && p.currency) {
+    const yearly = !p.tuition_note || (!/не подписан|не указан|not stated/i.test(p.tuition_note) && /год|year/i.test(p.tuition_note));
+    add(yearly ? "Плата за год" : "Плата", `${fmt(p.tuition_min)}${p.tuition_max && p.tuition_max !== p.tuition_min ? `–${fmt(p.tuition_max)}` : ""} ${p.currency}`);
+  }
+  if (typeof e.entrance === "string" && e.entrance) add("Вступительные", e.entrance.length > 40 ? `${e.entrance.slice(0, 38)}…` : e.entrance);
   if (p.source_id === "eacea_erasmus_mundus_catalogue") {
     const countries = Array.isArray(e.consortium_countries) ? e.consortium_countries.length : 0;
     if (countries) add("Стран в консорциуме", String(countries));
@@ -90,6 +108,10 @@ function statsOf(p: Prog): { k: string; v: string }[] {
     if (typeof e.certification_ru === "string" && e.certification_ru) add("Диплом", e.certification_ru.length > 40 ? `${e.certification_ru.slice(0, 38)}…` : e.certification_ru);
     if (num(e.cost_total_max) != null && p.tuition_min == null) add("Весь цикл", `до ${fmt(num(e.cost_total_max)!)} EUR`);
   }
+  if (typeof e.application_deadline === "string" && /^\d{4}-\d{2}-\d{2}/.test(e.application_deadline)) add("Подача до", new Date(e.application_deadline).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Tashkent" }));
+  if (num(e.avg_entry_grade) != null) add("Средний балл поступивших (из 20)", String(num(e.avg_entry_grade)).replace(".", ","));
+  if (num(e.completion_on_time) != null && num(e.completion_on_time)! <= 1) add("Заканчивают вовремя", `${Math.round(num(e.completion_on_time)! * 100)}%`);
+  if (typeof e.extra_exam === "string" && e.extra_exam) add("Доп. экзамен", e.extra_exam.length > 40 ? `${e.extra_exam.slice(0, 38)}…` : e.extra_exam);
   if (p.duration_months) add("Длительность", `${p.duration_months} мес.`);
   return out;
 }
@@ -168,6 +190,7 @@ export default function CatalogPrograms({ instId, total }: { instId: string; tot
                   ))}
                 </ul>
               )}
+              {p.tuition_note && p.tuition_min != null && (/не подписан|не указан/i.test(p.tuition_note) || !/год|year/i.test(p.tuition_note)) && <p className="mt-1 text-xs text-muted">{p.tuition_note}</p>}
               {p.official_url && (
                 <a href={p.official_url} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-primary">
                   Страница программы <I.External size={12} />

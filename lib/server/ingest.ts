@@ -55,19 +55,18 @@ export async function updateReleaseCount(id: string, records: number) {
   check(await db().from("source_releases").update({ records }).eq("id", id), "source_releases count");
 }
 
-/** Вузы ROR: upsert по ror_id, синонимы перезаписываются, внешние ID — без дублей. Возвращает ror_id → uuid. */
+/** Вузы ROR: upsert по ror_id, синонимы и внешние ID — только добавляются, без дублей. Возвращает ror_id → uuid. */
 export async function upsertInstitutions(batch: NormalizedInstitution[], verifiedAt: string): Promise<Map<string, string>> {
   const rows = batch.map((b) => ({ ...b.row, verified_at: verifiedAt, updated_at: new Date().toISOString() }));
   const saved = check(await db().from("institutions").upsert(rows, { onConflict: "ror_id" }).select("id, ror_id"), "institutions upsert") as { id: string; ror_id: string }[];
   const map = new Map(saved.map((s) => [s.ror_id, s.id]));
-  const ids = [...map.values()];
-  for (const part of chunked(ids, 300)) check(await db().from("institution_aliases").delete().in("institution_id", part), "aliases delete");
+  // Синонимы ROR только добавляем: удаление стёрло бы названия из других источников (ETER, Минвуз, местные названия).
   const aliases = batch.flatMap((b) => {
     const id = map.get(b.row.ror_id);
     const seen = new Set<string>();
     return id ? b.aliases.filter((a) => !seen.has(a.alias) && seen.add(a.alias)).map((a) => ({ institution_id: id, ...a })) : [];
   });
-  for (const part of chunked(aliases, 1000)) check(await db().from("institution_aliases").insert(part), "aliases insert");
+  for (const part of chunked(aliases, 1000)) check(await db().from("institution_aliases").upsert(part, { onConflict: "institution_id,alias", ignoreDuplicates: true }), "aliases upsert");
   const extIds = batch.flatMap((b) => {
     const id = map.get(b.row.ror_id);
     return id ? [{ institution_id: id, namespace: "ror", value: b.row.ror_id }, ...b.ids.map((x) => ({ institution_id: id, ...x }))] : [];
@@ -93,8 +92,13 @@ export async function institutionsOf(country: string): Promise<InstitutionLite[]
 /** Синонимы вузов страны (для сопоставления по названию). */
 export async function aliasesOf(ids: string[]): Promise<{ institution_id: string; alias: string }[]> {
   const out: { institution_id: string; alias: string }[] = [];
+  // База отдаёт не больше 1000 строк за запрос: у части вузов десятки синонимов — читаем постранично.
   for (const part of chunked(ids, 300)) {
-    out.push(...(check(await db().from("institution_aliases").select("institution_id, alias").in("institution_id", part), "aliases select") as { institution_id: string; alias: string }[]));
+    for (let from = 0; ; from += 1000) {
+      const page = check(await db().from("institution_aliases").select("institution_id, alias").in("institution_id", part).order("institution_id").order("alias").range(from, from + 999), "aliases select") as { institution_id: string; alias: string }[];
+      out.push(...page);
+      if (page.length < 1000) break;
+    }
   }
   return out;
 }

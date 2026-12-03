@@ -222,6 +222,19 @@ describe("Europass QDR: программы", () => {
     expect(qdrDegree({ title: "Diplomirani ekonomist (VS)", titleLocal: null, eqf: 6 }, { 6: true, 7: false })).toBe("bachelor");
   });
 
+  it("обрезанное английское название заменяется полным местным", () => {
+    const g = parseTurtle(`@prefix elm: <http://data.europa.eu/snb/model/ontology/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rov: <http://www.w3.org/ns/regorg#> .
+<urn:lo> a elm:LearningOpportunity; elm:status "released"; dct:title "Academic bachelor's degree in mathematics for education and ..."@en,
+  "Univerzitetni diplomirani profesor matematike"@sl; elm:learningAchievementSpecification <urn:q>; elm:providedBy <urn:o> .
+<urn:q> a elm:Qualification; elm:EQFLevel <http://data.europa.eu/snb/eqf/6> .
+<urn:o> a elm:Organisation; rov:legalName "University of Maribor"@en .`);
+    const [p] = qdrPrograms(g);
+    expect(p.title).toBe("Univerzitetni diplomirani profesor matematike");
+    expect(p.titleLocal).toBeNull();
+  });
+
   it("продолжительность, язык, факультет", () => {
     expect(durationMonths("P2Y")).toBe(24);
     expect(durationMonths("P3Y6M")).toBe(42);

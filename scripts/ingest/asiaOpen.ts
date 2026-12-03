@@ -239,9 +239,9 @@ async function ingest(ctx: Ctx, p: PartInput): Promise<Record<string, number>> {
       rows.push({ ...r.row, institution_id: id, verified_at: verifiedAt, updated_at: verifiedAt });
     }
     const uniq = [...new Map(rows.map((r) => [r.external_key as string, r])).values()];
-    await inSlices(ctx, "programs", uniq, 250, async (part) => {
+    await inSlices(ctx, "programs", uniq, 100, async (part) => {
       c.programs_saved += await upsertPrograms(part);
-      if (c.programs_saved % 5000 < 250) ctx.log(`программ сохранено ${c.programs_saved}`);
+      if (c.programs_saved % 5000 < 100) ctx.log(`программ сохранено ${c.programs_saved}`);
     });
     await updateReleaseCount(releaseId, insts.length);
     await finishRun(runId, c.failed ? "partial" : "ok", c);

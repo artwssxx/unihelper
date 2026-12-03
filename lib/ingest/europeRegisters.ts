@@ -525,7 +525,9 @@ export function qdrPrograms(g: TtlGraph, quals: Map<string, QdrQual> = new Map()
     if (q.eqf !== 6 && q.eqf !== 7) continue;
     const en = textIn(n, "dct:title", ["en"]);
     const local = vals(n, "dct:title").find((t) => t.t === "lit" && t.lang && t.lang !== "en" && t.v.trim());
-    const title = clip(en?.v ?? local?.v ?? q.title, 300);
+    // Английское название, обрезанное в источнике («… and ...»), хуже полного местного.
+    const enCut = en && /(\.\.\.|…)\s*$/.test(en.v) && local ? null : en;
+    const title = clip(enCut?.v ?? local?.v ?? en?.v ?? q.title, 300);
     const orgId = refs(n, "elm:providedBy")[0];
     const org = g.get(orgId ?? "");
     const orgName = textIn(org, "rov:legalName", ["en"])?.v.trim();

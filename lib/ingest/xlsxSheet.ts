@@ -40,7 +40,8 @@ export const xmlText = (s: string) =>
   );
 
 /** Текст всех <t> внутри узла (общая строка может состоять из нескольких фрагментов с форматированием). */
-const runs = (xml: string) => [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => xmlText(m[1])).join("");
+// Подсказки чтения (фуригана, <rPh>) — не часть текста: «学校名ガッコウメイ» → «学校名».
+const runs = (xml: string) => [...xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "").matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => xmlText(m[1])).join("");
 
 export function sharedStrings(xml: string): string[] {
   return [...xml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => runs(m[1]));
