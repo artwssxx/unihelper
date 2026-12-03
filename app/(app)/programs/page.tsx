@@ -125,7 +125,14 @@ export default function ProgramsPage() {
   const rows: Row[] = tab === "match" ? all : [...all, ...outside];
   const tabRows = rows.filter((i) => (tab === "mine" ? mine.includes(i.program.id) : tab === "custom" ? i.program.isCustom : true));
   const presentCountries = [...new Set(tabRows.map((i) => i.program.country))].sort((a, b) => countryName(a).localeCompare(countryName(b), "ru"));
-  const detail = detailId ? [...all, ...outside].find((i) => i.program.id === detailId) ?? null : null;
+  // Оценку можно открыть для любой программы: не из подбора (другие страны или направления) — считаем на месте.
+  const detail: Row | null = (() => {
+    if (!detailId) return null;
+    const hit = [...all, ...outside].find((i) => i.program.id === detailId);
+    if (hit) return hit;
+    const p = [...programs, ...custom, ...pooled].find((x) => x.id === detailId);
+    return p ? { program: p, fit: evaluateProgram(effProfile, p), outside: true } : null;
+  })();
   const closeDetail = () => {
     setDetailId(null);
     // Убираем ?open= из адреса, чтобы карточка не открывалась снова при обновлении страницы.
@@ -269,13 +276,11 @@ export default function ProgramsPage() {
       {tab === "world" ? (
         <WorldCatalog
           myCountries={profile.targetCountries}
+          profile={effProfile}
           major={major ?? profile.major}
           onAdd={(p) => saveCustom(p)}
           onManual={(h) => setAdding({ ...emptyCustom(h.name, h.country, h.web, major ?? profile.major), fresh: true } as Program)}
-          onOpen={(id) => {
-            if (all.some((i) => i.program.id === id)) setDetailId(id);
-            else setNote("Эта программа есть в каталоге, но не подходит под твои страны или специальность. Поменяй их в профиле, чтобы увидеть оценку.");
-          }}
+          onOpen={(id) => setDetailId(id)}
         />
       ) : (
       <>
@@ -439,8 +444,7 @@ export default function ProgramsPage() {
           onClose={() => setAdding(null)}
           onOpenCatalog={(id) => {
             setAdding(null);
-            if (all.some((i) => i.program.id === id)) setDetailId(id);
-            else setNote("Этот вуз уже есть в каталоге, но не подходит под выбранную специальность или страны — поменяй их в профиле или в фильтрах.");
+            setDetailId(id);
           }}
         />
       )}
@@ -490,7 +494,7 @@ function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchI
 }
 
 function Detail(props: {
-  item: MatchItem; canSeeReasons: boolean; inList: boolean;
+  item: Row; canSeeReasons: boolean; inList: boolean;
   onToggle: () => void; onClose: () => void; onLead: () => void; onEdit: () => void; onRemove: () => void;
 }) {
   const { program: p, fit } = props.item;
@@ -514,6 +518,7 @@ function Detail(props: {
           <button className="flex h-10 w-10 flex-none items-center justify-center rounded-xl text-muted hover:bg-line-3" aria-label="Закрыть" onClick={props.onClose}><I.Close size={20} /></button>
         </div>
         <div className="mt-4"><FitPills fit={fit} /></div>
+        {props.item.outside && <p className="mt-3 rounded-xl bg-line-3 px-3 py-2 text-xs text-body">Не по твоим странам или направлениям из профиля — в подборе не показывается, но оценка посчитана.</p>}
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-2xl bg-primary-soft p-4">

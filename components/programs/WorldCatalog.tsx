@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
-import UniDetails, { loadUniProfileRetry } from "@/components/programs/UniDetails";
+import UniDetails, { loadUniProfileRetry, useUniProfile } from "@/components/programs/UniDetails";
+import FitPills from "@/components/FitPills";
+import { evaluateProgram } from "@/lib/scoring/fit";
 import EmptyState from "@/components/ui/EmptyState";
 import { fmtOf } from "@/lib/format";
 import { countryName } from "@/lib/countries";
-import type { Major, Program } from "@/lib/types";
+import type { Major, Profile, Program } from "@/lib/types";
 import { programFromProfile } from "@/lib/uniProfile";
 import { withOfficialFacts, type UniFacts } from "@/lib/uniFacts";
 import { useLang } from "@/lib/i18n/lang";
@@ -21,6 +23,8 @@ type Res = { items: Hit[]; total: number; page: number; pages: number; totalWorl
  */
 export default function WorldCatalog(props: {
   myCountries?: string[];
+  /** Профиль для оценки прямо в «Подробнее» — без добавления вуза в подборку. */
+  profile: Profile;
   major: Major;
   onAdd: (p: Program) => void;
   onManual: (h: Hit) => void;
@@ -125,7 +129,7 @@ export default function WorldCatalog(props: {
             <div className="mt-auto flex flex-wrap gap-2 pt-2">
               {h.programId ? (
                 <button className="btn-secondary w-full py-2 text-sm" onClick={() => props.onOpen(h.programId!)}>
-                  <I.Check size={15} /> Есть в подборке — открыть оценку
+                  <I.Check size={15} /> Есть в каталоге — открыть оценку
                 </button>
               ) : (
                 <>
@@ -169,6 +173,7 @@ export default function WorldCatalog(props: {
               </button>
             </div>
             <div className="mt-4 space-y-5">
+              <QuickFit hit={open} profile={props.profile} major={props.major} />
               <OfficialFacts country={open.country} facts={open.facts} />
               <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} />
             </div>
@@ -183,6 +188,28 @@ export default function WorldCatalog(props: {
           <button className="btn-secondary px-3 py-2 text-sm" disabled={res.page >= res.pages} onClick={() => go(res.page + 1)}>Дальше <I.ChevronRight size={16} /></button>
         </nav>
       )}
+    </section>
+  );
+}
+
+/**
+ * Оценка любого вуза из справочника по профилю ученика — сразу в «Подробнее», без добавления в подборку и без лимита своих вузов.
+ * Метки ставит код подбора (evaluateProgram) по карточке вуза; у вузов США — по официальной статистике.
+ */
+function QuickFit({ hit, profile, major }: { hit: Hit; profile: Profile; major: Major }) {
+  const ref = useMemo(() => ({ name: hit.name, country: hit.country, web: hit.web }), [hit.name, hit.country, hit.web]);
+  const { data } = useUniProfile(ref);
+  const fit = useMemo(() => (data ? evaluateProgram(profile, withOfficialFacts(programFromProfile(ref, data.profile, major), hit.facts)) : null), [data, profile, major, ref, hit.facts]);
+  if (!fit) return null;
+  return (
+    <section className="rounded-2xl border border-line p-4" aria-label="Оценка по твоему профилю">
+      <h3 className="font-extrabold">Оценка по твоему профилю</h3>
+      <div className="mt-2"><FitPills fit={fit} /></div>
+      <p className="mt-2 text-xs text-muted">
+        {hit.facts?.us
+          ? "Считает UniHelper по официальной статистике США и карточке вуза, собранной ИИ, — сверь цифры на сайте. Причины и что усилить — после «Добавить в подборку»."
+          : "Считает UniHelper по карточке вуза, собранной ИИ, — сверь цифры на сайте. Причины и что усилить — после «Добавить в подборку»."}
+      </p>
     </section>
   );
 }
