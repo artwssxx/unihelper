@@ -4,11 +4,11 @@ import { supabaseAdmin } from "./supabase";
 // Админка каталога данных: обзор источников и запусков, полнота по странам, очередь допроверки.
 // Допроверка меняет только review_status / review_note — сами данные правятся повторным импортом.
 
-export const REVIEW_KINDS = ["sources", "scholarships", "institutions", "deadlines"] as const;
+export const REVIEW_KINDS = ["sources", "scholarships", "institutions", "programs", "deadlines"] as const;
 export type ReviewKind = (typeof REVIEW_KINDS)[number];
 export type ReviewStatus = "pending" | "approved" | "flagged";
 
-const TABLE: Record<ReviewKind, string> = { sources: "data_sources", scholarships: "scholarships", institutions: "institutions", deadlines: "catalog_deadlines" };
+const TABLE: Record<ReviewKind, string> = { sources: "data_sources", scholarships: "scholarships", institutions: "institutions", programs: "catalog_programs", deadlines: "catalog_deadlines" };
 
 function db() {
   const c = supabaseAdmin();
@@ -39,26 +39,40 @@ export async function catalogOverview() {
     admissionStats: await count("admission_statistics"),
     costs: await count("catalog_costs"),
     programs: await count("catalog_programs"),
+    programsPending: await count("catalog_programs", "pending"),
     evidence: await count("field_evidence"),
   };
   return { sources: sources.data ?? [], runs: runs.data ?? [], coverage: coverage.data ?? [], totals };
 }
 
-export async function reviewQueue(kind: ReviewKind, opts: { status: ReviewStatus | "all"; q?: string; country?: string; page?: number }) {
+export type QueueFilter = { status: ReviewStatus | "all"; q?: string; country?: string; source?: string };
+
+/** Условия очереди — одни и те же для показа и для «одобрить всё по фильтру». */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function applyFilter(kind: ReviewKind, q: any, f: QueueFilter) {
+  if (f.status !== "all") q = q.eq("review_status", f.status);
+  const term = f.q?.trim().replace(/[%,()]/g, " ");
+  if (term) q = kind === "deadlines" ? q.ilike("entity_id", `%${term}%`) : q.ilike("name", `%${term}%`);
+  const cc = f.country?.trim().toUpperCase();
+  if (cc && /^[A-Z]{2}$/.test(cc)) {
+    if (kind === "institutions" || kind === "programs") q = q.eq("country_code", cc);
+    if (kind === "scholarships") q = q.eq("host_country", cc);
+  }
+  if (f.source && /^[a-z0-9_]{2,60}$/.test(f.source) && (kind === "institutions" || kind === "programs")) q = q.eq("source_id", f.source);
+  return q;
+}
+
+export async function reviewQueue(kind: ReviewKind, opts: QueueFilter & { page?: number }) {
   const size = 30;
   const from = (opts.page ?? 0) * size;
   const cols: Record<ReviewKind, string> = {
     sources: "id, name, publisher, url, license, commercial_use, redistribution, rag_use, training_use, status, http_status, limitations, verification_status, review_status, review_note, verified_at",
     scholarships: "id, provider, name, host_country, degree_levels, official_url, apply_url, summary, uz_eligible, tuition_coverage, living_coverage, travel_coverage, amount_text, verification_status, review_status, review_note, verified_at",
     institutions: "id, ror_id, name, country_code, city, website, domains, source_id, verification_status, review_status, review_note, verified_at",
+    programs: "id, name, institution_name, country_code, city, degree_level, field, official_url, tuition_min, currency, tuition_note, academic_year, source_id, extra, verification_status, review_status, review_note, verified_at",
     deadlines: "id, entity_type, entity_id, cycle, deadline_type, opens_at, closes_at, date_precision, status, note, source_url, verification_status, review_status, verified_at",
   };
-  let q = db().from(TABLE[kind]).select(cols[kind], { count: "exact" });
-  if (opts.status !== "all") q = q.eq("review_status", opts.status);
-  const term = opts.q?.trim().replace(/[%,()]/g, " ");
-  if (term) q = kind === "deadlines" ? q.ilike("entity_id", `%${term}%`) : q.ilike("name", `%${term}%`);
-  if (opts.country && kind === "institutions") q = q.eq("country_code", opts.country.toUpperCase());
-  if (opts.country && kind === "scholarships") q = q.eq("host_country", opts.country.toUpperCase());
+  let q = applyFilter(kind, db().from(TABLE[kind]).select(cols[kind], { count: "exact" }), opts);
   q = kind === "deadlines" ? q.order("closes_at", { ascending: true, nullsFirst: false }) : q.order("name", { ascending: true });
   const { data, count: total, error } = await q.range(from, from + size - 1);
   if (error) throw new Error(error.message);
@@ -82,6 +96,14 @@ export async function reviewQueue(kind: ReviewKind, opts: { status: ReviewStatus
     for (const r of rows) r.stats = byId.get(r.id as string) ?? null;
   }
   return { rows, total: total ?? 0, page: opts.page ?? 0, size, evidence, deadlines };
+}
+
+/** «Одобрить всё по фильтру»: меняет статус у всех записей, подходящих под те же условия, что видит админ в очереди. */
+export async function setReviewWhere(kind: ReviewKind, f: QueueFilter, status: ReviewStatus): Promise<number> {
+  const patch: Record<string, unknown> = { review_status: status };
+  const { error, count: n } = await applyFilter(kind, db().from(TABLE[kind]).update(patch, { count: "exact" }), f);
+  if (error) throw new Error(error.message);
+  return n ?? 0;
 }
 
 export async function setReview(kind: ReviewKind, ids: string[], status: ReviewStatus, note: string | null) {

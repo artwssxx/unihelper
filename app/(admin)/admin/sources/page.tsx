@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import { countryName } from "@/lib/countries";
 
@@ -12,10 +12,16 @@ type Overview = {
   totals: Record<string, number>;
 };
 type Queue = { rows: Row[]; total: number; page: number; size: number; evidence: Row[]; deadlines: Row[] };
-type Kind = "scholarships" | "sources" | "institutions" | "deadlines";
+type Kind = "scholarships" | "sources" | "institutions" | "programs" | "deadlines";
 type Status = "pending" | "approved" | "flagged" | "all";
 
-const KIND_NAME: Record<Kind, string> = { scholarships: "Стипендии", sources: "Источники", institutions: "Вузы", deadlines: "Сроки" };
+const KIND_NAME: Record<Kind, string> = { scholarships: "Стипендии", sources: "Источники", institutions: "Вузы", programs: "Программы", deadlines: "Сроки" };
+// Источники записей вузов и программ — для фильтра и «одобрить всё по фильтру».
+const SOURCES: Record<"institutions" | "programs", [string, string][]> = {
+  institutions: [["ror", "ROR"], ["college_scorecard", "College Scorecard"], ["parcoursup", "Parcoursup"], ["mon_master", "Mon Master"], ["cricos", "CRICOS"]],
+  programs: [["parcoursup", "Parcoursup"], ["mon_master", "Mon Master"], ["cricos", "CRICOS"], ["college_scorecard", "College Scorecard"]],
+};
+const LEVEL_NAME = { foundation: "foundation", bachelor: "бакалавриат", master: "магистратура", phd: "докторантура", other: "другое" } as Record<string, string>;
 const STATUS_NAME: Record<Status, string> = { pending: "На допроверке", approved: "Одобрено", flagged: "Есть вопросы", all: "Все" };
 const RIGHT = { yes: "да", no: "нет", unknown: "?" } as Record<string, string>;
 const COVER = { full: "полностью", partial: "частично", none: "нет", unknown: "неизвестно" } as Record<string, string>;
@@ -30,7 +36,7 @@ export default function AdminSources() {
       <div>
         <h1 className="text-[30px] font-extrabold tracking-tight">Источники и допроверка</h1>
         <p className="mt-1 max-w-[820px] text-sm text-body">
-          Глобальный каталог: вузы мира (ROR), статистика и стоимость вузов США (College Scorecard), стипендии с официальных страниц.
+          Глобальный каталог: вузы мира (ROR), статистика и стоимость вузов США (College Scorecard), программы национальных баз (Франция — Parcoursup и Mon Master, Австралия — CRICOS, США — College Scorecard), стипендии с официальных страниц.
           У каждой записи — источник, дата проверки и доказательства. Записи из проверенных источников помечены «проверено», но ждут допроверки здесь.
           Импорт — <code>scripts/ingest/run.ts</code>, отчёт об источниках — <code>docs/data-sources/SOURCE_AUDIT.md</code>.
         </p>
@@ -63,7 +69,7 @@ function OverviewTab() {
     ["Стипендий", t.scholarships, `на допроверке ${t.scholarshipsPending}`],
     ["Сроков", t.deadlines],
     ["Доказательств", t.evidence, "URL + цитата"],
-    ["Программ", t.programs, "национальные базы — следующий этап"],
+    ["Программ", t.programs, `Франция, Австралия, США; на допроверке ${t.programsPending ?? 0}`],
   ];
   return (
     <div className="space-y-5">
@@ -154,23 +160,31 @@ function QueueTab() {
   const [status, setStatus] = useState<Status>("pending");
   const [q, setQ] = useState("");
   const [country, setCountry] = useState("");
+  const [source, setSource] = useState("");
   const [page, setPage] = useState(0);
   const [data, setData] = useState<Queue | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  const latest = useRef("");
   const load = useCallback(async () => {
     setBusy(true);
     setErr(null);
     const sp = new URLSearchParams({ view: "queue", kind, status, page: String(page) });
     if (q.trim()) sp.set("q", q.trim());
     if (country.trim()) sp.set("country", country.trim());
+    if (source && (kind === "institutions" || kind === "programs")) sp.set("source", source);
+    latest.current = sp.toString();
+    // Пока грузится новый фильтр, старые цифры не показываем — «одобрить всё» должно видеть то, к чему применится.
+    setData(null);
     const r = await fetch(`/api/admin/catalog?${sp}`, { cache: "no-store" }).catch(() => null);
     const j = r ? await r.json().catch(() => null) : null;
     setBusy(false);
     if (!r?.ok) return setErr(j?.error ?? "Не удалось загрузить");
+    // Ответ на старый запрос (вид или фильтр уже сменили) не показываем: иначе «одобрить всё» применится не к тому.
+    if (sp.toString() !== latest.current) return;
     setData(j);
-  }, [kind, status, page, q, country]);
+  }, [kind, status, page, q, country, source]);
   useEffect(() => { void load(); }, [load]);
 
   async function review(ids: string[], next: Exclude<Status, "all">) {
@@ -184,13 +198,23 @@ function QueueTab() {
     void load();
   }
 
+  /** Все записи под текущим фильтром — одним запросом (для десятков тысяч вузов и программ из проверенных источников). */
+  async function reviewAll(next: Exclude<Status, "all">) {
+    if (!data?.total) return;
+    if (!confirm(`Поставить «${STATUS_NAME[next]}» всем ${data.total.toLocaleString("ru-RU")} записям под текущим фильтром?`)) return;
+    const where = { status, ...(q.trim() ? { q: q.trim() } : {}), ...(country.trim() ? { country: country.trim() } : {}), ...(source && (kind === "institutions" || kind === "programs") ? { source } : {}) };
+    const r = await fetch("/api/admin/catalog", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, where, status: next }) }).catch(() => null);
+    if (!r?.ok) return setErr("Не удалось сохранить");
+    void load();
+  }
+
   const rows = data?.rows ?? [];
   const pages = data ? Math.max(1, Math.ceil(data.total / data.size)) : 1;
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
         {(Object.keys(KIND_NAME) as Kind[]).map((k) => (
-          <button key={k} className="chip px-3 py-1.5 text-sm" data-on={kind === k} onClick={() => { setKind(k); setPage(0); }}>{KIND_NAME[k]}</button>
+          <button key={k} className="chip px-3 py-1.5 text-sm" data-on={kind === k} onClick={() => { setKind(k); setPage(0); setSource(""); setData(null); }}>{KIND_NAME[k]}</button>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -198,11 +222,20 @@ function QueueTab() {
           {(Object.keys(STATUS_NAME) as Status[]).map((k) => <option key={k} value={k}>{STATUS_NAME[k]}</option>)}
         </select>
         <input className="input min-w-0 flex-[1_1_220px]" placeholder={kind === "deadlines" ? "id стипендии или программы" : "Поиск по названию"} value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
-        {(kind === "institutions" || kind === "scholarships") && (
+        {(kind === "institutions" || kind === "scholarships" || kind === "programs") && (
           <input className="input w-24" maxLength={2} placeholder="Страна" aria-label="Код страны" value={country} onChange={(e) => { setCountry(e.target.value.toUpperCase()); setPage(0); }} />
+        )}
+        {(kind === "institutions" || kind === "programs") && (
+          <select className="input w-auto" value={source} onChange={(e) => { setSource(e.target.value); setPage(0); }} aria-label="Источник">
+            <option value="">Все источники</option>
+            {SOURCES[kind].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
         )}
         {rows.length > 0 && status === "pending" && (
           <button className="btn-secondary py-2 text-sm" onClick={() => confirm(`Одобрить ${rows.length} записей на этой странице?`) && review(rows.map((r) => String(r.id)), "approved")}>Одобрить показанные</button>
+        )}
+        {data && data.total > rows.length && status === "pending" && (
+          <button className="btn-secondary py-2 text-sm" onClick={() => reviewAll("approved")}>{`Одобрить всё по фильтру · ${data.total.toLocaleString("ru-RU")}`}</button>
         )}
       </div>
       {err && <p className="rounded-xl bg-red-soft px-4 py-3 text-sm text-red">{err}</p>}
@@ -248,6 +281,7 @@ function rowMeta(kind: Kind, r: Row): string {
   if (kind === "institutions") return [r.country_code ? countryName(String(r.country_code)) : null, r.city, r.ror_id ? `ROR ${r.ror_id}` : `источник ${s(r.source_id)}`].filter(Boolean).join(" · ");
   if (kind === "scholarships") return [s(r.provider), r.host_country ? countryName(String(r.host_country)) : null, (r.degree_levels as string[] | null)?.join(", ")].filter(Boolean).join(" · ");
   if (kind === "sources") return [s(r.publisher), s(r.license), `статус ${s(r.status)}`].join(" · ");
+  if (kind === "programs") return [s(r.institution_name), r.country_code ? countryName(String(r.country_code)) : null, r.city, LEVEL_NAME[String(r.degree_level)], `источник ${s(r.source_id)}`].filter(Boolean).join(" · ");
   return [r.entity_type, r.cycle, r.status, r.date_precision].filter(Boolean).join(" · ");
 }
 
@@ -295,6 +329,26 @@ function RowBody({ kind, r, evidence, deadlines }: { kind: Kind; r: Row; evidenc
       <div className="space-y-1">
         <div className="flex flex-wrap gap-3 text-xs"><Link_ href={r.website}>сайт</Link_>{r.ror_id ? <Link_ href={`https://ror.org/${r.ror_id}`}>запись ROR</Link_> : null}</div>
         {st && <p>{`Приём: ${st.acceptance_rate != null ? `${Math.round(Number(st.acceptance_rate) * 1000) / 10}%` : "—"} · SAT ${s(st.sat_25)}–${s(st.sat_75)} · студентов ${s(st.enrolled)}`}</p>}
+      </div>
+    );
+  }
+  if (kind === "programs") {
+    const e = (r.extra ?? {}) as Row;
+    const facts = [
+      r.field ? `направление: ${s(r.field)}` : null,
+      r.tuition_min != null ? `стоимость: ${s(r.tuition_min)} ${s(r.currency)}${r.tuition_note ? ` (${s(r.tuition_note)})` : ""}` : null,
+      e.access_rate != null ? `предложение получили ${s(e.access_rate)}% кандидатов` : null,
+      e.capacity != null ? `мест ${s(e.capacity)}` : null,
+      e.applications != null ? `заявок ${s(e.applications)}` : null,
+      e.candidates != null ? `кандидатов ${s(e.candidates)}` : null,
+      e.annual_tuition != null ? `≈ ${s(e.annual_tuition)} AUD в год` : null,
+      e.graduates != null ? `выпускников ${s(e.graduates)}` : null,
+      r.academic_year ? `набор ${s(r.academic_year)}` : null,
+    ].filter(Boolean);
+    return (
+      <div className="space-y-1">
+        {facts.length > 0 && <p>{facts.join(" · ")}</p>}
+        <Link_ href={r.official_url}>страница программы</Link_>
       </div>
     );
   }

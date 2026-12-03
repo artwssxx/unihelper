@@ -3,7 +3,8 @@
 //   node --conditions=react-server --import tsx scripts/ingest/run.ts <источник> [--dry-run] [--limit=N] [--file=путь]
 //
 // Источники: sources (реестр из docs/data-sources/sources_catalog.json), ror (дамп ROR JSON), scorecard (College Scorecard CSV),
-// scholarships (data/catalog/scholarships/*.json). --dry-run ничего не пишет в базу, только считает и показывает примеры.
+// scholarships (data/catalog/scholarships/*.json), parcoursup и mon_master (Франция), cricos (Австралия),
+// scorecard_fos (программы вузов США). --dry-run ничего не пишет в базу, только считает и показывает примеры.
 // Ключи — из .env.local (service role используется только через lib/server). Файлы выгрузок не коммитятся.
 
 import { readFileSync } from "node:fs";
@@ -26,6 +27,10 @@ const ADAPTERS: Record<string, () => Promise<{ run: (ctx: Ctx) => Promise<Record
   ror: () => import("./ror"),
   scorecard: () => import("./scorecard"),
   scholarships: () => import("./scholarships"),
+  parcoursup: () => import("./parcoursup"),
+  mon_master: () => import("./monmaster"),
+  cricos: () => import("./cricos"),
+  scorecard_fos: () => import("./scorecardFos"),
 };
 
 async function main() {

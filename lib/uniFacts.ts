@@ -8,6 +8,10 @@ import type { Program } from "./types";
 export type UsControl = "public" | "private_nonprofit" | "private_forprofit";
 
 export interface UniFacts {
+  /** id записи каталога — по нему «Подробнее» показывает программы из национальных баз. */
+  instId: string | null;
+  /** Сколько программ этого вуза есть в национальных базах (Франция, Австралия, США). */
+  programs: number | null;
   /** Название в реестре ROR, если заметно отличается от названия в списке (обычно английское). */
   altName: string | null;
   city: string | null;
@@ -93,4 +97,4 @@ export function withOfficialFacts(p: Program, f: UniFacts | null | undefined): P
 }
 
 /** Есть ли что показать, кроме названия. */
-export const hasFacts = (f: UniFacts | null | undefined) => Boolean(f && (f.altName || f.city || f.founded || f.acronym || f.us || f.ai));
+export const hasFacts = (f: UniFacts | null | undefined) => Boolean(f && (f.altName || f.city || f.founded || f.acronym || f.programs || f.us || f.ai));

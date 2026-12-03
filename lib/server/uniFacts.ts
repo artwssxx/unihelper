@@ -14,6 +14,7 @@ type Inst = InstCandidate & {
   admission_statistics: Record<string, unknown>[] | null;
   catalog_costs: { cost_type: string; amount_min: number | string | null }[] | null;
   institution_aliases: { alias: string }[] | null;
+  catalog_programs: { count: number }[] | null;
 };
 
 const TTL = 60 * 60 * 1000;
@@ -42,7 +43,7 @@ export async function uniFacts(refs: Ref[], lang: Lang): Promise<(UniFacts | nul
     // Одним запросом — запись каталога со статистикой, стоимостью и сокращением (вложенные таблицы по внешним ключам):
     // время уходит на сеть, а не на базу.
     const cols =
-      "id, name, city, established, domains, base_domains, country_code, parent_ror, admission_statistics(acceptance_rate, sat_25, sat_75, enrolled, extra), catalog_costs(cost_type, amount_min), institution_aliases(alias)";
+      "id, name, city, established, domains, base_domains, country_code, parent_ror, admission_statistics(acceptance_rate, sat_25, sat_75, enrolled, extra), catalog_costs(cost_type, amount_min), institution_aliases(alias), catalog_programs(count)";
     const inst = () =>
       db.from("institutions").select(cols).in("catalog_costs.cost_type", ["tuition", "total"]).eq("institution_aliases.kind", "acronym");
     const pKeys = todo.flatMap(({ r }) => LANGS.map((l) => uniKey(l, r.country, r.name)));
@@ -79,6 +80,8 @@ export async function uniFacts(refs: Ref[], lang: Lang): Promise<(UniFacts | nul
       const extra = (s?.extra ?? {}) as Record<string, unknown>;
       const p = [lang, ...LANGS.filter((l) => l !== lang)].map((l) => prof.get(uniKey(l, r.country, r.name))).find((x) => x && x.known !== false);
       const f: UniFacts = {
+        instId: inst?.id ?? null,
+        programs: inst?.catalog_programs?.[0]?.count || null,
         altName: inst ? altNameOf(r.name, inst.name) : null,
         city: inst?.city ?? null,
         founded: inst?.established ?? null,

@@ -154,3 +154,27 @@ export async function upsertScholarship(row: Record<string, unknown>, deadlines:
   check(await db().from("field_evidence").delete().eq("entity_type", "scholarship").eq("entity_id", id), "evidence delete");
   if (evidence.length) check(await db().from("field_evidence").insert(evidence.map((e) => ({ ...e, entity_type: "scholarship", entity_id: id }))), "evidence insert");
 }
+
+/** Вузы каталога по ROR ID (короткий вид, «00mfpxb84») → id. */
+export async function institutionsByRor(rors: string[]): Promise<Map<string, string>> {
+  const map = new Map<string, string>();
+  for (const part of chunked([...new Set(rors)], 300)) {
+    const rows = check(await db().from("institutions").select("id, ror_id").in("ror_id", part), "institutions by ror") as { id: string; ror_id: string }[];
+    for (const r of rows) map.set(r.ror_id, r.id);
+  }
+  return map;
+}
+
+/**
+ * Программы национальных баз: upsert по external_key. Поля допроверки не передаём — у существующих строк они сохраняются,
+ * новые получают значения по умолчанию (verified / pending).
+ */
+export async function upsertPrograms(rows: Record<string, unknown>[], onBatch?: (done: number) => void): Promise<number> {
+  let n = 0;
+  for (const part of chunked(rows, 500)) {
+    check(await db().from("catalog_programs").upsert(part, { onConflict: "external_key" }), "catalog_programs upsert");
+    n += part.length;
+    onBatch?.(n);
+  }
+  return n;
+}

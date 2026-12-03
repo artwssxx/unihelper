@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import * as I from "@/components/icons";
+import { FR_APPLY_NOTE } from "@/lib/ingest/programs";
+
+// Программы вуза из национальных баз (официальные данные, без ИИ): Франция — Parcoursup и Mon Master,
+// Австралия — CRICOS (стоимость для иностранцев), США — College Scorecard по направлениям.
+
+type Prog = {
+  id: string;
+  name: string;
+  degree_level: "foundation" | "bachelor" | "master" | "phd" | "other";
+  field: string | null;
+  city: string | null;
+  duration_months: number | null;
+  study_mode: string | null;
+  official_url: string | null;
+  tuition_min: number | null;
+  currency: string | null;
+  academic_year: string | null;
+  source_id: string;
+  extra: Record<string, unknown>;
+};
+type Res = { items: Prog[]; total: number; page: number; levels: Record<string, number> };
+
+const LEVEL: Record<Prog["degree_level"], string> = { foundation: "Foundation", bachelor: "Бакалавриат", master: "Магистратура", phd: "Докторантура", other: "Другое" };
+const SOURCE: Record<string, string> = {
+  parcoursup: "Parcoursup, Минобрнауки Франции (Licence Ouverte 2.0)",
+  mon_master: "Mon Master, Минобрнауки Франции (Licence Ouverte 2.0)",
+  cricos: "CRICOS, Australian Government Department of Education (CC BY 2.5 AU); стоимость — для иностранных студентов, в австралийских долларах",
+  college_scorecard: "College Scorecard, Минобразования США",
+};
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const fmt = (v: number) => Math.round(v).toLocaleString("ru-RU");
+
+/** Цифры программы — только из источника, у каждого источника свои. */
+function statsOf(p: Prog): { k: string; v: string }[] {
+  const e = p.extra ?? {};
+  const out: { k: string; v: string }[] = [];
+  const add = (k: string, v: string | null) => v && out.push({ k, v });
+  if (p.source_id === "parcoursup") {
+    const rate = num(e.access_rate);
+    add("Предложение получили", rate != null ? `${Math.round(rate)}% кандидатов` : null);
+    add("Мест", num(e.capacity) != null ? fmt(num(e.capacity)!) : null);
+    add("Заявок", num(e.applications) != null ? fmt(num(e.applications)!) : null);
+  } else if (p.source_id === "mon_master") {
+    add("Мест", num(e.capacity) != null ? fmt(num(e.capacity)!) : null);
+    add("Кандидатов", num(e.candidates) != null ? fmt(num(e.candidates)!) : null);
+    add("Предложений", num(e.offers) != null ? fmt(num(e.offers)!) : null);
+  } else if (p.source_id === "cricos") {
+    add("Обучение", num(e.annual_tuition) != null ? `≈ A$${fmt(num(e.annual_tuition)!)} в год` : null);
+    add("Весь курс", p.tuition_min != null ? `A$${fmt(p.tuition_min)}` : null);
+  } else if (p.source_id === "college_scorecard") {
+    add("Выпускников за год", num(e.graduates) ? fmt(num(e.graduates)!) : null);
+    add("Медианный доход через год", num(e.median_earnings_1y) != null ? `$${fmt(num(e.median_earnings_1y)!)}` : null);
+  }
+  if (p.duration_months) add("Длительность", `${p.duration_months} мес.`);
+  return out;
+}
+
+export default function CatalogPrograms({ instId, total }: { instId: string; total: number }) {
+  const [level, setLevel] = useState("");
+  const [q, setQ] = useState("");
+  const [items, setItems] = useState<Prog[]>([]);
+  const [res, setRes] = useState<Res | null>(null);
+  const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      setLoading(true);
+      const sp = new URLSearchParams({ id: instId, page: String(page), ...(level ? { level } : {}), ...(q.trim() ? { q: q.trim() } : {}) });
+      const r = await fetch(`/api/universities/programs?${sp}`, { signal: ctrl.signal }).catch(() => null);
+      if (r?.ok) {
+        const j = (await r.json()) as Res;
+        setRes(j);
+        setItems((prev) => (page === 0 ? j.items : [...prev, ...j.items]));
+      }
+      setLoading(false);
+    }, q ? 250 : 0);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [instId, level, q, page]);
+
+  const levels = Object.entries(res?.levels ?? {}) as [Prog["degree_level"], number][];
+  const sources = [...new Set(items.map((p) => p.source_id))];
+  const pick = (l: string) => {
+    setLevel(l);
+    setPage(0);
+  };
+
+  return (
+    <section className="rounded-2xl border border-line p-4" aria-label="Программы — официальные данные">
+      <h3 className="font-extrabold">{`Программы — официальные данные · ${fmt(total)}`}</h3>
+      {levels.length > 1 && (
+        <div className="tabs-row mt-3" role="radiogroup" aria-label="Уровень">
+          <button type="button" role="radio" aria-checked={!level} className="chip whitespace-nowrap px-3 py-1.5 text-sm" data-on={!level} onClick={() => pick("")}>
+            Все <span className="tabular-nums text-muted">{fmt(total)}</span>
+          </button>
+          {levels.map(([l, n]) => (
+            <button key={l} type="button" role="radio" aria-checked={level === l} className="chip whitespace-nowrap px-3 py-1.5 text-sm" data-on={level === l} onClick={() => pick(l)}>
+              {LEVEL[l]} <span className="tabular-nums text-muted">{fmt(n)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {total > 8 && (
+        <input className="input mt-3" placeholder="Поиск программы: computer, économie, nursing…" aria-label="Поиск программы" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
+      )}
+      <ul className="mt-3 divide-y divide-line-3">
+        {items.map((p) => {
+          const stats = statsOf(p);
+          return (
+            <li key={p.id} className="py-2.5">
+              <div className="font-semibold leading-snug" translate="no">{p.name}</div>
+              <div className="mt-0.5 flex flex-wrap gap-x-1.5 text-xs text-muted">
+                <span>{LEVEL[p.degree_level]}</span>
+                {p.field && <><span aria-hidden>·</span><span>{p.field}</span></>}
+                {p.city && <><span aria-hidden>·</span><span translate="no">{p.city}</span></>}
+                {p.academic_year && <><span aria-hidden>·</span><span>набор <span translate="no">{p.academic_year}</span></span></>}
+              </div>
+              {stats.length > 0 && (
+                <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                  {stats.map((s) => (
+                    <li key={s.k} className="rounded-lg bg-line-3 px-2 py-1 text-xs">
+                      <span className="text-muted">{s.k} </span>
+                      <b className="tabular-nums">{s.v}</b>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {p.official_url && (
+                <a href={p.official_url} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-9 items-center gap-1 text-xs font-bold text-primary">
+                  Страница программы <I.External size={12} />
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {!loading && res && res.total === 0 && <p className="py-2 text-sm text-muted">Под этот поиск программ нет.</p>}
+      {res && items.length < res.total && (
+        <button type="button" className="btn-secondary mt-2 w-full py-2 text-sm" disabled={loading} onClick={() => setPage(page + 1)}>
+          {loading ? "Загружаем…" : `Показать ещё (${fmt(res.total - items.length)})`}
+        </button>
+      )}
+      {loading && !items.length && <p className="py-2 text-sm text-muted" role="status">Загружаем программы…</p>}
+      <div className="mt-3 space-y-1 text-xs text-muted">
+        {sources.map((s) => <p key={s}><span>Источник: </span><span>{SOURCE[s] ?? s}</span></p>)}
+        {items.some((p) => p.source_id === "parcoursup" || p.source_id === "mon_master") && <p>{FR_APPLY_NOTE}</p>}
+        {items.some((p) => p.source_id === "parcoursup") && <p>«Предложение получили» — доля кандидатов основной фазы, которым программа предложила место; это не шанс поступления.</p>}
+      </div>
+    </section>
+  );
+}

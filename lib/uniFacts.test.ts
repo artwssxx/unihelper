@@ -47,7 +47,7 @@ describe("факты о вузе для списка «Все вузы мира�
   it("официальные цифры США заменяют черновик ИИ, стоимость не занижается", () => {
     const p = { city: "", acceptanceRate: 0.2, typical: { gpa100: 95, ielts: 7, sat: 1450 }, tuitionUsd: 15000 } as unknown as Program;
     const f: UniFacts = {
-      altName: null, city: "Cambridge", founded: 1861, acronym: "MIT", ai: null,
+      instId: "x", programs: 40, altName: null, city: "Cambridge", founded: 1861, acronym: "MIT", ai: null,
       us: { acceptance: 0.0455, sat25: 1520, sat75: 1580, undergrads: 4500, intlShare: 0.1, tuition: 61990, total: 85000, control: "private_nonprofit", release: "2026-11-02" },
     };
     const r = withOfficialFacts(p, f);

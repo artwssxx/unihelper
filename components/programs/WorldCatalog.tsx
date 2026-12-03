@@ -13,6 +13,7 @@ import { programFromProfile } from "@/lib/uniProfile";
 import { withOfficialFacts, type UniFacts } from "@/lib/uniFacts";
 import { useLang } from "@/lib/i18n/lang";
 import { OfficialFacts, UniFactChips, UniMeta } from "@/components/programs/UniFacts";
+import CatalogPrograms from "@/components/programs/CatalogPrograms";
 
 type Hit = { name: string; country: string; web: string | null; programId: string | null; programName?: string; facts?: UniFacts | null };
 type Res = { items: Hit[]; total: number; page: number; pages: number; totalWorld: number; facets?: { country: string; count: number }[] };
@@ -121,6 +122,15 @@ export default function WorldCatalog(props: {
               <UniMeta country={h.country} facts={h.facts} />
             </div>
             <UniFactChips facts={h.facts} />
+            {h.facts?.programs ? (
+              h.programId ? (
+                <p className="text-xs font-semibold text-body">{`Программ в официальных базах: ${h.facts.programs.toLocaleString("ru-RU")}`}</p>
+              ) : (
+                <button type="button" className="inline-flex min-h-9 items-center gap-1 self-start text-left text-xs font-bold text-primary" onClick={() => setOpen(h)}>
+                  {`Программ в официальных базах: ${h.facts.programs.toLocaleString("ru-RU")}`} <I.ChevronRight size={14} />
+                </button>
+              )
+            ) : null}
             {h.web && (
               <a href={h.web} target="_blank" rel="noopener noreferrer nofollow" className="flex min-w-0 items-center gap-1 text-xs font-bold text-primary">
                 <span className="truncate">{h.web.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span> <I.External size={12} className="flex-none" />
@@ -175,6 +185,7 @@ export default function WorldCatalog(props: {
             <div className="mt-4 space-y-5">
               <QuickFit hit={open} profile={props.profile} major={props.major} />
               <OfficialFacts country={open.country} facts={open.facts} />
+              {open.facts?.instId && open.facts.programs ? <CatalogPrograms instId={open.facts.instId} total={open.facts.programs} /> : null}
               <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} />
             </div>
           </div>
