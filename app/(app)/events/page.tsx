@@ -3,7 +3,8 @@
 import QRCode from "qrcode";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { update, useStore, type EventRegistration } from "@/lib/clientStore";
-import { TYPE_LABEL, eventGroups, isForYou, tagName, typeName, type EventItem } from "@/lib/content/events";
+import { FORMAT_LABEL, TYPE_LABEL, eventDescription, eventFormat, eventGroups, hasDate, isForYou, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
+import { useLang } from "@/lib/i18n/lang";
 import { useContent } from "@/lib/useContent";
 import { apiFetch, useAuth } from "@/lib/auth";
 import { checkinLink } from "@/lib/telegram/checkin";
@@ -13,6 +14,11 @@ import ApplicationForm, { type MyApplication } from "@/components/events/Applica
 import { applicationsOpen, canEdit, canWithdraw, STATUS_LABEL, STATUS_TONE, type ApplicationCfg } from "@/lib/eventForms";
 import { Calendar, Check, Close, External } from "@/components/icons";
 import DateBadge, { TZ } from "@/components/ui/DateBadge";
+
+/** Бейдж даты ивента: начало (или «?»), последний день для многодневных. */
+const badgeDates = (e: EventItem) => ({ date: hasDate(e) ? new Date(e.startsAt) : null, end: e.endDate ? new Date(`${e.endDate}T12:00:00+05:00`) : null });
+/** Офлайн-ивент — синий бейдж, онлайн и смешанный — оранжевый. */
+const badgeTone = (e: EventItem) => (eventFormat(e) === "offline" ? "primary" : "orange");
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
 
@@ -30,6 +36,7 @@ const typeKey = (e: EventItem) => (e.type === "other" && e.typeLabel ? `own:${e.
 
 export default function EventsPage() {
   const store = useStore();
+  const lang = useLang();
   const { events: EVENTS } = useContent();
   const [scope, setScope] = useState<Scope>("all");
   const [type, setType] = useState("all");
@@ -63,12 +70,13 @@ export default function EventsPage() {
   }, [EVENTS]);
   const tags = useMemo(() => [...new Set(EVENTS.flatMap((e) => e.tags).filter((t) => t !== "any"))].sort((a, b) => tagName(a).localeCompare(tagName(b))), [EVENTS]);
 
-  const regs = useMemo(() => store?.events ?? {}, [store?.events]);
+  const localRegs = useMemo(() => store?.events ?? {}, [store?.events]);
   // Отметки присутствия от организатора (сервер): такие ивенты идут в портфолио с пометкой «подтверждено».
   const { user } = useAuth();
   const [attended, setAttended] = useState<Set<string>>(new Set());
-  // Билеты с сервера: после принятия заявки билет выдаёт сервер (в браузере его нет).
+  // Билеты с сервера: после принятия заявки или записи через Telegram-бот билет есть только на сервере.
   const [serverTickets, setServerTickets] = useState<Record<string, string>>({});
+  const [serverRegs, setServerRegs] = useState<Record<string, { ticket: string; status: "registered" | "waitlist" | "cancelled" }>>({});
   const [apps, setApps] = useState<Record<string, MyApplication>>({});
   const loadApps = useCallback(() => {
     apiFetch("/api/events/apply", { cache: "no-store" })
@@ -84,10 +92,28 @@ export default function EventsPage() {
         const ts = d?.tickets ?? [];
         setAttended(new Set(ts.filter((t) => t.status === "attended").map((t) => t.event_id)));
         setServerTickets(Object.fromEntries(ts.filter((t) => t.status !== "cancelled").map((t) => [t.event_id, t.ticket])));
+        setServerRegs(Object.fromEntries(ts.filter((t) => t.status !== "attended").map((t) => [t.event_id, { ticket: t.ticket, status: t.status as "registered" | "waitlist" | "cancelled" }])));
       })
       .catch(() => {});
     loadApps();
   }, [user, loadApps]);
+  // Записи из бота: сервер знает о них, браузер — нет. Сервер важнее, если билет тот же или в браузере записи нет.
+  const regs = useMemo(() => {
+    const out: Record<string, EventRegistration> = { ...localRegs };
+    for (const [id, r] of Object.entries(serverRegs)) {
+      const l = out[id];
+      if (!l || l.ticket === r.ticket || l.status === "cancelled") out[id] = { status: r.status, ticket: r.ticket, sharedFields: l?.sharedFields ?? ["name"], at: l?.at ?? new Date().toISOString() };
+    }
+    return out;
+  }, [localRegs, serverRegs]);
+  // И сохраняем их в аккаунт, чтобы запись была видна везде (главная, недельная сводка в боте).
+  useEffect(() => {
+    const diff = Object.entries(regs).filter(([id, r]) => {
+      const l = localRegs[id];
+      return !l || l.ticket !== r.ticket || l.status !== r.status;
+    });
+    if (diff.length) update((s) => ({ events: { ...(s.events ?? {}), ...Object.fromEntries(diff) } }));
+  }, [regs, localRegs]);
   const isMine = useCallback(
     (e: EventItem) => Boolean((regs[e.id] && regs[e.id].status !== "cancelled") || (apps[e.id] && apps[e.id].status !== "cancelled")),
     [regs, apps],
@@ -98,7 +124,7 @@ export default function EventsPage() {
         (e) =>
           (type === "all" || typeKey(e) === type) &&
           (tag === "all" || e.tags.includes(tag) || e.tags.includes("any")) &&
-          (scope === "all" || (scope === "mine" ? isMine(e) : (scope === "online") === e.online)),
+          (scope === "all" || (scope === "mine" ? isMine(e) : eventFormat(e) === "hybrid" || eventFormat(e) === scope)),
       ),
     [EVENTS, type, tag, scope, isMine],
   );
@@ -116,18 +142,18 @@ export default function EventsPage() {
 
   const card = (e: EventItem) => {
     const reg = regs[e.id];
-    const date = new Date(e.startsAt);
+    const bd = badgeDates(e);
     const full = e.registrationMode === "unihelper" && e.registered >= e.capacity;
     const shownTags = e.tags.filter((t) => t !== "any");
     return (
       <article key={e.id} id={e.id} className={`card-flush flex scroll-mt-24 flex-col ${focus === e.id ? "ring-2 ring-primary" : ""}`}>
-        {e.cover && <EventCover e={e} date={date} onZoom={() => setZoom(e)} />}
+        {e.cover && <EventCover e={e} onZoom={() => setZoom(e)} />}
         <div className="flex gap-4 p-5 sm:p-6">
-          {!e.cover && <DateBadge date={date} tone={e.online ? "orange" : "primary"} />}
+          {!e.cover && <DateBadge date={bd.date} end={bd.end} tone={badgeTone(e)} />}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="pill bg-line-3 text-muted">{typeName(e)}</span>
-              <span className="pill bg-line-3 text-muted">{e.online ? "Онлайн" : "Офлайн"}</span>
+              <span className="pill bg-line-3 text-muted">{FORMAT_LABEL[eventFormat(e)]}</span>
               {isForYou(e, major) && <span className="pill bg-primary-soft text-primary-ink">по твоему направлению</span>}
               {e.isPromoted && <span className="pill bg-orange-soft text-orange-ink-2">реклама</span>}
               {e.registrationMode === "application" && e.application?.payment.enabled && (
@@ -137,10 +163,11 @@ export default function EventsPage() {
             <h3 className="mt-2 text-lg font-extrabold leading-snug" translate="no">{e.title}</h3>
             <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
               <Calendar size={14} className="flex-none text-muted" />
-              {date.toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ })}
+              <span translate="no">{whenText(e, lang)}</span>
             </p>
             <p className="mt-0.5 text-[13px] text-muted">
-              <span translate="no">{e.organizer}</span> · <span translate="no">{e.location}</span>
+              <span translate="no">{e.organizer}</span>
+              {eventFormat(e) !== "online" && <> · <span translate="no">{e.location}</span></>}
               {attended.has(e.id) ? (
                 <> · <span className="inline-flex items-center gap-1 font-bold text-green"><Check size={14} />участие подтверждено</span></>
               ) : reg && reg.status !== "cancelled" ? (
@@ -152,7 +179,7 @@ export default function EventsPage() {
                 {shownTags.map((t) => <li key={t} className="rounded-full bg-line-3 px-2.5 py-1 text-[12px] font-semibold text-body">{tagName(t)}</li>)}
               </ul>
             )}
-            <EventText text={e.description} defaultOpen={focus === e.id} />
+            <EventText text={eventDescription(e, lang)} defaultOpen={focus === e.id} />
             {e.registrationMode === "application" && e.application ? (
               <ApplicationBlock
                 e={e as EventItem & { application: ApplicationCfg }}
@@ -264,6 +291,7 @@ export default function EventsPage() {
 
       {group("Скоро — в ближайшие 2 недели", groups.soon)}
       {group("Позже", groups.later)}
+      {group("Дата уточняется", groups.tba)}
       {group("Уже прошли", groups.past)}
 
       {scope !== "mine" && scope !== "offline" && <OnlineForYou kind={onlineKind(type)} />}
@@ -315,7 +343,8 @@ function onlineKind(type: string): OnlineKind {
  * Обложка целиком, без обрезки: сама картинка вписана в рамку 16:9, а пустые поля заполняет её же размытая копия.
  * Афиши бывают вертикальными и с текстом — так ничего не срезается. Нажатие открывает картинку крупно.
  */
-function EventCover({ e, date, onZoom }: { e: EventItem; date: Date; onZoom: () => void }) {
+function EventCover({ e, onZoom }: { e: EventItem; onZoom: () => void }) {
+  const bd = badgeDates(e);
   const [broken, setBroken] = useState(false);
   if (broken) return null;
   return (
@@ -327,7 +356,7 @@ function EventCover({ e, date, onZoom }: { e: EventItem; date: Date; onZoom: () 
         <img src={e.cover} alt="" loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-contain" />
       </button>
       <div className="pointer-events-none absolute left-3 top-3">
-        <DateBadge date={date} tone="plain" />
+        <DateBadge date={bd.date} end={bd.end} tone="plain" />
       </div>
     </div>
   );
@@ -418,6 +447,7 @@ function RegisterModal({ e, store, onClose, onDone }: { e: EventItem; store: Non
 }
 
 function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onClose: () => void }) {
+  const lang = useLang();
   const [svg, setSvg] = useState("");
   useEffect(() => {
     // QR открывает бота: организатор из команды бота сканирует камерой и отмечает присутствие.
@@ -430,7 +460,7 @@ function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onC
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,14,28,.5)] p-4" onClick={onClose}>
       <div role="dialog" aria-modal aria-labelledby="tT" className="card w-full max-w-sm space-y-4 text-center" onClick={(ev) => ev.stopPropagation()}>
         <h2 id="tT" className="text-xl font-extrabold">{reg.status === "waitlist" ? "Ты в листе ожидания" : "Твой билет"}</h2>
-        <p className="text-sm text-body"><span translate="no">{e.title}</span> · {new Date(e.startsAt).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TZ })}</p>
+        <p className="text-sm text-body"><span translate="no">{e.title}</span> · <span translate="no">{whenText(e, lang)}</span></p>
         {reg.status === "registered" && (
           <div className="mx-auto w-48" role="img" aria-label="QR-код билета для отметки присутствия" dangerouslySetInnerHTML={{ __html: svg }} />
         )}

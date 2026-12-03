@@ -1,12 +1,12 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { EventItem } from "@/lib/content/events";
+import { upcoming, whenText, type EventItem } from "@/lib/content/events";
 import { SITE_URL } from "@/lib/site";
 import { escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  applyText, advance, buildEvent, checkinTicket, clearField, editKeyboard, eventToDraft, fmtWhen, parseWho, previewKeyboard, previewText, prompt, staffMenu, tagsKeyboard,
-  withLinks, type EventDraft, type StaffRole,
+  applyText, advance, back, buildEvent, checkinTicket, editField, editKeyboard, eventToDraft, flow, isBackWord, migrateDraft, navRow, parseWho, previewKeyboard, previewText,
+  promptFor, staffMenu, tagsKeyboard, withLinks, type EventDraft, type StaffRole, type Step,
 } from "@/lib/telegram/staff";
 import { deleteItem, getContent, saveItem } from "./contentStore";
 import { checkIn } from "./eventTickets";
@@ -14,6 +14,7 @@ import { ownerEventForTicket, ticketHolderName } from "./eventApplications";
 import { applyReport, reportPreview, reviewPayment, type ReportTarget } from "./moderation";
 import { supabaseAdmin } from "./supabase";
 import { send, tg, tgFileBytes, tgUpload } from "./tgBot";
+import { announceEvent } from "./tgEvents";
 
 // Команда бота: модераторы добавляют ивенты (обложка, описание, ссылка на регистрацию), админы — то же
 // плюс статистика, оплаты Pro, жалобы комьюнити и состав команды. Роли выдаются в админке (таблица bot_staff).
@@ -55,15 +56,14 @@ const log = (db: Db, from: TgUserLite, role: StaffRole, action: string, ref?: st
 
 async function loadDraft(db: Db, id: number): Promise<EventDraft | null> {
   const { data } = await db.from("bot_drafts").select("data").eq("telegram_id", id).maybeSingle();
-  return (data?.data as EventDraft) ?? null;
+  return data?.data ? migrateDraft(data.data as EventDraft) : null;
 }
 const saveDraft = (db: Db, id: number, d: EventDraft) => db.from("bot_drafts").upsert({ telegram_id: id, kind: "event", data: d, updated_at: new Date().toISOString() }).then(() => undefined);
 const dropDraft = (db: Db, id: number) => db.from("bot_drafts").delete().eq("telegram_id", id).then(() => undefined);
 
 async function ask(chatId: number, d: EventDraft) {
   if (d.step === "preview") return showPreview(chatId, d);
-  if (d.step === "tags") return send(chatId, prompt("tags").text, tagsKeyboard(d.tags ?? []));
-  const p = prompt(d.step);
+  const p = promptFor(d);
   return send(chatId, p.text, p.keyboard);
 }
 
@@ -123,8 +123,11 @@ async function publish(db: Db, from: TgUserLite, role: StaffRole, chatId: number
   if (role === "moderator") {
     const { data: admins } = await db.from("bot_staff").select("telegram_id").eq("role", "admin").not("telegram_id", "is", null);
     const who = from.username ? `@${from.username}` : escapeHtml(from.first_name ?? String(from.id));
-    for (const a of admins ?? []) await send(a.telegram_id as number, `Модератор ${who} добавил ивент «${escapeHtml(ev.title)}» — ${fmtWhen(ev.startsAt)}.`, { inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${id}` }]] });
+    for (const a of admins ?? []) await send(a.telegram_id as number, `Модератор ${who} добавил ивент «${escapeHtml(ev.title)}» — ${whenText(ev)}.`, { inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${id}` }]] });
   }
+  // Подписчикам с подходящими направлениями.
+  const sent = await announceEvent(ev).catch(() => null);
+  if (sent?.sent) await send(chatId, `Разослано подписчикам: ${sent.sent}.`);
 }
 
 /** Сохранить правку опубликованного ивента: записавшиеся, продвижение и ID остаются прежними. */
@@ -153,14 +156,13 @@ async function ownEventIds(db: Db, tgId: number): Promise<Set<string>> {
 }
 
 async function listEvents(db: Db, from: TgUserLite, role: StaffRole, chatId: number) {
-  const now = Date.now();
-  const all = ((await getContent("events")) as EventItem[]).filter((e) => Date.parse(e.startsAt) > now - 86400_000).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const all = upcoming((await getContent("events")) as EventItem[]);
   const own = role === "admin" ? null : await ownEventIds(db, from.id);
   const list = (own ? all.filter((e) => own.has(e.id)) : all).slice(0, 10);
   if (!list.length) return send(chatId, own ? "Ты пока не добавлял ивентов. Нажми «Добавить ивент»." : "Предстоящих ивентов нет.", { inline_keyboard: [[{ text: "Добавить ивент", callback_data: "st:new" }]] });
   await send(chatId, `<b>${own ? "Твои ивенты" : "Предстоящие ивенты"}</b> (${list.length}${own ? "" : ` из ${all.length}`})`);
   for (const e of list) {
-    await send(chatId, `<b>${escapeHtml(e.title)}</b>\n${fmtWhen(e.startsAt)} · ${escapeHtml(e.location)}\n${escapeHtml(e.organizer)}`, {
+    await send(chatId, `<b>${escapeHtml(e.title)}</b>\n${whenText(e)} · ${escapeHtml(e.location)}\n${escapeHtml(e.organizer)}`, {
       inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${e.id}` }, { text: "Изменить", callback_data: `st:evedit:${e.id}` }, { text: "Удалить", callback_data: `st:evdel:${e.id}` }]],
     });
   }
@@ -185,14 +187,14 @@ async function stats(db: Db, chatId: number) {
     n(head("community_reports").eq("status", "open")),
     n(head("bot_staff")),
   ]);
-  const upcoming = ((await getContent("events")) as EventItem[]).filter((e) => Date.parse(e.startsAt) > Date.now()).length;
+  const soon = upcoming((await getContent("events")) as EventItem[]).length;
   return send(chatId, [
     "<b>Статистика UniHelper</b>",
     `Аккаунтов: ${accounts} (активны за неделю: ${active})`,
     `Подключили Telegram: ${tgLinked}`,
     `Оплаты Pro: на проверке ${payPending}, подтверждено ${payApproved}`,
     `Открытых жалоб: ${reports}`,
-    `Предстоящих ивентов: ${upcoming}`,
+    `Предстоящих ивентов: ${soon}`,
     `Команда бота: ${staff}`,
   ].join("\n"), { inline_keyboard: [[{ text: "Оплаты", callback_data: "st:pays" }, { text: "Жалобы", callback_data: "st:reports" }], [{ text: "Админка", url: `${SITE_URL}/admin` }]] });
 }
@@ -345,17 +347,26 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
   // Не команда: ввод для черновика ивента (если он есть).
   const d = await loadDraft(db, from.id);
   if (!d) return false;
+  const typed = m.text ?? m.caption ?? "";
+  if (isBackWord(typed)) {
+    const next = back(d);
+    await saveDraft(db, from.id, next);
+    await ask(chatId, next);
+    return true;
+  }
   if (d.step === "cover") {
     if (!m.photo?.length && !m.document) {
-      await send(chatId, "Пришли обложку как фото или нажми «Без обложки».", prompt("cover").keyboard);
+      await send(chatId, "Пришли обложку как фото или нажми «Без обложки».", promptFor(d).keyboard);
       return true;
     }
     await tg("sendChatAction", { chat_id: chatId, action: "upload_photo" });
     const url = await uploadCover(db, m);
     if (!url) {
-      await send(chatId, "Не получилось сохранить картинку (JPG, PNG или WebP до 5 МБ). Пришли другую или нажми «Без обложки».", prompt("cover").keyboard);
+      await send(chatId, "Не получилось сохранить картинку (JPG, PNG или WebP до 5 МБ). Пришли другую или нажми «Без обложки».", promptFor(d).keyboard);
       return true;
     }
+    // Заменили обложку, загруженную для этого черновика, — старую удаляем (обложку опубликованного ивента — при сохранении).
+    if (d.cover && d.cover !== d.origCover) await removeCover(db, d.cover);
     const next = advance({ ...d, cover: url });
     await saveDraft(db, from.id, next);
     await ask(chatId, next);
@@ -368,7 +379,7 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
   }
   const r = applyText(d, text);
   if ("error" in r) {
-    await send(chatId, r.error, d.step === "tags" ? tagsKeyboard(d.tags ?? []) : prompt(d.step).keyboard);
+    await send(chatId, r.error, promptFor(d).keyboard);
     return true;
   }
   await saveDraft(db, from.id, r.draft);
@@ -480,32 +491,54 @@ async function handleCallback(db: Db, cq: TgCallback): Promise<boolean> {
     await send(chatId, d.eventId ? "Правка отменена, ивент не изменился." : "Черновик удалён.");
     return true;
   }
-  if (act === "skip" && d.step === "cover") next = advance({ ...d, cover: null });
-  else if (act === "skip" && d.step === "questions") next = advance({ ...d, questions: [], questionsDone: true });
-  else if (act === "type" && d.step === "type") next = advance({ ...d, type: a1 as EventDraft["type"], typeLabel: undefined });
-  else if (act === "online" && d.step === "place") next = advance({ ...d, online: true, location: "Онлайн" });
+  // Кнопка из более раннего сообщения, которая сама отвечает на шаг (тип, дата, формат, запись, пропуск), —
+  // переходим к этому шагу и применяем: так можно передумать, не нажимая «Назад» несколько раз.
+  const skipStep: Record<string, Step> = { cover: "cover", questions: "questions", uz: "desc_uz", en: "desc_en" };
+  const target: Step | undefined =
+    act === "type" ? "type" : act === "nodate" ? "date" : act === "notime" ? "time" : act === "fmt" || act === "online" ? "place" : act === "reg" ? "reg"
+    : act === "skip" && a1 ? skipStep[a1] : undefined;
+  const cur: EventDraft = target && d.step !== target && flow(d).includes(target) ? { ...d, step: target } : d;
+  const skip = act === "skip" && (!a1 || skipStep[a1] === cur.step);
+  if (act === "back") next = back(d);
+  else if (act === "keep") next = d.editing ? { ...d, step: "preview", editing: false } : advance(d);
+  else if (skip && cur.step === "cover") {
+    if (cur.cover && cur.cover !== cur.origCover) await removeCover(db, cur.cover);
+    next = advance({ ...cur, cover: null });
+  } else if (skip && cur.step === "questions") next = advance({ ...cur, questions: [], questionsDone: true });
+  else if (skip && cur.step === "desc_uz") next = advance({ ...cur, descriptionUz: "" });
+  else if (skip && cur.step === "desc_en") next = advance({ ...cur, descriptionEn: "" });
+  else if (act === "type" && cur.step === "type") next = advance({ ...cur, type: a1 as EventDraft["type"], typeLabel: undefined });
+  else if (act === "nodate" && cur.step === "date") next = advance({ ...cur, date: "", endDate: undefined, time: undefined, endTime: undefined });
+  else if (act === "notime" && cur.step === "time") next = advance({ ...cur, time: null, endTime: undefined });
+  else if ((act === "online" || (act === "fmt" && a1 === "online")) && cur.step === "place") next = advance({ ...cur, format: "online", location: "Онлайн", awaitHybrid: false });
+  else if (act === "fmt" && a1 === "hybrid" && cur.step === "place") next = { ...cur, awaitHybrid: true };
   else if (act === "tag" && d.step === "tags") {
-    const cur = d.tags ?? [];
-    const tags = a1 === "any" ? (cur.includes("any") ? [] : ["any"]) : cur.includes(a1) ? cur.filter((t) => t !== a1) : [...cur.filter((t) => t !== "any"), a1];
+    const tags0 = d.tags ?? [];
+    const tags = a1 === "any" ? (tags0.includes("any") ? [] : ["any"]) : tags0.includes(a1) ? tags0.filter((t) => t !== a1) : [...tags0.filter((t) => t !== "any"), a1];
     const upd = { ...d, tags };
     await saveDraft(db, from.id, upd);
     await answer();
-    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags) });
+    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags, navRow(upd)) });
     return true;
   } else if (act === "tagx" && d.step === "tags") {
     const tags = (d.tags ?? []).filter((_, i) => i !== Number(a1));
-    await saveDraft(db, from.id, { ...d, tags });
+    const upd = { ...d, tags };
+    await saveDraft(db, from.id, upd);
     await answer();
-    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags) });
+    if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: tagsKeyboard(tags, navRow(upd)) });
     return true;
   } else if (act === "tags" && d.step === "tags") next = advance({ ...d, tagsDone: true, tags: d.tags?.length ? d.tags : ["any"] });
-  else if (act === "reg" && d.step === "reg") next = advance({ ...d, registrationMode: a1 === "ext" ? "external" : "unihelper" });
-  else if (act === "edit" && !a1) {
+  else if (act === "reg" && cur.step === "reg") {
+    // Выбор способа записи — дальше всегда его шаги (ссылка или места), даже если они уже заполнены: видно «Сейчас: …».
+    const mode = a1 === "ext" ? "external" : "unihelper";
+    const x: EventDraft = { ...cur, registrationMode: mode };
+    next = { ...x, step: mode === "external" ? "url" : "capacity" };
+  } else if (act === "edit" && !a1) {
     await answer();
-    await send(chatId, "Что изменить?", editKeyboard());
+    await send(chatId, "Что изменить?", editKeyboard(d));
     return true;
-  } else if (act === "edit" && a1) next = clearField(d, a1);
-  else if (act === "preview") next = { ...d, step: "preview" };
+  } else if (act === "edit" && a1) next = editField(d, a1);
+  else if (act === "preview") next = advance({ ...d, editing: false });
   else if (act === "pub") {
     if (d.step !== "preview") {
       await answer("Сначала заполни все поля");

@@ -69,6 +69,8 @@ export function readLinkCode(code: string, secret: string, now = Date.now()): st
 
 export const COMMANDS = [
   { command: "app", description: "Открыть UniHelper" },
+  { command: "events", description: "Ивенты: смотреть и записываться" },
+  { command: "subscribe", description: "Новые ивенты по направлениям" },
   { command: "plan", description: "Шаги на этот месяц" },
   { command: "mocks", description: "Мои моки SAT и IELTS" },
   { command: "notify", description: "Включить или выключить напоминания" },
@@ -84,7 +86,11 @@ export function mainKeyboard(site: string): Keyboard {
         { text: "Моки", web_app: { url: appUrl(site, "/mocks") } },
       ],
       [
+        { text: "Ивенты", callback_data: "ev:l:0:a" },
         { text: "Комьюнити", web_app: { url: appUrl(site, "/community") } },
+      ],
+      [
+        { text: "Новые ивенты по направлениям", callback_data: "ev:sub" },
         { text: "Курсы", url: `${site}/courses` },
       ],
     ],
@@ -99,6 +105,8 @@ export function welcomeText(name?: string): string {
     "• открыть UniHelper прямо в Telegram — подбор вузов, моки, дорожная карта, комьюнити;",
     "• /plan — шаги на этот месяц;",
     "• /mocks — последние результаты моков;",
+    "• /events — ивенты: смотреть и записываться прямо здесь, билет с QR придёт в чат;",
+    "• /subscribe — присылать новые ивенты только по выбранным направлениям;",
     "• раз в неделю напомню о плане и ивентах (/notify — выключить);",
     "• напиши вопрос обычным сообщением — ответит AI Advisor по твоему профилю.",
     "",
@@ -111,6 +119,8 @@ export const HELP_TEXT = [
   "/app — открыть UniHelper",
   "/plan — шаги на этот месяц",
   "/mocks — последние моки",
+  "/events — ивенты и запись",
+  "/subscribe — новые ивенты по направлениям",
   "/notify — напоминания вкл/выкл",
   "",
   "Вопрос можно написать обычным сообщением — ответит AI Advisor. Он не пишет эссе за тебя и не выдумывает дедлайны.",

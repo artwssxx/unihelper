@@ -85,7 +85,15 @@ export const eventSchema = z.object({
   organizer: z.string().max(120),
   location: z.string().max(80),
   online: z.boolean(),
-  startsAt: z.string(),
+  /** Формат: офлайн, онлайн или смешанный. */
+  format: z.enum(["offline", "online", "hybrid"]).optional(),
+  /** Начало (ISO); пусто — дата уточняется. */
+  startsAt: z.string().refine((s) => s === "" || !Number.isNaN(Date.parse(s)), "Дата начала — ISO или пусто"),
+  /** Без времени — показываем только дату. */
+  noTime: z.boolean().optional(),
+  /** Последний день многодневного ивента. */
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  endTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
   tags: z.array(z.string().max(40)).max(12),
   registrationMode: z.enum(["external", "unihelper", "application"]),
   /** Заявка (registrationMode = "application"): форма, согласия, оплата, владелец в боте. */
@@ -96,6 +104,9 @@ export const eventSchema = z.object({
   questions: z.array(z.string().max(200)).max(10),
   isPromoted: z.boolean(),
   description: z.string().max(3000),
+  /** Описание на узбекском и английском (по желанию). */
+  descriptionUz: z.string().max(3000).optional(),
+  descriptionEn: z.string().max(3000).optional(),
   /** Обложка (публичная картинка; из бота — хранилище event-covers). */
   cover: z.string().url().max(500).optional(),
 });

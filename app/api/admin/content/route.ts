@@ -1,9 +1,11 @@
 import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { CONTENT_KINDS, type ContentKind } from "@/lib/content/schemas";
 import { isAdmin } from "@/lib/server/adminAuth";
 import { deleteItem, listForAdmin, resetItem, saveItem, storageMode } from "@/lib/server/contentStore";
+import { announceEvent } from "@/lib/server/tgEvents";
+import type { EventItem } from "@/lib/content/events";
 
 const kindSchema = z.enum(Object.keys(CONTENT_KINDS) as [ContentKind, ...ContentKind[]]);
 const deny = () => NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -42,6 +44,8 @@ export async function PUT(req: Request) {
   try {
     const r = await saveItem(kind.data, body.data);
     if (r.ok) refreshPages(kind.data);
+    // Новый ивент — подписчикам бота (один раз на ивент; старые уже отмечены как разосланные).
+    if (r.ok && kind.data === "events") after(() => announceEvent(body.data as EventItem).then(() => undefined).catch(() => undefined));
     return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "validation", message: r.error }, { status: 422 });
   } catch (e) {
     console.error("[admin content] save", (e as Error).message);

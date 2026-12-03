@@ -1,30 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { eventSchema } from "@/lib/content/schemas";
-import { addTags, advance, applyText, buildEvent, clearField, eventToDraft, nextStep, parseDate, parseType, parseUrl, parseWho, previewKeyboard, previewText, staffMenu, tagsKeyboard, withLinks, type EventDraft } from "./staff";
+import { addTags, advance, applyText, back, buildEvent, editField, eventToDraft, flow, migrateDraft, nextStep, parseType, parseUrl, parseWho, previewKeyboard, previewText, promptFor, staffMenu, tagsKeyboard, withLinks, type EventDraft } from "./staff";
 
 const NOW = new Date("2026-11-30T12:00:00+05:00");
 
-describe("дата ивента (по Ташкенту)", () => {
-  it("полная, без года, ISO, без времени", () => {
-    expect(parseDate("12.12.2026 18:00", NOW)).toEqual({ iso: "2026-12-12T18:00:00+05:00" });
-    expect(parseDate("12.12 18:30", NOW)).toEqual({ iso: "2026-12-12T18:30:00+05:00" });
-    expect(parseDate("5.1 9.00", NOW)).toEqual({ iso: "2027-01-05T09:00:00+05:00" });
-    expect(parseDate("2027-02-03 10:15", NOW)).toEqual({ iso: "2027-02-03T10:15:00+05:00" });
-    expect(parseDate("15.12.26", NOW)).toEqual({ iso: "2026-12-15T10:00:00+05:00" });
-  });
-  it("ошибки: прошлое, несуществующий день, мусор, слишком далеко", () => {
-    expect(parseDate("01.11.2026 10:00", NOW)).toHaveProperty("error");
-    expect(parseDate("31.02.2027", NOW)).toHaveProperty("error");
-    expect(parseDate("завтра", NOW)).toHaveProperty("error");
-    expect(parseDate("12.12.2026 25:00", NOW)).toHaveProperty("error");
-    expect(parseDate("12.12.2030", NOW)).toHaveProperty("error");
-  });
-});
-
 describe("ссылка на регистрацию", () => {
-  it("https, http и t.me без схемы", () => {
+  it("https, http, t.me и @бот без схемы, сайт без https", () => {
     expect(parseUrl("https://forms.gle/abc")).toBe("https://forms.gle/abc");
     expect(parseUrl("t.me/unihelper_events")).toBe("https://t.me/unihelper_events");
+    expect(parseUrl("@ihlhackregbot")).toBe("https://t.me/ihlhackregbot");
+    expect(parseUrl("forms.gle/abc")).toBe("https://forms.gle/abc");
+    expect(parseUrl("нет")).toBeNull();
     expect(parseUrl("javascript:alert(1)")).toBeNull();
     expect(parseUrl("просто текст")).toBeNull();
   });
@@ -44,7 +30,10 @@ describe("мастер ивента", () => {
     }
     d = advance({ ...d, type: "hackathon" });
     expect(d.step).toBe("date");
-    const steps: [string, string][] = [["20.12.2026 10:00", "place"], ["Ташкент, IT Park", "organizer"], ["IT Park", "description"], ["48 часов, команды по 3–4 человека, менторы и призы.", "tags"]];
+    const steps: [string, string][] = [
+      ["20.12.2026", "time"], ["10:00", "place"], ["Ташкент, IT Park", "organizer"], ["IT Park", "description"], ["48 часов, команды по 3–4 человека, менторы и призы.", "desc_uz"],
+      ["пропустить", "desc_en"], ["48 hours, teams of 3–4, mentors and prizes.", "tags"],
+    ];
     for (const [text, step] of steps) {
       const r = applyText(d, text, NOW);
       if ("error" in r) throw new Error(r.error);
@@ -66,25 +55,79 @@ describe("мастер ивента", () => {
     expect(d.step).toBe("preview");
     const ev = buildEvent(d, "ev-test1");
     expect(eventSchema.safeParse(ev).success).toBe(true);
-    expect(ev).toMatchObject({ online: false, capacity: 60, questions: ["Есть ли команда?", "Какой язык знаешь?"], cover: expect.stringContaining("event-covers") });
+    expect(ev).toMatchObject({ online: false, format: "offline", capacity: 60, questions: ["Есть ли команда?", "Какой язык знаешь?"], cover: expect.stringContaining("event-covers"), descriptionEn: expect.stringContaining("48 hours") });
+    expect(ev.startsAt).toBe("2026-12-20T05:00:00.000Z");
+    expect(ev).not.toHaveProperty("descriptionUz");
+    expect(ev).not.toHaveProperty("noTime");
     expect(previewText(d)).toContain("Хакатон по ИИ");
   });
   it("онлайн, внешняя ссылка, без обложки — тоже валидно", () => {
-    const d: EventDraft = { step: "preview", cover: null, title: "Вебинар про GKS", type: "webinar", startsAt: "2026-12-20T19:00:00+05:00", online: true, location: "Онлайн", organizer: "UniHelper", description: "Разбор эссе GKS и вопросы.", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://forms.gle/x" };
+    const d: EventDraft = { step: "preview", cover: null, title: "Вебинар про GKS", type: "webinar", date: "2026-12-20", time: "19:00", format: "online", location: "Онлайн", organizer: "UniHelper", description: "Разбор эссе GKS и вопросы.", descriptionUz: "", descriptionEn: "", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://forms.gle/x" };
     expect(nextStep(d)).toBe("preview");
     const ev = buildEvent(d, "ev-test2");
     expect(eventSchema.safeParse(ev).success).toBe(true);
     expect(ev.cover).toBeUndefined();
     expect(ev.capacity).toBe(0);
   });
-  it("правка поля: спрашивает только его и возвращается к предпросмотру", () => {
-    const d: EventDraft = { step: "preview", cover: null, title: "Вебинар", type: "webinar", startsAt: "2026-12-20T19:00:00+05:00", online: true, location: "Онлайн", organizer: "UH", description: "Длинное описание вебинара тут.", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
-    const e = clearField(d, "date");
-    expect(e.step).toBe("date");
+  it("правка поля: показывает текущий ответ, после ответа или «Оставить» — снова предпросмотр", () => {
+    const d: EventDraft = { step: "preview", cover: null, title: "Вебинар", type: "webinar", date: "2026-12-20", time: "19:00", format: "online", location: "Онлайн", organizer: "UH", description: "Длинное описание вебинара тут.", descriptionUz: "", descriptionEn: "", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
+    const e = editField(d, "date");
+    expect(e).toMatchObject({ step: "date", editing: true });
+    expect(promptFor(e).text).toContain("Сейчас: <b>20 декабря, 19:00</b>");
+    expect(promptFor(e).keyboard.inline_keyboard.flat().map((b) => b.callback_data)).toEqual(["st:nodate", "st:keep", "st:back", "st:cancel"]);
     const r = applyText(e, "21.12.2026 19:00", NOW);
     if ("error" in r) throw new Error();
     expect(r.draft.step).toBe("preview");
-    expect(clearField(d, "reg").step).toBe("reg");
+    // Дата без времени — время спросим отдельно, потом предпросмотр.
+    const r2 = applyText(e, "22.12.2026", NOW);
+    if ("error" in r2) throw new Error();
+    expect(r2.draft.step).toBe("time");
+    expect(back(e)).toMatchObject({ step: "preview", editing: false, date: "2026-12-20" });
+    expect(editField(d, "reg").step).toBe("reg");
+  });
+  it("«Назад» — к предыдущему шагу с сохранённым ответом; ответ ведёт к первому незаполненному", () => {
+    const d: EventDraft = { step: "url", cover: null, title: "Хакатон", type: "hackathon", date: "2026-12-20", time: null, format: "offline", location: "Ташкент", organizer: "UH", description: "Описание хакатона подробное.", descriptionUz: "", descriptionEn: "", tags: ["cs"], tagsDone: true, registrationMode: "external" };
+    const b1 = back(d);
+    expect(b1.step).toBe("reg");
+    expect(promptFor(b1).text).toContain("Сейчас: <b>ссылка организатора</b>");
+    expect(back(b1).step).toBe("tags");
+    expect(back({ ...d, step: "cover" }).step).toBe("cover");
+    expect(promptFor({ ...d, step: "cover" }).keyboard.inline_keyboard.flat().some((b) => b.callback_data === "st:back")).toBe(false);
+    // Без даты шага «время» нет — «Назад» с места ведёт к дате.
+    expect(flow({ ...d, date: "" })).not.toContain("time");
+    expect(back({ ...d, date: "", step: "place" }).step).toBe("date");
+    const r = applyText(b1.step === "reg" ? { ...b1, step: "title" } : b1, "Новый хакатон", NOW);
+    if ("error" in r) throw new Error();
+    expect(r.draft.step).toBe("url");
+    expect(applyText(d, "нет", NOW)).toMatchObject({ error: expect.stringContaining("Назад") });
+  });
+  it("дата уточняется, без времени, несколько дней, смешанный формат и переводы описания — в ивенте", () => {
+    const base: EventDraft = { step: "preview", cover: null, title: "Школа", type: "summer_school", format: "hybrid", location: "Ташкент, IT Park", organizer: "UH", description: "Описание школы подробное.", descriptionUz: "Maktab haqida batafsil.", descriptionEn: "", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
+    const tba = buildEvent({ ...base, date: "" }, "ev-a");
+    expect(tba.startsAt).toBe("");
+    expect(eventSchema.safeParse(tba).success).toBe(true);
+    const multi = buildEvent({ ...base, date: "2026-12-15", endDate: "2026-12-17", time: null }, "ev-b");
+    expect(multi).toMatchObject({ noTime: true, endDate: "2026-12-17", format: "hybrid", online: true, location: "Ташкент, IT Park", descriptionUz: "Maktab haqida batafsil." });
+    expect(eventSchema.safeParse(multi).success).toBe(true);
+    expect(previewText({ ...base, date: "2026-12-15", endDate: "2026-12-17", time: null })).toContain("15–17 декабря");
+    expect(previewText({ ...base, date: "" })).toContain("Дата уточняется");
+    expect(eventToDraft(multi)).toMatchObject({ date: "2026-12-15", endDate: "2026-12-17", time: null, format: "hybrid" });
+    expect(buildEvent(eventToDraft(multi), "ev-b")).toEqual(multi);
+    // «Офлайн и онлайн»: следующим сообщением — место очной части.
+    const r = applyText({ ...base, step: "place", format: "online", awaitHybrid: true }, "Самарканд", NOW);
+    if ("error" in r) throw new Error();
+    expect(r.draft).toMatchObject({ format: "hybrid", location: "Самарканд", awaitHybrid: false });
+    const r2 = applyText({ ...base, step: "place" }, "Самарканд", NOW);
+    if ("error" in r2) throw new Error();
+    expect(r2.draft.format).toBe("offline");
+  });
+  it("старый черновик (начало одной строкой, онлайн флагом) переводится в новый вид", () => {
+    const m = migrateDraft({ step: "place", startsAt: "2026-12-20T19:00:00+05:00", online: true, title: "X" });
+    expect(m).toMatchObject({ date: "2026-12-20", time: "19:00", format: "online" });
+    expect(m).not.toHaveProperty("startsAt");
+    expect(m).not.toHaveProperty("online");
+    // «Назад» со времени на дату: при загрузке черновик остаётся на дате.
+    expect(migrateDraft({ step: "date", date: "2026-12-12" }).step).toBe("date");
   });
   it("свой тип текстом: совпал с кнопкой — стандартный, иначе «другое» со своим названием", () => {
     expect(parseType("хакатон")).toEqual({ type: "hackathon" });
@@ -108,7 +151,7 @@ describe("мастер ивента", () => {
     expect(btns.every((b) => Buffer.byteLength(b.callback_data ?? "") <= 64)).toBe(true);
   });
   it("свой тип и направления попадают в ивент и проходят схему", () => {
-    const d: EventDraft = { step: "preview", cover: null, title: "Форум", type: "other", typeLabel: "Форум", startsAt: "2026-12-20T19:00:00+05:00", online: false, location: "Ташкент", organizer: "UH", description: "Длинное описание форума тут.\n\n- пункт 1\n- пункт 2", tags: ["cs", "Робототехника"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
+    const d: EventDraft = { step: "preview", cover: null, title: "Форум", type: "other", typeLabel: "Форум", date: "2026-12-20", time: "19:00", format: "offline", location: "Ташкент", descriptionUz: "", descriptionEn: "", organizer: "UH", description: "Длинное описание форума тут.\n\n- пункт 1\n- пункт 2", tags: ["cs", "Робототехника"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
     const ev = buildEvent(d, "ev-forum");
     expect(eventSchema.safeParse(ev).success).toBe(true);
     expect(ev).toMatchObject({ type: "other", typeLabel: "Форум", tags: ["cs", "Робототехника"] });
@@ -118,7 +161,7 @@ describe("мастер ивента", () => {
     expect(buildEvent({ ...d, type: "webinar" }, "ev-forum")).not.toHaveProperty("typeLabel");
   });
   it("правка опубликованного: черновик сразу в предпросмотре и собирается обратно в тот же ивент", () => {
-    const d: EventDraft = { step: "preview", cover: "https://x.supabase.co/storage/v1/object/public/event-covers/a.jpg", title: "Хакатон", type: "hackathon", startsAt: "2026-12-20T09:00:00.000Z", online: false, location: "Ташкент", organizer: "UH", description: "Описание хакатона подробное.", tags: ["cs"], tagsDone: true, registrationMode: "unihelper", capacity: 40, questions: ["Команда?"], questionsDone: true };
+    const d: EventDraft = { step: "preview", cover: "https://x.supabase.co/storage/v1/object/public/event-covers/a.jpg", title: "Хакатон", type: "hackathon", date: "2026-12-20", time: "14:00", format: "offline", location: "Ташкент", descriptionUz: "", descriptionEn: "", organizer: "UH", description: "Описание хакатона подробное.", tags: ["cs"], tagsDone: true, registrationMode: "unihelper", capacity: 40, questions: ["Команда?"], questionsDone: true };
     const ev = buildEvent(d, "ev-h1");
     const back = eventToDraft(ev);
     expect(nextStep(back)).toBe("preview");

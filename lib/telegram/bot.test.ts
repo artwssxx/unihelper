@@ -29,10 +29,12 @@ describe("telegram-бот", () => {
     expect(appUrl("https://x.app", "/mocks")).toBe("https://x.app/tg?to=%2Fmocks");
   });
 
-  it("клавиатура: кнопки мини-приложения ведут на сайт", () => {
+  it("клавиатура: кнопки мини-приложения ведут на сайт, кнопки ивентов — в ленту и подписку бота", () => {
     const kb = mainKeyboard("https://x.app");
-    const urls = kb.inline_keyboard.flat().map((b) => b.web_app?.url ?? b.url);
+    const btns = kb.inline_keyboard.flat();
+    const urls = btns.filter((b) => !b.callback_data).map((b) => b.web_app?.url ?? b.url);
     expect(urls.every((u) => u?.startsWith("https://x.app/"))).toBe(true);
+    expect(btns.map((b) => b.callback_data).filter(Boolean)).toEqual(["ev:l:0:a", "ev:sub"]);
   });
 
   it("дайджест экранирует HTML и пустой не отправляется", () => {

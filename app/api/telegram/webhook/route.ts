@@ -4,6 +4,7 @@ import type { TgUpdate } from "@/lib/telegram/bot";
 import { botEnabled, handleUpdate, webhookSecret } from "@/lib/server/tgBot";
 import { handleStaffUpdate } from "@/lib/server/tgStaff";
 import { handleApplicationUpdate } from "@/lib/server/tgApplications";
+import { handleEventsUpdate } from "@/lib/server/tgEvents";
 
 export const maxDuration = 60;
 
@@ -21,7 +22,10 @@ export async function POST(req: Request) {
     try {
       // Заявки на ивенты (кнопки решения, ответ ученику, /apps) — раньше остального: ответ владельца — обычный текст.
       if (await handleApplicationUpdate(update)) return;
-      if (!(await handleStaffUpdate(update))) await handleUpdate(update);
+      if (await handleStaffUpdate(update)) return;
+      // Ивенты для учеников: лента, запись, подписка по направлениям.
+      if (await handleEventsUpdate(update)) return;
+      await handleUpdate(update);
     } catch (e) {
       console.error("[tg webhook]", (e as Error).message);
     }

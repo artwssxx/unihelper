@@ -23,6 +23,7 @@ import { useProfile } from "@/lib/useProfile";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch } from "@/lib/matchDiff";
 import { whatChanged, type Change } from "@/lib/whatChanged";
+import { eventFormat, hasDate, upcoming as upcomingEvents } from "@/lib/content/events";
 
 export default function Dashboard() {
   const { profile, store } = useProfile();
@@ -49,7 +50,8 @@ export default function Dashboard() {
     const thisMonth = new Date().toISOString().slice(0, 7);
     const weekCount = roadmap.filter((i) => i.due.startsWith(thisMonth) && effectiveStatus(i, store.roadmap?.[i.id]) !== "done").length;
     const myEvents = Object.entries(store.events ?? {}).filter(([, r]) => r.status !== "cancelled").map(([id]) => EVENTS.find((e) => e.id === id)).filter(Boolean);
-    const upcoming = (myEvents.length ? myEvents : EVENTS.filter((e) => e.registrationMode === "unihelper")).slice(0, 2);
+    const live = new Set(upcomingEvents(EVENTS).map((e) => e.id));
+    const upcoming = (myEvents.some((e) => live.has(e!.id)) ? myEvents.filter((e) => live.has(e!.id)) : EVENTS.filter((e) => e.registrationMode === "unihelper" && live.has(e.id))).slice(0, 2);
     const lastMock = [...(store.mocks ?? [])].filter((m) => m.status === "completed").sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0];
     const weak = lastMock?.weakDomains?.[0];
     const matchDiff = diffMatch(store.matchSnap, all);
@@ -197,7 +199,7 @@ export default function Dashboard() {
             {data.upcoming.length === 0 && <p className="text-sm text-muted">Ближайших ивентов пока нет.</p>}
             {data.upcoming.map((e) => (
               <Link key={e!.id} href={`/events#${e!.id}`} className="group -mx-2 flex items-center gap-3.5 rounded-2xl px-2 py-1.5 hover:bg-line-3">
-                <DateBadge date={new Date(e!.startsAt)} tone={e!.online ? "orange" : "primary"} />
+                <DateBadge date={hasDate(e!) ? new Date(e!.startsAt) : null} end={e!.endDate ? new Date(`${e!.endDate}T12:00:00+05:00`) : null} tone={eventFormat(e!) === "offline" ? "primary" : "orange"} />
                 <div className="min-w-0 flex-1">
                   <div className="font-bold group-hover:text-primary" translate="no">{e!.title}</div>
                   <div className="text-[13px] text-muted">
