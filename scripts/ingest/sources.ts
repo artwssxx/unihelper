@@ -19,7 +19,7 @@ const sourceSchema = z.object({
   data_categories: z.array(z.string()).nullish(),
   file_format: z.string().max(200).nullish(),
   update_frequency: z.string().max(200).nullish(),
-  latest_release: z.string().max(200).nullish(),
+  latest_release: z.string().max(600).nullish(),
   coverage: z.string().max(1000).nullish(),
   license: z.string().max(300).nullish(),
   commercial_use: yn,

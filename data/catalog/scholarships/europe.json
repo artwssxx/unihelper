@@ -1,0 +1,2959 @@
+[
+  {
+    "id": "stipendium_hungaricum",
+    "provider": "Tempus Public Foundation (Правительство Венгрии)",
+    "name": "Stipendium Hungaricum",
+    "host_country": "HU",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://stipendiumhungaricum.hu/",
+    "apply_url": "https://apply.stipendiumhungaricum.hu/",
+    "summary": "Государственная стипендия Венгрии на полное обучение в венгерских вузах. Освобождает от платы за обучение, даёт ежемесячную стипендию, место в общежитии или пособие на жильё и медицинскую страховку; по словам программы, выплаты — лишь вклад в расходы на жизнь. Узбекистан — страна-партнёр программы.",
+    "eligible_nationalities": "Граждане стран-партнёров программы; Узбекистан — партнёр (направляющая сторона — Министерство высшего и среднего специального образования).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "amount_text": "Бакалавриат, магистратура, неполное обучение: HUF 43,700 в месяц, 12 месяцев в году; докторантура: HUF 140,000 в месяц (первые 4 семестра) и HUF 180,000 в месяц (следующие 4 семестра); бесплатное общежитие или HUF 40,000 в месяц на жильё; дополнительная медстраховка до HUF 65,000 в год.",
+    "renewal": "Выплачивается до окончания обучения; стипендию могут прекратить, если в среднем за последние два семестра получено меньше 18 кредитов.",
+    "application_process": "Онлайн-заявка в системе DreamApply (apply.stipendiumhungaricum.hu); заявку рассматривают Tempus Public Foundation и направляющая сторона, затем вузы. Отдельный пакет документов в министерство Узбекистана отправлять не обязательно.",
+    "requirements": "Для граждан Узбекистана: бакалавриат — любые направления, кроме юриспруденции, спорта, искусства и художественного образования; магистратура и одноуровневая магистратура — любые, включая медицину; докторантура — любые направления.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-01-15",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "все",
+        "note": "Срок подачи на 2026/27 — 15 января 2026 г. (заявка в TPF и направляющей стороне). Даты на 2027/28 ещё не опубликованы: на сайте сказано, что приём «скоро откроется».",
+        "source_url": "https://stipendiumhungaricum.hu/apply/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://stipendiumhungaricum.hu/wp-json/theme/v1/countries/3708",
+        "value": "yes — Узбекистан в списке стран-партнёров",
+        "excerpt": "Ministry of Higher and Secondary Specialized Education (MHSSE) of the Republic of Uzbekistan",
+        "retrieved_at": "2026-12-03T07:26:26Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://stipendiumhungaricum.hu/wp-json/theme/v1/countries/3708",
+        "value": "направления для Узбекистана",
+        "excerpt": "Full degree bachelor studies: In any available field of study excluding Legal Science, Sport Science, Arts, Arts Education",
+        "retrieved_at": "2026-12-03T07:26:26Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://stipendiumhungaricum.hu/wp-json/theme/v1/countries/3708",
+        "value": "пакет в министерство не обязателен",
+        "excerpt": "It is not obligatory to send a separate application package to the Ministry. Applicants may upload the required documents to the DreamApply system only.",
+        "retrieved_at": "2026-12-03T07:26:26Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://stipendiumhungaricum.hu/about/",
+        "value": "full",
+        "excerpt": "Tuition-free education – exemption from the payment of tuition fee",
+        "retrieved_at": "2026-12-03T07:26:29Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://stipendiumhungaricum.hu/about/",
+        "value": "partial",
+        "excerpt": "Please bear in mind that these provisions are only a contribution to the living expenses of the Scholarship Holders.",
+        "retrieved_at": "2026-12-03T07:26:29Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://stipendiumhungaricum.hu/about/",
+        "value": "HUF 43,700 в месяц",
+        "excerpt": "monthly amount of HUF 43,700 (cca EUR 110) contribution to the living expenses in Hungary, for 12 months a year, until the completion of studies",
+        "retrieved_at": "2026-12-03T07:26:29Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://stipendiumhungaricum.hu/about/",
+        "value": "докторантура HUF 140,000 / 180,000",
+        "excerpt": "the monthly amount of scholarship is HUF 140,000 (cca EUR 355 for the first phase of education (4 semesters) and HUF 180,000 (cca EUR 460) for the second phase (4 semesters)",
+        "retrieved_at": "2026-12-03T07:26:29Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://stipendiumhungaricum.hu/about/",
+        "value": "жильё",
+        "excerpt": "free dormitory place or a contribution of HUF 40,000/month (cca EUR 100) to accommodation costs for the whole duration of the scholarship period",
+        "retrieved_at": "2026-12-03T07:26:29Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://stipendiumhungaricum.hu/apply/",
+        "value": "минимум 18 кредитов",
+        "excerpt": "if the student does not obtain at least 18 credits on the average of the last two semesters",
+        "retrieved_at": "2026-12-03T07:25:54Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://stipendiumhungaricum.hu/apply/",
+        "value": "2026-01-15",
+        "excerpt": "2026-01-15 Submitting application: to TPF and to Sending partner",
+        "retrieved_at": "2026-12-03T07:25:54Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://stipendiumhungaricum.hu/",
+        "value": "2027/28 ещё не открыт",
+        "excerpt": "Application for the 2027/28 academic year will open soon.",
+        "retrieved_at": "2026-12-03T07:25:52Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "daad_study_scholarships_master",
+    "provider": "DAAD (Германская служба академических обменов)",
+    "name": "Study Scholarships – Master Studies for All Academic Disciplines",
+    "host_country": "DE",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+    "apply_url": null,
+    "summary": "Стипендия DAAD на магистратуру в Германии для выпускников любых специальностей. Даёт 992 евро в месяц, страховку и пособия, но плату за обучение не покрывает. Для Узбекистана срок подачи был 2 ноября 2026 г., финансирование — с октября 2027 г.",
+    "eligible_nationalities": "Выпускники вузов из стран, указанных для программы в базе DAAD; Узбекистан в списке.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "none",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "992 евро в месяц; учебное пособие € 460 в год; взносы на медицинскую страховку, страхование от несчастных случаев и ответственности; пособие на проезд — только по заявлению.",
+    "renewal": "Стипендия на стандартный срок выбранной программы — от 10 до 24 месяцев.",
+    "application_process": "Заявка через портал DAAD с 1 июня до срока подачи (портал доступен только в период приёма). Отбор проводит независимая комиссия; решение — в феврале–марте 2027 г.",
+    "requirements": "Последний диплом, как правило, не старше 6 лет на дату подачи; подтверждение языка обучения выбранной программы (не старше 3 лет); проживание в Германии не более 15 месяцев на дату подачи.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-06-01",
+        "closes_at": "2026-11-02",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "граждане Узбекистана",
+        "note": "Срок для заявителей из Узбекистана; приём закрыт. Отбор — февраль–март 2027 г., финансирование с октября 2027 г.",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "Узбекистан в списке стран, из которых можно подать заявку",
+        "excerpt": "United States of America Uzbekistan Vatican City",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "срок для Узбекистана",
+        "excerpt": "02.11.2026 Selection date in February-March 2027. Start of the funding from October 2027",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "992 евро в месяц",
+        "excerpt": "Scholarship payments of 992 euros a month",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "€ 460 в год",
+        "excerpt": "Annually study allowance of € 460",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "partial — ежемесячная стипендия",
+        "excerpt": "Scholarship payments of 992 euros a month",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "none",
+        "excerpt": "Please note that the DAAD does not cover tuition fees",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "partial — по заявлению",
+        "excerpt": "Travel allowance (upon application only)",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "10–24 месяца",
+        "excerpt": "Depending on the length of your chosen programme, the scholarship is intended for visits of between 10 and 24 months.",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "диплом не старше 6 лет",
+        "excerpt": "As a rule, your most recent university degree should not date back more than 6 years at the time of the application deadline.",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "2026-11-02",
+        "excerpt": "02.11.2026 Selection date in February-March 2027. Start of the funding from October 2027",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026200",
+        "value": "открытие 1 июня",
+        "excerpt": "Applications for this scholarship programme are possible between 1 June and the stated application deadline.",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "daad_epos",
+    "provider": "DAAD (Германская служба академических обменов)",
+    "name": "Development-Related Postgraduate Courses (EPOS)",
+    "host_country": "DE",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+    "apply_url": null,
+    "summary": "Стипендии DAAD для специалистов из развивающихся стран на отдельные магистерские и докторские программы немецких вузов, связанные с развитием. Нужен опыт работы не менее двух лет; заявку подают напрямую в выбранную программу.",
+    "eligible_nationalities": "Выпускники с опытом работы из развивающихся стран по списку DAC; Узбекистан в списке (в документе указан срок действия 2024–2025).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "992 евро в месяц для выпускников или 1,300 евро (1,400 евро с февраля 2026 г.) для докторантов; пособие на проезд, если эти расходы не покрывает страна или другой источник.",
+    "renewal": null,
+    "application_process": "Заявку отправляют напрямую в выбранную программу (до трёх программ) по её правилам и срокам; список программ со сроками на 2027/2028 — у DAAD.",
+    "requirements": "Не менее двух лет профессионального опыта; степень, как правило, не старше шести лет; проживание в Германии не более 15 месяцев на дату подачи; для программ на немецком — немецкий не ниже B1 до шестимесячного курса в Германии.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "unknown",
+        "status": "unknown",
+        "applicant_category": "все",
+        "note": "Срок зависит от программы — смотрите брошюру DAAD или сайт выбранной программы.",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf",
+        "value": "Узбекистан в списке стран EPOS",
+        "excerpt": "Uzbekistan",
+        "retrieved_at": "2026-12-03T07:32:30Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/dac_laenderliste_epos.pdf",
+        "value": "срок действия списка",
+        "excerpt": "validity 2024 - 2025",
+        "retrieved_at": "2026-12-03T07:32:30Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "Узбекистан в списке стран, из которых можно подать заявку",
+        "excerpt": "Ukraine Uzbekistan Vanuatu",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "992 / 1,300 / 1,400 евро",
+        "excerpt": "Depending on academic level, monthly payments of 992 euros for graduates or 1,300 euros (1,400 euros beginning with February 2026) for doctoral candidates",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "partial — ежемесячная стипендия",
+        "excerpt": "monthly payments of 992 euros for graduates",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "partial",
+        "excerpt": "Travel allowance, unless these expenses are covered by the home country or another source of funding",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "опыт работы",
+        "excerpt": "Graduates with at least two years' professional experience from the following countries",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "заявка напрямую в программу",
+        "excerpt": "Applications have only to be sent to the respective course directly!",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50076777",
+        "value": "срок зависит от программы",
+        "excerpt": "Depending on chosen study programme; please check scholarship brochure or the website of your chosen study programme.",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "daad_helmut_schmidt",
+    "provider": "DAAD (Германская служба академических обменов)",
+    "name": "Helmut-Schmidt-Programme (Master’s Scholarships for Public Policy and Good Governance)",
+    "host_country": "DE",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026397",
+    "apply_url": null,
+    "summary": "Магистерские стипендии DAAD в области государственного управления и смежных дисциплин для будущих лидеров из развивающихся стран. Освобождение от платы за обучение, € 992 в месяц, страховка, фиксированное пособие на проезд и обязательный курс немецкого до 4 месяцев.",
+    "eligible_nationalities": "Граждане развивающихся стран по списку DAC; Узбекистан в списке.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "€ 992 в месяц (текущая ставка); медицинская страховка в Германии; фиксированные пособия на проезд; учебно-исследовательский грант; при необходимости — субсидия на жильё и семейные надбавки.",
+    "renewal": null,
+    "application_process": "Заявка по объявлению программы (документы — в объявлении DAAD) на магистерские программы семи немецких вузов-участников.",
+    "requirements": "Первый диплом с оценками выше среднего (верхняя треть); последний диплом выдан не ранее 1 января 2020 г.; требования выбранной магистерской программы (язык, опыт); обязательный курс немецкого до 4 месяцев перед учёбой.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-06-01",
+        "closes_at": "2026-07-31",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Набор 2027 г.; приём закрыт (1 июня – 31 июля 2026 г.).",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_list_of_countries.pdf",
+        "value": "Узбекистан в списке DAC",
+        "excerpt": "Uzbekistan",
+        "retrieved_at": "2026-12-03T07:32:51Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_list_of_countries.pdf",
+        "value": "список стран",
+        "excerpt": "DAC List of ODA Recipients Effective for reporting on 2025 flows",
+        "retrieved_at": "2026-12-03T07:32:51Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50026397",
+        "value": "Узбекистан в списке стран, из которых можно подать заявку",
+        "excerpt": "Ukraine Uzbekistan Vanuatu",
+        "retrieved_at": "2026-12-03T07:32:17Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "full",
+        "excerpt": "DAAD scholarship holders are exempt from paying tuition fees.",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "partial — € 992 в месяц",
+        "excerpt": "scholarships (of currently € 992 per month) for master’s courses at German higher education institutions",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "€ 992 в месяц",
+        "excerpt": "scholarships (of currently € 992 per month) for master’s courses at German higher education institutions",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "partial — фиксированные суммы",
+        "excerpt": "fixed travel allowances (lump sums) for travel between Germany and the respective developing and emerging countries",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "курс немецкого обязателен",
+        "excerpt": "preceding German language course in Germany, lasting up to 4 months; participation is mandatory",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "диплом не ранее 2020",
+        "excerpt": "than six years at the time of application (date of issue not before 1 January 2020).",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "набор 2027",
+        "excerpt": "Master’s Scholarships for Public Policy and Good Governance 2027",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+        "value": "1 июня – 31 июля 2026",
+        "excerpt": "The application period for all seven higher education institutions is from 1 June until 31 July 2026.",
+        "retrieved_at": "2026-12-03T07:32:52Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "daad_doctoral_programmes",
+    "provider": "DAAD (Германская служба академических обменов)",
+    "name": "Doctoral Programmes in Germany",
+    "host_country": "DE",
+    "degree_levels": [
+      "phd"
+    ],
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+    "apply_url": null,
+    "summary": "Стипендия DAAD на получение докторской степени в Германии. 1,400 евро в месяц, страховка и годовое исследовательское пособие; сначала до трёх лет с ежегодной проверкой, всего не более четырёх лет. Для Узбекистана срок подачи был 16 ноября 2026 г., финансирование — с 1 октября 2027 г.",
+    "eligible_nationalities": "Выпускники из стран, указанных для программы в базе DAAD; Узбекистан в списке.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "1,400 евро в месяц; исследовательское пособие € 460 в год; взносы на медицинскую страховку, страхование от несчастных случаев и ответственности; пособие на проезд — только по заявлению.",
+    "renewal": "Сначала не более трёх лет с ежегодной проверкой успеваемости; всего не более четырёх лет.",
+    "application_process": "Заявка через портал DAAD с 1 июня до срока подачи; решение комиссии — в марте 2027 г.",
+    "requirements": "Последний диплом, как правило, не старше шести лет; если докторантура уже начата — не более 3 лет назад; проживание в Германии не более 15 месяцев на дату подачи.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-06-01",
+        "closes_at": "2026-11-16",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "граждане Узбекистана",
+        "note": "Срок для Узбекистана; приём закрыт. Решение — март 2027 г., финансирование с 1 октября 2027 г.",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "Узбекистан в списке стран, из которых можно подать заявку",
+        "excerpt": "Uruguay Uzbekistan Venezuela",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "срок для Узбекистана",
+        "excerpt": "16.11.2026 Selection decision in March 2027, start of funding 1 October 2027",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "1,400 евро в месяц",
+        "excerpt": "Monthly payments of 1,400 euros",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "€ 460 в год",
+        "excerpt": "annual research allowance of € 460",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "partial — ежемесячная стипендия",
+        "excerpt": "Monthly payments of 1,400 euros",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "partial — по заявлению",
+        "excerpt": "Travel allowance (upon application only)",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "до 4 лет",
+        "excerpt": "Funding is provided for a maximum of four years; the length of the funding period is decided by a selection committee and depends on your project and study plan.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "сначала до 3 лет",
+        "excerpt": "Grants are initially awarded for a maximum of three years.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "2026-11-16",
+        "excerpt": "16.11.2026 Selection decision in March 2027, start of funding 1 October 2027",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=57135739",
+        "value": "открытие 1 июня",
+        "excerpt": "Applications for this scholarship programme are possible between 1 June and the stated application deadline.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "daad_university_summer_courses",
+    "provider": "DAAD (Германская служба академических обменов)",
+    "name": "University Summer Courses in Germany (Hochschulsommerkurse)",
+    "host_country": "DE",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+    "apply_url": null,
+    "summary": "Стипендия DAAD на четырёхнедельные летние курсы немецкого языка и страноведения в немецких вузах (июнь–сентябрь). Для студентов, окончивших не менее двух курсов, с немецким не ниже B1; покрывает курс, жильё, разовое пособие 475 EUR и пособие на проезд. Это не стипендия на получение диплома.",
+    "eligible_nationalities": "Студенты и выпускники из стран, указанных для программы в базе DAAD; Узбекистан в списке.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "Оплата языкового курса; жильё от организатора курса; разовое пособие 475 EUR; пособие на проезд по ставке для страны.",
+    "renewal": "Стипендия не продлевается.",
+    "application_process": "Заявка через портал DAAD с 1 сентября до 30 октября (23:59 CET); курс выбирают из списка DAAD.",
+    "requirements": "Бакалавры — не менее двух полных учебных лет к началу финансирования; возраст от 18 лет к началу курса; немецкий не ниже B1 (сертификаты onSET, TestDaF, Goethe, DSD, DSH, telc, ÖSD).",
+    "deadlines": [
+      {
+        "cycle": "2027",
+        "deadline_type": "application",
+        "opens_at": "2026-09-01",
+        "closes_at": "2026-10-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Курсы лета 2027 г.; приём закрыт. На странице срок указан как ежегодный: с 1 сентября по 30 октября.",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "Узбекистан в списке стран, из которых можно подать заявку",
+        "excerpt": "United States of America Uzbekistan Vatican City",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/bundles/daadstipendiendatenbanklsh/data/a/js/scholarships.js",
+        "value": "программа на 2027 г.",
+        "excerpt": "\"langnameEn\":\"University Summer Courses offered in Germany for Foreign Students and Graduates, 2027\"",
+        "retrieved_at": "2026-12-03T07:31:50Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "full — оплата курса",
+        "excerpt": "coverage of the costs for the language course",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "partial — жильё и разовое пособие",
+        "excerpt": "provision of accommodation by the course provider for the duration of the course",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "475 EUR разово",
+        "excerpt": "a one-time allowance of 475 EUR",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "partial — пособие по стране",
+        "excerpt": "Payment of a country-specific travel allowance.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "не продлевается",
+        "excerpt": "The grants are not extendable.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "не менее двух лет учёбы",
+        "excerpt": "Undergraduate students (e.g. Bachelor’s) must have completed at least two academic years of university study by the time the funding period begins.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "B1",
+        "excerpt": "Applicants must provide proof of a minimum language level of B1.",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=79&subjectGrps=&daad=&intention=&q=&page=1&detail=50035295",
+        "value": "30 октября, с 1 сентября",
+        "excerpt": "30 October of each year, 23:59 (Central European Time). Applications are possible from 01 September each year",
+        "retrieved_at": "2026-12-03T07:32:16Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "erasmus_mundus_joint_masters",
+    "provider": "Европейский союз (Erasmus+, EACEA)",
+    "name": "Erasmus Mundus Joint Masters (EMJM)",
+    "host_country": "EU",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+    "apply_url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "summary": "Совместные магистерские программы нескольких европейских вузов; лучшие кандидаты со всего мира могут получить стипендию консорциума. Стипендия покрывает участие в программе и даёт вклад в проезд, визу и проживание; заявку подают в каждую программу отдельно.",
+    "eligible_nationalities": "Студенты из любых стран, кроме проживающих в РФ и на временно оккупированных территориях Украины; одной национальности — не более 10% стипендий программы.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "1 400 Euros/month x DS, где DS — продолжительность магистерской программы (12, 18 или 24 месяца).",
+    "renewal": "Стипендия выдаётся на весь срок программы при очном обучении; повторно стипендию EMJM получить нельзя.",
+    "application_process": "Выбрать программу в каталоге Erasmus Mundus и подать заявку на её сайте (с запросом стипендии); отбор проводит консорциум вузов.",
+    "requirements": "Диплом бакалавра (или последний год бакалавриата с окончанием до начала магистратуры); остальные требования (язык, документы) задаёт каждая программа.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "season",
+        "status": "unknown",
+        "applicant_category": "все",
+        "note": "Обычно заявки подают с октября по январь на программы следующего учебного года; точный срок — на сайте каждой программы.",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+        "value": "все страны",
+        "excerpt": "EMJM scholarships are open to students from all over the world, except for individuals residing in the Russian Federation, who are not eligible for selection regardless of their nationality",
+        "retrieved_at": "2026-12-03T07:33:42Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+        "value": "все страны",
+        "excerpt": "EMJM scholarships can be offered to students from all over the world",
+        "retrieved_at": "2026-12-03T07:33:42Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+        "value": "full — расходы на участие",
+        "excerpt": "Scholarships cover your participation costs and contribute to travel visa a living allowance",
+        "retrieved_at": "2026-12-03T07:33:41Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+        "value": "partial — вклад",
+        "excerpt": "The scholarship will be a contribution to the costs incurred by the beneficiary students and shall cover travel, visa, installation and subsistence costs.",
+        "retrieved_at": "2026-12-03T07:33:42Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+        "value": "partial — вклад в проезд",
+        "excerpt": "Scholarships cover your participation costs and contribute to travel visa a living allowance",
+        "retrieved_at": "2026-12-03T07:33:41Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+        "value": "формула",
+        "excerpt": "The scholarship is calculated as: 1 400 Euros/month x DS Where DS = duration of the Master programme.",
+        "retrieved_at": "2026-12-03T07:33:42Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+        "value": "на весь срок",
+        "excerpt": "The scholarship is awarded for full-time enrolment, and will cover the entire duration of the Master programme (i.e. 12, 18, 24 months).",
+        "retrieved_at": "2026-12-03T07:33:42Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+        "value": "бакалавр",
+        "excerpt": "have a bachelor’s degree (first degree), or be in your last year of bachelor studies",
+        "retrieved_at": "2026-12-03T07:33:41Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+        "value": "октябрь–январь",
+        "excerpt": "In most cases, you should submit your application between October and January for courses starting the following academic year.",
+        "retrieved_at": "2026-12-03T07:33:41Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "erasmus_plus_credit_mobility",
+    "provider": "Европейский союз (Erasmus+)",
+    "name": "Erasmus+ — обмен студентов (учёба за рубежом)",
+    "host_country": "EU",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+    "apply_url": null,
+    "summary": "Семестровый обмен (от 2 до 12 месяцев) в европейский вуз по соглашению между вузом студента и принимающим вузом, без отдельного диплома. Плата за обучение в принимающем вузе не взимается, а грант — вклад в проезд и проживание. Доступно только студентам вузов, у которых есть межвузовское соглашение Erasmus+.",
+    "eligible_nationalities": "Студенты вузов, участвующих в Erasmus+; Узбекистан — в регионе 6 (Центральная Азия) среди третьих стран, которые могут участвовать в отдельных действиях программы.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Единой формы нет: обратиться в международный отдел (офис Erasmus+) своего вуза; вуз отбирает кандидатов, со студентом подписывают соглашение о гранте.",
+    "requirements": "Учёба в вузе, который участвует в Erasmus+ и имеет межвузовское соглашение с принимающим вузом; период за рубежом — часть своей программы; длительная мобильность — от 2 до 12 месяцев.",
+    "deadlines": [],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-a/eligible-countries",
+        "value": "регион 6",
+        "excerpt": "Region 6 Central Asia Afghanistan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan",
+        "retrieved_at": "2026-12-03T07:34:01Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-a/eligible-countries",
+        "value": "участие в отдельных действиях",
+        "excerpt": "The following countries can take part in certain Actions of the Programme, subject to specific criteria or conditions.",
+        "retrieved_at": "2026-12-03T07:34:01Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "вузы третьих стран подписывают соглашения",
+        "excerpt": "Institutions from third countries not associated to the Erasmus+ programme commit to the principles of the Charter when signing the inter-institutional agreements.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "full",
+        "excerpt": "As an Erasmus+ student, you are exempt from fees for tuition, registration, examinations, and charges for access to laboratories or libraries at the receiving institution.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "partial — вклад",
+        "excerpt": "The amount is a contribution to your travel and daily living costs.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "partial — вклад",
+        "excerpt": "The amount is a contribution to your travel and daily living costs.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "через свой вуз",
+        "excerpt": "There's no central application form to study abroad with Erasmus+.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/studying-abroad",
+        "value": "межвузовское соглашение",
+        "excerpt": "The sending institution and the receiving institution must have an inter-institutional agreement.",
+        "retrieved_at": "2026-12-03T07:33:56Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "chevening",
+    "provider": "Правительство Великобритании (FCDO)",
+    "name": "Chevening Scholarships",
+    "host_country": "GB",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www.chevening.org/scholarship/uzbekistan/",
+    "apply_url": "https://www.chevening.org/apply/",
+    "summary": "Стипендия правительства Великобритании на одногодичную магистратуру в британском вузе для будущих лидеров с опытом работы. Покрывает обучение, ежемесячную стипендию на жильё и жизнь и перелёт эконом-классом. Приём на 2027–2028 для Узбекистана закрыт.",
+    "eligible_nationalities": "Граждане стран и территорий, где действует Chevening; у Узбекистана есть страница страны.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Онлайн-заявка через страницу своей страны (август–октябрь); отбор, затем интервью в британском посольстве (март–апрель); после успешного интервью нужно подать безусловное предложение (unconditional offer) из британского вуза.",
+    "requirements": "Не менее двух лет опыта работы (2,800 часов) после бакалавриата; диплом бакалавра, дающий право на магистратуру в Великобритании; заявки на три разных курса британских вузов; обязательство вернуться в свою страну минимум на два года.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "month",
+        "status": "confirmed",
+        "applicant_category": "граждане Узбекистана",
+        "note": "Приём на 2027–2028 закрыт; по общему графику заявки закрывались в октябре 2026 г. (точную дату для страны указывала её страница).",
+        "source_url": "https://www.chevening.org/scholarships/application-timeline/"
+      },
+      {
+        "cycle": "2027/28",
+        "deadline_type": "other",
+        "opens_at": null,
+        "closes_at": "2027-07-08",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "прошедшие интервью",
+        "note": "Крайний срок подачи безусловного предложения из британского вуза — 17:00 BST 8 июля 2027 г.",
+        "source_url": "https://www.chevening.org/scholarships/application-timeline/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.chevening.org/scholarship/uzbekistan/",
+        "value": "страница Узбекистана; приём 2027-2028 закрыт",
+        "excerpt": "Applications for 2027-2028 Chevening Scholarships are now closed.",
+        "retrieved_at": "2026-12-03T07:29:44Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+        "value": "full",
+        "excerpt": "Payment of tuition fees",
+        "retrieved_at": "2026-12-03T07:30:06Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+        "value": "full",
+        "excerpt": "A monthly personal living allowance (stipend) to cover accommodation and living expenses.",
+        "retrieved_at": "2026-12-03T07:30:06Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+        "value": "full",
+        "excerpt": "Economy travel to and from your country of residence by an approved route for you only",
+        "retrieved_at": "2026-12-03T07:30:06Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+        "value": "опыт работы",
+        "excerpt": "Have at least two years’ work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours.",
+        "retrieved_at": "2026-12-03T07:30:08Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+        "value": "возвращение",
+        "excerpt": "Commit to returning to your home country (country of award) for at least two years after your scholarship ends.",
+        "retrieved_at": "2026-12-03T07:30:08Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+        "value": "три курса",
+        "excerpt": "Apply to three different and eligible UK university courses.",
+        "retrieved_at": "2026-12-03T07:30:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.chevening.org/scholarships/application-timeline/",
+        "value": "октябрь 2026",
+        "excerpt": "October 2026 Applications close",
+        "retrieved_at": "2026-12-03T07:30:06Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.chevening.org/scholarship/uzbekistan/",
+        "value": "закрыто",
+        "excerpt": "Applications for 2027-2028 Chevening Scholarships are now closed.",
+        "retrieved_at": "2026-12-03T07:29:44Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.chevening.org/scholarships/application-timeline/",
+        "value": "8 июля 2027",
+        "excerpt": "The deadline to receive and submit at least one unconditional UK university offer is 17:00 BST (UK time) on 8 July 2027.",
+        "retrieved_at": "2026-12-03T07:30:06Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "commonwealth_masters",
+    "provider": "Commonwealth Scholarship Commission in the UK (FCDO)",
+    "name": "Commonwealth Master’s Scholarships",
+    "host_country": "GB",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+    "apply_url": null,
+    "summary": "Магистерские стипендии правительства Великобритании для граждан ряда стран Содружества. Покрывают обучение, перелёт и ежемесячную стипендию. Граждане Узбекистана подать заявку не могут: Узбекистана нет в списке стран.",
+    "eligible_nationalities": "Только граждане стран из списка (Бангладеш, Индия, Пакистан, Кения, Нигерия, ЮАР, Шри-Ланка и др. — страны Содружества); Узбекистана нет.",
+    "uz_eligible": "no",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": "£1,712 в месяц или £2,000 в месяц в вузах Лондона (по текущим ставкам).",
+    "renewal": null,
+    "application_process": "Заявка через систему CSC и номинацию национального агентства своей страны; номинаторы передают кандидатов в CSC до декабря 2026 г.",
+    "requirements": "Гражданство страны из списка; обязательство вернуться домой после стипендии.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-10-20",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "граждане стран из списка",
+        "note": "Приём закрыт 20 октября 2026 г. (16:00 BST); номинаторы могут ставить свои, более ранние сроки. Узбекистан не входит в список стран.",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "no — только страны из списка, Узбекистана нет",
+        "excerpt": "Please note that only candidates from the eligible countries listed below can apply for Commonwealth Master’s Scholarships.",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "full",
+        "excerpt": "Approved tuition fees: full fees are covered by agreement between the CSC and the UK university",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "full",
+        "excerpt": "A Commonwealth Scholarship covers fees, approved fares, and personal maintenance.",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "£1,712 / £2,000",
+        "excerpt": "Stipend (living allowance) at the rate of £1,712 per month, or £2,000 per month for those at universities in the London metropolitan area (rates quoted at current levels).",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "full",
+        "excerpt": "Approved airfare from the Scholar’s home country to the UK and return at the end of the award",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "20 октября",
+        "excerpt": "The closing date for applications was 16:00 BST on Tuesday 20 October.",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+        "value": "декабрь 2026",
+        "excerpt": "Nominators may set their own closing dates for applications. They will nominate candidates to the CSC by December 2026.",
+        "retrieved_at": "2026-12-03T07:27:10Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "gates_cambridge",
+    "provider": "Gates Cambridge Trust",
+    "name": "Gates Cambridge Scholarship",
+    "host_country": "GB",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.gatescambridge.org/",
+    "apply_url": "https://www.gatescambridge.org/apply/",
+    "summary": "Полная стипендия на магистратуру и PhD в Кембриджском университете для граждан любых стран, кроме Великобритании. Покрывает плату за обучение, стипендию на проживание, перелёт в начале и в конце курса и визовые расходы; заявку подают вместе с заявлением в университет.",
+    "eligible_nationalities": "Граждане любой страны, кроме Великобритании.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": "Плата за обучение (University Composition Fee); £23,152 на 12 месяцев (ставка 2026-27, пропорционально для курсов короче 12 месяцев); один перелёт эконом-классом в начале и в конце курса; виза и Immigration Health Surcharge.",
+    "renewal": "Для PhD — до 4 лет.",
+    "application_process": "Заявка на программу Кембриджа через университетскую систему с разделом о финансировании (Gates Cambridge) до срока финансирования курса (Course Funding Deadline).",
+    "requirements": "Гражданство не Великобритании; полная очная магистратура или PhD; бакалаврские программы, MBA и EMBA не рассматриваются.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-09-11",
+        "closes_at": "2026-12-08",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все, кроме граждан США (у них отдельный раунд)",
+        "note": "Основной раунд: срок зависит от курса — обычно 8 декабря 2026 г. или 6 января 2027 г. (23:59 по Великобритании); точный срок — в Course Directory.",
+        "source_url": "https://www.gatescambridge.org/apply/timeline/"
+      },
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-09-11",
+        "closes_at": "2027-01-06",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все, кроме граждан США (у них отдельный раунд)",
+        "note": "Второй возможный срок основного раунда — для курсов со сроком финансирования 6 января 2027 г.",
+        "source_url": "https://www.gatescambridge.org/apply/timeline/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.gatescambridge.org/apply/eligibility/",
+        "value": "yes — любая страна, кроме Великобритании",
+        "excerpt": "a citizen of any country outside the United Kingdom",
+        "retrieved_at": "2026-12-03T07:30:42Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+        "value": "full",
+        "excerpt": "A Gates Cambridge Scholarship covers the full cost of studying at Cambridge.",
+        "retrieved_at": "2026-12-03T07:30:48Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+        "value": "full",
+        "excerpt": "a maintenance allowance for a single student (£23,152 for 12 months at the 2026-27 rate; pro rata for courses shorter than 12 months)",
+        "retrieved_at": "2026-12-03T07:30:48Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+        "value": "£23,152",
+        "excerpt": "a maintenance allowance for a single student (£23,152 for 12 months at the 2026-27 rate; pro rata for courses shorter than 12 months)",
+        "retrieved_at": "2026-12-03T07:30:48Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.gatescambridge.org/programme/the-scholarship/",
+        "value": "full",
+        "excerpt": "one economy single airfare at both the beginning and end of the course",
+        "retrieved_at": "2026-12-03T07:30:48Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.gatescambridge.org/apply/eligibility/",
+        "value": "MBA не рассматривается",
+        "excerpt": "Master of Business (MBA)",
+        "retrieved_at": "2026-12-03T07:30:42Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.gatescambridge.org/apply/timeline/",
+        "value": "8 декабря 2026 / 6 января 2027",
+        "excerpt": "Dependent on your course – usually either Tuesday 8th December 2026 or Wednesday 6th January 2027 (see Course Directory).",
+        "retrieved_at": "2026-12-03T07:30:47Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.gatescambridge.org/apply/timeline/",
+        "value": "открытие",
+        "excerpt": "Applications open 11th September 2026",
+        "retrieved_at": "2026-12-03T07:30:47Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "clarendon",
+    "provider": "University of Oxford (Clarendon Fund)",
+    "name": "Clarendon Scholarships",
+    "host_country": "GB",
+    "degree_levels": [],
+    "official_url": "https://www.ox.ac.uk/clarendon",
+    "apply_url": null,
+    "summary": "Стипендиальный фонд Оксфордского университета. Официальная страница не открылась при проверке (защита от ботов, ответ 403), поэтому уровни обучения, покрытие, сроки и право участия граждан Узбекистана не проверены.",
+    "eligible_nationalities": null,
+    "uz_eligible": "unknown",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": null,
+    "requirements": null,
+    "deadlines": [],
+    "evidence": [],
+    "verification_status": "unverified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "rhodes",
+    "provider": "Rhodes Trust",
+    "name": "Rhodes Scholarship",
+    "host_country": "GB",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+    "apply_url": null,
+    "summary": "Полная стипендия на послевузовское обучение в Оксфорде по квотам отдельных стран и регионов. Для Узбекистана квоты нет, а глобальная квота (Global Rhodes Scholarships) приостановлена, поэтому граждане Узбекистана сейчас подать заявку не могут.",
+    "eligible_nationalities": "Граждане стран и регионов с отдельной квотой (Австралия, Канада, Китай, Германия, Индия, Пакистан, Саудовская Аравия, ОАЭ, США и др.); глобальная квота приостановлена.",
+    "uz_eligible": "no",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": "£20,400 в год (£1,700 в месяц) — стипендия на 2025-26 учебный год; плата за обучение в Оксфорде; виза и IHS; два перелёта эконом-классом.",
+    "renewal": null,
+    "application_process": "Заявки по квотам стран; текущий приём закрыт, откроется в 2027 г. для поступления в 2028 г.",
+    "requirements": null,
+    "deadlines": [],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/global/",
+        "value": "no — глобальная квота приостановлена",
+        "excerpt": "Please note that the Board of Trustees have decided to suspend the awarding of Global Rhodes Scholarships with immediate effect due to shifting strategic priorities.",
+        "retrieved_at": "2026-12-03T07:31:17Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/constituency-information/",
+        "value": "Узбекистана нет среди квот",
+        "excerpt": "Zambia (2 Scholarships) Zimbabwe (2 Scholarships) Global (Suspended)",
+        "retrieved_at": "2026-12-03T07:30:56Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+        "value": "full",
+        "excerpt": "The Rhodes Scholarship covers University of Oxford course fees, as well as providing an annual stipend.",
+        "retrieved_at": "2026-12-03T07:31:18Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+        "value": "full",
+        "excerpt": "For the 2025-26 academic year, the stipend is £20,400 per annum (£1,700 per month) from which Scholars pay all living expenses, including accommodation.",
+        "retrieved_at": "2026-12-03T07:31:18Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+        "value": "£20,400 в год",
+        "excerpt": "For the 2025-26 academic year, the stipend is £20,400 per annum (£1,700 per month)",
+        "retrieved_at": "2026-12-03T07:31:18Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+        "value": "full",
+        "excerpt": "Two economy class flights to and from the UK, for the beginning and end of studies in Oxford.",
+        "retrieved_at": "2026-12-03T07:31:18Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+        "value": "откроется в 2027",
+        "excerpt": "You can sign up to our mailing list to be notified when applications reopen in 2027, for entry to University of Oxford in 2028.",
+        "retrieved_at": "2026-12-03T07:31:18Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "eiffel_excellence",
+    "provider": "Министерство Европы и иностранных дел Франции (Campus France)",
+    "name": "France Excellence Eiffel Scholarship",
+    "host_country": "FR",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "apply_url": null,
+    "summary": "Стипендия правительства Франции для иностранных магистрантов (до 29 лет) и аспирантов (до 35 лет) в приоритетных областях. Кандидата выдвигает французский вуз, а не сам студент; стипендия даёт ежемесячное пособие и перелёт, но плату за обучение не покрывает.",
+    "eligible_nationalities": "Иностранные граждане (кандидаты из-за пределов Франции): магистратура — до 29 лет, PhD — до 35 лет.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "none",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "Магистратура — €1,200 в месяц; PhD — €2,000 в месяц (с 1 января 2026 г.); плюс международный перелёт (возмещение не более 50% максимальной ставки МИД), страховка, помощь с жильём.",
+    "renewal": null,
+    "application_process": "Студент поступает во французский вуз, и вуз подаёт его кандидатуру в Campus France; заявки от студентов напрямую не принимаются.",
+    "requirements": "Магистратура — до 29 лет, PhD — до 35 лет; направления: биология и здоровье, экологический переход, математика и цифровые технологии, инженерные науки, французская история, язык и цивилизация, право и политология, экономика и менеджмент.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "nomination",
+        "opens_at": null,
+        "closes_at": "2027-01-06",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "французские вузы (выдвигают кандидатов)",
+        "note": "Campus France принимает заявки от вузов до 6 января 2027 г. включительно; приём открылся в октябре 2026 г.; результаты — с 12 апреля 2027 г.",
+        "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "value": "yes — иностранные кандидаты",
+        "excerpt": "encourages applicants from foreign countries up to 29 years old at master’s level, and applicants up to 35 years old at PhD level.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "none",
+        "excerpt": "Tuition and fees are not paid by the Eiffel program at either the master’s or the doctoral level.",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "partial — фиксированное пособие",
+        "excerpt": "Eiffel scholarship recipients receive a monthly allowance of €1,200 (effective January 1 2026) in addition to certain direct services, notably international airfare, domestic travel support, insurance,",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "€1,200 магистратура",
+        "excerpt": "Eiffel scholarship recipients receive a monthly allowance of €1,200 (effective January 1 2026)",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "€2,000 PhD",
+        "excerpt": "Eiffel scholarship recipients receive a monthly allowance of €2,000 (effective January 1 2026)",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "перелёт покрывается",
+        "excerpt": "Airfare in the least-expensive class available is covered by the scholarship.",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027_EN.pdf",
+        "value": "partial — с ограничением суммы",
+        "excerpt": "the cost of airfare incurred by recipients will be reimbursed in an amount not to exceed 50% of the maximum rate set by the Ministry for Europe and Foreign Affairs for travel from the country concerned.",
+        "retrieved_at": "2026-12-03T07:34:23Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "value": "только вузы",
+        "excerpt": "Only applications submitted by French higher education institutions are accepted.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "value": "6 января 2027",
+        "excerpt": "Deadline for the reception of applications by Campus France: January 6, 2027 included.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+        "value": "октябрь 2026",
+        "excerpt": "Opening of the call for applications: October 2026",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "si_global_professionals",
+    "provider": "Swedish Institute (SI)",
+    "name": "SI Scholarship for Global Professionals",
+    "host_country": "SE",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+    "apply_url": null,
+    "summary": "Стипендия Шведского института на магистратуру в Швеции для граждан 34 стран, включая Узбекистан, с опытом работы и лидерства. Полностью покрывает обучение, даёт SEK 12,000 в месяц на проживание и единовременный грант на дорогу.",
+    "eligible_nationalities": "Граждане 34 стран (в т.ч. Узбекистан, Армения, Азербайджан, Грузия, Вьетнам, Индонезия и др.).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "partial",
+    "amount_text": "Полная оплата обучения; SEK 12,000 в месяц на проживание; грант на дорогу SEK 15,000 (единовременно); страховка.",
+    "renewal": null,
+    "application_process": "Сначала подать заявку на магистерские программы через University Admissions (16 октября 2026 – 15 января 2027), затем — заявку на стипендию SI (8–24 февраля 2027, портал закрывается в 14:59 CET). Объявление стипендий — 22 апреля 2027 г.",
+    "requirements": "Гражданство одной из 34 стран; для Узбекистана — не менее 3,000 часов опыта работы до февраля 2027 г. (не более чем у трёх работодателей) и подтверждённый опыт лидерства; программа из списка SI на 2027/2028.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "other",
+        "opens_at": "2026-10-16",
+        "closes_at": "2027-01-15",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Подача на магистерские программы через UniversityAdmissions.se (обязательный первый шаг).",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+      },
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2027-02-08",
+        "closes_at": "2027-02-24",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Заявка на стипендию SI; портал закрывается в 14:59 CET в последний день.",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "Узбекистан в списке 34 стран",
+        "excerpt": "Thailand, Uganda, Ukraine, Uzbekistan, Vietnam, Zambia",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "full",
+        "excerpt": "Full tuition fee coverage. The fee is paid directly by SI to your Swedish university each semester.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "full",
+        "excerpt": "A monthly allowance of SEK 12,000 to cover your living expenses throughout the study period.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "SEK 12,000 в месяц",
+        "excerpt": "A monthly allowance of SEK 12,000 to cover your living expenses throughout the study period.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "partial — разовый грант",
+        "excerpt": "A travel grant of SEK 15,000 (*10,000 for scholars from Armenia, Azerbaijan, Belarus, Georgia, Moldova and Ukraine). This is a one-time payment",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "3,000 часов",
+        "excerpt": "must have at least 3,000 hours of work experience prior to February 2027",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "University Admissions",
+        "excerpt": "16 October 2026 – 15 January 2027: Apply to Swedish master’s programmes through University Admissions.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+        "value": "заявка SI",
+        "excerpt": "8-24 February 2027: Application portal for the SI Scholarships is open for two weeks. Please note that the application portal closes at 14:59 CET on the final day.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "nl_scholarship",
+    "provider": "Министерство образования Нидерландов и вузы-участники (Study in NL)",
+    "name": "NL Scholarship",
+    "host_country": "NL",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.studyinnl.org/finances/nl-scholarship",
+    "apply_url": null,
+    "summary": "Разовая стипендия € 5,000 на первый год бакалавриата или магистратуры в нидерландском вузе-участнике для студентов не из ЕЭЗ. Это не полная оплата обучения; заявку подают через выбранный вуз.",
+    "eligible_nationalities": "Граждане стран вне Европейской экономической зоны (EEA).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "amount_text": "€ 5,000 — один раз, в первый год обучения (не полная оплата обучения).",
+    "renewal": null,
+    "application_process": "Заявка в выбранный вуз-участник по его правилам и срокам.",
+    "requirements": "Гражданство вне EEA; очная программа бакалавриата или магистратуры в вузе-участнике; требования выбранного вуза; нет диплома нидерландского вуза.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "unknown",
+        "status": "unknown",
+        "applicant_category": "все",
+        "note": "Приём на 2027-2028 открыт; сроки устанавливает каждый вуз — смотрите сайт выбранного вуза.",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+        "value": "yes — гражданство вне EEA",
+        "excerpt": "Your nationality is non-EEA.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+        "value": "€ 5,000",
+        "excerpt": "The scholarship amounts to € 5,000. You will receive this in the first year of your studies.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+        "value": "partial",
+        "excerpt": "Please note that this is not a full-tuition scholarship.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+        "value": "приём открыт",
+        "excerpt": "The application period for the 2027-2028 academic year is currently open.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.studyinnl.org/finances/nl-scholarship",
+        "value": "сроки вуза",
+        "excerpt": "Check the institution's website for the specific deadlines for the 2027-2028 application rounds.",
+        "retrieved_at": "2026-12-03T07:34:08Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "maeci_italy",
+    "provider": "Министерство иностранных дел и международного сотрудничества Италии (MAECI)",
+    "name": "Стипендии правительства Италии для иностранцев (MAECI)",
+    "host_country": "IT",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
+    "apply_url": "https://studyinitaly.esteri.it/",
+    "summary": "Стипендии правительства Италии иностранцам на магистратуру, программы AFAM, PhD, исследования и курсы итальянского. 10,800 евро на 9 месяцев плюс страховка; плата за обучение MAECI не возмещается, но некоторые вузы освобождают стипендиатов от неё. Стипендии на бакалавриат — только для продления.",
+    "eligible_nationalities": "Граждане стран из списка MAECI; Узбекистан в списке на 2026-2027.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "none",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "amount_text": "Всего 10,800 евро за 9 месяцев, тремя частями (5,500, 2,300 и 3,000 евро); коллективная медицинская страховка на срок стипендии.",
+    "renewal": "Возможно продление для продолжения многолетней программы (заявка через портал Study in Italy).",
+    "application_process": "Онлайн-заявка на портале Study in Italy (studyinitaly.esteri.it) до срока, указанного в ежегодном конкурсе.",
+    "requirements": "Возраст: магистратура и AFAM — не старше 28 лет, PhD — не старше 30 лет, исследования — не старше 40 лет (на дату окончания приёма); язык обучения (итальянский или английский) — не ниже B2.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-03-26",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "все",
+        "note": "Приём на 2026-2027 закрыт 26 марта 2026 г. (14:00 CET). Конкурс на 2027-2028 на момент проверки не опубликован.",
+        "source_url": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf",
+        "value": "Узбекистан в списке",
+        "excerpt": "URUGUAY UZBEKISTAN VENEZUELA",
+        "retrieved_at": "2026-12-03T07:36:56Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Elenco-dei-paesi-ammissibili-List-of-eligible-countries.pdf",
+        "value": "список на 2026-2027",
+        "excerpt": "THE ITALIAN GOVERNMENT FOR THE ACADEMIC YEAR 2026-2027",
+        "retrieved_at": "2026-12-03T07:36:56Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf",
+        "value": "10,800 евро",
+        "excerpt": "receive a total amount of 10,800 (ten thousand eight hundred) euros, which will be disbursed to the Italian current account in their name in 3 (three) instalments.",
+        "retrieved_at": "2026-12-03T07:36:55Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf",
+        "value": "partial — фиксированная сумма",
+        "excerpt": "receive a total amount of 10,800 (ten thousand eight hundred) euros",
+        "retrieved_at": "2026-12-03T07:36:55Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf",
+        "value": "none — MAECI не возмещает",
+        "excerpt": "Scholarship recipients must inquire with their chosen institution regarding any obligation to pay tuition fees, which, if applicable, are not refundable by MAECI.",
+        "retrieved_at": "2026-12-03T07:36:55Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.esteri.it/wp-content/uploads/2026/03/Bando-26-27-ENG.pdf",
+        "value": "возраст до 28",
+        "excerpt": "must be of age and shall not exceed the age of 28 by the deadline of this Call",
+        "retrieved_at": "2026-12-03T07:36:55Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.esteri.it/en/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
+        "value": "26 марта 2026",
+        "excerpt": "Online applications must be received at the latest by 2 p.m. (C.E.T.) on 26th March 2026.",
+        "retrieved_at": "2026-12-03T07:36:48Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "invest_your_talent_italy",
+    "provider": "MAECI (программа Invest Your Talent in Italy)",
+    "name": "Invest Your Talent in Italy (IYT)",
+    "host_country": "IT",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://investyourtalent.esteri.it/SitoIYT/EN/current-call",
+    "apply_url": null,
+    "summary": "Стипендия правительства Италии на магистратуру в итальянских вузах-участниках с освобождением от платы за обучение и стипендией 10,800 евро в год. Только для граждан и постоянных жителей стран из списка; Узбекистана в списке нет.",
+    "eligible_nationalities": "Только граждане и постоянные жители стран из списка (Аргентина, Армения, Азербайджан, Бангладеш, Бразилия, Китай, Индия, Иран, Казахстан, Монголия, Турция, Вьетнам и др.); Узбекистана нет.",
+    "uz_eligible": "no",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "none",
+    "amount_text": "€10,800 в год, выплачивается поквартально.",
+    "renewal": null,
+    "application_process": "Онлайн-заявка на один курс в период приёма; при поступлении — подтверждение зачисления на выбранный курс.",
+    "requirements": null,
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-04-20",
+        "closes_at": "2026-05-11",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "граждане стран из списка",
+        "note": "Приём 2026 г. закрыт (до 18:00 по Италии 11 мая 2026 г.).",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "no — только страны из списка, Узбекистана нет",
+        "excerpt": "The scholarships offered through the Program are reserved for citizens of the following countries, who are permanently resident there:",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "full (кроме региональной пошлины и сборов)",
+        "excerpt": "Winners of scholarships offered by the IYT programme are exempt from paying enrolment fees and university contributions, except for the following amounts:",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "€10,800 в год",
+        "excerpt": "The winner of an IYT scholarship will receive an annual scholarship of €10,800",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "partial — фиксированная сумма, жильё не входит",
+        "excerpt": "The scholarship does not cover travel expenses and does not include accommodation.",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "none",
+        "excerpt": "The scholarship does not cover travel expenses and does not include accommodation.",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://investyourtalent.esteri.it/SitoIYT/EN/pdf/CALL_IYT_ENGLISH_2026.pdf",
+        "value": "20 апреля – 11 мая 2026",
+        "excerpt": "Online applications must be submitted by the candidate between 20th April 2026 and 11th May 2026 at 6:00pm Italian time.",
+        "retrieved_at": "2026-12-03T07:37:19Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "dsu_toscana",
+    "provider": "DSU Toscana (региональное агентство по праву на образование)",
+    "name": "Borsa di studio DSU Toscana",
+    "host_country": "IT",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.dsu.toscana.it/borsa-di-studio",
+    "apply_url": null,
+    "summary": "Региональная стипендия Тосканы для студентов вузов Флоренции, Пизы, Сиены и других вузов региона, назначаемая по доходу семьи и успеваемости. Даёт денежную часть (размер зависит от доходов и статуса студента), бесплатное питание и, при наличии мест, бесплатное жильё. Студенты из стран вне ЕС подают переведённые и легализованные документы о доходах.",
+    "eligible_nationalities": "Студенты вузов Тосканы, включая студентов из стран вне ЕС (с переведёнными и легализованными документами о семье и доходах).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Онлайн-заявка на сайте DSU Toscana; студенты с семьёй или доходами за рубежом также отправляют почтой распечатанную квитанцию и документы до срока.",
+    "requirements": "Зачисление в вуз Тосканы; требования по доходу (ISEE/ISPE) и успеваемости — по условиям конкурса; для стран вне ЕС — документы о семье, доходах и имуществе с переводом на итальянский и легализацией; для развивающихся стран из списка MUR — справка, что семья не относится к высокодоходным.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-07-20",
+        "closes_at": "2026-09-07",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "бакалавриат и магистратура",
+        "note": "Конкурс 2026/2027 закрыт (до 13:00 7 сентября 2026 г.); до этой же даты иностранцы должны были отправить документы.",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio"
+      },
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-09-25",
+        "closes_at": "2026-11-16",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "докторантура и специализация",
+        "note": "Закрыт (до 13:00 16 ноября 2026 г.).",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.dsu.toscana.it/studenti-stranieri",
+        "value": "yes — студенты из стран вне ЕС",
+        "excerpt": "Studenti provenienti da Paesi extra UE Tutta la documentazione sotto riportata deve essere tradotta in lingua italiana e legalizzata dalle Autorità diplomatiche italiane del paese d’origine.",
+        "retrieved_at": "2026-12-03T07:37:40Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio",
+        "value": "partial — сумма зависит от дохода",
+        "excerpt": "La borsa di studio del DSU Toscana è un beneficio che dà diritto ai vincitori a una quota monetaria che varia in relazione alla condizione economica",
+        "retrieved_at": "2026-12-03T07:37:30Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio",
+        "value": "бесплатное питание и жильё при наличии мест",
+        "excerpt": "I vincitori di borsa e gli idonei non vincitori hanno accesso gratuito ai servizi di ristorazione del DSU Toscana",
+        "retrieved_at": "2026-12-03T07:37:30Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio",
+        "value": "20 июля – 7 сентября 2026",
+        "excerpt": "a partire dalle ore 12:00 del 20 luglio 2026 e fino alle ore 13.00 del 7 settembre 2026 per gli studenti iscritti o che intendano iscriversi ai corsi di laurea triennale, magistrale e magistrale a ciclo unico",
+        "retrieved_at": "2026-12-03T07:37:30Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.dsu.toscana.it/borsa-di-studio",
+        "value": "25 сентября – 16 ноября 2026",
+        "excerpt": "a partire dal 25 settembre 2026 e fino alle ore 13.00 del 16 novembre 2026 per gli iscritti ai corsi di dottorato e specializzazione.",
+        "retrieved_at": "2026-12-03T07:37:30Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "edisu_piemonte",
+    "provider": "EDISU Piemonte (региональное агентство по праву на образование)",
+    "name": "Borsa di studio EDISU Piemonte",
+    "host_country": "IT",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+    "apply_url": null,
+    "summary": "Региональная стипендия Пьемонта для студентов вузов региона, назначаемая по конкурсу с учётом доходов семьи и успеваемости. Это денежная помощь на расходы во время учёбы; размер и другие льготы указаны в ежегодном конкурсе. Иностранные студенты без резидентства в Италии подают заявку через временный код доступа.",
+    "eligible_nationalities": "Студенты вузов Пьемонта, включая иностранных студентов без резидентства в Италии.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Онлайн-заявка на сайте EDISU (иностранцы без SPID/CIE — через временный код доступа); заявку на общежитие подают одновременно со стипендией.",
+    "requirements": "Зачисление в вуз Пьемонта; требования по успеваемости (кредиты) и по доходу семьи (ISEE); особые условия для иностранных студентов — в конкурсе.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-07-22",
+        "closes_at": "2026-09-04",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "бакалавриат и магистратура",
+        "note": "Закрыт (до 12:00 4 сентября 2026 г.).",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants"
+      },
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-10-28",
+        "closes_at": "2026-11-27",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "докторантура и специализация",
+        "note": "Закрыт (до 12:00 27 ноября 2026 г.).",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+        "value": "yes — иностранные студенты подают через временный код",
+        "excerpt": "International students without residence in Italy, and not in possession of the SPID/CIE, must apply through the appropriate registration procedure for the Temporary Access Code",
+        "retrieved_at": "2026-12-03T07:37:51Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+        "value": "partial — финансовая помощь",
+        "excerpt": "The scholarship is a financial contribution designed to support you in covering expenses during your university studies.",
+        "retrieved_at": "2026-12-03T07:37:51Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+        "value": "22 июля – 4 сентября 2026",
+        "excerpt": "Bachelor's degree courses, master's degree courses and single-cycle master's degree courses from 22 July to 04 September 2026 12:00 p.m.",
+        "retrieved_at": "2026-12-03T07:37:51Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+        "value": "28 октября – 27 ноября 2026",
+        "excerpt": "PhDs and Specialisation Schools: from 28 October to 27 November 2026 12:00 p.m.",
+        "retrieved_at": "2026-12-03T07:37:51Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "czech_government_developing_countries",
+    "provider": "Министерство образования, молодёжи и спорта Чехии (MŠMT)",
+    "name": "Government Scholarships – Developing Countries",
+    "host_country": "CZ",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+    "apply_url": "https://eportal.msmt.gov.cz",
+    "summary": "Государственные стипендии Чехии для граждан 13 развивающихся стран на магистратуру и докторантуру в государственных вузах (на чешском или английском). На 2027/2028 Узбекистан в список стран не входит.",
+    "eligible_nationalities": "Только граждане: Босния и Герцеговина, Грузия, Украина, Беларусь (демократические силы), Эфиопия, Габон, Мавритания, Замбия, Бангладеш, Камбоджа, Палестина, Гватемала, Гондурас.",
+    "uz_eligible": "no",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Электронная заявка на портале MŠMT (одна заявка на человека), мотивационное письмо и онлайн-тесты.",
+    "requirements": null,
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-08-21",
+        "closes_at": "2026-09-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "граждане стран из списка",
+        "note": "Приём на 2027/2028 закрыт. Узбекистан не входит в список стран.",
+        "source_url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+        "value": "no — только 13 стран",
+        "excerpt": "Government scholarships for the academic year 2027/2028 are offered only to the citizens of the following countries:",
+        "retrieved_at": "2026-12-03T07:38:57Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+        "value": "список стран",
+        "excerpt": "Bosnia and Herzegovina, Georgia, Ukraine, Belarus (democratic forces), Ethiopia, Gabon, Mauritania, Zambia, Bangladesh, Cambodia, Palestine, Guatemala, Honduras.",
+        "retrieved_at": "2026-12-03T07:38:57Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+        "value": "21 августа – 30 сентября 2026",
+        "excerpt": "The applications period for the academic year 2027/2028 is from 21 August until 30 September 2026.",
+        "retrieved_at": "2026-12-03T07:38:57Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "nawa_banach",
+    "provider": "NAWA (Польское агентство академических обменов) и МИД Польши",
+    "name": "Prof. Stefan Banach Scholarship Programme",
+    "host_country": "PL",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/about-the-programme",
+    "apply_url": "https://programs.nawa.gov.pl/login",
+    "summary": "Стипендия Польши на магистратуру (второй уровень) для граждан ряда развивающихся стран, включая Узбекистан. Освобождение от платы за обучение в государственных вузах, PLN 2,500 в месяц и единовременное пособие на дорогу; можно начать с годичного подготовительного курса польского.",
+    "eligible_nationalities": "Граждане 36 стран из конкурса 2026 г., включая Узбекистан, Казахстан, Армению, Азербайджан, Грузию, Монголию и др.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "amount_text": "PLN 2,500 в месяц (не более 12 месяцев в учебном году); единовременное пособие на проезд PLN 2,500; освобождение от платы за обучение в государственных вузах и на подготовительном курсе NAWA.",
+    "renewal": null,
+    "application_process": "Онлайн-заявка в системе NAWA; конкурс закрывается в срок или раньше, если набрано 300 заявок в группах стран 1–3 (200 — в группе 4).",
+    "requirements": "Английский B2 для магистратуры на английском; польский B2 для магистратуры на польском или B1 для подготовительного курса; поступление в польский вуз по его правилам.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-05-08",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "все",
+        "note": "Конкурс 2026 г. закрыт (до 15:00 по Варшаве 8 мая 2026 г. или раньше при достижении лимита заявок).",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "Узбекистан в списке стран 2026",
+        "excerpt": "Tunisia, Ukraine, Uzbekistan, Vietnam.",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "список стран",
+        "excerpt": "The offer is addressed to citizens of the following countries:",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/about-the-programme",
+        "value": "full (государственные вузы)",
+        "excerpt": "exemption from tuition fees at public universities",
+        "retrieved_at": "2026-12-03T07:38:18Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "PLN 2,500 в месяц",
+        "excerpt": "The monthly scholarship amounts to PLN 2,500 per month and is paid for a maximum of 12 months in the academic year",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "partial — фиксированная стипендия",
+        "excerpt": "The monthly scholarship amounts to PLN 2,500 per month",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/about-the-programme",
+        "value": "partial — PLN 2,500 разово",
+        "excerpt": "travel allowance (PLN 2,500)",
+        "retrieved_at": "2026-12-03T07:38:18Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "английский B2",
+        "excerpt": "English at a minimum level of B2 to begin second-cycle studies in English.",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://nawa.gov.pl/images/Banach/2026/Banach-2026---Call-for-applications-EN.pdf",
+        "value": "8 мая 2026",
+        "excerpt": "The call for applications will continue until May 8, 2026, 3:00:00 p.m. local time (Warsaw) or until 300 applications are submitted in each of country groups no. 1-3 and 200 applications in the group no. 4",
+        "retrieved_at": "2026-12-03T07:38:28Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "slovakia_national_scholarship_programme",
+    "provider": "SAIA (Национальная стипендиальная программа Словакии)",
+    "name": "National Scholarship Programme of the Slovak Republic (NSP)",
+    "host_country": "SK",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+    "apply_url": "https://www.scholarships.sk/en/",
+    "summary": "Национальная стипендиальная программа Словакии финансирует учебное пребывание (1–2 семестра) иностранных студентов и аспирантов в словацких вузах, а не получение полного диплома. Студентам нужно учиться в магистратуре или проучиться не менее 2,5 лет; стипендия предназначена на проживание, по заявлению — пособие на дорогу.",
+    "eligible_nationalities": "Граждане любой страны, кроме Словакии.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "full",
+    "travel_coverage": "partial",
+    "amount_text": "620 EUR в месяц — студент второго уровня высшего образования; 1025,50 EUR в месяц — PhD-студент; пособие на дорогу — фиксированная сумма в зависимости от расстояния.",
+    "renewal": null,
+    "application_process": "Онлайн-заявка на www.scholarships.sk с письмом о приёме от словацкого вуза; два срока в год: 30 апреля (следующий учебный год) и 31 октября (летний семестр текущего года), 16:00 CET.",
+    "requirements": "Студент вуза вне Словакии: магистрант или не менее 2,5 лет обучения на дату подачи; письмо о приёме словацкого вуза; пребывание студента — 1–2 семестра, PhD-студента — 1–10 месяцев.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-04-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Следующий срок — для пребывания в 2027/2028 учебном году (16:00 CET).",
+        "source_url": "https://www.scholarships.sk/en/news/call-for-applications–deadline-31-10-26-closed"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "yes — любая страна, кроме Словакии",
+        "excerpt": "Citizens of any country in the world (except the citizens of Slovakia) can apply for a scholarship stay in Slovakia in the framework of the NSP.",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "full",
+        "excerpt": "The scholarship is intended to cover international scholarship holders’ living costs, i.e. the costs related to staying in Slovakia (food, accommodation, etc.)",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "620 / 1025,50 EUR",
+        "excerpt": "a) university student of the second level of higher education 620 EUR b) PhD student 1025,50 EUR",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "partial — фиксированная сумма",
+        "excerpt": "Travel allowance is awarded as a lump sum and it will be paid to the scholarship holder at the end of his/her stay together with the last scholarship payment.",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "магистрант или 2,5 года",
+        "excerpt": "are students of the second level of higher education (master's students), or are students who at the time of the application deadline have already completed at least 2.5 years of their university studies",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.scholarships.sk/en/news/call-for-applications–deadline-31-10-26-closed",
+        "value": "30 апреля 2027",
+        "excerpt": "Next application deadline, for scholarship stays during the academic year 2027/2028, will be April 30, 2027.",
+        "retrieved_at": "2026-12-03T07:39:08Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.scholarships.sk/en/main/programme-terms-and-conditions/foreign-applicants",
+        "value": "сроки в году",
+        "excerpt": "30 April at 16.00 CET [6] – scholarship stays during the next academic year",
+        "retrieved_at": "2026-12-03T07:39:15Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "slovakia_government_scholarships",
+    "provider": "Министерство образования, исследований, развития и молодёжи Словакии",
+    "name": "Scholarships of the Government of the Slovak Republic",
+    "host_country": "SK",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.minedu.sk/scholarships-of-the-government-of-the-slovak-republic/",
+    "apply_url": "https://www.vladnestipendia.sk",
+    "summary": "Государственные стипендии Словакии для граждан стран — партнёров по программе развития на обучение в словацких вузах, включая языковую подготовку. В списке на 2026/2027 для Узбекистана было 2 места на бакалавриат и магистратуру и 0 — на PhD; ежемесячная стипендия 700 €.",
+    "eligible_nationalities": "Граждане стран из ежегодного списка правительства; в списке на 2026/2027 есть Узбекистан.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "amount_text": "2026/2027: бакалавриат и магистратура — 700 € в месяц; третий уровень (PhD) — 1100 € в месяц; языковая и подготовительная учёба — 700 € в месяц; разово 100 € в начале и 200 € по окончании учёбы.",
+    "renewal": null,
+    "application_process": "Онлайн-заявка на сайте www.vladnestipendia.sk в период приёма.",
+    "requirements": null,
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-03-23",
+        "closes_at": "2026-05-25",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "граждане стран из списка",
+        "note": "Приём на 2026/2027 закрыт 25 мая 2026 г.; сайт подачи работал с 23 марта 2026 г. Даты на 2027/2028 не опубликованы.",
+        "source_url": "https://www.minedu.sk/scholarships-of-the-government-of-the-slovak-republic/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.minedu.sk/data/att/76d/35868.25a747.xls",
+        "value": "Узбекистан: 2 места бакалавриат/магистратура, 0 PhD (2026/2027)",
+        "excerpt": "Uzbekistan,2,0",
+        "retrieved_at": "2026-12-03T07:39:36Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.minedu.sk/scholarships-of-the-government-of-the-slovak-republic/",
+        "value": "список на 2026/2027",
+        "excerpt": "List of the Scholarships of the Government of the SR_2026_2027",
+        "retrieved_at": "2026-12-03T07:39:28Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.minedu.sk/data/att/19d/35866.1dd9ab.doc",
+        "value": "700 € (1-й и 2-й уровни)",
+        "excerpt": "Government Scholarships of the Slovak Republic will comprise the following items in the 2026/2027 academic year: - For the first and second levels of university study: Monthly scholarship 700",
+        "retrieved_at": "2026-12-03T07:39:37Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.minedu.sk/data/att/19d/35866.1dd9ab.doc",
+        "value": "1100 € (3-й уровень)",
+        "excerpt": "For the third level of university study: Monthly scholarship 1100 €",
+        "retrieved_at": "2026-12-03T07:39:37Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.minedu.sk/data/att/19d/35866.1dd9ab.doc",
+        "value": "разовые выплаты",
+        "excerpt": "One-time stipend upon the commencement of study in the SR 100 € One-time stipend upon the completion of study in the SR 200 €",
+        "retrieved_at": "2026-12-03T07:39:37Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.minedu.sk/data/att/19d/35866.1dd9ab.doc",
+        "value": "partial — фиксированная стипендия",
+        "excerpt": "Monthly scholarship 700",
+        "retrieved_at": "2026-12-03T07:39:37Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.minedu.sk/scholarships-of-the-government-of-the-slovak-republic/",
+        "value": "25 мая 2026",
+        "excerpt": "for the Government scholarships of the SR for the academic year 2026/2027 is 25 May, 2026.",
+        "retrieved_at": "2026-12-03T07:39:28Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.minedu.sk/scholarships-of-the-government-of-the-slovak-republic/",
+        "value": "с 23 марта 2026",
+        "excerpt": "the webpage will be active from 23 March, 2026",
+        "retrieved_at": "2026-12-03T07:39:28Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "romania_government",
+    "provider": "Министерство иностранных дел Румынии",
+    "name": "Стипендии правительства Румынии для иностранных граждан",
+    "host_country": "RO",
+    "degree_levels": [],
+    "official_url": "https://www.studyinromania.gov.ro/",
+    "apply_url": null,
+    "summary": "Стипендии правительства Румынии для иностранных граждан. Официальные страницы (mae.ro, studyinromania.gov.ro) не открылись при проверке, поэтому уровни обучения, покрытие, сроки и право участия граждан Узбекистана не проверены.",
+    "eligible_nationalities": null,
+    "uz_eligible": "unknown",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": null,
+    "requirements": null,
+    "deadlines": [],
+    "evidence": [],
+    "verification_status": "unverified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "swiss_government_excellence",
+    "provider": "Федеральная комиссия по стипендиям (FCS), SERI Швейцарии",
+    "name": "Swiss Government Excellence Scholarships (Research Fellowship и PhD)",
+    "host_country": "CH",
+    "degree_levels": [
+      "phd"
+    ],
+    "official_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+    "apply_url": null,
+    "summary": "Стипендии правительства Швейцарии для молодых исследователей: PhD в швейцарском вузе или исследовательская стажировка для тех, кто пишет PhD в другой стране. CHF 2,450 в месяц на проживание, страховка и пособие на обратный перелёт; плата за обучение не покрывается. Для Узбекистана приём шёл с 20 августа по 30 ноября 2026 г.",
+    "eligible_nationalities": "Граждане стран из списка SERI; для Узбекистана доступны Research Fellowship и PhD.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "none",
+    "living_coverage": "full",
+    "travel_coverage": "partial",
+    "amount_text": "CHF 2,450 в месяц на базовые расходы одного человека; разово CHF 600 на залог за жильё; оплата обязательной медстраховки (для граждан стран вне ЕС/ЕАСТ); пособие на обратный перелёт (сумма зависит от страны).",
+    "renewal": "PhD-стипендия — 12 месяцев, продление дважды, всего до 36 месяцев (при успеваемости); начало — 1 сентября 2027 г.",
+    "application_process": "Найти научного руководителя в Швейцарии и получить письмо поддержки; подать онлайн-заявку в срок для своей страны (контакт для Узбекистана — посольство Швейцарии в Ташкенте).",
+    "requirements": "Магистерская степень (или эквивалент) до 31 июля 2027 г. (для ETH Zurich — до 30 июня 2027 г.); дата рождения после 31 декабря 1991 г.; письмо поддержки от научного руководителя в Швейцарии.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-08-20",
+        "closes_at": "2026-11-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "граждане Узбекистана",
+        "note": "Срок для Узбекистана — 30 ноября 2026 г., 23:59 по швейцарскому времени; приём закрыт.",
+        "source_url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf",
+        "value": "Узбекистан: Research Fellowship и PhD",
+        "excerpt": "Uzbekistan 20. Aug 26 30. Nov 26 tashkent@eda.admin.ch",
+        "retrieved_at": "2026-12-03T07:35:20Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "full",
+        "excerpt": "CHF 2,450 per month to cover basic living expenses for one person",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "CHF 2,450 в месяц",
+        "excerpt": "CHF 2,450 per month to cover basic living expenses for one person",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "CHF 600",
+        "excerpt": "One-time grant of CHF 600 for rental deposit.",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "none",
+        "excerpt": "The Federal Excellence Scholarship does not cover tuition or semester fees.",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "partial — пособие на обратный перелёт",
+        "excerpt": "Scholarship holders from non-EU/EFTA countries receive a return flight allowance (amount determined by country of origin).",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "до 36 месяцев",
+        "excerpt": "12 months, renewable twice for up to 36 months (subject to academic progress during the first 12 months).",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "возраст",
+        "excerpt": "Date of birth after 31 December 1991.",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+        "value": "магистратура до 31.07.2027",
+        "excerpt": "Master’s degree or equivalent completed by 31 July 2027 (for ETH Zurich: 30 June 2027).",
+        "retrieved_at": "2026-12-03T07:35:15Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.sbfi.admin.ch/dam/en/sd-web/ETBRLVHEDk7K/2026-08-04_Asia_List_of_countries_and_territories_complete.pdf",
+        "value": "20.08.2026 – 30.11.2026",
+        "excerpt": "Uzbekistan 20. Aug 26 30. Nov 26 tashkent@eda.admin.ch",
+        "retrieved_at": "2026-12-03T07:35:20Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "vlir_uos_icp_connect",
+    "provider": "VLIR-UOS (Фландрия, Бельгия)",
+    "name": "VLIR-UOS ICP Connect Scholarships",
+    "host_country": "BE",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.vliruos.be/get-funded/study-scholarships",
+    "apply_url": null,
+    "summary": "Стипендии VLIR-UOS ICP Connect на англоязычные программы фламандских вузов для граждан 25 стран Африки, Азии и Латинской Америки. Покрывают обучение, проезд, страховку и проживание; Узбекистана в списке стран нет.",
+    "eligible_nationalities": "Граждане и жители 25 стран (Бенин, Эфиопия, Кения, ЮАР, Марокко, Палестина, Боливия, Куба, Эквадор, Перу, Индонезия, Филиппины, Вьетнам и др.); Узбекистана нет.",
+    "uz_eligible": "no",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Заявка в выбранную программу ICP Connect; программы проводят отбор, VLIR-UOS сообщает результаты не позднее середины мая.",
+    "requirements": "Гражданство и проживание в одной из 25 стран; возраст: бакалавриат и начальная магистратура — до 35 лет, продвинутая магистратура — до 45 лет.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "unknown",
+        "status": "unknown",
+        "applicant_category": "граждане стран из списка",
+        "note": "Конкурс на 2027–2028 открыт; каждая программа устанавливает свой срок. Узбекистан не входит в список стран.",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "no — только 25 стран",
+        "excerpt": "Candidates must hold nationality from one of the 25 eligible countries and reside in any of these countries at the time of application",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.vliruos.be/icp-connect-scholarship-country-list",
+        "value": "список стран (Азия)",
+        "excerpt": "South East Asia ● Indonesia ● Philippines ● Vietnam",
+        "retrieved_at": "2026-12-03T07:41:21Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "full",
+        "excerpt": "VLIRUOS ICP Connect scholarships cover tuition fees, travel, insurance and living expenses (board and lodging).",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "full",
+        "excerpt": "VLIRUOS ICP Connect scholarships cover tuition fees, travel, insurance and living expenses (board and lodging).",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "full",
+        "excerpt": "VLIRUOS ICP Connect scholarships cover tuition fees, travel, insurance and living expenses (board and lodging).",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "конкурс открыт",
+        "excerpt": "The ICP Connect Scholarship call for the 2027–2028 academic year is open.",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.vliruos.be/get-funded/study-scholarships",
+        "value": "сроки программ",
+        "excerpt": "Each programme sets its own deadlines.",
+        "retrieved_at": "2026-12-03T07:40:35Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "ares_training_scholarships",
+    "provider": "ARES (Федерация Валлония-Брюссель, Бельгия)",
+    "name": "ARES International Training Scholarships",
+    "host_country": "BE",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+    "apply_url": null,
+    "summary": "Стипендии ARES на специализированные бакалаврские и магистерские программы и курсы повышения квалификации во франкоязычных вузах Бельгии для специалистов из 32 стран-партнёров. Нужны высшее образование и не менее двух лет опыта работы; Узбекистана в списке стран нет.",
+    "eligible_nationalities": "Постоянные жители, работающие в одной из 32 стран-партнёров ARES (Африка, Латинская Америка и Карибы, Юго-Восточная Азия, Палестина); Узбекистана нет.",
+    "uz_eligible": "no",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "full",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Заявка через систему GIRAF («Competitive Calls»), только на одну программу.",
+    "requirements": "Диплом о высшем образовании (не старше 20 лет к началу программы); не менее двух лет релевантного опыта работы в стране-партнёре; владение языком программы.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-09-18",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "жители стран-партнёров",
+        "note": "Приём на 2027-2028 закрыт; следующий конкурс — в августе 2027 г. Узбекистан не входит в список стран.",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "no — только 32 страны",
+        "excerpt": "Be a permanent resident and work in one of the 32 eligible countries (see list below).",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "список стран (Азия)",
+        "excerpt": "Southeast Asia: Cambodia, Indonesia, Nepal, Philippines, Vietnam. In Asia: Palestine.",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "full (бакалавриат и спец. магистратура)",
+        "excerpt": "Tuition fees (only for bachelor's degrees and specialised master's degrees).",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "partial — пособие",
+        "excerpt": "Subsistence allowance.",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "full",
+        "excerpt": "International travel expenses.",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "18 сентября 2026",
+        "excerpt": "Deadline: Friday 18 September 2026",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.ares-ac.be/en/international-training-scholarships-2027-2028",
+        "value": "закрыт, следующий — август 2027",
+        "excerpt": "The 2027-2028 scholarship call for applications is closed. Next call: August 2027.",
+        "retrieved_at": "2026-12-03T07:41:51Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "ireland_goi_ies",
+    "provider": "Higher Education Authority (HEA), Ирландия",
+    "name": "Government of Ireland International Education Scholarship (GOI-IES)",
+    "host_country": "IE",
+    "degree_levels": [
+      "master",
+      "phd"
+    ],
+    "official_url": "https://hea.ie/policy/internationalisation/goi-ies/",
+    "apply_url": null,
+    "summary": "Государственная стипендия Ирландии для сильных иностранных студентов на магистратуру, послевузовский диплом или PhD (уровни NFQ 9–10). Условия, список стран и сроки конкурса 2027 г. ещё не опубликованы.",
+    "eligible_nationalities": "Иностранные студенты; условия конкурса 2027 г. не опубликованы.",
+    "uz_eligible": "unknown",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": null,
+    "requirements": null,
+    "deadlines": [
+      {
+        "cycle": "2027",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": null,
+        "date_precision": "unknown",
+        "status": "unknown",
+        "applicant_category": "все",
+        "note": "Информация о конкурсе 2027 г. будет опубликована на странице HEA позже.",
+        "source_url": "https://hea.ie/policy/internationalisation/goi-ies/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "degree_levels",
+        "source_url": "https://hea.ie/policy/internationalisation/goi-ies/",
+        "value": "NFQ 9–10",
+        "excerpt": "study at National Framework of Qualifications (NFQ) levels 9 or 10 (master’s, postgraduate diploma or PhD) in Ireland",
+        "retrieved_at": "2026-12-03T07:34:09Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://hea.ie/policy/internationalisation/goi-ies/",
+        "value": "конкурс 2027 не объявлен",
+        "excerpt": "Information on the 2027 call will be published on this webpage in due course.",
+        "retrieved_at": "2026-12-03T07:34:09Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "turkiye_burslari",
+    "provider": "Türkiye Bursları (YTB, правительство Турции)",
+    "name": "Türkiye Scholarships (Türkiye Bursları)",
+    "host_country": "TR",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.turkiyeburslari.gov.tr/",
+    "apply_url": "https://tbbs.turkiyeburslari.gov.tr/",
+    "summary": "Государственная стипендия Турции для граждан всех стран на бакалавриат, магистратуру и докторантуру с размещением в вуз. Покрывает обучение, общежитие, медицинскую страховку, перелёт в Турцию и обратно после выпуска и даёт ежемесячную стипендию.",
+    "eligible_nationalities": "Граждане всех стран.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "amount_text": "Ежемесячно 6.500 TL (бакалавриат), 9.500 TL (магистратура), 13.000 TL (докторантура); общежитие, медицинская страховка, разовый авиабилет.",
+    "renewal": null,
+    "application_process": "Онлайн-заявка в системе Türkiye Scholarships в общий период приёма; затем оценка (март–апрель), собеседования (апрель–июнь), результаты — в начале августа.",
+    "requirements": "Возраст: бакалавриат — до 21 года, магистратура — до 30, докторантура — до 35; минимальная успеваемость: бакалавриат — 70%, магистратура и докторантура — 75%, медицина, стоматология и фармация — 90%.",
+    "deadlines": [
+      {
+        "cycle": "2026/27",
+        "deadline_type": "application",
+        "opens_at": "2026-01-10",
+        "closes_at": "2026-02-20",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "все",
+        "note": "Приём 2026 г. закрыт. В календаре сайта общий период приёма — 10 января – 20 февраля, но отдельное объявление о приёме 2027 г. не опубликовано.",
+        "source_url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+        "value": "yes — все страны",
+        "excerpt": "Citizens of all countries",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+        "value": "full",
+        "excerpt": "Covers tuition fees.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+        "value": "full — общежитие оплачивается",
+        "excerpt": "Dormitory fees are covered by Türkiye Scholarships.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+        "value": "плюс ежемесячная стипендия",
+        "excerpt": "Also provides monthly stipend. 6.500 TL at Associate’s and Bachelor’s levels, 9.500 TL at Master's level and 13.000 TL at PhD level per month.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+        "value": "стипендия по уровням",
+        "excerpt": "Also provides monthly stipend. 6.500 TL at Associate’s and Bachelor’s levels, 9.500 TL at Master's level and 13.000 TL at PhD level per month.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+        "value": "full",
+        "excerpt": "We care about covering the travel expenses of our students when they come to Türkiye for the first time and when they return to their home countries after the graduation.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+        "value": "возраст до 21",
+        "excerpt": "For associate and bachelor's degree programmes: Under 21 years of age.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+        "value": "75% для магистратуры",
+        "excerpt": "For graduate candidates: 75%",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.turkiyeburslari.gov.tr/announcements/turkiye-scholarships-2026-applications-121",
+        "value": "10 января – 20 февраля 2026",
+        "excerpt": "applications will be open between 10th January- 20th February 2026 for international students from all countries.",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://www.turkiyeburslari.gov.tr/calendar",
+        "value": "календарь без года",
+        "excerpt": "General Application Period Application Period January 10 – February 20",
+        "retrieved_at": "2026-12-03T07:35:00Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "aalto_excellence",
+    "provider": "Aalto University",
+    "name": "Aalto University Excellence Scholarship",
+    "host_country": "FI",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+    "apply_url": null,
+    "summary": "Стипендия Университета Аалто для лучших абитуриентов, обязанных платить за обучение (большинство граждан стран вне ЕС/ЕЭЗ): освобождение от всей платы за обучение. Расходы на жизнь (не менее 800 евро в месяц) студент оплачивает сам.",
+    "eligible_nationalities": "Абитуриенты англоязычных бакалавриата и магистратуры, обязанные платить за обучение (большинство граждан стран вне ЕС/ЕЭЗ и Швейцарии).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "none",
+    "travel_coverage": "unknown",
+    "amount_text": "Освобождение от 100% платы за обучение; плата: бакалавриат €12 000–15 000 в год, магистратура €15 000–20 000 в год.",
+    "renewal": "На нормативный срок обучения (магистратура — два года).",
+    "application_process": "Отметить заявку на стипендию в форме поступления в Аалто; отбор по критериям программы.",
+    "requirements": null,
+    "deadlines": [],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "платят граждане стран вне ЕС/ЕЭЗ",
+        "excerpt": "Most non-EU/EEA citizens have to pay tuition fees for a bachelor’s or master’s degree programme taught in English.",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "подают обязанные платить",
+        "excerpt": "Only students who are liable to pay tuition fees are eligible to apply for Aalto University Excellence Scholarship, i.e. tuition fee waiver.",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "full",
+        "excerpt": "Aalto University Excellence Scholarships are awarded as tuition fee waivers that cover the full tuition fee.",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "none",
+        "excerpt": "Aalto University Excellence Scholarships do not cover living costs.",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "100% освобождение",
+        "excerpt": "The scholarship is granted as a 100% tuition fee waiver for the normative duration of the master’s degree (i.e., two years).",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees",
+        "value": "размер платы (бакалавриат)",
+        "excerpt": "Field of Business €12 000 per academic year Fields of Art and Architecture €15 000 per academic year",
+        "retrieved_at": "2026-12-03T07:42:03Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "helsinki_scholarship_programme",
+    "provider": "University of Helsinki",
+    "name": "University of Helsinki Scholarship Programme",
+    "host_country": "FI",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+    "apply_url": null,
+    "summary": "Программа стипендий Хельсинкского университета для сильных абитуриентов магистратуры, обязанных платить за обучение (из-за пределов ЕС/ЕЭЗ и Швейцарии). Освобождение от 50% или 100% платы, чаще 50%; стипендий на расходы на жизнь университет не даёт.",
+    "eligible_nationalities": "Абитуриенты магистратуры из стран вне ЕС/ЕЭЗ и Швейцарии, обязанные платить за обучение.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "none",
+    "travel_coverage": "unknown",
+    "amount_text": "Освобождение от 50 % или 100 % платы за обучение (большинство — 50 %); плата 13 000–18 000 евро в год.",
+    "renewal": "Два года при очной учёбе (не менее 55 ECTS в год); после первого года проверяется успеваемость.",
+    "application_process": "Подать заявку на стипендию вместе с заявлением на магистерскую программу (раунд 2027 г.); программа оценивает и выбирает стипендиатов, результат приходит с результатами поступления.",
+    "requirements": null,
+    "deadlines": [],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "yes — абитуриенты вне ЕС/ЕЭЗ",
+        "excerpt": "Scholarships are intended for excellent tuition fee-liable students from outside the EU/EEA and Switzerland who want to complete a Master's programme at the University of Helsinki.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "partial — 50% или 100%",
+        "excerpt": "University of Helsinki scholarship programme consists of tuition fee waivers, waiving the tuition fee for 50 % or 100 %.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "чаще 50%",
+        "excerpt": "Please note that the majority of scholarships available are 50 % tuition fee waivers.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "none",
+        "excerpt": "Please note that university of Helsinki does not offer scholarships to cover living expenses.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "13 000–18 000 евро",
+        "excerpt": "Tuition fees range from 13 000 to 18 000 euros.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/tuition-fees-and-scholarship-programme",
+        "value": "два года",
+        "excerpt": "Duration of the scholarship is two years. For all scholarships, students are required to study full time (earn at least 55 ECTS per year) to fulfill the requirements of the scholarship.",
+        "retrieved_at": "2026-12-03T07:43:29Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  },
+  {
+    "id": "russia_open_doors",
+    "provider": "Open Doors: Russian Scholarship Project (квота Правительства РФ)",
+    "name": "Open Doors: Russian Scholarship Project",
+    "host_country": "RU",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://od.globaluni.ru/",
+    "apply_url": null,
+    "summary": "Онлайн-конкурс для поступления на бесплатное обучение в 24 российских вуза по квоте Правительства РФ для иностранцев. Покрывает обучение и даёт ежемесячную стипендию (размер зависит от вуза); проезд, жильё, питание и страховку студент оплачивает сам.",
+    "eligible_nationalities": "Иностранные граждане и лица без гражданства (квота Правительства РФ).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "none",
+    "amount_text": null,
+    "renewal": null,
+    "application_process": "Регистрация и портфолио на сайте Open Doors (с 20 августа по 1 ноября 2026 г.), затем онлайн-задания второго этапа с прокторингом (13 ноября – 21 декабря 2026 г.).",
+    "requirements": "Портфолио: достижения по выбранному направлению, вступительный тест и мотивационное письмо; документы об образовании и паспорт.",
+    "deadlines": [
+      {
+        "cycle": "2026-2027",
+        "deadline_type": "application",
+        "opens_at": "2026-08-20",
+        "closes_at": "2026-11-01",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Конкурс Open Doors 2026–2027: регистрация закрыта 1 ноября 2026 г.; второй этап — 13 ноября – 21 декабря 2026 г.",
+        "source_url": "https://od.globaluni.ru/"
+      }
+    ],
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "yes — иностранные граждане",
+        "excerpt": "The right to study in the Russian Federation under the Government Quota for foreign citizens and stateless persons may be exercised through only one competition.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "full",
+        "excerpt": "Your tuition fees will be covered by the Government of the Russian Federation.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "partial — стипендия, остальное за свой счёт",
+        "excerpt": "The scholarship covers tuition fees and provides a monthly stipend.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "размер зависит от вуза",
+        "excerpt": "The amount varies depending on the university.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "none",
+        "excerpt": "You will be responsible for covering travel and accommodation expenses, insurance, and personal costs.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "портфолио",
+        "excerpt": "compile a portfolio that includes individual achievements relevant to the selected track and Subject area, an entry test, and a motivation letter.",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "1 ноября 2026",
+        "excerpt": "1 November 2026 Open Doors registration deadline",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      },
+      {
+        "field": "deadlines",
+        "source_url": "https://od.globaluni.ru/",
+        "value": "с 20 августа 2026",
+        "excerpt": "20 August 2026 Start of the Open Doors registration",
+        "retrieved_at": "2026-12-03T07:44:37Z"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-03T08:04:53Z"
+  }
+]
