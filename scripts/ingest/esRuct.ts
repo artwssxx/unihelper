@@ -18,9 +18,10 @@ import {
   ES_AMBITO, QEDU_LEVELS, RUCT_BASE, esAltHosts, esPrograms, esUniversity, qeduKey, ructFacts, ructList, ructTotal, ructUniversity, siiuIndex,
   type EsUniversity, type QeduDetail, type QeduItem, type RuctUniversity,
 } from "@/lib/ingest/esRuct";
-import { hostOf } from "@/lib/ingest/normalize";
+import { chunked, hostOf } from "@/lib/ingest/normalize";
+import type { ProgramRec } from "@/lib/ingest/programs";
 import { readXlsx } from "@/lib/ingest/xlsx";
-import { ensureSource } from "@/lib/server/ingest";
+import { ensureSource, finishRun, idsOf, recordRelease, startRun, updateReleaseCount, upsertPrograms } from "@/lib/server/ingest";
 import { resolveInstitutions, saveFacts, type FactRow } from "./factsCommon";
 import { preMatch } from "./previewMatch";
 import { savePrograms } from "./programsCommon";
@@ -200,6 +201,37 @@ async function siiuRows(ctx: Ctx, download: boolean): Promise<string[][] | null>
   return [...sheets.values()][0] ?? null;
 }
 
+/** Запись программ вузов с известным кодом RUCT: пачки по 100 строк, до 4 попыток на пачку. */
+async function saveDirect(ctx: Ctx, recs: ProgramRec[], ids: Map<string, string>, release: { version: string; released_at: string | null; url: string | null }) {
+  await ensureSource(SOURCES.es_ruct);
+  const releaseId = await recordRelease("es_ruct", { ...release, records: recs.length });
+  const runId = await startRun("es_ruct", releaseId);
+  const now = new Date().toISOString();
+  const rows = [...new Map(recs.map((r) => [r.row.external_key, { ...r.row, institution_id: ids.get(r.instKey)!, verified_at: now, updated_at: now }])).values()];
+  let saved = 0;
+  try {
+    for (const part of chunked(rows, 100)) {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          saved += await upsertPrograms(part);
+          break;
+        } catch (e) {
+          if (attempt >= 4) throw e;
+          ctx.log(`пачка не записалась (${String(e).slice(0, 90)}), повтор ${attempt}`);
+          await pause(5000 * attempt);
+        }
+      }
+      if (saved % 2000 === 0) ctx.log(`сохранено ${saved}`);
+    }
+    await updateReleaseCount(releaseId, rows.length);
+    await finishRun(runId, "ok", { programs: rows.length, saved });
+  } catch (e) {
+    await finishRun(runId, "failed", { programs: rows.length, saved }, String(e).slice(0, 500));
+    throw e;
+  }
+  return saved;
+}
+
 // ── Запуск ─────────────────────────────────────────────────────────────────
 
 export async function run(ctx: Ctx) {
@@ -233,13 +265,15 @@ export async function run(ctx: Ctx) {
   );
   await preMatch(ctx, recs, "ES", "ruct");
   const today = new Date().toISOString().slice(0, 10);
-  const saved = await savePrograms(ctx, recs, {
-    source: SOURCES.es_ruct,
-    release: { version: `${today}${parts.has("siiu") ? "+siiu" : ""}`, released_at: today, url: QEDU_URL },
-    country: "ES",
-    idNamespace: "ruct",
-    hostOf: (r) => unis.get(r.instKey)?.host ?? null,
-    createMissing: true,
-  });
+  const release = { version: `${today}${parts.has("siiu") ? "+siiu" : ""}`, released_at: today, url: QEDU_URL };
+  // Вузы, уже найденные частью ruct (коды RUCT в institution_ids), пишем напрямую небольшими пачками с повтором:
+  // при нагрузке на базу пачка из 500 строк с длинным extra упирается в statement timeout. Остальные — обычным savePrograms.
+  const known = ctx.dryRun ? new Map<string, string>() : await idsOf("ruct");
+  const direct = recs.filter((r) => known.has(r.instKey));
+  const rest = recs.filter((r) => !known.has(r.instKey));
+  const saved: Record<string, number> = rest.length || ctx.dryRun
+    ? await savePrograms(ctx, ctx.dryRun ? recs : rest, { source: SOURCES.es_ruct, release, country: "ES", idNamespace: "ruct", hostOf: (r) => unis.get(r.instKey)?.host ?? null, createMissing: true })
+    : {};
+  if (direct.length) Object.assign(saved, { direct: await saveDirect(ctx, direct, known, release) });
   return { ...counters, ...saved };
 }

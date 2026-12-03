@@ -1,0 +1,63 @@
+{
+  "_note": "Ручное сопоставление вузов Центральной Азии с записями каталога (ROR), когда название в источнике и в ROR разошлось (переименование) или домены разные. Ключ — ID вуза в источнике (для tj_ntc — нормализованное таджикское название), host — сайт записи ROR. Используется только для сопоставления в scripts/ingest/centralAsia.ts.",
+  "kz_ashyq_nobd": {
+    "23180": {
+      "host": "krmu.kz",
+      "why": "ТОО «МВУЗ Казахско-Русский Международный университет» (Актобе, kriu.edu.kz) = ROR Kazakh-Russian International University (krmu.kz)"
+    },
+    "23225": {
+      "host": "nmu.edu.kz",
+      "why": "«Египетский университет исламской культуры Нур-Мубарак» (nmu.kz в НОБД) = ROR Nur-Mubarak University (nmu.edu.kz)"
+    },
+    "23214": {
+      "host": "htii.edu.kz",
+      "why": "«МТИИ им. Ш. Муртазы» (htii.kz в НОБД) = ROR International Taraz University named after Sherkhan Murtaza (htii.edu.kz)"
+    }
+  },
+  "epvo": {
+    "2": {
+      "host": "kazatu.kz",
+      "why": "«Казахский агротехнический исследовательский университет имени Сакена Сейфуллина» — новое название S.Seifullin Kazakh Agro Technical University (ROR, kazatu.kz)"
+    },
+    "43": {
+      "host": "dulaty.kz",
+      "why": "«Таразский университет имени М.Х. Дулати» = ROR Dulaty University (dulaty.kz; прежде Таразский региональный университет)"
+    },
+    "8": {
+      "host": "api.edu.kz",
+      "why": "«Аркалыкский педагогический университет имени Ы. Алтынсарина» — бывший Arkalyk State Pedagogical Institute named after Ibrai Altynsarin (ROR, api.edu.kz)"
+    }
+  },
+  "kg_edugate": {
+    "16": {
+      "host": "arabaev.kg",
+      "why": "Кыргызский государственный университет им. И. Арабаева = ROR «Kyrgyz State National University» (алиас «I. Arabaev Kyrgyz State University»); у EduGate сайт arabaevksu.edu.kg"
+    },
+    "5": {
+      "host": "bhu.kg",
+      "why": "Бишкекский государственный университет им. К. Карасаева — прежде Bishkek Humanities University named after K. Karasaev (ROR, bhu.kg); у EduGate сайт bsu.kg"
+    },
+    "35": {
+      "host": "jasu.kg",
+      "why": "Джалал-Абадский государственный университет им. Б. Осмонова = ROR Jalalabad State University (jasu.kg); у EduGate сайт jagu.kg"
+    }
+  },
+  "tj_ntc": {
+    "донишгоҳи-технологии-тоҷикистон": {
+      "host": "tut.tj",
+      "why": "Донишгоҳи технологии Тоҷикистон = ROR Technological University of Tajikistan (tut.tj)"
+    },
+    "донишгоҳи-славянии-россия-ва-тоҷикистон": {
+      "host": "rtsu.tj",
+      "why": "Донишгоҳи (славянии) Россия ва Тоҷикистон = ROR Russian-Tajik Slavonic University (rtsu.tj)"
+    },
+    "филиали-донишгоҳи-давлатии-москва-ба-номи-м-в-ломоносов-дар-шаҳри-душанбе": {
+      "host": "msu.tj",
+      "why": "Филиал МГУ им. М. В. Ломоносова в Душанбе = ROR Moscow State University (msu.tj)"
+    },
+    "донишгоҳи-баиналмилалии-забонҳои-хориҷии-тоҷикистон-ба-номи-сотим-улуғзода": {
+      "host": "ddzt.tj",
+      "why": "Международный университет иностранных языков им. Сотима Улугзода — бывший Tajik State Institute of Languages named after S. Ulugzoda (ROR, ddzt.tj)"
+    }
+  }
+}

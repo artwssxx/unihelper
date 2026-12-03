@@ -6,8 +6,18 @@
     "url": "https://epvo.kz/",
     "api_url": "https://epvo.kz/api/epvo-app/external/s/statistics/students; https://epvo.kz/api/epvo-app/external/s/statistics/ohpe; https://epvo.kz/api/epvo-app/external/s/ohpe-passport/edu-process/public/<id>; https://epvo.kz/api/epvo-app/external/s/ohpe-passport/accreditation/public/<id>; POST https://epvo.kz/api/epvo-app/external/rep/publication/applications (public registry list, XSRF cookie of an anonymous session)",
     "geography": "KZ",
-    "degree_levels": ["bachelor", "master"],
-    "data_categories": ["institutions", "programs", "students", "costs", "accreditation", "languages"],
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "data_categories": [
+      "institutions",
+      "programs",
+      "students",
+      "costs",
+      "accreditation",
+      "languages"
+    ],
     "file_format": "JSON (public endpoints of the epvo.kz single-page app, no login)",
     "update_frequency": "Live (registry and student counts on request date)",
     "latest_release": "Retrieved 2026-12-03",
@@ -40,7 +50,10 @@
     "api_url": "https://ashyq.data.gov.kz/api/v0/registry/records/magda-ds-657bcedf-5a1b-4435-9e12-e6950422fde0?optionalAspect=dataset-distributions&dereference=true (distributions: https://s3.sdu.gov.kz/magda-datasets/<Region>_NOBD_HIGHEREDUCATIONORGANIZATIONS.xlsx)",
     "geography": "KZ",
     "degree_levels": [],
-    "data_categories": ["institutions", "identifiers"],
+    "data_categories": [
+      "institutions",
+      "identifiers"
+    ],
     "file_format": "XLSX per region (20 files) + CSV preview (Magda registry API)",
     "update_frequency": "Irregular (dataset issued 2025-02-20, modified 2025-04-09; rows loaded 2024-09-16)",
     "latest_release": "2025-04-09 (SDU_LOAD_IN_DT 2024-09-16)",
@@ -55,8 +68,8 @@
     "rate_limits": "Not published",
     "cost": "Free",
     "reliability": "medium",
-    "limitations": "Snapshot of 2024; NUMBER_STUDENTS is older than EPVO counts and GRADUATES is ambiguous (cumulative?) — neither is loaded; some ESTABLISH_DATE values look like re-registration dates; institutional phone/e-mail/fax are not loaded.",
-    "ingestion_method": "scripts/ingest/centralAsia.ts --part=kz_ashyq_nobd: read Magda record → XLSX files; institutions matched by website, then names (ru/kk) with ROR; missing ones created on review (namespace kz_ashyq_nobd); aliases ru/kk; fact founded.",
+    "limitations": "Snapshot of 2024; NUMBER_STUDENTS is older than EPVO counts and GRADUATES is ambiguous (cumulative?); ESTABLISH_DATE mixes founding and re-registration dates — none of these is loaded; 9 records have no website; institutional phone/e-mail/fax are not loaded. 46 of 132 organisations are not in ROR (research centres with residency, military institutes, branches of Russian universities, small private universities).",
+    "ingestion_method": "scripts/ingest/centralAsia.ts --part=kz_ashyq_nobd: read Magda record → 20 regional XLSX files; institutions matched by website, then names ru/kk (and the English name of the same organisation in EPVO) with ROR; missing ones created on review (namespace kz_ashyq_nobd); official full and short names ru/kk stored as aliases. No facts: ESTABLISH_DATE is sometimes a re-registration date (Yessenov University 2019 vs 1976 in ROR), students/graduates are superseded by EPVO.",
     "priority": 31,
     "status": "active",
     "http_status": 200,
@@ -72,8 +85,20 @@
     "url": "https://edugate.ilim.gov.kg/edugate/",
     "api_url": "https://edugate.ilim.gov.kg/edugate/api/shared/university; /shared/university/<id>/specialty?id_years=&id_ws=; /statistics/plan-admission?id_years=; /statistics/university-admission?id_years=",
     "geography": "KG",
-    "degree_levels": ["foundation", "bachelor", "master", "phd", "other"],
-    "data_categories": ["institutions", "programs", "admissions", "costs", "languages"],
+    "degree_levels": [
+      "foundation",
+      "bachelor",
+      "master",
+      "phd",
+      "other"
+    ],
+    "data_categories": [
+      "institutions",
+      "programs",
+      "admissions",
+      "costs",
+      "languages"
+    ],
     "file_format": "JSON (public endpoints of the portal; the open data pages also export Excel/PDF)",
     "update_frequency": "Live during the admission campaign (years 2022-23 … 2026-27)",
     "latest_release": "2026-27 summer admission, retrieved 2026-12-03",
@@ -105,8 +130,16 @@
     "url": "https://ntc.tj/tj/ba-dovtalab/nakshai-kabul",
     "api_url": "https://ntc.tj/images/file/Plan_cluster_<1..5>-11_2026.pdf (groups of specialities, 11th-grade base); https://stat.ntc.tj/Y26/RPlan (HTML statistics — connection reset from this network)",
     "geography": "TJ",
-    "degree_levels": ["bachelor"],
-    "data_categories": ["institutions", "programs", "admissions", "costs", "languages"],
+    "degree_levels": [
+      "bachelor"
+    ],
+    "data_categories": [
+      "institutions",
+      "programs",
+      "admissions",
+      "costs",
+      "languages"
+    ],
     "file_format": "PDF tables (one file per group of specialities)",
     "update_frequency": "Yearly (published 2026-01-29 for 2026-27, first registration round)",
     "latest_release": "Нақшаи қабул 2026–2027, published 2026-01-29",

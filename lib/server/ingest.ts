@@ -169,9 +169,10 @@ export async function institutionsByRor(rors: string[]): Promise<Map<string, str
  * Программы национальных баз: upsert по external_key. Поля допроверки не передаём — у существующих строк они сохраняются,
  * новые получают значения по умолчанию (verified / pending).
  */
-export async function upsertPrograms(rows: Record<string, unknown>[], onBatch?: (done: number) => void): Promise<number> {
+export async function upsertPrograms(rows: Record<string, unknown>[], onBatch?: (done: number) => void, batch = 200): Promise<number> {
   let n = 0;
-  for (const part of chunked(rows, 500)) {
+  // По 200 строк: пачки по 500 под нагрузкой упирались в statement timeout.
+  for (const part of chunked(rows, batch)) {
     check(await db().from("catalog_programs").upsert(part, { onConflict: "external_key" }), "catalog_programs upsert");
     n += part.length;
     onBatch?.(n);

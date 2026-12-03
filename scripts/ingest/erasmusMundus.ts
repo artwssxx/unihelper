@@ -9,11 +9,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  EM_CATALOGUE_URL, EM_PRP_SEARCH, EM_RSS_URL, EM_SOURCES, catalogueRange, emRow, parseCatalogueCards, parseRss, prpProject, rssKey,
-  type EmCard, type EmProject, type EmRssItem,
+  EM_CATALOGUE_URL, EM_PRP_SEARCH, EM_RSS_URL, EM_SOURCES, altNames, catalogueRange, emRow, parseCatalogueCards, parseRss, prpProject, rootSiteOf, rssKey,
+  tokenKey, type EmCard, type EmProject, type EmRssItem,
 } from "@/lib/ingest/erasmusMundus";
 import { buildIndex, matchInstitution, type InstIndex } from "@/lib/ingest/match";
-import { hostOf } from "@/lib/ingest/normalize";
+import { hostOf, normName } from "@/lib/ingest/normalize";
 import type { ProgramRec } from "@/lib/ingest/programs";
 import {
   addInstitutionIds, aliasesOf, ensureSource, finishRun, idsOf, insertInstitution, institutionsOf, recordRelease, startRun, updateReleaseCount, upsertPrograms,
@@ -102,6 +102,7 @@ export async function run(ctx: Ctx) {
   // Сопоставление координатора: PIC (прошлые запуски) → сайт → название в каталоге его страны.
   const known = await idsOf("eu_pic");
   const idx = new Map<string, InstIndex>();
+  const tokens = new Map<string, Map<string, Set<string>>>();
   const plan = new Map<string, { id: string | null; how: string }>();
   for (const r of recs) {
     const key = r.instKey;
@@ -114,10 +115,37 @@ export async function run(ctx: Ctx) {
         const insts = await institutionsOf(country);
         idx.set(country, buildIndex(insts, await aliasesOf(insts.map((i) => i.id))));
       }
-      const m = matchInstitution(idx.get(country)!, { host: r.host, name: r.instName, city: r.city });
+      const ix = idx.get(country)!;
+      const m = matchInstitution(ix, { host: r.host, name: r.instName, city: r.city });
       if (m) { id = m.id; how = m.by; }
+      // Общий сайт у вуза и его институтов: берём того, у кого сайт — корень домена.
+      if (!id && r.host) {
+        id = rootSiteOf([...(ix.byHost.get(r.host) ?? [])].map((x) => ix.info.get(x)!), r.host);
+        if (id) how = "host";
+      }
+      // Варианты названия (части через «/», без GMBH, UNIVERSITAET → Universität, II → 2), потом без учёта порядка слов.
+      for (const alt of altNames(r.instName)) {
+        if (id) break;
+        const n = matchInstitution(ix, { host: null, name: alt, city: r.city });
+        if (n) { id = n.id; how = "name"; }
+      }
+      if (!id) {
+        if (!tokens.has(country)) {
+          const t = new Map<string, Set<string>>();
+          for (const [n, ids] of ix.byName) {
+            const k = tokenKey(n);
+            t.set(k, new Set([...(t.get(k) ?? []), ...ids]));
+          }
+          tokens.set(country, t);
+        }
+        for (const alt of altNames(r.instName)) {
+          const ids = tokens.get(country)!.get(tokenKey(normName(alt)));
+          if (ids?.size === 1) { id = [...ids][0]; how = "name"; break; }
+        }
+      }
     }
     plan.set(key, { id, how: how || "new" });
+    if (ctx.dryRun && id) ctx.log(`  ${how}: ${country} ${r.instName} → ${idx.get(country)?.info.get(id)?.name ?? id}`);
   }
   const toCreate = [...plan.values()].filter((p) => !p.id).length;
   ctx.log(`координаторов: ${plan.size}, найдено в каталоге: ${plan.size - toCreate}, нет в каталоге: ${toCreate}`);

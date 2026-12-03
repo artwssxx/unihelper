@@ -35,6 +35,11 @@ const SOURCE: Record<string, string> = {
   college_scorecard: "College Scorecard, Минобразования США",
   uzbmb_otm: "Агентство по оценке знаний и навыков Узбекистана (my.uzbmb.uz)",
   nl_duo: "DUO, Open onderwijsdata (CC BY 4.0)",
+  pl_radon: "RAD-on / POL-on, Министерство науки и высшего образования Польши",
+  studyinfo: "Opintopolku (Studyinfo), Национальное агентство образования Финляндии",
+  es_ruct: "RUCT, QEDU и SIIU, Министерство науки, инноваций и университетов Испании",
+  onisep: "Onisep, Idéo (ODbL)",
+  eacea_erasmus_mundus_catalogue: "Каталог Erasmus Mundus, EACEA (© European Union, CC BY 4.0)",
 };
 /** Подпись источника: своя или из реестра источников (название и лицензия). */
 const sourceLabel = (p: Prog) => {
@@ -73,8 +78,18 @@ function statsOf(p: Prog): { k: string; v: string }[] {
   if (num(e.passing_score_grant) != null) add("Проходной балл (грант)", String(num(e.passing_score_grant)));
   if (num(e.passing_score_contract) != null) add("Проходной балл (контракт)", String(num(e.passing_score_contract)));
   if (num(e.applicants) != null && p.source_id !== "parcoursup") add("Заявлений", fmt(num(e.applicants)!));
-  if (num(e.cutoff_score) != null) add("Проходная оценка", `${String(num(e.cutoff_score)).replace(".", ",")}${num(e.cutoff_year) ? ` (${num(e.cutoff_year)})` : ""}`);
+  if (num(e.cutoff_score) != null) add(p.source_id === "es_ruct" ? "Проходная оценка (из 14)" : "Проходная оценка", `${String(num(e.cutoff_score)).replace(".", ",")}${num(e.cutoff_year) ? ` (${num(e.cutoff_year)})` : ""}`);
+  if (num(e.scholarship_percent) != null) add("Стипендия вуза", `до ${num(e.scholarship_percent)}% платы`);
   if (p.source_id !== "cricos" && p.tuition_min != null && p.currency) add("Плата за год", `${fmt(p.tuition_min)}${p.tuition_max && p.tuition_max !== p.tuition_min ? `–${fmt(p.tuition_max)}` : ""} ${p.currency}`);
+  if (p.source_id === "eacea_erasmus_mundus_catalogue") {
+    const countries = Array.isArray(e.consortium_countries) ? e.consortium_countries.length : 0;
+    if (countries) add("Стран в консорциуме", String(countries));
+    add("Стипендия", "Erasmus Mundus — не у всех программ, сверь на сайте");
+  }
+  if (p.source_id === "onisep") {
+    if (typeof e.certification_ru === "string" && e.certification_ru) add("Диплом", e.certification_ru.length > 40 ? `${e.certification_ru.slice(0, 38)}…` : e.certification_ru);
+    if (num(e.cost_total_max) != null && p.tuition_min == null) add("Весь цикл", `до ${fmt(num(e.cost_total_max)!)} EUR`);
+  }
   if (p.duration_months) add("Длительность", `${p.duration_months} мес.`);
   return out;
 }

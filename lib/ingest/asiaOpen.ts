@@ -4,6 +4,7 @@
 
 import { matchInstitution, type InstIndex } from "./match";
 import { baseDomain, hostOf, normName } from "./normalize";
+import { sharedStrings, sheetRows, unzip } from "./xlsxSheet";
 
 /** Вуз из национальной выгрузки (ключ — его ID в источнике). */
 export interface AsiaInst {
@@ -36,21 +37,26 @@ export type AsiaMatch = { id: string; by: "host" | "domain" | "name" | "alt" | "
 
 /**
  * Вуз каталога для записи: как matchInstitution (сайт, общий домен с тем же названием, название), затем другие написания
- * названия и, наконец, единственный вуз на том же регистрируемом домене (у ROR бывает «english.tku.edu.tw» вместо «www.tku.edu.tw»).
+ * названия и, по флагу baseDomain, единственный вуз на том же академическом домене (у ROR бывает «english.tku.edu.tw» вместо
+ * «www.tku.edu.tw»). Флаг — только для источников, где у каждого вуза свой домен: в Индонезии под одним доменом фонда бывают разные вузы.
  */
-export function matchAsia(idx: InstIndex, rec: Pick<AsiaInst, "host" | "name" | "city" | "altNames">): AsiaMatch | null {
+export function matchAsia(idx: InstIndex, rec: Pick<AsiaInst, "host" | "name" | "city" | "altNames">, opts: { baseDomain?: boolean } = {}): AsiaMatch | null {
   const m = matchInstitution(idx, { host: rec.host, name: rec.name, city: rec.city });
   if (m) return m;
   for (const alt of rec.altNames) {
     const a = matchInstitution(idx, { host: null, name: alt, city: rec.city });
     if (a) return { id: a.id, by: "alt" };
   }
-  if (rec.host) {
+  // Только для источников, где у каждого вуза свой домен (Тайвань), и только на академических доменах (не blogspot.com).
+  if (opts.baseDomain && rec.host && ACADEMIC_HOST.test(rec.host)) {
     const ids = idx.byBase.get(baseDomain(rec.host));
     if (ids?.size === 1) return { id: [...ids][0], by: "base" };
   }
   return null;
 }
+
+/** Домен вуза: «.edu», «.edu.tw», «.ac.jp», «.ac.id» и т. п. */
+export const ACADEMIC_HOST = /\.(edu|ac)(\.[a-z]{2})?$/;
 
 /** Создавать недостающие вузы можно, если их не больше 40% записей (иначе сопоставление сломано — стоп). */
 export const CREATE_SHARE_MAX = 0.4;
@@ -114,4 +120,58 @@ export function columnsOf(head: string[]): Map<string, number> {
     if (k && !m.has(k)) m.set(k, i);
   });
   return m;
+}
+
+/** CSV с любым разделителем (в выгрузках Таиланда — «;» и «,»): кавычки, "" внутри кавычек, CRLF, BOM. */
+export function parseDelimited(text: string, delim = ","): Record<string, string>[] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let q = false;
+  const s = text.replace(/^﻿/, "");
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') {
+        if (s[i + 1] === '"') { field += '"'; i++; } else q = false;
+      } else field += c;
+    } else if (c === '"') q = true;
+    else if (c === delim) { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const [head, ...rest] = rows.filter((r) => r.some((v) => v.trim()));
+  if (!head) return [];
+  const cols = head.map((h) => h.trim());
+  return rest.map((r) => Object.fromEntries(cols.map((c, i) => [c, (r[i] ?? "").trim()])));
+}
+
+/** Разделитель по первой строке: «;» или «,». */
+export const delimiterOf = (text: string) => {
+  const first = text.slice(0, text.indexOf("\n") > 0 ? text.indexOf("\n") : 2000);
+  return (first.match(/;/g)?.length ?? 0) > (first.match(/,/g)?.length ?? 0) ? ";" : ",";
+};
+
+/** Общие строки без фуриганы: японские ячейки хранят чтение в <rPh>, иначе «学校名» превращается в «学校名ガッコウメイ». */
+export const withoutRuby = (xml: string) => xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
+
+/** Первый лист XLSX → строки (как readXlsx, но без фуриганы в текстах). */
+export function readXlsxPlain(buf: Buffer): string[][] {
+  const files = unzip(buf);
+  const wb = files.get("xl/workbook.xml")?.toString("utf8") ?? "";
+  const rels = files.get("xl/_rels/workbook.xml.rels")?.toString("utf8") ?? "";
+  const rid = /<sheet\b[^>]*\br:id="([^"]+)"/.exec(wb)?.[1];
+  const rel = rid ? [...rels.matchAll(/<Relationship\b[^>]*>/g)].map((m) => m[0]).find((t) => t.includes(`Id="${rid}"`)) : null;
+  const target = rel ? /Target="([^"]+)"/.exec(rel)?.[1] : null;
+  const path = target ? (target.startsWith("/") ? target.slice(1) : `xl/${target}`) : "xl/worksheets/sheet1.xml";
+  const sheet = files.get(path) ?? files.get("xl/worksheets/sheet1.xml");
+  if (!sheet) throw new Error("XLSX: лист не найден");
+  const shared = sharedStrings(withoutRuby(files.get("xl/sharedStrings.xml")?.toString("utf8") ?? ""));
+  return sheetRows(withoutRuby(sheet.toString("utf8")), shared);
 }

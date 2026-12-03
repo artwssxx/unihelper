@@ -97,10 +97,11 @@ const euros = (s: string) => Number(s.replace(/\s/g, ""));
 
 /**
  * Стоимость из текста ONISEP: «29850 euros en 2026 (9950 euros par an)», «de 1890 euros jusqu'à 11850 euros en 2026 (630 euros
- * par an pour les étudiants UE et 3950 euros par an pour les étudiants hors UE …)». В год — только сказанное явно; сумма для
- * студентов из ЕС без суммы «hors UE» в год не попадает (узбекские студенты — не из ЕС).
+ * par an pour les étudiants UE et 3950 euros par an pour les étudiants hors UE …)». В год — только сказанное явно. Узбекские
+ * студенты — не из ЕС: если текст делит плату на ЕС и остальных, берём только сумму «hors UE»; у государственных школ сумма
+ * без такой оговорки — национальный тариф (для студентов не из ЕС обычно действуют другие тарифы), её в год не пишем.
  */
-export function onisepCost(text: string | null | undefined, months: number | null): OnisepCost | null {
+export function onisepCost(text: string | null | undefined, months: number | null, isPublic = false): OnisepCost | null {
   const t = (text ?? "").replace(/\s+/g, " ").trim();
   const head = /^(?:de (\d[\d ]*) euros jusqu'à )?(\d[\d ]*) euros en (\d{4})/i.exec(t);
   if (!head) return null;
@@ -108,14 +109,14 @@ export function onisepCost(text: string | null | undefined, months: number | nul
   const totalMin = head[1] ? euros(head[1]) : totalMax;
   const out: OnisepCost = { annualMin: null, annualMax: null, nonEu: false, totalMin, totalMax, year: Number(head[3]) };
   const tail = t.slice(head[0].length);
-  const nonEu = /(\d[\d ]*\d|\d) euros par an pour les (?:étudiants|élèves) hors UE/i.exec(tail);
+  const nonEu = /(\d[\d ]*\d|\d) euros par an pour les (?:étudiants|élèves) (?:hors UE|non[- ]européens|extra-?communautaires)/i.exec(tail);
   const range = /de (\d[\d ]*\d|\d) (?:euros )?à (\d[\d ]*\d|\d) euros par an/i.exec(tail);
   const single = /(\d[\d ]*\d|\d) euros par an/i.exec(tail);
   if (nonEu) {
     out.annualMin = out.annualMax = euros(nonEu[1]);
     out.nonEu = true;
-  } else if (/\bUE\b/.test(tail)) {
-    // Сумма только для ЕС (или неясно для кого) — в год не пишем.
+  } else if (isPublic || /\bUE\b|europ[ée]en|communautaire|internationa|étranger/i.test(tail)) {
+    // Тариф для ЕС, неясно для кого или государственная школа без суммы для остальных — в год не пишем.
   } else if (range) {
     out.annualMin = euros(range[1]);
     out.annualMax = euros(range[2]);
@@ -148,9 +149,9 @@ export function onisepRow(r: Record<string, unknown>): (ProgramRec & { type: str
   if (!level) return null;
   const months = onisepMonths(r.af_duree_cycle_standard as string);
   const exit = exitYears(r.for_niveau_de_sortie as string);
-  const cost = onisepCost(r.af_cout_scolarite as string, months);
-  const city = clip(r.ens_commune as string, 120);
   const statut = clip(r.ens_statut as string, 40);
+  const cost = onisepCost(r.af_cout_scolarite as string, months, statut ? /^public/i.test(statut) : false);
+  const city = clip(r.ens_commune as string, 120);
   const field = clip(String(r.for_indexation_domaine_web_onisep ?? "").split("|")[0].split("/")[0], 200);
   const annual = cost?.annualMax != null;
   return {
@@ -239,7 +240,7 @@ export function etabTypeRu(type: string | null | undefined, statut: string | nul
   const t = ETAB_RU[(type ?? "").trim().toLowerCase()];
   if (!t) return null;
   const s = STATUT_RU[(statut ?? "").trim().toLowerCase()];
-  return s ? `${t} (${s})` : t;
+  return s ? `${t}; статус — ${s}` : t;
 }
 
 // ── Дубли с Parcoursup ──────────────────────────────────────────────────────
@@ -277,7 +278,7 @@ export function psSpecific(name: string): string {
 /** Программа Parcoursup того же места обучения — приём после школы на уровень бакалавра (не DN MADE, не 5-летние). */
 export function psBachelorEntry(p: { name: string; type: string | null }): boolean {
   if (!p.type || !["Ecole de Commerce", "Ecole d'Ingénieur", "Autre formation"].includes(p.type)) return false;
-  return !/DN MADE|Bac\s*\+\s*5|Grade Master|Formation d'ingénieur|Sciences Po/i.test(p.name);
+  return !/DN MADE|Bac\s*\+\s*5|Grade Master|Formation d'ingénieur/i.test(p.name);
 }
 
 /**

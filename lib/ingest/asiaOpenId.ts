@@ -88,7 +88,7 @@ export type IdPt = { npsn: string; name: string; control: string; form: string; 
 
 export function idInstitution(r: Record<string, string>): IdPt | null {
   const npsn = npsnOf(r.npsn);
-  const name = (r.nama_pt ?? "").trim();
+  const name = (r.nama_pt ?? "").replace(/\s+/g, " ").trim();
   if (!npsn || !name) return null;
   return { npsn, name, control: (r.kelompok ?? "").trim(), form: (r.nm_bp ?? "").trim(), city: idCity(r.Kabupaten_pt), host: cleanHost(r.website), founded: idYear(r.tgl_berdiri_pt) };
 }
@@ -101,7 +101,7 @@ export function idPrograms(rows: Record<string, string>[], pts: Map<string, IdPt
     const jenjang = (r.nm_jenj_didik ?? "").trim();
     const lv = ID_LEVEL[jenjang];
     const code = (r.kode_prodi ?? "").trim();
-    const name = (r.nm_prodi ?? "").trim();
+    const name = (r.nm_prodi ?? "").replace(/\s+/g, " ").trim();
     if (!lv || !npsn || !code || !name) continue;
     const pt = pts.get(npsn);
     const inst = pt?.name ?? (r.nama_pt ?? "").trim();

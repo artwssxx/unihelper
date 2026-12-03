@@ -186,7 +186,48 @@ export interface EmProject {
 
 const city = (s: unknown) =>
   typeof s === "string" && s.trim() ? s.trim().toLowerCase().replace(/(^|[\s'-])\p{L}/gu, (x) => x.toUpperCase()).slice(0, 120) : null;
-const iso2 = (s: unknown) => (typeof s === "string" && /^[A-Z]{2}$/.test(s.trim()) ? s.trim() : null);
+/** Коды стран ЕС → ISO 3166-1: в документах ЕС Греция — EL, Великобритания — UK. */
+const EU_ISO: Record<string, string> = { EL: "GR", UK: "GB" };
+export const iso2 = (s: unknown) => {
+  const v = typeof s === "string" ? s.trim().toUpperCase() : "";
+  return /^[A-Z]{2}$/.test(v) ? EU_ISO[v] ?? v : null;
+};
+
+const LEGAL = /\b(GMBH|AB|OY|SRL|SPA|S\.?R\.?L|SR|ASBL|VZW|EV|E\.V|LTD|LIMITED|INC|CRL|SA|NV|BV|AISBL|FOUNDATION)\b\.?/gi;
+const ROMAN: Record<string, string> = { I: "1", II: "2", III: "3", IV: "4", V: "5", VI: "6", VII: "7", VIII: "8", IX: "9", X: "10", XI: "11", XII: "12", XIII: "13" };
+
+/**
+ * Варианты названия организации ЕС для поиска в каталоге: части через «/», без правовой формы (GMBH, OY…),
+ * немецкие AE/OE/UE → A/O/U (UNIVERSITAET → Universität), римские номера → цифры (RENNES II → Rennes 2).
+ */
+export function altNames(name: string): string[] {
+  const out = new Set<string>();
+  const add = (s: string) => {
+    const t = s.replace(/\s+/g, " ").trim();
+    if (t.length > 2) out.add(t);
+  };
+  const parts = [name, ...name.split(/\s*\/\s*/)];
+  for (const p of parts) {
+    add(p);
+    const noLegal = p.replace(LEGAL, " ");
+    add(noLegal);
+    add(noLegal.replace(/AE/g, "A").replace(/OE/g, "O").replace(/UE/g, "U"));
+    add(noLegal.replace(/\b([IVX]{1,4})\b/g, (m) => ROMAN[m] ?? m));
+  }
+  return [...out];
+}
+
+/** Ключ названия без учёта порядка слов: «UNIVERSITE LYON 1 CLAUDE BERNARD» = «Université Claude Bernard Lyon 1». */
+export const tokenKey = (normalized: string) => normalized.split(" ").filter(Boolean).sort().join(" ");
+
+/** Из вузов с общим сайтом — тот, у кого сайт — корень домена (университет, а не его институт на подпапке). */
+export function rootSiteOf<T extends { id: string; website: string | null }>(cands: T[], host: string): string | null {
+  const root = cands.filter((c) => {
+    const w = (c.website ?? "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\d?\./, "");
+    return w.replace(/\/+$/, "") === host;
+  });
+  return root.length === 1 ? root[0].id : null;
+}
 
 function org(o: Record<string, unknown> | null | undefined): EmOrg | null {
   const name = typeof o?.organisationName === "string" ? o.organisationName.replace(/\s+/g, " ").trim() : "";

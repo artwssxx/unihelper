@@ -21,7 +21,7 @@ import {
 } from "@/lib/ingest/centralAsia";
 import { tjFootnotes, tjInstKey, tjPageRows, tjPrograms, tjSectionOf, type PdfItem, type TjRow } from "@/lib/ingest/centralAsiaTj";
 import { buildIndex, matchInstitution } from "@/lib/ingest/match";
-import { hostOf, normName } from "@/lib/ingest/normalize";
+import { baseDomain, hostOf, normName } from "@/lib/ingest/normalize";
 import type { ProgramRec } from "@/lib/ingest/programs";
 import { readXlsx, rowsToRecords } from "@/lib/ingest/xlsxSheet";
 import {
@@ -121,11 +121,14 @@ interface SrcInst {
  * Вузы источника → id каталога: ID источника → сайт/название (ROR и синонимы) → местные названия → «ядро» названия.
  * Недостающие создаются, если их не больше 40 % (или задан --create-missing). Пишет institution_ids и местные названия (label).
  */
-async function resolveInsts(ctx: Ctx, country: string, namespace: string, source: SourceRow, list: SrcInst[]) {
-  const c = { institutions: list.length, by_id: 0, by_host: 0, by_domain: 0, by_name: 0, by_label: 0, by_core: 0, created: 0, unmatched: 0, create_blocked: 0 };
+async function resolveInsts(ctx: Ctx, country: string, namespace: string, source: SourceRow, list: SrcInst[], subset: Set<string> | null = null) {
+  const c = { institutions: list.length, by_id: 0, by_crosswalk: 0, by_host: 0, by_domain: 0, by_site_label: 0, by_name: 0, by_label: 0, by_core: 0, created: 0, unmatched: 0, create_blocked: 0 };
+  const cw = (JSON.parse(readFileSync(join(process.cwd(), "data/catalog/central_asia/crosswalk.json"), "utf8")) as Record<string, Record<string, { host: string }>>)[namespace] ?? {};
   const known = await idsOf(namespace);
   const insts = await institutionsOf(country);
-  const aliases = insts.length ? await aliasesOf(insts.map((i) => i.id)) : [];
+  // aliasesOf отдаёт не больше 1000 строк за запрос (без постраничности) — берём синонимы небольшими пачками вузов.
+  const aliases: { institution_id: string; alias: string }[] = [];
+  for (let i = 0; i < insts.length; i += 25) aliases.push(...(await aliasesOf(insts.slice(i, i + 25).map((x) => x.id))));
   const idx = buildIndex(insts, aliases);
   const core = new Map<string, Set<string>>();
   const addCore = (s: string, id: string) => {
@@ -135,14 +138,32 @@ async function resolveInsts(ctx: Ctx, country: string, namespace: string, source
   };
   for (const i of insts) addCore(i.name, i.id);
   for (const a of aliases) addCore(a.alias, a.institution_id);
+  // Имя сайта без зоны: «krsu.kg» и «krsu.edu.kg», «adam.kg» и «adam.edu.kg» — один вуз (только внутри страны, имя от 4 букв).
+  const siteLabel = (h: string | null) => (h ? baseDomain(h).split(".")[0] : null);
+  const bySite = new Map<string, Set<string>>();
+  for (const i of insts) {
+    for (const h of new Set([...i.domains.map((d) => hostOf(d)), hostOf(i.website)])) {
+      const l = siteLabel(h);
+      if (l && l.length >= 4) bySite.set(l, (bySite.get(l) ?? new Set()).add(i.id));
+    }
+  }
   const map = new Map<string, string>();
   const missing: SrcInst[] = [];
   for (const s of list) {
     let id = known.get(s.key) ?? null;
     if (id) c.by_id++;
+    if (!id && cw[s.key]) {
+      const hit = idx.byHost.get(cw[s.key].host);
+      if (hit?.size === 1) { id = [...hit][0]; c.by_crosswalk++; }
+      else ctx.log(`сопоставление вручную не сработало: ${s.key} → ${cw[s.key].host}`);
+    }
     if (!id) {
       const m = matchInstitution(idx, { host: s.host, name: s.name, city: s.city });
       if (m) { id = m.id; c[m.by === "host" ? "by_host" : m.by === "domain" ? "by_domain" : "by_name"]++; }
+    }
+    if (!id && s.host) {
+      const hit = bySite.get(siteLabel(s.host) ?? "");
+      if (hit?.size === 1) { id = [...hit][0]; c.by_site_label++; }
     }
     if (!id) {
       for (const n of [...s.labels.map((l) => l.alias), ...(s.matchNames ?? [])]) {
@@ -159,8 +180,10 @@ async function resolveInsts(ctx: Ctx, country: string, namespace: string, source
     if (id) map.set(s.key, id);
     else missing.push(s);
   }
+  // Доля недостающих — по всему источнику (и при --limit), запись — только для выбранных вузов.
   c.unmatched = missing.length;
   const share = list.length ? missing.length / list.length : 0;
+  const inSubset = (k: string) => !subset || subset.has(k);
   const allowCreate = CREATE_MISSING || share <= 0.4;
   if (missing.length) ctx.log(`не сопоставлено ${missing.length} из ${list.length} (${Math.round(share * 100)} %)${allowCreate ? "" : " — больше 40 %, новые вузы не создаю (нужен --create-missing)"}:`, missing.slice(0, ctx.dryRun ? 80 : 12).map((m) => m.name).join(" | "));
   if (ctx.dryRun) {
@@ -170,7 +193,7 @@ async function resolveInsts(ctx: Ctx, country: string, namespace: string, source
   await ensureSource(source);
   const verifiedAt = new Date().toISOString();
   if (allowCreate) {
-    for (const s of missing) {
+    for (const s of missing.filter((m) => inSubset(m.key))) {
       try {
         const id = await insertInstitution({
           name: s.name, country_code: country, city: s.city, website: s.host ? `https://${s.host}` : null, domains: s.host ? [s.host] : [],
@@ -183,8 +206,8 @@ async function resolveInsts(ctx: Ctx, country: string, namespace: string, source
       }
     }
   } else c.create_blocked = missing.length;
-  await addInstitutionIds([...map].filter(([k]) => !known.has(k)).map(([value, institution_id]) => ({ institution_id, namespace, value })));
-  await addAliases(list.flatMap((s) => {
+  await addInstitutionIds([...map].filter(([k]) => !known.has(k) && inSubset(k)).map(([value, institution_id]) => ({ institution_id, namespace, value })));
+  await addAliases(list.filter((s) => inSubset(s.key)).flatMap((s) => {
     const id = map.get(s.key);
     return id ? s.labels.map((l) => ({ institution_id: id, alias: l.alias, kind: "label" as const, lang: l.lang })) : [];
   }));
@@ -246,9 +269,9 @@ async function kzNobd(ctx: Ctx): Promise<Record<string, number>> {
   for (const u of epvoStats.universities) {
     const en = u.nameEn && !/[а-яәіңғүұқөһ]/iu.test(u.nameEn) ? cleanOrgName(u.nameEn) : null;
     if (!en) continue;
-    for (const n of [u.nameRu, u.nameKk]) if (n) enByName.set(normName(cleanOrgName(n)), en);
+    for (const n of [u.nameRu, u.nameKz]) if (n) enByName.set(normName(cleanOrgName(n)), en);
   }
-  const src: SrcInst[] = list.map((i) => ({
+  const src: SrcInst[] = uniq.map((i) => ({
     matchNames: [i.nameRu, i.nameKk].map((n) => enByName.get(normName(cleanOrgName(n)))).filter((x): x is string => Boolean(x)),
     key: i.id,
     name: cleanOrgName(i.shortRu && !/^[А-ЯA-Z"«]{2,8}\s*["»]?$/u.test(cleanOrgName(i.shortRu)) && cleanOrgName(i.shortRu).length > 8 ? i.shortRu : i.nameRu) || i.nameRu,
@@ -262,7 +285,7 @@ async function kzNobd(ctx: Ctx): Promise<Record<string, number>> {
   // Год основания (ESTABLISH_DATE) не пишем: в НОБД это иногда дата перерегистрации (Yessenov University — 2019, в ROR — 1976;
   // военные институты — 2023). Число студентов и выпускников тоже не берём: свежее — в ЕПВО, «выпускники» неоднозначны.
   const source = auditSource("kz_ashyq_nobd");
-  const { c } = await resolveInsts(ctx, "KZ", "kz_ashyq_nobd", source, src);
+  const { c } = await resolveInsts(ctx, "KZ", "kz_ashyq_nobd", source, src, ctx.limit ? new Set(list.map((i) => i.id)) : null);
   return c;
 }
 
@@ -270,7 +293,9 @@ async function kzNobd(ctx: Ctx): Promise<Record<string, number>> {
 
 const EPVO = "https://epvo.kz/api/epvo-app/external";
 
-type EpvoStatUniv = EpvoUniv & {
+/** Вуз в статистике ЕПВО (казахское название — в поле nameKz). */
+type EpvoStatUniv = Omit<EpvoUniv, "nameKk"> & {
+  nameKz: string | null;
   count: number; foreignStudentsCount: number; studentsCountByAcademicDegree: Record<string, number>; studentsCountByLanguage: Record<string, number>;
 };
 
@@ -369,23 +394,23 @@ async function epvo(ctx: Ctx): Promise<Record<string, number>> {
     const u = byId.get(e.univId);
     if (!u) continue;
     if (e.excluded) { excluded++; continue; }
-    const p = epvoProgram(e, { id: u.id, nameRu: cleanOrgName(u.nameRu) || u.nameRu, nameKk: u.nameKk, nameEn: u.nameEn }, [...langs], e.code ? passport.get(u.id)?.progs.get(e.code) : undefined, e.gop != null ? gops.get(e.gop) : undefined, year);
+    const p = epvoProgram(e, { id: u.id, nameRu: cleanOrgName(u.nameRu) || u.nameRu, nameKk: u.nameKz, nameEn: u.nameEn }, [...langs], e.code ? passport.get(u.id)?.progs.get(e.code) : undefined, e.gop != null ? gops.get(e.gop) : undefined, year);
     if (p) recs.push(p);
   }
   ctx.log(`реестр: записей ${registry.size}, исключённых ${excluded}, программ (бакалавриат/магистратура) ${recs.length}, с английским ${recs.filter((r) => r.row.languages.includes("en")).length}, со стоимостью ${recs.filter((r) => r.row.tuition_min != null).length}`);
 
   const source = auditSource("epvo");
-  const src: SrcInst[] = list.map((u) => ({
+  const src: SrcInst[] = univs.map((u) => ({
     key: String(u.id),
     name: cleanOrgName(u.nameRu) || u.nameRu,
     labels: uniqLabels([
-      { alias: u.nameRu, lang: "ru" }, { alias: cleanOrgName(u.nameRu), lang: "ru" }, { alias: u.nameKk, lang: "kk" }, { alias: cleanOrgName(u.nameKk), lang: "kk" },
+      { alias: u.nameRu, lang: "ru" }, { alias: cleanOrgName(u.nameRu), lang: "ru" }, { alias: u.nameKz, lang: "kk" }, { alias: cleanOrgName(u.nameKz), lang: "kk" },
       { alias: u.nameEn && !/[а-яәіңғүұқөһ]/iu.test(u.nameEn) ? u.nameEn : null, lang: "en" },
     ]),
     host: null,
     city: null,
   }));
-  const { map, c } = await resolveInsts(ctx, "KZ", "epvo", source, src);
+  const { map, c } = await resolveInsts(ctx, "KZ", "epvo", source, src, ctx.limit ? new Set(list.map((u) => String(u.id))) : null);
   const release = { version: `epvo-${TODAY}`, released_at: TODAY, url: "https://epvo.kz/" };
   const pc = await savePrograms(ctx, recs, { source, release, country: "KZ", idNamespace: "epvo", createMissing: false });
 
@@ -458,8 +483,8 @@ async function kgEdugate(ctx: Ctx): Promise<Record<string, number>> {
   const dupes = recs.length - new Set(recs.map((r) => r.row.external_key)).size;
   ctx.log(`EduGate ${yr.years_education} (${wsActive.ws}): вузов ${list.length}, специальностей ${specs}, программ ${recs.length} (повторов ключа ${dupes}), английский ${recs.filter((r) => r.row.languages.includes("en")).length}, с суммой оплаты ${recs.filter((r) => r.row.tuition_min != null).length}`);
   const source = auditSource("kg_edugate");
-  const src: SrcInst[] = list.map((u) => ({ key: String(u.id_univ), name: u.university, labels: uniqLabels([{ alias: u.university, lang: "ru" }]), host: hostOf(u.url), city: null }));
-  const { map, c } = await resolveInsts(ctx, "KG", "kg_edugate", source, src);
+  const src: SrcInst[] = univs.map((u) => ({ key: String(u.id_univ), name: u.university, labels: uniqLabels([{ alias: u.university, lang: "ru" }]), host: hostOf(u.url), city: null }));
+  const { map, c } = await resolveInsts(ctx, "KG", "kg_edugate", source, src, ctx.limit ? new Set(list.map((u) => String(u.id_univ))) : null);
   const release = { version: `edugate-${yr.years_education}-${TODAY}`, released_at: TODAY, url: "https://edugate.ilim.gov.kg/edugate/opendata" };
   const pc = await savePrograms(ctx, recs, { source, release, country: "KG", idNamespace: "kg_edugate", createMissing: false });
   const progCount = new Map<string, number>();
@@ -530,11 +555,12 @@ async function tjNtc(ctx: Ctx): Promise<Record<string, number>> {
     if (!cityOf.has(k)) cityOf.set(k, r.city);
   }
   const source = auditSource("tj_ntc");
-  const src: SrcInst[] = [...keep].map((k) => {
-    const name = recs.find((p) => p.instKey === k)!.instName;
+  const allKeys = [...new Set(all.map((p) => p.instKey))];
+  const src: SrcInst[] = allKeys.map((k) => {
+    const name = all.find((p) => p.instKey === k)!.instName;
     return { key: k, name, labels: uniqLabels([{ alias: name, lang: "tg" }]), host: null, city: cityOf.get(k) ?? null };
   });
-  const { map, c } = await resolveInsts(ctx, "TJ", "tj_ntc", source, src);
+  const { map, c } = await resolveInsts(ctx, "TJ", "tj_ntc", source, src, ctx.limit ? keep : null);
   const release = { version: "nakshai-kabul-2026-2027", released_at: "2026-01-29", url: NTC_PAGE };
   const pc = await savePrograms(ctx, recs, { source, release, country: "TJ", idNamespace: "tj_ntc", createMissing: false });
   const agg = new Map<string, { grant: number; contract: number; n: number }>();
