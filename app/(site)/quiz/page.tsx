@@ -1,6 +1,8 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import EventInvite from "@/components/events/EventInvite";
+import { eventIdFromPath } from "@/lib/eventLinks";
 import { useRouter } from "next/navigation";
 import LoginCard from "@/components/auth/LoginCard";
 import * as I from "@/components/icons";
@@ -56,6 +58,8 @@ export default function Quiz() {
   const [self, setSelf] = useState("/quiz");
   const [registering, setRegistering] = useState(false);
   const [next, setNext] = useState("/dashboard");
+  // Пришёл по ссылке записи на ивент — показываем ивент: после анкеты сразу откроется запись.
+  const nextEvent = eventIdFromPath(next);
   const [step, setStep] = useState(0);
   const [p, setP] = useState<Profile>(EMPTY);
   const [contact, setContact] = useState({ fullName: "", phone: "+998 ", email: "" });
@@ -185,7 +189,8 @@ export default function Quiz() {
   // Один заголовок и один абзац — в самой карточке входа (раньше над ней дублировались заголовок и текст).
   if (enabled && !user) {
     return (
-      <div className="flex justify-center pt-2">
+      <div className="flex flex-col items-center gap-4 pt-2">
+        {nextEvent && <div className="w-full max-w-[560px]"><EventInvite id={nextEvent} stage="login" /></div>}
         <LoginCard
           next={self}
           mode="register"
@@ -198,6 +203,7 @@ export default function Quiz() {
 
   return (
     <div className="space-y-6 pt-2">
+      {nextEvent && <EventInvite id={nextEvent} stage="quiz" />}
       <div className="space-y-2">
         <div className="flex justify-between text-sm text-muted">
           <span>{`Шаг ${step + 1} из ${STEPS}`}</span>

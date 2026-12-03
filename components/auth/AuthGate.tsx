@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import LoginCard from "@/components/auth/LoginCard";
+import EventInvite from "@/components/events/EventInvite";
+import { eventIdFromPath } from "@/lib/eventLinks";
 import * as I from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/clientStore";
@@ -41,11 +43,15 @@ export default function AuthGate({ children, framed = false }: { children: React
   const router = useRouter();
   const { ready, enabled, user, stateReady } = useAuth();
   const store = useStore();
+  // Адрес с параметрами (?ev=…&join=1 — запись на ивент по ссылке): после входа и анкеты вернёмся именно сюда.
+  const [search, setSearch] = useState("");
+  useEffect(() => setSearch(location.search), [path]);
+  const full = path + search;
   const open = !enabled || Boolean(store?.demo?.active) || PUBLIC.some((p) => path === p || path.startsWith(p + "/"));
   const parentPage = path === PARENT || path.startsWith(PARENT + "/");
   const needQuiz = !open && !parentPage && Boolean(user) && stateReady && Boolean(store) && !store?.profile;
   // Родителю анкета ученика не нужна — его кабинет /parent.
-  const target = store?.role === "parent" ? PARENT : `/quiz?next=${encodeURIComponent(path)}`;
+  const target = store?.role === "parent" ? PARENT : `/quiz?next=${encodeURIComponent(full)}`;
 
   useEffect(() => {
     if (needQuiz) router.replace(target);
@@ -53,7 +59,7 @@ export default function AuthGate({ children, framed = false }: { children: React
 
   if (open || (user && (store?.profile || parentPage))) return <>{children}</>;
   if (user) return <Waiting text={needQuiz ? (store?.role === "parent" ? "Открываем кабинет родителя…" : "Сначала анкета — открываем…") : "Загружаем твой профиль…"} />;
-  const screen = framed ? <div className="px-4 py-8 sm:px-8 sm:py-14"><LoginScreen path={path} /></div> : <LoginScreen path={path} />;
+  const screen = framed ? <div className="px-4 py-8 sm:px-8 sm:py-14"><LoginScreen path={path} full={full} /></div> : <LoginScreen path={path} full={full} />;
   if (!ready || !store) return <div data-guest="auth">{screen}</div>;
   return screen;
 }
@@ -66,10 +72,13 @@ function Waiting({ text }: { text: string }) {
   );
 }
 
-function LoginScreen({ path }: { path: string }) {
+function LoginScreen({ path, full }: { path: string; full: string }) {
   const about = ABOUT.find((a) => path === a.prefix || path.startsWith(a.prefix + "/"));
+  const eventId = eventIdFromPath(full);
   return (
     <div className="mx-auto grid max-w-[1040px] items-start gap-6 lg:grid-cols-[1fr_440px]">
+      {/* Пришёл по ссылке записи на ивент — ивент первым (и на телефоне), чтобы было видно, ради чего вход. */}
+      {eventId && <div className="order-first lg:col-span-2"><EventInvite id={eventId} stage="login" /></div>}
       <section className="space-y-5 pt-2">
         <div className="eyebrow">{about ? about.title.toUpperCase() : "UNIHELPER"}</div>
         <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-[42px]">
@@ -96,7 +105,7 @@ function LoginScreen({ path }: { path: string }) {
           <div className="rounded-2xl border border-line bg-surface p-4">
             <div className="font-extrabold">Нет аккаунта?</div>
             <p className="mt-1 text-sm text-body">Войди через Telegram, Google или почту — аккаунт создастся сам. Потом анкета: 8 вопросов, 3 минуты.</p>
-            <Link href={`/quiz?next=${encodeURIComponent(path)}`} className="btn-primary mt-3">Зарегистрироваться</Link>
+            <Link href={`/quiz?next=${encodeURIComponent(full)}`} className="btn-primary mt-3">Зарегистрироваться</Link>
           </div>
           <div className="rounded-2xl border border-line bg-surface p-4 sm:col-span-2">
             <div className="font-extrabold">Я родитель</div>
@@ -112,7 +121,7 @@ function LoginScreen({ path }: { path: string }) {
       </section>
       {/* На телефоне форма входа — первой, пояснения ниже */}
       <div className="order-first lg:order-none">
-        <LoginCard next={path} signupHint={false} />
+        <LoginCard next={full} signupHint={false} {...(eventId ? { mode: "register" as const, title: "Регистрация для записи на ивент", lead: "Без пароля, за минуту. Уже есть аккаунт — просто войди тем же способом." } : {})} />
       </div>
     </div>
   );

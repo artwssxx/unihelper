@@ -3,6 +3,7 @@
 // и подтверждение, ev:t:<id> — билет, ev:c:<id> — отмена записи, ev:s:<тег|any|done|off> — подписка, ev:sub — настроить подписку.
 
 import { EVENT_TAG_LABEL, FORMAT_LABEL, eventDescription, eventFormat, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
+import { eventBotLink, eventJoinPath } from "@/lib/eventLinks";
 import { appUrl, escapeHtml, type InlineButton, type Keyboard } from "./bot";
 
 export const PAGE = 5;
@@ -60,10 +61,14 @@ export function listMessage(all: EventItem[], page: number, feed: Feed, sub: str
   return { text, keyboard: { inline_keyboard: rows } };
 }
 
-export type RegState = { linked: boolean; status: "registered" | "waitlist" | "cancelled" | "attended" | null; full: boolean };
+/** linked — аккаунт UniHelper привязан к Telegram, profile — анкета заполнена (без неё запись недоступна, как на сайте). */
+export type RegState = { linked: boolean; profile?: boolean; status: "registered" | "waitlist" | "cancelled" | "attended" | null; full: boolean };
 
 /** Карточка ивента: описание на языке пользователя, кнопки по способу записи. */
-export function cardMessage(e: EventItem, reg: RegState, site: string, lang = "ru", back?: { page: number; feed: Feed }): { text: string; keyboard: Keyboard; cover: string | null } {
+export function cardMessage(e: EventItem, reg: RegState, site: string, lang = "ru", back?: { page: number; feed: Feed }, bot?: string): { text: string; keyboard: Keyboard; cover: string | null } {
+  const ready = reg.linked && reg.profile !== false;
+  // Без аккаунта или анкеты: сначала регистрация в мини-приложении (вход через Telegram + анкета), потом сразу запись.
+  const needSignup = e.registrationMode !== "external" && !ready && reg.status == null;
   const f = eventFormat(e);
   const tags = e.tags.filter((t) => t !== "any").map(tagName);
   const desc = eventDescription(e, lang).trim();
@@ -74,18 +79,26 @@ export function cardMessage(e: EventItem, reg: RegState, site: string, lang = "r
     `Организатор: ${escapeHtml(e.organizer)}`,
     ...(tags.length ? [`Направления: ${escapeHtml(tags.join(", "))}`] : []),
     ...(reg.status === "registered" ? ["", "<b>Ты записан(а).</b> Билет с QR — кнопкой ниже."] : reg.status === "waitlist" ? ["", "<b>Ты в листе ожидания.</b>"] : reg.status === "attended" ? ["", "<b>Участие подтверждено организатором.</b>"] : []),
+    ...(needSignup
+      ? ["", reg.linked
+        ? "Чтобы записаться, осталась короткая анкета (3 минуты) — после неё сразу откроется запись."
+        : "Чтобы записаться, нужен аккаунт UniHelper: вход через Telegram в одно касание и короткая анкета — после неё сразу откроется запись."]
+      : []),
     "",
     escapeHtml(desc.length > 700 ? `${desc.slice(0, 700)}…` : desc),
   ].join("\n");
   const rows: InlineButton[][] = [];
   const onSite = { text: "Подробнее на сайте", web_app: { url: appUrl(site, `/events#${e.id}`) } };
+  const join = { web_app: { url: appUrl(site, eventJoinPath(e.id)) } };
   if (e.registrationMode === "external" && e.externalUrl) rows.push([{ text: "Регистрация у организатора", url: e.externalUrl }]);
-  else if (e.registrationMode === "application") rows.push([{ text: "Подать заявку", web_app: { url: appUrl(site, `/events#${e.id}`) } }]);
+  else if (needSignup) rows.push([{ text: reg.linked ? "Заполнить анкету и записаться" : "Зарегистрироваться и записаться", ...join }]);
+  else if (e.registrationMode === "application") rows.push([{ text: "Подать заявку", ...join }]);
   else if (e.registrationMode === "unihelper") {
     if (reg.status === "registered" || reg.status === "waitlist") rows.push([{ text: "Мой билет", callback_data: `ev:t:${e.id}` }, { text: "Отменить запись", callback_data: `ev:c:${e.id}` }]);
-    else if (reg.status !== "attended") rows.push([reg.linked ? { text: reg.full ? "В лист ожидания" : "Записаться", callback_data: `ev:r:${e.id}` } : { text: "Войти и записаться", web_app: { url: appUrl(site, `/events#${e.id}`) } }]);
+    else if (reg.status !== "attended") rows.push([{ text: reg.full ? "В лист ожидания" : "Записаться", callback_data: `ev:r:${e.id}` }]);
   }
   rows.push([onSite]);
+  if (bot) rows.push([{ text: "Поделиться ивентом", url: `https://t.me/share/url?url=${encodeURIComponent(eventBotLink(bot, e.id))}&text=${encodeURIComponent(e.title)}` }]);
   if (back) rows.push([{ text: "К списку", callback_data: `ev:l:${back.page}:${back.feed}` }]);
   return { text, keyboard: { inline_keyboard: rows }, cover: e.cover ?? null };
 }
@@ -132,8 +145,8 @@ export function toggleSub(sub: string[] | null | undefined, tag: string): string
 }
 
 /** Уведомление о новом ивенте подписчику. */
-export function announceMessage(e: EventItem, site: string, lang = "ru"): { text: string; keyboard: Keyboard; cover: string | null } {
-  const card = cardMessage(e, { linked: true, status: null, full: false }, site, lang);
+export function announceMessage(e: EventItem, site: string, lang = "ru", bot?: string): { text: string; keyboard: Keyboard; cover: string | null } {
+  const card = cardMessage(e, { linked: true, status: null, full: false }, site, lang, undefined, bot);
   return {
     text: `<b>Новый ивент</b> по твоей подписке\n\n${card.text}`,
     keyboard: { inline_keyboard: [...card.keyboard.inline_keyboard, [{ text: "Настроить подписку", callback_data: "ev:sub" }]] },

@@ -54,7 +54,15 @@ describe("лента и карточка", () => {
     expect(data(cardMessage(e, { linked: true, status: null, full: false }, SITE).keyboard)).toContain("ev:r:ev-x");
     expect(cardMessage(e, { linked: true, status: null, full: true }, SITE).keyboard.inline_keyboard[0][0].text).toBe("В лист ожидания");
     expect(data(cardMessage(e, { linked: true, status: "registered", full: false }, SITE).keyboard)).toEqual(expect.arrayContaining(["ev:t:ev-x", "ev:c:ev-x"]));
-    expect(cardMessage(e, { linked: false, status: null, full: false }, SITE).keyboard.inline_keyboard[0][0].web_app?.url).toContain("/tg?to=");
+    // Без аккаунта или без анкеты — сначала регистрация в мини-приложении, после неё сразу запись на этот ивент.
+    const guest = cardMessage(e, { linked: false, status: null, full: false }, SITE);
+    expect(guest.keyboard.inline_keyboard[0][0]).toMatchObject({ text: "Зарегистрироваться и записаться", web_app: { url: `${SITE}/tg?to=${encodeURIComponent("/events?ev=ev-x&join=1")}` } });
+    expect(guest.text).toContain("нужен аккаунт UniHelper");
+    expect(cardMessage(e, { linked: true, profile: false, status: null, full: false }, SITE).keyboard.inline_keyboard[0][0].text).toBe("Заполнить анкету и записаться");
+    expect(cardMessage(ev("ev-ap", { registrationMode: "application" }), { linked: true, profile: true, status: null, full: false }, SITE).keyboard.inline_keyboard[0][0].web_app?.url).toContain(encodeURIComponent("/events?ev=ev-ap&join=1"));
+    // «Поделиться» — ссылка на ивент в боте.
+    const share = cardMessage(e, { linked: true, status: null, full: false }, SITE, "ru", undefined, "uh_bot").keyboard.inline_keyboard.flat().find((b) => b.text === "Поделиться ивентом");
+    expect(share?.url).toContain(encodeURIComponent("https://t.me/uh_bot?start=ev_ev-x"));
     expect(cardMessage(ev("ev-y", { registrationMode: "external", externalUrl: "https://forms.gle/x" }), { linked: true, status: null, full: false }, SITE).keyboard.inline_keyboard[0][0].url).toBe("https://forms.gle/x");
     expect(cardMessage(ev("ev-z", { descriptionUz: "Tavsif" }), { linked: true, status: null, full: false }, SITE, "uz").text).toContain("Tavsif");
     expect(cardMessage(ev("ev-h", { format: "hybrid", online: true }), { linked: true, status: null, full: false }, SITE).text).toContain("Офлайн и онлайн · Ташкент");

@@ -7,6 +7,7 @@ import { EVENT_TAG_LABEL, upcoming, type EventItem } from "@/lib/content/events"
 import { SITE_URL } from "@/lib/site";
 import { appUrl, escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import { checkinLink } from "@/lib/telegram/checkin";
+import { eventIdFromStart, eventJoinPath } from "@/lib/eventLinks";
 import { announceMessage, cardMessage, confirmMessage, listMessage, matchesSub, subMessage, tgLang, toggleSub, type Feed, type RegState } from "@/lib/telegram/events";
 import { getContent } from "./contentStore";
 import { saveTicket } from "./eventTickets";
@@ -31,6 +32,7 @@ async function subOf(db: Db, tgId: number): Promise<string[] | null> {
 }
 
 type Account = { user_id: string; data: Record<string, unknown> | null };
+const hasProfile = (acc: Account | null) => Boolean((acc?.data as { profile?: unknown } | null)?.profile);
 async function accountOf(db: Db, tgId: number): Promise<Account | null> {
   const { data } = await db.from("user_state").select("user_id,data").eq("telegram_id", tgId).maybeSingle();
   return (data as Account) ?? null;
@@ -77,7 +79,7 @@ async function showList(db: Db, chatId: number, from: TgUserLite, page: number, 
 
 async function regState(db: Db, acc: Account | null, e: EventItem): Promise<RegState> {
   const t = acc ? await ticketOf(db, acc.user_id, e.id) : null;
-  return { linked: Boolean(acc), status: t?.status === "cancelled" ? null : t?.status ?? null, full: await isFull(db, e) };
+  return { linked: Boolean(acc), profile: hasProfile(acc), status: t?.status === "cancelled" ? null : t?.status ?? null, full: await isFull(db, e) };
 }
 
 async function sendTicket(chatId: number, e: EventItem, ticket: string, status: string) {
@@ -103,8 +105,13 @@ async function storeRegistration(db: Db, acc: Account, eventId: string, reg: Eve
 
 async function register(db: Db, chatId: number, from: TgUserLite, e: EventItem) {
   const acc = await accountOf(db, from.id);
-  if (!acc) {
-    await send(chatId, "Чтобы записаться, войди в UniHelper через Telegram — это одна кнопка.", { inline_keyboard: [[{ text: "Войти и записаться", web_app: { url: appUrl(SITE_URL, `/events#${e.id}`) } }]] });
+  // Как на сайте: сначала аккаунт и анкета, потом запись — после анкеты мини-приложение сразу откроет запись на этот ивент.
+  if (!acc || !hasProfile(acc)) {
+    await send(
+      chatId,
+      acc ? "Осталась короткая анкета (3 минуты) — после неё сразу откроется запись на этот ивент." : "Чтобы записаться, нужен аккаунт UniHelper: вход через Telegram в одно касание и короткая анкета — после неё сразу откроется запись на этот ивент.",
+      { inline_keyboard: [[{ text: acc ? "Заполнить анкету и записаться" : "Зарегистрироваться и записаться", web_app: { url: appUrl(SITE_URL, eventJoinPath(e.id)) } }]] },
+    );
     return;
   }
   const cur = await ticketOf(db, acc.user_id, e.id);
@@ -152,6 +159,17 @@ export async function handleEventsUpdate(u: TgUpdate): Promise<boolean> {
   const m = u.message;
   if (!m?.from || m.chat.type !== "private") return false;
   const cmd = parseCommand(m.text);
+  // Ссылка на конкретный ивент: t.me/<бот>?start=ev_<id> — сразу карточка с записью.
+  const deep = cmd?.cmd === "start" ? eventIdFromStart(cmd.arg) : null;
+  if (deep) {
+    const e = ((await getContent("events")) as EventItem[]).find((x) => x.id === deep);
+    if (!e) await send(m.chat.id, "Этого ивента уже нет. Посмотри другие — /events.");
+    else {
+      const acc = await accountOf(db, m.from.id);
+      await sendCard(m.chat.id, cardMessage(e, await regState(db, acc, e), SITE_URL, tgLang(m.from.language_code), undefined, BOT || undefined));
+    }
+    return true;
+  }
   if (cmd?.cmd === "events" || cmd?.cmd === "ivents") {
     await showList(db, m.chat.id, m.from, 0, null);
     return true;
@@ -210,14 +228,14 @@ async function handleCallback(db: Db, cq: TgCallback): Promise<boolean> {
     await answer();
     const acc = await accountOf(db, from.id);
     const sub = await subOf(db, from.id);
-    await sendCard(chatId, cardMessage(e, await regState(db, acc, e), SITE_URL, lang, { page: 0, feed: sub?.length && !sub.includes("any") ? "m" : "a" }));
+    await sendCard(chatId, cardMessage(e, await regState(db, acc, e), SITE_URL, lang, { page: 0, feed: sub?.length && !sub.includes("any") ? "m" : "a" }, BOT || undefined));
     return true;
   }
   if (act === "r") {
     await answer();
     if (e.registrationMode !== "unihelper") return sendCard(chatId, cardMessage(e, { linked: true, status: null, full: false }, SITE_URL, lang)).then(() => true);
     const acc = await accountOf(db, from.id);
-    if (!acc) await register(db, chatId, from, e);
+    if (!acc || !hasProfile(acc)) await register(db, chatId, from, e);
     else {
       const cur = await ticketOf(db, acc.user_id, e.id);
       if (cur && cur.status !== "cancelled") await sendTicket(chatId, e, cur.ticket, cur.status ?? "registered");
@@ -270,7 +288,7 @@ export async function announceEvent(e: EventItem): Promise<{ sent: number } | nu
   let sent = 0;
   for (let i = 0; i < to.length; i += 25) {
     const part = to.slice(i, i + 25);
-    const res = await Promise.all(part.map((s) => sendCard(s.telegram_id, announceMessage(e, SITE_URL))));
+    const res = await Promise.all(part.map((s) => sendCard(s.telegram_id, announceMessage(e, SITE_URL, "ru", BOT || undefined))));
     sent += res.filter((r) => r.ok).length;
     if (i + 25 < to.length) await new Promise((r) => setTimeout(r, 1100));
   }

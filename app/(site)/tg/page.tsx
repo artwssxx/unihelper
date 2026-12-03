@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { finishTelegramLogin } from "@/components/auth/LoginCard";
 import * as I from "@/components/icons";
 import { safePath } from "@/lib/telegram/client";
+import { eventIdFromStart, eventJoinPath } from "@/lib/eventLinks";
 
 // Точка входа Telegram Mini App: бот открывает /tg?to=<раздел>, вход — по подписанному initData.
 type TgWebApp = {
@@ -57,7 +58,10 @@ export default function TelegramMiniApp() {
     wa.ready();
     wa.expand();
     if (wa.colorScheme) document.documentElement.dataset.theme = wa.colorScheme;
-    const to = safePath(new URLSearchParams(location.search).get("to") ?? START[wa.initDataUnsafe?.start_param ?? ""] ?? "/dashboard");
+    // startapp=ev_<id> (прямая ссылка на мини-приложение) — сразу запись на этот ивент.
+    const sp = wa.initDataUnsafe?.start_param ?? "";
+    const ev = eventIdFromStart(sp);
+    const to = safePath(new URLSearchParams(location.search).get("to") ?? (ev ? eventJoinPath(ev) : START[sp]) ?? "/dashboard");
     const ok = await finishTelegramLogin({ mode: "webapp", initData: wa.initData });
     if (ok) router.replace(to);
     else setState("failed");

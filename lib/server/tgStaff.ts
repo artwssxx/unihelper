@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { upcoming, whenText, type EventItem } from "@/lib/content/events";
 import { SITE_URL } from "@/lib/site";
+import { eventBotLink, eventShareUrl } from "@/lib/eventLinks";
 import { escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
   applyText, advance, back, buildEvent, checkinTicket, editField, editKeyboard, eventToDraft, flow, isBackWord, migrateDraft, navRow, parseWho, previewKeyboard, previewText,
@@ -48,6 +49,11 @@ export async function setStaffCommands(chatId: number, role: StaffRole | null) {
   if (!role) return tg("deleteMyCommands", { scope });
   return tg("setMyCommands", { scope, commands: [...STAFF_COMMANDS[role], { command: "app", description: "Открыть UniHelper" }] });
 }
+
+const BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? "";
+/** Ссылки на запись для рассылки: без входа — регистрация, после неё сразу запись на этот ивент. */
+const linksText = (id: string) =>
+  [`Ссылка на запись: ${eventShareUrl(SITE_URL, id)}`, ...(BOT ? [`В боте: ${eventBotLink(BOT, id)}`] : [])].join("\n");
 
 const log = (db: Db, from: TgUserLite, role: StaffRole, action: string, ref?: string) =>
   db.from("bot_actions").insert({ telegram_id: from.id, role, action, ref: ref ?? null }).then(() => undefined);
@@ -118,7 +124,7 @@ async function publish(db: Db, from: TgUserLite, role: StaffRole, chatId: number
   if (!r.ok) return send(chatId, `Не получилось сохранить ивент: ${escapeHtml(r.error)}`);
   await dropDraft(db, from.id);
   await log(db, from, role, "event_create", id);
-  await send(chatId, `<b>Опубликовано.</b> «${escapeHtml(ev.title)}» уже в ленте ивентов.`, { inline_keyboard: [[{ text: "Открыть на сайте", url: `${SITE_URL}/events#${id}` }], [{ text: "Добавить ещё", callback_data: "st:new" }]] });
+  await send(chatId, `<b>Опубликовано.</b> «${escapeHtml(ev.title)}» уже в ленте ивентов.\n\n${linksText(id)}`, { inline_keyboard: [[{ text: "Открыть на сайте", url: `${SITE_URL}/events#${id}` }], [{ text: "Добавить ещё", callback_data: "st:new" }]] });
   // Админам — уведомление о новом ивенте от модератора.
   if (role === "moderator") {
     const { data: admins } = await db.from("bot_staff").select("telegram_id").eq("role", "admin").not("telegram_id", "is", null);
@@ -162,7 +168,7 @@ async function listEvents(db: Db, from: TgUserLite, role: StaffRole, chatId: num
   if (!list.length) return send(chatId, own ? "Ты пока не добавлял ивентов. Нажми «Добавить ивент»." : "Предстоящих ивентов нет.", { inline_keyboard: [[{ text: "Добавить ивент", callback_data: "st:new" }]] });
   await send(chatId, `<b>${own ? "Твои ивенты" : "Предстоящие ивенты"}</b> (${list.length}${own ? "" : ` из ${all.length}`})`);
   for (const e of list) {
-    await send(chatId, `<b>${escapeHtml(e.title)}</b>\n${whenText(e)} · ${escapeHtml(e.location)}\n${escapeHtml(e.organizer)}`, {
+    await send(chatId, `<b>${escapeHtml(e.title)}</b>\n${whenText(e)} · ${escapeHtml(e.location)}\n${escapeHtml(e.organizer)}\n\n${linksText(e.id)}`, {
       inline_keyboard: [[{ text: "Открыть", url: `${SITE_URL}/events#${e.id}` }, { text: "Изменить", callback_data: `st:evedit:${e.id}` }, { text: "Удалить", callback_data: `st:evdel:${e.id}` }]],
     });
   }

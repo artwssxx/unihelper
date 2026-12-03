@@ -3,7 +3,9 @@
 import QRCode from "qrcode";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { update, useStore, type EventRegistration } from "@/lib/clientStore";
-import { FORMAT_LABEL, TYPE_LABEL, eventDescription, eventFormat, eventGroups, hasDate, isForYou, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
+import { FORMAT_LABEL, TYPE_LABEL, eventDescription, eventEndMs, eventFormat, eventGroups, hasDate, isForYou, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
+import { eventShareUrl, isEventId } from "@/lib/eventLinks";
+import { SITE_URL } from "@/lib/site";
 import { useLang } from "@/lib/i18n/lang";
 import { useContent } from "@/lib/useContent";
 import { apiFetch, useAuth } from "@/lib/auth";
@@ -12,7 +14,7 @@ import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou"
 import EventText from "@/components/events/EventText";
 import ApplicationForm, { type MyApplication } from "@/components/events/ApplicationForm";
 import { applicationsOpen, canEdit, canWithdraw, STATUS_LABEL, STATUS_TONE, type ApplicationCfg } from "@/lib/eventForms";
-import { Calendar, Check, Close, External } from "@/components/icons";
+import { Calendar, Check, Close, Copy, External } from "@/components/icons";
 import DateBadge, { TZ } from "@/components/ui/DateBadge";
 
 /** Бейдж даты ивента: начало (или «?»), последний день для многодневных. */
@@ -48,9 +50,19 @@ export default function EventsPage() {
   const [applyFor, setApplyFor] = useState<(EventItem & { application: ApplicationCfg }) | null>(null);
 
   // Ссылка из бота, уведомления или с главной (/events#ev-…): раскрыть описание этого ивента и подсветить карточку.
+  // Ссылка на запись (/e/<id> → /events?ev=<id>&join=1): после входа и анкеты сразу открываем запись на этот ивент.
+  const [joinId, setJoinId] = useState<string | null>(null);
   useEffect(() => {
     const read = () => setFocus(decodeURIComponent(location.hash.slice(1)) || null);
     read();
+    const sp = new URLSearchParams(location.search);
+    const ev = sp.get("ev");
+    if (isEventId(ev)) {
+      setFocus(ev);
+      if (sp.get("join") === "1") setJoinId(ev);
+      // Параметры убираем: обновление страницы не должно снова открывать запись.
+      history.replaceState(null, "", `/events#${ev}`);
+    }
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
@@ -78,11 +90,14 @@ export default function EventsPage() {
   const [serverTickets, setServerTickets] = useState<Record<string, string>>({});
   const [serverRegs, setServerRegs] = useState<Record<string, { ticket: string; status: "registered" | "waitlist" | "cancelled" }>>({});
   const [apps, setApps] = useState<Record<string, MyApplication>>({});
+  // Заявки и билеты с сервера загружены — только после этого открываем запись по ссылке (иначе можно записаться дважды).
+  const [loaded, setLoaded] = useState({ apps: false, tickets: false });
   const loadApps = useCallback(() => {
     apiFetch("/api/events/apply", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { applications?: MyApplication[] } | null) => setApps(Object.fromEntries((d?.applications ?? []).map((a) => [a.event_id, a]))))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded((x) => ({ ...x, apps: true })));
   }, []);
   useEffect(() => {
     if (!user) return;
@@ -94,7 +109,8 @@ export default function EventsPage() {
         setServerTickets(Object.fromEntries(ts.filter((t) => t.status !== "cancelled").map((t) => [t.event_id, t.ticket])));
         setServerRegs(Object.fromEntries(ts.filter((t) => t.status !== "attended").map((t) => [t.event_id, { ticket: t.ticket, status: t.status as "registered" | "waitlist" | "cancelled" }])));
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded((x) => ({ ...x, tickets: true })));
     loadApps();
   }, [user, loadApps]);
   // Записи из бота: сервер знает о них, браузер — нет. Сервер важнее, если билет тот же или в браузере записи нет.
@@ -118,6 +134,26 @@ export default function EventsPage() {
     (e: EventItem) => Boolean((regs[e.id] && regs[e.id].status !== "cancelled") || (apps[e.id] && apps[e.id].status !== "cancelled")),
     [regs, apps],
   );
+  // Открыть запись по ссылке: своя запись — форма или билет, если уже записан; по заявке — форма заявки;
+  // у организатора — просто карточка с кнопкой. Прошедший ивент — только карточка.
+  useEffect(() => {
+    if (!joinId || !store || !user || !loaded.apps || !loaded.tickets) return;
+    const e = EVENTS.find((x) => x.id === joinId);
+    if (!e && !EVENTS.length) return; // контент ещё грузится
+    setJoinId(null);
+    if (!e) return;
+    const ended = (eventEndMs(e) ?? Infinity) < Date.now();
+    requestAnimationFrame(() => document.getElementById(e.id)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    if (ended || attended.has(e.id)) return;
+    if (e.registrationMode === "unihelper") {
+      const r = regs[e.id];
+      if (r && r.status !== "cancelled") setTicketFor(e);
+      else setOpen(e);
+    } else if (e.registrationMode === "application" && e.application) {
+      const a = apps[e.id];
+      if ((!a || a.status === "cancelled" || canEdit(a.status)) && applicationsOpen(e.application, e.startsAt)) setApplyFor(e as EventItem & { application: ApplicationCfg });
+    }
+  }, [joinId, store, user, loaded, EVENTS, regs, apps, attended]);
   const list = useMemo(
     () =>
       EVENTS.filter(
@@ -221,6 +257,7 @@ export default function EventsPage() {
               )}
             </div>
             )}
+            <ShareLink id={e.id} />
           </div>
         </div>
       </article>
@@ -516,5 +553,25 @@ function ApplicationBlock({ e, app, attended, ticket, onApply, onTicket, onChang
         )}
       </div>
     </div>
+  );
+}
+
+/** Ссылка на ивент для друзей и чатов: без входа откроется регистрация, после неё — запись на этот ивент. */
+function ShareLink({ id }: { id: string }) {
+  const [done, setDone] = useState(false);
+  async function copy() {
+    const url = eventShareUrl(SITE_URL, id);
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ url });
+      else await navigator.clipboard.writeText(url);
+      setDone(true);
+      setTimeout(() => setDone(false), 2000);
+    } catch {}
+  }
+  return (
+    <button type="button" onClick={copy} className="mt-3 inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary">
+      {done ? <Check size={15} /> : <Copy size={15} />}
+      {done ? "Ссылка скопирована" : "Поделиться ссылкой на ивент"}
+    </button>
   );
 }
