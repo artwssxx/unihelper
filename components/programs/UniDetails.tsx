@@ -6,6 +6,8 @@ import { countryName } from "@/lib/countries";
 import { t } from "@/lib/i18n/ru";
 import { safeLink, type UniProfile, type UniProfileResponse, type UniRef } from "@/lib/uniProfile";
 import { External } from "@/components/icons";
+import { freshDeadlines } from "@/lib/deadlines";
+import { DEFAULT_LOCAL_MIN, LANG_NAME, langCertificates, programLangsFromText } from "@/lib/languages";
 
 // Полная карточка вуза из общего кеша (собирает ИИ один раз для всех). Используется в «Все вузы мира»
 // и в подробностях программы («О вузе»).
@@ -81,7 +83,13 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
     );
   }
   const p: UniProfile = data.profile;
-  const row = (k: string, v: React.ReactNode) => (
+  // Языки обучения из карточки: нет английского — IELTS и SAT не показываем как требования.
+  const tracks = programLangsFromText(p.languages);
+  const english = !tracks || tracks.some((t) => t.lang === "en");
+  const local = (tracks ?? []).filter((t) => t.lang !== "en");
+  const typical = [english && p.typical.ielts && `IELTS ${p.typical.ielts}`, p.typical.sat && `SAT ${p.typical.sat}`, p.typical.gpa100 && `GPA ${p.typical.gpa100}/100`].filter(Boolean).join(" · ");
+  const deadlines = freshDeadlines(p.deadlines);
+  const row = (k: React.ReactNode, v: React.ReactNode) => (
     <div className="flex justify-between gap-4 border-t border-line-3 py-2 text-sm first:border-0"><span className="text-muted">{k}</span><span className="text-right font-semibold">{v}</span></div>
   );
   return (
@@ -108,10 +116,17 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
       </Section>
 
       <Section title="Требования">
-        {row("IELTS", p.requirements.minIelts ? `от ${p.requirements.minIelts}` : "нет данных")}
-        {p.requirements.minToefl && row("TOEFL iBT", `от ${p.requirements.minToefl}`)}
-        {row("SAT", p.requirements.satPolicy === "required" ? "обязателен" : p.requirements.satPolicy === "optional" ? "по желанию" : p.requirements.satPolicy === "not_considered" ? "не нужен" : "нет данных")}
-        {(p.typical.ielts || p.typical.sat || p.typical.gpa100) && row("Типично у поступивших", [p.typical.ielts && `IELTS ${p.typical.ielts}`, p.typical.sat && `SAT ${p.typical.sat}`, p.typical.gpa100 && `GPA ${p.typical.gpa100}/100`].filter(Boolean).join(" · "))}
+        {english ? (
+          <>
+            {row("IELTS", p.requirements.minIelts ? `от ${p.requirements.minIelts}` : "нет данных")}
+            {p.requirements.minToefl && row("TOEFL iBT", `от ${p.requirements.minToefl}`)}
+          </>
+        ) : (
+          // Обучения на английском нет: вместо IELTS — язык обучения и экзамены этого языка.
+          local.map((t) => <div key={t.lang}>{row(`Язык: ${LANG_NAME[t.lang]}`, `обычно ${DEFAULT_LOCAL_MIN}–C1${langCertificates(t.lang).length ? ` · ${langCertificates(t.lang).slice(0, 3).join(", ")}` : ""}`)}</div>)
+        )}
+        {(english || p.requirements.satPolicy === "required") && row("SAT", p.requirements.satPolicy === "required" ? "обязателен" : p.requirements.satPolicy === "optional" ? "по желанию" : p.requirements.satPolicy === "not_considered" ? "не нужен" : "нет данных")}
+        {typical && row("Типично у поступивших", typical)}
         {p.requirements.documents.length > 0 && <List items={p.requirements.documents} />}
       </Section>
 
@@ -141,7 +156,8 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
 
       <Section title="Сроки">
         {p.intakes.length > 0 && row("Начало учёбы", <span translate="no">{p.intakes.join(", ")}</span>)}
-        {p.deadlines.length ? p.deadlines.map((d, i) => <div key={i}>{row(d.round, d.date)}</div>) : <p className="text-sm text-muted">Сроки сверь на официальном сайте.</p>}
+        {/* Прошедшие наборы и «сверить» без даты не показываем как действующие сроки. */}
+        {deadlines.length ? deadlines.map((d, i) => <div key={i}>{row(<span translate="no">{d.round}</span>, <span translate="no">{d.date}</span>)}</div>) : <p className="text-sm text-muted">Уточни сроки на сайте вуза.</p>}
       </Section>
 
       <Section title="Как подавать">

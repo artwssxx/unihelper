@@ -263,3 +263,55 @@ describe("советы по реальным цифрам", () => {
     expect(scoreProfile({ ...base, ielts: 5.5, sat: null }).tips.join(" ")).toContain("Пересдай IELTS: сейчас 5.5");
   });
 });
+
+describe("Funding Fit при неизвестной стоимости (правило: без цифры не обещаем «Семья может оплатить»)", () => {
+  const draft = (over: Partial<Program>): Program => prog({ id: "pool-x", pooled: true, aiDraft: true, country: "AT", verifiedAt: null, ...over });
+  const unknownCost = draft({
+    tuitionUsd: 0, livingUsd: 0, costMeta: { tuition: "unknown", living: "unknown" },
+    funding: { type: "none", basis: "none", needBlindIntl: null, availableToUz: true, note: "" },
+  });
+
+  it("неизвестная плата — не «Семья может оплатить» даже при большом бюджете, причина называет пробел", () => {
+    const r = fundingFit({ ...base, budgetUsd: 100000 }, unknownCost, "realistic");
+    expect(r.label).toBe("none");
+    expect(r.reasons.join(" ")).toContain("нет данных: плата за обучение и расходы на жизнь");
+    expect(evaluateProgram({ ...base, budgetUsd: 100000 }, unknownCost).isBackup).toBe(false);
+  });
+
+  it("частичное финансирование без полной цифры — «Низкое»; полный грант оценивается как раньше", () => {
+    const partial = { ...unknownCost, funding: { type: "partial" as const, basis: "merit" as const, needBlindIntl: null, availableToUz: true, note: "скидка" } };
+    expect(fundingFit({ ...base, budgetUsd: 100000 }, partial, "high").label).toBe("low");
+    const full = { ...unknownCost, isFullGrant: true, funding: { type: "full" as const, basis: "government" as const, needBlindIntl: null, availableToUz: true, note: "грант" } };
+    const r = fundingFit(base, full, "realistic");
+    expect(r.label).toBe("medium");
+    expect(r.reasons.join(" ")).toContain("нет данных");
+  });
+
+  it("известные части видно в причине: обучение и проживание отдельно", () => {
+    const known = draft({ tuitionUsd: 1690, livingUsd: 12000, costMeta: { tuition: "official", living: "ai" } });
+    const ok = fundingFit({ ...base, budgetUsd: 20000 }, known, "realistic");
+    expect(ok.label).toBe("self_funded");
+    expect(ok.reasons[0]).toMatch(/обучение ≈ \$1\s690 \+ проживание ≈ \$12\s000/);
+    // Известная плата уже выше бюджета — «не меньше …», даже если проживание неизвестно.
+    const half = draft({ tuitionUsd: 9000, livingUsd: 0, costMeta: { tuition: "ai", living: "unknown" } });
+    expect(fundingFit({ ...base, budgetUsd: 3000 }, half, "realistic").reasons.join(" ")).toMatch(/не меньше \$9\s000\/год/);
+  });
+
+  it("каталог эксперта считается как раньше: обучение + проживание", () => {
+    const inha = getProgram("inha")!;
+    expect(fundingFit({ ...base, budgetUsd: inha.tuitionUsd + inha.livingUsd }, inha, "realistic").label).toBe("self_funded");
+    expect(fundingFit({ ...base, budgetUsd: inha.tuitionUsd + inha.livingUsd - 1 }, inha, "realistic").label).not.toBe("self_funded");
+  });
+});
+
+describe("надёжность оценки: экзамены, важные программе", () => {
+  it("для программы только на немецком IELTS не повышает надёжность, сертификат немецкого — повышает", () => {
+    const de = prog({ languages: [{ lang: "de", minLevel: "B2" }], acceptanceRate: 0.5, typical: { gpa100: null, ielts: null, sat: null }, verifiedAt: null });
+    const p: Profile = { ...base, sat: null, ielts: 7.5, languages: [{ lang: "de", level: "C1" }] };
+    const withCert: Profile = { ...p, languages: [{ lang: "de", level: "B1", cert: { test: "testdaf", result: "TDN 4" } }] };
+    expect(admissionFit(p, de).confidence).toBe("low");
+    expect(admissionFit(withCert, de).confidence).toBe("medium");
+    // Английский трек — IELTS по-прежнему считается.
+    expect(admissionFit(p, prog({ acceptanceRate: 0.5, typical: { gpa100: null, ielts: null, sat: null }, verifiedAt: null })).confidence).toBe("medium");
+  });
+});

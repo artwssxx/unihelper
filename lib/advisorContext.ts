@@ -7,6 +7,8 @@ import { dueCards } from "./reviewCards";
 import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "./scoring/fit";
 import { criteriaLine, speakingStats } from "./speakingHistory";
 import type { Profile, Program } from "./types";
+import { freshDeadline } from "./deadlines";
+import { hasEnglishTrack, programLangsLabel } from "./languages";
 
 const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
@@ -22,7 +24,9 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
     out.push("МОЙ СПИСОК ВУЗОВ (ученик выбрал сам; метки посчитаны правилами):");
     for (const p of mine) {
       const f = evaluateProgram(profile, p);
-      out.push(`- ${p.university} — ${p.name} (${countryName(p.country)}): поступление «${FIT_LABEL_NAMES[f.admission.label]}», финансирование «${FUNDING_LABEL_NAMES[f.funding.label]}»${f.isBackup ? ", запасной вариант" : ""}${p.deadlineNote ? `; сроки по каталогу: ${p.deadlineNote.slice(0, 80)}` : ""}`);
+      const deadline = freshDeadline(p.deadlineNote, now);
+      // Язык обучения: без английского трека IELTS этой программе не нужен — Юни не должен его советовать.
+      out.push(`- ${p.university} — ${p.name} (${countryName(p.country)}): поступление «${FIT_LABEL_NAMES[f.admission.label]}», финансирование «${FUNDING_LABEL_NAMES[f.funding.label]}»${f.isBackup ? ", запасной вариант" : ""}; язык обучения: ${programLangsLabel(p)}${hasEnglishTrack(p) ? "" : " (IELTS не нужен)"}${deadline ? `; сроки по каталогу: ${deadline.slice(0, 80)}` : ""}`);
     }
   } else out.push("МОЙ СПИСОК ВУЗОВ: пока пуст.");
 

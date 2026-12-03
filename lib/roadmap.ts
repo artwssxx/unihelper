@@ -1,5 +1,6 @@
 import { countryName } from "./countries";
 import { PROGRAMS } from "@/data/programs";
+import { DEFAULT_LOCAL_MIN, hasEnglishTrack, LANG_NAME, langCertificates, langExamNeed } from "./languages";
 import { scoreProfile } from "./scoring/strength";
 import type { CountryCode, Profile } from "./types";
 
@@ -90,18 +91,28 @@ export function buildRoadmap(profile: Profile, myPrograms: string[] = [], now = 
   add("transcript", "Перевести и заверить табель / транскрипт", "documents", at(earliest - 2), true);
   add("passport", "Проверить загранпаспорт (срок действия)", "documents", at(earliest - 4), true);
 
-  // Тесты.
+  // Тесты. IELTS — если в списке ученика есть программа на английском (или список пуст);
+  // для программ только на местном языке — экзамен этого языка (TestDaF, TOPIK, JLPT…), а не IELTS.
   const needsSat = countries.has("US") || countries.has("AE");
   const nowMonth = monthDate(now.getFullYear(), now.getMonth());
-  if (profile.ielts == null) {
+  const chosen = myPrograms.map((id) => programs.find((x) => x.id === id)).filter((x): x is (typeof programs)[number] => Boolean(x));
+  const needsEnglish = !chosen.length || chosen.some(hasEnglishTrack);
+  if (needsEnglish && profile.ielts == null) {
     add("ielts-mock", "IELTS Reading мок в хард-режиме", "tests", nowMonth, false, "/mocks");
     add("ielts-exam", "Сдать IELTS (цель 6.5+)", "tests", at(earliest - 4), true, "/mocks");
+  }
+  for (const p of chosen) {
+    const t = langExamNeed(p, profile.languages);
+    if (!t) continue;
+    const certs = langCertificates(t.lang).slice(0, 3).join(", ");
+    const level = t.minLevel ? `нужен ${t.minLevel}` : `обычно нужен ${DEFAULT_LOCAL_MIN}–C1`;
+    add(`lang-exam-${t.lang}`, `Сдать экзамен по языку: ${LANG_NAME[t.lang]}${certs ? ` (${certs})` : ""} — ${level}`, "tests", at(earliest - 4), true, "/profile");
   }
   if (needsSat && profile.sat == null) {
     add("sat-mock", "SAT-мок в хард-режиме", "tests", nowMonth, false, "/mocks");
     add("sat-exam", "Сдать SAT", "tests", at(earliest - 3), true, "/mocks");
   }
-  add("writing-mock", "IELTS Writing: Task 2 с ИИ-оценкой", "tests", monthDate(now.getFullYear(), now.getMonth() + 1), false, "/mocks");
+  if (needsEnglish) add("writing-mock", "IELTS Writing: Task 2 с ИИ-оценкой", "tests", monthDate(now.getFullYear(), now.getMonth() + 1), false, "/mocks");
 
   // Активности — по слабым осям Profile Strength.
   const s = scoreProfile(profile);

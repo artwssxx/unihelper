@@ -215,6 +215,80 @@ export function programLangsLabel(p: { languages?: ProgramLang[] | null; require
     .join(" или ");
 }
 
+/** Можно учиться на английском — тогда для программы важны IELTS и похожие экзамены. */
+export const hasEnglishTrack = (p: { languages?: ProgramLang[] | null }) => programLangs(p).some((t) => t.lang === "en");
+
+/** Требование по языку обучения для экрана программы: порог, какими экзаменами подтверждают, уровень ученика. */
+export interface LangRequirement {
+  lang: StudyLang;
+  name: string;
+  /** «IELTS ≥ 6,5», «не ниже C1», «обычно B2–C1 — точный порог уточни у вуза», «подготовительный год…». */
+  level: string;
+  /** Экзамены, которыми подтверждают уровень (из LANG_TESTS; для английского — IELTS). */
+  certificates: string[];
+  /** Уровень ученика: «IELTS 6,5», «немецкий B2 (Goethe-Zertifikat B2)»; null — не указан. */
+  mine: string | null;
+  prep: boolean;
+  /** Узбекский и русский в вузах Узбекистана — язык школы, уровень не спрашивают. */
+  school: boolean;
+}
+
+const comma = (x: number) => String(x).replace(".", ",");
+const certTitle = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
+
+/** Экзамены, которыми подтверждают уровень языка (названия без пояснений в скобках). */
+export const langCertificates = (lang: StudyLang): string[] => (lang === "en" ? ["IELTS"] : [...new Set((LANG_TESTS[lang] ?? []).map((t) => certTitle(t.name)))]);
+
+/**
+ * Требования по языкам обучения программы — каждому треку своя строка. Английский — через IELTS,
+ * остальные — уровень CEFR и сертификаты этого языка; ничего не придумываем: порога нет — «уточни у вуза».
+ */
+export function languageRequirements(
+  p: { languages?: ProgramLang[] | null; requirements?: { minIelts: number | null }; isLocal?: boolean },
+  profile: { ielts: number | null; languages?: LangSkill[] } | null,
+): LangRequirement[] {
+  return programLangs(p).map((t) => {
+    const name = LANG_NAME[t.lang];
+    if (t.lang === "en") {
+      const min = p.requirements?.minIelts;
+      return {
+        lang: t.lang, name, prep: false, school: false, certificates: langCertificates("en"),
+        level: min != null ? `IELTS ≥ ${comma(min)}` : "порог IELTS уточни у вуза",
+        mine: profile?.ielts != null ? `IELTS ${comma(profile.ielts)}` : null,
+      };
+    }
+    const school = Boolean(p.isLocal && (t.lang === "uz" || t.lang === "ru"));
+    const s = findSkill(profile?.languages, t.lang);
+    return {
+      lang: t.lang, name, prep: Boolean(t.prep), school, certificates: school ? [] : langCertificates(t.lang),
+      level: school
+        ? "язык школы — отдельный уровень не нужен"
+        : t.prep
+          ? "есть подготовительный год: знать язык заранее не обязательно"
+          : t.minLevel
+            ? `не ниже ${t.minLevel}`
+            : `обычно ${DEFAULT_LOCAL_MIN}–C1 — точный порог уточни у вуза`,
+      mine: s ? skillLabel(s) : null,
+    };
+  });
+}
+
+/**
+ * Языки, которые ученику ещё нужно подтвердить экзаменом для программы без английского трека:
+ * ни один трек не закрыт уровнем с сертификатом (или родным) — берём основной язык программы.
+ * Подготовительный год и язык школы экзамена заранее не требуют.
+ */
+export function langExamNeed(p: { languages?: ProgramLang[] | null; isLocal?: boolean }, skills: LangSkill[] | undefined): ProgramLang | null {
+  if (hasEnglishTrack(p)) return null;
+  const tracks = programLangs(p).filter((t) => !(p.isLocal && (t.lang === "uz" || t.lang === "ru")));
+  if (!tracks.length || tracks.some((t) => t.prep)) return null;
+  const closed = tracks.some((t) => {
+    const s = findSkill(skills, t.lang);
+    return Boolean(s && (s.cert || s.level === "native") && cefrRank(skillLevel(s)) >= cefrRank(t.minLevel ?? DEFAULT_LOCAL_MIN));
+  });
+  return closed ? null : tracks[0];
+}
+
 /**
  * Насколько языки ученика подходят программе (для порядка в подборе при равных метках, не для меток):
  * 2 — учится на языке, который знает на B2+, 1 — знает язык страны / подготовительного года на B1+, 0 — нет.

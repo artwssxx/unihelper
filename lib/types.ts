@@ -56,6 +56,18 @@ export interface Profile {
   languages?: LangSkill[];
 }
 
+/**
+ * Источник цифры стоимости: catalog — каталог эксперта, official — официальные данные (вуз или страна),
+ * ai — черновик ИИ, user — ввёл ученик, unknown — данных нет (сумма в tuitionUsd/livingUsd тогда не используется).
+ */
+export type CostOrigin = "catalog" | "official" | "ai" | "user" | "unknown";
+export interface CostMeta {
+  tuition: CostOrigin;
+  living: CostOrigin;
+  /** Подпись официального источника платы за обучение: «Study in Austria (OeAD), 2026: 726,72 EUR за семестр × 2». */
+  tuitionSource?: string | null;
+}
+
 export type FundingType = "none" | "partial" | "full";
 export type FundingBasis = "need" | "merit" | "government" | "none";
 
@@ -87,6 +99,8 @@ export interface Program {
   languages?: ProgramLang[] | null;
   tuitionUsd: number; // в год, без гранта
   livingUsd: number; // в год, ориентировочно
+  /** Откуда цифры стоимости (свои вузы и общая база). Нет поля — каталог эксперта или старая запись. См. lib/costs.ts. */
+  costMeta?: CostMeta;
   funding: {
     type: FundingType;
     basis: FundingBasis;

@@ -4,6 +4,7 @@ import { FIT_RULES, MAJOR_KEYWORDS } from "./config";
 import { gradesSummary, SUBJECT_RU, type SubjectKey } from "../grades";
 import { profileGpa100 } from "./strength";
 import { COUNTRY_LANGS, LANG_NAME, cefrRank, findSkill, localTrack, programLangs, skillLevel, levelName, type TrackStatus } from "../languages";
+import { missingCost, programCost, type ProgramCost } from "../costs";
 
 export const FIT_LABEL_NAMES: Record<FitLabel, string> = {
   not_eligible: "Не соответствует требованиям",
@@ -29,8 +30,16 @@ function compare(value: number | null, typical: number | null, tol: number, abov
   return "at";
 }
 
-export function totalCost(p: Program): number {
-  return p.tuitionUsd + p.livingUsd;
+/** Полная стоимость года без гранта (обучение + проживание); null — одна из частей неизвестна. См. lib/costs.ts. */
+export function totalCost(p: Program): number | null {
+  return programCost(p).total;
+}
+
+const usd = (x: number) => `$${Math.round(x).toLocaleString("ru-RU")}`;
+/** «обучение ≈ $1 690 + проживание ≈ $13 800» — из чего складывается стоимость. */
+function costParts(c: ProgramCost): string {
+  const part = (name: string, x: ProgramCost["tuition"]) => `${name} ${x.usd == null ? "— нет данных" : `≈ ${usd(x.usd)}`}`;
+  return `${part("обучение", c.tuition)} + ${part("проживание", c.living)}`;
 }
 
 export function portfolioRelevant(profile: Profile, program: Program): boolean | null {
@@ -184,27 +193,47 @@ function confidence(profile: Profile, program: Program, academic: Position): Con
   let score = 0;
   if (academic !== "unknown") score++;
   if (program.acceptanceRate != null) score++;
-  if (profile.ielts != null || profile.sat != null) score++;
+  // Экзамены, которые важны именно этой программе: IELTS — только при английском треке, иначе — сертификат языка обучения.
+  const tracks = programLangs(program);
+  const englishTrack = tracks.some((t) => t.lang === "en");
+  const langProof = tracks.some((t) => {
+    const s = findSkill(profile.languages, t.lang);
+    return Boolean(s && (s.cert || s.level === "native"));
+  });
+  if (profile.sat != null || (englishTrack && profile.ielts != null) || langProof) score++;
   if (profile.essays !== "not_assessed") score++;
   if (program.verifiedAt) score++;
   return score >= 4 ? "high" : score >= 2 ? "medium" : "low";
 }
 
-/** Funding Fit — отдельная оценка финансирования. Поступить и получить деньги — разные задачи. */
+/**
+ * Funding Fit — отдельная оценка финансирования. Поступить и получить деньги — разные задачи.
+ * Стоимость — по частям (lib/costs.ts). Если часть неизвестна, «Семья может оплатить» не ставим:
+ * без цифры нельзя обещать, что бюджета хватит; частичная скидка без цифры — «Низкое».
+ */
 export function fundingFit(profile: Profile, program: Program, admission: FitLabel): FitResult["funding"] {
   const reasons: string[] = [];
   const f = program.funding;
-  const cost = totalCost(program);
-  const affordable = profile.budgetUsd >= cost;
+  const c = programCost(program);
+  const budget = profile.budgetUsd;
+  const missing = missingCost(c);
+  // Точно выше бюджета: даже известные части (по нижней границе) уже дороже.
+  const over = c.total != null ? c.total > budget : c.lowTotal > budget;
+  const costText =
+    c.total != null
+      ? `стоимость ≈ ${usd(c.total)}/год (${costParts(c)}) выше бюджета семьи`
+      : over
+        ? `стоимость — не меньше ${usd(c.lowTotal)}/год (${costParts(c)}) — уже выше бюджета семьи`
+        : `нет данных: ${missing.join(" и ")} — сверь на сайте вуза, прежде чем считать бюджет`;
 
-  if (affordable) {
-    reasons.push(`полная стоимость ≈ $${cost.toLocaleString("ru-RU")}/год укладывается в бюджет семьи`);
+  if (c.total != null && budget >= c.total) {
+    reasons.push(`полная стоимость ≈ ${usd(c.total)}/год (${costParts(c)}) укладывается в бюджет семьи`);
     if (f.type !== "none") reasons.push(`плюс есть ${f.type === "full" ? "полное" : "частичное"} финансирование: ${f.note}`);
     return { label: "self_funded", reasons };
   }
   if (f.type === "none" || !f.availableToUz) {
     reasons.push("программа почти не даёт финансирования иностранцам");
-    reasons.push(`стоимость ≈ $${cost.toLocaleString("ru-RU")}/год выше бюджета семьи`);
+    reasons.push(costText);
     return { label: "none", reasons };
   }
 
@@ -221,10 +250,15 @@ export function fundingFit(profile: Profile, program: Program, admission: FitLab
     } else {
       label = admission === "ambitious" ? "low" : "medium";
     }
+    if (c.total == null) reasons.push(`нет данных: ${missing.join(" и ")} — уточни, что покрывает грант`);
+  } else if (c.total == null) {
+    // Частичное без полной цифры: не знаем, закроет ли скидка разрыв.
+    label = "low";
+    reasons.push(costText);
   } else {
     // Частичное: проверяем, закроет ли оно разрыв.
-    const gap = cost - profile.budgetUsd;
-    if (gap > program.tuitionUsd * 0.6) {
+    const gap = c.total - budget;
+    if (gap > (c.tuition.usd ?? 0) * 0.6) {
       label = "low";
       reasons.push("даже со скидкой стоимость, скорее всего, выше бюджета");
     } else {

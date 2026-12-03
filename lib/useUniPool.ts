@@ -5,8 +5,10 @@ import { apiFetch } from "./auth";
 import { getLang } from "./i18n/lang";
 import type { Major, Program } from "./types";
 import { poolProgram, type UniProfile, type UniRef } from "./uniProfile";
+import { withOfficialFacts, type UniFacts } from "./uniFacts";
 
-type Item = { ref: UniRef; profile: UniProfile };
+/** Карточка общей базы и официальные факты каталога по этому вузу (если нашлись). */
+type Item = { ref: UniRef; profile: UniProfile; facts?: UniFacts | null };
 const mem = new Map<string, { at: number; items: Item[]; growing: boolean }>();
 const TTL = 5 * 60_000;
 const EMPTY: Item[] = [];
@@ -52,6 +54,7 @@ export function useUniPool(countries: string[], major: Major): { programs: Progr
   }, [key]);
 
   const items = state.key === key ? state.items : EMPTY;
-  const programs = useMemo(() => items.map((i) => poolProgram(i.ref, i.profile, major)), [items, major]);
+  // Официальные цифры (College Scorecard, плата из национальных баз) важнее черновика ИИ — как в «Добавить и оценить».
+  const programs = useMemo(() => items.map((i) => withOfficialFacts(poolProgram(i.ref, i.profile, major), i.facts)), [items, major]);
   return { programs, loading: countries.length > 0 && state.loading, growing: state.growing };
 }

@@ -1,5 +1,6 @@
 import "server-only";
-import { skillLabel } from "@/lib/languages";
+import { hasEnglishTrack, programLangsLabel, skillLabel } from "@/lib/languages";
+import { freshDeadline } from "@/lib/deadlines";
 import { z } from "zod";
 import { getContent } from "./contentStore";
 import { FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "@/lib/scoring/fit";
@@ -70,7 +71,7 @@ export async function buildContext(profile: Profile): Promise<string> {
       .slice(0, 8) // 8 лучших: бесплатные лимиты ИИ считают токены в минуту
       .map(
         (i) =>
-          `- ${i.program.university} — ${i.program.name} (${i.program.city}). Admission Fit: ${FIT_LABEL_NAMES[i.fit.admission.label]}; Funding Fit: ${FUNDING_LABEL_NAMES[i.fit.funding.label]}${i.fit.isBackup ? "; запасной вариант" : ""}. Причины: ${[...i.fit.admission.reasons, ...i.fit.funding.reasons].join("; ")}. Не оценено: ${i.fit.admission.unknown.join(", ") || "—"}. Сроки: ${i.program.deadlineNote}. Сайт: ${i.program.url ?? "нет ссылки"}`,
+          `- ${i.program.university} — ${i.program.name} (${i.program.city}). Admission Fit: ${FIT_LABEL_NAMES[i.fit.admission.label]}; Funding Fit: ${FUNDING_LABEL_NAMES[i.fit.funding.label]}${i.fit.isBackup ? "; запасной вариант" : ""}. Причины: ${[...i.fit.admission.reasons, ...i.fit.funding.reasons].join("; ")}. Не оценено: ${i.fit.admission.unknown.join(", ") || "—"}. Язык обучения: ${programLangsLabel(i.program)}${hasEnglishTrack(i.program) ? "" : " (IELTS не нужен)"}. Сроки: ${freshDeadline(i.program.deadlineNote) ?? "уточнить на сайте вуза"}. Сайт: ${i.program.url ?? "нет ссылки"}`,
       )
       .join("\n");
   return `ПРОФИЛЬ (ответы анкеты, JSON): ${JSON.stringify(profile)}

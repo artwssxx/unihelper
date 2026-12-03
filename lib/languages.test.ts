@@ -5,7 +5,8 @@ import { matchPrograms } from "./scoring/match";
 import { langSkillSchema, profileSchema } from "./profileSchema";
 import type { Profile, Program } from "./types";
 import {
-  languageAdvantage, localTrack, normalizeLang, programLangsFromText, programLangsLabel, skillLabel, skillLevel, type LangSkill,
+  hasEnglishTrack, langExamNeed, languageAdvantage, languageRequirements, localTrack, normalizeLang, programLangsFromText, programLangsLabel, skillLabel, skillLevel,
+  type LangSkill,
 } from "./languages";
 
 const base: Profile = {
@@ -109,5 +110,42 @@ describe("языки в Admission Fit", () => {
     const order = matchPrograms(profile, [a, b]).abroad.map((i) => i.program.id);
     expect(order).toEqual(["b-de", "a-it"]);
     expect(admissionFit(profile, b).reasons).toContain("знаешь язык страны (немецкий B2) — плюс для жизни и практики");
+  });
+});
+
+describe("страница программы без английского трека: язык обучения вместо IELTS", () => {
+  const germanOnly = prog({ languages: [{ lang: "de", minLevel: null }], requirements: { minIelts: 6.5, minGpa100: null, satRequired: false } });
+
+  it("английского трека нет — требование по IELTS не показываем, только язык, порог и сертификаты", () => {
+    expect(hasEnglishTrack(germanOnly)).toBe(false);
+    expect(hasEnglishTrack(getProgram("tum")!)).toBe(true);
+    expect(hasEnglishTrack(getProgram("mext")!)).toBe(false);
+    const [r] = languageRequirements(germanOnly, { ...base, ielts: 7 });
+    expect(r).toMatchObject({ lang: "de", level: "обычно B2–C1 — точный порог уточни у вуза", mine: null, school: false });
+    expect(r.certificates).toEqual(["Goethe-Zertifikat", "TestDaF", "DSH", "DSD"]);
+    expect(languageRequirements(germanOnly, { ...base, ielts: 7 }).some((x) => x.level.includes("IELTS"))).toBe(false);
+  });
+
+  it("уровень ученика, подготовительный год и смешанные программы", () => {
+    const profile = { ...base, ielts: 6.5, languages: [de("B1", { test: "testdaf", result: "TDN 4" })] };
+    expect(languageRequirements(getProgram("tum")!, profile).map((r) => [r.lang, r.level, r.mine])).toEqual([
+      ["en", "IELTS ≥ 6,5", "IELTS 6,5"],
+      ["de", "не ниже C1", "немецкий C1 (TestDaF TDN 4)"],
+    ]);
+    const [ja] = languageRequirements(getProgram("mext")!, base);
+    expect(ja).toMatchObject({ lang: "ja", prep: true, level: "есть подготовительный год: знать язык заранее не обязательно" });
+    expect(ja.certificates).toEqual(["JLPT"]);
+    const uz = languageRequirements({ isLocal: true, languages: [{ lang: "uz" }, { lang: "ru" }] }, base);
+    expect(uz.every((r) => r.school && r.certificates.length === 0)).toBe(true);
+  });
+
+  it("какой экзамен языка нужен для программы без английского", () => {
+    expect(langExamNeed(germanOnly, undefined)).toMatchObject({ lang: "de" });
+    // Самооценка без сертификата — экзамен всё ещё нужен; сертификат нужного уровня — нет.
+    expect(langExamNeed(germanOnly, [de("C1")])).toMatchObject({ lang: "de" });
+    expect(langExamNeed(germanOnly, [de("B1", { test: "dsh", result: "DSH-2" })])).toBeNull();
+    expect(langExamNeed(germanOnly, [de("B1", { test: "goethe", result: "B1" })])).toMatchObject({ lang: "de" });
+    expect(langExamNeed(getProgram("tum")!, undefined)).toBeNull();
+    expect(langExamNeed(getProgram("mext")!, undefined)).toBeNull();
   });
 });

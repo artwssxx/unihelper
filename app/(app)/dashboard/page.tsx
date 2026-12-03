@@ -21,6 +21,7 @@ import { scoreProfile } from "@/lib/scoring/strength";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
 import { useUniPool } from "@/lib/useUniPool";
+import { combinePrograms, effectiveMine } from "@/lib/programMerge";
 import { diffMatch } from "@/lib/matchDiff";
 import { whatChanged, type Change } from "@/lib/whatChanged";
 import { eventFormat, hasDate, upcoming as upcomingEvents } from "@/lib/content/events";
@@ -33,16 +34,18 @@ export default function Dashboard() {
   const data = useMemo(() => {
     if (!profile || !store) return null;
     const strength = scoreProfile(profile);
-    const saved = new Set((store.customUnis ?? []).map((p) => p.id));
-    const candidates = [...PROGRAMS, ...(store.customUnis ?? []).filter((p) => Number.isFinite(p.tuitionUsd)), ...pool.programs.filter((p) => !saved.has(p.id))];
+    // Один вуз — одна карточка (свой вуз и тот же вуз из общей базы склеиваются), как на странице «Программы».
+    const { custom, pooled, aliasOf } = combinePrograms(PROGRAMS, store.customUnis ?? [], pool.programs);
+    const candidates = [...PROGRAMS, ...custom, ...pooled];
     const match = matchPrograms(profile, candidates);
     const all = [...match.abroad, ...match.local];
-    const mine = (store.myPrograms ?? []).map((id) => all.find((i) => i.program.id === id)).filter(Boolean) as typeof all;
+    const myIds = [...effectiveMine(store.myPrograms ?? [], aliasOf)];
+    const mine = myIds.map((id) => all.find((i) => i.program.id === id)).filter(Boolean) as typeof all;
     // Нет своего списка — показываем по одной: реалистичная за рубежом, амбициозная, запасной вариант.
     const picks = mine.length
       ? mine.slice(0, 3)
       : [match.abroad.find((i) => i.fit.admission.label === "realistic"), match.abroad.find((i) => i.fit.admission.label === "ambitious"), all.find((i) => i.fit.isBackup)].filter(Boolean) as typeof all;
-    const roadmap = buildRoadmap(profile, store.myPrograms ?? [], new Date(), candidates);
+    const roadmap = buildRoadmap(profile, myIds, new Date(), candidates);
     const steps = roadmap
       .map((i) => ({ i, st: effectiveStatus(i, store.roadmap?.[i.id]) }))
       .filter((x) => x.st !== "done")

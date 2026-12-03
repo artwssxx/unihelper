@@ -3,6 +3,7 @@
 // официальных цифр в программу для оценки.
 
 import { baseDomain, hostOf, normName } from "./ingest/normalize";
+import { costMetaOf, isCurrency, usdPerYear } from "./costs";
 import type { Program } from "./types";
 
 export type UsControl = "public" | "private_nonprofit" | "private_forprofit";
@@ -80,22 +81,49 @@ export function lookupBases(webs: (string | null)[]): string[] {
   return [...out];
 }
 
+/** Плата за обучение из фактов источников (проверенных): «для иностранцев» важнее средней. Доллары в год, верх диапазона. */
+export function officialTuition(f: UniFacts | null | undefined): { usd: number; source: string } | null {
+  for (const field of ["tuition_intl", "tuition_avg", "contract_fee"] as const) {
+    const x = f?.keyFacts?.find((k) => k.field === field && !k.unverified);
+    if (!x || !isCurrency(x.unit)) continue;
+    const v = x.value as number | { min?: number | null; max?: number | null } | null;
+    const amount = typeof v === "number" ? v : v && typeof v === "object" ? v.max ?? v.min ?? null : null;
+    if (amount == null || !(amount > 0)) continue;
+    const text = typeof v === "number" ? `${Math.round(v).toLocaleString("ru-RU")} ${x.unit}` : `${[v!.min, v!.max].filter((n): n is number => n != null).map((n) => Math.round(n).toLocaleString("ru-RU")).join("–")} ${x.unit}`;
+    const what = field === "tuition_intl" ? "плата для иностранцев" : field === "contract_fee" ? "контракт" : "средняя плата по вузу";
+    return { usd: usdPerYear(amount, x.unit, "year"), source: `${what} по данным источника: ${text} в год` };
+  }
+  return null;
+}
+
 /**
- * Официальные цифры важнее черновика ИИ: доля принятых, середина SAT поступивших и обучение из College Scorecard.
- * Метку по-прежнему ставит код подбора — меняются только входные данные.
+ * Официальные цифры важнее черновика ИИ: доля принятых, середина SAT поступивших и обучение из College Scorecard,
+ * плата за обучение из фактов источников (Academy Info, USTAT, my.uzbmb.uz…). Метку по-прежнему ставит код подбора —
+ * меняются только входные данные. Цифры, которые ввёл сам ученик, не трогаем.
  */
 export function withOfficialFacts(p: Program, f: UniFacts | null | undefined): Program {
   const us = f?.us;
-  if (!us) return p;
-  const sat = us.sat25 != null && us.sat75 != null ? Math.round((us.sat25 + us.sat75) / 20) * 10 : null;
-  return {
-    ...p,
-    city: p.city || f?.city || "",
-    acceptanceRate: us.acceptance != null && us.acceptance > 0 && us.acceptance <= 1 ? us.acceptance : p.acceptanceRate,
-    typical: { ...p.typical, sat: sat ?? p.typical.sat },
+  const meta = costMetaOf(p);
+  const ai = meta.tuition === "unknown" ? null : p.tuitionUsd;
+  // Ученик ввёл сам — его цифра; остальное (ИИ, нет данных, общая цифра страны) уточняет источник по вузу.
+  const canReplace = meta.tuition !== "user";
+  let out = p;
+  if (us) {
+    const sat = us.sat25 != null && us.sat75 != null ? Math.round((us.sat25 + us.sat75) / 20) * 10 : null;
     // Обучение для других штатов — нижняя граница для иностранца: стоимость не занижаем.
-    tuitionUsd: us.tuition != null ? Math.max(p.tuitionUsd, us.tuition) : p.tuitionUsd,
-  };
+    const useUs = us.tuition != null && canReplace && (ai == null || us.tuition >= ai);
+    out = {
+      ...p,
+      city: p.city || f?.city || "",
+      acceptanceRate: us.acceptance != null && us.acceptance > 0 && us.acceptance <= 1 ? us.acceptance : p.acceptanceRate,
+      typical: { ...p.typical, sat: sat ?? p.typical.sat },
+      tuitionUsd: useUs ? us.tuition! : p.tuitionUsd,
+      ...(useUs ? { costMeta: { ...meta, tuition: "official" as const, tuitionSource: "College Scorecard (Минобразования США): ставка для студентов из других штатов, иностранцы платят не меньше" } } : {}),
+    };
+    if (useUs || us.tuition != null) return out;
+  }
+  const t = canReplace ? officialTuition(f) : null;
+  return t ? { ...out, tuitionUsd: t.usd, costMeta: { ...meta, tuition: "official", tuitionSource: t.source } } : out;
 }
 
 /** Есть ли что показать, кроме названия. */

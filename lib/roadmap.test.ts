@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getProgram } from "../data/programs";
 import { buildRoadmap, cycleStartYear, effectiveStatus } from "./roadmap";
 import type { Profile } from "./types";
 
@@ -46,6 +47,27 @@ describe("buildRoadmap", () => {
     const r = buildRoadmap({ ...p, targetCountries: ["KR"] }, [], now);
     expect(r.every((i) => i.due >= "2026-11-01")).toBe(true);
     expect(r.find((i) => i.id === "apply-KR")!.title).toContain("следующий набор");
+  });
+
+  it("в списке только программы на местном языке — экзамен этого языка вместо IELTS", () => {
+    const de = { ...getProgram("asu")!, id: "custom-de", country: "DE", languages: [{ lang: "de" as const }] };
+    const r = buildRoadmap({ ...p, targetCountries: ["DE"] }, ["custom-de"], now, [de]);
+    expect(r.some((i) => i.id.startsWith("ielts-") || i.id === "writing-mock")).toBe(false);
+    const exam = r.find((i) => i.id === "lang-exam-de")!;
+    expect(exam.title).toBe("Сдать экзамен по языку: немецкий (Goethe-Zertifikat, TestDaF, DSH) — обычно нужен B2–C1");
+    // Сертификат нужного уровня уже есть — шага нет.
+    const done = buildRoadmap({ ...p, targetCountries: ["DE"], languages: [{ lang: "de", level: "B2", cert: { test: "dsh", result: "DSH-2" } }] }, ["custom-de"], now, [de]);
+    expect(done.some((i) => i.id === "lang-exam-de")).toBe(false);
+  });
+
+  it("смешанный список и пустой список — IELTS остаётся; подготовительный год экзамена не требует", () => {
+    const de = { ...getProgram("asu")!, id: "custom-de", country: "DE", languages: [{ lang: "de" as const }] };
+    const mixed = buildRoadmap(p, ["custom-de", "asu"], now, [de, getProgram("asu")!]);
+    expect(mixed.some((i) => i.id === "ielts-exam")).toBe(true);
+    expect(mixed.some((i) => i.id === "lang-exam-de")).toBe(true);
+    expect(buildRoadmap(p, [], now).some((i) => i.id === "ielts-exam")).toBe(true);
+    const mext = buildRoadmap({ ...p, targetCountries: ["JP"] }, ["mext"], now);
+    expect(mext.some((i) => i.id === "ielts-exam" || i.id.startsWith("lang-exam-"))).toBe(false);
   });
 
   it("прошедший невыполненный шаг — просрочен", () => {

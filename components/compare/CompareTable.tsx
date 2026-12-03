@@ -2,27 +2,35 @@
 
 import FitPills from "@/components/FitPills";
 import { countryName } from "@/lib/countries";
-import { FUNDING_LABEL_NAMES, totalCost } from "@/lib/scoring/fit";
+import { programCost, usdText, type CostPart } from "@/lib/costs";
+import { CHECK_DEADLINES, freshDeadline } from "@/lib/deadlines";
+import { programLangsLabel } from "@/lib/languages";
+import { FUNDING_LABEL_NAMES } from "@/lib/scoring/fit";
 import type { FitResult, Program } from "@/lib/types";
 
 type Row = { program: Program; fit: FitResult };
 
-const money = (x: number) => (x > 0 ? `$${x.toLocaleString("ru-RU")}` : "бесплатно");
+// Обучение и проживание — отдельно, неизвестное — «нет данных» (lib/costs.ts).
+const money = (x: Pick<CostPart, "usd" | "low">) => (x.usd == null ? "нет данных" : x.usd > 0 ? usdText(x) : "бесплатно");
 const FUND_TYPE: Record<Program["funding"]["type"], string> = { none: "нет", partial: "частичное", full: "полное" };
 const BASIS: Record<Program["funding"]["basis"], string> = { need: "по нужде (need-based)", merit: "за достижения (merit)", government: "государственный грант", none: "" };
 
 const ROWS: [string, (i: Row) => React.ReactNode][] = [
   ["Страна", ({ program: p }) => `${countryName(p.country)}${p.city ? `, ${p.city}` : ""}`],
   ["Оценка правил", ({ fit }) => <FitPills fit={fit} />],
-  ["Обучение в год", ({ program: p }) => money(p.tuitionUsd)],
-  ["Проживание в год", ({ program: p }) => money(p.livingUsd)],
-  ["Всего в год без гранта", ({ program: p }) => <b>{money(totalCost(p))}</b>],
+  ["Обучение в год", ({ program: p }) => money(programCost(p).tuition)],
+  ["Проживание в год", ({ program: p }) => money(programCost(p).living)],
+  ["Всего в год без гранта", ({ program: p }) => {
+    const c = programCost(p);
+    return <b>{c.total == null ? "не посчитать" : money({ usd: c.total, low: c.lowTotal })}</b>;
+  }],
   ["Финансирование", ({ program: p }) => [FUND_TYPE[p.funding.type], BASIS[p.funding.basis]].filter(Boolean).join(", ")],
   ["Метка финансирования", ({ fit }) => FUNDING_LABEL_NAMES[fit.funding.label]],
-  ["Мин. IELTS", ({ program: p }) => (p.requirements.minIelts != null ? String(p.requirements.minIelts).replace(".", ",") : "—")],
+  // Язык и порог: английский — через IELTS, другие языки — уровень CEFR (без английского трека IELTS не нужен).
+  ["Язык обучения", ({ program: p }) => programLangsLabel(p)],
   ["SAT", ({ program: p }) => (p.requirements.satRequired ? "обязателен" : "не обязателен")],
   ["Доля принятых", ({ program: p }) => (p.acceptanceRate != null ? `${Math.round(p.acceptanceRate * 100)} из 100` : "нет данных")],
-  ["Сроки", ({ program: p }) => p.deadlineNote || "уточни на сайте"],
+  ["Сроки", ({ program: p }) => freshDeadline(p.deadlineNote) ?? CHECK_DEADLINES],
 ];
 
 /** Сравнение 2–3 программ из «Моего списка»: деньги, метки правил, требования и сроки рядом. */
@@ -52,7 +60,7 @@ export default function CompareTable({ items }: { items: Row[] }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-muted">Суммы — ориентир по каталогу; точные цифры и сроки сверяй на официальных сайтах программ.</p>
+      <p className="mt-2 text-xs text-muted">Суммы — ориентир: каталог, официальные данные страны или оценка ИИ (откуда цифра — в «Подробнее» программы). Точные цифры и сроки сверяй на официальных сайтах программ.</p>
     </div>
   );
 }

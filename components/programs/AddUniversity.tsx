@@ -8,6 +8,8 @@ import { t } from "@/lib/i18n/ru";
 import { MAJORS } from "@/lib/profileConst";
 import type { Major, Program } from "@/lib/types";
 import { programFromProfile } from "@/lib/uniProfile";
+import { costMetaOf, programCost } from "@/lib/costs";
+import { CHECK_DEADLINES } from "@/lib/deadlines";
 
 type Hit = { name: string; country: string; web: string | null; programId: string | null; programName?: string };
 
@@ -20,11 +22,18 @@ export function emptyCustom(name: string, country: string, web: string | null, m
     majors: [major], url: web, qsRank: null, acceptanceRate: null,
     typical: { gpa100: null, ielts: null, sat: null },
     requirements: { minIelts: null, minGpa100: null, satRequired: false },
-    tuitionUsd: NaN, livingUsd: country === "UZ" ? 2500 : 10000,
+    // Пустые суммы — «нет данных» (проживание по стране подставит lib/costs.ts, если есть официальная цифра).
+    tuitionUsd: NaN, livingUsd: 0, costMeta: { tuition: "unknown", living: "unknown" },
     funding: { type: "none", basis: "none", needBlindIntl: null, availableToUz: true, note: "" },
     weights: { essay: 0.3, recommendations: 0.2, interview: 0.2 }, isFullGrant: false,
-    deadlineNote: "сверить на официальном сайте", verifiedAt: null,
+    deadlineNote: CHECK_DEADLINES, verifiedAt: null,
   };
+}
+
+/** Перед сохранением: пустая плата за обучение — «нет данных», а не NaN. */
+function finalize(p: Program): Program {
+  const meta = costMetaOf(p);
+  return Number.isFinite(p.tuitionUsd) ? { ...p, costMeta: meta } : { ...p, tuitionUsd: 0, costMeta: { ...meta, tuition: "unknown", tuitionSource: null } };
 }
 
 /** Модалка «Добавить свой вуз»: поиск по справочнику → данные подтягиваются сами (общий кеш), форма — чтобы поправить. */
@@ -55,6 +64,20 @@ export default function AddUniversity(props: {
 
   const set = (patch: Partial<Program>) => setP((x) => (x ? { ...x, ...patch } : x));
   const num = (v: string) => (v === "" ? null : Number(v));
+  /** Ученик ввёл сумму сам — это его цифра («введено тобой»); стёр — «нет данных». */
+  const setCost = (part: "tuition" | "living", v: string) =>
+    setP((x) => {
+      if (!x) return x;
+      const meta = costMetaOf(x);
+      const n = v === "" ? NaN : Math.max(0, Number(v));
+      const origin = Number.isFinite(n) ? "user" : "unknown";
+      return part === "tuition"
+        ? { ...x, tuitionUsd: n, costMeta: { ...meta, tuition: origin, tuitionSource: null } }
+        : { ...x, livingUsd: Number.isFinite(n) ? n : 0, costMeta: { ...meta, living: origin } };
+    });
+  const meta = p ? costMetaOf(p) : null;
+  // Цифра для поля: неизвестное — пусто; проживание по стране (официальное) — подсказкой, поле остаётся пустым.
+  const countryLiving = p ? programCost(p).living : null;
 
   /** Подтянуть данные вуза из общей базы UniHelper (ИИ собирает один раз для всех). */
   async function autoFill(base: Program) {
@@ -65,14 +88,16 @@ export default function AddUniversity(props: {
     if ("error" in r) return setMsg("Данных об этом вузе пока нет — заполни главное по официальному сайту: стоимость и требования.");
     const filled = programFromProfile({ name: base.university, country: base.country, web: base.url }, r.profile, props.major);
     setConfidence(r.profile.confidence);
-    setP({ ...filled, id: base.id, name: base.name || filled.name });
+    // Неизвестная плата — пустое поле (можно вписать по сайту вуза или оставить «нет данных»).
+    setP({ ...filled, id: base.id, name: base.name || filled.name, tuitionUsd: filled.costMeta?.tuition === "unknown" ? NaN : filled.tuitionUsd });
   }
   const pick = (base: Program) => {
     setP(base);
     autoFill(base);
   };
 
-  const valid = p && p.university.trim() && Number.isFinite(p.tuitionUsd) && p.tuitionUsd >= 0;
+  // Плата за обучение не обязательна: лучше «нет данных», чем выдуманная сумма.
+  const valid = p && p.university.trim() && (!Number.isFinite(p.tuitionUsd) || p.tuitionUsd >= 0);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(10,14,28,.5)] p-3 sm:items-center" onClick={props.onClose}>
@@ -137,8 +162,12 @@ export default function AddUniversity(props: {
               </F>
               <F label="Код страны (ISO2)"><input className="input" maxLength={2} value={p.country} onChange={(e) => set({ country: e.target.value.toUpperCase(), isLocal: e.target.value.toUpperCase() === "UZ" })} /></F>
               <F label="Город"><input className="input" value={p.city} onChange={(e) => set({ city: e.target.value })} /></F>
-              <F label="Обучение, $ в год *"><input className="input" type="number" min={0} value={Number.isFinite(p.tuitionUsd) ? p.tuitionUsd : ""} placeholder="обязательно, примерно" onChange={(e) => set({ tuitionUsd: e.target.value === "" ? NaN : Number(e.target.value) })} /></F>
-              <F label="Проживание, $ в год"><input className="input" type="number" min={0} value={p.livingUsd} onChange={(e) => set({ livingUsd: Number(e.target.value) || 0 })} /></F>
+              <F label="Плата за обучение, $ в год">
+                <input className="input" type="number" min={0} value={Number.isFinite(p.tuitionUsd) && meta?.tuition !== "unknown" ? p.tuitionUsd : ""} placeholder="нет данных — впиши с сайта вуза" onChange={(e) => setCost("tuition", e.target.value)} />
+              </F>
+              <F label="Проживание в стране, $ в год">
+                <input className="input" type="number" min={0} value={meta?.living === "unknown" || (meta?.living !== "user" && countryLiving?.origin === "official") ? "" : p.livingUsd} placeholder={countryLiving?.origin === "official" && countryLiving.usd != null ? `по данным страны ≈ $${countryLiving.usd.toLocaleString("ru-RU")}` : "нет данных"} onChange={(e) => setCost("living", e.target.value)} />
+              </F>
               <F label="Мин. IELTS"><input className="input" type="number" step="0.5" value={p.requirements.minIelts ?? ""} placeholder="нет данных" onChange={(e) => set({ requirements: { ...p.requirements, minIelts: num(e.target.value) } })} /></F>
               <F label="Доля принятых, %"><input className="input" type="number" min={0} max={100} value={p.acceptanceRate == null ? "" : Math.round(p.acceptanceRate * 100)} placeholder="нет данных" onChange={(e) => set({ acceptanceRate: e.target.value === "" ? null : Number(e.target.value) / 100 })} /></F>
               <F label="Типичный IELTS поступивших"><input className="input" type="number" step="0.5" value={p.typical.ielts ?? ""} placeholder="нет данных" onChange={(e) => set({ typical: { ...p.typical, ielts: num(e.target.value) } })} /></F>
@@ -156,7 +185,7 @@ export default function AddUniversity(props: {
             <div className="flex flex-wrap gap-2">
               {!props.initial && <button className="btn-secondary" onClick={() => setP(null)}>Другой вуз</button>}
               <button className="btn-secondary" onClick={props.onClose}>Отмена</button>
-              <button className="btn-primary flex-1" disabled={!valid} onClick={() => valid && props.onSave(p)}>Сохранить и оценить</button>
+              <button className="btn-primary flex-1" disabled={!valid} onClick={() => valid && props.onSave(finalize(p))}>Сохранить и оценить</button>
             </div>
           </div>
         )}

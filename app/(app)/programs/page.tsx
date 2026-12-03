@@ -20,9 +20,13 @@ import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES, totalCost } from
 import { matchPrograms, type MatchItem } from "@/lib/scoring/match";
 import type { FitLabel, FitResult, Major, Profile, Program } from "@/lib/types";
 import { useContent } from "@/lib/useContent";
-import { uniKey } from "@/lib/uniName";
-import { LANG_NAME, programLangs, programLangsLabel, type StudyLang } from "@/lib/languages";
+import { uniCountryKey } from "@/lib/uniName";
+import { combinePrograms, effectiveMine, idsOf, reconcile } from "@/lib/programMerge";
+import { CHECK_DEADLINES, freshDeadline } from "@/lib/deadlines";
+import { hasEnglishTrack, LANG_NAME, programLangs, programLangsLabel, type StudyLang } from "@/lib/languages";
 import CompareTable from "@/components/compare/CompareTable";
+import { CostDetails, CostSummary } from "@/components/programs/CostRows";
+import LanguageBlock from "@/components/programs/LanguageBlock";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
@@ -70,16 +74,10 @@ export default function ProgramsPage() {
   const activeFilters = countries.length + (major ? 1 : 0) + (maxCost !== "" ? 1 : 0) + (funding !== "any" ? 1 : 0) + (studyLang !== "any" ? 1 : 0);
 
   // Свои вузы ученика; вузы из общей базы, которые он добавил в список, хранятся рядом (pooled) и в лимит не входят.
-  const custom = useMemo(() => (store?.customUnis ?? []).filter((p) => Number.isFinite(p.tuitionUsd) && !p.pooled), [store?.customUnis]);
+  // Один вуз — одна карточка: «Universität Vienna» (свой) и «University of Vienna» (общая база) склеиваются,
+  // свой вуз остаётся и берёт у дубля недостающие данные (lib/programMerge.ts).
   const pool = useUniPool(profile?.targetCountries ?? [], profile?.major ?? "cs");
-  const pooled = useMemo(() => {
-    const saved = (store?.customUnis ?? []).filter((p) => p.pooled);
-    const fresh = new Map(pool.programs.map((p) => [p.id, p]));
-    // Вуз, который ученик добавил сам или который уже есть в каталоге, не дублируем («Akfa» = «Akfa University»).
-    const own = new Set([...custom, ...programs].map((p) => uniKey(p.university)));
-    // Свежая карточка из базы важнее сохранённой копии.
-    return [...new Map([...saved, ...fresh.values()].map((p) => [p.id, fresh.get(p.id) ?? p])).values()].filter((p) => !own.has(uniKey(p.university)));
-  }, [store?.customUnis, pool.programs, custom, programs]);
+  const { custom, pooled, aliasOf } = useMemo(() => combinePrograms(programs, store?.customUnis ?? [], pool.programs), [programs, store?.customUnis, pool.programs]);
   // Фильтр направления: по умолчанию — все направления ученика, иначе одно выбранное.
   const effProfile = useMemo<Profile | null>(() => (profile ? (major ? { ...profile, major, majors: [major] } : profile) : null), [profile, major]);
   const all = useMemo(() => {
@@ -117,21 +115,24 @@ export default function ProgramsPage() {
   if (profile === undefined) return null;
   if (profile === null || !effProfile) return <NeedProfile text="Подбор вузов считается по твоему профилю." />;
 
-  const mine = store?.myPrograms ?? [];
+  // «Мой список» с учётом склеенных дублей: вуз, добавленный из общей базы, остаётся в списке и под карточкой своего вуза.
+  const mine = effectiveMine(store?.myPrograms ?? [], aliasOf);
   // Свои вузы и «Мой список» видны всегда: даже если вуз не по направлениям или странам ученика, оценка считается.
   const have = new Set(all.map((i) => i.program.id));
   const outside: Row[] = [...programs, ...custom, ...pooled]
-    .filter((p, i, arr) => !have.has(p.id) && (p.isCustom || mine.includes(p.id)) && arr.findIndex((x) => x.id === p.id) === i)
+    .filter((p, i, arr) => !have.has(p.id) && (p.isCustom || mine.has(p.id)) && arr.findIndex((x) => x.id === p.id) === i)
     .map((p) => ({ program: p, fit: evaluateProgram(effProfile, p), outside: true }));
   const rows: Row[] = tab === "match" ? all : [...all, ...outside];
-  const tabRows = rows.filter((i) => (tab === "mine" ? mine.includes(i.program.id) : tab === "custom" ? i.program.isCustom : true));
+  const tabRows = rows.filter((i) => (tab === "mine" ? mine.has(i.program.id) : tab === "custom" ? i.program.isCustom : true));
   const presentCountries = [...new Set(tabRows.map((i) => i.program.country))].sort((a, b) => countryName(a).localeCompare(countryName(b), "ru"));
   // Оценку можно открыть для любой программы: не из подбора (другие страны или направления) — считаем на месте.
+  // Ссылка на скрытый дубль (?open=pool-…) открывает карточку, которая его заменила.
+  const openId = detailId ? aliasOf.get(detailId) ?? detailId : null;
   const detail: Row | null = (() => {
-    if (!detailId) return null;
-    const hit = [...all, ...outside].find((i) => i.program.id === detailId);
+    if (!openId) return null;
+    const hit = [...all, ...outside].find((i) => i.program.id === openId);
     if (hit) return hit;
-    const p = [...programs, ...custom, ...pooled].find((x) => x.id === detailId);
+    const p = [...programs, ...custom, ...pooled].find((x) => x.id === openId);
     return p ? { program: p, fit: evaluateProgram(effProfile, p), outside: true } : null;
   })();
   const closeDetail = () => {
@@ -148,7 +149,8 @@ export default function ProgramsPage() {
     if (where === "abroad" && p.isLocal) return false;
     if (where === "local" && !p.isLocal) return false;
     if (major && p.majors !== "any" && !p.majors.includes(major)) return false;
-    if (maxCost !== "" && totalCost(p) > maxCost) return false;
+    // Стоимость неизвестна — под лимит не подходит: не можем обещать, что уложится.
+    if (maxCost !== "" && (totalCost(p) ?? Infinity) > maxCost) return false;
     if (funding === "full" && p.funding.type !== "full") return false;
     if (funding === "some" && p.funding.type === "none") return false;
     if (studyLang !== "any" && !programLangs(p).some((t) => t.lang === studyLang)) return false;
@@ -166,14 +168,15 @@ export default function ProgramsPage() {
   };
   const tabCount = (k: Tab) =>
     k === "match" ? all.filter((i) => i.fit.admission.label !== "not_eligible").length
-      : k === "mine" ? [...all, ...outside].filter((i) => mine.includes(i.program.id)).length
+      : k === "mine" ? [...all, ...outside].filter((i) => mine.has(i.program.id)).length
         : [...all, ...outside].filter((i) => i.program.isCustom).length;
 
   const filtered = base
     .filter((i) => byLabel(label, i) && (!backupOnly || i.fit.isBackup))
     .sort((a, b) =>
       sort === "cost"
-        ? totalCost(a.program) - totalCost(b.program)
+        ? // Неизвестная стоимость — в конце списка.
+          (totalCost(a.program) ?? Infinity) - (totalCost(b.program) ?? Infinity) || 0
         : sort === "funding"
           ? FUND_ORDER[a.fit.funding.label] - FUND_ORDER[b.fit.funding.label] || ADM_ORDER[a.fit.admission.label] - ADM_ORDER[b.fit.admission.label]
           : // Запасные варианты — страховка: в общем порядке они после программ в целевых странах.
@@ -181,27 +184,35 @@ export default function ProgramsPage() {
     );
 
   const hasBackup = all.some((i) => i.fit.isBackup);
-  const toggleMine = (id: string) => {
-    if (!mine.includes(id) && mine.length >= limits.myPrograms) {
+  /** Добавить в «Мой список» или убрать. false — упёрлись в лимит Free. */
+  const toggleMine = (id: string): boolean => {
+    const on = mine.has(id);
+    if (!on && mine.size >= limits.myPrograms) {
       setNote(`В Free можно держать в списке до ${limits.myPrograms} программ. В Pro — без лимита.`);
-      return;
+      return false;
     }
     setNote(null);
+    // Убрать — вместе со скрытыми дублями этого вуза и их сохранёнными копиями.
+    const group = idsOf(id, aliasOf);
     // Вуз из общей базы сохраняем копией: он нужен дорожной карте, главной и родителю, даже если база обновится.
     const fromPool = pooled.find((p) => p.id === id);
     update((s) => {
-      const on = (s.myPrograms ?? []).includes(id);
-      const rest = (s.customUnis ?? []).filter((x) => x.id !== id);
-      return {
-        myPrograms: on ? (s.myPrograms ?? []).filter((x) => x !== id) : [...(s.myPrograms ?? []), id],
-        ...(fromPool ? { customUnis: on ? rest : [...rest, fromPool] } : {}),
-      };
+      const list = s.myPrograms ?? [];
+      const rest = (s.customUnis ?? []).filter((x) => !(x.pooled && group.includes(x.id)));
+      return on
+        ? { myPrograms: list.filter((x) => !group.includes(x)), customUnis: rest }
+        : { myPrograms: [...list, id], ...(fromPool ? { customUnis: [...rest, fromPool] } : {}) };
     });
+    return true;
   };
   const saveCustom = (raw: Program) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { fresh: _f, ...p } = raw as Program & { fresh?: boolean };
-    const exists = (store?.customUnis ?? []).some((x) => x.id === p.id);
+    const { fresh: _f, ...p0 } = raw as Program & { fresh?: boolean };
+    const stored = store?.customUnis ?? [];
+    // Тот же вуз уже есть среди своих (под другим названием) — обновляем его, а не добавляем вторую копию.
+    const dup = stored.some((x) => x.id === p0.id) ? undefined : custom.find((x) => uniCountryKey(x) === uniCountryKey(p0));
+    const p = dup ? { ...p0, id: dup.id } : p0;
+    const exists = stored.some((x) => x.id === p.id);
     if (!exists && custom.length >= limits.customUniversities) {
       setNote(`В Free можно добавить до ${limits.customUniversities} своих вузов, в Pro — до 50.`);
       setAdding(null);
@@ -210,7 +221,32 @@ export default function ProgramsPage() {
     update((s) => ({ customUnis: [...(s.customUnis ?? []).filter((x) => x.id !== p.id), p] }));
     setAdding(null);
     setTab("custom");
-    setNote(exists ? "Вуз обновлён, оценка пересчитана." : "Вуз добавлен и оценён по твоему профилю.");
+    setNote(dup ? "Этот вуз уже был в твоих вузах — обновили его данные, второй копии нет." : exists ? "Вуз обновлён, оценка пересчитана." : "Вуз добавлен и оценён по твоему профилю.");
+  };
+  /** «Добавить и оценить» из «Все вузы мира»: если вуз уже есть в каталоге, своих или общей базе — без второй копии. */
+  const addFromWorld = (p: Program) => {
+    const k = uniCountryKey(p);
+    const cat = programs.find((x) => uniCountryKey(x) === k);
+    if (cat) {
+      setDetailId(cat.id);
+      setNote("Этот вуз уже есть в каталоге UniHelper — открыли его оценку.");
+      return;
+    }
+    const own = custom.find((x) => uniCountryKey(x) === k);
+    if (own) {
+      update((s) => ({ customUnis: (s.customUnis ?? []).map((x) => (x.id === own.id ? reconcile(x, p) : x)) }));
+      setTab("custom");
+      setNote("Этот вуз уже есть в твоих вузах — дополнили его данные, второй копии нет.");
+      return;
+    }
+    const inPool = pooled.find((x) => uniCountryKey(x) === k);
+    if (inPool) {
+      if (!mine.has(inPool.id) && !toggleMine(inPool.id)) return;
+      setTab("mine");
+      setNote("Этот вуз уже есть в подборе из общей базы — он в «Моём списке», второй копии нет.");
+      return;
+    }
+    saveCustom(p);
   };
   const removeCustom = (id: string) => {
     update((s) => ({ customUnis: (s.customUnis ?? []).filter((x) => x.id !== id), myPrograms: (s.myPrograms ?? []).filter((x) => x !== id) }));
@@ -279,7 +315,7 @@ export default function ProgramsPage() {
           myCountries={profile.targetCountries}
           profile={effProfile}
           major={major ?? profile.major}
-          onAdd={(p) => saveCustom(p)}
+          onAdd={addFromWorld}
           onManual={(h) => setAdding({ ...emptyCustom(h.name, h.country, h.web, major ?? profile.major), fresh: true } as Program)}
           onOpen={(id) => setDetailId(id)}
         />
@@ -350,7 +386,7 @@ export default function ProgramsPage() {
                 <option value="">Все мои направления</option>
                 {MAJORS.map((m) => <option key={m} value={m}>{t.majors[m]}</option>)}
               </select>
-              <input className="input" type="number" min={0} step={1000} placeholder="Макс. стоимость, $/год" aria-label="Максимальная стоимость в год" value={maxCost} onChange={(e) => setMaxCost(e.target.value === "" ? "" : Number(e.target.value))} />
+              <input className="input" type="number" min={0} step={1000} placeholder="Макс. обучение + проживание, $/год" aria-label="Максимальная стоимость в год: обучение и проживание" value={maxCost} onChange={(e) => setMaxCost(e.target.value === "" ? "" : Number(e.target.value))} />
               <select className="input" aria-label="Финансирование" value={funding} onChange={(e) => setFunding(e.target.value as typeof funding)}>
                 <option value="any">Любое финансирование</option>
                 <option value="some">Есть финансирование</option>
@@ -416,7 +452,7 @@ export default function ProgramsPage() {
 
       <div className="grid gap-4 xl:grid-cols-2">
         {filtered.map((item) => (
-          <ProgramCard key={item.program.id} item={item} outside={item.outside} inList={mine.includes(item.program.id)} onToggle={() => toggleMine(item.program.id)} onOpen={() => setDetailId(item.program.id)} />
+          <ProgramCard key={item.program.id} item={item} outside={item.outside} inList={mine.has(item.program.id)} onToggle={() => toggleMine(item.program.id)} onOpen={() => setDetailId(item.program.id)} />
         ))}
       </div>
       </>
@@ -425,8 +461,9 @@ export default function ProgramsPage() {
       {detail && (
         <Detail
           item={detail}
+          profile={effProfile}
           canSeeReasons={limits.fitReasons || Boolean(coins.state?.unlocks.fitReasons.includes(detail.program.id))}
-          inList={mine.includes(detail.program.id)}
+          inList={mine.has(detail.program.id)}
           onToggle={() => toggleMine(detail.program.id)}
           onClose={closeDetail}
           onLead={() => setLeadFor(detail)}
@@ -459,8 +496,11 @@ export default function ProgramsPage() {
 function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchItem; inList: boolean; onToggle: () => void; onOpen: () => void; outside?: boolean }) {
   const { program: p, fit } = item;
   const grant = p.isFullGrant || p.funding.type === "full" ? "Полный грант" : p.funding.type === "partial" ? "Частичное финансирование" : "Без гранта";
-  // Сроки — только если в них есть дата; «сверить на сайте» без даты в списке не повторяем (есть в «Подробнее»).
-  const deadline = p.deadlineNote && /\d/.test(p.deadlineNote) ? p.deadlineNote : null;
+  // Сроки — только действующие и с датой; прошедшие наборы («Winter 2025») не показываем как текущие.
+  const fresh = freshDeadline(p.deadlineNote);
+  const deadline = fresh && /\d/.test(fresh) ? fresh : null;
+  // Язык обучения — в карточке, если можно учиться не только на английском (иначе он подразумевается).
+  const langLine = hasEnglishTrack(p) && programLangs(p).length === 1 ? null : programLangsLabel(p);
   // «Мало данных» — только при низкой надёжности: средняя у большинства программ и не должна повторяться на каждой карточке.
   const unsure = fit.admission.confidence === "low";
   return (
@@ -481,9 +521,14 @@ function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchI
       </div>
       <FitPills fit={fit}>{unsure && <span className="pill bg-line-3 text-muted" title="Подробности — в «Подробнее»">мало данных</span>}</FitPills>
       <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
-        <div><dt className="inline text-muted">Стоимость: </dt><dd className="inline font-semibold">{`≈ $${totalCost(p).toLocaleString("ru-RU")}/год без гранта`}</dd></div>
+        <CostSummary program={p} />
         <div><dt className="inline text-muted">Грант: </dt><dd className="inline font-semibold">{grant}</dd></div>
-        {deadline && <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline" translate="no">{deadline.length > 90 ? `${deadline.slice(0, 88)}…` : deadline}</dd></div>}
+        {langLine && <div className="sm:col-span-2"><dt className="inline text-muted">Язык обучения: </dt><dd className="inline">{langLine}</dd></div>}
+        {deadline ? (
+          <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline" translate="no">{deadline.length > 90 ? `${deadline.slice(0, 88)}…` : deadline}</dd></div>
+        ) : (p.isCustom || p.pooled) && (
+          <div className="sm:col-span-2"><dt className="inline text-muted">Сроки: </dt><dd className="inline">{CHECK_DEADLINES}</dd></div>
+        )}
       </dl>
       {outside && <p className="rounded-xl bg-line-3 px-3 py-2 text-xs text-body">Не по твоим странам или направлениям из профиля — в подборе не показывается, но оценка посчитана.</p>}
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
@@ -495,10 +540,15 @@ function ProgramCard({ item, inList, onToggle, onOpen, outside }: { item: MatchI
 }
 
 function Detail(props: {
-  item: Row; canSeeReasons: boolean; inList: boolean;
+  item: Row; profile: Profile; canSeeReasons: boolean; inList: boolean;
   onToggle: () => void; onClose: () => void; onLead: () => void; onEdit: () => void; onRemove: () => void;
 }) {
   const { program: p, fit } = props.item;
+  // Без английского трека IELTS и SAT не показываем как требования: экзамены программы — экзамены языка обучения.
+  const english = hasEnglishTrack(p);
+  const localLang = programLangs(p).find((t) => t.lang !== "en");
+  const typical = [p.typical.gpa100 ? `GPA ${p.typical.gpa100}` : null, english && p.typical.ielts ? `IELTS ${p.typical.ielts}` : null, p.typical.sat ? `SAT ${p.typical.sat}` : null].filter(Boolean).join(" · ");
+  const deadline = freshDeadline(p.deadlineNote);
   const [sent, setSent] = useState<string | null>(null);
   async function suggest() {
     const r = await apiFetch("/api/universities/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ program: p }) }).catch(() => null);
@@ -548,7 +598,7 @@ function Detail(props: {
             refId={p.id}
             preview={
               <ul className="list-disc space-y-1.5 pl-5 text-[15px]">
-                <li>IELTS на уровне типичного профиля поступивших, но ниже желательного для гранта</li>
+                <li>{english || !localLang ? "IELTS на уровне типичного профиля поступивших, но ниже желательного для гранта" : `Уровень языка (${LANG_NAME[localLang.lang]}) нужно подтвердить сертификатом`}</li>
                 <li>GPA выше минимального порога программы</li>
                 <li>Финансирование: грант покрывает обучение, проживание — частично</li>
                 <li>Сильнее всего заявку поднимут эссе и рекомендации</li>
@@ -558,18 +608,22 @@ function Detail(props: {
         )}
         {fit.admission.unknown.length > 0 && <p className="mt-2 text-sm text-muted">{`Не хватает данных: ${fit.admission.unknown.join(", ")}.`}</p>}
 
-        <h3 className="mt-6 font-extrabold">Требования и стоимость</h3>
+        <h3 className="mt-6 font-extrabold">Язык обучения</h3>
+        <div className="mt-2"><LanguageBlock program={p} profile={props.profile} /></div>
+        {!english && <p className="mt-2 text-xs text-muted">Обучения на английском здесь нет — IELTS для этой программы не нужен. Вступительные экзамены и требования страны — в блоке «Поступление» ниже, если они есть в официальных источниках.</p>}
+
+        <h3 className="mt-6 font-extrabold">Требования</h3>
         <div className="mt-2">
-          {row("Язык обучения", programLangsLabel(p))}
-          {row("Минимальный IELTS", p.requirements.minIelts ?? nd)}
-          {row("SAT", p.requirements.satRequired ? "обязателен" : "не обязателен / нет данных")}
-          {row("Типичный профиль поступивших", [p.typical.gpa100 ? `GPA ${p.typical.gpa100}` : null, p.typical.ielts ? `IELTS ${p.typical.ielts}` : null, p.typical.sat ? `SAT ${p.typical.sat}` : null].filter(Boolean).join(" · ") || nd)}
+          {(english || p.requirements.satRequired) && row("SAT", p.requirements.satRequired ? "обязателен" : "не обязателен / нет данных")}
+          {row("Типичный профиль поступивших", typical || nd)}
           {row("Доля принятых", p.acceptanceRate != null ? `≈ ${Math.round(p.acceptanceRate * 100)}%` : nd)}
-          {row("Обучение", `$${p.tuitionUsd.toLocaleString("ru-RU")}/год`)}
-          {row("Проживание", `≈ $${p.livingUsd.toLocaleString("ru-RU")}/год`)}
-          {row("Сроки", p.deadlineNote || nd)}
+          {row("Сроки", deadline ? <span translate={p.isCustom || p.pooled ? "no" : undefined}>{deadline}</span> : CHECK_DEADLINES)}
           {row("Данные", p.verifiedAt ? `проверены ${p.verifiedAt.slice(0, 10)}` : p.pooled ? "собрано ИИ, не проверено экспертом — сверить" : p.isCustom ? (p.aiDraft ? "черновик ИИ — сверить" : "введены тобой") : "ориентировочно — сверить")}
         </div>
+
+        <h3 className="mt-6 font-extrabold">Стоимость в год</h3>
+        <div className="mt-2"><CostDetails program={p} /></div>
+        <p className="mt-2 text-xs text-muted">Обучение и проживание — разные статьи: грант может покрывать только одну из них. Официальные суммы в местной валюте пересчитаны в доллары по примерному курсу.</p>
 
         <div className="mt-6 flex flex-wrap gap-2">
           <button className={props.inList ? "btn-secondary" : "btn-primary"} onClick={props.onToggle}>{props.inList ? "Убрать из списка" : "В мой список"}</button>

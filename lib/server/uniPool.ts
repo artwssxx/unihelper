@@ -8,7 +8,9 @@ import { getContent } from "./contentStore";
 import { llm } from "./llm";
 import { supabaseAdmin } from "./supabase";
 import { findInDirectory } from "./uniDirectory";
-import { uniKey } from "@/lib/uniName";
+import { uniCountryKey, uniKey } from "@/lib/uniName";
+import type { UniFacts } from "@/lib/uniFacts";
+import { uniFacts } from "./uniFacts";
 import { getUniProfile } from "./uniProfile";
 
 // Подбор из общей базы: все собранные карточки вузов (uni_profiles) по странам ученика.
@@ -18,26 +20,33 @@ import { getUniProfile } from "./uniProfile";
 export const POOL_TARGET = 12; // сколько карточек на страну хотим иметь
 const GROW_PER_CALL = 2;
 
-export type PoolItem = { ref: UniRef; profile: UniProfile; updatedAt: string };
+export type PoolItem = { ref: UniRef; profile: UniProfile; updatedAt: string; facts?: UniFacts | null };
+
+/** Сколько в карточке полезных данных: при дублях одного вуза под разными названиями берём более полную. */
+const richness = (p: UniProfile) =>
+  [p.tuitionUsd, p.livingUsd, p.acceptanceRate, p.qsRank, p.typical.gpa100, p.requirements.minIelts].filter((x) => x != null).length + (p.deadlines.length ? 1 : 0);
 
 export async function poolFor(countries: string[], lang: Lang): Promise<{ items: PoolItem[]; counts: Record<string, number> }> {
   const db = supabaseAdmin();
   if (!db || !countries.length) return { items: [], counts: {} };
   const langs = lang === "ru" ? ["ru"] : [lang, "ru"];
   const { data } = await db.from("uni_profiles").select("name, country, lang, data, updated_at").in("country", countries).in("lang", langs).limit(600);
-  const catalog = new Set(((await getContent("programs")) as Program[]).map((p) => uniKey(p.university)));
-  // Свой язык важнее русского; один вуз — один раз; вузы из проверенного каталога не дублируем.
+  const catalog = new Set(((await getContent("programs")) as Program[]).map(uniCountryKey));
+  // Свой язык важнее русского, затем более полная карточка; один вуз — один раз («Universität Vienna» = «University of Vienna»);
+  // вузы из проверенного каталога не дублируем.
   const best = new Map<string, PoolItem & { lang: string }>();
   for (const r of data ?? []) {
-    const k = `${r.country}:${uniKey(r.name)}`;
-    if (catalog.has(uniKey(r.name))) continue;
+    const k = uniCountryKey({ university: r.name, country: r.country });
+    if (catalog.has(k)) continue;
     const cur = best.get(k);
-    if (!cur || (cur.lang !== lang && r.lang === lang)) {
-      const prof = r.data as UniProfile;
-      best.set(k, { ref: { name: r.name, country: r.country, web: prof.website ?? null }, profile: prof, updatedAt: r.updated_at, lang: r.lang });
-    }
+    const prof = r.data as UniProfile;
+    const better = !cur || (cur.lang !== lang && r.lang === lang) || (cur.lang === r.lang && richness(prof) > richness(cur.profile));
+    if (better) best.set(k, { ref: { name: r.name, country: r.country, web: prof.website ?? null }, profile: prof, updatedAt: r.updated_at, lang: r.lang });
   }
-  const items = [...best.values()].map(({ lang: _l, ...x }) => x); // eslint-disable-line @typescript-eslint/no-unused-vars
+  const items: PoolItem[] = [...best.values()].map(({ lang: _l, ...x }) => x); // eslint-disable-line @typescript-eslint/no-unused-vars
+  // Официальные данные каталога (College Scorecard, плата из национальных баз) — к каждой карточке: на клиенте они важнее ИИ.
+  const facts = await uniFacts(items.map((i) => i.ref), lang).catch(() => items.map(() => null));
+  items.forEach((i, n) => (i.facts = facts[n] ?? null));
   const counts: Record<string, number> = {};
   for (const i of items) counts[i.ref.country] = (counts[i.ref.country] ?? 0) + 1;
   return { items, counts };
@@ -82,6 +91,7 @@ export async function growPool(countries: string[], counts: Record<string, numbe
         const { data } = await db.from("uni_profiles").select("name").eq("country", c).eq("lang", lang);
         for (const r of data ?? []) have.add(uniKey(r.name));
       }
+      // Тот же ключ, что и при показе: «University of Vienna» не собираем, если уже есть «Universität Wien».
       const catalog = new Set(((await getContent("programs")) as Program[]).filter((p) => p.country === c).map((p) => uniKey(p.university)));
       const todo = (await topNames(c))
         .map((n) => findInDirectory(n, c) ?? { name: n, country: c, web: null })
