@@ -155,17 +155,21 @@ export function splitIso(iso: string): { date: string; time: string } | null {
   return { date: t.slice(0, 10), time: t.slice(11, 16) };
 }
 
-const LOCALE: Record<string, string> = { ru: "ru-RU", uz: "uz-Latn-UZ", en: "en-GB" };
 const TBA: Record<string, string> = { ru: "Дата уточняется", uz: "Sana aniqlanmoqda", en: "Date to be announced" };
+// Названия месяцев — своими таблицами: в браузерах бывает без узбекских данных Intl («M12» вместо «dekabr»).
+const MONTH: Record<string, string[]> = {
+  ru: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+  uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
 
-/** «12 декабря» с годом, если он не текущий; дни — подменой числа (так месяц склоняется правильно). */
+/** «12 декабря», «12-dekabr», «12 December»; с годом — «5 января 2027», «5-yanvar, 2027». dayText — вместо числа («12–13»). */
 function dayLabel(date: string, lang: string, withYear: boolean, dayText?: string) {
-  const fmt = new Intl.DateTimeFormat(LOCALE[lang] ?? "ru-RU", { day: "numeric", month: "long", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
-  return fmt
-    .formatToParts(new Date(`${date}T00:00:00Z`))
-    .map((p) => (p.type === "day" && dayText ? dayText : p.value))
-    .join("")
-    .replace(/\s*г\.$/, "");
+  const [y, m, d] = date.split("-").map(Number);
+  const l = MONTH[lang] ? lang : "ru";
+  const day = dayText ?? String(d);
+  const base = l === "uz" ? `${day}-${MONTH.uz[m - 1]}` : `${day} ${MONTH[l][m - 1]}`;
+  return withYear ? (l === "uz" ? `${base}, ${y}` : `${base} ${y}`) : base;
 }
 
 /**

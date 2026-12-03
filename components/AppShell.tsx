@@ -83,7 +83,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     if (!current) return;
     const want = `${current.label} · UniHelper`;
     const fix = () => {
-      if (document.title !== want) document.title = want;
+      // На uz/en заголовок переводит словарь — перевод нашего заголовка тоже «наш», иначе бесконечная перебранка.
+      const tr = (window as unknown as { __uhTr?: (s: string) => string }).__uhTr;
+      if (document.title !== want && document.title !== tr?.(want)) document.title = want;
     };
     fix();
     const mo = new MutationObserver(fix);

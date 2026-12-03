@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { translateDom } from "@/lib/i18n/dom";
 import { useLang } from "@/lib/i18n/lang";
-import type { Dict, Lang } from "@/lib/i18n/translate";
+import { translateText, type Dict, type Lang } from "@/lib/i18n/translate";
 
 // Перевод всего сайта на узбекский/английский. Словарь грузится отдельным чанком только для uz/en.
 // До первого прохода страница скрыта (html[data-lang] без data-tr, см. globals.css) — без вспышки русского.
@@ -29,6 +29,8 @@ export default function I18n() {
     load[lang]()
       .then((dict) => {
         if (cancelled) return;
+        // Перевод строки для кода, который сам ставит текст (заголовок вкладки), — чтобы не спорить с переводом.
+        (window as unknown as { __uhTr?: (s: string) => string }).__uhTr = (s) => translateText(dict, s) ?? s;
         const t = translateDom(dict);
         stop = t.stop;
         (window as unknown as { __i18nMissing?: Set<string> }).__i18nMissing = t.missing;
@@ -39,6 +41,7 @@ export default function I18n() {
       });
     return () => {
       cancelled = true;
+      delete (window as unknown as { __uhTr?: unknown }).__uhTr;
       stop?.();
     };
   }, [lang]);

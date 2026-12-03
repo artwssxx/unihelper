@@ -28,6 +28,20 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
   const texts = new WeakMap<Text, Rec>();
   const attrs = new WeakMap<Element, Map<string, Rec>>();
   const missing = new Set<string>();
+  // Защита от перебранки: если код страницы снова и снова возвращает русский текст (а мы его переводим),
+  // после 60 переводов одной строки за секунду оставляем её как есть — страница не должна зависнуть.
+  const burn = new Map<string, number>();
+  let burnAt = 0;
+  const tooHot = (orig: string) => {
+    const now = Date.now();
+    if (now - burnAt > 1000) {
+      burn.clear();
+      burnAt = now;
+    }
+    const n = (burn.get(orig) ?? 0) + 1;
+    burn.set(orig, n);
+    return n > 60;
+  };
 
   /** Исходный (русский) текст узла: если там наш перевод — берём сохранённый оригинал. */
   const origOf = (n: Text) => {
@@ -35,6 +49,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
     return r && n.data === r.shown ? r.orig : n.data;
   };
   const write = (n: Text, orig: string, shown: string) => {
+    if (n.data !== shown && orig !== shown && tooHot(orig)) return;
     texts.set(n, { orig, shown });
     if (n.data !== shown) n.data = shown;
   };
@@ -111,6 +126,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
       const orig = r && cur === r.shown ? r.orig : cur;
       const tr = translateText(dict, orig);
       if (tr == null) continue;
+      if (cur !== tr && tooHot(orig)) continue;
       if (!m) attrs.set(el, (m = new Map()));
       m.set(a, { orig, shown: tr });
       if (cur !== tr) el.setAttribute(a, tr);

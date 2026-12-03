@@ -57,6 +57,8 @@ describe("подпись и начало", () => {
     expect(fmtWhen({ date: "2027-01-05" }, "ru", NOW)).toBe("5 января 2027");
     expect(fmtWhen({ date: "2026-12-12", endDate: "2026-12-13" }, "en", NOW)).toBe("12–13 December");
     expect(fmtWhen({ date: "" }, "uz", NOW)).toBe("Sana aniqlanmoqda");
+    expect(fmtWhen({ date: "2026-12-12", endDate: "2026-12-13" }, "uz", NOW)).toBe("12–13-dekabr");
+    expect(fmtWhen({ date: "2027-01-05", time: "18:00" }, "uz", NOW)).toBe("5-yanvar, 2027, 18:00");
   });
   it("начало: время по Ташкенту, без времени — полночь, без даты — пусто", () => {
     expect(startsAtOf({ date: "2026-12-12", time: "18:00" })).toBe("2026-12-12T13:00:00.000Z");
