@@ -1,5 +1,6 @@
 // Команда бота (админы и модераторы): пошаговое добавление ивента и тексты меню. Чистые функции — без сети и базы.
 
+import type { ApplicationCfg } from "@/lib/eventForms";
 import { EVENT_TAG_LABEL, tagName, typeName, type EventItem } from "@/lib/content/events";
 import { escapeHtml, type Keyboard, type TgEntity } from "./bot";
 
@@ -33,7 +34,9 @@ export interface EventDraft {
   description?: string;
   tags?: string[];
   tagsDone?: boolean;
-  registrationMode?: "external" | "unihelper";
+  registrationMode?: "external" | "unihelper" | "application";
+  /** Заявка с формой (создаётся в админке сайта): при правке из бота сохраняется как есть. */
+  application?: ApplicationCfg | null;
   externalUrl?: string;
   capacity?: number;
   questions?: string[];
@@ -226,7 +229,8 @@ export function buildEvent(d: EventDraft, id: string): EventItem {
   return {
     id, title: d.title!, type: d.type!, ...(d.type === "other" && d.typeLabel ? { typeLabel: d.typeLabel } : {}), organizer: d.organizer!, location: d.location!, online: Boolean(d.online), startsAt: new Date(d.startsAt!).toISOString(),
     tags: d.tags?.length ? d.tags : ["any"], registrationMode: d.registrationMode!, ...(d.registrationMode === "external" ? { externalUrl: d.externalUrl } : {}),
-    capacity: d.registrationMode === "unihelper" ? d.capacity ?? 0 : 0, registered: 0, questions: d.registrationMode === "unihelper" ? d.questions ?? [] : [],
+    ...(d.registrationMode === "application" && d.application ? { application: d.application } : {}),
+    capacity: d.registrationMode === "unihelper" || d.registrationMode === "application" ? d.capacity ?? 0 : 0, registered: 0, questions: d.registrationMode === "unihelper" ? d.questions ?? [] : [],
     isPromoted: false, description: d.description!, ...(d.cover ? { cover: d.cover } : {}),
   };
 }
@@ -237,13 +241,14 @@ export function eventToDraft(e: EventItem): EventDraft {
     step: "preview", eventId: e.id, origCover: e.cover ?? null, cover: e.cover ?? null, title: e.title, type: e.type, typeLabel: e.typeLabel,
     startsAt: e.startsAt, online: e.online, location: e.location, organizer: e.organizer, description: e.description, tags: e.tags, tagsDone: true,
     registrationMode: e.registrationMode, externalUrl: e.externalUrl, capacity: e.capacity || undefined, questions: e.questions, questionsDone: true,
+    ...(e.registrationMode === "application" ? { application: e.application ?? null } : {}),
   };
 }
 
 export function previewText(d: EventDraft): string {
   const type = d.type ? typeName({ type: d.type, typeLabel: d.type === "other" ? d.typeLabel : undefined }) : "";
   const tags = (d.tags?.length ? d.tags : ["any"]).map(tagName).join(", ");
-  const reg = d.registrationMode === "external" ? `по ссылке: ${escapeHtml(d.externalUrl ?? "")}` : `через UniHelper, мест: ${d.capacity}${d.questions?.length ? `, вопросов: ${d.questions.length}` : ""}`;
+  const reg = d.registrationMode === "application" ? "по заявке с формой (настраивается в админке сайта)" : d.registrationMode === "external" ? `по ссылке: ${escapeHtml(d.externalUrl ?? "")}` : `через UniHelper, мест: ${d.capacity}${d.questions?.length ? `, вопросов: ${d.questions.length}` : ""}`;
   return [
     `<b>${escapeHtml(d.title ?? "")}</b>`,
     `${type} · ${d.startsAt ? fmtWhen(d.startsAt) : "—"} · ${escapeHtml(d.location ?? "")}`,

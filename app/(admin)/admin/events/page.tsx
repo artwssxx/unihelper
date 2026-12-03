@@ -7,11 +7,11 @@ export default function AdminEvents() {
     <ContentManager
       kind="events"
       title="Ивенты"
-      subtitle="Олимпиады, волонтёрство, хакатоны, летние школы. «Реклама» помечает продвигаемые ивенты для учеников."
+      subtitle="Олимпиады, волонтёрство, хакатоны, летние школы. «Реклама» помечает продвигаемые ивенты для учеников. Режим «по заявке» — своя форма, согласия и оплата; заявки приходят владельцу в Telegram-бот (раздел «Заявки на ивенты»)."
       columns={[
         { label: "Ивент", render: (d) => <><div className="font-bold">{String(d.title)}</div><div className="text-xs text-muted">{String(d.organizer)}</div></> },
         { label: "Когда", render: (d) => new Date(String(d.startsAt)).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) },
-        { label: "Регистрация", render: (d) => (d.registrationMode === "unihelper" ? `Unihelper · ${d.registered}/${d.capacity}` : "у организатора") },
+        { label: "Регистрация", render: (d) => (d.registrationMode === "unihelper" ? `Unihelper · ${d.registered}/${d.capacity}` : d.registrationMode === "application" ? `по заявке · владелец ${String((d.application as { owner?: string } | null)?.owner || "не указан")}` : "у организатора") },
       ]}
       template={() => ({
         id: "new-event", title: "", type: "olympiad", typeLabel: "", organizer: "", location: "Ташкент", online: false,

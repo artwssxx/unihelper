@@ -10,6 +10,7 @@ import {
 } from "@/lib/telegram/staff";
 import { deleteItem, getContent, saveItem } from "./contentStore";
 import { checkIn } from "./eventTickets";
+import { ownerEventForTicket, ticketHolderName } from "./eventApplications";
 import { applyReport, reportPreview, reviewPayment, type ReportTarget } from "./moderation";
 import { supabaseAdmin } from "./supabase";
 import { send, tg, tgFileBytes, tgUpload } from "./tgBot";
@@ -271,22 +272,27 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
   const ticket = cmd?.cmd === "start" ? checkinTicket(cmd.arg) : null;
   if (ticket) {
     const role = await staffRole(db, m.from);
-    if (!role) {
-      await send(m.chat.id, "Это билет на ивент UniHelper. Отметить присутствие может только организатор из команды бота.");
+    // Владелец ивента «по заявке» (не из команды бота) отмечает билеты своего ивента.
+    const ownerOf = role === "admin" ? null : await ownerEventForTicket(m.from.id, ticket);
+    if (!role && !ownerOf) {
+      await send(m.chat.id, "Это билет на ивент UniHelper. Отметить присутствие может только организатор: команда бота или владелец этого ивента.");
       return true;
     }
-    const own = role === "admin" ? null : await ownEventIds(db, m.from.id);
+    const own = role === "admin" ? null : new Set([...(role ? await ownEventIds(db, m.from.id) : []), ...(ownerOf ? [ownerOf] : [])]);
     const r = await checkIn(ticket, `tg:${m.from.id}`, own);
+    // Имя из заявки — чтобы на входе сверить человека, а не только QR.
+    const who = r.ok ? await ticketHolderName(ticket) : null;
+    const whoLine = who ? `\nУчастник: <b>${escapeHtml(who)}</b> — сверь с документом или именем.` : "";
     await send(
       m.chat.id,
       r.ok
-        ? r.already ? `Уже отмечено: «${escapeHtml(r.event)}».` : `<b>Присутствие отмечено.</b> «${escapeHtml(r.event)}» — участие появится в портфолио ученика.`
+        ? r.already ? `Уже отмечено: «${escapeHtml(r.event)}».${whoLine}` : `<b>Присутствие отмечено.</b> «${escapeHtml(r.event)}» — участие появится в портфолио ученика.${whoLine}`
         : r.reason === "not_found" ? "Билет не найден. Попроси ученика открыть билет на сайте ещё раз (раздел «Ивенты»)."
         : r.reason === "cancelled" ? "Запись по этому билету отменена."
         : r.reason === "not_yours" ? "Это билет на чужой ивент: отмечать можно только на своих."
         : "Не получилось отметить. Попробуй ещё раз через минуту.",
     );
-    await log(db, m.from, role, "event_checkin", ticket);
+    if (role) await log(db, m.from, role, "event_checkin", ticket);
     return true;
   }
   const STAFF_CMDS = ["staff", "admin", "event", "events", "cancel", "draft", "stats", "pays", "reports", "team", "mod", "unmod"];

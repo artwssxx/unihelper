@@ -1,3 +1,5 @@
+import type { ApplicationCfg } from "@/lib/eventForms";
+
 // Ивенты. ВНИМАНИЕ: это демонстрационные примеры, а не реальные мероприятия.
 // Реальные ивенты добавляют организаторы через «Разместить ивент» (после модерации).
 
@@ -12,7 +14,9 @@ export interface EventItem {
   online: boolean;
   startsAt: string; // ISO
   tags: string[]; // направления: ключи из EVENT_TAG_LABEL (cs, business, …) или свои названия
-  registrationMode: "external" | "unihelper";
+  registrationMode: "external" | "unihelper" | "application";
+  /** Заявка с формой, согласиями и оплатой (registrationMode = "application"). */
+  application?: ApplicationCfg | null;
   externalUrl?: string;
   capacity: number;
   registered: number;

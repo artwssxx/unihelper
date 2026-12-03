@@ -1,3 +1,4 @@
+import { FIELD_TYPES } from "@/lib/eventForms";
 import { z } from "zod";
 import { MAJORS, programLangSchema } from "@/lib/profileSchema";
 import { QUIZ_TYPES, quizProblems } from "@/lib/quiz";
@@ -39,6 +40,42 @@ export const programSchema = z.object({
   verifiedAt: z.string().nullable(),
 });
 
+/** Заявка на ивент UniHelper: поля формы, согласия, оплата (см. lib/eventForms.ts). */
+const formFieldSchema = z.object({
+  id: z.string().regex(/^[a-z0-9_-]{1,40}$/),
+  type: z.enum(FIELD_TYPES),
+  label: z.string().min(1).max(300),
+  required: z.boolean().optional(),
+  options: z.array(z.string().min(1).max(200)).max(40).optional(),
+  help: z.string().max(500).optional(),
+  placeholder: z.string().max(120).optional(),
+  prefill: z.enum(["name", "phone", "email", "grade", "city", "school"]).nullish(),
+});
+export const applicationCfgSchema = z
+  .object({
+    owner: z.string().max(80).optional(),
+    deadline: z.string().max(40).nullable(),
+    intro: z.string().max(2000),
+    fields: z.array(formFieldSchema).max(40),
+    consents: z.array(z.object({ id: z.string().regex(/^[a-z0-9_-]{1,40}$/), text: z.string().min(1).max(1000), required: z.boolean() })).max(10),
+    payment: z.object({
+      enabled: z.boolean(),
+      amount: z.number().min(0).max(1e12).nullable(),
+      currency: z.string().max(8),
+      card: z.string().max(60),
+      holder: z.string().max(120),
+      note: z.string().max(500),
+      receiptRequired: z.boolean(),
+    }),
+  })
+  .superRefine((a, ctx) => {
+    const ids = a.fields.map((f) => f.id);
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "id полей формы должны быть разными" });
+    if (a.fields.filter((f) => f.type === "file").length > 3) ctx.addIssue({ code: "custom", message: "не больше 3 полей «Файл»" });
+    for (const f of a.fields) if ((f.type === "select" || f.type === "multiselect") && !(f.options ?? []).length) ctx.addIssue({ code: "custom", message: `у поля «${f.label}» нет вариантов` });
+    if (a.payment.enabled && !a.payment.card.trim()) ctx.addIssue({ code: "custom", message: "оплата включена, но нет номера карты" });
+  });
+
 export const eventSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{2,40}$/),
   title: z.string().min(1).max(160),
@@ -50,7 +87,9 @@ export const eventSchema = z.object({
   online: z.boolean(),
   startsAt: z.string(),
   tags: z.array(z.string().max(40)).max(12),
-  registrationMode: z.enum(["external", "unihelper"]),
+  registrationMode: z.enum(["external", "unihelper", "application"]),
+  /** Заявка (registrationMode = "application"): форма, согласия, оплата, владелец в боте. */
+  application: applicationCfgSchema.nullish(),
   externalUrl: z.string().url().optional(),
   capacity: z.number().int().min(0),
   registered: z.number().int().min(0),

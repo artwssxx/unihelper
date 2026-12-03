@@ -9,6 +9,8 @@ import { apiFetch, useAuth } from "@/lib/auth";
 import { checkinLink } from "@/lib/telegram/checkin";
 import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou";
 import EventText from "@/components/events/EventText";
+import ApplicationForm, { type MyApplication } from "@/components/events/ApplicationForm";
+import { applicationsOpen, canEdit, canWithdraw, STATUS_LABEL, STATUS_TONE, type ApplicationCfg } from "@/lib/eventForms";
 import { Calendar, Check, Close, External } from "@/components/icons";
 import DateBadge, { TZ } from "@/components/ui/DateBadge";
 import EmptyState from "@/components/ui/EmptyState";
@@ -36,6 +38,7 @@ export default function EventsPage() {
   const [ticketFor, setTicketFor] = useState<EventItem | null>(null);
   const [zoom, setZoom] = useState<EventItem | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
+  const [applyFor, setApplyFor] = useState<(EventItem & { application: ApplicationCfg }) | null>(null);
 
   // Ссылка из бота, уведомления или с главной (/events#ev-…): раскрыть описание этого ивента и подсветить карточку.
   useEffect(() => {
@@ -64,14 +67,31 @@ export default function EventsPage() {
   // Отметки присутствия от организатора (сервер): такие ивенты идут в портфолио с пометкой «подтверждено».
   const { user } = useAuth();
   const [attended, setAttended] = useState<Set<string>>(new Set());
+  // Билеты с сервера: после принятия заявки билет выдаёт сервер (в браузере его нет).
+  const [serverTickets, setServerTickets] = useState<Record<string, string>>({});
+  const [apps, setApps] = useState<Record<string, MyApplication>>({});
+  const loadApps = useCallback(() => {
+    apiFetch("/api/events/apply", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { applications?: MyApplication[] } | null) => setApps(Object.fromEntries((d?.applications ?? []).map((a) => [a.event_id, a]))))
+      .catch(() => {});
+  }, []);
   useEffect(() => {
     if (!user) return;
     apiFetch("/api/events/ticket", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { tickets?: { event_id: string; status: string }[] } | null) => setAttended(new Set((d?.tickets ?? []).filter((t) => t.status === "attended").map((t) => t.event_id))))
+      .then((d: { tickets?: { event_id: string; status: string; ticket: string }[] } | null) => {
+        const ts = d?.tickets ?? [];
+        setAttended(new Set(ts.filter((t) => t.status === "attended").map((t) => t.event_id)));
+        setServerTickets(Object.fromEntries(ts.filter((t) => t.status !== "cancelled").map((t) => [t.event_id, t.ticket])));
+      })
       .catch(() => {});
-  }, [user]);
-  const isMine = useCallback((e: EventItem) => Boolean(regs[e.id] && regs[e.id].status !== "cancelled"), [regs]);
+    loadApps();
+  }, [user, loadApps]);
+  const isMine = useCallback(
+    (e: EventItem) => Boolean((regs[e.id] && regs[e.id].status !== "cancelled") || (apps[e.id] && apps[e.id].status !== "cancelled")),
+    [regs, apps],
+  );
   const list = useMemo(
     () =>
       EVENTS.filter(
@@ -110,6 +130,9 @@ export default function EventsPage() {
               <span className="pill bg-line-3 text-muted">{e.online ? "Онлайн" : "Офлайн"}</span>
               {isForYou(e, major) && <span className="pill bg-primary-soft text-primary-ink">по твоему направлению</span>}
               {e.isPromoted && <span className="pill bg-orange-soft text-orange-ink-2">реклама</span>}
+              {e.registrationMode === "application" && e.application?.payment.enabled && (
+                <span className="pill bg-line-3 text-body">{e.application.payment.amount != null ? `участие: ${Math.round(e.application.payment.amount).toLocaleString("ru-RU")} ${e.application.payment.currency}` : "платное участие"}</span>
+              )}
             </div>
             <h3 className="mt-2 text-lg font-extrabold leading-snug" translate="no">{e.title}</h3>
             <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
@@ -130,6 +153,17 @@ export default function EventsPage() {
               </ul>
             )}
             <EventText text={e.description} defaultOpen={focus === e.id} />
+            {e.registrationMode === "application" && e.application ? (
+              <ApplicationBlock
+                e={e as EventItem & { application: ApplicationCfg }}
+                app={apps[e.id] ?? null}
+                attended={attended.has(e.id)}
+                ticket={serverTickets[e.id] ?? null}
+                onApply={() => setApplyFor(e as EventItem & { application: ApplicationCfg })}
+                onTicket={() => setTicketFor(e)}
+                onChanged={loadApps}
+              />
+            ) : (
             <div className="mt-4 flex flex-wrap gap-2">
               {e.registrationMode === "external" ? (
                 <a href={e.externalUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary py-2.5 text-sm">
@@ -159,6 +193,7 @@ export default function EventsPage() {
                 </span>
               )}
             </div>
+            )}
           </div>
         </div>
       </article>
@@ -244,7 +279,22 @@ export default function EventsPage() {
       </section>
 
       {open && <RegisterModal e={open} store={store} onClose={() => setOpen(null)} onDone={() => { setTicketFor(open); setOpen(null); }} />}
-      {ticketFor && regs[ticketFor.id] && <Ticket e={ticketFor} reg={regs[ticketFor.id]} onClose={() => setTicketFor(null)} />}
+      {ticketFor && (regs[ticketFor.id] || serverTickets[ticketFor.id]) && (
+        <Ticket
+          e={ticketFor}
+          reg={regs[ticketFor.id] && regs[ticketFor.id].status !== "cancelled" ? regs[ticketFor.id] : { status: "registered", ticket: serverTickets[ticketFor.id], sharedFields: [], at: new Date().toISOString() }}
+          onClose={() => setTicketFor(null)}
+        />
+      )}
+      {applyFor && (
+        <ApplicationForm
+          e={applyFor}
+          store={store}
+          prev={apps[applyFor.id] ?? null}
+          onClose={() => setApplyFor(null)}
+          onDone={() => { setApplyFor(null); loadApps(); }}
+        />
+      )}
       {zoom?.cover && <CoverZoom e={zoom} onClose={() => setZoom(null)} />}
     </div>
   );
@@ -386,6 +436,54 @@ function Ticket({ e, reg, onClose }: { e: EventItem; reg: EventRegistration; onC
         )}
         <p className="text-xs text-muted">Покажи QR организатору на входе: он отсканирует его камерой телефона и отметит присутствие — участие появится в портфолио с пометкой «подтверждено». Telegram-бот из профиля напомнит об ивенте в недельной сводке.</p>
         <button className="btn-primary w-full" onClick={onClose}>Готово</button>
+      </div>
+    </div>
+  );
+}
+
+/** Заявка на ивент UniHelper в карточке: подать, статус и ответ организатора, изменить, отозвать, билет после принятия. */
+function ApplicationBlock({ e, app, attended, ticket, onApply, onTicket, onChanged }: {
+  e: EventItem & { application: ApplicationCfg }; app: MyApplication | null; attended: boolean; ticket: string | null;
+  onApply: () => void; onTicket: () => void; onChanged: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const open = applicationsOpen(e.application, e.startsAt);
+  const live = app && app.status !== "cancelled" ? app : null;
+  const until = e.application.deadline ? new Date(e.application.deadline) : null;
+  async function withdraw() {
+    if (!live || !confirm("Отозвать заявку? Организатор увидит, что ты её отозвал(а).")) return;
+    setBusy(true);
+    await apiFetch(`/api/events/apply?id=${live.id}`, { method: "DELETE" }).catch(() => null);
+    setBusy(false);
+    onChanged();
+  }
+  return (
+    <div className="mt-4 space-y-2">
+      {live && (
+        <div className="rounded-xl border border-line p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold">Твоя заявка:</span>
+            <span className={`pill ${STATUS_TONE[live.status]}`}>{STATUS_LABEL[live.status]}</span>
+            <span className="text-xs text-muted">{`обновлена ${new Date(live.updated_at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: TZ })}`}</span>
+          </div>
+          {live.reply && <p className="mt-2 rounded-lg bg-line-3 px-3 py-2"><b>Ответ организатора:</b> <span translate="no">{live.reply}</span></p>}
+          {live.status === "accepted" && !attended && <p className="mt-2 text-xs text-muted">Покажи билет с QR на входе — организатор отметит присутствие, и участие появится в портфолио.</p>}
+        </div>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {attended ? null : live?.status === "accepted" && ticket ? (
+          <button className="btn-primary py-2.5 text-sm" onClick={onTicket}>Мой билет</button>
+        ) : live && canEdit(live.status) ? (
+          open && <button className={live.status === "needs_info" ? "btn-primary py-2.5 text-sm" : "btn-secondary py-2.5 text-sm"} onClick={onApply}>{live.status === "needs_info" ? "Уточнить заявку" : "Изменить заявку"}</button>
+        ) : !live ? (
+          open ? <button className="btn-primary py-2.5 text-sm" onClick={onApply}>{app?.status === "cancelled" ? "Подать заявку снова" : "Подать заявку"}</button> : <span className="self-center text-sm text-muted">Приём заявок закрыт</span>
+        ) : null}
+        {live && canWithdraw(live.status) && live.status !== "accepted" && (
+          <button className="btn-secondary py-2.5 text-sm" disabled={busy} onClick={withdraw}>Отозвать заявку</button>
+        )}
+        {!live && open && until && !Number.isNaN(until.getTime()) && (
+          <span className="self-center text-xs text-muted">{`заявки до ${until.toLocaleString("ru-RU", { day: "numeric", month: "long", timeZone: TZ })}`}</span>
+        )}
       </div>
     </div>
   );

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { COUNTRIES, MAJORS } from "@/lib/profileSchema";
+import ApplicationEditor from "./ApplicationEditor";
+import type { ApplicationCfg } from "@/lib/eventForms";
 
 // Универсальная форма для объектов контента: строит поля по значению и подсказкам ниже.
 
@@ -34,7 +36,7 @@ const ENUMS: Record<string, { v: string; l: string }[]> = {
     { v: "olympiad", l: "Олимпиада" }, { v: "volunteering", l: "Волонтёрство" }, { v: "summer_school", l: "Летняя школа" },
     { v: "hackathon", l: "Хакатон" }, { v: "webinar", l: "Вебинар" }, { v: "club", l: "Клуб / кейс" }, { v: "other", l: "Свой тип (поле ниже)" },
   ],
-  registrationMode: [{ v: "unihelper", l: "через Unihelper" }, { v: "external", l: "на сайте организатора" }],
+  registrationMode: [{ v: "unihelper", l: "через Unihelper (запись в один клик)" }, { v: "application", l: "по заявке с формой (решает владелец в боте)" }, { v: "external", l: "на сайте организатора" }],
   category: ["Гранты", "Тесты", "Эссе", "Стратегия", "Новости UniHelper"].map((x) => ({ v: x, l: x })),
   courseId: [{ v: "sat-math", l: "SAT Math" }, { v: "sat-rw", l: "SAT Reading & Writing" }, { v: "ielts-reading", l: "IELTS Reading" }, { v: "essays", l: "Эссе и гранты" }],
 };
@@ -52,13 +54,18 @@ export default function AutoForm({ value, onChange, lockId, labels }: { value: O
 
 function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string> }) {
   const set = (k: string, v: V) => onChange({ ...obj, [k]: v });
+  // Ивент «по заявке» без настроек заявки (старый ивент) — показываем конструктор с заготовкой.
+  const entries = Object.entries(obj);
+  if (!path && obj.registrationMode === "application" && !("application" in obj)) entries.push(["application", null]);
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {Object.entries(obj).map(([k, v]) => {
+      {entries.map(([k, v]) => {
         const full = path ? `${path}.${k}` : k;
         const label = labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
         if (k === "photo") return <PhotoField key={k} label={label} v={v as string | null} set={(x) => set(k, x)} />;
         if (k === "majors") return <Majors key={k} v={v} set={(x) => set(k, x)} />;
+        // Заявка на ивент: конструктор формы — только в режиме «по заявке».
+        if (k === "application" && !path) return obj.registrationMode === "application" ? <ApplicationEditor key={k} value={v as ApplicationCfg | null} onChange={(x) => set(k, x)} /> : null;
         if (v !== null && typeof v === "object" && !Array.isArray(v)) {
           return (
             <fieldset key={k} className="rounded-2xl border border-line p-4 sm:col-span-2">

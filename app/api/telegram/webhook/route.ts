@@ -3,6 +3,7 @@ import { after, NextResponse } from "next/server";
 import type { TgUpdate } from "@/lib/telegram/bot";
 import { botEnabled, handleUpdate, webhookSecret } from "@/lib/server/tgBot";
 import { handleStaffUpdate } from "@/lib/server/tgStaff";
+import { handleApplicationUpdate } from "@/lib/server/tgApplications";
 
 export const maxDuration = 60;
 
@@ -15,9 +16,11 @@ export async function POST(req: Request) {
   const update = (await req.json().catch(() => null)) as TgUpdate | null;
   if (!update || typeof update.update_id !== "number") return NextResponse.json({ ok: true });
   // Отвечаем Telegram сразу (иначе он повторит обновление), а обрабатываем после ответа: ответ ИИ может идти до 30 с.
-  // Сначала — команда бота (модераторы и админы: ивенты, оплаты, жалобы), иначе обычная логика.
+  // Сначала — заявки на ивенты, затем команда бота (модераторы и админы: ивенты, оплаты, жалобы), иначе обычная логика.
   after(async () => {
     try {
+      // Заявки на ивенты (кнопки решения, ответ ученику, /apps) — раньше остального: ответ владельца — обычный текст.
+      if (await handleApplicationUpdate(update)) return;
       if (!(await handleStaffUpdate(update))) await handleUpdate(update);
     } catch (e) {
       console.error("[tg webhook]", (e as Error).message);

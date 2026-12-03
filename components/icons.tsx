@@ -96,6 +96,9 @@ export const Book = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M4 21V5" /><path d="M8 7h7M8 11h5" /></svg>
 );
 /** Внешняя ссылка (открывается в новой вкладке) — вместо символа «↗». */
+export const Copy = ({ size = 16, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+);
 export const External = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
 );

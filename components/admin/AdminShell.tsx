@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/suggestions", label: "Предложения вузов", icon: I.Globe },
   { href: "/admin/sources", label: "Источники и допроверка", icon: I.Shield },
   { href: "/admin/events", label: "Ивенты", icon: I.Calendar },
+  { href: "/admin/applications", label: "Заявки на ивенты", icon: I.ListIcon },
   { href: "/admin/lessons", label: "Уроки", icon: I.Play },
   { href: "/admin/blog", label: "Блог", icon: I.Pen },
   { href: "/admin/team", label: "Команда", icon: I.Users },

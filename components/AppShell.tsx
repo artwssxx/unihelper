@@ -12,6 +12,7 @@ import LangSwitch from "./LangSwitch";
 import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
 import Wordmark from "@/components/brand/Wordmark";
+import { useNotifications } from "@/lib/useNotifications";
 
 type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
 
@@ -49,6 +50,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/assistant", label: "AI Advisor", icon: I.Spark },
       { href: "/community", label: "Комьюнити", icon: I.Users },
+      { href: "/notifications", label: "Уведомления", icon: I.Bell },
     ],
   },
 ];
@@ -72,6 +74,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const store = useStore();
   const { user, ready } = useAuth();
+  const { unread } = useNotifications();
   const [open, setOpen] = useState(false);
   const current = ALL.find((n) => path === n.href || path.startsWith(n.href + "/"));
   // Заголовок вкладки браузера — по разделу, чтобы вкладки и история различались.
@@ -165,11 +168,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}
             <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg max-[420px]:hidden" /></Link>
             <button
-              className="member-only flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
-              aria-label="Открыть меню"
+              className="member-only relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
+              aria-label={unread ? `Открыть меню: новых уведомлений ${unread}` : "Открыть меню"}
               onClick={() => setOpen(true)}
             >
               <I.Menu />
+              {unread > 0 && <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-surface-solid bg-red" aria-hidden />}
             </button>
             <div className="member-only min-w-0 truncate text-[17px] font-extrabold">{current?.label ?? "UniHelper"}</div>
           </div>
@@ -179,9 +183,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <div className="hidden items-center gap-2.5 sm:flex">
               <LangSwitch />
               <ThemeToggle />
-              <Link href="/roadmap" aria-label="Уведомления и ближайшие шаги" className="member-only flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface">
-                <I.Bell />
-              </Link>
+              <BellLink />
             </div>
             {/* Гость на телефоне: язык рядом с «Войти» (у вошедших язык — в меню). */}
             <LangSwitch compact className="guest-only sm:hidden" />
@@ -287,6 +289,21 @@ function PlanCard({ on, onClick }: { on?: boolean; onClick?: () => void }) {
         <span className={`block text-xs leading-snug ${isPro ? "opacity-90" : "text-muted"}`}>{isPro ? "Все функции открыты" : "Что даёт Pro"}</span>
       </span>
       <I.ChevronRight size={16} className="flex-none opacity-70" />
+    </Link>
+  );
+}
+
+/** Колокольчик: уведомления аккаунта (ответы по заявкам и т. п.) со счётчиком непрочитанных. */
+function BellLink() {
+  const { unread } = useNotifications();
+  return (
+    <Link href="/notifications" aria-label={unread ? `Уведомления: новых ${unread}` : "Уведомления"} className="member-only relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface">
+      <I.Bell />
+      {unread > 0 && (
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red px-1 text-[11px] font-extrabold text-white" aria-hidden>
+          {unread > 9 ? "9+" : unread}
+        </span>
+      )}
     </Link>
   );
 }
