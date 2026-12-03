@@ -20,7 +20,7 @@ const LABELS: Record<string, string> = {
   weights: "Вес качественных компонентов (0–1)", essay: "Эссе", recommendations: "Рекомендации", interview: "Интервью",
   isFullGrant: "Полный грант", deadlineNote: "Сроки (текст)", verifiedAt: "Проверено экспертом (дата ISO или пусто)",
   title: "Название", organizer: "Организатор", location: "Место", online: "Онлайн", startsAt: "Начало (ISO-дата)", tags: "Направления (по строке): any, cs, engineering, business, economics, medicine, natural_sciences, ir, design или своё название",
-  typeLabel: "Свой тип (при типе «Свой тип»), например «Конференция»", cover: "Обложка (ссылка на картинку)",
+  typeLabel: "Свой тип (при типе «Свой тип»), например «Конференция»", cover: "Обложка ивента (16:9 — показывается целиком, без обрезки)",
   registrationMode: "Регистрация", externalUrl: "Ссылка на регистрацию", capacity: "Мест", registered: "Записалось", questions: "Вопросы анкеты (по строке)",
   isPromoted: "Реклама (продвижение)", description: "Описание", courseId: "Курс", minutes: "Минут", domains: "Темы мока (по строке)",
   summary: "Конспект (пункт на строку)", quiz: "ID вопросов мини-теста (по строке)", isPro: "Только Pro", videoId: "ID видео YouTube (из ссылки после v=)",
@@ -57,12 +57,16 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
   // Ивент «по заявке» без настроек заявки (старый ивент) — показываем конструктор с заготовкой.
   const entries = Object.entries(obj);
   if (!path && obj.registrationMode === "application" && !("application" in obj)) entries.push(["application", null]);
+  // У ивента без обложки поля «cover» нет — показываем загрузку всё равно.
+  if (!path && "registrationMode" in obj && !("cover" in obj)) entries.push(["cover", undefined]);
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {entries.map(([k, v]) => {
         const full = path ? `${path}.${k}` : k;
         const label = labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
         if (k === "photo") return <PhotoField key={k} label={label} v={v as string | null} set={(x) => set(k, x)} />;
+        // Обложка ивента: загрузка в хранилище сайта или ссылка; пусто — поле убираем (в схеме оно необязательное).
+        if (k === "cover" && !path) return <PhotoField key={k} label={label} v={(v as string | undefined) || null} wide set={(x) => (x ? set(k, x) : onChange(Object.fromEntries(Object.entries(obj).filter(([key]) => key !== "cover"))))} />;
         if (k === "majors") return <Majors key={k} v={v} set={(x) => set(k, x)} />;
         // Заявка на ивент: конструктор формы — только в режиме «по заявке».
         if (k === "application" && !path) return obj.registrationMode === "application" ? <ApplicationEditor key={k} value={v as ApplicationCfg | null} onChange={(x) => set(k, x)} /> : null;
@@ -158,7 +162,7 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
 }
 
 /** Фото: ссылка или загрузка файла в хранилище сайта (JPG, PNG, WebP до 5 МБ). */
-function PhotoField({ label, v, set }: { label: string; v: string | null; set: (x: string | null) => void }) {
+function PhotoField({ label, v, set, wide = false }: { label: string; v: string | null; set: (x: string | null) => void; wide?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   async function upload(f: File) {
@@ -166,10 +170,11 @@ function PhotoField({ label, v, set }: { label: string; v: string | null; set: (
     setErr("");
     const fd = new FormData();
     fd.append("file", f);
+    if (wide) fd.append("folder", "covers");
     const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).catch(() => null);
     const j = r?.ok ? ((await r.json()) as { url?: string }) : null;
     if (j?.url) set(j.url);
-    else setErr("Не получилось загрузить: нужен JPG, PNG или WebP до 5 МБ.");
+    else setErr("Не получилось загрузить: нужен JPG, PNG или WebP до 4 МБ.");
     setBusy(false);
   }
   return (
@@ -177,9 +182,9 @@ function PhotoField({ label, v, set }: { label: string; v: string | null; set: (
       <div className="text-sm font-semibold">{label}</div>
       <div className="flex flex-wrap items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- превью в админке */}
-        {v ? <img src={v} alt="" className="h-20 w-16 rounded-xl object-cover" /> : <div className="flex h-20 w-16 items-center justify-center rounded-xl bg-line-3 text-xs text-muted">нет</div>}
+        {v ? <img src={v} alt="" className={wide ? "aspect-video w-48 rounded-xl bg-line-3 object-contain" : "h-20 w-16 rounded-xl object-cover"} /> : <div className={`flex items-center justify-center rounded-xl bg-line-3 text-xs text-muted ${wide ? "aspect-video w-48" : "h-20 w-16"}`}>нет</div>}
         <label className="btn-secondary cursor-pointer py-2.5 text-sm">
-          {busy ? "Загружаем…" : "Загрузить фото"}
+          {busy ? "Загружаем…" : wide ? (v ? "Заменить обложку" : "Загрузить обложку") : "Загрузить фото"}
           <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
         </label>
         {v && <button type="button" className="text-sm font-bold text-red" onClick={() => set(null)}>Убрать</button>}
