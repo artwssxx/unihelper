@@ -17,6 +17,7 @@ type Prog = {
   study_mode: string | null;
   official_url: string | null;
   tuition_min: number | null;
+  tuition_max: number | null;
   currency: string | null;
   academic_year: string | null;
   source_id: string;
@@ -55,6 +56,15 @@ function statsOf(p: Prog): { k: string; v: string }[] {
     add("Выпускников за год", num(e.graduates) ? fmt(num(e.graduates)!) : null);
     add("Медианный доход через год", num(e.median_earnings_1y) != null ? `$${fmt(num(e.median_earnings_1y)!)}` : null);
   }
+  // Приём в странах СНГ и Центральной Азии (квоты, проходные баллы, контракт) — общие поля extra для любых источников.
+  if (num(e.quota_grant) != null) add("Грантовых мест", fmt(num(e.quota_grant)!));
+  if (num(e.quota_contract) != null) add("Контрактных мест", fmt(num(e.quota_contract)!));
+  if (num(e.quota_total) != null && num(e.quota_grant) == null) add("План приёма", fmt(num(e.quota_total)!));
+  if (num(e.passing_score_grant) != null) add("Проходной балл (грант)", String(num(e.passing_score_grant)));
+  if (num(e.passing_score_contract) != null) add("Проходной балл (контракт)", String(num(e.passing_score_contract)));
+  if (num(e.applicants) != null && p.source_id !== "parcoursup") add("Заявлений", fmt(num(e.applicants)!));
+  if (num(e.cutoff_score) != null) add("Проходная оценка", `${String(num(e.cutoff_score)).replace(".", ",")}${num(e.cutoff_year) ? ` (${num(e.cutoff_year)})` : ""}`);
+  if (p.source_id !== "cricos" && p.tuition_min != null && p.currency) add("Плата за год", `${fmt(p.tuition_min)}${p.tuition_max && p.tuition_max !== p.tuition_min ? `–${fmt(p.tuition_max)}` : ""} ${p.currency}`);
   if (p.duration_months) add("Длительность", `${p.duration_months} мес.`);
   return out;
 }
