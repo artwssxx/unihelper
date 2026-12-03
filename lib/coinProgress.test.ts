@@ -22,6 +22,12 @@ describe("UniCoins: монеты за прогресс", () => {
     const d: StudentData = { mocks: [mock({ section: "math", scoreLow: 600, scoreHigh: 660 }), mock({ section: "rw", scoreLow: 580, scoreHigh: 620 }), mock({ exam: "ielts", section: "reading", band: 6.5 })], roadmap: { a: "done", b: "doing", c: "done" }, lessons: { x: { watched: true }, y: { watched: false } } };
     expect(metricsOf(d, 4, 1)).toMatchObject({ mocks: 3, bestSat: 1230, bestIelts: 6.5, stepsDone: 2, lessons: 1, streakMax: 4, invites: 1 });
   });
+  it("Speaking: попытка — это мок, её band — в личный рекорд IELTS", () => {
+    const speaking = [{ id: "s1", finishedAt: "2026-11-02T10:00:00Z", overall: 7, low: 6.5, high: 7.5, criteria: [], source: "ai", typed: false, topic: "A goal", words: 900 }];
+    const d: StudentData = { mocks: [mock({ exam: "ielts", section: "reading", band: 6.5 })], speaking };
+    expect(metricsOf(d, 0, 0)).toMatchObject({ mocks: 2, bestIelts: 7 });
+    expect(metricsOf({ speaking: "мусор" }, 0, 0)).toMatchObject({ mocks: 0, bestIelts: null });
+  });
   it("первое значение силы и рекордов — точка отсчёта, дальше монеты только за рост", () => {
     const m = { mocks: 0, bestSat: 1200, bestIelts: 6, strength: 40, streakMax: 0, stepsDone: 0, lessons: 0, invites: 0 };
     const first = plan({ metrics: m });

@@ -81,7 +81,7 @@ export default function Dashboard() {
     return () => clearTimeout(t);
   }, [since, store?.demo?.active]);
   const changes = useMemo(
-    () => (since === undefined || !data ? [] : whatChanged({ since, strengthHistory: store?.strengthHistory, currentScore: data.strength.score, mocks: store?.mocks, diarySubjects: store?.diary?.subjects, match: data.matchDiff })),
+    () => (since === undefined || !data ? [] : whatChanged({ since, strengthHistory: store?.strengthHistory, currentScore: data.strength.score, mocks: store?.mocks, speaking: store?.speaking, diarySubjects: store?.diary?.subjects, match: data.matchDiff })),
     // История силы меняется на этом же визите — считаем по состоянию на открытие главной.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [since, data],

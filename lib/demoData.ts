@@ -15,6 +15,22 @@ const monthsAgo = (n: number, day = 14) => {
   return d.toISOString();
 };
 
+const daysAgo = (n: number) => new Date(Date.now() - n * 86400_000 - 3 * 3600_000).toISOString();
+
+/** Попытки IELTS Speaking демо-ученика (вымышленные): только баллы, как в настоящей истории; итог — по правилу IELTS. */
+function demoSpeaking() {
+  const rows: [number, string, number, [number, number, number, number]][] = [
+    [95, "A teacher", 5.5, [5.5, 5.5, 5, 6]],
+    [62, "A skill", 6, [6, 5.5, 5.5, 6]],
+    [30, "A useful app", 6, [6, 6, 5.5, 6.5]],
+    [6, "A goal", 6.5, [6.5, 6.5, 6, 6.5]],
+  ];
+  return rows.map(([ago, topic, overall, [fc, lr, gra, p]], i) => ({
+    id: `demo-sp-${i + 1}`, finishedAt: daysAgo(ago), overall, low: overall - 0.5, high: overall + 0.5,
+    criteria: [{ key: "fc", band: fc }, { key: "lr", band: lr }, { key: "gra", band: gra }, { key: "p", band: p }], source: "ai", typed: false, topic, words: 820 + i * 110,
+  }));
+}
+
 function simulate(ids: string[], acc: Record<number, number>, r: () => number, wrongPick = "Z") {
   const answers: Record<string, string> = {};
   const times: Record<string, number> = {};
@@ -147,6 +163,7 @@ export function buildDemo() {
       { attemptId: rw.attemptId, exam: "sat", section: "rw", mode: "hard", status: "completed", finishedAt: monthsAgo(0, 2), scoreLow: rw.scoreLow, scoreHigh: rw.scoreHigh, weakDomains: rw.weakDomains },
       { attemptId: rd.attemptId, exam: "ielts", section: "reading", mode: "hard", status: "completed", finishedAt: monthsAgo(0, 3), band: rd.band, weakDomains: rd.weakDomains },
     ],
+    speaking: demoSpeaking(),
     seenQuestions: [...math.review, ...rw.review, ...rd.review].map((x) => x.id),
     events: { "ev-hack": { status: "registered", ticket: "demo-ticket-0001", sharedFields: ["name", "grade"], at: monthsAgo(0, 5) } },
     lessons: { "l-linear": { watched: true, quizScore: 1 }, "l-punctuation": { watched: true, quizScore: 0.67 } },

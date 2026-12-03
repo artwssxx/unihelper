@@ -1,6 +1,7 @@
 // Родители и дети: сводка прогресса ребёнка для родителя. Только итоги (сила профиля, моки, план,
 // уроки, вузы, монеты) — без переписки, текстов эссе и контактов. Чистый расчёт, без сети.
 
+import { fmtNum } from "./format";
 import { gradesSummary, gradeText } from "./grades";
 import { majorsLabel } from "./majorsLabel";
 import { profileMajors } from "./profileConst";
@@ -10,6 +11,7 @@ import { buildRoadmap, effectiveStatus } from "./roadmap";
 import { FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "./scoring/fit";
 import { matchPrograms } from "./scoring/match";
 import { LEVEL_NAMES, scoreProfile } from "./scoring/strength";
+import { cleanSpeaking, type SpeakingAttempt } from "./speakingHistory";
 import type { Profile, Program } from "./types";
 
 export type ChildData = {
@@ -21,6 +23,8 @@ export type ChildData = {
   myPrograms?: string[];
   customUnis?: Program[];
   strengthHistory?: { score: number; at: string }[];
+  /** Попытки IELTS Speaking — только итоговые баллы (тема и критерии родителю не нужны). */
+  speaking?: SpeakingAttempt[];
 };
 
 export interface ChildSummary {
@@ -95,16 +99,18 @@ export function childSummary(args: {
     ? { average: gradeText(gs.average, gs.scale), core100: gs.core.average100 == null ? null : Math.round(gs.core.average100), weak: gs.weakCore.map((i) => i.subject), source: p.grades.source }
     : null;
 
-  const mocks = [...(d.mocks ?? [])]
-    .filter((m) => m.status === "completed")
-    .sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))
-    .slice(0, 6)
-    .map((m) => ({
+  // Моки и Speaking — одной лентой, свежие сверху.
+  const mocks = [
+    ...(d.mocks ?? []).filter((m) => m.status === "completed").map((m) => ({
       label: MOCK_LABEL[`${m.exam}:${m.section}`] ?? m.exam.toUpperCase(),
-      result: m.band != null ? `≈ ${m.band}` : m.scoreLow != null && m.scoreHigh != null ? `≈ ${m.scoreLow}–${m.scoreHigh}` : "—",
+      result: m.band != null ? `≈ ${fmtNum(m.band)}` : m.scoreLow != null && m.scoreHigh != null ? `≈ ${m.scoreLow}–${m.scoreHigh}` : "—",
       at: m.finishedAt,
       hard: m.mode === "hard",
-    }));
+    })),
+    ...cleanSpeaking(d.speaking).map((a) => ({ label: "IELTS Speaking", result: `≈ ${fmtNum(a.overall)}`, at: a.finishedAt, hard: false })),
+  ]
+    .sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0))
+    .slice(0, 6);
 
   return {
     linkId: args.linkId,

@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
+import SpeakingProgress from "@/components/speaking/SpeakingProgress";
 import SpeakingResultView from "@/components/speaking/SpeakingResultView";
 import PageHeader, { BackLink } from "@/components/ui/PageHeader";
-import { fmtNum, fmtOf } from "@/lib/format";
+import { fmtOf } from "@/lib/format";
 import { track } from "@/lib/analytics";
 import { toWav16k } from "@/lib/audio";
 import { apiFetch } from "@/lib/auth";
 import { update, useStore } from "@/lib/clientStore";
 import { ANSWER_SEC, buildSpeakingTest, pickReadAloud, PREP_SEC, READ_ALOUD_SEC, type ReadAloud, type SpeakingQuestion, type SpeakingTest } from "@/lib/mocks/bank/ieltsSpeaking";
 import type { SpeakingAnswer, SpeakingResult } from "@/lib/speaking";
+import { cleanSpeaking, compareSpeaking, speakingAttemptFrom } from "@/lib/speakingHistory";
 
 // Мок IELTS Speaking голосом: вопросы читает «экзаменатор» (синтез речи браузера), ответ записывается,
 // переводится в текст на сервере (аудио не хранится) и оценивается по 4 критериям. Без микрофона — ответы текстом.
@@ -36,7 +38,10 @@ export default function SpeakingMock() {
   const [micError, setMicError] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, Ans>>({});
   const [result, setResult] = useState<SpeakingResult | null>(null);
+  // Сравнение с историей до этой попытки: прошлый итог, прежний лучший, новый рекорд.
+  const [compare, setCompare] = useState<ReturnType<typeof compareSpeaking> | null>(null);
   const [busy, setBusy] = useState(false);
+  const [evalError, setEvalError] = useState<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   // Запись Part 2 держим только в памяти браузера: ИИ прослушает её для оценки произношения.
   const part2Wav = useRef<Blob | null>(null);
@@ -114,6 +119,7 @@ export default function SpeakingMock() {
   async function evaluate() {
     if (!test) return;
     setBusy(true);
+    setEvalError(null);
     const list: SpeakingAnswer[] = steps.map((q) => {
       const a = answers[q.id];
       return { qid: q.id, part: q.part, transcript: a?.transcript ?? "", durationSec: a?.durationSec ?? 0, typed: a?.typed ?? typedMode, confidence: a?.confidence ?? null, longPauses: a?.longPauses ?? null };
@@ -124,16 +130,20 @@ export default function SpeakingMock() {
     const res = await apiFetch("/api/mocks/speaking/evaluate", { method: "POST", body: form }).catch(() => null);
     const j = await res?.json().catch(() => null);
     setBusy(false);
-    if (!j?.result) return;
+    // Нет результата — говорим об этом прямо: без оценки попытка в историю не попадает.
+    if (!j?.result) {
+      setEvalError(res?.status === 401 ? "Оценка и история попыток — после входа в аккаунт." : "Не удалось получить оценку. Проверь интернет и нажми ещё раз, не закрывая страницу.");
+      return;
+    }
     const r = j.result as SpeakingResult;
+    const attempt = speakingAttemptFrom(r, test.part2.topic, typeof j.attemptId === "string" ? j.attemptId : `sp${Date.now().toString(36)}`);
+    setCompare(compareSpeaking(store?.speaking, attempt.overall));
     setResult(r);
     setPhase("result");
     track("speaking_done", { band: r.overall, source: r.source });
+    // В историю — только баллы (без расшифровок и аудио); синхронизация с аккаунтом — общая (lib/auth.tsx).
     update((s) => ({
-      speaking: [...(s.speaking ?? []), {
-        id: `sp${Date.now().toString(36)}`, finishedAt: new Date().toISOString(), overall: r.overall, low: r.low, high: r.high,
-        criteria: r.criteria.map((c) => ({ key: c.key, band: c.band })), source: r.source, typed: r.metrics.spoken === 0, topic: test.part2.topic, words: r.metrics.words,
-      }].slice(-30),
+      speaking: cleanSpeaking([...(Array.isArray(s.speaking) ? s.speaking : []), attempt]),
       seenQuestions: [...new Set([...(s.seenQuestions ?? []), ...steps.map((q) => q.id)])].slice(-3000),
     }));
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -171,7 +181,7 @@ export default function SpeakingMock() {
             <button type="button" className="btn-primary" onClick={() => start(false)}><I.Mic size={18} /> Начать голосом</button>
             <button type="button" className="btn-secondary" onClick={() => start(true)}>Отвечать текстом</button>
           </div>
-          <SpeakingHistory />
+          <SpeakingProgress />
         </>
       )}
 
@@ -220,6 +230,7 @@ export default function SpeakingMock() {
             )}
           </ol>
           {failed.length > 0 && <p className="text-sm text-body">Не все ответы удалось распознать — впиши их текстом или оцени остальные.</p>}
+          {evalError && <p className="rounded-2xl bg-red-soft px-4 py-3 text-sm font-semibold text-red" role="alert">{evalError}</p>}
           <button type="button" className="btn-primary" disabled={busy || pending > 0} onClick={evaluate}>{busy ? "Оцениваем…" : "Получить оценку"}</button>
         </>
       )}
@@ -227,7 +238,7 @@ export default function SpeakingMock() {
       {phase === "result" && result && (
         <>
           <PageHeader eyebrow={<span className="uppercase">Результат IELTS Speaking</span>} title={<span translate="no">{test?.part2.topic}</span>} />
-          <SpeakingResultView r={result} />
+          <SpeakingResultView r={result} compare={compare} />
           <details className="group card">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-extrabold [&::-webkit-details-marker]:hidden">
               Расшифровка ответов <I.ChevronDown size={18} className="text-muted transition-transform group-open:rotate-180" />
@@ -242,9 +253,10 @@ export default function SpeakingMock() {
             </ol>
           </details>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={() => { setResult(null); setPhase("intro"); }}>Пройти ещё раз</button>
+            <button type="button" className="btn-primary" onClick={() => { setResult(null); setCompare(null); setPhase("intro"); }}>Пройти ещё раз</button>
             <Link href="/mocks" className="btn-secondary">К мокам</Link>
           </div>
+          <SpeakingProgress />
         </>
       )}
     </div>
@@ -417,26 +429,6 @@ function TypeInstead({ onSave }: { onSave: (t: string) => void }) {
         <button type="button" className="btn-secondary py-2 text-sm" disabled={!t.trim()} onClick={() => onSave(t.trim())}>Сохранить</button>
       </div>
     </div>
-  );
-}
-
-function SpeakingHistory() {
-  const store = useStore();
-  const list = [...(store?.speaking ?? [])].reverse().slice(0, 5);
-  if (!list.length) return null;
-  const fmt = (b: number) => fmtNum(b);
-  return (
-    <section className="card">
-      <h2 className="m-0 text-lg font-extrabold">Прошлые попытки</h2>
-      <ul className="mt-3 divide-y divide-line text-sm">
-        {list.map((a) => (
-          <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-            <span>{new Date(a.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })} · <span translate="no">{a.topic}</span>{a.typed ? " · текстом" : ""}</span>
-            <b className="tabular-nums">≈ {fmt(a.overall)} <span className="font-semibold text-muted">({fmt(a.low)}–{fmt(a.high)})</span></b>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 

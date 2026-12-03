@@ -235,7 +235,7 @@ export default function ScoreReportPage() {
               <h2 className="m-0 text-xl font-extrabold">Динамика IELTS</h2>
               <span className="pill bg-line-3 text-muted">моки и твои результаты</span>
             </div>
-            <IeltsTrend mocks={store?.mocks ?? []} scores={scores} />
+            <IeltsTrend mocks={store?.mocks ?? []} scores={scores} speaking={store?.speaking} />
           </div>
 
           {scores.length > 0 && (

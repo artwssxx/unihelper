@@ -16,6 +16,8 @@ export interface ChangeInput {
   strengthHistory?: { score: number; at: string }[];
   currentScore?: number | null;
   mocks?: { finishedAt: string; status: string }[];
+  /** Попытки IELTS Speaking (store.speaking): считаются вместе с моками. */
+  speaking?: { finishedAt: string }[];
   diarySubjects?: Pick<DiarySubject, "subject" | "parts">[];
   match?: { up: MatchChange[]; down: MatchChange[] } | null;
 }
@@ -32,7 +34,8 @@ export function whatChanged(x: ChangeInput): Change[] {
   const now = x.currentScore ?? hist.at(-1)?.score ?? null;
   if (before && now != null && Math.round(now) !== Math.round(before.score)) out.push({ kind: "strength", from: Math.round(before.score), to: Math.round(now) });
 
-  const mocks = (x.mocks ?? []).filter((m) => m.status === "completed" && Date.parse(m.finishedAt) > since).length;
+  const mocks = (x.mocks ?? []).filter((m) => m.status === "completed" && Date.parse(m.finishedAt) > since).length
+    + (Array.isArray(x.speaking) ? x.speaking : []).filter((s) => Date.parse(s.finishedAt) > since).length;
   if (mocks) out.push({ kind: "mocks", count: mocks });
 
   // Новые отметки в дневнике: по дате отметки (а не по дате загрузки).

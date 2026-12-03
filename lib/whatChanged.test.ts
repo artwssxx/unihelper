@@ -26,6 +26,10 @@ describe("что изменилось с прошлого входа", () => {
       { kind: "match", up: [{ id: "elte", university: "ELTE", from: "ambitious", to: "realistic" }], down: [] },
     ]);
   });
+  it("попытки Speaking считаются вместе с моками", () => {
+    const r = whatChanged({ since, mocks: [{ finishedAt: "2026-11-22T00:00:00Z", status: "completed" }], speaking: [{ finishedAt: "2026-11-19T00:00:00Z" }, { finishedAt: "2026-11-23T00:00:00Z" }] });
+    expect(r).toEqual([{ kind: "mocks", count: 2 }]);
+  });
   it("без изменений — пусто", () => {
     expect(whatChanged({ since, strengthHistory: [{ score: 55, at: "2026-11-19T00:00:00Z" }], currentScore: 55.2, mocks: [], match: { up: [], down: [] } })).toEqual([]);
   });

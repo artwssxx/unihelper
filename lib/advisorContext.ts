@@ -5,6 +5,7 @@ import type { Stored } from "./clientStore";
 import { countryName } from "./countries";
 import { dueCards } from "./reviewCards";
 import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "./scoring/fit";
+import { criteriaLine, speakingStats } from "./speakingHistory";
 import type { Profile, Program } from "./types";
 
 const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
@@ -40,7 +41,8 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
 
   // Моки UniHelper (примерная оценка), Speaking.
   const mocks = [...(d.mocks ?? [])].filter((m) => m.status === "completed").sort((a, b) => b.finishedAt.localeCompare(a.finishedAt)).slice(0, 5);
-  const speaking = [...(d.speaking ?? [])].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0];
+  const sp = speakingStats(d.speaking);
+  const speaking = sp.last;
   if (mocks.length || speaking) {
     out.push("МОКИ UNIHELPER (примерная оценка, не официальный балл):");
     for (const m of mocks) {
@@ -48,8 +50,9 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
       out.push(`- ${fmtDate(m.finishedAt)}: ${SECTION[m.section] ?? m.section} ${res}${m.mode === "hard" ? " (хард-режим)" : ""}${m.weakDomains?.length ? `; слабые темы: ${m.weakDomains.slice(0, 3).join(", ")}` : ""}`);
     }
     if (speaking) {
-      const c = speaking.criteria.map((x) => `${x.key.toUpperCase()} ${x.band ?? "—"}`).join(", ");
-      out.push(`- ${fmtDate(speaking.finishedAt)}: IELTS Speaking ≈ ${speaking.overall} (${c})`);
+      const c = criteriaLine(speaking, String, ", ");
+      const more = sp.count > 1 ? `; попыток ${sp.count}, прошлая ≈ ${sp.prev!.overall}, лучшая ≈ ${sp.best!.overall}` : "";
+      out.push(`- ${fmtDate(speaking.finishedAt)}: IELTS Speaking ≈ ${speaking.overall} (${c})${more}`);
     }
   } else out.push("МОКИ: ещё не проходил.");
 

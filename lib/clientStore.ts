@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { ContactInfo } from "./profileSchema";
 import type { ScoreRecord } from "./scores";
+import type { SpeakingAttempt } from "./speakingHistory";
 import type { Profile } from "./types";
 
 // Пока нет входа и базы, личные данные ученика живут в localStorage.
@@ -11,19 +12,7 @@ const KEY = "unihelper:v1";
 
 export type StepStatus = "todo" | "doing" | "done";
 
-/** Итог попытки IELTS Speaking (примерная оценка). */
-export interface SpeakingAttempt {
-  id: string;
-  finishedAt: string;
-  overall: number;
-  low: number;
-  high: number;
-  criteria: { key: "fc" | "lr" | "gra" | "p"; band: number | null }[];
-  source: "ai" | "rules";
-  typed: boolean;
-  topic: string;
-  words: number;
-}
+export type { SpeakingAttempt } from "./speakingHistory";
 
 export interface MockHistoryItem {
   attemptId: string;
@@ -111,7 +100,7 @@ export interface Stored {
   /** Карточки повторения ошибок (FSRS) и общие длинные тексты к ним. */
   cards?: import("./reviewCards").ReviewCard[];
   cardTexts?: Record<string, string>;
-  /** Попытки IELTS Speaking: только баллы по критериям (без аудио и расшифровок). */
+  /** Попытки IELTS Speaking: только баллы по критериям (без аудио и расшифровок), см. lib/speakingHistory.ts. */
   speaking?: SpeakingAttempt[];
   /** Свои колоды флеш-карточек (встроенные — в коде), прогресс по карточкам (ключ «колода:карточка») и учёт дней. */
   flashDecks?: import("./flashcards").Deck[];

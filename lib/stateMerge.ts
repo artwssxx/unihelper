@@ -1,4 +1,5 @@
 import type { Stored } from "./clientStore";
+import { cleanSpeaking } from "./speakingHistory";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
 // истории и списки объединяем, для профиля берём аккаунт, если он там есть.
@@ -67,7 +68,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     flashDecks: remote.flashDecks || l.flashDecks ? alive(newest(remote.flashDecks, l.flashDecks, (x) => x.id)) : undefined,
     flash: remote.flash || l.flash ? mergeFlash(remote.flash ?? {}, l.flash ?? {}) : undefined,
     flashDays: remote.flashDays || l.flashDays ? mergeDays(remote.flashDays ?? {}, l.flashDays ?? {}) : undefined,
-    speaking: remote.speaking || l.speaking ? byKey(remote.speaking, l.speaking, (x) => x.id).sort((a, b) => a.finishedAt.localeCompare(b.finishedAt)).slice(-30) : undefined,
+    // Speaking: только баллы; старые записи и записи с другого устройства приводим к одной форме (lib/speakingHistory.ts).
+    speaking: remote.speaking || l.speaking ? cleanSpeaking([remote.speaking, l.speaking].flatMap((x) => (Array.isArray(x) ? x : []))) : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),
     portfolio: pick("portfolio"),
     role: pick("role"),

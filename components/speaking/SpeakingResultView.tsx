@@ -9,8 +9,11 @@ import type { PronDetail, SpeakingResult } from "@/lib/speaking";
 const fmt = (b: number) => fmtNum(b);
 const dec = (x: number) => fmtNum(x, 2);
 
-/** Результат IELTS Speaking: band диапазоном («примерная оценка»), 4 критерия с цитатами, метрики и советы. */
-export default function SpeakingResultView({ r }: { r: SpeakingResult }) {
+/**
+ * Результат IELTS Speaking: band диапазоном («примерная оценка»), 4 критерия с цитатами, метрики и советы.
+ * compare — сравнение с историей до этой попытки (compareSpeaking из lib/speakingHistory.ts).
+ */
+export default function SpeakingResultView({ r, compare }: { r: SpeakingResult; compare?: { prev: number | null; best: number | null; record: boolean } | null }) {
   const m = r.metrics;
   return (
     <div className="space-y-5">
@@ -23,7 +26,13 @@ export default function SpeakingResultView({ r }: { r: SpeakingResult }) {
           { label: "Слов в ответах", value: String(m.words) },
           { label: "Оценка", value: r.source === "ai" ? "ИИ" : "по правилам" },
         ]}
-      />
+      >
+        {compare && compare.prev != null && (
+          <p className="mt-4 border-t border-navy-line pt-3 text-sm font-semibold text-navy-text">
+            {compare.record ? <span>{`Новый личный рекорд: прежний лучший ≈ ${fmt(compare.best!)}.`}</span> : <span>{`Прошлая попытка ≈ ${fmt(compare.prev)}, лучший результат ≈ ${fmt(compare.best ?? compare.prev)}.`}</span>}
+          </p>
+        )}
+      </ScoreHero>
 
       <section className="grid gap-3 md:grid-cols-2">
         {r.criteria.map((c) => (

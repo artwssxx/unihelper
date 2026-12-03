@@ -81,7 +81,7 @@ async function ensureRefCode(db: SupabaseClient, userId: string, current: string
 
 /** Проверка заданий: что уже выполнено (по данным сервера). */
 async function taskDone(db: SupabaseClient, userId: string, st: Record<string, unknown> | null, claimed: Set<string>): Promise<Record<TaskId, boolean>> {
-  const data = (st?.data ?? {}) as { profile?: unknown; mocks?: { status: string }[] };
+  const data = (st?.data ?? {}) as { profile?: unknown; mocks?: { status: string }[]; speaking?: unknown[] };
   const [card, site] = await Promise.all([
     db.from("community_profiles").select("user_id").eq("user_id", userId).maybeSingle(),
     db.from("portfolio_sites").select("visibility,content").eq("user_id", userId).maybeSingle(),
@@ -96,7 +96,7 @@ async function taskDone(db: SupabaseClient, userId: string, st: Record<string, u
     youtube: claimed.has("youtube"),
     community_card: Boolean(card.data),
     portfolio_public: site.data?.visibility === "public" && !content.hideBadge,
-    first_mock: (data.mocks ?? []).some((m) => m.status === "completed"),
+    first_mock: (data.mocks ?? []).some((m) => m.status === "completed") || (Array.isArray(data.speaking) && data.speaking.length > 0),
     feedback: claimed.has("feedback"),
   };
 }

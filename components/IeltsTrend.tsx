@@ -6,27 +6,31 @@ import EmptyState from "@/components/ui/EmptyState";
 import type { MockHistoryItem } from "@/lib/clientStore";
 import { fmtNum } from "@/lib/format";
 import type { ScoreRecord } from "@/lib/scores";
+import { cleanSpeaking, type SpeakingAttempt } from "@/lib/speakingHistory";
 
-// Динамика IELTS: официальные результаты (Overall) и моки UniHelper (Reading и Writing) на одной шкале 4–9.
+// Динамика IELTS: официальные результаты (Overall) и моки UniHelper (Reading, Writing, Speaking) на одной шкале 4–9.
 
-type Kind = "official" | "self" | "reading" | "writing";
+type Kind = "official" | "self" | "reading" | "writing" | "speaking";
 type Pt = { t: number; v: number; kind: Kind };
 // Цвета — токены (работают в обеих темах); в SVG задаём через style, атрибуты var() не понимают.
 const SERIES = [
   { id: "official", name: "Официальный / со слов (Overall)", color: "var(--acc)" },
   { id: "reading", name: "Мок Reading", color: "var(--pri)" },
   { id: "writing", name: "Мок Writing", color: "var(--pri2)" },
+  { id: "speaking", name: "Мок Speaking", color: "var(--green)" },
 ] as const;
-const KIND_NAME: Record<Kind, string> = { official: "официальный", self: "со слов", reading: "мок Reading", writing: "мок Writing" };
+const KIND_NAME: Record<Kind, string> = { official: "официальный", self: "со слов", reading: "мок Reading", writing: "мок Writing", speaking: "мок Speaking" };
 // Подпись под баллом — целыми фразами, чтобы словарь находил перевод.
 const LAST_NOTE: Record<Kind, string> = {
   official: "Последний результат — официальный.",
   self: "Последний результат — со слов, без отчёта.",
   reading: "Последний результат — мок Reading: примерная оценка, не официальный балл.",
   writing: "Последний результат — мок Writing: примерная оценка, не официальный балл.",
+  speaking: "Последний результат — мок Speaking: примерная оценка, не официальный балл.",
 };
 
-export function ieltsSeries(mocks: MockHistoryItem[], scores: ScoreRecord[]) {
+/** Ряды графика. speaking — история store.speaking (итоговый band попытки). */
+export function ieltsSeries(mocks: MockHistoryItem[], scores: ScoreRecord[], speaking: unknown = []) {
   const mock = (section: "reading" | "writing"): Pt[] =>
     mocks
       .filter((m) => m.exam === "ielts" && m.section === section && m.status === "completed" && typeof m.band === "number")
@@ -34,25 +38,26 @@ export function ieltsSeries(mocks: MockHistoryItem[], scores: ScoreRecord[]) {
   const official: Pt[] = scores
     .filter((s) => s.exam === "ielts" && typeof s.ielts?.overall === "number")
     .map((s) => ({ t: new Date(s.date).getTime(), v: s.ielts!.overall as number, kind: s.kind === "official" ? "official" : "self" }));
+  const sp: Pt[] = cleanSpeaking(speaking).map((a) => ({ t: new Date(a.finishedAt).getTime(), v: a.overall, kind: "speaking" }));
   const sort = (a: Pt[]) => a.sort((x, y) => x.t - y.t).slice(-8);
-  return { official: sort(official), reading: sort(mock("reading")), writing: sort(mock("writing")) };
+  return { official: sort(official), reading: sort(mock("reading")), writing: sort(mock("writing")), speaking: sort(sp) };
 }
 
-export default function IeltsTrend({ mocks, scores, emptyAction }: { mocks: MockHistoryItem[]; scores: ScoreRecord[]; emptyAction?: ReactNode }) {
-  const s = ieltsSeries(mocks, scores);
-  const all = [...s.official, ...s.reading, ...s.writing];
+export default function IeltsTrend({ mocks, scores, speaking, emptyAction }: { mocks: MockHistoryItem[]; scores: ScoreRecord[]; speaking?: SpeakingAttempt[]; emptyAction?: ReactNode }) {
+  const s = ieltsSeries(mocks, scores, speaking);
+  const all = [...s.official, ...s.reading, ...s.writing, ...s.speaking];
   if (!all.length) {
     return (
       <EmptyState
         className="mt-4"
         icon={<I.Chart size={20} />}
         title="Пока нет результатов IELTS"
-        text="Пройди мок IELTS Reading или Writing или добавь свой результат — здесь появится динамика band."
+        text="Пройди мок IELTS Reading, Writing или Speaking или добавь свой результат — здесь появится динамика band."
         action={emptyAction}
       />
     );
   }
-  const last = [...s.official].pop() ?? [...s.reading, ...s.writing].sort((a, b) => a.t - b.t).pop()!;
+  const last = [...s.official].pop() ?? [...s.reading, ...s.writing, ...s.speaking].sort((a, b) => a.t - b.t).pop()!;
   const t0 = Math.min(...all.map((p) => p.t)), t1 = Math.max(...all.map((p) => p.t));
   const W = 520, H = 170, L = 30, R = 10, T = 10, B = 22;
   const lo = Math.min(4, Math.floor(Math.min(...all.map((p) => p.v)))), hi = 9;

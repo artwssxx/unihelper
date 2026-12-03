@@ -27,9 +27,15 @@ describe("контекст ассистента", () => {
     expect(s).toMatch(/поступление «[^»]+», финансирование «[^»]+»/);
     expect(s).toContain("SAT Math ≈ 600–650 (хард-режим); слабые темы: Algebra");
     expect(s).toContain("IELTS Reading Пассаж 2: уровень ≈ 6 из 9");
-    expect(s).toContain("IELTS Speaking ≈ 6 (FC 6, P —)");
+    expect(s).toContain("IELTS Speaking ≈ 6 (FC 6, LR —, GRA —, P —)");
     expect(s).toContain("64 из 100");
     expect(s).not.toContain("СЕКРЕТНЫЙ");
     expect(s).toContain("1 активностей, 1 наград; оценки описаний: B×1");
+  });
+  it("Speaking: последняя попытка, прошлая и лучшая — только баллы", () => {
+    const sp = (id: string, finishedAt: string, overall: number) => ({ id, finishedAt, overall, low: overall - 0.5, high: overall + 0.5, criteria: [{ key: "fc" as const, band: overall }], source: "ai" as const, typed: false, topic: "A goal", words: 900 });
+    const s = studentSnapshot({ speaking: [sp("a", "2026-10-01T10:00:00Z", 5.5), sp("b", "2026-11-01T10:00:00Z", 6.5), sp("c", "2026-11-20T10:00:00Z", 6)] }, PROGRAMS, profile);
+    expect(s).toContain("IELTS Speaking ≈ 6 (FC 6, LR —, GRA —, P —); попыток 3, прошлая ≈ 6.5, лучшая ≈ 6.5");
+    expect(s).not.toContain("МОКИ: ещё не проходил.");
   });
 });

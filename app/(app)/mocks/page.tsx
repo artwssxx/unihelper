@@ -11,12 +11,13 @@ import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
 import { useCoins } from "@/lib/useCoins";
 import { usePlan } from "@/lib/auth";
-import { useStore } from "@/lib/clientStore";
+import { useStore, type MockHistoryItem } from "@/lib/clientStore";
 import { fmtNum, fmtOf } from "@/lib/format";
 import { SECTION_TITLE, hardModeAvailable, loadResult } from "@/lib/mocks/client";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import type { Section } from "@/lib/mocks/types";
 import { isPartial, parseScope, scopeQuery, TOPICS, type MockScope } from "@/lib/mocks/scope";
+import { criteriaLine, mockTimeline, speakingStats, type SpeakingAttempt } from "@/lib/speakingHistory";
 
 /**
  * Варианты «части мока» для карточки: значение — параметры адреса (part/topic/n). Группы — чтобы выбор читался:
@@ -56,6 +57,8 @@ export default function MocksHub() {
   const [canHard, setCanHard] = useState(true);
   useEffect(() => setCanHard(hardModeAvailable()), []);
   const history = [...(store?.mocks ?? [])].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt));
+  // «История попыток»: моки и Speaking одной лентой (лимит Free выше считается только по мокам).
+  const timeline = mockTimeline(store?.mocks ?? [], store?.speaking);
   const { limits, isPro } = usePlan();
   const coins = useCoins();
   const credits = coins.state?.unlocks.credits ?? {};
@@ -196,7 +199,7 @@ export default function MocksHub() {
             <h2 className="m-0 text-xl font-extrabold">Динамика IELTS</h2>
             <Link href="/mocks/report" className="inline-flex min-h-9 items-center gap-1 text-sm font-bold text-primary"><I.Plus size={16} /> Результат</Link>
           </div>
-          <IeltsTrend mocks={store?.mocks ?? []} scores={store?.scores ?? []} emptyAction={<Link href="/mocks/report" className="btn-secondary px-4 py-2 text-sm">Добавить результат</Link>} />
+          <IeltsTrend mocks={store?.mocks ?? []} scores={store?.scores ?? []} speaking={store?.speaking} emptyAction={<Link href="/mocks/report" className="btn-secondary px-4 py-2 text-sm">Добавить результат</Link>} />
         </div>
       </section>
 
@@ -222,7 +225,8 @@ export default function MocksHub() {
 
       <section id="history" className="card scroll-mt-24">
         <h2 className="m-0 text-xl font-extrabold">История попыток</h2>
-        {history.length === 0 ? (
+        {timeline.length > 0 && <p className="mt-1 text-sm text-muted">Баллы моков и Speaking — примерная оценка, не официальный результат.</p>}
+        {timeline.length === 0 ? (
           <EmptyState
             className="mt-4"
             icon={<I.Timer size={20} />}
@@ -233,26 +237,7 @@ export default function MocksHub() {
         ) : (
           <>
           <ul className="mt-3 divide-y divide-line-3 md:hidden">
-            {history.map((h) => {
-              const has = loadResult(h.attemptId);
-              const body = (
-                <>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{SECTION_TITLE[h.section]}</span>
-                    <span className="block text-xs text-muted">
-                      {new Date(h.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })} · {h.mode === "hard" ? "хард" : "лёгкий"}{h.part ? ` · ${h.part}` : ""}
-                    </span>
-                  </span>
-                  <span className="flex-none text-right font-bold"><MockScore h={h} /></span>
-                  {has && <I.ChevronRight size={18} className="flex-none text-muted" />}
-                </>
-              );
-              return (
-                <li key={h.attemptId}>
-                  {has ? <Link href={`/mocks/result/${h.attemptId}`} className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</Link> : <div className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</div>}
-                </li>
-              );
-            })}
+            {timeline.map((row) => (row.kind === "mock" ? <MockRowMobile key={`m-${row.item.attemptId}`} h={row.item} /> : <SpeakingRowMobile key={`s-${row.item.id}`} a={row.item} />))}
           </ul>
           <div className="mt-4 hidden md:block">
             <table className="w-full text-left text-sm">
@@ -266,23 +251,7 @@ export default function MocksHub() {
                 </tr>
               </thead>
               <tbody>
-                {history.map((h) => (
-                  <tr key={h.attemptId} className="border-t border-line-3">
-                    <td className="py-3">{new Date(h.finishedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}</td>
-                    <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}{h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}</td>
-                    <td className="py-3">{h.mode === "hard" ? <span className="pill bg-orange-soft text-orange-ink-2">хард</span> : <span className="pill bg-line-3 text-muted">лёгкий</span>}</td>
-                    <td className="py-3 font-bold">
-                      <MockScore h={h} />
-                    </td>
-                    <td className="py-1.5 text-right">
-                      {loadResult(h.attemptId) && (
-                      <Link className="inline-flex min-h-9 items-center gap-1 rounded-lg px-1 font-bold text-primary" href={`/mocks/result/${h.attemptId}`}>
-                        Разбор <I.ChevronRight size={16} />
-                      </Link>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                {timeline.map((row) => (row.kind === "mock" ? <MockRow key={`m-${row.item.attemptId}`} h={row.item} /> : <SpeakingRow key={`s-${row.item.id}`} a={row.item} />))}
               </tbody>
             </table>
           </div>
@@ -293,8 +262,88 @@ export default function MocksHub() {
   );
 }
 
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+
+/** Строка мока в истории (телефон): ссылка на разбор, если он сохранён на этом устройстве. */
+function MockRowMobile({ h }: { h: MockHistoryItem }) {
+  const has = loadResult(h.attemptId);
+  const body = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{SECTION_TITLE[h.section]}</span>
+        <span className="block text-xs text-muted">
+          {shortDate(h.finishedAt)} · {h.mode === "hard" ? "хард" : "лёгкий"}{h.part ? ` · ${h.part}` : ""}
+        </span>
+      </span>
+      <span className="flex-none text-right font-bold"><MockScore h={h} /></span>
+      {has && <I.ChevronRight size={18} className="flex-none text-muted" />}
+    </>
+  );
+  return (
+    <li>
+      {has ? <Link href={`/mocks/result/${h.attemptId}`} className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</Link> : <div className="flex min-h-[52px] items-center gap-3 py-2.5">{body}</div>}
+    </li>
+  );
+}
+
+/** Строка мока в истории (таблица на широком экране). */
+function MockRow({ h }: { h: MockHistoryItem }) {
+  return (
+    <tr className="border-t border-line-3">
+      <td className="py-3">{shortDate(h.finishedAt)}</td>
+      <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}{h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}</td>
+      <td className="py-3">{h.mode === "hard" ? <span className="pill bg-orange-soft text-orange-ink-2">хард</span> : <span className="pill bg-line-3 text-muted">лёгкий</span>}</td>
+      <td className="py-3 font-bold">
+        <MockScore h={h} />
+      </td>
+      <td className="py-1.5 text-right">
+        {loadResult(h.attemptId) && (
+        <Link className="inline-flex min-h-9 items-center gap-1 rounded-lg px-1 font-bold text-primary" href={`/mocks/result/${h.attemptId}`}>
+          Разбор <I.ChevronRight size={16} />
+        </Link>
+        )}
+      </td>
+    </tr>
+  );
+}
+
+/** Попытка Speaking в истории (телефон): только баллы; подробности и динамика — на странице Speaking. */
+function SpeakingRowMobile({ a }: { a: SpeakingAttempt }) {
+  return (
+    <li>
+      <Link href="/mocks/speaking#progress" className="flex min-h-[52px] items-center gap-3 py-2.5">
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">IELTS · Speaking</span>
+          <span className="block text-xs text-muted">{shortDate(a.finishedAt)} · {a.typed ? "текстом" : "голосом"}</span>
+        </span>
+        <span className="flex-none text-right font-bold">{`band ≈ ${fmtNum(a.overall)}`}</span>
+        <I.ChevronRight size={18} className="flex-none text-muted" />
+      </Link>
+    </li>
+  );
+}
+
+function SpeakingRow({ a }: { a: SpeakingAttempt }) {
+  return (
+    <tr className="border-t border-line-3">
+      <td className="py-3">{shortDate(a.finishedAt)}</td>
+      <td className="py-3 font-semibold">IELTS · Speaking{a.topic && <span className="block text-xs font-semibold text-muted" translate="no">{a.topic}</span>}</td>
+      <td className="py-3"><span className="pill bg-line-3 text-muted">{a.typed ? "текстом" : "голосом"}</span></td>
+      <td className="py-3 font-bold">
+        {`band ≈ ${fmtNum(a.overall)}`}
+        <span className="block text-xs font-semibold text-muted" translate="no">{criteriaLine(a, (x) => fmtNum(x))}</span>
+      </td>
+      <td className="py-1.5 text-right">
+        <Link className="inline-flex min-h-9 items-center gap-1 rounded-lg px-1 font-bold text-primary" href="/mocks/speaking#progress">
+          Динамика <I.ChevronRight size={16} />
+        </Link>
+      </td>
+    </tr>
+  );
+}
+
 /** Результат попытки: диапазон, уровень части или «прервано». */
-function MockScore({ h }: { h: NonNullable<ReturnType<typeof useStore>>["mocks"] extends (infer T)[] | undefined ? T : never }) {
+function MockScore({ h }: { h: MockHistoryItem }) {
   if (h.status === "interrupted") return <span className="text-red">прервано</span>;
   if (h.part && (h.level != null || h.raw))
     return <>{h.level != null ? `уровень ≈ ${fmtNum(h.level)}` : ""}{h.raw && <span className="block text-xs font-semibold text-muted">{`верно ${fmtOf(h.raw.correct, h.raw.total)}`}</span>}</>;
@@ -303,12 +352,13 @@ function MockScore({ h }: { h: NonNullable<ReturnType<typeof useStore>>["mocks"]
   return <>сдано</>;
 }
 
-/** IELTS Speaking голосом: отдельная карточка (свой экран, без хард-режима). */
+/** IELTS Speaking голосом: отдельная карточка (свой экран, без хард-режима), последний и лучший результат. */
 function SpeakingCard() {
   const store = useStore();
-  const last = store?.speaking?.at(-1);
+  const st = speakingStats(store?.speaking);
+  const last = st.last;
   return (
-    <section className="card lift flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+    <section id="speaking" className="card lift flex scroll-mt-24 flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
       <span className="flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-primary-soft text-primary"><I.Mic size={26} /></span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -318,7 +368,15 @@ function SpeakingCard() {
         <p className="mt-2 text-[15px] leading-relaxed text-body">
           Экзаменатор задаёт вопросы вслух, ты отвечаешь в микрофон. Оценка по 4 критериям IELTS с цитатами из твоих ответов.
         </p>
-        {last && <p className="mt-1 text-sm font-semibold text-ink-2">{`Последний результат: ≈ ${fmtNum(last.overall)} (${fmtNum(last.low)}–${fmtNum(last.high)}), примерная оценка.`}</p>}
+        {last && (
+          <>
+            <p className="mt-1 text-sm font-semibold text-ink-2">{`Последний результат: ≈ ${fmtNum(last.overall)} (${fmtNum(last.low)}–${fmtNum(last.high)}), примерная оценка.`}</p>
+            <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+              <span>{`Лучший ≈ ${fmtNum(st.best!.overall)} · попыток: ${st.count}`}</span>
+              <Link href="/mocks/speaking#progress" className="inline-flex min-h-9 items-center gap-1 font-bold text-primary">Динамика по критериям <I.ChevronRight size={16} /></Link>
+            </p>
+          </>
+        )}
       </div>
       <Link href="/mocks/speaking" className="btn-primary self-start sm:self-center">Начать Speaking</Link>
     </section>

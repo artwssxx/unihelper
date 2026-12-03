@@ -31,4 +31,18 @@ describe("сводка ребёнка для родителя", () => {
     expect(s.mocks.map((m) => m.label)).toEqual(["IELTS Reading", "SAT Math"]);
     expect(s.mocks[1]).toMatchObject({ result: "≈ 600–660", hard: true });
   });
+  it("Speaking — в общей ленте моков, только итог (без темы и критериев)", () => {
+    const s = childSummary({
+      linkId: "z", status: "active", name: "Мадина", programs: PROGRAMS,
+      data: {
+        mocks: [{ attemptId: "1", exam: "ielts", section: "reading", mode: "hard", status: "completed", finishedAt: "2026-11-10T10:00:00Z", band: 6.5 }],
+        speaking: [{ id: "s1", finishedAt: "2026-11-20T10:00:00Z", overall: 6, low: 5.5, high: 6.5, criteria: [{ key: "fc", band: 6 }], source: "ai", typed: false, topic: "A teacher", words: 900 }],
+      },
+    });
+    expect(s.mocks).toEqual([
+      { label: "IELTS Speaking", result: "≈ 6", at: "2026-11-20T10:00:00Z", hard: false },
+      { label: "IELTS Reading", result: "≈ 6,5", at: "2026-11-10T10:00:00Z", hard: true },
+    ]);
+    expect(JSON.stringify(s)).not.toContain("A teacher");
+  });
 });

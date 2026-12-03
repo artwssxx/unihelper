@@ -6,6 +6,7 @@ import { ACHIEVEMENTS, DAILY_BONUS, PROGRESS, QUESTS, levelBonus, levelOf, type 
 import type { MockHistoryItem } from "./clientStore";
 import { withMocks } from "./mocks/profileLink";
 import { scoreProfile } from "./scoring/strength";
+import { cleanSpeaking } from "./speakingHistory";
 import type { Profile } from "./types";
 
 export type StudentData = {
@@ -13,6 +14,8 @@ export type StudentData = {
   mocks?: MockHistoryItem[];
   roadmap?: Record<string, string>;
   lessons?: Record<string, { watched: boolean }>;
+  /** Попытки IELTS Speaking (store.speaking): считаются моками, итоговый band — в личный рекорд IELTS. */
+  speaking?: unknown;
 };
 export type Baselines = { strengthMax?: number; satBest?: number; ieltsBest?: number };
 export type Award = { amount: number; reason: string; ref: string };
@@ -23,9 +26,10 @@ export function metricsOf(d: StudentData, streak: number, invites: number): Metr
   const done = (d.mocks ?? []).filter((m) => m.status === "completed");
   const best = (section: string) => Math.max(0, ...done.filter((m) => m.exam === "sat" && m.section === section).map((m) => mid(m) ?? 0));
   const math = best("math"), rw = best("rw");
-  const bands = done.filter((m) => m.exam === "ielts" && m.band != null).map((m) => m.band!);
+  const speaking = cleanSpeaking(d.speaking);
+  const bands = [...done.filter((m) => m.exam === "ielts" && m.band != null).map((m) => m.band!), ...speaking.map((a) => a.overall)];
   return {
-    mocks: done.length,
+    mocks: done.length + speaking.length,
     bestSat: math && rw ? math + rw : null,
     bestIelts: bands.length ? Math.max(...bands) : null,
     strength: d.profile ? scoreProfile(withMocks(d.profile, d.mocks ?? [])).score : 0,
