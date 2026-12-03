@@ -17,7 +17,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
   COUNTRY_LANG, dedupeQdr, ETER_FIELDS, eterFacts, eterMerge, eterNames, qaFact, qaRecords, qaSummaries, qdrPrograms, qdrProgramRec,
-  qdrQualifications, type EterHei, type EterRow, type QaOrg, type QdrQual,
+  qdrQualifications, type EqfFallback, type EterHei, type EterRow, type QaOrg, type QdrQual,
 } from "@/lib/ingest/europeRegisters";
 import { parseTurtle, zipEntries } from "@/lib/ingest/europeRegistersTtl";
 import { factProblems, factRow, sameKeyBatches, type FactDraft } from "@/lib/ingest/factDraft";
@@ -41,7 +41,17 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const OTHER_AGENTS = new Set(["FR", "AU", "US", "PL", "FI", "IT", "ES", "NL", "SE", "NO", "DK", "EE", "PT", "GB"]);
 
 /** Наборы QDR с программами бакалавриата/магистратуры (EQF 6–7) и страна. Остальные — см. отчёт и аудит. */
-const QDR_COUNTRIES: Record<string, string> = { aut: "AT", bel: "BE", lva: "LV", svn: "SI", mlt: "MT", grc: "GR" };
+// fallback — можно ли брать степень только по EQF, когда в названии нет «бакалавр/магистр»: AT (studienwahl.at — только программы
+// вузов), SI и IE для EQF 6 («diplomirani … (UN)», «Computer Science»); EQF 7 без «магистра» в SI/LV/IE — ординатура,
+// специализации, сертификаты. BE, MT, GR — только по названию.
+const QDR_COUNTRIES: Record<string, { country: string; fallback: EqfFallback }> = {
+  aut: { country: "AT", fallback: { 6: true, 7: true } },
+  bel: { country: "BE", fallback: { 6: false, 7: false } },
+  lva: { country: "LV", fallback: { 6: false, 7: false } },
+  svn: { country: "SI", fallback: { 6: true, 7: false } },
+  mlt: { country: "MT", fallback: { 6: false, 7: false } },
+  grc: { country: "GR", fallback: { 6: false, 7: false } },
+};
 
 // ── Карточки источников (аудит) ────────────────────────────────────────────
 
@@ -345,7 +355,7 @@ async function deqarPart(ctx: Ctx, index: Index): Promise<Counters> {
 
 interface QdrLoad { recs: ProgramRec[]; names: Map<string, string[]>; release: { version: string; released_at: null; url: string; checksum: string; records: number } }
 
-async function loadQdr(ctx: Ctx, code: string, country: string, sourceId: string): Promise<QdrLoad> {
+async function loadQdr(ctx: Ctx, code: string, country: string, sourceId: string, fallback: EqfFallback): Promise<QdrLoad> {
   const info = { bytes: 0, hash: createHash("sha256") };
   const quals = new Map<string, QdrQual>();
   for await (const g of qdrGraphs(ctx, `country/${code}`, /^qualifications-/, info)) qdrQualifications(g, quals);
@@ -356,7 +366,7 @@ async function loadQdr(ctx: Ctx, code: string, country: string, sourceId: string
     for (const p of qdrPrograms(g, quals)) {
       raw++;
       const instKey = (p.provider.ids[0] ?? `name:${normName(p.provider.name)}`).slice(0, 300);
-      const rec = qdrProgramRec(p, { sourceId, country, instKey, portal: null });
+      const rec = qdrProgramRec(p, { sourceId, country, instKey, portal: null, fallback });
       if (!rec) continue;
       recs.push(rec);
       names.set(instKey, [...new Set([...(names.get(instKey) ?? []), ...p.provider.names])]);
@@ -415,8 +425,8 @@ async function savePrograms(ctx: Ctx, index: Index, sourceId: string, country: s
 
 async function qdrPart(ctx: Ctx, index: Index): Promise<Counters> {
   const out: Counters = {};
-  for (const [code, country] of Object.entries(QDR_COUNTRIES)) {
-    const load = await loadQdr(ctx, code, country, "europass_qdr");
+  for (const [code, { country, fallback }] of Object.entries(QDR_COUNTRIES)) {
+    const load = await loadQdr(ctx, code, country, "europass_qdr", fallback);
     const { c } = await savePrograms(ctx, index, "europass_qdr", country, load);
     ctx.log(`europass_qdr ${country}`, JSON.stringify(c));
     for (const [k, v] of Object.entries(c)) out[k] = (out[k] ?? 0) + v;
@@ -425,7 +435,7 @@ async function qdrPart(ctx: Ctx, index: Index): Promise<Counters> {
 }
 
 async function qqiPart(ctx: Ctx, index: Index): Promise<Counters> {
-  const load = await loadQdr(ctx, "irl", "IE", "qqi");
+  const load = await loadQdr(ctx, "irl", "IE", "qqi", { 6: true, 7: false });
   const { c, instOf } = await savePrograms(ctx, index, "qqi", "IE", load);
   // Факты по вузам: есть в реестре QQI и сколько степеней (бакалавриат/магистратура) там опубликовано.
   const perInst = new Map<string, number>();

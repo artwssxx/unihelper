@@ -554,23 +554,29 @@ export function qdrPrograms(g: TtlGraph, quals: Map<string, QdrQual> = new Map()
   return out;
 }
 
-/** Не степень, хотя в названии есть «bachelor/master»: вторые бакалавриаты/магистратуры Фландрии, послевузовские сертификаты, курсы. */
-const NOT_DEGREE_FIRST = /bachelor-na-bachelor|banaba|master-na-master|manama|post-?\s?gradua(at|te)\s+(certificate|diploma|cert\b)|lehrgang|zertifikat|weiterbildung|getuigschrift/i;
+/** Не степень, хотя в названии есть «bachelor/master»: вторые бакалавриаты/магистратуры Фландрии, послевузовские сертификаты, курсы, экзамены мастера. */
+const NOT_DEGREE_FIRST = /bachelor-na-bachelor|banaba|master-na-master|manama|post-?\s?gradua(at|te)\s+(certificate|diploma|cert\b)|\bPG\.?\s?(cert|dip)|\bSP\.?\s?cert|lehrgang|zertifikat|weiterbildung|getuigschrift|meisterprüfung|befähigungsprüfung|ausbildung zu/i;
 const NOT_DEGREE = /\b(certificate|cert|award|diploma|micro-?credential|module|short course|special purpose|minor|summer school|cpd)\b/i;
-const BACHELOR = /bachelor|bakalaur|baccalaur|\bB\.?(A|Sc|Eng|Ed|Comm|Mus|Bus|BS)\b|\bBSc\b|\bLLB\b/i;
-const MASTER = /master|magist|\bM\.?(A|Sc|Eng|BA|Ed|Phil|Res|Arch|Mus)\b|\bMSc\b|\bLLM\b|\bMBA\b/i;
+const BACHELOR = /bachelor|bakalaur|baccalaur|undergraduate|\bB\.?\s?(A|Sc|Eng|Ed|Comm|Mus|Bus|BS)\b|\bBSc\b|\bLL\.?B\b/i;
+const MASTER = /master|magist|postgraduate (studies )?program|\bM\.?\s?(A|Sc|S|Eng|BA|Ed|Phil|Res|Arch|Mus|Litt|BS|FA|PH|Econ)\b|\bMSc\b|\bLL\.?M\b|\bMBA\b/i;
+
+/** Можно ли определить степень только по EQF, если в названии нет «бакалавр/магистр» (зависит от набора страны). */
+export type EqfFallback = { 6: boolean; 7: boolean };
 
 /**
- * Уровень программы для каталога: по названию (бакалавр/магистр), иначе по EQF (6 — бакалавриат, 7 — магистратура).
+ * Уровень программы для каталога: по названию (бакалавр/магистр), иначе — по EQF (6 — бакалавриат, 7 — магистратура), если это
+ * разрешено для набора страны (в Латвии и Словении EQF 7 без «магистра» — ординатура и специализации, не магистратура).
  * Сертификаты, «award», дипломы и курсы повышения квалификации того же уровня EQF — не степень: null (не берём).
  */
-export function qdrDegree(p: Pick<QdrProgram, "title" | "titleLocal" | "eqf">): DegreeLevel | null {
+export function qdrDegree(p: Pick<QdrProgram, "title" | "titleLocal" | "eqf">, fallback: EqfFallback = { 6: true, 7: true }): DegreeLevel | null {
   const t = `${p.title} ${p.titleLocal ?? ""}`;
   if (NOT_DEGREE_FIRST.test(t)) return null;
   if (BACHELOR.test(t)) return "bachelor";
   if (MASTER.test(t)) return "master";
   if (NOT_DEGREE.test(t)) return null;
-  return p.eqf === 6 ? "bachelor" : p.eqf === 7 ? "master" : null;
+  if (p.eqf === 6 && fallback[6]) return "bachelor";
+  if (p.eqf === 7 && fallback[7]) return "master";
+  return null;
 }
 
 /** Повторы одной программы (разные наборы, кампусы, годы): один вуз + название + уровень — одна запись. */
@@ -584,10 +590,11 @@ export function dedupeQdr<T extends { instKey: string; row: { name: string; degr
 }
 
 /** Программа QDR → запись catalog_programs (вуз сопоставляет адаптер по instKey). */
-export function qdrProgramRec(p: QdrProgram, o: { sourceId: string; country: string; instKey: string; portal: string | null }): ProgramRec | null {
-  const level = qdrDegree(p);
+export function qdrProgramRec(p: QdrProgram, o: { sourceId: string; country: string; instKey: string; portal: string | null; fallback?: EqfFallback }): ProgramRec | null {
+  const level = qdrDegree(p, o.fallback);
   if (!level) return null;
-  const field = p.isced ? ISCED_F_RU[p.isced.slice(0, 2)] ?? null : null;
+  // «000» и подобные — код не указан (у Фландрии), а не «общие программы» (0011 и т. п.).
+  const field = p.isced && !/^0+$/.test(p.isced) ? ISCED_F_RU[p.isced.slice(0, 2)] ?? null : null;
   return {
     instKey: o.instKey,
     instName: p.provider.name,

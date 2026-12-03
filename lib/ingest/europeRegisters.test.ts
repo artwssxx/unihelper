@@ -195,6 +195,7 @@ describe("Europass QDR: программы", () => {
   it("запись каталога: уровень, направление ISCED-F; сертификат — не степень", () => {
     const rec = qdrProgramRec(progs[0], { sourceId: "europass_qdr", country: "BE", instKey: "110114", portal: null })!;
     expect(rec.row).toMatchObject({ external_key: "europass_qdr:11111111-2222-3333-4444-555555555555", degree_level: "bachelor", field: "Информационные технологии", country_code: "BE" });
+    expect(qdrProgramRec({ ...progs[0], isced: "000" }, { sourceId: "europass_qdr", country: "BE", instKey: "110114", portal: null })!.row.field).toBeNull();
     expect(qdrProgramRec(progs[1], { sourceId: "europass_qdr", country: "BE", instKey: "110114", portal: null })).toBeNull();
     expect(dedupeQdr([rec, { ...rec, row: { ...rec.row, external_key: "x" } }])).toHaveLength(1);
   });
@@ -207,6 +208,18 @@ describe("Europass QDR: программы", () => {
     expect(qdrDegree({ title: "Award in Gifted Education", titleLocal: null, eqf: 6 })).toBeNull();
     expect(qdrDegree({ title: "Allgemeine Linguistik", titleLocal: null, eqf: 7 })).toBe("master");
     expect(qdrDegree({ title: "Nursing", titleLocal: null, eqf: 6 })).toBe("bachelor");
+    expect(qdrDegree({ title: "MPhil (History and Geography)", titleLocal: null, eqf: 7 }, { 6: true, 7: false })).toBe("master");
+    expect(qdrDegree({ title: "M.ED. SCHOOL GUIDANCE COUNSELLING", titleLocal: null, eqf: 7 }, { 6: true, 7: false })).toBe("master");
+    expect(qdrDegree({ title: "PG.Cert. Strat & Organ Mgt DO", titleLocal: null, eqf: 7 })).toBeNull();
+    expect(qdrDegree({ title: "Meisterprüfung für das Handwerk der FloristInnen", titleLocal: null, eqf: 6 })).toBeNull();
+    expect(qdrDegree({ title: "Undergraduate Studies Program of the Department of Psychology", titleLocal: null, eqf: 6 }, { 6: false, 7: false })).toBe("bachelor");
+  });
+
+  it("без «бакалавр/магистр» в названии — по EQF, только если набор страны это разрешает", () => {
+    // Латвия: EQF 7 без слова «магистр» — ординатура (не магистратура).
+    expect(qdrDegree({ title: "Rheumatologist (RSU)", titleLocal: null, eqf: 7 }, { 6: false, 7: false })).toBeNull();
+    expect(qdrDegree({ title: "Supervision specialist", titleLocal: null, eqf: 7 }, { 6: true, 7: false })).toBeNull();
+    expect(qdrDegree({ title: "Diplomirani ekonomist (VS)", titleLocal: null, eqf: 6 }, { 6: true, 7: false })).toBe("bachelor");
   });
 
   it("продолжительность, язык, факультет", () => {

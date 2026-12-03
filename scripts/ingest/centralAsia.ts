@@ -214,6 +214,22 @@ async function resolveInsts(ctx: Ctx, country: string, namespace: string, source
   return { map, c };
 }
 
+/**
+ * Запись программ с повтором: при нагрузке на базу пачка upsert иногда падает по statement timeout. Upsert идемпотентен,
+ * поэтому повторяем весь вызов (каждая попытка — отдельный запуск в ingestion_runs, неудачные остаются со статусом failed).
+ */
+async function saveProgramsRetry(ctx: Ctx, recs: ProgramRec[], o: Parameters<typeof savePrograms>[2]) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await savePrograms(ctx, recs, o);
+    } catch (e) {
+      if (attempt >= 4 || !/statement timeout/i.test(String(e))) throw e;
+      ctx.log(`запись программ: ${String(e).slice(0, 120)} — повтор ${attempt + 1} через ${20 * attempt} с`);
+      await sleep(20000 * attempt);
+    }
+  }
+}
+
 const prefixed = (p: string, o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [`${p}${k}`, v]));
 const uniqLabels = (xs: { alias: string | null | undefined; lang: string | null }[]) => {
   const seen = new Set<string>();
@@ -412,7 +428,7 @@ async function epvo(ctx: Ctx): Promise<Record<string, number>> {
   }));
   const { map, c } = await resolveInsts(ctx, "KZ", "epvo", source, src, ctx.limit ? new Set(list.map((u) => String(u.id))) : null);
   const release = { version: `epvo-${TODAY}`, released_at: TODAY, url: "https://epvo.kz/" };
-  const pc = await savePrograms(ctx, recs, { source, release, country: "KZ", idNamespace: "epvo", createMissing: false });
+  const pc = await saveProgramsRetry(ctx, recs, { source, release, country: "KZ", idNamespace: "epvo", createMissing: false });
 
   // Факты вуза: контингент (ЕПВО, на дату запроса), языки, аккредитация, тип, число программ.
   const progCount = new Map<string, number>();
@@ -486,7 +502,7 @@ async function kgEdugate(ctx: Ctx): Promise<Record<string, number>> {
   const src: SrcInst[] = univs.map((u) => ({ key: String(u.id_univ), name: u.university, labels: uniqLabels([{ alias: u.university, lang: "ru" }]), host: hostOf(u.url), city: null }));
   const { map, c } = await resolveInsts(ctx, "KG", "kg_edugate", source, src, ctx.limit ? new Set(list.map((u) => String(u.id_univ))) : null);
   const release = { version: `edugate-${yr.years_education}-${TODAY}`, released_at: TODAY, url: "https://edugate.ilim.gov.kg/edugate/opendata" };
-  const pc = await savePrograms(ctx, recs, { source, release, country: "KG", idNamespace: "kg_edugate", createMissing: false });
+  const pc = await saveProgramsRetry(ctx, recs, { source, release, country: "KG", idNamespace: "kg_edugate", createMissing: false });
   const progCount = new Map<string, number>();
   for (const r of recs) progCount.set(r.instKey, (progCount.get(r.instKey) ?? 0) + 1);
   const facts = list.flatMap((u) => {
@@ -562,7 +578,7 @@ async function tjNtc(ctx: Ctx): Promise<Record<string, number>> {
   });
   const { map, c } = await resolveInsts(ctx, "TJ", "tj_ntc", source, src, ctx.limit ? keep : null);
   const release = { version: "nakshai-kabul-2026-2027", released_at: "2026-01-29", url: NTC_PAGE };
-  const pc = await savePrograms(ctx, recs, { source, release, country: "TJ", idNamespace: "tj_ntc", createMissing: false });
+  const pc = await saveProgramsRetry(ctx, recs, { source, release, country: "TJ", idNamespace: "tj_ntc", createMissing: false });
   const agg = new Map<string, { grant: number; contract: number; n: number }>();
   for (const p of recs) {
     const a = agg.get(p.instKey) ?? { grant: 0, contract: 0, n: 0 };
