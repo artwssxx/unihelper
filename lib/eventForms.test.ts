@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, parseOwner, parseReviewCallback, reviewKeyboard, sniffType, validateApplication,
-  type ApplicationCfg,
-} from "./eventForms";
+import { type ApplicationCfg, applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, normTelegram, parseOwner, parseReviewCallback, reviewKeyboard, sniffType, validateApplication, visibleFieldIds } from "./eventForms";
 import { applicationCfgSchema } from "./content/schemas";
 
 const cfg: ApplicationCfg = {
@@ -76,5 +73,55 @@ describe("заявки на ивенты", () => {
     expect(applicationCfgSchema.safeParse(cfg).success).toBe(true);
     expect(applicationCfgSchema.safeParse({ ...cfg, fields: [{ id: "x", type: "select", label: "X", options: [] }] }).success).toBe(false);
     expect(applicationCfgSchema.safeParse({ ...cfg, payment: { ...cfg.payment, card: "" } }).success).toBe(false);
+  });
+});
+
+describe("ветвления, Telegram и документы организатора", () => {
+  const team: ApplicationCfg = {
+    ...emptyApplication(),
+    fields: [
+      { id: "mode", type: "select", label: "Команда", required: true, options: ["Есть команда (5 чел.)", "Участвую один / одна"], display: "buttons" },
+      { id: "m1", type: "telegram", label: "@username участника 1", required: true, showIf: { field: "mode", values: ["Есть команда (5 чел.)"] } },
+      { id: "m2", type: "telegram", label: "@username участника 2", required: true, showIf: { field: "mode", values: ["Есть команда (5 чел.)"] } },
+      { id: "solo", type: "textarea", label: "Чем можешь помочь команде?", required: true, showIf: { field: "mode", values: ["Участвую один / одна"] } },
+      { id: "laptop", type: "checkbox", label: "Есть ноутбук" },
+      { id: "why", type: "text", label: "Почему без ноутбука?", required: true, showIf: { field: "laptop", values: ["нет"] } },
+      // Зависит от скрытого поля — тоже скрыто.
+      { id: "deep", type: "text", label: "Название команды", required: true, showIf: { field: "solo", values: ["x"] } },
+    ],
+    consents: [{ id: "offer", text: "Принимаю условия оферты", required: true, attachment: { url: "https://x.supabase.co/storage/v1/object/public/event-covers/docs/a.pdf", name: "PDF-оферта и регламент" } }],
+  };
+  it("видимость: ветка по выбору, галочка «да/нет», зависимость от скрытого поля", () => {
+    expect([...visibleFieldIds(team, { mode: "Есть команда (5 чел.)", laptop: true })]).toEqual(["mode", "m1", "m2", "laptop"]);
+    expect([...visibleFieldIds(team, { mode: "Участвую один / одна", laptop: false })]).toEqual(["mode", "solo", "laptop", "why"]);
+    expect([...visibleFieldIds(team, {})]).toEqual(["mode", "laptop", "why"]);
+  });
+  it("проверка: обязательные только в видимой ветке; @username проверяется", () => {
+    const e1 = validateApplication(team, { mode: "Есть команда (5 чел.)", m1: "@ab", laptop: true }, { offer: true }, []);
+    expect(Object.keys(e1).sort()).toEqual(["m1", "m2"]);
+    expect(e1.m1).toContain("@username");
+    expect(validateApplication(team, { mode: "Участвую один / одна", solo: "Дизайн и презентация", laptop: true }, { offer: true }, [])).toEqual({});
+    expect(normTelegram("https://t.me/Some_User")).toBe("@Some_User");
+    expect(normTelegram("@1abc")).toBeNull();
+  });
+  it("ответы скрытой ветки не сохраняются, карточка для бота их не показывает", () => {
+    const clean = cleanAnswers(team, { mode: "Участвую один / одна", m1: "@someone1", solo: "Помогу с кодом", laptop: true, why: "—" });
+    expect(clean).toEqual({ mode: "Участвую один / одна", solo: "Помогу с кодом", laptop: true });
+    expect(cleanAnswers(team, { mode: "Есть команда (5 чел.)", m1: "t.me/friend_one", m2: "friend_two" })).toMatchObject({ m1: "@friend_one", m2: "@friend_two" });
+    const card = applicationCard({ eventTitle: "Хакатон", status: "submitted", cfg: team, answers: clean, consents: { offer: true }, files: [], createdAt: "2026-12-03T10:00:00Z", shortId: "abcd1234" });
+    expect(card).toContain("Чем можешь помочь команде?");
+    expect(card).not.toContain("участника 1");
+  });
+  it("схема: условие — только по вопросу выше и его вариантами; документ — по https", () => {
+    // «deep» зависит от текстового поля — так нельзя (только выбор или галочка).
+    expect(applicationCfgSchema.safeParse(team).success).toBe(false);
+    const ok = { ...team, fields: team.fields.filter((f) => f.id !== "deep") };
+    expect(applicationCfgSchema.safeParse(ok).success).toBe(true);
+    const below = { ...ok, fields: [team.fields[1], team.fields[0]] };
+    expect(applicationCfgSchema.safeParse(below).success).toBe(false);
+    const badValue = { ...ok, fields: [team.fields[0], { ...team.fields[1], showIf: { field: "mode", values: ["Нет такого"] } }] };
+    expect(applicationCfgSchema.safeParse(badValue).success).toBe(false);
+    const http = { ...ok, consents: [{ ...team.consents[0], attachment: { url: "http://x.test/a.pdf", name: "Оферта" } }] };
+    expect(applicationCfgSchema.safeParse(http).success).toBe(false);
   });
 });

@@ -1,10 +1,12 @@
 "use client";
 
-import { emptyApplication, FIELD_TYPE_LABEL, FIELD_TYPES, PREFILL, type ApplicationCfg, type Consent, type FieldType, type FormField, type Prefill } from "@/lib/eventForms";
-import { useEffect } from "react";
+import { CONTROL_TYPES, controlValues, emptyApplication, FIELD_TYPE_LABEL, FIELD_TYPES, PREFILL, type ApplicationCfg, type Attachment, type Consent, type FieldType, type FormField, type Prefill } from "@/lib/eventForms";
+import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
 
 // Конструктор заявки на ивент UniHelper (админка): владелец в боте, срок, пояснение, поля любых типов, согласия, оплата.
+// Ветвления: поле можно показывать только при нужном ответе на вопрос выше (выбор или галочка). К вопросу, пояснению
+// или согласию можно прикрепить документ (оферта, регламент) — у ученика это кнопка «Открыть».
 
 const slug = (s: string, taken: string[]) => {
   const base = s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 24) || "field";
@@ -34,6 +36,12 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
   const addField = (type: FieldType) =>
     set({ fields: [...cfg.fields, { id: slug(type, cfg.fields.map((f) => f.id)), type, label: "", required: type !== "info", ...(type === "select" || type === "multiselect" ? { options: ["Вариант 1", "Вариант 2"] } : {}) }] });
   const setConsent = (i: number, p: Partial<Consent>) => set({ consents: cfg.consents.map((c, j) => (j === i ? { ...c, ...p } : c)) });
+  // Копия поля (с тем же условием) — например, 4 поля «@username участника» для команды.
+  const duplicate = (i: number) => {
+    const f = cfg.fields[i];
+    const copy: FormField = { ...f, id: slug(f.id.replace(/_\d+$/, ""), cfg.fields.map((x) => x.id)), label: f.label };
+    set({ fields: [...cfg.fields.slice(0, i + 1), copy, ...cfg.fields.slice(i + 1)] });
+  };
 
   return (
     <div className="space-y-5 rounded-2xl border border-line p-4 sm:col-span-2">
@@ -70,6 +78,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
                 </label>
               )}
               <div className="ml-auto flex gap-1">
+                <button type="button" className="btn-secondary min-h-9 px-2 py-1" aria-label="Копировать поле" title="Копировать поле" onClick={() => duplicate(i)}><I.Copy size={16} /></button>
                 <button type="button" className="btn-secondary min-h-9 px-2 py-1" aria-label="Выше" disabled={i === 0} onClick={() => set({ fields: move(cfg.fields, i, -1) })}><I.ChevronUp size={16} /></button>
                 <button type="button" className="btn-secondary min-h-9 px-2 py-1" aria-label="Ниже" disabled={i === cfg.fields.length - 1} onClick={() => set({ fields: move(cfg.fields, i, 1) })}><I.ChevronDown size={16} /></button>
                 <button type="button" className="btn-secondary min-h-9 px-2 py-1 text-red" aria-label="Удалить поле" onClick={() => set({ fields: cfg.fields.filter((_, j) => j !== i) })}><I.Trash size={16} /></button>
@@ -82,6 +91,14 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
                 <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.options ?? []).join("\n")} onChange={(e) => setField(i, { options: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
               </label>
             )}
+            {f.type === "select" && (
+              <label className="flex items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" className="h-4 w-4" checked={f.display === "buttons"} onChange={(e) => setField(i, { display: e.target.checked ? "buttons" : undefined })} />
+                Показывать большими кнопками (например «Есть команда» / «Участвую один»)
+              </label>
+            )}
+            <ShowIfEditor f={f} before={cfg.fields.slice(0, i)} onChange={(showIf) => setField(i, { showIf })} />
+            <AttachmentEditor value={f.attachment ?? null} onChange={(attachment) => setField(i, { attachment })} />
             <div className="grid gap-2 sm:grid-cols-2">
               <input className="input text-sm font-normal" value={f.help ?? ""} placeholder={f.type === "info" ? "Текст пояснения" : "Подсказка под полем (необязательно)"} onChange={(e) => setField(i, { help: e.target.value || undefined })} />
               {["text", "phone", "email"].includes(f.type) ? (
@@ -108,6 +125,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
             <textarea className="input min-h-16 flex-[1_1_260px] text-sm font-normal" value={c.text} placeholder="Например: «Согласен(на) на фото- и видеосъёмку на ивенте»" onChange={(e) => setConsent(i, { text: e.target.value })} />
             <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" className="h-4 w-4" checked={c.required} onChange={(e) => setConsent(i, { required: e.target.checked })} /> обязательное</label>
             <button type="button" className="btn-secondary min-h-9 px-2 py-1 text-red" aria-label="Удалить согласие" onClick={() => set({ consents: cfg.consents.filter((_, j) => j !== i) })}><I.Trash size={16} /></button>
+            <div className="w-full"><AttachmentEditor value={c.attachment ?? null} onChange={(attachment) => setConsent(i, { attachment })} hint="например оферта или регламент — ученик откроет его перед галочкой" /></div>
           </div>
         ))}
         <button type="button" className="chip min-h-9 px-3 py-1.5 text-sm" onClick={() => set({ consents: [...cfg.consents, { id: slug("consent", cfg.consents.map((x) => x.id)), text: "", required: true }] })}><I.Plus size={14} /> Согласие</button>
@@ -141,6 +159,84 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+/** «Показывать, только если…»: вопрос выше (выбор или галочка) и нужные ответы. */
+function ShowIfEditor({ f, before, onChange }: { f: FormField; before: FormField[]; onChange: (v: FormField["showIf"]) => void }) {
+  const controls = before.filter((x) => CONTROL_TYPES.includes(x.type));
+  if (!controls.length && !f.showIf) return null;
+  const ctl = controls.find((x) => x.id === f.showIf?.field) ?? null;
+  const values = f.showIf?.values ?? [];
+  return (
+    <div className="rounded-lg bg-line-3 p-2.5 text-sm">
+      <label className="flex flex-wrap items-center gap-2 font-semibold">
+        Показывать
+        <select className="input w-auto py-1.5 text-sm" value={ctl?.id ?? ""} onChange={(e) => {
+          const c = controls.find((x) => x.id === e.target.value);
+          onChange(c ? { field: c.id, values: controlValues(c).slice(0, 1) } : null);
+        }}>
+          <option value="">всегда</option>
+          {controls.map((c) => <option key={c.id} value={c.id}>{`если «${(c.label || c.id).slice(0, 40)}» —`}</option>)}
+        </select>
+      </label>
+      {ctl && (
+        <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="При каких ответах показывать">
+          {controlValues(ctl).map((v) => (
+            <button key={v} type="button" className="chip min-h-9 px-3 py-1 text-sm" data-on={values.includes(v)} aria-pressed={values.includes(v)}
+              onClick={() => {
+                const next = values.includes(v) ? values.filter((x) => x !== v) : [...values, v];
+                onChange(next.length ? { field: ctl.id, values: next } : null);
+              }}>
+              {v}
+            </button>
+          ))}
+        </div>
+      )}
+      {f.showIf && !ctl && <p className="mt-1 text-xs text-red">Вопрос для условия удалён или стоит ниже — выбери другой.</p>}
+    </div>
+  );
+}
+
+/** Документ организатора: загрузка (PDF или картинка до 4 МБ) или ссылка, и подпись кнопки. */
+function AttachmentEditor({ value, onChange, hint = "оферта, регламент, положение — ученик откроет его кнопкой" }: { value: Attachment | null; onChange: (v: Attachment | null) => void; hint?: string }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  async function upload(file: File) {
+    setBusy(true);
+    setErr("");
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("folder", "docs");
+    const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).catch(() => null);
+    const j = r?.ok ? ((await r.json()) as { url?: string }) : null;
+    setBusy(false);
+    if (j?.url) onChange({ url: j.url, name: value?.name || file.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 120) || "Документ" });
+    else setErr("Не получилось загрузить: нужен PDF, JPG, PNG или WEBP до 4 МБ.");
+  }
+  if (!value) {
+    return (
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+        <label className="chip min-h-9 cursor-pointer px-3 py-1.5 text-sm">
+          <I.FileDoc size={14} /> {busy ? "Загружаем…" : "Прикрепить документ"}
+          <input type="file" className="sr-only" accept="application/pdf,image/jpeg,image/png,image/webp" disabled={busy} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+        </label>
+        <span>{hint}</span>
+        {err && <span className="font-semibold text-red">{err}</span>}
+      </div>
+    );
+  }
+  return (
+    <div className="grid gap-2 rounded-lg border border-line p-2.5 sm:grid-cols-[1fr_auto]">
+      <label className="block text-xs font-semibold text-muted">
+        Подпись кнопки
+        <input className="input mt-1 text-sm font-normal text-ink" value={value.name} maxLength={120} placeholder="PDF-оферта и регламент" onChange={(e) => onChange({ ...value, name: e.target.value })} />
+      </label>
+      <div className="flex items-end gap-2">
+        <a href={value.url} target="_blank" rel="noopener noreferrer" className="btn-secondary min-h-9 px-3 py-1.5 text-sm"><I.FileDoc size={14} /> Открыть</a>
+        <button type="button" className="btn-secondary min-h-9 px-2 py-1 text-red" aria-label="Убрать документ" onClick={() => onChange(null)}><I.Trash size={16} /></button>
+      </div>
     </div>
   );
 }

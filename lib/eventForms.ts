@@ -1,11 +1,11 @@
 // Заявки на ивенты UniHelper (registrationMode = "application"): форма из полей, согласия, оплата с чеком, статусы.
 // Чистые функции без зависимостей — общие для сайта, сервера и бота (с тестами в eventForms.test.ts).
 
-export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "url", "date", "select", "multiselect", "checkbox", "file", "info"] as const;
+export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select", "multiselect", "checkbox", "file", "info"] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
 export const FIELD_TYPE_LABEL: Record<FieldType, string> = {
-  text: "Строка", textarea: "Длинный ответ", number: "Число", email: "Почта", phone: "Телефон", url: "Ссылка", date: "Дата",
+  text: "Строка", textarea: "Длинный ответ", number: "Число", email: "Почта", phone: "Телефон", telegram: "Telegram (@username)", url: "Ссылка", date: "Дата",
   select: "Выбор одного (список)", multiselect: "Выбор нескольких (галочки)", checkbox: "Одна галочка (да/нет)", file: "Файл", info: "Пояснение (без ответа)",
 };
 
@@ -13,20 +13,37 @@ export const FIELD_TYPE_LABEL: Record<FieldType, string> = {
 export const PREFILL = { name: "Имя и фамилия", phone: "Телефон", email: "Почта", grade: "Класс / курс", city: "Город", school: "Школа / лицей" } as const;
 export type Prefill = keyof typeof PREFILL;
 
+/** Файл от организатора (оферта, регламент, положение) — кнопка «Открыть» у вопроса или согласия. */
+export interface Attachment {
+  url: string;
+  /** Подпись кнопки, например «PDF-оферта и регламент». */
+  name: string;
+}
+/** Показывать поле, только если на более ранний вопрос (выбор или галочка) дан один из ответов. */
+export interface ShowIf {
+  field: string;
+  /** Варианты выбора; у галочки — «да» или «нет». */
+  values: string[];
+}
 export interface FormField {
   id: string;
   type: FieldType;
   label: string;
   required?: boolean;
   options?: string[];
+  /** Выбор одного: большими кнопками (как «Есть команда / Участвую один») вместо списка. */
+  display?: "list" | "buttons";
   help?: string;
   placeholder?: string;
   prefill?: Prefill | null;
+  showIf?: ShowIf | null;
+  attachment?: Attachment | null;
 }
 export interface Consent {
   id: string;
   text: string;
   required: boolean;
+  attachment?: Attachment | null;
 }
 export interface PaymentCfg {
   enabled: boolean;
@@ -102,11 +119,44 @@ const PHONE = /^\+?[\d\s()-]{7,20}$/;
 const URL_RE = /^https?:\/\/[^\s]+\.[^\s]+$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Ошибки заявки: { id поля или consent:<id> или receipt → текст }. Пустой объект — всё верно. */
+// ── Ветвления: поле видно, только если на управляющий вопрос дан нужный ответ ──
+
+/** Поля, от которых может зависеть другое поле: выбор одного, нескольких и галочка. */
+export const CONTROL_TYPES: FieldType[] = ["select", "multiselect", "checkbox"];
+/** Варианты ответа управляющего поля (у галочки — «да» и «нет»). */
+export const controlValues = (f: FormField): string[] => (f.type === "checkbox" ? ["да", "нет"] : f.options ?? []);
+
+/** Видимые поля при этих ответах. Управляющее поле стоит выше и само должно быть видно. */
+export function visibleFieldIds(cfg: Pick<ApplicationCfg, "fields">, answers: Answers): Set<string> {
+  const vis = new Set<string>();
+  const byId = new Map(cfg.fields.map((f) => [f.id, f]));
+  for (const f of cfg.fields) {
+    const cond = f.showIf;
+    if (!cond?.field) {
+      vis.add(f.id);
+      continue;
+    }
+    const ctl = byId.get(cond.field);
+    if (!ctl || !vis.has(ctl.id)) continue;
+    const v = answers[ctl.id];
+    const given = ctl.type === "checkbox" ? [v === true ? "да" : "нет"] : Array.isArray(v) ? v : typeof v === "string" && v ? [v] : [];
+    if (given.some((x) => cond.values.includes(x))) vis.add(f.id);
+  }
+  return vis;
+}
+
+/** Telegram @username: 5–32 символа, латиница, цифры и «_», первая — буква. Храним с «@». */
+export function normTelegram(v: string): string | null {
+  const u = v.trim().replace(/^(https?:\/\/)?(t|telegram)\.me\//i, "").replace(/^@/, "");
+  return /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(u) ? `@${u}` : null;
+}
+
+/** Ошибки заявки: { id поля или consent:<id> или receipt → текст }. Пустой объект — всё верно. Скрытые поля не проверяем. */
 export function validateApplication(cfg: ApplicationCfg, answers: Answers, consents: Record<string, boolean>, files: { field: string }[]): Record<string, string> {
   const err: Record<string, string> = {};
+  const vis = visibleFieldIds(cfg, answers);
   for (const f of cfg.fields) {
-    if (f.type === "info") continue;
+    if (f.type === "info" || !vis.has(f.id)) continue;
     const v = answers[f.id];
     const empty = v == null || v === "" || v === false || (Array.isArray(v) && v.length === 0);
     if (f.type === "file") {
@@ -118,12 +168,13 @@ export function validateApplication(cfg: ApplicationCfg, answers: Answers, conse
       continue;
     }
     const s = typeof v === "string" ? v.trim() : "";
-    if (["text", "textarea", "number", "email", "phone", "url", "date", "select"].includes(f.type) && typeof v !== "string") err[f.id] = "Неверное значение";
+    if (["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select"].includes(f.type) && typeof v !== "string") err[f.id] = "Неверное значение";
     else if (f.type === "text" && s.length > 300) err[f.id] = "Слишком длинно";
     else if (f.type === "textarea" && s.length > 4000) err[f.id] = "Слишком длинно";
     else if (f.type === "number" && !/^-?\d+([.,]\d+)?$/.test(s)) err[f.id] = "Нужно число";
     else if (f.type === "email" && !EMAIL.test(s)) err[f.id] = "Проверь почту";
     else if (f.type === "phone" && !PHONE.test(s)) err[f.id] = "Проверь номер";
+    else if (f.type === "telegram" && !normTelegram(s)) err[f.id] = "Нужен @username: латиница, цифры и «_», от 5 символов";
     else if (f.type === "url" && !URL_RE.test(s)) err[f.id] = "Нужна ссылка https://…";
     else if (f.type === "date" && !DATE.test(s)) err[f.id] = "Нужна дата";
     else if (f.type === "select" && !(f.options ?? []).includes(s)) err[f.id] = "Выбери вариант из списка";
@@ -135,17 +186,19 @@ export function validateApplication(cfg: ApplicationCfg, answers: Answers, conse
   return err;
 }
 
-/** Только поля формы (лишнее из запроса отбрасываем), строки обрезаны. */
+/** Только видимые поля формы (лишнее и ответы скрытых веток отбрасываем), строки обрезаны, @username — с «@». */
 export function cleanAnswers(cfg: ApplicationCfg, answers: Answers): Answers {
   const out: Answers = {};
   for (const f of cfg.fields) {
     if (f.type === "info" || f.type === "file") continue;
     const v = answers[f.id];
     if (v == null) continue;
-    if (typeof v === "string") out[f.id] = v.trim().slice(0, f.type === "textarea" ? 4000 : 300);
+    if (typeof v === "string") out[f.id] = f.type === "telegram" ? normTelegram(v) ?? v.trim().slice(0, 40) : v.trim().slice(0, f.type === "textarea" ? 4000 : 300);
     else if (typeof v === "boolean") out[f.id] = v;
     else if (Array.isArray(v)) out[f.id] = v.filter((x) => typeof x === "string").slice(0, 30).map((x) => x.slice(0, 200));
   }
+  const vis = visibleFieldIds(cfg, out);
+  for (const id of Object.keys(out)) if (!vis.has(id)) delete out[id];
   return out;
 }
 
@@ -188,8 +241,9 @@ export function applicationCard(p: {
     `Статус: <b>${STATUS_LABEL[p.status]}</b> · №${esc(p.shortId)} · ${new Date(p.createdAt).toLocaleString("ru-RU", { timeZone: "Asia/Tashkent", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`,
     "",
   ];
+  const vis = visibleFieldIds(p.cfg, p.answers);
   for (const f of p.cfg.fields) {
-    if (f.type === "info") continue;
+    if (f.type === "info" || !vis.has(f.id)) continue;
     if (f.type === "file") {
       const n = p.files.filter((x) => x.field === f.id).length;
       lines.push(`<b>${esc(f.label)}:</b> ${n ? "файл ниже" : "—"}`);

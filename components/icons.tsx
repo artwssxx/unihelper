@@ -99,6 +99,10 @@ export const Book = ({ size = 18, className, color }: P) => (
 export const Copy = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
 );
+/** Документ (PDF, регламент, оферта). */
+export const FileDoc = ({ size = 16, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h4" /></svg>
+);
 export const External = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
 );

@@ -4,8 +4,8 @@ import { useMemo, useState } from "react";
 import { apiFetch } from "@/lib/auth";
 import type { EventItem } from "@/lib/content/events";
 import type { useStore } from "@/lib/clientStore";
-import { MAX_FILE, validateApplication, type Answers, type ApplicationCfg, type FormField, type Prefill } from "@/lib/eventForms";
-import { Check, Close, Copy } from "@/components/icons";
+import { MAX_FILE, validateApplication, visibleFieldIds, type Answers, type ApplicationCfg, type Attachment, type FormField, type Prefill } from "@/lib/eventForms";
+import { Check, Close, Copy, FileDoc } from "@/components/icons";
 import EventText from "@/components/events/EventText";
 import { TZ } from "@/components/ui/DateBadge";
 
@@ -51,7 +51,9 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
   const [copied, setCopied] = useState(false);
   // Файлы прошлой версии заявки остаются, пока их не заменили.
   const keptFromPrev = useMemo(() => (prev?.status === "cancelled" ? [] : prev?.files ?? []).filter((f) => !files.some((x) => x.field === f.field)), [prev, files]);
-  const allFiles = [...keptFromPrev.map((f) => ({ field: f.field })), ...files];
+  // Ветвления: показываем только поля, условия которых выполнены текущими ответами.
+  const visible = useMemo(() => visibleFieldIds(cfg, answers), [cfg, answers]);
+  const allFiles = [...keptFromPrev.map((f) => ({ field: f.field })), ...files].filter((f) => f.field === "receipt" || visible.has(f.field));
   const set = (id: string, v: Answers[string]) => {
     setAnswers((a) => ({ ...a, [id]: v }));
     setErrors((x) => ({ ...x, [id]: "" }));
@@ -82,7 +84,12 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
     const r = await apiFetch("/api/events/apply", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ eventId: e.id, answers, consents, files: [...files.map((f) => ({ field: f.field, path: f.path, name: f.name })), ...keptPaths(prev, keptFromPrev)] }),
+      body: JSON.stringify({
+        eventId: e.id,
+        answers: Object.fromEntries(Object.entries(answers).filter(([id]) => visible.has(id))),
+        consents,
+        files: [...files.map((f) => ({ field: f.field, path: f.path, name: f.name })), ...keptPaths(prev, keptFromPrev)].filter((f) => f.field === "receipt" || visible.has(f.field)),
+      }),
     }).catch(() => null);
     const j = r ? await r.json().catch(() => null) : null;
     setSending(false);
@@ -110,7 +117,7 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
         {cfg.intro && <div className="mt-3"><EventText text={cfg.intro} defaultOpen /></div>}
 
         <div className="mt-4 space-y-4">
-          {cfg.fields.map((f) => (
+          {cfg.fields.filter((f) => visible.has(f.id)).map((f) => (
             <FieldInput key={f.id} f={f} value={answers[f.id]} set={(v) => set(f.id, v)} err={err(f.id)}
               file={files.find((x) => x.field === f.id) ?? keptFromPrev.find((x) => x.field === f.id) ?? null}
               uploading={uploading === f.id} onFile={(file) => upload(f.id, file)} />
@@ -145,6 +152,7 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
                   <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none" checked={Boolean(consents[c.id])} onChange={(ev) => { setConsents((x) => ({ ...x, [c.id]: ev.target.checked })); setErrors((x) => ({ ...x, [`consent:${c.id}`]: "" })); }} />
                   <span><span translate="no">{c.text}</span>{c.required && <span className="text-red"> *</span>}</span>
                 </label>
+                {c.attachment && <div className="ml-8 mt-1.5"><DocButton a={c.attachment} /></div>}
                 {err(`consent:${c.id}`)}
               </div>
             ))}
@@ -172,9 +180,44 @@ function FieldInput({ f, value, set, err, file, uploading, onFile }: {
   file: { name: string } | null; uploading: boolean; onFile: (f: File | undefined) => void;
 }) {
   const label = <>{f.label}{f.required && <span className="text-red"> *</span>}</>;
-  const help = f.help ? <p className="mt-1 text-xs text-muted" translate="no">{f.help}</p> : null;
-  if (f.type === "info") return <div className="rounded-xl bg-line-3 px-3 py-2 text-sm text-body"><b translate="no">{f.label}</b>{f.help && <p className="mt-1" translate="no">{f.help}</p>}</div>;
+  const doc = f.attachment ? <div className="mt-1.5"><DocButton a={f.attachment} /></div> : null;
+  const help = f.help || doc ? <>{f.help && <p className="mt-1 text-xs text-muted" translate="no">{f.help}</p>}{doc}</> : null;
+  if (f.type === "info") return <div className="rounded-xl bg-line-3 px-3 py-2 text-sm text-body"><b translate="no">{f.label}</b>{f.help && <p className="mt-1 whitespace-pre-line" translate="no">{f.help}</p>}{doc}</div>;
   if (f.type === "file") return <div><FilePick label={f.label + (f.required ? " *" : "")} file={file} uploading={uploading} onFile={onFile} />{help}{err}</div>;
+  // Выбор одного большими кнопками: «Есть команда (5 чел.)» / «Участвую один».
+  if (f.type === "select" && f.display === "buttons") {
+    const cur = typeof value === "string" ? value : "";
+    const opts = f.options ?? [];
+    return (
+      <fieldset>
+        <legend className="text-sm font-semibold" translate="no">{label}</legend>
+        <div className={`mt-2 grid gap-2 ${opts.length === 2 || opts.length === 4 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2"}`} role="radiogroup">
+          {opts.map((o) => (
+            <button key={o} type="button" role="radio" aria-checked={cur === o} onClick={() => set(o)}
+              className={`min-h-14 rounded-2xl border-2 px-3 py-2.5 text-center text-sm font-bold leading-snug transition-colors ${cur === o ? "border-primary bg-primary text-white" : "border-line bg-surface text-ink hover:border-primary"}`}>
+              <span translate="no">{o}</span>
+            </button>
+          ))}
+        </div>
+        {help}{err}
+      </fieldset>
+    );
+  }
+  // Telegram: «@» уже стоит, ученик пишет только имя пользователя.
+  if (f.type === "telegram") {
+    const v = typeof value === "string" ? value.replace(/^@/, "") : "";
+    return (
+      <label className="block text-sm font-semibold">
+        <span translate="no">{label}</span>
+        <span className="mt-1.5 flex items-center gap-1 rounded-xl border border-line bg-surface px-3 focus-within:border-primary">
+          <span className="font-bold text-primary" aria-hidden>@</span>
+          <input className="min-w-0 flex-1 bg-transparent py-2.5 font-normal outline-none" value={v} placeholder={f.placeholder ?? "username"} maxLength={40}
+            autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={(ev) => set(ev.target.value.trim().replace(/^@/, "") ? `@${ev.target.value.trim().replace(/^@/, "")}` : "")} />
+        </span>
+        {help}{err}
+      </label>
+    );
+  }
   if (f.type === "checkbox")
     return (
       <div>
@@ -236,5 +279,14 @@ function FilePick({ label, file, uploading, onFile }: { label: string; file: { n
       </div>
       <p className="mt-1 text-xs text-muted">JPG, PNG, WEBP или PDF, до 4 МБ.</p>
     </div>
+  );
+}
+
+/** Документ организатора (оферта, регламент): открывается в новой вкладке. */
+function DocButton({ a }: { a: Attachment }) {
+  return (
+    <a href={a.url} target="_blank" rel="noopener noreferrer" className="btn-secondary min-h-9 px-3 py-1.5 text-sm">
+      <FileDoc size={15} /> <span translate="no">{a.name}</span>
+    </a>
   );
 }

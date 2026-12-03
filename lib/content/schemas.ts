@@ -1,4 +1,4 @@
-import { FIELD_TYPES } from "@/lib/eventForms";
+import { CONTROL_TYPES, controlValues, FIELD_TYPES } from "@/lib/eventForms";
 import { z } from "zod";
 import { MAJORS, programLangSchema } from "@/lib/profileSchema";
 import { QUIZ_TYPES, quizProblems } from "@/lib/quiz";
@@ -41,15 +41,20 @@ export const programSchema = z.object({
 });
 
 /** Заявка на ивент UniHelper: поля формы, согласия, оплата (см. lib/eventForms.ts). */
+/** Файл организатора (оферта, регламент) — только по https. */
+const attachmentSchema = z.object({ url: z.string().url().max(500).refine((u) => u.startsWith("https://"), "Нужна ссылка https://"), name: z.string().min(1).max(120) });
 const formFieldSchema = z.object({
   id: z.string().regex(/^[a-z0-9_-]{1,40}$/),
   type: z.enum(FIELD_TYPES),
   label: z.string().min(1).max(300),
   required: z.boolean().optional(),
   options: z.array(z.string().min(1).max(200)).max(40).optional(),
-  help: z.string().max(500).optional(),
+  display: z.enum(["list", "buttons"]).optional(),
+  help: z.string().max(1000).optional(),
   placeholder: z.string().max(120).optional(),
   prefill: z.enum(["name", "phone", "email", "grade", "city", "school"]).nullish(),
+  showIf: z.object({ field: z.string().max(40), values: z.array(z.string().max(200)).min(1).max(40) }).nullish(),
+  attachment: attachmentSchema.nullish(),
 });
 export const applicationCfgSchema = z
   .object({
@@ -57,7 +62,7 @@ export const applicationCfgSchema = z
     deadline: z.string().max(40).nullable(),
     intro: z.string().max(2000),
     fields: z.array(formFieldSchema).max(40),
-    consents: z.array(z.object({ id: z.string().regex(/^[a-z0-9_-]{1,40}$/), text: z.string().min(1).max(1000), required: z.boolean() })).max(10),
+    consents: z.array(z.object({ id: z.string().regex(/^[a-z0-9_-]{1,40}$/), text: z.string().min(1).max(1000), required: z.boolean(), attachment: attachmentSchema.nullish() })).max(10),
     payment: z.object({
       enabled: z.boolean(),
       amount: z.number().min(0).max(1e12).nullable(),
@@ -73,6 +78,14 @@ export const applicationCfgSchema = z
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "id полей формы должны быть разными" });
     if (a.fields.filter((f) => f.type === "file").length > 3) ctx.addIssue({ code: "custom", message: "не больше 3 полей «Файл»" });
     for (const f of a.fields) if ((f.type === "select" || f.type === "multiselect") && !(f.options ?? []).length) ctx.addIssue({ code: "custom", message: `у поля «${f.label}» нет вариантов` });
+    // Условие показа — только по вопросу выше (выбор или галочка) и только его вариантами.
+    a.fields.forEach((f, i) => {
+      if (!f.showIf?.field) return;
+      const ctl = a.fields.slice(0, i).find((x) => x.id === f.showIf!.field);
+      if (!ctl || !CONTROL_TYPES.includes(ctl.type)) return ctx.addIssue({ code: "custom", message: `поле «${f.label}» зависит от вопроса, которого нет выше (нужен выбор или галочка)` });
+      const allowed = controlValues(ctl);
+      if (f.showIf.values.some((v) => !allowed.includes(v))) ctx.addIssue({ code: "custom", message: `у поля «${f.label}» в условии есть ответ, которого нет у вопроса «${ctl.label}»` });
+    });
     if (a.payment.enabled && !a.payment.card.trim()) ctx.addIssue({ code: "custom", message: "оплата включена, но нет номера карты" });
   });
 

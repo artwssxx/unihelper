@@ -4,7 +4,7 @@ import { after } from "next/server";
 import type { EventItem } from "@/lib/content/events";
 import {
   applicationCard, applicationsOpen, canEdit, canWithdraw, cleanAnswers, FILE_TYPES, MAX_FILE, parseOwner, reviewKeyboard, sniffType, STATUS_LABEL,
-  validateApplication, type AppStatus, type Answers, type ApplicationCfg, type FileMeta, type HistoryItem,
+  validateApplication, visibleFieldIds, type AppStatus, type Answers, type ApplicationCfg, type FileMeta, type HistoryItem,
 } from "@/lib/eventForms";
 import { SITE_URL } from "@/lib/site";
 import { appUrl, escapeHtml } from "@/lib/telegram/bot";
@@ -114,6 +114,9 @@ export async function submitApplication(userId: string, eventId: string, input: 
     files.push({ field: f.field, path: f.path, name: f.name.slice(0, 120), type: m.mimetype!, size: m.size ?? 0 });
   }
   const answers = cleanAnswers(cfg, input.answers);
+  // Файлы скрытой ветки формы (ученик передумал) не храним — удалятся вместе с лишними.
+  const vis = visibleFieldIds(cfg, answers);
+  for (let i = files.length - 1; i >= 0; i--) if (files[i].field !== "receipt" && !vis.has(files[i].field)) files.splice(i, 1);
   const errors = validateApplication(cfg, answers, input.consents, files);
   if (Object.keys(errors).length) return { ok: false, error: "invalid", fields: errors };
 
