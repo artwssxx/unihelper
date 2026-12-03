@@ -1,7 +1,7 @@
 import "server-only";
 import type { Lang } from "@/lib/i18n/translate";
 import { uniKey } from "@/lib/uniProfile";
-import { altNameOf, hasFacts, lookupBases, pickInstitution, type InstCandidate, type UniFacts, type UsControl } from "@/lib/uniFacts";
+import { altNameOf, hasFacts, KEY_FACT_FIELDS, lookupBases, pickInstitution, type InstCandidate, type UniFacts, type UsControl } from "@/lib/uniFacts";
 import { supabaseAdmin } from "./supabase";
 
 // Факты для карточек списка «Все вузы мира»: каталог (ROR, College Scorecard) + уже собранные карточки ИИ.
@@ -55,6 +55,19 @@ export async function uniFacts(refs: Ref[], lang: Lang): Promise<(UniFacts | nul
     const cands = [...((byHost.data ?? []) as unknown as Inst[]), ...((byName.data ?? []) as unknown as Inst[])];
     const picked = todo.map(({ r }) => pickInstitution(r, cands));
 
+    // Ключевые факты источников по выбранным вузам — до трёх на вуз, подтверждённые источником раньше непроверенных.
+    const pickedIds = [...new Set(picked.filter(Boolean).map((p) => p!.id))];
+    const keyOf2 = new Map<string, { field: string; value: unknown; unit: string | null; unverified: boolean }[]>();
+    if (pickedIds.length) {
+      const { data: kf } = await db.from("catalog_facts").select("entity_id, field, value, unit, verification_status").eq("entity_type", "institution").in("entity_id", pickedIds).in("field", [...KEY_FACT_FIELDS]).neq("review_status", "flagged").limit(2000);
+      const rank = (f: string) => KEY_FACT_FIELDS.indexOf(f as (typeof KEY_FACT_FIELDS)[number]);
+      for (const r of ((kf ?? []) as { entity_id: string; field: string; value: unknown; unit: string | null; verification_status: string }[]).sort((a, b) => rank(a.field) - rank(b.field) || Number(a.verification_status !== "verified") - Number(b.verification_status !== "verified"))) {
+        const list = keyOf2.get(r.entity_id) ?? [];
+        if (list.length < 3 && !list.some((x) => x.field === r.field)) list.push({ field: r.field, value: r.value, unit: r.unit, unverified: r.verification_status !== "verified" });
+        keyOf2.set(r.entity_id, list);
+      }
+    }
+
     const statOf = new Map<string, Record<string, unknown>>();
     const costOf = new Map<string, { tuition?: number; total?: number }>();
     const acrOf = new Map<string, string>();
@@ -82,6 +95,7 @@ export async function uniFacts(refs: Ref[], lang: Lang): Promise<(UniFacts | nul
       const f: UniFacts = {
         instId: inst?.id ?? null,
         programs: inst?.catalog_programs?.[0]?.count || null,
+        keyFacts: inst ? keyOf2.get(inst.id) ?? null : null,
         altName: inst ? altNameOf(r.name, inst.name) : null,
         city: inst?.city ?? null,
         founded: inst?.established ?? null,

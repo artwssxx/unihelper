@@ -1,5 +1,6 @@
 import { countryName } from "@/lib/countries";
 import type { UniFacts } from "@/lib/uniFacts";
+import { formatFact } from "@/lib/catalogFacts";
 
 // Короткие факты о вузе в списке «Все вузы мира» и блок официальных данных в «Подробнее».
 // Официальное (ROR, College Scorecard) и собранное ИИ не смешиваются: у каждого — своя подпись источника.
@@ -36,8 +37,13 @@ export function UniMeta({ country, facts: f }: { country: string; facts: UniFact
 }
 
 type Chip = { k: string; v: string; title?: string };
+/** Короткие подписи фактов источников для карточки списка (полные — в «Подробнее»). */
+const SHORT: Record<string, string> = {
+  tuition_intl: "Обучение для иностранцев", tuition_avg: "Плата в год", contract_fee: "Контракт", passing_score_min: "Проходной балл",
+  students_total: "Студентов", intl_share: "Иностранцев", employment_rate: "Трудоустройство", recognized_by: "Признан", qa_result: "Аккредитация",
+};
 
-function chipsOf(f: UniFacts): { chips: Chip[]; source: "us" | "ai" | null } {
+function chipsOf(f: UniFacts): { chips: Chip[]; source: "us" | "ai" | "src" | null } {
   const us = f.us;
   if (us && (us.acceptance != null || us.sat25 != null || us.tuition != null || us.undergrads != null)) {
     const chips: Chip[] = [];
@@ -46,6 +52,11 @@ function chipsOf(f: UniFacts): { chips: Chip[]; source: "us" | "ai" | null } {
     if (us.tuition != null) chips.push({ k: "Обучение", v: `${money(us.tuition)} в год`, title: "ставка для студентов из других штатов; иностранцы обычно платят не меньше" });
     if (us.undergrads != null) chips.push({ k: "Студентов", v: us.undergrads.toLocaleString("ru-RU") });
     return { chips: chips.slice(0, 4), source: "us" };
+  }
+  // Факты официальных и открытых источников (Корея, Узбекистан, Европа и т. д.).
+  const kf = (f.keyFacts ?? []).map((x) => ({ x, v: formatFact(x) })).filter((y): y is { x: NonNullable<UniFacts["keyFacts"]>[number]; v: string } => Boolean(y.v));
+  if (kf.length) {
+    return { chips: kf.map(({ x, v }) => ({ k: SHORT[x.field] ?? x.field, v: v.length > 42 ? `${v.slice(0, 40)}…` : v, title: x.unverified ? "по открытым данным, не проверено — сверь" : undefined })), source: "src" };
   }
   const ai = f.ai;
   if (ai) {
@@ -78,7 +89,9 @@ export function UniFactChips({ facts: f }: { facts: UniFacts | null | undefined 
       )}
       {summary && <p className="line-clamp-2 text-sm text-body" translate="no">{summary}</p>}
       <p className="text-[11px] text-muted">
-        {source === "us"
+        {source === "src"
+          ? "Данные официальных и открытых источников — подробнее в «Подробнее»"
+          : source === "us"
           ? summary
             ? "Цифры — официальная статистика США (College Scorecard), описание собрано ИИ"
             : "Официальная статистика США (College Scorecard)"

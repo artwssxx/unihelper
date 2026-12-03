@@ -187,10 +187,18 @@ export async function upsertFacts(rows: Record<string, unknown>[]): Promise<numb
   const now = new Date().toISOString();
   // Один ключ — одна строка в пачке (иначе Postgres откажет: «ON CONFLICT … affect row a second time»).
   const uniq = [...new Map(rows.map((r) => [`${r.entity_type}|${r.entity_id}|${r.source_id}|${r.field}`, r])).values()];
+  // В одной пачке — строки с одинаковым набором полей: иначе supabase-js дополнит недостающие NULL (verification_status NOT NULL).
+  const groups = new Map<string, Record<string, unknown>[]>();
+  for (const r of uniq) {
+    const k = Object.keys(r).sort().join(",");
+    groups.set(k, [...(groups.get(k) ?? []), r]);
+  }
   let n = 0;
-  for (const part of chunked(uniq, 500)) {
-    check(await db().from("catalog_facts").upsert(part.map((r) => ({ verified_at: now, ...r, updated_at: now })), { onConflict: "entity_type,entity_id,source_id,field" }), "catalog_facts upsert");
-    n += part.length;
+  for (const rowsOfShape of groups.values()) {
+    for (const part of chunked(rowsOfShape, 500)) {
+      check(await db().from("catalog_facts").upsert(part.map((r) => ({ verified_at: now, ...r, updated_at: now })), { onConflict: "entity_type,entity_id,source_id,field" }), "catalog_facts upsert");
+      n += part.length;
+    }
   }
   return n;
 }

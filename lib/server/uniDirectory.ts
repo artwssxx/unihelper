@@ -2,12 +2,39 @@ import "server-only";
 import WORLD from "@/data/world-universities.json";
 import { getContent } from "./contentStore";
 import type { Program } from "@/lib/types";
+import { baseDomain, hostOf } from "@/lib/ingest/normalize";
+import { supabaseAdmin } from "./supabase";
 
 // Поиск вузов для автодополнения: каталог Unihelper (с оценками) + справочник вузов мира.
 type Row = [name: string, country: string, web: string];
 const ROWS = WORLD as Row[];
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9а-яё ]/gi, " ").replace(/\s+/g, " ").trim();
-const INDEX = ROWS.map((r) => ({ r, n: norm(r[0]) }));
+const INDEX = ROWS.map((r) => {
+  const h = hostOf(r[2]);
+  return { r, n: norm(r[0]), b: h ? baseDomain(h) : null };
+});
+
+// Насколько полно известно о вузе (для порядка выдачи): домен → 2 (программы, статистика, факты) / 1 (реестр) / 0,
+// плюс вузы с уже собранной карточкой. Из базы одним вызовом, держим в памяти 30 минут.
+type Signals = { at: number; map: Record<string, number>; profiles: Set<string> };
+let SIG: Signals | null = null;
+let sigLoad: Promise<void> | null = null;
+async function signals(): Promise<Signals | null> {
+  if (SIG && Date.now() - SIG.at < 30 * 60_000) return SIG;
+  const db = supabaseAdmin();
+  if (!db) return SIG;
+  sigLoad ??= (async () => {
+    const [sig, prof] = await Promise.all([db.rpc("directory_signals"), db.from("uni_profiles").select("name,country").limit(5000)]);
+    if (sig.error) throw new Error(sig.error.message);
+    SIG = { at: Date.now(), map: (sig.data ?? {}) as Record<string, number>, profiles: new Set((prof.data ?? []).map((p) => `${p.country}|${norm(p.name as string)}`)) };
+  })()
+    .catch((e) => console.error("[uniDirectory] signals", (e as Error).message))
+    .finally(() => {
+      sigLoad = null;
+    });
+  await sigLoad;
+  return SIG;
+}
 
 export interface UniHit {
   name: string;
@@ -65,9 +92,12 @@ export async function browseUniversities(o: { q: string; country?: string; page:
   const words = nq ? nq.split(" ") : [];
   const catalog = (await getContent("programs")) as Program[];
   const inCatalog = new Map(catalog.map((p) => [norm(p.university), p]));
-  const list = INDEX.filter((x) => (!o.country || x.r[1] === o.country) && words.every((w) => x.n.includes(w)));
-  // Сначала — совпадение с начала названия, затем по алфавиту.
-  if (nq) list.sort((a, b) => Number(!a.n.startsWith(nq)) - Number(!b.n.startsWith(nq)) || a.n.localeCompare(b.n));
+  const sig = await signals();
+  // Сначала вузы с данными: в каталоге UniHelper → собранная карточка или программы/статистика/факты → только реестр → ничего.
+  const tier = (x: (typeof INDEX)[number]) => (inCatalog.has(x.n) ? 3 : sig?.profiles.has(`${x.r[1]}|${x.n}`) ? 2 : (x.b && sig?.map[x.b]) || 0);
+  const list = INDEX.filter((x) => (!o.country || x.r[1] === o.country) && words.every((w) => x.n.includes(w))).map((x) => ({ ...x, t: tier(x) }));
+  // Внутри уровня — совпадение с начала названия, затем по алфавиту (без поиска — прежний порядок справочника).
+  list.sort((a, b) => b.t - a.t || (nq ? Number(!a.n.startsWith(nq)) - Number(!b.n.startsWith(nq)) || a.n.localeCompare(b.n) : 0));
   const total = list.length;
   const pages = Math.max(1, Math.ceil(total / o.size));
   const page = Math.min(Math.max(1, o.page), pages);

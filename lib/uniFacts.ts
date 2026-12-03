@@ -12,6 +12,8 @@ export interface UniFacts {
   instId: string | null;
   /** Сколько программ этого вуза есть в национальных базах (Франция, Австралия, США). */
   programs: number | null;
+  /** Ключевые факты источников (catalog_facts): плата, студенты, трудоустройство, проходной балл… — для карточки списка. */
+  keyFacts?: { field: string; value: unknown; unit: string | null; unverified: boolean }[] | null;
   /** Название в реестре ROR, если заметно отличается от названия в списке (обычно английское). */
   altName: string | null;
   city: string | null;
@@ -97,4 +99,7 @@ export function withOfficialFacts(p: Program, f: UniFacts | null | undefined): P
 }
 
 /** Есть ли что показать, кроме названия. */
-export const hasFacts = (f: UniFacts | null | undefined) => Boolean(f && (f.altName || f.city || f.founded || f.acronym || f.programs || f.us || f.ai));
+export const hasFacts = (f: UniFacts | null | undefined) => Boolean(f && (f.altName || f.city || f.founded || f.acronym || f.programs || f.keyFacts?.length || f.us || f.ai));
+
+/** Какие факты источников показывать в карточке списка — по порядку важности для ученика. */
+export const KEY_FACT_FIELDS = ["tuition_intl", "tuition_avg", "contract_fee", "passing_score_min", "students_total", "intl_share", "employment_rate", "recognized_by", "qa_result"] as const;
