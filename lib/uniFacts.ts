@@ -101,5 +101,5 @@ export function withOfficialFacts(p: Program, f: UniFacts | null | undefined): P
 /** Есть ли что показать, кроме названия. */
 export const hasFacts = (f: UniFacts | null | undefined) => Boolean(f && (f.altName || f.city || f.founded || f.acronym || f.programs || f.keyFacts?.length || f.us || f.ai));
 
-/** Какие факты источников показывать в карточке списка — по порядку важности для ученика. */
+/** Какие факты источников показывать в карточке списка — по порядку важности для ученика (тот же список — в directory_signals(), миграция 0029). */
 export const KEY_FACT_FIELDS = ["tuition_intl", "tuition_avg", "contract_fee", "passing_score_min", "students_total", "intl_share", "employment_rate", "recognized_by", "qa_result"] as const;
