@@ -5,6 +5,7 @@ import { UniProfileSchema } from "@/lib/uniProfileSchema";
 import { llm } from "./llm";
 import { LANG_RULE } from "./replyLang";
 import { supabaseAdmin } from "./supabase";
+import { forgetUniFacts } from "./uniFacts";
 
 // Профиль вуза из справочника: сначала общий кеш (Supabase uni_profiles), иначе — ИИ один раз для всех.
 // ИИ даёт только то, в чём уверен; ссылки — только официальные https; всё помечено как черновик.
@@ -65,5 +66,6 @@ export async function getUniProfile(ref: UniRef, lang: Lang, canGenerate: boolea
   const profile = clean(raw);
   const updatedAt = new Date().toISOString();
   if (db) await db.from("uni_profiles").upsert({ key, name: ref.name, country: ref.country.toUpperCase(), lang, data: profile, updated_at: updatedAt });
+  forgetUniFacts(ref);
   return { profile, cached: false, updatedAt };
 }

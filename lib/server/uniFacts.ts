@@ -1,0 +1,122 @@
+import "server-only";
+import type { Lang } from "@/lib/i18n/translate";
+import { uniKey } from "@/lib/uniProfile";
+import { altNameOf, hasFacts, lookupBases, pickInstitution, type InstCandidate, type UniFacts, type UsControl } from "@/lib/uniFacts";
+import { supabaseAdmin } from "./supabase";
+
+// Факты для карточек списка «Все вузы мира»: каталог (ROR, College Scorecard) + уже собранные карточки ИИ.
+// Одна страница — несколько пакетных запросов; результат держим в памяти час, чтобы листание не нагружало базу.
+
+type Ref = { name: string; country: string; web: string | null };
+type Inst = InstCandidate & {
+  city: string | null;
+  established: number | null;
+  admission_statistics: Record<string, unknown>[] | null;
+  catalog_costs: { cost_type: string; amount_min: number | string | null }[] | null;
+  institution_aliases: { alias: string }[] | null;
+};
+
+const TTL = 60 * 60 * 1000;
+const memo = new Map<string, { at: number; f: UniFacts | null }>();
+const LANGS: Lang[] = ["ru", "en", "uz"];
+const keyOf = (lang: Lang, r: Ref) => `${lang}|${r.country}|${r.name}`;
+const n = (v: unknown) => (v == null || v === "" ? null : Number.isFinite(Number(v)) ? Number(v) : null);
+
+export async function uniFacts(refs: Ref[], lang: Lang): Promise<(UniFacts | null)[]> {
+  const now = Date.now();
+  const out: (UniFacts | null)[] = refs.map((r) => {
+    const m = memo.get(keyOf(lang, r));
+    return m && now - m.at < TTL ? m.f : null;
+  });
+  const todo = refs.map((r, i) => ({ r, i })).filter(({ r }) => {
+    const m = memo.get(keyOf(lang, r));
+    return !(m && now - m.at < TTL);
+  });
+  const db = supabaseAdmin();
+  if (!todo.length || !db) return out;
+
+  try {
+    const bases = lookupBases(todo.map(({ r }) => r.web));
+    const names = [...new Set(todo.map(({ r }) => r.name))];
+    const countries = [...new Set(todo.map(({ r }) => r.country))];
+    // Одним запросом — запись каталога со статистикой, стоимостью и сокращением (вложенные таблицы по внешним ключам):
+    // время уходит на сеть, а не на базу.
+    const cols =
+      "id, name, city, established, domains, base_domains, country_code, parent_ror, admission_statistics(acceptance_rate, sat_25, sat_75, enrolled, extra), catalog_costs(cost_type, amount_min), institution_aliases(alias)";
+    const inst = () =>
+      db.from("institutions").select(cols).in("catalog_costs.cost_type", ["tuition", "total"]).eq("institution_aliases.kind", "acronym");
+    const pKeys = todo.flatMap(({ r }) => LANGS.map((l) => uniKey(l, r.country, r.name)));
+    const [byHost, byName, profiles] = await Promise.all([
+      bases.length ? inst().overlaps("base_domains", bases).limit(400) : Promise.resolve({ data: [] }),
+      inst().in("name", names).in("country_code", countries).limit(200),
+      db.from("uni_profiles").select("key, known:data->known, type:data->>type, qs:data->qsRank, tuition:data->tuitionUsd, students:data->students, summary:data->>summary").in("key", pKeys),
+    ]);
+    const cands = [...((byHost.data ?? []) as unknown as Inst[]), ...((byName.data ?? []) as unknown as Inst[])];
+    const picked = todo.map(({ r }) => pickInstitution(r, cands));
+
+    const statOf = new Map<string, Record<string, unknown>>();
+    const costOf = new Map<string, { tuition?: number; total?: number }>();
+    const acrOf = new Map<string, string>();
+    for (const c of cands) {
+      const st = c.admission_statistics?.[0];
+      if (st) statOf.set(c.id, st);
+      const e: { tuition?: number; total?: number } = {};
+      for (const k of c.catalog_costs ?? []) {
+        const v = n(k.amount_min);
+        if (v != null && (k.cost_type === "tuition" || k.cost_type === "total")) e[k.cost_type] = v;
+      }
+      if (e.tuition != null || e.total != null) costOf.set(c.id, e);
+      // Короткое латинское сокращение (MIT, KAIST), без длинных и локальных вариантов.
+      const a = (c.institution_aliases ?? []).map((x) => x.alias).find((x) => /^[A-Z][A-Za-z&-]{1,9}$/.test(x));
+      if (a) acrOf.set(c.id, a);
+    }
+    const prof = new Map(((profiles.data ?? []) as Record<string, unknown>[]).map((p) => [p.key as string, p]));
+
+    todo.forEach(({ r, i }, k) => {
+      const inst = picked[k];
+      const s = inst ? statOf.get(inst.id) : undefined;
+      const c = inst ? costOf.get(inst.id) : undefined;
+      const extra = (s?.extra ?? {}) as Record<string, unknown>;
+      const p = [lang, ...LANGS.filter((l) => l !== lang)].map((l) => prof.get(uniKey(l, r.country, r.name))).find((x) => x && x.known !== false);
+      const f: UniFacts = {
+        altName: inst ? altNameOf(r.name, inst.name) : null,
+        city: inst?.city ?? null,
+        founded: inst?.established ?? null,
+        acronym: inst ? acrOf.get(inst.id) ?? null : null,
+        us: s || c
+          ? {
+              acceptance: n(s?.acceptance_rate),
+              sat25: n(s?.sat_25),
+              sat75: n(s?.sat_75),
+              undergrads: n(s?.enrolled),
+              intlShare: n(extra.intl_share),
+              tuition: c?.tuition ?? null,
+              total: c?.total ?? null,
+              control: (extra.control as UsControl | undefined) ?? null,
+              release: typeof extra.release === "string" ? extra.release : null,
+            }
+          : null,
+        ai: p
+          ? {
+              type: p.type === "public" || p.type === "private" ? p.type : null,
+              qsRank: n(p.qs),
+              tuitionUsd: n(p.tuition),
+              students: n(p.students),
+              summary: typeof p.summary === "string" && p.summary.trim() ? p.summary.trim().slice(0, 400) : null,
+            }
+          : null,
+      };
+      out[i] = hasFacts(f) ? f : null;
+      memo.set(keyOf(lang, r), { at: now, f: out[i] });
+    });
+    if (memo.size > 20000) memo.clear();
+  } catch {
+    // Каталог недоступен — список работает и без фактов.
+  }
+  return out;
+}
+
+/** Сбросить кеш вуза, когда для него собрали новую карточку ИИ. */
+export function forgetUniFacts(r: Ref) {
+  for (const l of LANGS) memo.delete(keyOf(l, r));
+}

@@ -8,8 +8,11 @@ import { fmtOf } from "@/lib/format";
 import { countryName } from "@/lib/countries";
 import type { Major, Program } from "@/lib/types";
 import { programFromProfile } from "@/lib/uniProfile";
+import { withOfficialFacts, type UniFacts } from "@/lib/uniFacts";
+import { useLang } from "@/lib/i18n/lang";
+import { OfficialFacts, UniFactChips, UniMeta } from "@/components/programs/UniFacts";
 
-type Hit = { name: string; country: string; web: string | null; programId: string | null; programName?: string };
+type Hit = { name: string; country: string; web: string | null; programId: string | null; programName?: string; facts?: UniFacts | null };
 type Res = { items: Hit[]; total: number; page: number; pages: number; totalWorld: number; facets?: { country: string; count: number }[] };
 
 /**
@@ -33,12 +36,13 @@ export default function WorldCatalog(props: {
   const [facets, setFacets] = useState<Res["facets"]>();
   const [loading, setLoading] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  const lang = useLang();
 
   useEffect(() => {
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       setLoading(true);
-      const sp = new URLSearchParams({ q, country, page: String(page), ...(facets ? {} : { facets: "1" }) });
+      const sp = new URLSearchParams({ q, country, page: String(page), lang, ...(facets ? {} : { facets: "1" }) });
       const r = await fetch(`/api/universities/browse?${sp}`, { signal: ctrl.signal }).catch(() => null);
       if (r?.ok) {
         const j = (await r.json()) as Res;
@@ -53,7 +57,7 @@ export default function WorldCatalog(props: {
     };
     // facets загружаем один раз
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, country, page]);
+  }, [q, country, page, lang]);
 
   const keyOf = (h: Hit) => `${h.country}:${h.name}`;
   async function add(h: Hit) {
@@ -63,7 +67,8 @@ export default function WorldCatalog(props: {
     setAdding(null);
     if ("error" in r) return setFailed(keyOf(h));
     setOpen(null);
-    props.onAdd(programFromProfile({ name: h.name, country: h.country, web: h.web }, r.profile, props.major));
+    // Официальные цифры (США) важнее черновика ИИ — оценку по-прежнему считает код подбора.
+    props.onAdd(withOfficialFacts(programFromProfile({ name: h.name, country: h.country, web: h.web }, r.profile, props.major), h.facts));
   }
 
   const go = (p: number) => {
@@ -92,7 +97,7 @@ export default function WorldCatalog(props: {
           </div>
         )}
         <p className="text-xs text-muted">
-          Нажми «Подробнее» — UniHelper соберёт карточку вуза: рейтинги, стоимость, требования, стипендии и сроки. «Добавить и оценить» — вуз попадёт в подборку с оценкой по твоему профилю, заполнять ничего не нужно.
+          Город и год основания — из открытого реестра вузов, у вузов США — официальная статистика приёма и стоимости. Нажми «Подробнее» — UniHelper соберёт полную карточку: рейтинги, требования, стипендии и сроки. «Добавить и оценить» — вуз попадёт в подборку с оценкой по твоему профилю, заполнять ничего не нужно.
         </p>
       </div>
 
@@ -104,8 +109,14 @@ export default function WorldCatalog(props: {
       <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
         {res?.items.map((h) => (
           <article key={`${h.name}-${h.country}`} className="card flex flex-col gap-2 p-4">
-            <div className="font-extrabold leading-snug">{h.name}</div>
-            <div className="text-xs text-muted">{countryName(h.country)}</div>
+            <div>
+              <div className="font-extrabold leading-snug">
+                <span translate="no">{h.name}</span>
+                {h.facts?.acronym && !h.name.includes(h.facts.acronym) && <span className="ml-1.5 font-bold text-muted" translate="no">{h.facts.acronym}</span>}
+              </div>
+              <UniMeta country={h.country} facts={h.facts} />
+            </div>
+            <UniFactChips facts={h.facts} />
             {h.web && (
               <a href={h.web} target="_blank" rel="noopener noreferrer nofollow" className="flex min-w-0 items-center gap-1 text-xs font-bold text-primary">
                 <span className="truncate">{h.web.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span> <I.External size={12} className="flex-none" />
@@ -148,7 +159,7 @@ export default function WorldCatalog(props: {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 id="uniT" className="text-2xl font-extrabold leading-tight" translate="no">{open.name}</h2>
-                <p className="text-sm text-muted">{countryName(open.country)}</p>
+                <UniMeta country={open.country} facts={open.facts} />
               </div>
               <button className="flex h-10 w-10 flex-none items-center justify-center rounded-xl text-muted hover:bg-line-3" aria-label="Закрыть" onClick={() => setOpen(null)}><I.Close size={20} /></button>
             </div>
@@ -157,7 +168,10 @@ export default function WorldCatalog(props: {
                 {adding === keyOf(open) ? "Добавляем…" : "Добавить в подборку и оценить"}
               </button>
             </div>
-            <div className="mt-4"><UniDetails uni={{ name: open.name, country: open.country, web: open.web }} /></div>
+            <div className="mt-4 space-y-5">
+              <OfficialFacts country={open.country} facts={open.facts} />
+              <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} />
+            </div>
           </div>
         </div>
       )}
