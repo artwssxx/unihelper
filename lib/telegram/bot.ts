@@ -69,6 +69,10 @@ export function readLinkCode(code: string, secret: string, now = Date.now()): st
 
 export const COMMANDS = [
   { command: "app", description: "Открыть UniHelper" },
+  { command: "schedule", description: "Расписание на сегодня и завтра" },
+  { command: "homework", description: "Домашние задания" },
+  { command: "gpa", description: "Оценки и GPA" },
+  { command: "remind", description: "Напоминание об уроках на завтра" },
   { command: "events", description: "Ивенты: смотреть и записываться" },
   { command: "subscribe", description: "Новые ивенты по направлениям" },
   { command: "plan", description: "Шаги на этот месяц" },
@@ -84,6 +88,10 @@ export function mainKeyboard(site: string): Keyboard {
       [
         { text: "Подбор вузов", web_app: { url: appUrl(site, "/programs") } },
         { text: "Моки", web_app: { url: appUrl(site, "/mocks") } },
+      ],
+      [
+        { text: "Расписание", callback_data: "sc:d:0" },
+        { text: "Домашка", callback_data: "sc:hw" },
       ],
       [
         { text: "Ивенты", callback_data: "ev:l:0:a" },
@@ -105,6 +113,8 @@ export function welcomeText(name?: string): string {
     "• открыть UniHelper прямо в Telegram — подбор вузов, моки, дорожная карта, комьюнити;",
     "• /plan — шаги на этот месяц;",
     "• /mocks — последние результаты моков;",
+    "• /schedule, /homework, /gpa — расписание, домашка и оценки из eMaktab или EMIS (подключи «Дневник» на сайте);",
+    "• /remind — каждый вечер пришлю уроки на завтра;",
     "• /events — ивенты: смотреть и записываться прямо здесь, билет с QR придёт в чат;",
     "• /subscribe — присылать новые ивенты только по выбранным направлениям;",
     "• раз в неделю напомню о плане и ивентах (/notify — выключить);",
@@ -119,6 +129,10 @@ export const HELP_TEXT = [
   "/app — открыть UniHelper",
   "/plan — шаги на этот месяц",
   "/mocks — последние моки",
+  "/schedule — расписание на сегодня и завтра",
+  "/homework — домашние задания",
+  "/gpa — оценки и GPA",
+  "/remind — напоминание об уроках на завтра вкл/выкл",
   "/events — ивенты и запись",
   "/subscribe — новые ивенты по направлениям",
   "/notify — напоминания вкл/выкл",

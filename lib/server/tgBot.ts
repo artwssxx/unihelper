@@ -1,7 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { EventRegistration, MockHistoryItem, StepStatus } from "@/lib/clientStore";
+import type { EventRegistration, MockHistoryItem, StepStatus, Stored } from "@/lib/clientStore";
+import { studentSnapshot } from "@/lib/advisorContext";
 import type { EventItem } from "@/lib/content/events";
 import { buildRoadmap, effectiveStatus, monthLabel } from "@/lib/roadmap";
 import { criteriaLine, mockTimeline, speakingStats } from "@/lib/speakingHistory";
@@ -235,7 +236,16 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     return;
   }
   await tg("sendChatAction", { chat_id: chatId, action: "typing" });
-  const reader = streamChat(data.profile as Profile, [{ role: "user", content: q.slice(0, 2000) }]).getReader();
+  // Тот же контекст, что на сайте: «Мой список», моки, дневник (расписание, домашка, оценки) — только итоги.
+  const programs = (await getContent("programs")) as Program[];
+  const snapshot = (() => {
+    try {
+      return studentSnapshot(data as Partial<Stored>, programs, data.profile as Profile);
+    } catch {
+      return "";
+    }
+  })();
+  const reader = streamChat(data.profile as Profile, [{ role: "user", content: q.slice(0, 2000) }], "ru", snapshot).getReader();
   const dec = new TextDecoder();
   let answer = "";
   for (;;) {

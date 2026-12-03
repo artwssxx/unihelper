@@ -9,6 +9,9 @@ import { criteriaLine, speakingStats } from "./speakingHistory";
 import type { Profile, Program } from "./types";
 import { freshDeadline } from "./deadlines";
 import { hasEnglishTrack, programLangsLabel } from "./languages";
+import { dayLessons, gpaLabel, shiftIso, upcomingHomework, type Diary, type DiaryLesson } from "./diary";
+import { tashToday } from "./eventWhen";
+import { profileGpa100 } from "./scoring/strength";
 
 const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
@@ -75,13 +78,8 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
     out.push(`АКТИВНОСТИ: ${acts.filter((a) => a.kind === "activity").length} активностей, ${acts.filter((a) => a.kind === "honor").length} наград${by ? `; оценки описаний: ${by}` : ""}.`);
   }
 
-  // Дневник: средняя и слабые предметы (без имён учителей и личных данных).
-  const subj = (d.diary?.subjects ?? []).filter((s) => typeof s.grade === "number");
-  if (subj.length) {
-    const avg = subj.reduce((a, s) => a + (s.grade as number), 0) / subj.length;
-    const weak = subj.filter((s) => (s.grade as number) < 4).map((s) => s.subject).slice(0, 4);
-    out.push(`ДНЕВНИК: средняя оценка ${n1(avg)} по ${subj.length} предметам${weak.length ? `; ниже 4: ${weak.join(", ")}` : ""}.`);
-  }
+  // Дневник из eMaktab/EMIS: оценки, GPA, расписание, домашка, пропуски (без школы, класса, имён и личных данных).
+  if (d.diary) out.push(...diaryLines(d.diary as Diary, profile, now));
 
   // Учёба на сайте.
   const lessons = Object.values(d.lessons ?? {}).filter((l) => l.watched && (l.quizScore ?? 1) >= 0.6).length;
@@ -89,4 +87,34 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
   if (lessons || due) out.push(`УЧЁБА: уроков пройдено ${lessons}; карточек ошибок к повторению сегодня ${due}.`);
 
   return out.join("\n");
+}
+
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const lessonText = (l: DiaryLesson) =>
+  `${l.n != null ? `${l.n}) ` : ""}${l.start ? `${l.start} ` : ""}${l.subject}${l.kind ? ` (${l.kind})` : ""}${l.homework || l.homeworkUrl ? ` — ДЗ: ${clip(l.homework ?? "по ссылке в дневнике", 140)}` : ""}${l.marks.length ? ` — оценки: ${l.marks.join(", ")}` : ""}`;
+
+/**
+ * Дневник для Юни: GPA, оценки по предметам (сначала слабые), расписание на сегодня и завтра (по Ташкенту), ближайшая
+ * домашка и пропуски. Только учёба — без школы, класса, имён учителей и личных данных.
+ */
+export function diaryLines(diary: Diary, profile: Profile | null, now = new Date()): string[] {
+  const out: string[] = [];
+  const fetched = new Date(Date.parse(diary.fetchedAt) + 5 * 3600_000).toISOString();
+  out.push(`ДНЕВНИК (${diary.source === "emis" ? "EMIS" : "eMaktab"}, данные на ${+fetched.slice(8, 10)}.${fetched.slice(5, 7)} ${fetched.slice(11, 16)} по Ташкенту${diary.period ? `, период: ${diary.period}` : ""}):`);
+  const gpa = profile ? profileGpa100(profile) : null;
+  if (gpa != null) out.push(`- GPA по оценкам: ${Math.round(gpa)} из 100 — ${gpaLabel(gpa).label}.`);
+  const subj = (diary.subjects ?? []).filter((s) => typeof s.grade === "number").sort((a, b) => (a.grade as number) - (b.grade as number));
+  if (subj.length) {
+    const avg = subj.reduce((a, s) => a + (s.grade as number), 0) / subj.length;
+    out.push(`- Средняя ${n1(avg)} из 5 по ${subj.length} предметам. Оценки (от слабых): ${subj.slice(0, 18).map((s) => `${s.subject} ${n1(s.grade as number)}${s.special ? " (углублённый)" : ""}`).join("; ")}.`);
+  }
+  const today = tashToday(now);
+  for (const [label, date] of [["Сегодня", today], ["Завтра", shiftIso(today, 1)]] as const) {
+    const { lessons, projected } = dayLessons(diary, date);
+    out.push(`- ${label} (${date}): ${lessons.length ? lessons.slice(0, 10).map(lessonText).join("; ") : "уроков нет"}${projected ? " [по обычному расписанию дня недели, без домашки]" : ""}.`);
+  }
+  const hw = upcomingHomework(diary, today, 10).filter((h) => h.date > shiftIso(today, 1));
+  if (hw.length) out.push(`- Домашка дальше: ${hw.map((h) => `${h.date} ${h.subject}: ${clip(h.text ?? "по ссылке", 120)}`).join("; ")}.`);
+  if (diary.absences?.total) out.push(`- Пропусков: ${diary.absences.total}.`);
+  return out;
 }
