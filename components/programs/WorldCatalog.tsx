@@ -14,6 +14,7 @@ import { withOfficialFacts, type UniFacts } from "@/lib/uniFacts";
 import { useLang } from "@/lib/i18n/lang";
 import { OfficialFacts, UniFactChips, UniMeta } from "@/components/programs/UniFacts";
 import CatalogPrograms from "@/components/programs/CatalogPrograms";
+import CatalogFacts from "@/components/programs/CatalogFacts";
 
 type Hit = { name: string; country: string; web: string | null; programId: string | null; programName?: string; facts?: UniFacts | null };
 type Res = { items: Hit[]; total: number; page: number; pages: number; totalWorld: number; facets?: { country: string; count: number }[] };
@@ -185,6 +186,7 @@ export default function WorldCatalog(props: {
             <div className="mt-4 space-y-5">
               <QuickFit hit={open} profile={props.profile} major={props.major} />
               <OfficialFacts country={open.country} facts={open.facts} />
+              <CatalogFacts instId={open.facts?.instId ?? null} country={open.country} />
               {open.facts?.instId && open.facts.programs ? <CatalogPrograms instId={open.facts.instId} total={open.facts.programs} /> : null}
               <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} />
             </div>

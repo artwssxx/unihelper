@@ -9,6 +9,7 @@ import { useCoins } from "@/lib/useCoins";
 import AddUniversity, { emptyCustom } from "@/components/programs/AddUniversity";
 import UniDetails from "@/components/programs/UniDetails";
 import WorldCatalog from "@/components/programs/WorldCatalog";
+import CatalogFacts from "@/components/programs/CatalogFacts";
 import { apiFetch, usePlan } from "@/lib/auth";
 import { update } from "@/lib/clientStore";
 import { countryName } from "@/lib/countries";
@@ -587,6 +588,8 @@ function Detail(props: {
             {sent && <p className="mt-2 text-sm font-semibold text-primary-ink">{sent}</p>}
           </div>
         )}
+
+        <div className="mt-6"><CatalogFacts country={p.country} show="country" /></div>
 
         <h3 className="mt-8 text-xl font-extrabold">О вузе</h3>
         <div className="mt-3"><UniDetails uni={{ name: p.university, country: p.country, web: p.url }} compact /></div>

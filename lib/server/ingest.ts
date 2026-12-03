@@ -178,3 +178,25 @@ export async function upsertPrograms(rows: Record<string, unknown>[], onBatch?: 
   }
   return n;
 }
+
+/**
+ * Факты каталога (миграция 0027): upsert по (entity_type, entity_id, source_id, field). Поля допроверки не передаём —
+ * у существующих строк они сохраняются. Строка: { entity_type, entity_id, source_id, field, value, unit?, as_of?, source_url?, excerpt?, note? }.
+ */
+export async function upsertFacts(rows: Record<string, unknown>[]): Promise<number> {
+  const now = new Date().toISOString();
+  // Один ключ — одна строка в пачке (иначе Postgres откажет: «ON CONFLICT … affect row a second time»).
+  const uniq = [...new Map(rows.map((r) => [`${r.entity_type}|${r.entity_id}|${r.source_id}|${r.field}`, r])).values()];
+  let n = 0;
+  for (const part of chunked(uniq, 500)) {
+    check(await db().from("catalog_facts").upsert(part.map((r) => ({ verified_at: now, ...r, updated_at: now })), { onConflict: "entity_type,entity_id,source_id,field" }), "catalog_facts upsert");
+    n += part.length;
+  }
+  return n;
+}
+
+/** Дополнительные названия вуза (другой язык, сокращение) — без удаления существующих. kind: label | alias | acronym. */
+export async function addAliases(rows: { institution_id: string; alias: string; kind: "label" | "alias" | "acronym"; lang?: string | null }[]) {
+  const uniq = [...new Map(rows.filter((r) => r.alias.trim()).map((r) => [`${r.institution_id}|${r.alias.trim()}`, { ...r, alias: r.alias.trim().slice(0, 300) }])).values()];
+  for (const part of chunked(uniq, 1000)) check(await db().from("institution_aliases").upsert(part, { onConflict: "institution_id,alias", ignoreDuplicates: true }), "institution_aliases add");
+}

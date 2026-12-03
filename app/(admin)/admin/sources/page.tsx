@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import { countryName } from "@/lib/countries";
+import { FACT_FIELDS, isFactField } from "@/lib/catalogFacts";
 
 type Row = Record<string, unknown>;
 type Overview = {
@@ -12,12 +13,13 @@ type Overview = {
   totals: Record<string, number>;
 };
 type Queue = { rows: Row[]; total: number; page: number; size: number; evidence: Row[]; deadlines: Row[] };
-type Kind = "scholarships" | "sources" | "institutions" | "programs" | "deadlines";
+type Kind = "scholarships" | "sources" | "institutions" | "programs" | "facts" | "deadlines";
 type Status = "pending" | "approved" | "flagged" | "all";
 
-const KIND_NAME: Record<Kind, string> = { scholarships: "Стипендии", sources: "Источники", institutions: "Вузы", programs: "Программы", deadlines: "Сроки" };
+const KIND_NAME: Record<Kind, string> = { scholarships: "Стипендии", sources: "Источники", institutions: "Вузы", programs: "Программы", facts: "Факты", deadlines: "Сроки" };
 // Источники записей вузов и программ — для фильтра и «одобрить всё по фильтру».
-const SOURCES: Record<"institutions" | "programs", [string, string][]> = {
+const SOURCES: Record<"institutions" | "programs" | "facts", [string, string][]> = {
+  facts: [["kr_academyinfo_datagokr", "Корея: academyinfo"], ["it_ustat", "Италия: USTAT"], ["oecd_eag", "OECD"], ["official_pages", "Официальные сайты"], ["europe_universities_dataset", "Europe universities dataset"], ["brightkey", "brightkey"], ["opportunity_insights_data", "Opportunity Insights"], ["opendataset_us", "OpenDataSet"]],
   institutions: [["ror", "ROR"], ["college_scorecard", "College Scorecard"], ["parcoursup", "Parcoursup"], ["mon_master", "Mon Master"], ["cricos", "CRICOS"]],
   programs: [["parcoursup", "Parcoursup"], ["mon_master", "Mon Master"], ["cricos", "CRICOS"], ["college_scorecard", "College Scorecard"]],
 };
@@ -70,6 +72,7 @@ function OverviewTab() {
     ["Сроков", t.deadlines],
     ["Доказательств", t.evidence, "URL + цитата"],
     ["Программ", t.programs, `Франция, Австралия, США; на допроверке ${t.programsPending ?? 0}`],
+    ["Фактов", t.facts ?? 0, `о вузах и странах; на допроверке ${t.factsPending ?? 0}`],
   ];
   return (
     <div className="space-y-5">
@@ -173,7 +176,7 @@ function QueueTab() {
     const sp = new URLSearchParams({ view: "queue", kind, status, page: String(page) });
     if (q.trim()) sp.set("q", q.trim());
     if (country.trim()) sp.set("country", country.trim());
-    if (source && (kind === "institutions" || kind === "programs")) sp.set("source", source);
+    if (source && (kind === "institutions" || kind === "programs" || kind === "facts")) sp.set("source", source);
     latest.current = sp.toString();
     // Пока грузится новый фильтр, старые цифры не показываем — «одобрить всё» должно видеть то, к чему применится.
     setData(null);
@@ -202,7 +205,7 @@ function QueueTab() {
   async function reviewAll(next: Exclude<Status, "all">) {
     if (!data?.total) return;
     if (!confirm(`Поставить «${STATUS_NAME[next]}» всем ${data.total.toLocaleString("ru-RU")} записям под текущим фильтром?`)) return;
-    const where = { status, ...(q.trim() ? { q: q.trim() } : {}), ...(country.trim() ? { country: country.trim() } : {}), ...(source && (kind === "institutions" || kind === "programs") ? { source } : {}) };
+    const where = { status, ...(q.trim() ? { q: q.trim() } : {}), ...(country.trim() ? { country: country.trim() } : {}), ...(source && (kind === "institutions" || kind === "programs" || kind === "facts") ? { source } : {}) };
     const r = await fetch("/api/admin/catalog", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, where, status: next }) }).catch(() => null);
     if (!r?.ok) return setErr("Не удалось сохранить");
     void load();
@@ -222,10 +225,10 @@ function QueueTab() {
           {(Object.keys(STATUS_NAME) as Status[]).map((k) => <option key={k} value={k}>{STATUS_NAME[k]}</option>)}
         </select>
         <input className="input min-w-0 flex-[1_1_220px]" placeholder={kind === "deadlines" ? "id стипендии или программы" : "Поиск по названию"} value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
-        {(kind === "institutions" || kind === "scholarships" || kind === "programs") && (
+        {(kind === "institutions" || kind === "scholarships" || kind === "programs" || kind === "facts") && (
           <input className="input w-24" maxLength={2} placeholder="Страна" aria-label="Код страны" value={country} onChange={(e) => { setCountry(e.target.value.toUpperCase()); setPage(0); }} />
         )}
-        {(kind === "institutions" || kind === "programs") && (
+        {(kind === "institutions" || kind === "programs" || kind === "facts") && (
           <select className="input w-auto" value={source} onChange={(e) => { setSource(e.target.value); setPage(0); }} aria-label="Источник">
             <option value="">Все источники</option>
             {SOURCES[kind].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -249,7 +252,7 @@ function QueueTab() {
             <article key={id} className="card space-y-2 text-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <h3 className="m-0 text-base font-extrabold">{kind === "deadlines" ? `${s(r.entity_id)} · ${s(r.deadline_type)}` : s(r.name)}</h3>
+                  <h3 className="m-0 text-base font-extrabold">{kind === "deadlines" ? `${s(r.entity_id)} · ${s(r.deadline_type)}` : kind === "facts" ? factTitle(r) : s(r.name)}</h3>
                   <p className="text-xs text-muted">{rowMeta(kind, r)}</p>
                 </div>
                 <ReviewBadge status={String(r.review_status)} />
@@ -281,8 +284,14 @@ function rowMeta(kind: Kind, r: Row): string {
   if (kind === "institutions") return [r.country_code ? countryName(String(r.country_code)) : null, r.city, r.ror_id ? `ROR ${r.ror_id}` : `источник ${s(r.source_id)}`].filter(Boolean).join(" · ");
   if (kind === "scholarships") return [s(r.provider), r.host_country ? countryName(String(r.host_country)) : null, (r.degree_levels as string[] | null)?.join(", ")].filter(Boolean).join(" · ");
   if (kind === "sources") return [s(r.publisher), s(r.license), `статус ${s(r.status)}`].join(" · ");
+  if (kind === "facts") return [r.entity_type === "country" ? `страна: ${countryName(String(r.entity_id))}` : `вуз: ${s((r.institution as Row | null)?.name ?? r.entity_id)}`, `источник ${s(r.source_id)}`, r.as_of ? `на ${s(r.as_of)}` : null, r.verification_status !== "verified" ? "не проверено источником" : null].filter(Boolean).join(" · ");
   if (kind === "programs") return [s(r.institution_name), r.country_code ? countryName(String(r.country_code)) : null, r.city, LEVEL_NAME[String(r.degree_level)], `источник ${s(r.source_id)}`].filter(Boolean).join(" · ");
   return [r.entity_type, r.cycle, r.status, r.date_precision].filter(Boolean).join(" · ");
+}
+
+function factTitle(r: Row): string {
+  const f = String(r.field);
+  return isFactField(f) ? FACT_FIELDS[f].label : f;
 }
 
 function Link_({ href, children }: { href: unknown; children: React.ReactNode }) {
@@ -329,6 +338,15 @@ function RowBody({ kind, r, evidence, deadlines }: { kind: Kind; r: Row; evidenc
       <div className="space-y-1">
         <div className="flex flex-wrap gap-3 text-xs"><Link_ href={r.website}>сайт</Link_>{r.ror_id ? <Link_ href={`https://ror.org/${r.ror_id}`}>запись ROR</Link_> : null}</div>
         {st && <p>{`Приём: ${st.acceptance_rate != null ? `${Math.round(Number(st.acceptance_rate) * 1000) / 10}%` : "—"} · SAT ${s(st.sat_25)}–${s(st.sat_75)} · студентов ${s(st.enrolled)}`}</p>}
+      </div>
+    );
+  }
+  if (kind === "facts") {
+    return (
+      <div className="space-y-1">
+        <p><b>{`${typeof r.value === "object" ? JSON.stringify(r.value) : s(r.value)}${r.unit ? ` ${s(r.unit)}` : ""}`}</b>{r.note ? ` — ${s(r.note)}` : ""}</p>
+        {typeof r.excerpt === "string" && r.excerpt && <blockquote className="border-l-2 border-line pl-2 text-xs italic">{r.excerpt}</blockquote>}
+        <Link_ href={r.source_url}>источник</Link_>
       </div>
     );
   }
