@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/payments", label: "Оплаты Pro", icon: I.ListIcon },
   { href: "/admin/programs", label: "Программы и гранты", icon: I.ListIcon },
   { href: "/admin/suggestions", label: "Предложения вузов", icon: I.Globe },
+  { href: "/admin/sources", label: "Источники и допроверка", icon: I.Shield },
   { href: "/admin/events", label: "Ивенты", icon: I.Calendar },
   { href: "/admin/lessons", label: "Уроки", icon: I.Play },
   { href: "/admin/blog", label: "Блог", icon: I.Pen },

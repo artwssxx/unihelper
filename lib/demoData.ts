@@ -131,6 +131,7 @@ export function buildDemo() {
       targetCountries: ["HU", "KR", "US", "UZ"], major: "cs", budgetUsd: 6000,
       essays: "ok", recommendations: "ok",
       grades: dd.grades,
+      languages: [{ lang: "ru", level: "native" }, { lang: "ko", level: "A2", cert: { test: "topik", result: "2 уровень" } }],
     },
     contact: { fullName: "Азиз Каримов", phone: "+998 90 000 00 00", email: "" },
     profileId: null,

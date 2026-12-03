@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { isCountry } from "./countries";
+import { CEFR, LANG_CODES } from "./languages";
 import { COUNTRIES, MAJORS, MAX_MAJORS } from "./profileConst";
 
 // Единая схема профиля: валидирует ответы анкеты и на клиенте, и в API.
@@ -27,6 +28,19 @@ export const gradesSchema = z.object({
   useForGpa: z.boolean().optional(),
 });
 
+/** Уровень языка кроме английского (английский — IELTS). */
+export const langSkillSchema = z.object({
+  lang: z.enum(LANG_CODES),
+  level: z.enum([...CEFR, "native"]),
+  cert: z.object({ test: z.string().max(30), result: z.string().max(30) }).nullish(),
+});
+/** Язык обучения программы. */
+export const programLangSchema = z.object({
+  lang: z.enum(["en", ...LANG_CODES]),
+  minLevel: z.enum(CEFR).nullish(),
+  prep: z.boolean().optional(),
+});
+
 export const profileSchema = z.object({
   grade: z.number().int().min(8).max(13),
   city: z.string().trim().min(1).max(60),
@@ -49,6 +63,7 @@ export const profileSchema = z.object({
   mockSat: z.number().int().min(400).max(1600).nullish(),
   mockIelts: z.number().min(0).max(9).nullish(),
   grades: gradesSchema.optional(),
+  languages: z.array(langSkillSchema).max(8).optional(),
   testProof: z.object({
     ielts: z.object({ official: z.boolean(), date: z.string().max(20).nullable() }).optional(),
     sat: z.object({ official: z.boolean(), date: z.string().max(20).nullable() }).optional(),

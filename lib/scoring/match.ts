@@ -1,6 +1,7 @@
 import type { CountryCode, FitResult, Profile, Program } from "../types";
 import { profileMajors } from "../profileConst";
 import { evaluateProgram } from "./fit";
+import { languageAdvantage } from "../languages";
 
 export interface MatchItem {
   program: Program;
@@ -30,6 +31,8 @@ export function matchPrograms(profile: Profile, programs: Program[]) {
     (a, b) =>
       ORDER[a.fit.admission.label] - ORDER[b.fit.admission.label] ||
       FUNDING_ORDER[a.fit.funding.label] - FUNDING_ORDER[b.fit.funding.label] ||
+      // При равных метках выше программы, где пригодятся языки ученика (учёба на знакомом языке, язык страны).
+      languageAdvantage(profile.languages, b.program) - languageAdvantage(profile.languages, a.program) ||
       a.program.university.localeCompare(b.program.university),
   );
   const abroad = items.filter((i) => !i.program.isLocal);

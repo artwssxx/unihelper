@@ -1,4 +1,5 @@
 import "server-only";
+import { skillLabel } from "@/lib/languages";
 import { z } from "zod";
 import { getContent } from "./contentStore";
 import { FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "@/lib/scoring/fit";
@@ -73,6 +74,7 @@ export async function buildContext(profile: Profile): Promise<string> {
       )
       .join("\n");
   return `ПРОФИЛЬ (ответы анкеты, JSON): ${JSON.stringify(profile)}
+ЯЗЫКИ: английский — IELTS ${profile.ielts ?? "не сдан"}${profile.languages?.length ? `; другие: ${profile.languages.map(skillLabel).join("; ")}` : "; других языков не указано"} (программы на языке страны открываются по уровню — это уже учтено в метках подборки)
 PROFILE STRENGTH: итог — ${strength.score}/100, уровень «${LEVEL_NAMES[strength.overall]}» (это сила профиля, а не шанс поступления)
 ${axes}
 ПОДБОРКА ЗА РУБЕЖОМ:

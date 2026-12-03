@@ -20,6 +20,7 @@ import { matchPrograms, type MatchItem } from "@/lib/scoring/match";
 import type { FitLabel, FitResult, Major, Profile, Program } from "@/lib/types";
 import { useContent } from "@/lib/useContent";
 import { uniKey } from "@/lib/uniName";
+import { LANG_NAME, programLangs, programLangsLabel, type StudyLang } from "@/lib/languages";
 import CompareTable from "@/components/compare/CompareTable";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
@@ -52,6 +53,7 @@ export default function ProgramsPage() {
   const [major, setMajor] = useState<Major | null>(null);
   const [maxCost, setMaxCost] = useState<number | "">("");
   const [funding, setFunding] = useState<"any" | "full" | "some">("any");
+  const [studyLang, setStudyLang] = useState<StudyLang | "any">("any");
   const [labels, setLabels] = useState<Record<Tab, LabelFilter>>(LABEL_DEFAULT);
   const label = labels[tab];
   const setLabel = (v: LabelFilter) => setLabels((x) => ({ ...x, [tab]: v }));
@@ -64,7 +66,7 @@ export default function ProgramsPage() {
   const [note, setNote] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
   // «Ещё фильтры»: направление, стоимость, финансирование, страны (метки и «где» — быстрыми кнопками).
-  const activeFilters = countries.length + (major ? 1 : 0) + (maxCost !== "" ? 1 : 0) + (funding !== "any" ? 1 : 0);
+  const activeFilters = countries.length + (major ? 1 : 0) + (maxCost !== "" ? 1 : 0) + (funding !== "any" ? 1 : 0) + (studyLang !== "any" ? 1 : 0);
 
   // Свои вузы ученика; вузы из общей базы, которые он добавил в список, хранятся рядом (pooled) и в лимит не входят.
   const custom = useMemo(() => (store?.customUnis ?? []).filter((p) => Number.isFinite(p.tuitionUsd) && !p.pooled), [store?.customUnis]);
@@ -141,6 +143,7 @@ export default function ProgramsPage() {
     if (maxCost !== "" && totalCost(p) > maxCost) return false;
     if (funding === "full" && p.funding.type !== "full") return false;
     if (funding === "some" && p.funding.type === "none") return false;
+    if (studyLang !== "any" && !programLangs(p).some((t) => t.lang === studyLang)) return false;
     return true;
   });
   const byLabel = (l: LabelFilter, i: Row) => (l === "all" ? true : l === "eligible" ? i.fit.admission.label !== "not_eligible" : i.fit.admission.label === l);
@@ -206,7 +209,7 @@ export default function ProgramsPage() {
     setDetailId(null);
   };
   const resetFilters = () => {
-    setQ(""); setCountries([]); setMajor(null); setMaxCost(""); setFunding("any"); setLabels(LABEL_DEFAULT); setBackupOnly(false); setWhere("all");
+    setQ(""); setCountries([]); setMajor(null); setMaxCost(""); setFunding("any"); setStudyLang("any"); setLabels(LABEL_DEFAULT); setBackupOnly(false); setWhere("all");
   };
   const anyFilter = Boolean(q) || activeFilters > 0 || label !== LABEL_DEFAULT[tab] || backupOnly || where !== "all";
   const moreCount = activeFilters + (sort !== "fit" ? 1 : 0);
@@ -346,6 +349,11 @@ export default function ProgramsPage() {
                 <option value="any">Любое финансирование</option>
                 <option value="some">Есть финансирование</option>
                 <option value="full">Только полный грант</option>
+              </select>
+              <select className="input" aria-label="Язык обучения" value={studyLang} onChange={(e) => setStudyLang(e.target.value as StudyLang | "any")}>
+                <option value="any">Любой язык обучения</option>
+                <option value="en">На английском</option>
+                {(profile.languages ?? []).map((l) => <option key={l.lang} value={l.lang}>{`На языке: ${LANG_NAME[l.lang]}`}</option>)}
               </select>
             </div>
             {presentCountries.length > 1 && (
@@ -546,6 +554,7 @@ function Detail(props: {
 
         <h3 className="mt-6 font-extrabold">Требования и стоимость</h3>
         <div className="mt-2">
+          {row("Язык обучения", programLangsLabel(p))}
           {row("Минимальный IELTS", p.requirements.minIelts ?? nd)}
           {row("SAT", p.requirements.satRequired ? "обязателен" : "не обязателен / нет данных")}
           {row("Типичный профиль поступивших", [p.typical.gpa100 ? `GPA ${p.typical.gpa100}` : null, p.typical.ielts ? `IELTS ${p.typical.ielts}` : null, p.typical.sat ? `SAT ${p.typical.sat}` : null].filter(Boolean).join(" · ") || nd)}

@@ -1,4 +1,5 @@
 import type { Grades } from "./grades";
+import type { LangSkill, ProgramLang } from "./languages";
 
 // Общие типы Unihelper. Логика оценки живёт в lib/scoring, данные программ — в data/programs.ts.
 
@@ -51,6 +52,8 @@ export interface Profile {
   testProof?: { ielts?: { official: boolean; date: string | null }; sat?: { official: boolean; date: string | null } };
   /** Оценки по предметам (eMaktab, EMIS, фото табеля или вручную). Если их достаточно — GPA считается по ним. */
   grades?: Grades;
+  /** Другие языки (кроме английского — он через IELTS): уровень CEFR, по желанию сертификат. */
+  languages?: LangSkill[];
 }
 
 export type FundingType = "none" | "partial" | "full";
@@ -80,6 +83,8 @@ export interface Program {
   typical: { gpa100: number | null; ielts: number | null; sat: number | null };
   /** Формальные требования. */
   requirements: { minIelts: number | null; minGpa100: number | null; satRequired: boolean };
+  /** Языки обучения: можно учиться на любом из них. Нет поля — только английский (требование — minIelts). */
+  languages?: ProgramLang[] | null;
   tuitionUsd: number; // в год, без гранта
   livingUsd: number; // в год, ориентировочно
   funding: {

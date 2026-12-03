@@ -4,6 +4,7 @@
 
 import type { UniProfile } from "./uniProfileSchema";
 import type { Major, Program } from "./types";
+import { programLangsFromText } from "./languages";
 
 export type { UniProfile };
 export type UniRef = { name: string; country: string; web: string | null };
@@ -34,6 +35,8 @@ export function programFromProfile(ref: UniRef, p: UniProfile, fallbackMajor: Ma
     acceptanceRate: p.acceptanceRate != null && p.acceptanceRate > 0 && p.acceptanceRate <= 1 ? p.acceptanceRate : null,
     typical: { gpa100: p.typical.gpa100, ielts: p.typical.ielts, sat: p.typical.sat },
     requirements: { minIelts: p.requirements.minIelts, minGpa100: p.requirements.minGpa100, satRequired: p.requirements.satPolicy === "required" },
+    // Языки обучения из карточки: только местный язык — программа откроется лишь при достаточном уровне этого языка.
+    languages: programLangsFromText(p.languages),
     tuitionUsd: p.tuitionUsd ?? (ref.country === "UZ" ? 3000 : 15000),
     livingUsd: p.livingUsd ?? (ref.country === "UZ" ? 2500 : 10000),
     funding: { type: p.funding.type, basis: p.funding.basis, needBlindIntl: p.funding.needBlindIntl, availableToUz: p.scholarships.every((s) => s.forUzbekistan !== false), note: p.funding.note.slice(0, 300) },

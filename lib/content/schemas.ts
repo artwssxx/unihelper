@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAJORS } from "@/lib/profileSchema";
+import { MAJORS, programLangSchema } from "@/lib/profileSchema";
 import { QUIZ_TYPES, quizProblems } from "@/lib/quiz";
 
 // Схемы контента, который редактируется в админке. Совпадают с типами в коде.
@@ -22,6 +22,8 @@ export const programSchema = z.object({
   acceptanceRate: z.number().min(0).max(1).nullable(),
   typical: z.object({ gpa100: nn, ielts: nn, sat: nn }),
   requirements: z.object({ minIelts: nn, minGpa100: nn, satRequired: z.boolean() }),
+  /** Языки обучения (любой из треков). Нет — только английский. */
+  languages: z.array(programLangSchema).max(6).nullish(),
   tuitionUsd: z.number().min(0),
   livingUsd: z.number().min(0),
   funding: z.object({

@@ -5,6 +5,7 @@ import ParentsCard from "@/components/family/ParentsCard";
 import GradesCard from "@/components/grades/GradesCard";
 import NumberInput from "@/components/NumberInput";
 import CertificateUpload from "@/components/quiz/CertificateUpload";
+import LanguageSkills from "@/components/LanguageSkills";
 import PageHeader from "@/components/ui/PageHeader";
 import DeleteAccount from "@/components/account/DeleteAccount";
 import { fmtNum } from "@/lib/format";
@@ -107,6 +108,11 @@ export default function ProfilePage() {
           <CertificateUpload exam="ielts" onScore={(v, official, date) => set({ ielts: v, testProof: { ...p.testProof, ielts: { official, date } } })} />
           <CertificateUpload exam="sat" onScore={(v, official, date) => set({ sat: v, testProof: { ...p.testProof, sat: { official, date } } })} />
         </div>
+        <fieldset>
+          <legend className="text-sm font-semibold">Другие языки</legend>
+          <p className="mt-1 text-xs text-muted">Английский — через IELTS выше. Уровень других языков открывает программы на языке страны и поднимает их в подборе.</p>
+          <div className="mt-2"><LanguageSkills value={p.languages ?? []} onChange={(v) => set({ languages: v })} /></div>
+        </fieldset>
         <Field label="Направления">
           <MajorPicker value={p} onChange={(v) => set(v)} />
         </Field>

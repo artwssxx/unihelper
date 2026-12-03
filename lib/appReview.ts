@@ -2,6 +2,7 @@
 // Идея и правила перенесены из IHT Admission (ihsp-backend: prompts/app_review.py), с разрешения автора.
 
 import type { ActivityItem } from "./activities";
+import { skillLabel } from "./languages";
 import type { EssayDoc } from "./essayKit";
 import type { MatchItem } from "./scoring/match";
 import type { Profile, StrengthResult } from "./types";
@@ -68,7 +69,7 @@ export function reviewInput(p: Profile, scores: SectionScore[], items: ActivityI
   const lines: string[] = [];
   lines.push(`[profile] Класс ${p.grade}, город ${p.city}, направления: ${(p.majors ?? [p.major]).join(", ")}; страны: ${p.targetCountries.join(", ")}; бюджет семьи $${p.budgetUsd}/год.`);
   lines.push(`[grades] GPA ${p.gpa ?? "—"} из ${p.gpaScale}${p.grades?.items?.length ? `; предметы: ${p.grades.items.slice(0, 14).map((g) => `${g.subject} ${g.grade}${g.special ? " (спец)" : ""}`).join(", ")}` : ""}`);
-  lines.push(`[tests] IELTS ${p.ielts ?? "нет"}, SAT ${p.sat ?? "нет"}`);
+  lines.push(`[tests] IELTS ${p.ielts ?? "нет"}, SAT ${p.sat ?? "нет"}${p.languages?.length ? `; другие языки: ${p.languages.map(skillLabel).join("; ")}` : ""}`);
   lines.push("", "ОЦЕНКИ РАЗДЕЛОВ (считает код, не меняй их):", ...scores.map((s) => `- ${s.section}: ${s.score ?? "нет данных"}/10 — ${s.note}`));
   lines.push("", "АКТИВНОСТИ И НАГРАДЫ:");
   if (!items.length) lines.push(`- списка нет; из анкеты: ${p.achievementsText || "—"}, активностей ${p.activitiesCount}, лучший уровень ${p.bestAchievementLevel}`);

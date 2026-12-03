@@ -3,6 +3,7 @@ import { profileMajors } from "../profileConst";
 import { FIT_RULES, MAJOR_KEYWORDS } from "./config";
 import { gradesSummary, SUBJECT_RU, type SubjectKey } from "../grades";
 import { profileGpa100 } from "./strength";
+import { COUNTRY_LANGS, LANG_NAME, cefrRank, findSkill, localTrack, programLangs, skillLevel, levelName, type TrackStatus } from "../languages";
 
 export const FIT_LABEL_NAMES: Record<FitLabel, string> = {
   not_eligible: "Не соответствует требованиям",
@@ -49,9 +50,19 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   const req = program.requirements;
 
   // 1. Формальные требования — не проходит → дальше не считаем.
+  // Язык: программа может учить на нескольких языках — хватает любого трека (английский — по IELTS, другие — по уровню CEFR).
   const failed: string[] = [];
-  if (req.minIelts != null && (profile.ielts == null || profile.ielts < req.minIelts))
-    failed.push(profile.ielts == null ? `нужен IELTS ≥ ${req.minIelts} (ещё не сдан)` : `IELTS ${profile.ielts} < минимума ${req.minIelts}`);
+  const tracks: TrackStatus[] = programLangs(program).map((t) => {
+    // Узбекские вузы: узбекский и русский — языки школы, отдельный уровень не спрашиваем.
+    if (program.isLocal && (t.lang === "uz" || t.lang === "ru")) return { lang: t.lang, ok: true, via: "level", note: null };
+    if (t.lang !== "en") return localTrack(profile.languages, t);
+    if (req.minIelts != null && (profile.ielts == null || profile.ielts < req.minIelts))
+      return { lang: "en", ok: false, reason: profile.ielts == null ? `нужен IELTS ≥ ${req.minIelts} (ещё не сдан)` : `IELTS ${profile.ielts} < минимума ${req.minIelts}` };
+    return { lang: "en", ok: true, via: "english", note: null };
+  });
+  const passing = tracks.filter((t): t is Extract<TrackStatus, { ok: true }> => t.ok);
+  if (!passing.length) failed.push(tracks.map((t) => (t.ok ? "" : t.reason)).filter(Boolean).join(" или "));
+  const englishOk = passing.some((t) => t.lang === "en");
   if (req.minGpa100 != null && g100 != null && g100 < req.minGpa100)
     failed.push(`GPA ниже минимального (≈${req.minGpa100} из 100)`);
   if (req.satRequired && profile.sat == null) failed.push("обязателен SAT (ещё не сдан)");
@@ -60,12 +71,26 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
     return { label: "not_eligible", reasons: failed, unknown: [], confidence: "high" };
   }
   reasons.push("формальные требования выполнены");
+  // Языки кроме английского: что даёт уровень ученика, что уточнить.
+  for (const t of passing) {
+    if (t.via === "english" || !t.note) continue;
+    reasons.push(t.note);
+    if (t.via === "unknown_min") unknown.push(`точный порог по языку (${LANG_NAME[t.lang]})`);
+  }
+  // Учиться можно только на языке, который знаешь на B1: «может не хватить» — не выше «Амбициозно».
+  const langRisky = !englishOk && passing.every((t) => t.via === "unknown_min" && /может не хватить/.test(t.note ?? ""));
+  if (programLangs(program).every((t) => t.lang === "en")) {
+    const local = program.isLocal ? [] : COUNTRY_LANGS[String(program.country).toUpperCase()] ?? [];
+    const known = local.map((l) => findSkill(profile.languages, l)).find((x) => x && cefrRank(skillLevel(x)) >= cefrRank("B1"));
+    if (known) reasons.push(`знаешь язык страны (${LANG_NAME[known.lang]} ${levelName(skillLevel(known))}) — плюс для жизни и практики`);
+  }
 
   // 2. Академическое соответствие — против типичного профиля поступивших.
   const t = program.typical;
   const positions: Position[] = [
     compare(g100, t.gpa100, FIT_RULES.tolerance.gpa100, FIT_RULES.clearlyAbove.gpa100),
-    compare(profile.ielts, t.ielts, FIT_RULES.tolerance.ielts, FIT_RULES.clearlyAbove.ielts),
+    // IELTS сравниваем, только если ученик может учиться на английском.
+    englishOk ? compare(profile.ielts, t.ielts, FIT_RULES.tolerance.ielts, FIT_RULES.clearlyAbove.ielts) : "unknown",
   ];
   if (t.sat != null) positions.push(compare(profile.sat, t.sat, FIT_RULES.tolerance.sat, FIT_RULES.clearlyAbove.sat));
   const known = positions.filter((x) => x !== "unknown");
@@ -147,6 +172,10 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   // Слабый профильный предмет: «Высокое соответствие» невозможно.
   if (label === "high" && weakCore.length) label = "realistic";
   if (label === "realistic" && program.isFullGrant && academic !== "above" && academic !== "at") label = "ambitious";
+  if (langRisky && (label === "realistic" || label === "high")) {
+    label = "ambitious";
+    reasons.push("уровня языка может не хватить — максимум «Амбициозно»");
+  }
 
   return { label, reasons, unknown: [...new Set(unknown)], confidence: confidence(profile, program, academic) };
 }

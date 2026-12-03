@@ -13,6 +13,7 @@ import CountryPicker from "@/components/CountryPicker";
 import SchoolConnect from "@/components/diary/SchoolConnect";
 import NumberInput from "@/components/NumberInput";
 import CertificateUpload from "@/components/quiz/CertificateUpload";
+import LanguageSkills from "@/components/LanguageSkills";
 import type { ImportResult } from "@/components/grades/GradesImport";
 import { SOURCE_NAME } from "@/lib/diary";
 import { gradesSummary } from "@/lib/grades";
@@ -256,8 +257,17 @@ export default function Quiz() {
         )}
 
         {step === 2 && (
-          <TestStep exam="ielts" title="IELTS" placeholder="например 6,5" value={p.ielts} onChange={(v) => set({ ielts: v })}
-            onCertificate={(v, official, date) => set({ ielts: v, testProof: { ...p.testProof, ielts: { official, date } } })} />
+          <>
+            <TestStep exam="ielts" title="IELTS" placeholder="например 6,5" value={p.ielts} onChange={(v) => set({ ielts: v })}
+              onCertificate={(v, official, date) => set({ ielts: v, testProof: { ...p.testProof, ielts: { official, date } } })} />
+            <div className="space-y-3 border-t border-line pt-5">
+              <div>
+                <h2 className="text-lg font-bold">Другие языки</h2>
+                <p className="mt-1 text-sm text-muted">По желанию. Немецкий, корейский, турецкий… Учтём в подборе: программы на языке страны откроются, если уровня хватает.</p>
+              </div>
+              <LanguageSkills value={p.languages ?? []} onChange={(v) => set({ languages: v })} />
+            </div>
+          </>
         )}
 
         {step === 3 && (
