@@ -109,15 +109,19 @@ export const postSchema = z.object({
   published: z.boolean(),
 });
 
-/** Участник команды для страницы /team. Роль и текст о себе — по-русски; uz/en — по желанию (пусто — показываем русский). */
-const handle = z.string().max(120).nullable();
+/** Участник команды для страницы /team. Роль и текст о себе — по-русски; uz/en — по желанию (пусто — показываем русский).
+ *  Сообщения об ошибках — для админки, по-человечески. Пустые строки в ссылках и достижениях не мешают сохранению. */
+const handle = z.preprocess((v) => (typeof v === "string" && !v.trim() ? null : v), z.string().trim().max(120, "Ссылка — до 120 символов").nullable());
 export const teamMemberSchema = z.object({
-  id: z.string().regex(/^[a-z0-9-]{2,60}$/),
-  name: z.string().min(2).max(80),
-  role: z.string().min(2).max(80),
-  bio: z.string().min(10).max(1200),
-  photo: z.string().url().max(500).nullable(),
-  highlights: z.array(z.string().min(1).max(80)).max(6),
+  id: z.string().regex(/^[a-z0-9-]{2,60}$/, "ID — латиница в нижнем регистре, цифры и дефис, 2–60 символов (например aziz-karimov)"),
+  name: z.string().trim().min(2, "Имя — минимум 2 символа").max(80, "Имя — до 80 символов"),
+  role: z.string().trim().min(2, "Роль — минимум 2 символа").max(80, "Роль — до 80 символов"),
+  bio: z.string().trim().min(10, "«О человеке» — минимум 10 символов").max(1200, "«О человеке» — до 1200 символов"),
+  photo: z.preprocess((v) => (typeof v === "string" && !v.trim() ? null : v), z.string().trim().url("Фото — ссылка на картинку (https://…) или загрузи файл").max(500).nullable()),
+  highlights: z.preprocess(
+    (v) => (Array.isArray(v) ? v.map((x) => (typeof x === "string" ? x.trim() : x)).filter((x) => x !== "") : v),
+    z.array(z.string().max(80, "Достижение — до 80 символов")).max(6, "Достижений — не больше 6"),
+  ),
   links: z.object({ telegram: handle, linkedin: handle, instagram: handle, email: handle }),
   uz: z.object({ role: z.string().max(80), bio: z.string().max(1200) }),
   en: z.object({ role: z.string().max(80), bio: z.string().max(1200) }),

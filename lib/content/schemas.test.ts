@@ -35,3 +35,30 @@ describe("блог", () => {
     expect(b[3]).toEqual({ type: "p", text: "<script>alert(1)</script>" });
   });
 });
+
+describe("участник команды (/admin/team)", () => {
+  const filled = {
+    id: "aziz-karimov", name: "Азиз Каримов", role: "Сооснователь · CEO", bio: "Отвечает за продукт и партнёрства со школами.",
+    photo: "", highlights: ["IELTS 8.0", "", "Грант GKS 2025", "  "],
+    links: { telegram: "@aziz", linkedin: "", instagram: null, email: "" },
+    uz: { role: "", bio: "" }, en: { role: "", bio: "" }, order: 10, published: true,
+  };
+  it("заполненная форма из админки сохраняется: пустые ссылки, фото и строки достижений не мешают", async () => {
+    const { teamMemberSchema } = await import("./schemas");
+    const r = teamMemberSchema.safeParse(filled);
+    expect(r.success).toBe(true);
+    if (r.success) {
+      expect(r.data.photo).toBeNull();
+      expect(r.data.highlights).toEqual(["IELTS 8.0", "Грант GKS 2025"]);
+      expect(r.data.links).toEqual({ telegram: "@aziz", linkedin: null, instagram: null, email: null });
+    }
+  });
+  it("понятные ошибки: кириллица в ID и короткий текст", async () => {
+    const { teamMemberSchema } = await import("./schemas");
+    const r = teamMemberSchema.safeParse({ ...filled, id: "азиз", bio: "коротко" });
+    expect(r.success).toBe(false);
+    const msg = r.success ? "" : r.error.issues.map((i) => i.message).join("; ");
+    expect(msg).toContain("ID — латиница");
+    expect(msg).toContain("минимум 10 символов");
+  });
+});

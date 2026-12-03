@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { CONTENT_KINDS, type ContentKind } from "@/lib/content/schemas";
@@ -15,14 +16,37 @@ export async function GET(req: Request) {
   return NextResponse.json({ items: await listForAdmin(kind.data), storage: storageMode() });
 }
 
+/** Публичные страницы с кешем (ISR, 5 минут) — обновляем сразу после правки в админке, чтобы изменения были видны. */
+function refreshPages(kind: ContentKind) {
+  try {
+    if (kind === "team") revalidatePath("/team");
+    if (kind === "posts") {
+      revalidatePath("/blog");
+      revalidatePath("/blog/[slug]", "page");
+    }
+    if (kind === "lessons") {
+      revalidatePath("/courses");
+      revalidatePath("/courses/[id]", "page");
+    }
+  } catch (e) {
+    console.error("[admin content] revalidate", (e as Error).message);
+  }
+}
+
 export async function PUT(req: Request) {
   if (!(await isAdmin())) return deny();
   if (storageMode() === "readonly") return readonly();
   const body = await req.json().catch(() => null);
   const kind = kindSchema.safeParse(body?.kind);
   if (!kind.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
-  const r = await saveItem(kind.data, body.data);
-  return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "validation", message: r.error }, { status: 422 });
+  try {
+    const r = await saveItem(kind.data, body.data);
+    if (r.ok) refreshPages(kind.data);
+    return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "validation", message: r.error }, { status: 422 });
+  } catch (e) {
+    console.error("[admin content] save", (e as Error).message);
+    return NextResponse.json({ error: "storage", message: `Не получилось сохранить в базе: ${(e as Error).message}` }, { status: 500 });
+  }
 }
 
 export async function DELETE(req: Request) {
@@ -31,7 +55,12 @@ export async function DELETE(req: Request) {
   const body = await req.json().catch(() => null);
   const kind = kindSchema.safeParse(body?.kind);
   if (!kind.success || typeof body?.id !== "string") return NextResponse.json({ error: "invalid" }, { status: 400 });
-  await deleteItem(kind.data, body.id);
+  try {
+    await deleteItem(kind.data, body.id);
+    refreshPages(kind.data);
+  } catch (e) {
+    return NextResponse.json({ error: "storage", message: `Не получилось удалить в базе: ${(e as Error).message}` }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
 }
 
@@ -42,6 +71,11 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const kind = kindSchema.safeParse(body?.kind);
   if (!kind.success || body?.action !== "reset" || typeof body?.id !== "string") return NextResponse.json({ error: "invalid" }, { status: 400 });
-  await resetItem(kind.data, body.id);
+  try {
+    await resetItem(kind.data, body.id);
+    refreshPages(kind.data);
+  } catch (e) {
+    return NextResponse.json({ error: "storage", message: `Не получилось сбросить в базе: ${(e as Error).message}` }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
 }
