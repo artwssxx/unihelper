@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EventRegistration, MockHistoryItem, StepStatus } from "@/lib/clientStore";
 import type { EventItem } from "@/lib/content/events";
 import { buildRoadmap, effectiveStatus, monthLabel } from "@/lib/roadmap";
+import { criteriaLine, mockTimeline, speakingStats } from "@/lib/speakingHistory";
 import { SITE_URL } from "@/lib/site";
 import {
   appUrl, COMMANDS, digestText, HELP_TEXT, mainKeyboard, NEED_LOGIN_TEXT, newMessageText, parseCommand, readLinkCode, welcomeText,
@@ -121,12 +122,20 @@ export async function upcomingEvents(data: Record<string, unknown>, now = new Da
 }
 
 function mocksText(data: Record<string, unknown>): string {
-  const mocks = ((data.mocks ?? []) as MockHistoryItem[]).filter((m) => m.status === "completed").slice(-5).reverse();
-  if (!mocks.length) return "Моков пока нет. Первый мок займёт 30–60 минут — результат будет примерной оценкой, а не официальным баллом.";
+  const mocks = ((data.mocks ?? []) as MockHistoryItem[]).filter((m) => m.status === "completed");
+  const rows = mockTimeline(mocks, data.speaking).slice(0, 5);
+  if (!rows.length) return "Моков пока нет. Первый мок займёт 30–60 минут — результат будет примерной оценкой, а не официальным баллом.";
   const name = (m: MockHistoryItem) => (m.exam === "sat" ? `SAT ${m.section === "math" ? "Math" : "Reading & Writing"}` : `IELTS ${m.section === "reading" ? "Reading" : "Writing"}`);
   const score = (m: MockHistoryItem) => (m.band != null ? `band ${m.band}` : m.scoreLow != null ? `${m.scoreLow}–${m.scoreHigh}` : "без оценки");
-  return ["<b>Последние моки</b> (примерная оценка)", ...mocks.map((m) => `• ${name(m)}: ${score(m)} — ${new Date(m.finishedAt).toLocaleDateString("ru-RU")}`)].join("\n");
+  const day = (at: string) => new Date(at).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" });
+  const sp = speakingStats(data.speaking);
+  return [
+    "<b>Последние моки</b> (примерная оценка)",
+    ...rows.map((r) => (r.kind === "mock" ? `• ${name(r.item)}: ${score(r.item)} — ${day(r.at)}` : `• IELTS Speaking: band ${fmtBand(r.item.overall)} (${criteriaLine(r.item)}) — ${day(r.at)}`)),
+    ...(sp.best ? ["", `Лучший Speaking: band ${fmtBand(sp.best.overall)}, попыток: ${sp.count}.`] : []),
+  ].join("\n");
 }
+const fmtBand = (x: number) => String(x).replace(".", ",");
 
 // ── Обработка обновления ──
 
