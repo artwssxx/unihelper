@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS, captchaMessage, hasLink, judgeMessage, messageQuality, ownCommand, parseDuration, periodStart, ratingMessage, settingsMessage, settingsOf, textHash, toggleSetting, welcomeText, type MemberSnap, type MsgFacts } from "./groups";
 
 const NOW = Date.parse("2026-12-07T10:00:00Z");
-const member = (over: Partial<MemberSnap> = {}): MemberSnap => ({ messages: 50, lastPointAt: null, recent: [], warnings: 0, joinedAt: NOW - 30 * 86400_000, dayPoints: 0, ...over });
+const member = (over: Partial<MemberSnap> = {}): MemberSnap => ({ messages: 50, lastPointAt: null, recent: [], warnings: 0, joinedAt: NOW - 30 * 86400_000, ...over });
 const msg = (text: string, over: Partial<MsgFacts> = {}): MsgFacts => ({ text, hasLink: hasLink(text), mediaOnly: false, forwarded: false, replyToOther: false, ...over });
 
 describe("очки за актив", () => {
@@ -14,10 +14,11 @@ describe("очки за актив", () => {
     expect(messageQuality(msg("Длинный пересланный текст про гранты и стипендии в Корее", { forwarded: true }))).toBe(0);
     expect(messageQuality(msg("Спасибо большое", { replyToOther: true }))).toBe(2);
   });
-  it("пауза между начислениями и дневной лимит", () => {
+  it("пауза между начислениями, предела очков нет", () => {
     expect(judgeMessage(member({ lastPointAt: NOW - 5_000 }), msg("Спасибо большое"), DEFAULT_SETTINGS, NOW).points).toBe(0);
     expect(judgeMessage(member({ lastPointAt: NOW - 60_000 }), msg("Спасибо большое"), DEFAULT_SETTINGS, NOW).points).toBe(1);
-    expect(judgeMessage(member({ dayPoints: 150 }), msg("Спасибо большое"), DEFAULT_SETTINGS, NOW).points).toBe(0);
+    // Предела очков нет: много сообщений за день не обнуляют очки.
+    expect(judgeMessage(member({ messages: 5000 }), msg("Спасибо большое, очень помогло с эссе"), DEFAULT_SETTINGS, NOW).points).toBeGreaterThan(0);
     expect(judgeMessage(member(), msg("Спасибо большое"), { ...DEFAULT_SETTINGS, rating: false }, NOW).points).toBe(0);
   });
 });

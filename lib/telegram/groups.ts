@@ -71,8 +71,6 @@ export interface MemberSnap {
   recent: Recent[];
   warnings: number;
   joinedAt: number | null;
-  /** Очки участника за сегодня (по Ташкенту). */
-  dayPoints: number;
 }
 export interface MsgFacts {
   text: string;
@@ -100,8 +98,8 @@ export const RULES = {
   floodCount: 6, floodWindowMs: 10_000, floodMuteMin: 10,
   /** Повтор: тот же текст уже был repeatMax раз за repeatWindowMs. */
   repeatWindowMs: 120_000, repeatMax: 2,
-  /** Очки — не чаще раза в cooldownMs; не больше dayCap в день. */
-  cooldownMs: 20_000, dayCap: 150,
+  /** Очки — не чаще раза в cooldownMs (защита от накрутки); предела очков нет, ни дневного, ни общего. */
+  cooldownMs: 20_000,
   /** Новичок: меньше newcomerMessages сообщений или в чате меньше суток. */
   newcomerMessages: 5, newcomerMs: 24 * 3600_000,
   /** После warnLimit предупреждений — мут на warnMuteMin. */
@@ -131,7 +129,7 @@ export function messageQuality(f: MsgFacts): number {
 
 /**
  * Решение по сообщению: спам (флуд, повтор, ссылка новичка) — без очков, с удалением или мутом;
- * иначе очки по качеству с паузой между начислениями и дневным лимитом. Админы чата — без анти-спама (isAdmin).
+ * * иначе очки по качеству с паузой между начислениями (предела очков нет). Админы чата — без анти-спама (isAdmin).
  */
 export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: number, isAdmin = false): Verdict {
   const recent = m.recent.filter((r) => now - r.t < RULES.repeatWindowMs).slice(-12);
@@ -168,7 +166,6 @@ export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: 
   if (!spam && s.rating) {
     points = messageQuality(f);
     if (points && m.lastPointAt != null && now - m.lastPointAt < RULES.cooldownMs) points = 0;
-    points = Math.max(0, Math.min(points, RULES.dayCap - m.dayPoints));
   }
   return { points, spam, action, muteMinutes, warnings, recent: [...recent, { t: now, h }].slice(-12) };
 }

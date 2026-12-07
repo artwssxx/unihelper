@@ -276,15 +276,14 @@ async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage
   const mediaOnly = !text && Boolean(m.sticker || m.animation || m.photo || m.video || m.voice || m.video_note || m.document || m.audio);
   const h = text.trim() ? textHash(text) : mediaOnly ? "media" : "empty";
   // Сообщение учитываем атомарно в базе: параллельные сообщения (флуд) видят друг друга.
-  const [hit, { data: dayRow }, admins] = await Promise.all([
+  const [hit, admins] = await Promise.all([
     db.rpc("tg_member_hit", { p_chat: g.chat_id, p_user: from.id, p_t: now, p_h: h, p_username: from.username ?? null, p_first: from.first_name ?? null }),
-    db.from("tg_activity_days").select("points").eq("chat_id", g.chat_id).eq("user_id", from.id).eq("day", day).maybeSingle(),
     chatAdmins(g.chat_id),
   ]);
   const row = (hit.data ?? {}) as { recent?: MemberSnap["recent"]; points?: number; messages?: number; last_point_at?: string | null; warnings?: number; joined_at?: string | null };
   const snap: MemberSnap = {
     messages: row.messages ?? 0, lastPointAt: row.last_point_at ? Date.parse(row.last_point_at) : null, recent: row.recent ?? [],
-    warnings: row.warnings ?? 0, joinedAt: row.joined_at ? Date.parse(row.joined_at) : null, dayPoints: dayRow?.points ?? 0,
+    warnings: row.warnings ?? 0, joinedAt: row.joined_at ? Date.parse(row.joined_at) : null,
   };
   const forwarded = Boolean(m.forward_origin || m.forward_from || m.forward_from_chat);
   const replyToOther = Boolean(m.reply_to_message?.from && m.reply_to_message.from.id !== from.id && !m.reply_to_message.from.is_bot);
