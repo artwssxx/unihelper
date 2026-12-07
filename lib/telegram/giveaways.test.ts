@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   announceKeyboard, announceText, applyGwButton, applyGwText, draftAsGiveaway, draftParts, fromShort, gwBack, gwFlow, gwNext, gwPrompt, migrateGwDraft, parseEnds,
-  pickAllWinners, pickWinners, postLink, resultsText, shortId, winnerLines, type GwDraft, type GwMode,
+  entryText, joinPrompt, pickAllWinners, pickWinners, postLink, reminderKeyboard, reminderText, remindWait, resultsText, shortId, timeLeft, winnerLines,
+  type GwDraft, type GwMode,
 } from "./giveaways";
 
 const NOW = new Date("2026-12-07T10:00:00Z");
@@ -161,5 +162,52 @@ describe("несколько призов в одном розыгрыше", () 
     expect(lines[1]).toContain("U1</a> — 50 очк.");
     expect(resultsText(g, { participants: 3, winners: one, finishedAt: "" })).toContain("<b>C</b> · случайно среди участников");
     expect(resultsText(g, { participants: 3, winners: [{ user_id: 1, score: 50, part: 0 }], finishedAt: "" })).toContain("никто не выполнил условия");
+  });
+});
+
+describe("напоминание и участие", () => {
+  const parts = [
+    { prize: "iPhone", mode: "activity" as const, pick: "top" as const, winners: 1, minScore: 0 },
+    { prize: "Курс", mode: "referral" as const, pick: "weighted" as const, winners: 1, minScore: 0 },
+  ];
+  const g = { ...draftAsGiveaway({ step: "preview", title: "Зимний <розыгрыш>", parts, endsAt: "2026-12-09T15:00:00.000Z" }), id: ID };
+  it("сколько осталось и пауза между напоминаниями", () => {
+    expect(timeLeft("2026-12-09T15:00:00.000Z", NOW)).toBe("2 дн. 5 ч");
+    expect(timeLeft("2026-12-07T13:20:00.000Z", NOW)).toBe("3 ч 20 мин");
+    expect(timeLeft("2026-12-07T10:15:00.000Z", NOW)).toBe("15 мин");
+    expect(timeLeft("2026-12-07T09:00:00.000Z", NOW)).toBe("меньше минуты");
+    expect(remindWait(null, NOW)).toBe(0);
+    expect(remindWait("2026-12-07T09:55:00.000Z", NOW)).toBe(5);
+    expect(remindWait("2026-12-07T09:40:00.000Z", NOW)).toBe(0);
+  });
+  it("текст: свой текст, призы, лидеры именами без упоминаний; кнопки — участвовать и ссылка", () => {
+    const t = reminderText(g, 12, [
+      { mode: "activity", rows: [{ person: { user_id: 1, first_name: "Али" }, score: 40 }, { person: { user_id: 2, first_name: "<b>" }, score: 10 }] },
+      { mode: "referral", rows: [] },
+    ], "Осталось два дня!", NOW);
+    expect(t).toContain("Напоминание: идёт розыгрыш «Зимний &lt;розыгрыш&gt;»");
+    expect(t).toContain("Осталось два дня!");
+    expect(t).toContain("Призы: <b>iPhone</b> · <b>Курс</b>");
+    expect(t).toContain("До итогов: <b>2 дн. 5 ч</b>");
+    expect(t).toContain("По активу: 1. Али — 40 · 2. &lt;b&gt; — 10");
+    expect(t).not.toContain("tg://user");
+    expect(t).not.toContain("По приглашениям");
+    const kb = reminderKeyboard(g, "uh_bot", 12).inline_keyboard.flat();
+    expect(kb.map((b) => b.text)).toEqual(["Участвовать · 12", "Моя ссылка-приглашение"]);
+  });
+  it("не участник: вступить и проверить ещё раз; без ссылки — попросить админа", () => {
+    const p = joinPrompt(g, "Юни — чат", "https://t.me/+abc");
+    expect(p.keyboard.inline_keyboard.flat().map((b) => [b.text, b.url ?? b.callback_data])).toEqual([["Вступить в «Юни — чат»", "https://t.me/+abc"], ["Я вступил(а) — участвовать", `gw:jd:${shortId(ID)}`]]);
+    expect(joinPrompt(g, "Чат", null).text).toContain("Попроси админа");
+    expect(joinPrompt(g, "Чат", null).keyboard.inline_keyboard.flat()).toHaveLength(1);
+  });
+  it("участие: личная ссылка, подсказка про актив, правило «остаться в чате»", () => {
+    const t = entryText(g, { link: "https://t.me/+e2e", invited: 2 });
+    expect(t).toContain("Ты участвуешь в розыгрыше");
+    expect(t).toContain("https://t.me/+e2e");
+    expect(t).toContain("<b>2</b>");
+    expect(t).toContain("Очки актива");
+    expect(t).toContain("кто выйдет до итогов, выиграть не сможет");
+    expect(announceText(g, 0)).toContain("кто выйдет до итогов, выиграть не сможет");
   });
 });

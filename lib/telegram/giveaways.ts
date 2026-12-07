@@ -46,6 +46,10 @@ export interface Giveaway {
   message_id: number | null;
   created_by: number | null;
   results: GwResults | null;
+  /** Ручные напоминания в чате: когда было последнее, его сообщение (удаляем при следующем), сколько всего. */
+  reminded_at?: string | null;
+  reminder_msg?: number | null;
+  reminders?: number | null;
 }
 export interface GwWinner { user_id: number; first_name?: string | null; username?: string | null; score: number; /** Номер приза (с 0). */ part?: number }
 export interface GwResults {
@@ -373,9 +377,14 @@ export function announceText(g: Giveaway, participants: number): string {
     "",
     howTo(g),
     "",
+    ...(g.status === "active" ? [STAY_RULE] : []),
+    "",
     g.status === "active" ? `Итоги — ${fmtEnds(g.ends_at)} (по Ташкенту). Участников: ${participants}.` : g.status === "cancelled" ? "Розыгрыш отменён." : `Итоги подведены. Участников: ${participants}.`,
   ].join("\n");
 }
+
+/** Правило: выиграть может только тот, кто на момент итогов в чате (подписан на канал). */
+export const STAY_RULE = "Участвовать могут участники чата; кто выйдет до итогов, выиграть не сможет.";
 
 /** Кнопки поста: участвовать, личная ссылка (есть приз за приглашения), рейтинги актива и приглашений. */
 export function announceKeyboard(g: Giveaway, bot: string, participants: number): Keyboard {
@@ -388,6 +397,87 @@ export function announceKeyboard(g: Giveaway, bot: string, participants: number)
     rows.push([{ text: "Рейтинг актива", callback_data: `gw:top:${sid}:a` }, { text: "Рейтинг приглашений", callback_data: `gw:top:${sid}:r` }]);
   } else if (modes.has("activity") || modes.has("referral")) rows.push([{ text: "Рейтинг розыгрыша", callback_data: `gw:top:${sid}` }]);
   return { inline_keyboard: rows };
+}
+
+// ── Напоминание в чате (запускает организатор) ──
+
+/** Не чаще раза в 10 минут на розыгрыш. */
+export const REMIND_GAP_MIN = 10;
+
+/** Сколько осталось: «2 дн. 5 ч», «3 ч 20 мин», «15 мин». */
+export function timeLeft(endsIso: string, now = new Date()): string {
+  const min = Math.max(0, Math.floor((Date.parse(endsIso) - now.getTime()) / 60_000));
+  const d = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+  if (d) return `${d} дн.${h ? ` ${h} ч` : ""}`;
+  if (h) return `${h} ч${m ? ` ${m} мин` : ""}`;
+  return min ? `${m} мин` : "меньше минуты";
+}
+
+/** Через сколько минут можно снова напомнить (0 — можно сейчас). */
+export function remindWait(remindedAt: string | null | undefined, now = new Date()): number {
+  if (!remindedAt) return 0;
+  return Math.max(0, Math.ceil((Date.parse(remindedAt) + REMIND_GAP_MIN * 60_000 - now.getTime()) / 60_000));
+}
+
+export type Leaders = { mode: GwMode; rows: { person: Person; score: number }[] };
+
+/**
+ * Напоминание: что разыгрываем, сколько осталось, участники, лидеры по рейтингам (именами, без упоминаний —
+ * чтобы никого не дёргать), свой текст организатора.
+ */
+export function reminderText(g: Giveaway, participants: number, leaders: Leaders[], note = "", now = new Date()): string {
+  const parts = partsOf(g);
+  const lead = leaders.filter((l) => l.rows.length).map((l) => {
+    const title = leaders.length > 1 ? (l.mode === "activity" ? "По активу" : "По приглашениям") : "Сейчас лидируют";
+    return `${title}: ${l.rows.slice(0, 3).map((r, i) => `${i + 1}. ${nameOf(r.person)} — ${r.score}`).join(" · ")}`;
+  });
+  return [
+    `<b>Напоминание: идёт розыгрыш «${escapeHtml(g.title)}»</b>`,
+    ...(note.trim() ? ["", escapeHtml(note.trim())] : []),
+    "",
+    parts.length === 1 ? `Приз: <b>${escapeHtml(parts[0].prize)}</b>` : `Призы: ${parts.map((p) => `<b>${escapeHtml(p.prize)}</b>`).join(" · ")}`,
+    `До итогов: <b>${timeLeft(g.ends_at, now)}</b> (${fmtEnds(g.ends_at)} по Ташкенту) · участников: ${participants}`,
+    ...(lead.length ? ["", ...lead] : []),
+    "",
+    modesOf(g).has("referral") ? "Ещё не участвуешь? Жми «Участвовать», а за приглашения — «Моя ссылка-приглашение»." : "Ещё не участвуешь? Жми «Участвовать».",
+  ].join("\n");
+}
+
+/** Кнопки напоминания: участвовать и личная ссылка (если есть приз за приглашения). */
+export function reminderKeyboard(g: Giveaway, bot: string, participants: number): Keyboard {
+  const sid = shortId(g.id);
+  const rows: InlineButton[][] = [[{ text: `Участвовать · ${participants}`, callback_data: `gw:j:${sid}` }]];
+  if (modesOf(g).has("referral") && bot) rows.push([{ text: "Моя ссылка-приглашение", url: `https://t.me/${bot}?start=gw_${sid}` }]);
+  return { inline_keyboard: rows };
+}
+
+// ── Участие ──
+
+/** Не участник чата: предложить вступить, потом проверить ещё раз. joinUrl null — ссылки нет (нет прав у бота). */
+export function joinPrompt(g: Giveaway, chatTitle: string, joinUrl: string | null): { text: string; keyboard: Keyboard } {
+  const t = escapeHtml(chatTitle);
+  return {
+    text: joinUrl
+      ? `Чтобы участвовать в розыгрыше «${escapeHtml(g.title)}», вступи в «${t}» — потом нажми «Я вступил(а)». Если в чат нужна заявка, дождись, пока её примут.`
+      : `Чтобы участвовать в розыгрыше «${escapeHtml(g.title)}», нужно быть в «${t}». Попроси админа чата пригласить тебя, потом нажми «Я вступил(а)».`,
+    keyboard: { inline_keyboard: [...(joinUrl ? [[{ text: `Вступить в «${chatTitle.slice(0, 40)}»`, url: joinUrl }]] : []), [{ text: "Я вступил(а) — участвовать", callback_data: `gw:jd:${shortId(g.id)}` }]] },
+  };
+}
+
+/** Ответ в личке тому, кто участвует: призы, итоги, личная ссылка (приз за приглашения), подсказка про актив. */
+export function entryText(g: Giveaway, ref: { link: string; invited: number } | null): string {
+  const parts = partsOf(g);
+  const modes = modesOf(g);
+  return [
+    `<b>Ты участвуешь в розыгрыше «${escapeHtml(g.title)}»</b>`,
+    parts.length === 1 ? `Приз: ${escapeHtml(parts[0].prize)} · итоги ${fmtEnds(g.ends_at)}` : `Призы: ${parts.map((p) => escapeHtml(p.prize)).join(" · ")} · итоги ${fmtEnds(g.ends_at)}`,
+    ...(ref
+      ? ["", "Твоя ссылка-приглашение:", ref.link, "", `Приглашено за время розыгрыша и осталось в чате: <b>${ref.invited}</b>. Засчитываются только вступившие по этой ссылке; кто вышел — не считается.`]
+      : []),
+    ...(modes.has("activity") ? ["", "Очки актива — за содержательные сообщения в чате; флуд и повторы не считаются."] : []),
+    "",
+    STAY_RULE,
+  ].join("\n");
 }
 
 // ── Победители ──

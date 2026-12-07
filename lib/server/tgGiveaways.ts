@@ -3,22 +3,22 @@ import { randomInt } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { escapeHtml, isInChat, parseCommand, type Keyboard, type TgCallback, type TgChatMember, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  announceKeyboard, announceText, applyGwButton, applyGwText, draftParts, fmtEnds, fromShort, gwBack, gwNext, gwPrompt, migrateGwDraft, modesOf, partRule,
-  partsOf, partsRow, pickAllWinners, postLink, prizeOf, resultsText, shortId, topAlert, unitOf, winnerLines, type Candidate, type Giveaway, type GwDraft,
-  type GwMode, type GwResults,
+  announceKeyboard, announceText, applyGwButton, applyGwText, draftParts, entryText, fmtEnds, fromShort, gwBack, gwNext, gwPrompt, joinPrompt, migrateGwDraft,
+  modesOf, partRule, partsOf, partsRow, pickAllWinners, postLink, prizeOf, reminderKeyboard, reminderText, remindWait, resultsText, shortId, topAlert,
+  unitOf, winnerLines, type Candidate, type Giveaway, type GwDraft, type GwMode, type GwResults, type Leaders,
 } from "@/lib/telegram/giveaways";
 import { nameOf, type Person } from "@/lib/telegram/groups";
 import { activeDraftKind, dropDraft, loadDraft, saveDraft } from "./botDrafts";
 import { supabaseAdmin } from "./supabase";
 import { send, tg } from "./tgBot";
-import { BOT, canManage, invitedCount, personalInviteLink, sendInviteDm } from "./tgGroups";
+import { BOT, canManage, invitedCount, joinUrl, personalInviteLink, sendInviteDm } from "./tgGroups";
 
 // Розыгрыши: мастер в личке бота (админы чата и администраторы бота), пост в чате с кнопками «Участвовать»,
 // «Моя ссылка-приглашение», «Рейтинг»; итоги — автоматически в дату окончания (ленивая проверка на каждом
 // обновлении бота и ежедневный cron) или вручную. Победителей выбирает код (crypto), не ИИ.
 
 type Db = SupabaseClient;
-const COLS = "id,chat_id,title,prize,description,image,mode,pick,winners,min_score,parts,one_prize,starts_at,ends_at,status,message_id,created_by,results";
+const COLS = "id,chat_id,title,prize,description,image,mode,pick,winners,min_score,parts,one_prize,starts_at,ends_at,status,message_id,created_by,results,reminded_at,reminder_msg,reminders";
 
 async function giveawayById(db: Db, id: string): Promise<Giveaway | null> {
   const { data } = await db.from("tg_giveaways").select(COLS).eq("id", id).maybeSingle();
@@ -107,13 +107,20 @@ async function adminCard(db: Db, chatId: number, g: Giveaway) {
     ...partsOf(g).map((p, i, all) => `${all.length > 1 ? `${i + 1}. ` : "Приз: "}${escapeHtml(p.prize)} — ${partRule(p)}`),
     ...(partsOf(g).length > 1 ? [g.one_prize === false ? "Можно выиграть несколько призов" : "Один человек — один приз"] : []),
     `Статус: ${g.status === "active" ? `идёт, итоги ${fmtEnds(g.ends_at)}` : g.status === "finished" ? "итоги подведены" : "отменён"} · участников: ${n}`,
+    ...(g.reminders ? [`Напоминаний в чате: ${g.reminders}, последнее — ${fmtEnds(g.reminded_at ?? g.starts_at)}`] : []),
     ...(g.results?.winners.length ? ["", "Победители:", ...winnerLines(g, g.results.winners)] : []),
   ];
   const id = shortId(g.id);
   const link = postLink(g.chat_id, c?.username, g.message_id);
   const kb: Keyboard = {
     inline_keyboard: [
-      ...(g.status === "active" ? [[{ text: "Подвести итоги сейчас", callback_data: `gw:f:${id}` }], [{ text: "Отменить розыгрыш", callback_data: `gw:x:${id}` }]] : []),
+      ...(g.status === "active"
+        ? [
+          [{ text: "Напомнить в чате", callback_data: `gw:rm:${id}` }, { text: "Со своим текстом", callback_data: `gw:rmt:${id}` }],
+          [{ text: "Подвести итоги сейчас", callback_data: `gw:f:${id}` }],
+          [{ text: "Отменить розыгрыш", callback_data: `gw:x:${id}` }],
+        ]
+        : []),
       ...(g.status === "finished" ? [[{ text: "Перевыбрать победителей", callback_data: `gw:rr:${id}` }]] : []),
       ...(link ? [[{ text: "Пост в чате", url: link }]] : []),
     ],
@@ -144,9 +151,35 @@ async function candidates(db: Db, g: Giveaway, only?: GwMode): Promise<(m: GwMod
 /** Случайность для лотереи — криптографическая. */
 const rng = () => randomInt(0, 2 ** 31) / 2 ** 31;
 
+/** В чате ли человек сейчас. Ошибка запроса — не исключаем (сбой Telegram не должен лишать приза). */
+async function inChat(chatId: number, userId: number): Promise<boolean> {
+  const r = await tg<TgChatMember>("getChatMember", { chat_id: chatId, user_id: userId });
+  return !r.ok || isInChat(r.result);
+}
+
 async function finalize(db: Db, g: Giveaway, announce = true): Promise<GwResults> {
   const candsFor = await candidates(db, g);
-  const winners = pickAllWinners(partsOf(g), candsFor, g.one_prize !== false, rng);
+  // Выиграть может только тот, кто в чате на момент итогов: вышедшие (по нашим записям) не участвуют, а выбранных
+  // победителей проверяем в Telegram — не в чате → исключаем и выбираем заново (до 5 кругов).
+  const ids = candsFor("random").map((c) => c.user_id);
+  const out = new Set<number>();
+  for (let i = 0; i < ids.length; i += 500) {
+    const { data: left } = await db.from("tg_group_members").select("user_id").eq("chat_id", g.chat_id).in("user_id", ids.slice(i, i + 500)).not("left_at", "is", null);
+    for (const r of left ?? []) out.add(Number(r.user_id));
+  }
+  const checked = new Set<number>();
+  let winners = pickAllWinners(partsOf(g), (m) => candsFor(m).filter((c) => !out.has(c.user_id)), g.one_prize !== false, rng);
+  for (let round = 0; round < 5; round++) {
+    const gone: number[] = [];
+    for (const w of winners) {
+      if (checked.has(w.user_id)) continue;
+      checked.add(w.user_id);
+      if (!(await inChat(g.chat_id, w.user_id))) gone.push(w.user_id);
+    }
+    if (!gone.length) break;
+    for (const u of gone) out.add(u);
+    winners = pickAllWinners(partsOf(g), (m) => candsFor(m).filter((c) => !out.has(c.user_id)), g.one_prize !== false, rng);
+  }
   const results: GwResults = {
     participants: candsFor("random").length,
     winners: winners.map((w) => ({ user_id: w.user_id, first_name: w.first_name ?? null, username: w.username ?? null, score: w.score, part: w.part })),
@@ -196,6 +229,22 @@ export async function finishDueGiveaways(): Promise<number> {
   return n;
 }
 
+/** Текст для напоминания пришёл: проверить права ещё раз, отправить, показать карточку. */
+async function remindWithNote(db: Db, user: TgUserLite, text: string) {
+  const d = await loadDraft<{ id: string }>(db, user.id, "gwnote");
+  const g = d ? await giveawayById(db, d.id) : null;
+  if (!g) {
+    await dropDraft(db, user.id, "gwnote");
+    return void (await send(user.id, "Розыгрыш не найден."));
+  }
+  const t = text.trim();
+  if (t.length < 2 || t.length > 500) return void (await send(user.id, "Текст напоминания — от 2 до 500 символов. Или нажми «Отмена».", { inline_keyboard: [[{ text: "Отмена", callback_data: "gw:rmx" }]] }));
+  await dropDraft(db, user.id, "gwnote");
+  if (!(await canManage(db, g.chat_id, user.id))) return void (await send(user.id, "Ты больше не админ этого чата."));
+  await send(user.id, await remind(db, g, t));
+  await adminCard(db, user.id, (await giveawayById(db, g.id)) ?? g);
+}
+
 // ── Счётчик участников на посте: не чаще раза в 5 секунд ──
 const lastEdit = new Map<string, number>();
 
@@ -211,11 +260,13 @@ export async function handleGiveawayUpdate(u: TgUpdate): Promise<boolean> {
   if (!m?.from || m.chat.type !== "private") return false;
   const cmd = parseCommand(m.text);
   if (cmd?.cmd === "giveaway" || cmd?.cmd === "konkurs" || (cmd?.cmd === "start" && cmd.arg === "giveaway")) return startWizard(db, m.from, null).then(() => true);
-  if (cmd?.cmd === "start" && /^gw_[0-9a-f]{32}$/.test(cmd.arg)) return referralStart(db, m.from, fromShort(cmd.arg.slice(3))!).then(() => true);
+  if (cmd?.cmd === "start" && /^gw_[0-9a-f]{32}$/.test(cmd.arg)) return participate(db, m.from, fromShort(cmd.arg.slice(3))!).then(() => true);
   if (cmd?.cmd === "start" && /^inv_-?\d{5,20}$/.test(cmd.arg)) return inviteStart(db, m.from, Number(cmd.arg.slice(4))).then(() => true);
   if (cmd) return false;
   // Ввод для мастера — только если он открыт последним.
-  if ((await activeDraftKind(db, m.from.id)) !== "giveaway") return false;
+  const kind = await activeDraftKind(db, m.from.id);
+  if (kind === "gwnote") return remindWithNote(db, m.from, m.text ?? m.caption ?? "").then(() => true);
+  if (kind !== "giveaway") return false;
   const raw = await loadDraft<GwDraft>(db, m.from.id, "giveaway");
   const d = raw ? migrateGwDraft(raw) : null;
   if (!d) return false;
@@ -246,26 +297,80 @@ export async function handleGiveawayUpdate(u: TgUpdate): Promise<boolean> {
   return true;
 }
 
-/** /start gw_<id>: участвовать и получить личную ссылку-приглашение. */
-async function referralStart(db: Db, user: TgUserLite, id: string) {
+/**
+ * Участие из лички (/start gw_<id> — «Участвовать» не участника чата, «Моя ссылка-приглашение», «Я вступил(а)»):
+ * не в чате — предлагаем вступить; в чате — запись, личная ссылка (если есть приз за приглашения).
+ */
+async function participate(db: Db, user: TgUserLite, id: string, edit?: { chatId: number; messageId: number }): Promise<"done" | "not_member" | "over"> {
   const g = await giveawayById(db, id);
-  if (!g || g.status !== "active") return void (await send(user.id, "Этот розыгрыш уже закончился."));
+  if (!g || g.status !== "active" || Date.parse(g.ends_at) <= Date.now()) {
+    await send(user.id, "Этот розыгрыш уже закончился.");
+    return "over";
+  }
   const c = await chatInfo(db, g.chat_id);
-  const member = await tg<TgChatMember>("getChatMember", { chat_id: g.chat_id, user_id: user.id });
-  if (!isInChat(member.result)) return void (await send(user.id, `Сначала вступи в «${escapeHtml(c?.title ?? "чат")}», потом снова нажми «Моя ссылка-приглашение».`));
-  await db.from("tg_giveaway_entries").upsert({ giveaway_id: g.id, user_id: user.id, username: user.username ?? null, first_name: user.first_name ?? null }, { onConflict: "giveaway_id,user_id", ignoreDuplicates: true });
-  const link = await personalInviteLink(db, g.chat_id, user.id);
-  if (!link) return void (await send(user.id, "Боту не хватает права «Пригласительные ссылки» в этом чате — напиши админу."));
-  const n = await invitedCount(db, g.chat_id, user.id, g.starts_at, g.ends_at);
-  await send(user.id, [
-    `<b>Ты участвуешь в розыгрыше «${escapeHtml(g.title)}»</b>`,
-    `Приз: ${escapeHtml(g.prize)} · итоги ${fmtEnds(g.ends_at)}`,
-    "",
-    "Твоя ссылка-приглашение:",
-    link,
-    "",
-    `Приглашено за время розыгрыша и осталось в чате: <b>${n}</b>. Засчитываются только вступившие по этой ссылке; кто вышел — не считается.`,
-  ].join("\n"));
+  if (!(await inChatStrict(g.chat_id, user.id))) {
+    if (edit) return "not_member";
+    const p = joinPrompt(g, c?.title ?? "чат", await joinUrl(db, g.chat_id));
+    await send(user.id, p.text, p.keyboard);
+    return "not_member";
+  }
+  const { data: was } = await db.from("tg_giveaway_entries").select("user_id").eq("giveaway_id", g.id).eq("user_id", user.id).maybeSingle();
+  if (!was) await db.from("tg_giveaway_entries").insert({ giveaway_id: g.id, user_id: user.id, username: user.username ?? null, first_name: user.first_name ?? null });
+  let ref: { link: string; invited: number } | null = null;
+  if (modesOf(g).has("referral")) {
+    const link = await personalInviteLink(db, g.chat_id, user.id);
+    if (link) ref = { link, invited: await invitedCount(db, g.chat_id, user.id, g.starts_at, g.ends_at) };
+  }
+  const text = entryText(g, ref) + (modesOf(g).has("referral") && !ref ? "\n\nЛичную ссылку дать не могу: боту не хватает права «Пригласительные ссылки» в этом чате — напиши админу." : "");
+  const r = edit ? await tg("editMessageText", { chat_id: edit.chatId, message_id: edit.messageId, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } }) : null;
+  if (!r?.ok) await send(user.id, text);
+  if (!was) await bumpPost(db, g);
+  return "done";
+}
+
+/** В чате ли человек; ошибка запроса — «нет» (при входе в розыгрыш лучше переспросить). */
+async function inChatStrict(chatId: number, userId: number): Promise<boolean> {
+  const r = await tg<TgChatMember>("getChatMember", { chat_id: chatId, user_id: userId });
+  return r.ok && isInChat(r.result);
+}
+
+/** Обновить счётчик участников на посте — не чаще раза в 5 секунд. */
+async function bumpPost(db: Db, g: Giveaway) {
+  const last = lastEdit.get(g.id) ?? 0;
+  if (Date.now() - last < 5000) return;
+  lastEdit.set(g.id, Date.now());
+  await refreshPost(db, g, await participants(db, g.id));
+}
+
+// ── Напоминание в чате (запускает организатор) ──
+
+async function remind(db: Db, g: Giveaway, note = ""): Promise<string> {
+  if (g.status !== "active" || Date.parse(g.ends_at) <= Date.now()) return "Розыгрыш уже закончился.";
+  const wait = remindWait(g.reminded_at);
+  if (wait) return `Напоминали недавно — следующее можно через ${wait} мин.`;
+  // Захват: два нажатия подряд не дадут два сообщения.
+  const stamp = new Date().toISOString();
+  let q = db.from("tg_giveaways").update({ reminded_at: stamp }).eq("id", g.id);
+  q = g.reminded_at ? q.eq("reminded_at", g.reminded_at) : q.is("reminded_at", null);
+  const { data: claimed } = await q.select("id");
+  if (!claimed?.length) return "Напоминание уже отправляется.";
+  const n = await participants(db, g.id);
+  const leaders: Leaders[] = [];
+  for (const m of new Set(partsOf(g).map((p) => p.mode).filter((x) => x !== "random"))) {
+    const rows = (await candidates(db, g, m))(m).filter((c) => c.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+    leaders.push({ mode: m, rows: rows.map((c) => ({ person: c, score: c.score })) });
+  }
+  if (g.reminder_msg) await tg("deleteMessage", { chat_id: g.chat_id, message_id: g.reminder_msg });
+  const r = await tg<{ message_id: number }>("sendMessage", {
+    chat_id: g.chat_id, text: reminderText(g, n, leaders, note), parse_mode: "HTML", link_preview_options: { is_disabled: true },
+    reply_markup: reminderKeyboard(g, BOT, n), ...(g.message_id ? { reply_parameters: { message_id: g.message_id, allow_sending_without_reply: true } } : {}),
+  });
+  if (!r.ok || !r.result) {
+    await db.from("tg_giveaways").update({ reminded_at: g.reminded_at ?? null }).eq("id", g.id);
+    return "Не получилось написать в чат — проверь, что бот там есть и может писать.";
+  }
+  await db.from("tg_giveaways").update({ reminder_msg: r.result.message_id, reminders: (g.reminders ?? 0) + 1 }).eq("id", g.id);
+  return "Напоминание отправлено в чат.";
 }
 
 /** /start inv_<чат>: личная ссылка в чат (без розыгрыша). */
@@ -312,24 +417,35 @@ async function callback(db: Db, cq: TgCallback) {
     await answer();
     return startWizard(db, from, a1 ? Number(a1) : null);
   }
+  if (act === "rmx") {
+    await dropDraft(db, from.id, "gwnote");
+    await answer("Отменено");
+    return void (await send(from.id, "Напоминание не отправлено."));
+  }
   const id = a1 ? fromShort(a1) : null;
   const g = id ? await giveawayById(db, id) : null;
   if (!g) return answer("Розыгрыш не найден", true);
   if (act === "j") {
     if (g.status !== "active" || Date.parse(g.ends_at) <= Date.now()) return answer("Розыгрыш уже закончился", true);
-    const member = await tg<TgChatMember>("getChatMember", { chat_id: g.chat_id, user_id: from.id });
-    if (!isInChat(member.result)) return answer("Участвовать могут только участники чата (подписчики канала)", true);
+    if (!(await inChatStrict(g.chat_id, from.id))) {
+      // Не в чате (пересланный пост, канал без подписки): открываем бота — там предложим вступить.
+      if (BOT) return void (await tg("answerCallbackQuery", { callback_query_id: cq.id, url: `https://t.me/${BOT}?start=gw_${a1}` }));
+      return answer("Участвовать могут только участники чата — сначала вступи", true);
+    }
     const { data: was } = await db.from("tg_giveaway_entries").select("user_id").eq("giveaway_id", g.id).eq("user_id", from.id).maybeSingle();
     if (!was) await db.from("tg_giveaway_entries").insert({ giveaway_id: g.id, user_id: from.id, username: from.username ?? null, first_name: from.first_name ?? null });
     const modes = modesOf(g);
     const tips = [...(modes.has("referral") ? ["возьми личную ссылку кнопкой «Моя ссылка-приглашение»"] : []), ...(modes.has("activity") ? ["пиши в чате по делу — очки идут в рейтинг"] : [])];
     await answer(was ? "Ты уже участвуешь" : tips.length ? `Ты участвуешь! Дальше: ${tips.join("; ")}` : "Ты участвуешь! Удачи", true);
-    const last = lastEdit.get(g.id) ?? 0;
-    if (!was && Date.now() - last > 5000) {
-      lastEdit.set(g.id, Date.now());
-      await refreshPost(db, g, await participants(db, g.id));
-    }
+    if (!was) await bumpPost(db, g);
     return;
+  }
+  if (act === "jd") {
+    // «Я вступил(а) — участвовать» в личке: проверяем ещё раз, сообщение превращается в «Ты участвуешь».
+    const msg = cq.message;
+    const r = await participate(db, from, g.id, msg ? { chatId: msg.chat.id, messageId: msg.message_id } : undefined);
+    if (r === "not_member") return answer("Пока не вижу тебя в чате. Вступи и нажми ещё раз (если нужна заявка — дождись, пока примут).", true);
+    return answer(r === "done" ? "Готово, ты участвуешь" : undefined);
   }
   if (act === "top") {
     const m: GwMode = a2 === "a" ? "activity" : a2 === "r" ? "referral" : partsOf(g).find((p) => p.mode !== "random")?.mode ?? "random";
@@ -347,6 +463,19 @@ async function callback(db: Db, cq: TgCallback) {
   if (act === "o") {
     await answer();
     return adminCard(db, cq.message?.chat.id ?? from.id, g);
+  }
+  if (act === "rm") {
+    const text = await remind(db, g);
+    await answer(text, true);
+    return adminCard(db, from.id, (await giveawayById(db, g.id)) ?? g);
+  }
+  if (act === "rmt") {
+    if (g.status !== "active") return answer("Розыгрыш уже закончился", true);
+    const wait = remindWait(g.reminded_at);
+    if (wait) return answer(`Напоминали недавно — следующее можно через ${wait} мин.`, true);
+    await saveDraft(db, from.id, "gwnote", { id: g.id });
+    await answer();
+    return void (await send(from.id, `Напиши текст напоминания для «${escapeHtml(g.title)}» (до 500 символов). Бот добавит к нему призы, сколько осталось до итогов, лидеров и кнопку «Участвовать».`, { inline_keyboard: [[{ text: "Отмена", callback_data: "gw:rmx" }]] }));
   }
   if (act === "f") {
     const { data: claimed } = await db.from("tg_giveaways").update({ status: "finished" }).eq("id", g.id).eq("status", "active").select("id");

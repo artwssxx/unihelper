@@ -102,6 +102,19 @@ export async function personalInviteLink(db: Db, chatId: number, userId: number)
   await db.from("tg_invite_links").insert({ link: r.result.invite_link, chat_id: chatId, user_id: userId });
   return r.result.invite_link;
 }
+/**
+ * Ссылка «вступить» для того, кто не в чате: у публичного — t.me/<имя>, у закрытого — общая ссылка бота
+ * (создаётся один раз, имя «uh:join» — приглашённые по ней никому не засчитываются). null — у бота нет права.
+ */
+export async function joinUrl(db: Db, chatId: number): Promise<string | null> {
+  const { data } = await db.from("tg_groups").select("username,join_link").eq("chat_id", chatId).maybeSingle();
+  if (data?.username) return `https://t.me/${data.username}`;
+  if (data?.join_link) return data.join_link as string;
+  const r = await tg<{ invite_link: string }>("createChatInviteLink", { chat_id: chatId, name: "uh:join" });
+  if (!r.ok || !r.result?.invite_link) return null;
+  await db.from("tg_groups").update({ join_link: r.result.invite_link }).eq("chat_id", chatId);
+  return r.result.invite_link;
+}
 export async function invitedCount(db: Db, chatId: number, userId: number, from?: string | null, to?: string | null): Promise<number> {
   let q = db.from("tg_referrals").select("invited", { count: "exact", head: true }).eq("chat_id", chatId).eq("inviter", userId).is("left_at", null);
   if (from) q = q.gte("joined_at", from);
