@@ -215,10 +215,12 @@ async function refreshPost(db: Db, g: Giveaway, n: number) {
 }
 
 /** Подвести итоги розыгрышей, у которых наступила дата окончания. Захват — обновлением статуса, чтобы не подвести дважды. */
-export async function finishDueGiveaways(): Promise<number> {
+export async function finishDueGiveaways(scope: number[] | null = null): Promise<number> {
   const db = supabaseAdmin();
   if (!db) return 0;
-  const { data } = await db.from("tg_giveaways").select(COLS).eq("status", "active").lte("ends_at", new Date().toISOString()).limit(5);
+  let q = db.from("tg_giveaways").select(COLS).eq("status", "active").lte("ends_at", new Date().toISOString());
+  if (scope) q = q.in("chat_id", scope);
+  const { data } = await q.limit(5);
   let n = 0;
   for (const g of (data ?? []) as Giveaway[]) {
     const { data: claimed } = await db.from("tg_giveaways").update({ status: "finished" }).eq("id", g.id).eq("status", "active").select("id");

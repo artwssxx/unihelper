@@ -79,7 +79,21 @@ export interface ScheduledPost {
   last_sent_at: string | null;
   last_msg_id: number | null;
   sends: number;
+  /** Минимальный актив: столько сообщений в чате с прошлой отправки (или с выбора расписания). */
+  min_msgs: number;
+  /** Счётчик сообщений чата на момент прошлой отправки или выбора расписания. */
+  msgs_at_send: number | null;
 }
+
+/** Состояние чата для расписания: всего сообщений (счётчик бота) и время последнего. */
+export interface ChatActivity { msgCount: number; lastMsgAt: number | null }
+
+/** Последнее сообщение в чате должно быть не старше этого — иначе чат затих, не пишем. */
+export const ACTIVE_RECENT_MIN = 30;
+export const MIN_MSGS_OPTIONS = [1, 3, 5, 10, 20] as const;
+const msgWord = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "сообщение" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "сообщения" : "сообщений");
+/** «хотя бы 3 сообщения с прошлого раза, последнее — не старше 30 минут». */
+export const activityRule = (n: number) => `хотя бы ${n} ${msgWord(n)} с прошлого раза, последнее — не старше ${ACTIVE_RECENT_MIN} минут`;
 
 export const POSTS_MAX = 10;
 /** Варианты расписания (минуты); 0 — только по кнопке. */
@@ -117,13 +131,18 @@ export function checkPost(text: string, withPhoto: boolean): string | null {
   return null;
 }
 
-/** Пора ли отправить. Группа: только если с прошлой отправки кто-то писал (lastActivity — время последнего сообщения). */
-export function isDue(p: ScheduledPost, now: number, lastActivity: number | null, isChannel: boolean): boolean {
+/**
+ * Пора ли отправить. По времени — прошёл интервал с прошлой отправки (или с выбора расписания). В группе ещё и
+ * минимальный актив: с прошлой отправки в чате не меньше min_msgs сообщений и последнее — не старше 30 минут
+ * (в пустой или затихший чат не пишем). Канал — только по времени.
+ */
+export function isDue(p: ScheduledPost, now: number, chat: ChatActivity | null, isChannel: boolean): boolean {
   if (!p.enabled || !p.every_min) return false;
   const from = Math.max(Date.parse(p.anchor_at) || 0, p.last_sent_at ? Date.parse(p.last_sent_at) : 0);
   if (now - from < p.every_min * 60_000) return false;
-  if (isChannel || !p.last_sent_at) return true;
-  return lastActivity != null && lastActivity > Date.parse(p.last_sent_at);
+  if (isChannel) return true;
+  if (!chat || chat.lastMsgAt == null || now - chat.lastMsgAt > ACTIVE_RECENT_MIN * 60_000) return false;
+  return chat.msgCount - (p.msgs_at_send ?? 0) >= Math.max(1, p.min_msgs || 1);
 }
 
 const TZ_MS = 5 * 3600_000;
@@ -138,7 +157,7 @@ export function postsList(chatId: number, title: string, posts: ScheduledPost[])
   return {
     text: [
       `<b>Сообщения по расписанию · ${escapeHtml(title)}</b>`,
-      "Бот сам присылает в чат сообщение раз в выбранное время или по кнопке. В группе — только если с прошлого раза кто-то писал, чтобы не засыпать пустой чат.",
+      "Бот сам присылает в чат сообщение раз в выбранное время или по кнопке. В группе — только при минимальном активе: в чате пишут, и с прошлого раза набралось нужное число сообщений.",
       "",
       ...(posts.length
         ? posts.map((p, i) => `${i + 1}. ${escapeHtml(postExcerpt(p))} · ${everyLabel(p.every_min)}${p.every_min && !p.enabled ? " · на паузе" : ""}`)
@@ -166,7 +185,8 @@ export function postCard(p: ScheduledPost, title: string, now = Date.now()): { t
       `<blockquote>${escapeHtml((p.text ?? "").slice(0, 600))}${(p.text ?? "").length > 600 ? "…" : ""}</blockquote>`,
       "",
       `Расписание: ${everyLabel(p.every_min)}${p.every_min && !p.enabled ? " — на паузе" : ""}`,
-      ...(next ? [`Следующее: ${next <= now ? "при следующей активности в чате" : `около ${dm(new Date(next).toISOString())}`}`] : []),
+      ...(next ? [`Следующее: ${next <= now ? "как только в чате будет актив" : `не раньше ${dm(new Date(next).toISOString())}`}`] : []),
+      ...(p.every_min ? [`Условие в группе: ${activityRule(p.min_msgs || 1)}.`] : []),
       `Отправлено: ${p.sends}${p.last_sent_at ? `, последнее — ${dm(p.last_sent_at)}` : ""}`,
       `Прошлую копию ${p.delete_prev ? "удаляю" : "оставляю"}.`,
     ].filter((l) => l !== "").join("\n"),
@@ -174,6 +194,7 @@ export function postCard(p: ScheduledPost, title: string, now = Date.now()): { t
       inline_keyboard: [
         [{ text: "Отправить сейчас", callback_data: `sp:s:${id}` }],
         [{ text: "Расписание", callback_data: `sp:i:${id}` }, ...(p.every_min ? [{ text: p.enabled ? "Пауза" : "Продолжить", callback_data: `sp:t:${id}` }] : [])],
+        ...(p.every_min ? [[{ text: `Мин. актив: ${p.min_msgs || 1} ${msgWord(p.min_msgs || 1)}`, callback_data: `sp:m:${id}` }]] : []),
         [{ text: p.delete_prev ? "Не удалять прошлую копию" : "Удалять прошлую копию", callback_data: `sp:p:${id}` }],
         [{ text: "Изменить текст", callback_data: `sp:e:${id}` }, { text: "Удалить", callback_data: `sp:d:${id}` }],
         [{ text: "Все сообщения", callback_data: `sp:l:${p.chat_id}` }],
@@ -190,4 +211,17 @@ export function intervalMenu(p: Pick<ScheduledPost, "id" | "every_min">): { text
   for (let i = 1; i < opts.length; i += 3) rows.push(opts.slice(i, i + 3));
   rows.push([{ text: "Назад", callback_data: `sp:o:${p.id}` }]);
   return { text: "Как часто присылать это сообщение в чат?", keyboard: { inline_keyboard: rows } };
+}
+
+/** Выбор минимального актива. */
+export function minMsgsMenu(p: Pick<ScheduledPost, "id" | "min_msgs">): { text: string; keyboard: Keyboard } {
+  return {
+    text: `Сколько сообщений должно появиться в чате с прошлой отправки, чтобы бот снова написал? Последнее сообщение — не старше ${ACTIVE_RECENT_MIN} минут, иначе чат считается затихшим.`,
+    keyboard: {
+      inline_keyboard: [
+        MIN_MSGS_OPTIONS.map((n) => ({ text: `${n === p.min_msgs ? "· " : ""}${n}`, callback_data: `sp:mv:${p.id}:${n}` })),
+        [{ text: "Назад", callback_data: `sp:o:${p.id}` }],
+      ],
+    },
+  };
 }

@@ -2,8 +2,8 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { escapeHtml, parseCommand, type Keyboard, type TgCallback, type TgMessage, type TgUpdate } from "@/lib/telegram/bot";
 import {
-  applyWelcome, checkPost, checkWelcome, cleanEntities, EVERY_OPTIONS, intervalMenu, isDue, POSTS_MAX, postCard, postsList, WELCOME_HINT,
-  welcomeEditor, type ScheduledPost,
+  applyWelcome, checkPost, checkWelcome, cleanEntities, EVERY_OPTIONS, intervalMenu, isDue, MIN_MSGS_OPTIONS, minMsgsMenu, POSTS_MAX, postCard, postsList,
+  WELCOME_HINT, welcomeEditor, type ScheduledPost,
 } from "@/lib/telegram/groupTools";
 import { settingsMessage, settingsOf } from "@/lib/telegram/groups";
 import { activeDraftKind, dropDraft, loadDraft, saveDraft } from "./botDrafts";
@@ -16,7 +16,13 @@ import { canManage, groupOf, type GroupRow } from "./tgGroups";
 // Отправка по расписанию — runScheduledPosts() в botTick (после вебхуков и в cron).
 
 type Db = SupabaseClient;
-const POST_COLS = "id,chat_id,text,entities,photo,every_min,enabled,delete_prev,anchor_at,last_sent_at,last_msg_id,sends";
+const POST_COLS = "id,chat_id,text,entities,photo,every_min,enabled,delete_prev,anchor_at,last_sent_at,last_msg_id,sends,min_msgs,msgs_at_send";
+
+/** Счётчик сообщений чата — точка отсчёта «минимального актива». */
+async function chatMsgCount(db: Db, chatId: number): Promise<number> {
+  const { data } = await db.from("tg_groups").select("msg_count").eq("chat_id", chatId).maybeSingle();
+  return Number(data?.msg_count ?? 0);
+}
 
 /** true — обновление обработано здесь. */
 export async function handlePostsUpdate(u: TgUpdate): Promise<boolean> {
@@ -130,13 +136,26 @@ async function callback(db: Db, cq: TgCallback) {
   if (act === "iv") {
     const min = Number(a2);
     if (!(EVERY_OPTIONS as readonly number[]).includes(min)) return answer();
-    await db.from("tg_scheduled_posts").update({ every_min: min, enabled: true, anchor_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", p.id);
+    // Отсчёт актива — с момента выбора расписания: нужен новый актив, а не старые сообщения.
+    const patch = { every_min: min, enabled: true, anchor_at: new Date().toISOString(), msgs_at_send: await chatMsgCount(db, chatId), updated_at: new Date().toISOString() };
+    await db.from("tg_scheduled_posts").update(patch).eq("id", p.id);
     await answer("Сохранено");
-    return show(postCard({ ...p, every_min: min, enabled: true, anchor_at: new Date().toISOString() }, title));
+    return show(postCard({ ...p, ...patch }, title));
+  }
+  if (act === "m") {
+    await answer();
+    return show(minMsgsMenu(p));
+  }
+  if (act === "mv") {
+    const n = Number(a2);
+    if (!(MIN_MSGS_OPTIONS as readonly number[]).includes(n)) return answer();
+    await db.from("tg_scheduled_posts").update({ min_msgs: n, updated_at: new Date().toISOString() }).eq("id", p.id);
+    await answer("Сохранено");
+    return show(postCard({ ...p, min_msgs: n }, title));
   }
   if (act === "t") {
     const enabled = !p.enabled;
-    const patch = { enabled, ...(enabled ? { anchor_at: new Date().toISOString() } : {}), updated_at: new Date().toISOString() };
+    const patch = { enabled, ...(enabled ? { anchor_at: new Date().toISOString(), msgs_at_send: await chatMsgCount(db, chatId) } : {}), updated_at: new Date().toISOString() };
     await db.from("tg_scheduled_posts").update(patch).eq("id", p.id);
     await answer(enabled ? "Продолжаю по расписанию" : "На паузе");
     return show(postCard({ ...p, ...patch }, title));
@@ -215,7 +234,7 @@ async function postInput(db: Db, m: TgMessage) {
   }
   const { count } = await db.from("tg_scheduled_posts").select("id", { count: "exact", head: true }).eq("chat_id", g.chat_id);
   if ((count ?? 0) >= POSTS_MAX) return void (await send(from.id, `Не больше ${POSTS_MAX} сообщений на чат — удали лишнее.`));
-  const { data, error } = await db.from("tg_scheduled_posts").insert({ chat_id: g.chat_id, ...row, every_min: 0, created_by: from.id }).select(POST_COLS).single();
+  const { data, error } = await db.from("tg_scheduled_posts").insert({ chat_id: g.chat_id, ...row, every_min: 0, msgs_at_send: await chatMsgCount(db, g.chat_id), created_by: from.id }).select(POST_COLS).single();
   if (error || !data) return void (await send(from.id, "Не получилось сохранить. Попробуй ещё раз."));
   const v = intervalMenu(data as ScheduledPost);
   await send(from.id, `<b>Сохранено.</b> ${v.text}\n«По кнопке» — бот пришлёт его, только когда нажмёшь «Отправить сейчас».`, v.keyboard);
@@ -228,32 +247,29 @@ export async function sendPost(db: Db, p: ScheduledPost): Promise<boolean> {
     ? await tg<{ message_id: number }>("sendPhoto", { chat_id: p.chat_id, photo: p.photo, ...(p.text ? { caption: p.text, ...(p.entities ? { caption_entities: p.entities } : {}) } : {}) })
     : await tg<{ message_id: number }>("sendMessage", { chat_id: p.chat_id, text: p.text ?? "", ...(p.entities ? { entities: p.entities } : {}) });
   if (!r.ok || !r.result) return false;
-  await db.from("tg_scheduled_posts").update({ last_msg_id: r.result.message_id, last_sent_at: new Date().toISOString(), sends: (p.sends ?? 0) + 1 }).eq("id", p.id);
+  await db.from("tg_scheduled_posts").update({ last_msg_id: r.result.message_id, last_sent_at: new Date().toISOString(), sends: (p.sends ?? 0) + 1, msgs_at_send: await chatMsgCount(db, p.chat_id) }).eq("id", p.id);
   return true;
 }
 
 /** По расписанию: что пора — отправить. Захват — по last_sent_at, чтобы два инстанса не отправили дважды. */
-export async function runScheduledPosts(): Promise<number> {
+export async function runScheduledPosts(scope: number[] | null = null): Promise<number> {
   const db = supabaseAdmin();
   if (!db) return 0;
-  const { data } = await db.from("tg_scheduled_posts").select(POST_COLS).eq("enabled", true).gt("every_min", 0).limit(200);
+  let q = db.from("tg_scheduled_posts").select(POST_COLS).eq("enabled", true).gt("every_min", 0);
+  if (scope) q = q.in("chat_id", scope);
+  const { data } = await q.limit(200);
   const posts = (data ?? []) as ScheduledPost[];
   if (!posts.length) return 0;
   const chats = [...new Set(posts.map((p) => Number(p.chat_id)))];
-  const { data: gs } = await db.from("tg_groups").select("chat_id,type,bot_status").in("chat_id", chats);
-  const info = new Map(((gs ?? []) as { chat_id: number; type: string; bot_status: string | null }[]).map((g) => [Number(g.chat_id), g]));
-  const activity = new Map<number, number | null>();
+  const { data: gs } = await db.from("tg_groups").select("chat_id,type,bot_status,msg_count,last_msg_at").in("chat_id", chats);
+  const info = new Map(((gs ?? []) as { chat_id: number; type: string; bot_status: string | null; msg_count: number | null; last_msg_at: string | null }[]).map((g) => [Number(g.chat_id), g]));
   const now = Date.now();
   let sent = 0;
   for (const p of posts) {
     const g = info.get(Number(p.chat_id));
     if (!g || !["member", "administrator"].includes(g.bot_status ?? "")) continue;
-    const channel = g.type === "channel";
-    if (!channel && !activity.has(g.chat_id)) {
-      const { data: last } = await db.from("tg_group_members").select("last_msg_at").eq("chat_id", g.chat_id).not("last_msg_at", "is", null).order("last_msg_at", { ascending: false }).limit(1).maybeSingle();
-      activity.set(g.chat_id, last?.last_msg_at ? Date.parse(last.last_msg_at as string) : null);
-    }
-    if (!isDue(p, now, activity.get(g.chat_id) ?? null, channel)) continue;
+    const activity = { msgCount: Number(g.msg_count ?? 0), lastMsgAt: g.last_msg_at ? Date.parse(g.last_msg_at) : null };
+    if (!isDue(p, now, activity, g.type === "channel")) continue;
     let q = db.from("tg_scheduled_posts").update({ last_sent_at: new Date(now).toISOString() }).eq("id", p.id);
     q = p.last_sent_at ? q.eq("last_sent_at", p.last_sent_at) : q.is("last_sent_at", null);
     const { data: claimed } = await q.select("id");

@@ -249,8 +249,10 @@ async function onLeave(db: Db, chatId: number, userId: number) {
 }
 
 /** Кто не прошёл капчу за 5 минут — удаляем из чата (с возможностью вернуться) и убираем сообщение капчи. */
-export async function kickExpiredCaptchas(db: Db): Promise<number> {
-  const { data } = await db.from("tg_group_members").select("chat_id,user_id,captcha_msg").lt("captcha_until", new Date().toISOString()).limit(50);
+export async function kickExpiredCaptchas(db: Db, scope: number[] | null = null): Promise<number> {
+  let q = db.from("tg_group_members").select("chat_id,user_id,captcha_msg").lt("captcha_until", new Date().toISOString());
+  if (scope) q = q.in("chat_id", scope);
+  const { data } = await q.limit(50);
   for (const r of data ?? []) {
     await tg("banChatMember", { chat_id: r.chat_id, user_id: r.user_id, until_date: Math.floor(Date.now() / 1000) + 60 });
     await tg("unbanChatMember", { chat_id: r.chat_id, user_id: r.user_id, only_if_banned: true });
