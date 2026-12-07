@@ -16,6 +16,7 @@ import { applyReport, reportPreview, reviewPayment, type ReportTarget } from "./
 import { supabaseAdmin } from "./supabase";
 import { send, tg, tgFileBytes, tgUpload } from "./tgBot";
 import { announceEvent } from "./tgEvents";
+import { activeDraftKind, dropDraft as dropBotDraft, loadDraft as loadEventDraft, saveDraft as saveBotDraft } from "./botDrafts";
 
 // Команда бота: модераторы добавляют ивенты (обложка, описание, ссылка на регистрацию), админы — то же
 // плюс статистика, оплаты Pro, жалобы комьюнити и состав команды. Роли выдаются в админке (таблица bot_staff).
@@ -61,11 +62,11 @@ const log = (db: Db, from: TgUserLite, role: StaffRole, action: string, ref?: st
 // ── Черновик ивента ──
 
 async function loadDraft(db: Db, id: number): Promise<EventDraft | null> {
-  const { data } = await db.from("bot_drafts").select("data").eq("telegram_id", id).maybeSingle();
-  return data?.data ? migrateDraft(data.data as EventDraft) : null;
+  const d = await loadEventDraft<EventDraft>(db, id, "event");
+  return d ? migrateDraft(d) : null;
 }
-const saveDraft = (db: Db, id: number, d: EventDraft) => db.from("bot_drafts").upsert({ telegram_id: id, kind: "event", data: d, updated_at: new Date().toISOString() }).then(() => undefined);
-const dropDraft = (db: Db, id: number) => db.from("bot_drafts").delete().eq("telegram_id", id).then(() => undefined);
+const saveDraft = (db: Db, id: number, d: EventDraft) => saveBotDraft(db, id, "event", d);
+const dropDraft = (db: Db, id: number) => dropBotDraft(db, id, "event");
 
 async function ask(chatId: number, d: EventDraft) {
   if (d.step === "preview") return showPreview(chatId, d);
@@ -350,7 +351,8 @@ export async function handleStaffUpdate(u: TgUpdate): Promise<boolean> {
     return true;
   }
 
-  // Не команда: ввод для черновика ивента (если он есть).
+  // Не команда: ввод для черновика ивента (если он есть и это последний открытый мастер).
+  if ((await activeDraftKind(db, from.id)) !== "event") return false;
   const d = await loadDraft(db, from.id);
   if (!d) return false;
   const typed = m.text ?? m.caption ?? "";

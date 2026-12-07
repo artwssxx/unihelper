@@ -41,7 +41,10 @@ function mergeDays(a: DaysMap, b: DaysMap): DaysMap {
  */
 export function mergeStates(local: Stored, remote: Stored, preferLocal = false): Stored {
   const l = local.demo?.active ? {} : local; // демо в аккаунт не переносим
-  const pick = <K extends keyof Stored>(k: K): Stored[K] => (preferLocal ? l[k] ?? remote[k] : remote[k] ?? l[k]);
+  // Данные, восстановленные сервером из запасных источников (анкета из таблицы profiles после потери user_state), —
+  // только запасной вариант: что есть в браузере, важнее. После слияния пометка уходит.
+  const restored = Boolean(remote._restored);
+  const pick = <K extends keyof Stored>(k: K): Stored[K] => (preferLocal || restored ? l[k] ?? remote[k] : remote[k] ?? l[k]);
   const removed = [...new Set([...(remote.removed ?? []), ...(l.removed ?? [])])].slice(-300);
   const alive = <T extends { id: string }>(xs: T[] | undefined) => xs?.filter((x) => !removed.includes(x.id));
   return {
@@ -79,5 +82,6 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     seenQuestions: [...new Set([...(remote.seenQuestions ?? []), ...(l.seenQuestions ?? [])])].slice(-3000),
     customUnis: byKey(remote.customUnis, l.customUnis, (x) => x.id),
     demo: undefined,
+    _restored: undefined,
   };
 }
