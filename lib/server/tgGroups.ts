@@ -16,7 +16,7 @@ import { supabaseAdmin } from "./supabase";
 import { send, tg } from "./tgBot";
 
 // Бот в группах и каналах: учёт актива и рейтинг (с защитой от спама), приветствие и капча новичков, модерация
-// (/warn, /mute, /unmute, /ban), личные ссылки-приглашения и учёт приглашённых, ответы Юни (/ask), лента ивентов.
+// (/warn, /unwarn, /mute, /unmute, /ban), личные ссылки-приглашения и учёт приглашённых, ответы Юни (/ask), лента ивентов.
 // Нужны права администратора: удалять сообщения, ограничивать участников, приглашать по ссылкам; и обновления
 // chat_member в вебхуке (setupBot).
 
@@ -357,7 +357,7 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
       return void (await reply(chatId, m.message_id, GROUP_HELP));
   }
   // Дальше — только админам чата и администраторам бота.
-  const ADMIN_CMDS = ["settings", "giveaway", "warn", "mute", "unmute", "ban", "unban"];
+  const ADMIN_CMDS = ["settings", "giveaway", "warn", "unwarn", "mute", "unmute", "ban", "unban"];
   if (!ADMIN_CMDS.includes(cmd)) return;
   if (!(await canManage(db, chatId, from.id))) return void (await reply(chatId, m.message_id, "Это команда для админов чата."));
   if (cmd === "settings") {
@@ -372,9 +372,18 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
   }
   // Модерация: ответом на сообщение нарушителя.
   const target = m.reply_to_message?.from;
-  if (!target || target.is_bot) return void (await reply(chatId, m.message_id, `Ответь этой командой на сообщение участника: /${cmd}${cmd === "mute" ? " 30" : ""}.`));
+  if (!target || target.is_bot) return void (await reply(chatId, m.message_id, `Ответь этой командой на сообщение участника: /${cmd}${cmd === "mute" ? " 30" : cmd === "unwarn" ? " (или /unwarn all — снять все)" : ""}.`));
   if ((await chatAdmins(chatId)).has(target.id)) return void (await reply(chatId, m.message_id, "Админов чата я не трогаю."));
   const who = mention(personOf(target));
+  if (cmd === "unwarn") {
+    // /unwarn — снять одно предупреждение, /unwarn all — все.
+    const { data: row } = await db.from("tg_group_members").select("warnings").eq("chat_id", chatId).eq("user_id", target.id).maybeSingle();
+    const was = row?.warnings ?? 0;
+    if (!was) return void (await send(chatId, `У ${who} нет предупреждений.`));
+    const w = /^(all|все|всё|hammasi|0)$/i.test(arg.trim()) ? 0 : was - 1;
+    await db.from("tg_group_members").update({ warnings: w, updated_at: new Date().toISOString() }).eq("chat_id", chatId).eq("user_id", target.id);
+    return void (await send(chatId, w ? `С ${who} снято предупреждение, осталось ${w} из 3.` : `С ${who} сняты все предупреждения.`));
+  }
   if (!g.can_restrict && cmd !== "warn") return void (await reply(chatId, m.message_id, "Боту нужно право «Блокировать пользователей»."));
   if (cmd === "warn") {
     const { data: row } = await db.from("tg_group_members").select("warnings").eq("chat_id", chatId).eq("user_id", target.id).maybeSingle();

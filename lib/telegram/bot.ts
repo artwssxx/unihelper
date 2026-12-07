@@ -110,6 +110,7 @@ export const GROUP_ADMIN_COMMANDS = [
   { command: "settings", description: "Настройки бота в чате" },
   { command: "giveaway", description: "Новый розыгрыш" },
   { command: "warn", description: "Предупредить (ответом)" },
+  { command: "unwarn", description: "Снять предупреждение: /unwarn all — все (ответом)" },
   { command: "mute", description: "Замутить: /mute 30 (ответом)" },
   { command: "unmute", description: "Снять мут (ответом)" },
   { command: "ban", description: "Удалить из чата (ответом)" },

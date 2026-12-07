@@ -96,8 +96,14 @@ export interface Verdict {
 export const RULES = {
   /** Флуд: столько сообщений за floodWindowMs. */
   floodCount: 6, floodWindowMs: 10_000, floodMuteMin: 10,
-  /** Повтор: тот же текст уже был repeatMax раз за repeatWindowMs. */
-  repeatWindowMs: 120_000, repeatMax: 2,
+  /**
+   * Повтор: спам — только длинный текст (от repeatMinLetters букв и цифр, как реклама), который уже был repeatMax раз
+   * за repeatWindowMs. Короткие фразы («Здравствуйте», «спасибо», «да») при повторе просто не дают очков — без
+   * удаления и предупреждений; сообщения без букв (эмодзи, «))», «+») в повторы не идут вовсе.
+   */
+  repeatWindowMs: 600_000, repeatMax: 2, repeatMinLetters: 25,
+  /** Сколько последних сообщений помнит учёт (tg_member_hit). */
+  recentMax: 20,
   /** Очки — не чаще раза в cooldownMs (защита от накрутки); предела очков нет, ни дневного, ни общего. */
   cooldownMs: 20_000,
   /** Новичок: меньше newcomerMessages сообщений или в чате меньше суток. */
@@ -107,8 +113,13 @@ export const RULES = {
 };
 
 /** Хеш текста для поиска повторов: без регистра, пробелов и знаков (djb2, base36). */
+/** Текст для сравнения повторов: только буквы и цифры, без регистра. */
+export const normText = (s: string) => s.toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, "");
+
+/** Отпечаток текста для повторов; "" — в тексте нет букв и цифр (эмодзи, «))»): такие не сравниваем. */
 export function textHash(s: string): string {
-  const n = s.toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, "");
+  const n = normText(s);
+  if (!n) return "";
   let h = 5381;
   for (let i = 0; i < n.length; i++) h = ((h << 5) + h + n.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36);
@@ -132,8 +143,11 @@ export function messageQuality(f: MsgFacts): number {
  * иначе очки по качеству с паузой между начислениями (предела очков нет). Админы чата — без анти-спама (isAdmin).
  */
 export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: number, isAdmin = false): Verdict {
-  const recent = m.recent.filter((r) => now - r.t < RULES.repeatWindowMs).slice(-12);
+  const recent = m.recent.filter((r) => now - r.t < RULES.repeatWindowMs).slice(-RULES.recentMax);
   const h = f.text.trim() ? textHash(f.text) : f.mediaOnly ? "media" : "empty";
+  const comparable = h !== "" && h !== "empty" && h !== "media";
+  const repeats = comparable ? recent.filter((r) => r.h === h).length : 0;
+  const longText = normText(f.text).length >= RULES.repeatMinLetters;
   const newcomer = m.messages < RULES.newcomerMessages || (m.joinedAt != null && now - m.joinedAt < RULES.newcomerMs);
   let spam: Spam | null = null;
   let action: Verdict["action"] = "none";
@@ -141,13 +155,12 @@ export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: 
   let warnings = m.warnings;
   if (!isAdmin) {
     const burst = recent.filter((r) => now - r.t < RULES.floodWindowMs).length + 1;
-    const repeats = h !== "empty" && h !== "media" ? recent.filter((r) => r.h === h).length : 0;
     if (s.antispam && burst >= RULES.floodCount) {
       spam = "flood";
       action = "mute";
       muteMinutes = RULES.floodMuteMin;
       warnings = 0;
-    } else if (s.antispam && repeats >= RULES.repeatMax) {
+    } else if (s.antispam && longText && repeats >= RULES.repeatMax) {
       spam = "repeat";
       action = "delete";
       warnings += 1;
@@ -166,8 +179,10 @@ export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: 
   if (!spam && s.rating) {
     points = messageQuality(f);
     if (points && m.lastPointAt != null && now - m.lastPointAt < RULES.cooldownMs) points = 0;
+    // Тот же текст недавно уже был — очков нет (без наказания).
+    if (repeats > 0) points = 0;
   }
-  return { points, spam, action, muteMinutes, warnings, recent: [...recent, { t: now, h }].slice(-12) };
+  return { points, spam, action, muteMinutes, warnings, recent: [...recent, { t: now, h }].slice(-RULES.recentMax) };
 }
 
 /** Длительность для /mute: «30», «30m», «2h», «1d» (по умолчанию — минуты), от минуты до 30 дней. */
@@ -265,7 +280,7 @@ export function helloText(bot: string, rights: BotRights): string {
     "• личные ссылки-приглашения (/invite) и рейтинг по приглашённым;",
     "• розыгрыши по активу, приглашениям или просто среди участников (/giveaway — для админов);",
     "• отвечать на вопросы о поступлении (/ask) и присылать новые ивенты UniHelper;",
-    "• модерация для админов: /warn, /mute 30, /unmute, /ban — ответом на сообщение.",
+    "• модерация для админов: /warn, /unwarn, /mute 30, /unmute, /ban — ответом на сообщение.",
     "",
     rights.admin
       ? "Настройки — /settings (только админам чата)."
@@ -282,7 +297,7 @@ export const GROUP_HELP = [
   "/ask вопрос — Юни ответит о поступлении",
   "/events — ближайшие ивенты UniHelper",
   "",
-  "<b>Админам</b>: /settings, /giveaway, /warn, /mute 30, /unmute, /ban — ответом на сообщение нарушителя.",
+  "<b>Админам</b>: /settings, /giveaway, /warn, /unwarn (/unwarn all — снять все), /mute 30, /unmute, /ban — ответом на сообщение участника.",
 ].join("\n");
 
 /** Команда адресована нам: «/top» или «/top@наш_бот» (а не другому боту в чате). */

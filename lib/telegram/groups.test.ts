@@ -30,11 +30,26 @@ describe("защита от спама", () => {
     expect(v).toMatchObject({ spam: "flood", action: "mute", muteMinutes: 10, points: 0 });
     expect(judgeMessage(member({ recent }), msg("ещё одно сообщение подряд"), DEFAULT_SETTINGS, NOW, true).spam).toBeNull();
   });
-  it("повтор того же текста — удалить и предупредить; третье предупреждение — мут на час", () => {
-    const h = textHash("Купи курс!!!");
-    const recent = [{ t: NOW - 30_000, h }, { t: NOW - 20_000, h }];
-    expect(judgeMessage(member({ recent }), msg("купи КУРС"), DEFAULT_SETTINGS, NOW)).toMatchObject({ spam: "repeat", action: "delete", warnings: 1 });
-    expect(judgeMessage(member({ recent, warnings: 2 }), msg("купи курс"), DEFAULT_SETTINGS, NOW)).toMatchObject({ action: "mute", muteMinutes: 60, warnings: 0 });
+  it("повтор длинного текста (реклама) за 10 минут — удалить и предупредить; третье предупреждение — мут на час", () => {
+    const ad = "Курс подготовки к IELTS со скидкой, пишите в личку!!!";
+    const h = textHash(ad);
+    const recent = [{ t: NOW - 500_000, h }, { t: NOW - 200_000, h }];
+    expect(judgeMessage(member({ recent }), msg(ad.toUpperCase()), DEFAULT_SETTINGS, NOW)).toMatchObject({ spam: "repeat", action: "delete", warnings: 1 });
+    expect(judgeMessage(member({ recent, warnings: 2 }), msg(ad), DEFAULT_SETTINGS, NOW)).toMatchObject({ action: "mute", muteMinutes: 60, warnings: 0 });
+    // Тот же текст, но первый раз был больше 10 минут назад — не спам.
+    expect(judgeMessage(member({ recent: [{ t: NOW - 700_000, h }, { t: NOW - 200_000, h }] }), msg(ad), DEFAULT_SETTINGS, NOW).spam).toBeNull();
+  });
+  it("короткие фразы и эмодзи: повтор не наказывается, только без очков", () => {
+    const h = textHash("Здравствуйте");
+    const recent = [{ t: NOW - 101_000, h }, { t: NOW - 99_000, h }];
+    const v = judgeMessage(member({ recent }), msg("Здравствуйте!"), DEFAULT_SETTINGS, NOW);
+    expect(v).toMatchObject({ spam: null, action: "none", warnings: 0, points: 0 });
+    expect(judgeMessage(member(), msg("Здравствуйте!"), DEFAULT_SETTINGS, NOW).points).toBe(1);
+    // Эмодзи и скобки не считаются одним и тем же текстом.
+    expect(textHash("😂")).toBe("");
+    expect(textHash("))")).toBe("");
+    const emo = [{ t: NOW - 5_000, h: textHash("😂") }, { t: NOW - 3_000, h: textHash("))") }];
+    expect(judgeMessage(member({ recent: emo }), msg("+"), DEFAULT_SETTINGS, NOW).spam).toBeNull();
   });
   it("ссылка: от новичка — удалить, от старожила — можно; выключено — можно", () => {
     expect(judgeMessage(member({ messages: 2 }), msg("Заходите t.me/spamchannel"), DEFAULT_SETTINGS, NOW).spam).toBe("link");
