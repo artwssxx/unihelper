@@ -58,3 +58,25 @@ from (
   where status = 'approved' and user_id is not null and access_until > now() group by user_id
 ) p
 where s.user_id = p.user_id;
+
+-- 3) Анкета, контакт и ID анкеты из таблицы profiles (последняя анкета аккаунта) — только тем, чей браузер ещё ничего
+--    не прислал. Пометка _restored: при слиянии с браузером его данные важнее (lib/stateMerge.ts).
+update public.user_state s
+set data = jsonb_build_object(
+  '_restored', true,
+  'profileId', p.id,
+  'profile', jsonb_build_object(
+    'grade', p.grade, 'city', coalesce(p.city, ''), 'gpa', p.gpa, 'gpaScale', coalesce(p.gpa_scale, 5),
+    'ielts', p.ielts, 'sat', p.sat, 'achievementsText', coalesce(p.achievements_text, ''),
+    'bestAchievementLevel', coalesce(p.best_achievement_level, 'none'), 'activitiesCount', coalesce(p.activities_count, 0),
+    'ledSomething', coalesce(p.led_something, false), 'targetCountries', coalesce(to_jsonb(p.target_countries), '[]'::jsonb),
+    'major', p.target_major, 'budgetUsd', coalesce(p.budget_usd, 0), 'essays', 'not_assessed', 'recommendations', 'not_assessed'
+  ),
+  'contact', jsonb_build_object('fullName', coalesce(p.full_name, ''), 'phone', coalesce(p.phone, ''), 'email', coalesce(p.email, ''))
+)
+from (
+  select distinct on (auth_user_id) * from public.profiles
+  where auth_user_id is not null and grade is not null and target_major is not null
+  order by auth_user_id, created_at desc
+) p
+where s.user_id = p.auth_user_id and s.data = '{}'::jsonb;
