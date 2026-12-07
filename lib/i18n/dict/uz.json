@@ -6440,5 +6440,6 @@
  "YKI (уровень в отчёте)": "YKI (hisobotdagi daraja)",
  "ZIP: битый центральный каталог": "ZIP: shikastlangan markaziy katalog",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: # siqish usuli qo‘llab-quvvatlanmaydi (#)",
- "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q"
+ "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q",
+ "Нужен @username: латиница, цифры и «_», от # символов": "@username kerak: lotin harflari, raqamlar va «_», kamida # ta belgi"
 }

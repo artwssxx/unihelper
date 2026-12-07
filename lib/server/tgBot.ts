@@ -8,7 +8,7 @@ import { buildRoadmap, effectiveStatus, monthLabel } from "@/lib/roadmap";
 import { criteriaLine, mockTimeline, speakingStats } from "@/lib/speakingHistory";
 import { SITE_URL } from "@/lib/site";
 import {
-  appUrl, COMMANDS, digestText, HELP_TEXT, mainKeyboard, NEED_LOGIN_TEXT, newMessageText, parseCommand, readLinkCode, welcomeText,
+  appUrl, COMMANDS, GROUP_ADMIN_COMMANDS, GROUP_COMMANDS, digestText, HELP_TEXT, mainKeyboard, NEED_LOGIN_TEXT, newMessageText, parseCommand, readLinkCode, welcomeText,
   type DigestEvent, type DigestStep, type Keyboard, type TgUpdate,
 } from "@/lib/telegram/bot";
 import type { Profile, Program } from "@/lib/types";
@@ -209,6 +209,10 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     return;
   }
   if (cmd?.cmd === "notify" || cmd?.cmd === "stop") {
+    // Отписка от рассылок — и для тех, кто просто писал боту (без аккаунта).
+    if (db) await db.from("tg_contacts").update({ muted: cmd.cmd === "stop" ? true : row ? row.tg_notify : false }).eq("telegram_id", from.id);
+    if (!row && db && cmd.cmd === "stop") return void (await send(chatId, "Рассылки выключены. Включить снова — /notify."));
+    if (!row && db) return void (await send(chatId, "Рассылки включены. Выключить — /stop. Чтобы получать план и напоминания, войди в UniHelper.", openKb("Войти через Telegram")));
     if (!row || !db) return void (await send(chatId, NEED_LOGIN_TEXT, openKb("Войти через Telegram")));
     const on = cmd.cmd === "stop" ? false : !row.tg_notify;
     await db.from("user_state").update({ tg_notify: on }).eq("user_id", row.user_id);
@@ -323,8 +327,11 @@ export async function setupBot(): Promise<{ ok: boolean; steps: { name: string; 
     const r = await tg(method, payload);
     steps.push({ name, ok: r.ok, note: r.description });
   };
-  await run("Вебхук", "setWebhook", { url: `${SITE_URL}/api/telegram/webhook`, secret_token: webhookSecret(), allowed_updates: ["message", "callback_query"], drop_pending_updates: true });
+  // chat_member и my_chat_member — вступления по ссылкам и права бота в группах (приходят, если бот — админ).
+  await run("Вебхук", "setWebhook", { url: `${SITE_URL}/api/telegram/webhook`, secret_token: webhookSecret(), allowed_updates: ["message", "callback_query", "chat_member", "my_chat_member"], drop_pending_updates: true });
   await run("Команды", "setMyCommands", { commands: COMMANDS, language_code: "" });
+  await run("Команды в группах", "setMyCommands", { commands: GROUP_COMMANDS, scope: { type: "all_group_chats" } });
+  await run("Команды админов групп", "setMyCommands", { commands: [...GROUP_COMMANDS, ...GROUP_ADMIN_COMMANDS], scope: { type: "all_chat_administrators" } });
   await run("Кнопка меню", "setChatMenuButton", { menu_button: { type: "web_app", text: "UniHelper", web_app: { url: `${SITE_URL}/tg` } } });
   await run("Описание", "setMyDescription", { description: "UniHelper помогает поступить за рубеж на грант: подбор вузов с честной оценкой, моки SAT и IELTS, план по месяцам и комьюнити. Нажми «Старт»." });
   await run("Короткое описание", "setMyShortDescription", { short_description: "Поступление за рубеж на грант — по плану. Подбор вузов, моки, комьюнити." });

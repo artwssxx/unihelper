@@ -11,6 +11,7 @@ import { eventIdFromStart, eventJoinPath } from "@/lib/eventLinks";
 import { announceMessage, cardMessage, confirmMessage, listMessage, matchesSub, subMessage, tgLang, toggleSub, type Feed, type RegState } from "@/lib/telegram/events";
 import { getContent } from "./contentStore";
 import { saveTicket } from "./eventTickets";
+import { announceEventToGroups } from "./tgGroups";
 import { supabaseAdmin } from "./supabase";
 import { send, tg, tgUpload } from "./tgBot";
 
@@ -170,7 +171,7 @@ export async function handleEventsUpdate(u: TgUpdate): Promise<boolean> {
     }
     return true;
   }
-  if (cmd?.cmd === "events" || cmd?.cmd === "ivents") {
+  if (cmd?.cmd === "events" || cmd?.cmd === "ivents" || (cmd?.cmd === "start" && cmd.arg === "events")) {
     await showList(db, m.chat.id, m.from, 0, null);
     return true;
   }
@@ -292,6 +293,8 @@ export async function announceEvent(e: EventItem): Promise<{ sent: number } | nu
     sent += res.filter((r) => r.ok).length;
     if (i + 25 < to.length) await new Promise((r) => setTimeout(r, 1100));
   }
+  // Чаты с включённой лентой ивентов.
+  sent += await announceEventToGroups(e, matchesSub).catch(() => 0);
   await db.from("event_announcements").update({ recipients: sent }).eq("event_id", e.id);
   return { sent };
 }

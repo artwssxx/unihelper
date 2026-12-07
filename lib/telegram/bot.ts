@@ -6,17 +6,33 @@ export { safePath };
 // Логика Telegram-бота без сети: разбор команд, ссылки привязки, тексты и клавиатуры.
 // Сетевые вызовы — в lib/server/tgBot.ts.
 
-export interface TgUserLite { id: number; first_name?: string; last_name?: string; username?: string; language_code?: string }
+export interface TgUserLite { id: number; first_name?: string; last_name?: string; username?: string; language_code?: string; is_bot?: boolean }
 export interface TgPhotoSize { file_id: string; file_unique_id?: string; width: number; height: number; file_size?: number }
+export interface TgChat { id: number; type: string; title?: string; username?: string }
 export interface TgMessage {
-  message_id: number; chat: { id: number; type: string }; from?: TgUserLite; text?: string; date: number;
+  message_id: number; chat: TgChat; from?: TgUserLite; text?: string; date: number;
   caption?: string; photo?: TgPhotoSize[]; document?: { file_id: string; mime_type?: string; file_size?: number; file_name?: string };
   entities?: TgEntity[]; caption_entities?: TgEntity[];
+  // Группы: вступившие/ушедшие, ответ, пересылка, канал от имени чата, медиа без текста.
+  new_chat_members?: TgUserLite[]; left_chat_member?: TgUserLite; reply_to_message?: TgMessage; sender_chat?: TgChat;
+  forward_origin?: unknown; forward_from?: unknown; forward_from_chat?: unknown; via_bot?: TgUserLite;
+  sticker?: unknown; animation?: unknown; video?: unknown; voice?: unknown; video_note?: unknown; audio?: unknown;
 }
 /** Разметка текста в Telegram (offset и length — в UTF-16, как строки JS). */
 export interface TgEntity { type: string; offset: number; length: number; url?: string }
 export interface TgCallback { id: string; from: TgUserLite; data?: string; message?: TgMessage }
-export interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: TgCallback }
+export interface TgChatMember {
+  status: "creator" | "administrator" | "member" | "restricted" | "left" | "kicked"; user: TgUserLite; is_member?: boolean;
+  can_delete_messages?: boolean; can_restrict_members?: boolean; can_invite_users?: boolean; until_date?: number;
+}
+export interface TgChatMemberUpdated {
+  chat: TgChat; from: TgUserLite; date: number; old_chat_member: TgChatMember; new_chat_member: TgChatMember;
+  invite_link?: { invite_link: string; name?: string; creator?: TgUserLite };
+}
+export interface TgUpdate { update_id: number; message?: TgMessage; callback_query?: TgCallback; my_chat_member?: TgChatMemberUpdated; chat_member?: TgChatMemberUpdated }
+/** Участник чата (не вышел и не удалён). */
+export const isInChat = (m: Pick<TgChatMember, "status" | "is_member"> | null | undefined) =>
+  Boolean(m && (m.status === "creator" || m.status === "administrator" || m.status === "member" || (m.status === "restricted" && m.is_member)));
 
 export type InlineButton = { text: string; web_app?: { url: string }; url?: string; callback_data?: string };
 export type Keyboard = { inline_keyboard: InlineButton[][] };
@@ -79,6 +95,24 @@ export const COMMANDS = [
   { command: "mocks", description: "Мои моки SAT и IELTS" },
   { command: "notify", description: "Включить или выключить напоминания" },
   { command: "help", description: "Что умеет бот" },
+];
+
+/** Команды в группах (меню у всех участников) и дополнительно — у админов чата. */
+export const GROUP_COMMANDS = [
+  { command: "top", description: "Рейтинг активных" },
+  { command: "me", description: "Мои очки и место" },
+  { command: "invite", description: "Моя ссылка-приглашение" },
+  { command: "ask", description: "Вопрос Юни о поступлении" },
+  { command: "events", description: "Ближайшие ивенты" },
+  { command: "help", description: "Что умеет бот" },
+];
+export const GROUP_ADMIN_COMMANDS = [
+  { command: "settings", description: "Настройки бота в чате" },
+  { command: "giveaway", description: "Новый розыгрыш" },
+  { command: "warn", description: "Предупредить (ответом)" },
+  { command: "mute", description: "Замутить: /mute 30 (ответом)" },
+  { command: "unmute", description: "Снять мут (ответом)" },
+  { command: "ban", description: "Удалить из чата (ответом)" },
 ];
 
 export function mainKeyboard(site: string): Keyboard {

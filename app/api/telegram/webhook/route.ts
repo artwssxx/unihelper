@@ -6,6 +6,10 @@ import { handleStaffUpdate } from "@/lib/server/tgStaff";
 import { handleApplicationUpdate } from "@/lib/server/tgApplications";
 import { handleEventsUpdate } from "@/lib/server/tgEvents";
 import { handleSchoolUpdate } from "@/lib/server/tgSchool";
+import { handleGroupUpdate } from "@/lib/server/tgGroups";
+import { handleGiveawayUpdate } from "@/lib/server/tgGiveaways";
+import { handleAdminUpdate } from "@/lib/server/tgAdmin";
+import { botTick } from "@/lib/server/tgTick";
 
 export const maxDuration = 60;
 
@@ -21,8 +25,13 @@ export async function POST(req: Request) {
   // Сначала — заявки на ивенты, затем команда бота (модераторы и админы: ивенты, оплаты, жалобы), иначе обычная логика.
   after(async () => {
     try {
+      // Группы и каналы: актив, анти-спам, вступления, модерация, рейтинги — отдельно от личных чатов.
+      if (await handleGroupUpdate(update)) return;
       // Заявки на ивенты (кнопки решения, ответ ученику, /apps) — раньше остального: ответ владельца — обычный текст.
       if (await handleApplicationUpdate(update)) return;
+      // Розыгрыши и админка бота: их мастера берут текст, только если открыты последними.
+      if (await handleGiveawayUpdate(update)) return;
+      if (await handleAdminUpdate(update)) return;
       if (await handleStaffUpdate(update)) return;
       // Ивенты для учеников: лента, запись, подписка по направлениям.
       if (await handleEventsUpdate(update)) return;
@@ -31,6 +40,9 @@ export async function POST(req: Request) {
       await handleUpdate(update);
     } catch (e) {
       console.error("[tg webhook]", (e as Error).message);
+    } finally {
+      // Итоги розыгрышей в срок, капча, рассылки — не чаще раза в минуту.
+      await botTick().catch(() => undefined);
     }
   });
   return NextResponse.json({ ok: true });

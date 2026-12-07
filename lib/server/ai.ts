@@ -209,3 +209,24 @@ export async function draftPortfolio(profile: Profile, lang: Lang = "ru") {
   });
 }
 
+
+/**
+ * Ответ Юни в групповом чате (/ask или упоминание бота): профиля спрашивающего нет — коротко и в общем виде.
+ * null — ИИ недоступен (бот тогда предлагает открыть личный чат).
+ */
+export async function groupAnswer(question: string): Promise<string | null> {
+  if (!aiEnabled()) return null;
+  const lang = detectLang(question) ?? "ru";
+  const system = `${SYSTEM_RULES}
+
+ТЫ В ГРУППОВОМ ЧАТЕ TELEGRAM: профиля спрашивающего нет, отвечай в общем виде и коротко — до 120 слов, без списка разделов сайта. Не проси и не обсуждай личные данные. Для персонального плана предложи написать боту в личку.
+ЯЗЫК ОТВЕТА: ${LANG_NAME[lang]}. ${LANG_RULE[lang]}`;
+  let out = "";
+  try {
+    for await (const chunk of ai().stream({ tier: "fast", system, messages: [{ role: "user", content: question.slice(0, 1500) }], maxTokens: 700 })) out += chunk;
+  } catch (e) {
+    console.error("[ai:group]", (e as Error).message);
+    return null;
+  }
+  return out.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").trim().slice(0, 3500) || null;
+}

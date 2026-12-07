@@ -80,3 +80,7 @@ from (
   order by auth_user_id, created_at desc
 ) p
 where s.user_id = p.auth_user_id and s.data = '{}'::jsonb;
+
+-- 4. Остальные восстановленные строки (без анкеты) тоже помечаем: по пометке
+--    админка бота не считает их «активностью» (lib/server/tgAdmin.ts).
+update public.user_state set data = '{"_restored": true}'::jsonb where data = '{}'::jsonb;

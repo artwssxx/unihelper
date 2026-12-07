@@ -4,6 +4,7 @@ import type { ApplicationCfg } from "@/lib/eventForms";
 import { EVENT_TAG_LABEL, eventFormat, eventWhen, FORMAT_LABEL, tagName, typeName, type EventFormat, type EventItem } from "@/lib/content/events";
 import { fmtWhen, parseTime, parseWhen, splitIso, startsAtOf } from "@/lib/eventWhen";
 import { escapeHtml, type Keyboard, type TgEntity } from "./bot";
+import { adminMenuRows } from "./adminPanel";
 
 export type StaffRole = "admin" | "moderator";
 export type EventType = EventItem["type"];
@@ -410,16 +411,13 @@ export function editField(d: EventDraft, field: string): EventDraft {
 }
 
 export function staffMenu(role: StaffRole): { text: string; keyboard: Keyboard } {
-  const rows: { text: string; callback_data: string }[][] = [
+  const rows: { text: string; callback_data?: string }[][] = [
     [{ text: "Добавить ивент", callback_data: "st:new" }, { text: "Ивенты", callback_data: "st:events" }],
   ];
-  if (role === "admin") {
-    rows.push([{ text: "Статистика", callback_data: "st:stats" }, { text: "Оплаты Pro", callback_data: "st:pays" }]);
-    rows.push([{ text: "Жалобы", callback_data: "st:reports" }, { text: "Команда", callback_data: "st:team" }]);
-  }
+  if (role === "admin") rows.push(...adminMenuRows());
   return {
     text: role === "admin"
-      ? "<b>Панель администратора.</b>\nИвенты, статистика, оплаты Pro, жалобы комьюнити и команда бота. Модератора добавить: <code>/mod @username</code> или <code>/mod 123456789</code>, убрать: <code>/unmod …</code>."
+      ? "<b>Панель администратора.</b>\nПользователи (карточка, Pro, UniCoins, сообщение), рассылка, группы и каналы, розыгрыши, ивенты, статистика, оплаты Pro, жалобы и команда бота. Модератора добавить: <code>/mod @username</code> или <code>/mod 123456789</code>, убрать: <code>/unmod …</code>."
       : "<b>Панель модератора.</b>\nДобавляй ивенты: обложка, описание, дата и ссылка на регистрацию — после предпросмотра ивент появится на сайте.",
     keyboard: { inline_keyboard: rows },
   };

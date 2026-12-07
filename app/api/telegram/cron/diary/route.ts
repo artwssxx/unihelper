@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sendDiaryReminders } from "@/lib/server/tgSchool";
+import { botTick } from "@/lib/server/tgTick";
 
 export const maxDuration = 60;
 
@@ -10,5 +11,8 @@ export async function GET(req: Request) {
   const got = Buffer.from(req.headers.get("authorization") ?? "");
   const want = Buffer.from(`Bearer ${secret ?? ""}`);
   if (!secret || got.length !== want.length || !timingSafeEqual(got, want)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  return NextResponse.json(await sendDiaryReminders());
+  const reminders = await sendDiaryReminders();
+  // Заодно — итоги розыгрышей, капча и рассылки, если ботом давно никто не пользовался.
+  await botTick(true).catch(() => undefined);
+  return NextResponse.json(reminders);
 }

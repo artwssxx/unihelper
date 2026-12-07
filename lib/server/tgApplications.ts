@@ -17,6 +17,8 @@ const REPLY_TTL_MS = 30 * 60 * 1000;
 export async function handleApplicationUpdate(u: TgUpdate): Promise<boolean> {
   const db = supabaseAdmin();
   if (!db) return false;
+  // Только личные чаты: сообщения в группах — не контакты бота.
+  if (u.message && u.message.chat.type !== "private") return false;
   const from = u.message?.from ?? u.callback_query?.from;
   if (!from) return false;
   // Кто писал боту: @username → ID (раз в обновление; дёшево).
