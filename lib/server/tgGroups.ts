@@ -5,9 +5,10 @@ import { eventBotLink, eventShareUrl } from "@/lib/eventLinks";
 import { SITE_URL } from "@/lib/site";
 import { escapeHtml, isInChat, type Keyboard, type TgCallback, type TgChat, type TgChatMemberUpdated, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  captchaMessage, CAPTCHA_MIN, GROUP_HELP, hasLink, helloText, judgeMessage, meText, mention, ownCommand, parseDuration, periodStart, ratingMessage,
-  settingsMessage, settingsOf, textHash, toggleSetting, TOGGLES, welcomeText, type GroupSettings, type MemberSnap, type Period, type Person, type RatingKind, type RatingRow, type ToggleKey,
+  captchaMessage, CAPTCHA_MIN, GROUP_HELP, hasLink, helloText, judgeMessage, linkReviewCard, linkReviewDone, LINK_DECISION, meText, mention, ownCommand, parseDuration, periodStart, ratingMessage,
+  settingsMessage, settingsOf, textHash, toggleSetting, TOGGLES, welcomeText, type GroupSettings, type LinkDecision, type MemberSnap, type Period, type Person, type RatingKind, type RatingRow, type ToggleKey,
 } from "@/lib/telegram/groups";
+import { postLink } from "@/lib/telegram/giveaways";
 import { groupAnswer } from "./ai";
 import { saveDraft } from "./botDrafts";
 import { getContent } from "./contentStore";
@@ -161,6 +162,8 @@ export async function handleGroupUpdate(u: TgUpdate): Promise<boolean> {
   if (u.chat_member) return memberChange(db, u.chat_member).then(() => true);
   const cq = u.callback_query;
   if (cq?.data && /^(gr|gs|gc):/.test(cq.data)) return groupCallback(db, cq).then(() => true);
+  const lr = cq?.data?.match(/^lr:(ok|del|warn|ban):(\d{1,18})$/);
+  if (cq && lr) return linkDecision(db, cq, lr[1] as LinkDecision, Number(lr[2])).then(() => true);
   const m = u.message;
   if (m && isGroupChat(m.chat)) return groupMessage(db, m).then(() => true);
   return false;
@@ -268,7 +271,7 @@ async function groupMessage(db: Db, m: TgMessage) {
   await countActivity(db, g, s, m, from, text);
 }
 
-const REASON: Record<string, string> = { flood: "слишком много сообщений подряд", repeat: "одно и то же сообщение несколько раз", link: "ссылки от новых участников — только после знакомства с чатом" };
+const REASON: Record<string, string> = { flood: "слишком много сообщений подряд", repeat: "одно и то же сообщение несколько раз" };
 
 async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage, from: TgUserLite, text: string) {
   const now = Date.now();
@@ -307,8 +310,66 @@ async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage
       await send(g.chat_id, muteUntil ? `${who} помолчит ${v.muteMinutes} мин.: ${REASON[v.spam]}.` : `${who}, ${REASON[v.spam]}. Предупреждение ${v.warnings} из 3.`);
     }
   }
+  if (v.review === "link") await linkReview(db, g, m, from, text || m.caption || "", snap);
 }
 const noticed = new Map<string, number>();
+
+// ── Ссылка новичка: на проверку админам чата ──
+
+/** Ссылка от новичка: в чате ничего не делаем, админам — карточка с решением (одна открытая на участника). */
+async function linkReview(db: Db, g: GroupRow, m: TgMessage, from: TgUserLite, text: string, snap: MemberSnap) {
+  const { data, error } = await db.rpc("tg_link_review_add", { p_chat: g.chat_id, p_user: from.id, p_msg: m.message_id, p_first: from.first_name ?? null, p_username: from.username ?? null, p_text: text });
+  const r = (data ?? {}) as { trusted?: boolean; id?: number; created?: boolean };
+  if (error || r.trusted || !r.created || !r.id) return;
+  const card = linkReviewCard({
+    id: r.id, chatTitle: g.title ?? "чат", person: personOf(from), text,
+    joinedMinAgo: snap.joinedAt ? Math.round((Date.now() - snap.joinedAt) / 60_000) : null, messages: snap.messages + 1,
+    link: postLink(g.chat_id, g.username, m.message_id),
+  });
+  const cards: { chat_id: number; message_id: number }[] = [];
+  for (const admin of await chatAdmins(g.chat_id)) {
+    const res = await tg<{ message_id: number }>("sendMessage", { chat_id: admin, text: card.text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: card.keyboard });
+    if (res.ok && res.result) cards.push({ chat_id: admin, message_id: res.result.message_id });
+  }
+  await db.from("tg_link_reviews").update({ cards, card_text: card.text }).eq("id", r.id);
+}
+
+/** Решение админа по карточке: lr:<ok|del|warn|ban>:<id>. Первое решение — итоговое, у всех админов карточка обновляется. */
+async function linkDecision(db: Db, cq: TgCallback, d: LinkDecision, id: number) {
+  const answer = (text?: string, alert = false) => tg("answerCallbackQuery", { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  const { data: rv } = await db.from("tg_link_reviews").select("id,chat_id,user_id,first_name,username,message_ids,cards,card_text,status").eq("id", id).maybeSingle();
+  if (!rv) return answer("Проверка не найдена", true);
+  const chatId = Number(rv.chat_id);
+  if (!(await canManage(db, chatId, cq.from.id))) return answer("Решать могут админы этого чата", true);
+  if (rv.status !== "pending") return answer("Уже решено", true);
+  const g = await groupOf(db, chatId);
+  if (!g) return answer("Чат не найден", true);
+  if (d !== "ok" && !g.can_delete) return answer("Боту не хватает права «Удалять сообщения» в чате", true);
+  if (d === "ban" && !g.can_restrict) return answer("Боту не хватает права «Блокировать пользователей» в чате", true);
+  const { data: claimed } = await db.from("tg_link_reviews").update({ status: d, decided_by: cq.from.id, decided_at: new Date().toISOString() }).eq("id", id).eq("status", "pending").select("id");
+  if (!claimed?.length) return answer("Уже решено", true);
+  const target: Person = { user_id: Number(rv.user_id), first_name: rv.first_name as string | null, username: rv.username as string | null };
+  const msgs = ((rv.message_ids ?? []) as (number | string)[]).map(Number);
+  if (d !== "ok") for (const mid of msgs) await tg("deleteMessage", { chat_id: chatId, message_id: mid });
+  if (d === "ban") await tg("banChatMember", { chat_id: chatId, user_id: target.user_id });
+  if (d === "warn") {
+    const { data: row } = await db.from("tg_group_members").select("warnings").eq("chat_id", chatId).eq("user_id", target.user_id).maybeSingle();
+    const w = (row?.warnings ?? 0) + 1;
+    if (w >= 3 && g.can_restrict) {
+      await tg("restrictChatMember", { chat_id: chatId, user_id: target.user_id, permissions: MUTE, use_independent_chat_permissions: true, until_date: Math.floor(Date.now() / 1000) + 3600 });
+      await db.from("tg_group_members").update({ warnings: 0 }).eq("chat_id", chatId).eq("user_id", target.user_id);
+      await send(chatId, `${mention(target)} получил(а) третье предупреждение и помолчит час.`);
+    } else {
+      await db.from("tg_group_members").update({ warnings: w }).eq("chat_id", chatId).eq("user_id", target.user_id);
+      await send(chatId, `${mention(target)}, предупреждение ${w} из 3: ссылки — после знакомства с чатом.`);
+    }
+  }
+  await answer(`Готово: ${LINK_DECISION[d]}`);
+  const done = `${rv.card_text ?? ""}\n\n${linkReviewDone(d, { user_id: cq.from.id, first_name: cq.from.first_name ?? null, username: cq.from.username ?? null }, msgs.length - 1)}`;
+  for (const c of (rv.cards ?? []) as { chat_id: number; message_id: number }[]) {
+    await tg("editMessageText", { chat_id: c.chat_id, message_id: c.message_id, text: done, parse_mode: "HTML", link_preview_options: { is_disabled: true } });
+  }
+}
 
 async function ask(g: GroupRow, m: TgMessage, from: TgUserLite, q: string) {
   if (q.length < 3) return void (await reply(g.chat_id, m.message_id, "Напиши вопрос после команды: /ask какой IELTS нужен для GKS?"));

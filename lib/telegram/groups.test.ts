@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, captchaMessage, hasLink, judgeMessage, messageQuality, ownCommand, parseDuration, periodStart, ratingMessage, settingsMessage, settingsOf, textHash, toggleSetting, welcomeText, type MemberSnap, type MsgFacts } from "./groups";
+import { DEFAULT_SETTINGS, captchaMessage, hasLink, judgeMessage, linkReviewCard, linkReviewDone, messageQuality, ownCommand, parseDuration, periodStart, ratingMessage, settingsMessage, settingsOf, textHash, toggleSetting, welcomeText, type MemberSnap, type MsgFacts } from "./groups";
 
 const NOW = Date.parse("2026-12-07T10:00:00Z");
 const member = (over: Partial<MemberSnap> = {}): MemberSnap => ({ messages: 50, lastPointAt: null, recent: [], warnings: 0, joinedAt: NOW - 30 * 86400_000, ...over });
@@ -51,12 +51,30 @@ describe("защита от спама", () => {
     const emo = [{ t: NOW - 5_000, h: textHash("😂") }, { t: NOW - 3_000, h: textHash("))") }];
     expect(judgeMessage(member({ recent: emo }), msg("+"), DEFAULT_SETTINGS, NOW).spam).toBeNull();
   });
-  it("ссылка: от новичка — удалить, от старожила — можно; выключено — можно", () => {
-    expect(judgeMessage(member({ messages: 2 }), msg("Заходите t.me/spamchannel"), DEFAULT_SETTINGS, NOW).spam).toBe("link");
-    expect(judgeMessage(member({ joinedAt: NOW - 3600_000 }), msg("Смотри https://example.com"), DEFAULT_SETTINGS, NOW).spam).toBe("link");
-    expect(judgeMessage(member(), msg("Официальный сайт: https://www.studyinkorea.go.kr"), DEFAULT_SETTINGS, NOW).spam).toBeNull();
-    expect(judgeMessage(member({ messages: 2 }), msg("t.me/x"), { ...DEFAULT_SETTINGS, antilink: false }, NOW).spam).toBeNull();
+  it("ссылка от новичка (вступил при боте меньше суток назад и меньше 5 сообщений) — не удалять, а админам на проверку", () => {
+    const fresh = { joinedAt: NOW - 3600_000, messages: 2 };
+    expect(judgeMessage(member(fresh), msg("Заходите t.me/spamchannel"), DEFAULT_SETTINGS, NOW)).toMatchObject({ spam: null, action: "none", warnings: 0, review: "link" });
+    // Вступил сегодня, но уже общается (5+ сообщений) — без проверки.
+    expect(judgeMessage(member({ joinedAt: NOW - 3600_000, messages: 17 }), msg("Смотри https://example.com"), DEFAULT_SETTINGS, NOW).review).toBeNull();
+    // Вступил больше суток назад — без проверки, даже если пишет мало.
+    expect(judgeMessage(member({ joinedAt: NOW - 30 * 3600_000, messages: 1 }), msg("Смотри https://example.com"), DEFAULT_SETTINGS, NOW).review).toBeNull();
+    // Был в чате до бота (вход не видели) — не новичок.
+    expect(judgeMessage(member({ joinedAt: null, messages: 0 }), msg("Официальный сайт: https://www.studyinkorea.go.kr"), DEFAULT_SETTINGS, NOW).review).toBeNull();
+    // Настройка выключена или пишет админ — без проверки.
+    expect(judgeMessage(member(fresh), msg("t.me/x"), { ...DEFAULT_SETTINGS, antilink: false }, NOW).review).toBeNull();
+    expect(judgeMessage(member(fresh), msg("t.me/x"), DEFAULT_SETTINGS, NOW, true).review).toBeNull();
     expect(hasLink("пиши мне", [{ type: "text_link" }])).toBe(true);
+  });
+  it("карточка проверки: экранирование, ссылка на сообщение, кнопки решения до 64 байт; итог", () => {
+    const c = linkReviewCard({ id: 123456789, chatTitle: "Юни <чат>", person: { user_id: 7, first_name: "Амир" }, text: "Сайт <b>тут</b> https://x.uz", joinedMinAgo: 125, messages: 2, link: "https://t.me/c/4358404738/77" });
+    expect(c.text).toContain("Юни &lt;чат&gt;");
+    expect(c.text).toContain("вступил(а) 2 ч назад · сообщений в чате: 2");
+    expect(c.text).toContain("Сайт &lt;b&gt;тут&lt;/b&gt;");
+    const kb = c.keyboard.inline_keyboard.flat();
+    expect(kb.map((b) => b.text)).toEqual(["Открыть в чате", "Оставить", "Удалить", "Удалить и предупредить", "Удалить и забанить"]);
+    expect(kb.every((b) => Buffer.byteLength(b.callback_data ?? "") <= 64)).toBe(true);
+    expect(linkReviewDone("ban", { user_id: 1, first_name: "Админ" }, 2)).toBe("<b>Решено:</b> удалить и забанить (сообщений со ссылками: 3) — Админ");
+    expect(linkReviewDone("ok", { user_id: 1, first_name: "Админ" })).toContain("больше не проверяю");
   });
 });
 
