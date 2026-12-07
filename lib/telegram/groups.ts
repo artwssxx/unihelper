@@ -129,7 +129,7 @@ export function messageQuality(f: MsgFacts): number {
 
 /**
  * Решение по сообщению: спам (флуд, повтор, ссылка новичка) — без очков, с удалением или мутом;
- * * иначе очки по качеству с паузой между начислениями (предела очков нет). Админы чата — без анти-спама (isAdmin).
+ * иначе очки по качеству с паузой между начислениями (предела очков нет). Админы чата — без анти-спама (isAdmin).
  */
 export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: number, isAdmin = false): Verdict {
   const recent = m.recent.filter((r) => now - r.t < RULES.repeatWindowMs).slice(-12);
