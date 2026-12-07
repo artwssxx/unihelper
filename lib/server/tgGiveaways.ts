@@ -3,10 +3,11 @@ import { randomInt } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { escapeHtml, isInChat, parseCommand, type Keyboard, type TgCallback, type TgChatMember, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  announceKeyboard, announceText, applyGwButton, applyGwText, fmtEnds, fromShort, gwBack, gwNext, gwPrompt, MODE_LABEL, PICK_LABEL, pickWinners, postLink,
-  resultsText, shortId, topAlert, type Candidate, type Giveaway, type GwDraft, type GwResults,
+  announceKeyboard, announceText, applyGwButton, applyGwText, draftParts, fmtEnds, fromShort, gwBack, gwNext, gwPrompt, migrateGwDraft, modesOf, partRule,
+  partsOf, partsRow, pickAllWinners, postLink, prizeOf, resultsText, shortId, topAlert, unitOf, winnerLines, type Candidate, type Giveaway, type GwDraft,
+  type GwMode, type GwResults,
 } from "@/lib/telegram/giveaways";
-import { mention, nameOf, type Person } from "@/lib/telegram/groups";
+import { nameOf, type Person } from "@/lib/telegram/groups";
 import { activeDraftKind, dropDraft, loadDraft, saveDraft } from "./botDrafts";
 import { supabaseAdmin } from "./supabase";
 import { send, tg } from "./tgBot";
@@ -17,7 +18,7 @@ import { BOT, canManage, invitedCount, personalInviteLink, sendInviteDm } from "
 // обновлении бота и ежедневный cron) или вручную. Победителей выбирает код (crypto), не ИИ.
 
 type Db = SupabaseClient;
-const COLS = "id,chat_id,title,prize,description,image,mode,pick,winners,min_score,starts_at,ends_at,status,message_id,created_by,results";
+const COLS = "id,chat_id,title,prize,description,image,mode,pick,winners,min_score,parts,one_prize,starts_at,ends_at,status,message_id,created_by,results";
 
 async function giveawayById(db: Db, id: string): Promise<Giveaway | null> {
   const { data } = await db.from("tg_giveaways").select(COLS).eq("id", id).maybeSingle();
@@ -44,8 +45,10 @@ async function manageableChats(db: Db, userId: number): Promise<{ chat_id: numbe
 async function ask(db: Db, chatId: number, userId: number, d: GwDraft) {
   const p = gwPrompt(d, d.step === "chat" ? await manageableChats(db, userId) : []);
   if (d.step === "preview" && d.image) {
-    const r = await tg("sendPhoto", { chat_id: chatId, photo: d.image, caption: p.text.slice(0, 1024), parse_mode: "HTML", reply_markup: p.keyboard });
-    if (r.ok) return;
+    if (p.text.length <= 1024) {
+      const r = await tg("sendPhoto", { chat_id: chatId, photo: d.image, caption: p.text, parse_mode: "HTML", reply_markup: p.keyboard });
+      if (r.ok) return;
+    } else await tg("sendPhoto", { chat_id: chatId, photo: d.image });
   }
   await send(chatId, p.text, p.keyboard);
 }
@@ -62,11 +65,11 @@ export async function startWizard(db: Db, user: TgUserLite, chatId: number | nul
 }
 
 async function publish(db: Db, user: TgUserLite, d: GwDraft) {
-  if (d.chatId == null || !d.title || !d.prize || !d.mode || !d.winners || !d.endsAt) return void (await send(user.id, "Заполни все шаги розыгрыша."));
+  const parts = draftParts(d);
+  if (d.chatId == null || !d.title || !parts.length || parts.length !== (d.parts?.length ?? 0) || !d.endsAt) return void (await send(user.id, "Заполни все шаги розыгрыша."));
   if (!(await canManage(db, d.chatId, user.id))) return void (await send(user.id, "Ты больше не админ этого чата — опубликовать нельзя."));
   const row = {
-    chat_id: d.chatId, title: d.title, prize: d.prize, description: d.description || null, image: d.image || null, mode: d.mode,
-    pick: d.mode === "random" ? "weighted" : d.pick ?? "weighted", winners: d.winners, min_score: d.mode === "random" ? 0 : d.minScore ?? 0,
+    chat_id: d.chatId, title: d.title, description: d.description || null, image: d.image || null, ...partsRow(parts), one_prize: !d.multiWin,
     starts_at: new Date().toISOString(), ends_at: d.endsAt, status: "active", created_by: user.id,
   };
   const { data, error } = await db.from("tg_giveaways").insert(row).select(COLS).single();
@@ -74,18 +77,22 @@ async function publish(db: Db, user: TgUserLite, d: GwDraft) {
   const g = data as Giveaway;
   const text = announceText(g, 0);
   const kb = announceKeyboard(g, BOT, 0);
-  const r = g.image && text.length <= 1024
+  // Длинный текст не влезает в подпись к фото (1024): тогда фото отдельным сообщением, пост с кнопками — текстом.
+  const asCaption = Boolean(g.image) && text.length <= 1024;
+  if (g.image && !asCaption) await tg("sendPhoto", { chat_id: g.chat_id, photo: g.image });
+  const r = asCaption
     ? await tg<{ message_id: number }>("sendPhoto", { chat_id: g.chat_id, photo: g.image, caption: text, parse_mode: "HTML", reply_markup: kb })
     : await tg<{ message_id: number }>("sendMessage", { chat_id: g.chat_id, text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: kb });
   if (!r.ok || !r.result) {
     await db.from("tg_giveaways").delete().eq("id", g.id);
     return void (await send(user.id, "Бот не смог написать в чат. Проверь, что он там есть и может писать (в канале — администратором), и опубликуй снова."));
   }
-  await db.from("tg_giveaways").update({ message_id: r.result.message_id }).eq("id", g.id);
+  // image у строки — «пост с подписью к фото»: от этого зависит, как обновлять пост.
+  await db.from("tg_giveaways").update({ message_id: r.result.message_id, ...(g.image && !asCaption ? { image: null } : {}) }).eq("id", g.id);
   await dropDraft(db, user.id, "giveaway");
   const c = await chatInfo(db, g.chat_id);
   const link = postLink(g.chat_id, c?.username, r.result.message_id);
-  await send(user.id, `<b>Розыгрыш опубликован.</b> Итоги подведу сам ${fmtEnds(g.ends_at)} (по Ташкенту).${g.mode === "referral" ? "\nДля приглашений боту нужно право «Пригласительные ссылки» и обновления о новых участниках — сделай его админом." : ""}`, {
+  await send(user.id, `<b>Розыгрыш опубликован.</b> Итоги подведу сам ${fmtEnds(g.ends_at)} (по Ташкенту).${modesOf(g).has("referral") ? "\nДля приглашений боту нужно право «Пригласительные ссылки» и обновления о новых участниках — сделай его админом." : ""}`, {
     inline_keyboard: [...(link ? [[{ text: "Открыть пост", url: link }]] : []), [{ text: "Управление розыгрышем", callback_data: `gw:o:${shortId(g.id)}` }]],
   });
 }
@@ -97,10 +104,10 @@ async function adminCard(db: Db, chatId: number, g: Giveaway) {
   const c = await chatInfo(db, g.chat_id);
   const lines = [
     `<b>${escapeHtml(g.title)}</b> · ${escapeHtml(c?.title ?? "")}`,
-    `Приз: ${escapeHtml(g.prize)} · победителей: ${g.winners}`,
-    `${MODE_LABEL[g.mode]}${g.mode !== "random" ? ` · ${PICK_LABEL[g.pick].toLowerCase()}` : ""}${g.min_score ? ` · минимум ${g.min_score}` : ""}`,
+    ...partsOf(g).map((p, i, all) => `${all.length > 1 ? `${i + 1}. ` : "Приз: "}${escapeHtml(p.prize)} — ${partRule(p)}`),
+    ...(partsOf(g).length > 1 ? [g.one_prize === false ? "Можно выиграть несколько призов" : "Один человек — один приз"] : []),
     `Статус: ${g.status === "active" ? `идёт, итоги ${fmtEnds(g.ends_at)}` : g.status === "finished" ? "итоги подведены" : "отменён"} · участников: ${n}`,
-    ...(g.results?.winners.length ? ["", "Победители:", ...g.results.winners.map((w, i) => `${i + 1}. ${mention(w)}${g.mode !== "random" ? ` — ${w.score}` : ""}`)] : []),
+    ...(g.results?.winners.length ? ["", "Победители:", ...winnerLines(g, g.results.winners)] : []),
   ];
   const id = shortId(g.id);
   const link = postLink(g.chat_id, c?.username, g.message_id);
@@ -116,36 +123,52 @@ async function adminCard(db: Db, chatId: number, g: Giveaway) {
 
 // ── Подсчёт и итоги ──
 
-async function candidates(db: Db, g: Giveaway): Promise<(Candidate & Person)[]> {
+/** Участники розыгрыша и их очки по каждому условию (за время розыгрыша): candsFor(mode). */
+async function candidates(db: Db, g: Giveaway, only?: GwMode): Promise<(m: GwMode) => (Candidate & Person)[]> {
   const { data } = await db.from("tg_giveaway_entries").select("user_id,username,first_name,joined_at").eq("giveaway_id", g.id).limit(5000);
   const entries = (data ?? []) as { user_id: number; username: string | null; first_name: string | null; joined_at: string }[];
-  const score = new Map<number, number>();
-  if (g.mode === "activity") {
+  const modes = only ? new Set([only]) : modesOf(g);
+  const score: Record<GwMode, Map<number, number>> = { random: new Map(), activity: new Map(), referral: new Map() };
+  if (modes.has("activity")) {
     const day = (iso: string) => new Date(Date.parse(iso) + 5 * 3600_000).toISOString().slice(0, 10);
     const { data: r } = await db.rpc("tg_activity_rating", { p_chat: g.chat_id, p_from: day(g.starts_at), p_to: day(g.ends_at), p_limit: 5000 });
-    for (const x of (r ?? []) as { user_id: number; points: number }[]) score.set(Number(x.user_id), x.points);
-  } else if (g.mode === "referral") {
-    const { data: r } = await db.rpc("tg_referral_rating", { p_chat: g.chat_id, p_from: g.starts_at, p_to: g.ends_at, p_limit: 5000 });
-    for (const x of (r ?? []) as { user_id: number; invited: number }[]) score.set(Number(x.user_id), x.invited);
+    for (const x of (r ?? []) as { user_id: number; points: number }[]) score.activity.set(Number(x.user_id), x.points);
   }
-  return entries.map((e) => ({ user_id: Number(e.user_id), username: e.username, first_name: e.first_name, joined_at: e.joined_at, score: g.mode === "random" ? 1 : score.get(Number(e.user_id)) ?? 0 }));
+  if (modes.has("referral")) {
+    const { data: r } = await db.rpc("tg_referral_rating", { p_chat: g.chat_id, p_from: g.starts_at, p_to: g.ends_at, p_limit: 5000 });
+    for (const x of (r ?? []) as { user_id: number; invited: number }[]) score.referral.set(Number(x.user_id), x.invited);
+  }
+  return (m) => entries.map((e) => ({ user_id: Number(e.user_id), username: e.username, first_name: e.first_name, joined_at: e.joined_at, score: m === "random" ? 1 : score[m].get(Number(e.user_id)) ?? 0 }));
 }
 
 /** Случайность для лотереи — криптографическая. */
 const rng = () => randomInt(0, 2 ** 31) / 2 ** 31;
 
 async function finalize(db: Db, g: Giveaway, announce = true): Promise<GwResults> {
-  const cands = await candidates(db, g);
-  const winners = pickWinners(cands, g.winners, g.pick, g.min_score, rng) as (Candidate & Person)[];
-  const results: GwResults = { participants: cands.length, winners: winners.map((w) => ({ user_id: w.user_id, first_name: w.first_name ?? null, username: w.username ?? null, score: w.score })), finishedAt: new Date().toISOString() };
+  const candsFor = await candidates(db, g);
+  const winners = pickAllWinners(partsOf(g), candsFor, g.one_prize !== false, rng);
+  const results: GwResults = {
+    participants: candsFor("random").length,
+    winners: winners.map((w) => ({ user_id: w.user_id, first_name: w.first_name ?? null, username: w.username ?? null, score: w.score, part: w.part })),
+    finishedAt: new Date().toISOString(),
+  };
   const done: Giveaway = { ...g, status: "finished", results };
   await db.from("tg_giveaways").update({ status: "finished", results }).eq("id", g.id);
   if (!announce) return results;
   await tg("sendMessage", { chat_id: g.chat_id, text: resultsText(done, results), parse_mode: "HTML", ...(g.message_id ? { reply_parameters: { message_id: g.message_id, allow_sending_without_reply: true } } : {}) });
   await refreshPost(db, done, results.participants);
-  for (const w of results.winners) await send(w.user_id, `<b>Поздравляем!</b> Ты выиграл(а) в розыгрыше «${escapeHtml(g.title)}»: ${escapeHtml(g.prize)}. Организатор свяжется с тобой.`);
+  await congratulate(g, results);
   if (g.created_by) await adminCard(db, g.created_by, done);
   return results;
+}
+
+/** Поздравления в личку: каждому — его приз (выигравшему несколько — все). */
+async function congratulate(g: Giveaway, r: GwResults) {
+  const byUser = new Map<number, string[]>();
+  for (const w of r.winners) byUser.set(w.user_id, [...(byUser.get(w.user_id) ?? []), prizeOf(g, w)]);
+  for (const [uid, prizes] of byUser) {
+    await send(uid, `<b>Поздравляем!</b> Ты выиграл(а) в розыгрыше «${escapeHtml(g.title)}»: ${prizes.map(escapeHtml).join(", ")}. Организатор свяжется с тобой.`);
+  }
 }
 
 async function refreshPost(db: Db, g: Giveaway, n: number) {
@@ -193,7 +216,8 @@ export async function handleGiveawayUpdate(u: TgUpdate): Promise<boolean> {
   if (cmd) return false;
   // Ввод для мастера — только если он открыт последним.
   if ((await activeDraftKind(db, m.from.id)) !== "giveaway") return false;
-  const d = await loadDraft<GwDraft>(db, m.from.id, "giveaway");
+  const raw = await loadDraft<GwDraft>(db, m.from.id, "giveaway");
+  const d = raw ? migrateGwDraft(raw) : null;
   if (!d) return false;
   if (/^(назад|back|orqaga)$/i.test(m.text?.trim() ?? "")) {
     const b = gwBack(d);
@@ -260,7 +284,8 @@ async function callback(db: Db, cq: TgCallback) {
   const from = cq.from;
   // Мастер.
   if (act === "w") {
-    const d = await loadDraft<GwDraft>(db, from.id, "giveaway");
+    const raw = await loadDraft<GwDraft>(db, from.id, "giveaway");
+    const d = raw ? migrateGwDraft(raw) : null;
     if (a1 === "cancel") {
       await dropDraft(db, from.id, "giveaway");
       await answer("Отменено");
@@ -296,7 +321,9 @@ async function callback(db: Db, cq: TgCallback) {
     if (!isInChat(member.result)) return answer("Участвовать могут только участники чата (подписчики канала)", true);
     const { data: was } = await db.from("tg_giveaway_entries").select("user_id").eq("giveaway_id", g.id).eq("user_id", from.id).maybeSingle();
     if (!was) await db.from("tg_giveaway_entries").insert({ giveaway_id: g.id, user_id: from.id, username: from.username ?? null, first_name: from.first_name ?? null });
-    await answer(was ? "Ты уже участвуешь" : g.mode === "referral" ? "Ты участвуешь! Возьми личную ссылку кнопкой «Моя ссылка-приглашение»" : g.mode === "activity" ? "Ты участвуешь! Пиши в чате по делу — очки идут в рейтинг розыгрыша" : "Ты участвуешь! Удачи", true);
+    const modes = modesOf(g);
+    const tips = [...(modes.has("referral") ? ["возьми личную ссылку кнопкой «Моя ссылка-приглашение»"] : []), ...(modes.has("activity") ? ["пиши в чате по делу — очки идут в рейтинг"] : [])];
+    await answer(was ? "Ты уже участвуешь" : tips.length ? `Ты участвуешь! Дальше: ${tips.join("; ")}` : "Ты участвуешь! Удачи", true);
     const last = lastEdit.get(g.id) ?? 0;
     if (!was && Date.now() - last > 5000) {
       lastEdit.set(g.id, Date.now());
@@ -305,9 +332,11 @@ async function callback(db: Db, cq: TgCallback) {
     return;
   }
   if (act === "top") {
-    const cands = (await candidates(db, g)).filter((c) => c.score > 0).sort((a, b) => b.score - a.score);
+    const m: GwMode = a2 === "a" ? "activity" : a2 === "r" ? "referral" : partsOf(g).find((p) => p.mode !== "random")?.mode ?? "random";
+    if (m === "random") return answer("В этом розыгрыше победителей выбирают случайно", true);
+    const cands = (await candidates(db, g, m))(m).filter((c) => c.score > 0).sort((a, b) => b.score - a.score);
     const i = cands.findIndex((c) => c.user_id === from.id);
-    return answer(topAlert(cands.map((c) => ({ person: c, score: c.score })), i >= 0 ? { place: i + 1, score: cands[i].score } : null, g.mode === "referral" ? "приглаш." : "очк."), true);
+    return answer(topAlert(cands.map((c) => ({ person: c, score: c.score })), i >= 0 ? { place: i + 1, score: cands[i].score } : null, unitOf(m)), true);
   }
   if (act === "res") {
     const w = g.results?.winners ?? [];
@@ -340,7 +369,7 @@ async function callback(db: Db, cq: TgCallback) {
     await answer("Перевыбираю…");
     const r = await finalize(db, { ...g, status: "active" }, false);
     await tg("sendMessage", { chat_id: g.chat_id, text: `<b>Победители перевыбраны.</b>\n\n${resultsText({ ...g, status: "finished" }, r)}`, parse_mode: "HTML", ...(g.message_id ? { reply_parameters: { message_id: g.message_id, allow_sending_without_reply: true } } : {}) });
-    for (const w of r.winners) await send(w.user_id, `<b>Поздравляем!</b> Ты выиграл(а) в розыгрыше «${escapeHtml(g.title)}»: ${escapeHtml(g.prize)}. Организатор свяжется с тобой.`);
+    await congratulate(g, r);
     return adminCard(db, from.id, { ...g, status: "finished", results: r });
   }
   return answer();

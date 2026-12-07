@@ -187,13 +187,10 @@ async function memberChange(db: Db, cm: TgChatMemberUpdated) {
 
 async function onJoin(db: Db, g: GroupRow, user: TgUserLite, link: { invite_link: string; name?: string } | null) {
   const now = new Date().toISOString();
-  const { data: cur } = await db.from("tg_group_members").select("joined_at,left_at").eq("chat_id", g.chat_id).eq("user_id", user.id).maybeSingle();
-  // Вступление приходит и сообщением о новом участнике, и обновлением chat_member — второй раз не приветствуем.
-  const fresh = !(cur?.joined_at && !cur.left_at && Date.now() - Date.parse(cur.joined_at) < 2 * 60_000);
-  await db.from("tg_group_members").upsert(
-    { chat_id: g.chat_id, user_id: user.id, username: user.username ?? null, first_name: user.first_name ?? null, joined_at: fresh ? now : cur?.joined_at, left_at: null, updated_at: now },
-    { onConflict: "chat_id,user_id" },
-  );
+  // Вступление приходит дважды (сообщение о новом участнике и chat_member), часто одновременно на разные инстансы:
+  // «новый ли вход» решает база атомарно (миграция 0038), второй раз не приветствуем.
+  const { data: fresh, error } = await db.rpc("tg_member_join", { p_chat: g.chat_id, p_user: user.id, p_username: user.username ?? null, p_first: user.first_name ?? null });
+  if (error) return;
   // Пришёл по личной ссылке: засчитываем пригласившему (один раз на человека, сам себя — нет).
   if (link) {
     const { data: l } = await db.from("tg_invite_links").select("user_id").eq("link", link.invite_link).maybeSingle();

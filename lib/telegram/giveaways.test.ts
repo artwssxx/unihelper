@@ -1,34 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { announceKeyboard, announceText, applyGwButton, applyGwText, draftAsGiveaway, fromShort, gwBack, gwFlow, gwNext, gwPrompt, parseEnds, pickWinners, postLink, resultsText, shortId, type GwDraft } from "./giveaways";
+import {
+  announceKeyboard, announceText, applyGwButton, applyGwText, draftAsGiveaway, draftParts, fromShort, gwBack, gwFlow, gwNext, gwPrompt, migrateGwDraft, parseEnds,
+  pickAllWinners, pickWinners, postLink, resultsText, shortId, winnerLines, type GwDraft, type GwMode,
+} from "./giveaways";
 
 const NOW = new Date("2026-12-07T10:00:00Z");
 const ID = "0b6f0c2e-1a2b-4c3d-8e9f-0123456789ab";
 
 describe("мастер розыгрыша", () => {
-  it("шаги по порядку; у случайного розыгрыша нет выбора «как» и минимума", () => {
+  it("шаги по порядку; у случайного приза нет выбора «как» и минимума", () => {
     let d: GwDraft = gwNext({ step: "chat", chatId: -100123, chatTitle: "Чат" });
     expect(d.step).toBe("title");
-    for (const t of ["Новогодний розыгрыш", "3 месяца Pro"]) {
-      const r = applyGwText(d, t, NOW);
-      if ("error" in r) throw new Error(r.error);
-      d = r.draft;
-    }
+    const r = applyGwText(d, "Новогодний розыгрыш", NOW);
+    if ("error" in r) throw new Error(r.error);
+    d = r.draft;
     expect(d.step).toBe("description");
     d = applyGwButton(d, "skip", "", NOW)!;
     d = applyGwButton(d, "skip", "", NOW)!;
+    expect(d.step).toBe("prize");
+    const r2 = applyGwText(d, "3 месяца Pro", NOW);
+    if ("error" in r2) throw new Error(r2.error);
+    d = r2.draft;
     expect(d.step).toBe("mode");
     d = applyGwButton(d, "mode", "random", NOW)!;
     expect(d.step).toBe("winners");
-    expect(gwFlow(d)).not.toContain("pick");
+    expect(gwFlow(d).map((x) => x.step)).not.toContain("pick");
     d = applyGwButton(d, "win", "3", NOW)!;
+    expect(d.step).toBe("more");
+    d = applyGwButton(d, "more", "done", NOW)!;
     expect(d.step).toBe("ends");
     d = applyGwButton(d, "end", "3", NOW)!;
     expect(d.step).toBe("preview");
     expect(gwBack(d).step).toBe("ends");
+    expect(gwBack(gwBack(d)).step).toBe("more");
     expect(gwPrompt(d).text).toContain("Розыгрыш: Новогодний розыгрыш");
+    // Один приз — без переключателя «один человек — один приз».
+    expect(gwPrompt(d).keyboard.inline_keyboard.flat().map((b) => b.text)).not.toContain("Один человек — один приз");
   });
   it("по приглашениям — выбор «как» и минимум; кнопки мастера до 64 байт", () => {
-    let d: GwDraft = { step: "mode", chatId: -1001234567890, title: "Т", prize: "П", description: "", image: "" };
+    let d: GwDraft = { step: "mode", cur: 0, chatId: -1001234567890, title: "Т", parts: [{ prize: "П" }], description: "", image: "" };
     d = applyGwButton(d, "mode", "referral", NOW)!;
     expect(d.step).toBe("pick");
     d = applyGwButton(d, "pick", "top", NOW)!;
@@ -43,12 +53,12 @@ describe("мастер розыгрыша", () => {
     expect(parseEnds("15.12", NOW)).toEqual({ iso: "2026-12-15T15:00:00.000Z" });
     expect(parseEnds("через 2 дня", NOW)).toEqual({ iso: "2026-12-09T10:00:00.000Z" });
     expect(parseEnds("через 5 минут", NOW)).toHaveProperty("error");
-    expect(applyGwText({ step: "winners" }, "100", NOW)).toHaveProperty("error");
+    expect(applyGwText({ step: "winners", cur: 0, parts: [{}] }, "100", NOW)).toHaveProperty("error");
   });
 });
 
 describe("пост и победители", () => {
-  const g = { ...draftAsGiveaway({ step: "preview", chatId: -100123, title: "Конкурс <друзей>", prize: "Pro", mode: "referral", pick: "weighted", winners: 2, minScore: 1, endsAt: "2026-12-15T15:00:00.000Z" }), id: ID };
+  const g = { ...draftAsGiveaway({ step: "preview", chatId: -100123, title: "Конкурс <друзей>", parts: [{ prize: "Pro", mode: "referral", pick: "weighted", winners: 2, minScore: 1 }], endsAt: "2026-12-15T15:00:00.000Z" }), id: ID };
   it("текст экранирован, кнопки: участвовать, личная ссылка, рейтинг", () => {
     expect(announceText(g, 7)).toContain("Конкурс &lt;друзей&gt;");
     expect(announceText(g, 7)).toContain("15 декабря, 20:00");
@@ -73,5 +83,83 @@ describe("пост и победители", () => {
     expect(resultsText(g, { participants: 0, winners: [], finishedAt: "" })).toContain("Победителей нет");
     expect(postLink(-1001234567890, null, 55)).toBe("https://t.me/c/1234567890/55");
     expect(postLink(-1001234567890, "uh_chat", 55)).toBe("https://t.me/uh_chat/55");
+  });
+});
+
+describe("несколько призов в одном розыгрыше", () => {
+  const base: GwDraft = { step: "more", cur: 0, chatId: -100123, chatTitle: "Чат", title: "Большой розыгрыш", description: "", image: "", parts: [{ prize: "iPhone", mode: "activity", pick: "top", winners: 1, minScore: 10 }] };
+  it("мастер: «ещё приз» открывает шаги второго приза; назад с пустого — убирает его", () => {
+    let d = applyGwButton(base, "more", "add", NOW)!;
+    expect(d).toMatchObject({ step: "prize", cur: 1 });
+    expect(gwPrompt(d).text).toContain("Приз 2.");
+    expect(gwBack(d)).toMatchObject({ step: "more", cur: 0, parts: [base.parts![0]] });
+    const r = applyGwText(d, "Курс IELTS", NOW);
+    if ("error" in r) throw new Error(r.error);
+    d = applyGwButton(r.draft, "mode", "referral", NOW)!;
+    d = applyGwButton(d, "pick", "weighted", NOW)!;
+    d = applyGwButton(d, "win", "2", NOW)!;
+    d = applyGwButton(d, "min", "1", NOW)!;
+    expect(d).toMatchObject({ step: "more", cur: 1 });
+    d = applyGwButton(d, "more", "add", NOW)!;
+    d = applyGwButton({ ...d, ...(applyGwText(d, "Pro", NOW) as { draft: GwDraft }).draft }, "mode", "random", NOW)!;
+    d = applyGwButton(d, "win", "3", NOW)!;
+    d = applyGwButton(d, "more", "done", NOW)!;
+    d = applyGwButton(d, "end", "7", NOW)!;
+    expect(d.step).toBe("preview");
+    expect(draftParts(d).map((p) => [p.prize, p.mode, p.winners])).toEqual([["iPhone", "activity", 1], ["Курс IELTS", "referral", 2], ["Pro", "random", 3]]);
+    // Назад с предпросмотра и правка первого приза — снова к предпросмотру, остальные призы на месте.
+    expect(gwNext({ ...d, step: "winners", cur: 0 }).step).toBe("preview");
+    const kb = gwPrompt(d).keyboard.inline_keyboard.flat();
+    expect(kb.map((b) => b.text)).toContain("Один человек — один приз");
+    expect(applyGwButton(d, "one", "", NOW)!.multiWin).toBe(true);
+    expect(kb.every((b) => Buffer.byteLength(b.callback_data ?? "") <= 64)).toBe(true);
+  });
+  it("«Убрать последний приз» — только когда призов больше одного", () => {
+    const two: GwDraft = { ...base, cur: 1, parts: [base.parts![0], { prize: "Курс", mode: "random", winners: 1 }] };
+    expect(gwPrompt(two).keyboard.inline_keyboard.flat().map((b) => b.text)).toContain("Убрать последний приз");
+    expect(applyGwButton(two, "more", "rm", NOW)).toMatchObject({ step: "more", cur: 0, parts: [base.parts![0]] });
+    expect(applyGwButton(base, "more", "rm", NOW)).toBeNull();
+  });
+  it("не больше 5 призов", () => {
+    const d: GwDraft = { ...base, parts: Array.from({ length: 5 }, () => base.parts![0]), cur: 4 };
+    expect(applyGwButton(d, "more", "add", NOW)).toBeNull();
+    expect(gwPrompt(d).text).toContain("максимум");
+  });
+  it("старый черновик с одним призом переносится", () => {
+    const d = migrateGwDraft({ step: "winners", chatId: -100123, title: "Т", prize: "П", mode: "random", description: "", image: "" } as GwDraft);
+    expect(d).toMatchObject({ step: "winners", cur: 0, parts: [{ prize: "П", mode: "random" }] });
+  });
+  it("пост: все призы с условиями, обе ссылки рейтинга, одна кнопка «Участвовать»", () => {
+    const d: GwDraft = { ...base, step: "preview", partsDone: true, endsAt: "2026-12-15T15:00:00.000Z", parts: [base.parts![0], { prize: "Курс", mode: "referral", pick: "weighted", winners: 2, minScore: 0 }, { prize: "Pro", mode: "random", winners: 3 }] };
+    const g = { ...draftAsGiveaway(d), id: ID };
+    const t = announceText(g, 4);
+    expect(t).toContain("1. <b>iPhone</b> — по активу в чате, первые места · победителей: 1 · минимум 10 очк.");
+    expect(t).toContain("2. <b>Курс</b> — за приглашённых друзей, шанс по очкам · победителей: 2");
+    expect(t).toContain("3. <b>Pro</b> — случайно среди участников · победителей: 3");
+    expect(t).toContain("не больше одного приза");
+    expect(g.prize).toBe("iPhone · Курс · Pro");
+    expect(g.winners).toBe(6);
+    const kb = announceKeyboard(g, "uh_bot", 4).inline_keyboard;
+    expect(kb.flat().map((b) => b.text)).toEqual(["Участвовать · 4", "Моя ссылка-приглашение", "Рейтинг актива", "Рейтинг приглашений"]);
+    expect(kb.flat().every((b) => Buffer.byteLength(b.callback_data ?? "") <= 64)).toBe(true);
+  });
+  it("победители по порядку призов; один человек — один приз, если не разрешено иное", () => {
+    const parts = [
+      { prize: "A", mode: "activity" as const, pick: "top" as const, winners: 1, minScore: 0 },
+      { prize: "B", mode: "referral" as const, pick: "top" as const, winners: 1, minScore: 0 },
+      { prize: "C", mode: "random" as const, pick: "weighted" as const, winners: 2, minScore: 0 },
+    ];
+    const scores: Record<GwMode, Record<number, number>> = { activity: { 1: 50, 2: 10, 3: 0 }, referral: { 1: 5, 2: 3, 3: 0 }, random: { 1: 1, 2: 1, 3: 1 } };
+    const candsFor = (m: GwMode) => [1, 2, 3].map((u) => ({ user_id: u, score: scores[m][u] }));
+    const one = pickAllWinners(parts, candsFor, true, () => 0);
+    expect(one.map((w) => [w.part, w.user_id])).toEqual([[0, 1], [1, 2], [2, 3]]);
+    const multi = pickAllWinners(parts, candsFor, false, () => 0);
+    expect(multi.map((w) => [w.part, w.user_id])).toEqual([[0, 1], [1, 1], [2, 1], [2, 2]]);
+    const g = { ...draftAsGiveaway({ step: "preview", title: "Т", parts, endsAt: "2026-12-15T15:00:00.000Z" }), id: ID, status: "finished" as const };
+    const lines = winnerLines(g, one.map((w) => ({ ...w, first_name: `U${w.user_id}` })));
+    expect(lines[0]).toBe("<b>A</b> · по активу в чате, первые места");
+    expect(lines[1]).toContain("U1</a> — 50 очк.");
+    expect(resultsText(g, { participants: 3, winners: one, finishedAt: "" })).toContain("<b>C</b> · случайно среди участников");
+    expect(resultsText(g, { participants: 3, winners: [{ user_id: 1, score: 50, part: 0 }], finishedAt: "" })).toContain("никто не выполнил условия");
   });
 });
