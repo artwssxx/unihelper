@@ -13,6 +13,8 @@ export interface TgMessage {
   message_id: number; chat: TgChat; from?: TgUserLite; text?: string; date: number;
   caption?: string; photo?: TgPhotoSize[]; document?: { file_id: string; mime_type?: string; file_size?: number; file_name?: string };
   entities?: TgEntity[]; caption_entities?: TgEntity[];
+  /** Альбом: несколько фото/видео одной отправкой приходят отдельными сообщениями с общим id. */
+  media_group_id?: string;
   // Группы: вступившие/ушедшие, ответ, пересылка, канал от имени чата, медиа без текста.
   new_chat_members?: TgUserLite[]; left_chat_member?: TgUserLite; reply_to_message?: TgMessage; sender_chat?: TgChat;
   forward_origin?: unknown; forward_from?: unknown; forward_from_chat?: unknown; via_bot?: TgUserLite;
@@ -108,6 +110,7 @@ export const GROUP_COMMANDS = [
 ];
 export const GROUP_ADMIN_COMMANDS = [
   { command: "settings", description: "Настройки бота в чате" },
+  { command: "setwelcome", description: "Своё приветствие: /setwelcome текст ({name}, {chat})" },
   { command: "giveaway", description: "Новый розыгрыш" },
   { command: "warn", description: "Предупредить (ответом)" },
   { command: "unwarn", description: "Снять предупреждение: /unwarn all — все (ответом)" },
@@ -140,22 +143,41 @@ export function mainKeyboard(site: string): Keyboard {
   };
 }
 
+/** Канал проекта и публичный сайт — для знакомства в /start. Вход через Telegram и мини-приложение — на SITE_URL. */
+export const PROJECT_CHANNEL = (process.env.NEXT_PUBLIC_TG_CHANNEL || "uniHelper_uz").replace(/^@/, "");
+export const PROJECT_SITE = "https://unihelper.net";
+
+/** Кнопки к /start: канал и сайт, дальше — обычное меню. */
+export function startKeyboard(site: string): Keyboard {
+  return {
+    inline_keyboard: [
+      [{ text: "Наш канал", url: `https://t.me/${PROJECT_CHANNEL}` }, { text: "Сайт unihelper.net", url: PROJECT_SITE }],
+      ...mainKeyboard(site).inline_keyboard,
+    ],
+  };
+}
+
 export function welcomeText(name?: string): string {
   return [
-    `<b>${name ? `Привет, ${escapeHtml(name)}!` : "Привет!"}</b> Я бот UniHelper — помогаю поступить за рубеж на грант по плану.`,
+    `<b>${name ? `Привет, ${escapeHtml(name)}!` : "Привет!"}</b> Я бот UniHelper.`,
     "",
-    "Что умею:",
-    "• открыть UniHelper прямо в Telegram — подбор вузов, моки, дорожная карта, комьюнити;",
-    "• /plan — шаги на этот месяц;",
-    "• /mocks — последние результаты моков;",
-    "• /schedule, /homework, /gpa — расписание, домашка и оценки из eMaktab или EMIS (подключи «Дневник» на сайте);",
-    "• /remind — каждый вечер пришлю уроки на завтра;",
-    "• /events — ивенты: смотреть и записываться прямо здесь, билет с QR придёт в чат;",
-    "• /subscribe — присылать новые ивенты только по выбранным направлениям;",
-    "• раз в неделю напомню о плане и ивентах (/notify — выключить);",
+    "<b>UniHelper</b> — помощник для школьников и студентов из Узбекистана, которые хотят учиться за рубежом на грант:",
+    "• подбирает вузы и стипендии под твой профиль — честно, без процентов «шансов»;",
+    "• готовит к IELTS и SAT: моки, разбор ошибок, уроки и карточки;",
+    "• помогает с эссе и активностями и строит план поступления по месяцам;",
+    "• собирает ивенты, олимпиады и хакатоны.",
+    "Начать можно бесплатно.",
+    "",
+    `Наш канал — @${PROJECT_CHANNEL}, сайт — unihelper.net.`,
+    "",
+    "<b>Что умею здесь</b>",
+    "• открыть UniHelper прямо в Telegram — кнопки ниже;",
+    "• /plan — шаги на этот месяц, /mocks — последние моки;",
+    "• /schedule, /homework, /gpa — расписание, домашка и оценки из eMaktab или EMIS;",
+    "• /events — ивенты и запись, /subscribe — новые ивенты по направлениям;",
     "• напиши вопрос обычным сообщением — ответит AI Advisor по твоему профилю.",
     "",
-    "Суммы и сроки грантов всегда сверяй на официальных сайтах.",
+    "Все команды — /help. Суммы и сроки грантов всегда сверяй на официальных сайтах.",
   ].join("\n");
 }
 

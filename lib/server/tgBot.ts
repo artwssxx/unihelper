@@ -8,7 +8,7 @@ import { buildRoadmap, effectiveStatus, monthLabel } from "@/lib/roadmap";
 import { criteriaLine, mockTimeline, speakingStats } from "@/lib/speakingHistory";
 import { SITE_URL } from "@/lib/site";
 import {
-  appUrl, COMMANDS, GROUP_ADMIN_COMMANDS, GROUP_COMMANDS, digestText, HELP_TEXT, mainKeyboard, NEED_LOGIN_TEXT, newMessageText, parseCommand, readLinkCode, welcomeText,
+  appUrl, COMMANDS, GROUP_ADMIN_COMMANDS, GROUP_COMMANDS, digestText, HELP_TEXT, mainKeyboard, NEED_LOGIN_TEXT, startKeyboard, newMessageText, parseCommand, readLinkCode, welcomeText,
   type DigestEvent, type DigestStep, type Keyboard, type TgUpdate,
 } from "@/lib/telegram/bot";
 import type { Profile, Program } from "@/lib/types";
@@ -178,7 +178,7 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
   }
 
   if (cmd?.cmd === "start" || cmd?.cmd === "app" || cmd?.cmd === "menu") {
-    await send(chatId, cmd.cmd === "start" ? welcomeText(from.first_name) : "Открыть UniHelper:", mainKeyboard(SITE_URL));
+    await send(chatId, cmd.cmd === "start" ? welcomeText(from.first_name) : "Открыть UniHelper:", cmd.cmd === "start" ? startKeyboard(SITE_URL) : mainKeyboard(SITE_URL));
     return;
   }
   if (cmd?.cmd === "id" || cmd?.cmd === "whoami") {

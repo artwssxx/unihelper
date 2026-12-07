@@ -5,10 +5,11 @@ import { eventBotLink, eventShareUrl } from "@/lib/eventLinks";
 import { SITE_URL } from "@/lib/site";
 import { escapeHtml, isInChat, type Keyboard, type TgCallback, type TgChat, type TgChatMemberUpdated, type TgMessage, type TgUpdate, type TgUserLite } from "@/lib/telegram/bot";
 import {
-  captchaMessage, CAPTCHA_MIN, GROUP_HELP, hasLink, helloText, judgeMessage, linkReviewCard, linkReviewDone, LINK_DECISION, meText, mention, ownCommand, parseDuration, periodStart, ratingMessage,
-  settingsMessage, settingsOf, textHash, toggleSetting, TOGGLES, welcomeText, type GroupSettings, type LinkDecision, type MemberSnap, type Period, type Person, type RatingKind, type RatingRow, type ToggleKey,
+  captchaMessage, CAPTCHA_MIN, GROUP_HELP, hasLink, helloText, judgeMessage, linkReviewCard, msgHash, linkReviewDone, LINK_DECISION, meText, mention, ownCommand, parseDuration, periodStart, ratingMessage,
+  settingsMessage, settingsOf, toggleSetting, TOGGLES, welcomeText, type GroupSettings, type LinkDecision, type MemberSnap, type Review, type Period, type Person, type RatingKind, type RatingRow, type ToggleKey,
 } from "@/lib/telegram/groups";
 import { postLink } from "@/lib/telegram/giveaways";
+import { applyWelcome, checkWelcome, welcomeEditor, welcomePreview } from "@/lib/telegram/groupTools";
 import { groupAnswer } from "./ai";
 import { saveDraft } from "./botDrafts";
 import { getContent } from "./contentStore";
@@ -32,7 +33,7 @@ export interface GroupRow {
 }
 const isGroupChat = (c: TgChat | undefined) => c?.type === "group" || c?.type === "supergroup";
 
-async function groupOf(db: Db, chatId: number): Promise<GroupRow | null> {
+export async function groupOf(db: Db, chatId: number): Promise<GroupRow | null> {
   const { data } = await db.from("tg_groups").select("chat_id,type,title,username,bot_status,can_delete,can_restrict,can_invite,settings").eq("chat_id", chatId).maybeSingle();
   return (data as GroupRow) ?? null;
 }
@@ -61,14 +62,22 @@ async function botId(): Promise<number | null> {
 }
 
 // Админы чата: один запрос на 10 минут (getChatAdministrators), чтобы не спрашивать на каждое сообщение.
-const adminCache = new Map<number, { at: number; ids: Set<number> }>();
+const adminCache = new Map<number, { at: number; ids: Set<number>; humans: number[] }>();
 export async function chatAdmins(chatId: number): Promise<Set<number>> {
+  return (await adminsOf(chatId)).ids;
+}
+/** Админы-люди (без ботов, в том числе без нашего) — кому слать карточки проверки. */
+export async function chatAdminHumans(chatId: number): Promise<number[]> {
+  return (await adminsOf(chatId)).humans;
+}
+async function adminsOf(chatId: number): Promise<{ ids: Set<number>; humans: number[] }> {
   const c = adminCache.get(chatId);
-  if (c && Date.now() - c.at < 10 * 60_000) return c.ids;
-  const r = await tg<{ user: TgUserLite; status: string }[]>("getChatAdministrators", { chat_id: chatId });
-  const ids = new Set((r.result ?? []).map((a) => a.user.id));
-  adminCache.set(chatId, { at: Date.now(), ids });
-  return ids;
+  if (c && Date.now() - c.at < 10 * 60_000) return c;
+  const r = await tg<{ user: TgUserLite & { is_bot?: boolean }; status: string }[]>("getChatAdministrators", { chat_id: chatId });
+  const list = r.result ?? [];
+  const v = { at: Date.now(), ids: new Set(list.map((a) => a.user.id)), humans: list.filter((a) => !a.user.is_bot).map((a) => a.user.id) };
+  adminCache.set(chatId, v);
+  return v;
 }
 async function isStaffAdmin(db: Db, tgId: number): Promise<boolean> {
   const { data } = await db.from("bot_staff").select("role").eq("telegram_id", tgId).maybeSingle();
@@ -271,13 +280,14 @@ async function groupMessage(db: Db, m: TgMessage) {
   await countActivity(db, g, s, m, from, text);
 }
 
-const REASON: Record<string, string> = { flood: "слишком много сообщений подряд", repeat: "одно и то же сообщение несколько раз" };
+const REASON: Record<string, string> = { flood: "слишком много сообщений подряд" };
 
 async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage, from: TgUserLite, text: string) {
   const now = Date.now();
   const day = today(now);
   const mediaOnly = !text && Boolean(m.sticker || m.animation || m.photo || m.video || m.voice || m.video_note || m.document || m.audio);
-  const h = text.trim() ? textHash(text) : mediaOnly ? "media" : "empty";
+  const album = m.media_group_id ?? null;
+  const h = msgHash({ text, mediaOnly, album });
   // Сообщение учитываем атомарно в базе: параллельные сообщения (флуд) видят друг друга.
   const [hit, admins] = await Promise.all([
     db.rpc("tg_member_hit", { p_chat: g.chat_id, p_user: from.id, p_t: now, p_h: h, p_username: from.username ?? null, p_first: from.first_name ?? null }),
@@ -290,7 +300,7 @@ async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage
   };
   const forwarded = Boolean(m.forward_origin || m.forward_from || m.forward_from_chat);
   const replyToOther = Boolean(m.reply_to_message?.from && m.reply_to_message.from.id !== from.id && !m.reply_to_message.from.is_bot);
-  const v = judgeMessage(snap, { text, hasLink: hasLink(text, m.entities ?? m.caption_entities), mediaOnly, forwarded, replyToOther }, s, now, admins.has(from.id));
+  const v = judgeMessage(snap, { text, hasLink: hasLink(text, m.entities ?? m.caption_entities), mediaOnly, forwarded, replyToOther, album }, s, now, admins.has(from.id));
   let muteUntil: string | null = null;
   if (v.action !== "none" && g.can_delete) await tg("deleteMessage", { chat_id: g.chat_id, message_id: m.message_id });
   if (v.action === "mute" && g.can_restrict) {
@@ -299,35 +309,35 @@ async function countActivity(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage
     const r = await tg("restrictChatMember", { chat_id: g.chat_id, user_id: from.id, permissions: MUTE, use_independent_chat_permissions: true, until_date: until });
     if (r.ok) muteUntil = new Date(until * 1000).toISOString();
   }
-  await db.rpc("tg_member_score", { p_chat: g.chat_id, p_user: from.id, p_points: v.points, p_warnings: v.warnings, p_muted_until: muteUntil });
+  // Предупреждения бот сам не меняет (p_warnings: null — оставить как есть): их дают только админы.
+  await db.rpc("tg_member_score", { p_chat: g.chat_id, p_user: from.id, p_points: v.points, p_warnings: null, p_muted_until: muteUntil });
   await db.rpc("tg_activity_add", { p_chat: g.chat_id, p_user: from.id, p_day: day, p_points: v.points });
   // Сообщаем, только если бот действительно что-то сделал (иначе без шума); о муте — один раз за минуту.
-  if (v.spam && (muteUntil || (v.action === "delete" && g.can_delete))) {
-    const key = `${g.chat_id}:${from.id}:${muteUntil ? "mute" : v.spam}`;
+  if (v.spam && muteUntil) {
+    const key = `${g.chat_id}:${from.id}:mute`;
     if (!noticed.has(key) || now - noticed.get(key)! > 60_000) {
       noticed.set(key, now);
-      const who = mention(personOf(from));
-      await send(g.chat_id, muteUntil ? `${who} помолчит ${v.muteMinutes} мин.: ${REASON[v.spam]}.` : `${who}, ${REASON[v.spam]}. Предупреждение ${v.warnings} из 3.`);
+      await send(g.chat_id, `${mention(personOf(from))} помолчит ${v.muteMinutes} мин.: ${REASON[v.spam]}. Пиши одним сообщением.`);
     }
   }
-  if (v.review === "link") await linkReview(db, g, m, from, text || m.caption || "", snap);
+  if (v.review) await linkReview(db, g, m, from, text || m.caption || "", snap, v.review);
 }
 const noticed = new Map<string, number>();
 
 // ── Ссылка новичка: на проверку админам чата ──
 
-/** Ссылка от новичка: в чате ничего не делаем, админам — карточка с решением (одна открытая на участника). */
-async function linkReview(db: Db, g: GroupRow, m: TgMessage, from: TgUserLite, text: string, snap: MemberSnap) {
-  const { data, error } = await db.rpc("tg_link_review_add", { p_chat: g.chat_id, p_user: from.id, p_msg: m.message_id, p_first: from.first_name ?? null, p_username: from.username ?? null, p_text: text });
+/** Ссылка новичка или повтор длинного текста: в чате ничего не делаем, админам — карточка с решением (одна открытая на участника). */
+async function linkReview(db: Db, g: GroupRow, m: TgMessage, from: TgUserLite, text: string, snap: MemberSnap, reason: Review) {
+  const { data, error } = await db.rpc("tg_link_review_add", { p_chat: g.chat_id, p_user: from.id, p_msg: m.message_id, p_first: from.first_name ?? null, p_username: from.username ?? null, p_text: text, p_reason: reason });
   const r = (data ?? {}) as { trusted?: boolean; id?: number; created?: boolean };
   if (error || r.trusted || !r.created || !r.id) return;
   const card = linkReviewCard({
-    id: r.id, chatTitle: g.title ?? "чат", person: personOf(from), text,
+    id: r.id, reason, chatTitle: g.title ?? "чат", person: personOf(from), text,
     joinedMinAgo: snap.joinedAt ? Math.round((Date.now() - snap.joinedAt) / 60_000) : null, messages: snap.messages + 1,
     link: postLink(g.chat_id, g.username, m.message_id),
   });
   const cards: { chat_id: number; message_id: number }[] = [];
-  for (const admin of await chatAdmins(g.chat_id)) {
+  for (const admin of await chatAdminHumans(g.chat_id)) {
     const res = await tg<{ message_id: number }>("sendMessage", { chat_id: admin, text: card.text, parse_mode: "HTML", link_preview_options: { is_disabled: true }, reply_markup: card.keyboard });
     if (res.ok && res.result) cards.push({ chat_id: admin, message_id: res.result.message_id });
   }
@@ -337,7 +347,7 @@ async function linkReview(db: Db, g: GroupRow, m: TgMessage, from: TgUserLite, t
 /** Решение админа по карточке: lr:<ok|del|warn|ban>:<id>. Первое решение — итоговое, у всех админов карточка обновляется. */
 async function linkDecision(db: Db, cq: TgCallback, d: LinkDecision, id: number) {
   const answer = (text?: string, alert = false) => tg("answerCallbackQuery", { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
-  const { data: rv } = await db.from("tg_link_reviews").select("id,chat_id,user_id,first_name,username,message_ids,cards,card_text,status").eq("id", id).maybeSingle();
+  const { data: rv } = await db.from("tg_link_reviews").select("id,chat_id,user_id,first_name,username,message_ids,cards,card_text,status,reason").eq("id", id).maybeSingle();
   if (!rv) return answer("Проверка не найдена", true);
   const chatId = Number(rv.chat_id);
   if (!(await canManage(db, chatId, cq.from.id))) return answer("Решать могут админы этого чата", true);
@@ -361,7 +371,7 @@ async function linkDecision(db: Db, cq: TgCallback, d: LinkDecision, id: number)
       await send(chatId, `${mention(target)} получил(а) третье предупреждение и помолчит час.`);
     } else {
       await db.from("tg_group_members").update({ warnings: w }).eq("chat_id", chatId).eq("user_id", target.user_id);
-      await send(chatId, `${mention(target)}, предупреждение ${w} из 3: ссылки — после знакомства с чатом.`);
+      await send(chatId, `${mention(target)}, предупреждение ${w} из 3: ${rv.reason === "repeat" ? "одно и то же сообщение несколько раз" : "ссылки — после знакомства с чатом"}.`);
     }
   }
   await answer(`Готово: ${LINK_DECISION[d]}`);
@@ -418,13 +428,28 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
       return void (await reply(chatId, m.message_id, GROUP_HELP));
   }
   // Дальше — только админам чата и администраторам бота.
-  const ADMIN_CMDS = ["settings", "giveaway", "warn", "unwarn", "mute", "unmute", "ban", "unban"];
+  const ADMIN_CMDS = ["settings", "setwelcome", "giveaway", "warn", "unwarn", "mute", "unmute", "ban", "unban"];
   if (!ADMIN_CMDS.includes(cmd)) return;
   if (!(await canManage(db, chatId, from.id))) return void (await reply(chatId, m.message_id, "Это команда для админов чата."));
   if (cmd === "settings") {
     const sm = settingsMessage(title, chatId, s, { admin: g.bot_status === "administrator", canDelete: g.can_delete, canRestrict: g.can_restrict, canInvite: g.can_invite });
     const r = await send(from.id, sm.text, sm.keyboard);
     return void (await reply(chatId, m.message_id, r.ok ? "Настройки отправил тебе в личку." : "Напиши боту в личку /start, потом снова /settings — настройки придут туда.", !r.ok && BOT ? { inline_keyboard: [[{ text: "Открыть бота", url: `https://t.me/${BOT}?start=settings` }]] } : undefined));
+  }
+  if (cmd === "setwelcome") {
+    // /setwelcome текст — своё приветствие; off — выключить; default — стандартное; без текста — экран в личке.
+    const a = arg.trim();
+    if (!a) {
+      const v = welcomeEditor(chatId, title, s);
+      const r = await send(from.id, v.text, v.keyboard);
+      return void (await reply(chatId, m.message_id, r.ok ? "Приветствие можно поменять в личке — я написал тебе." : "Напиши боту в личку /start, потом снова /setwelcome."));
+    }
+    const act = /^(off|выкл|выключить|o'chirish)$/i.test(a) ? "off" : /^(default|стандарт|стандартное|on|вкл)$/i.test(a) ? "default" : "set";
+    const c = act === "set" ? checkWelcome(a) : null;
+    if (c && "error" in c) return void (await reply(chatId, m.message_id, c.error));
+    const next = applyWelcome(s, act, c && "text" in c ? c.text : undefined);
+    await db.from("tg_groups").update({ settings: next, updated_at: new Date().toISOString() }).eq("chat_id", chatId);
+    return void (await reply(chatId, m.message_id, act === "off" ? "Приветствие выключено." : act === "default" ? "Вернул стандартное приветствие." : `Приветствие обновлено:\n\n${welcomePreview(a, title)}`));
   }
   if (cmd === "giveaway") {
     await saveDraft(db, from.id, "giveaway", { step: "title", chatId, chatTitle: title });

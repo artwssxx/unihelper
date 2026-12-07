@@ -7,6 +7,7 @@ import { handleApplicationUpdate } from "@/lib/server/tgApplications";
 import { handleEventsUpdate } from "@/lib/server/tgEvents";
 import { handleSchoolUpdate } from "@/lib/server/tgSchool";
 import { handleGroupUpdate } from "@/lib/server/tgGroups";
+import { handlePostsUpdate } from "@/lib/server/tgPosts";
 import { handleGiveawayUpdate } from "@/lib/server/tgGiveaways";
 import { handleAdminUpdate } from "@/lib/server/tgAdmin";
 import { botTick } from "@/lib/server/tgTick";
@@ -27,6 +28,8 @@ export async function POST(req: Request) {
     try {
       // Группы и каналы: актив, анти-спам, вступления, модерация, рейтинги — отдельно от личных чатов.
       if (await handleGroupUpdate(update)) return;
+      // Приветствие и сообщения по расписанию (кнопки и ввод админа чата в личке).
+      if (await handlePostsUpdate(update)) return;
       // Заявки на ивенты (кнопки решения, ответ ученику, /apps) — раньше остального: ответ владельца — обычный текст.
       if (await handleApplicationUpdate(update)) return;
       // Розыгрыши и админка бота: их мастера берут текст, только если открыты последними.

@@ -8,14 +8,16 @@ import { escapeHtml, type InlineButton, type Keyboard } from "./bot";
 export interface GroupSettings {
   /** Считать актив и вести рейтинг. */
   rating: boolean;
-  /** Флуд и повторы: удалить, предупредить, после трёх предупреждений — мут. */
+  /** Флуд (8+ сообщений за 10 с) — мут на 5 минут; повтор длинного текста — админам на проверку. */
   antispam: boolean;
-  /** Ссылки от новичков (меньше 5 сообщений или в чате меньше суток) удаляются. */
+  /** Ссылки новичков (вступил меньше суток назад и меньше 5 сообщений) — админам на проверку. */
   antilink: boolean;
   /** Новичок пишет только после кнопки «Я не бот» (5 минут, иначе удаляем из чата). */
   captcha: boolean;
-  /** Приветствие новичкам: null — стандартное, "" — без приветствия, иначе свой текст ({name} — имя). */
+  /** Приветствие новичкам: null — стандартное, "" — без приветствия, иначе свой текст ({name} — имя, {chat} — чат). */
   welcome: string | null;
+  /** Своё приветствие, пока оно выключено (чтобы «Включить» вернуло его). */
+  welcomeSaved?: string;
   /** По понедельникам — итоги недели: топ-5 активных. */
   weeklyTop: boolean;
   /** Лента новых ивентов UniHelper в чате: направления (["any"] — все), null — выключено. */
@@ -35,7 +37,7 @@ const isOn = (s: GroupSettings, k: ToggleKey) => (k === "events" ? Boolean(s.eve
 /** Переключить настройку (лента ивентов включается на все направления, приветствие — стандартное). */
 export function toggleSetting(s: GroupSettings, k: ToggleKey): GroupSettings {
   if (k === "events") return { ...s, events: s.events?.length ? null : ["any"] };
-  if (k === "welcome") return { ...s, welcome: s.welcome === "" ? null : "" };
+  if (k === "welcome") return s.welcome === "" ? { ...s, welcome: s.welcomeSaved || null, welcomeSaved: undefined } : { ...s, welcome: "", welcomeSaved: s.welcome || undefined };
   return { ...s, [k]: !s[k] };
 }
 
@@ -51,13 +53,14 @@ export function settingsMessage(title: string, chatId: number, s: GroupSettings,
   }
   const text = [
     `<b>Настройки бота в «${escapeHtml(title)}»</b>`,
-    "Нажми, чтобы включить или выключить.",
+    "Нажми, чтобы включить или выключить. Текст приветствия и сообщения по расписанию — кнопками ниже.",
     ...(need.length ? ["", "Чтобы всё работало: " + need.join("; ") + "."] : []),
   ].join("\n");
   const rows: InlineButton[][] = [];
   for (let i = 0; i < TOGGLES.length; i += 2) {
     rows.push(TOGGLES.slice(i, i + 2).map(([k, l]) => ({ text: `${isOn(s, k) ? "✓ " : ""}${l}`, callback_data: `gs:${chatId}:${k}` })));
   }
+  rows.push([{ text: "Текст приветствия", callback_data: `wl:o:${chatId}` }, { text: "Сообщения по расписанию", callback_data: `sp:l:${chatId}` }]);
   rows.push([{ text: "Рейтинг чата", callback_data: `gr:top:${chatId}:week:a` }]);
   return { text, keyboard: { inline_keyboard: rows } };
 }
@@ -80,28 +83,30 @@ export interface MsgFacts {
   forwarded: boolean;
   /** Ответ на сообщение другого человека — живой разговор. */
   replyToOther: boolean;
+  /** media_group_id: альбом из нескольких фото приходит пачкой сообщений — считаем его одним. */
+  album?: string | null;
 }
-export type Spam = "flood" | "repeat";
+/** Бот сам наказывает только за флуд (короткий мут); остальное — админам на проверку. */
+export type Spam = "flood";
+export type Review = "link" | "repeat";
 export interface Verdict {
   points: number;
   spam: Spam | null;
   /** delete — удалить сообщение; mute — удалить и запретить писать на muteMinutes. */
   action: "none" | "delete" | "mute";
   muteMinutes: number;
-  /** Предупреждений после этого сообщения (мут обнуляет). */
-  warnings: number;
   recent: Recent[];
-  /** link — ссылка от новичка: не удаляем, отправляем админам чата на проверку. */
-  review: "link" | null;
+  /** link — ссылка от новичка, repeat — повтор длинного текста: не удаляем, отправляем админам чата на проверку. */
+  review: Review | null;
 }
 
 export const RULES = {
-  /** Флуд: столько сообщений за floodWindowMs. */
-  floodCount: 6, floodWindowMs: 10_000, floodMuteMin: 10,
+  /** Флуд: столько отдельных сообщений за floodWindowMs (альбом — одно) → мут на floodMuteMin. Единственное автонаказание. */
+  floodCount: 8, floodWindowMs: 10_000, floodMuteMin: 5,
   /**
-   * Повтор: спам — только длинный текст (от repeatMinLetters букв и цифр, как реклама), который уже был repeatMax раз
-   * за repeatWindowMs. Короткие фразы («Здравствуйте», «спасибо», «да») при повторе просто не дают очков — без
-   * удаления и предупреждений; сообщения без букв (эмодзи, «))», «+») в повторы не идут вовсе.
+   * Повтор: на проверку админам — только длинный текст (от repeatMinLetters букв и цифр, как реклама), который уже
+   * был repeatMax раз за repeatWindowMs. Короткие фразы («Здравствуйте», «спасибо», «да») при повторе просто не дают
+   * очков; сообщения без букв (эмодзи, «))», «+») в повторы не идут вовсе.
    */
   repeatWindowMs: 600_000, repeatMax: 2, repeatMinLetters: 25,
   /** Сколько последних сообщений помнит учёт (tg_member_hit). */
@@ -113,7 +118,7 @@ export const RULES = {
    * сообщений. Кто был в чате до бота (вход не видели), новичком не считается.
    */
   newcomerMessages: 5, newcomerMs: 24 * 3600_000,
-  /** После warnLimit предупреждений — мут на warnMuteMin. */
+  /** Предупреждения дают только админы (/warn, «Удалить и предупредить»): после warnLimit — мут на warnMuteMin. */
   warnLimit: 3, warnMuteMin: 60,
 };
 
@@ -143,49 +148,44 @@ export function messageQuality(f: MsgFacts): number {
   return base > 0 && f.replyToOther ? base + 1 : base;
 }
 
+/** Отпечаток сообщения для «последних»: альбом — g:<id>, текст — textHash, медиа без текста — media. */
+export function msgHash(f: Pick<MsgFacts, "text" | "mediaOnly" | "album">): string {
+  if (f.album) return `g:${f.album}`;
+  return f.text.trim() ? textHash(f.text) : f.mediaOnly ? "media" : "empty";
+}
+
 /**
- * Решение по сообщению: спам (флуд, повтор, ссылка новичка) — без очков, с удалением или мутом;
- * иначе очки по качеству с паузой между начислениями (предела очков нет). Админы чата — без анти-спама (isAdmin).
+ * Решение по сообщению. Сам бот наказывает только за настоящий флуд (8+ отдельных сообщений за 10 с, альбом — одно):
+ * короткий мут без предупреждений. Повтор длинного текста и ссылки новичков — не трогаем, а отправляем админам на
+ * проверку (review). Очки — по качеству с паузой между начислениями (предела нет). Админы чата — без проверок (isAdmin).
  */
 export function judgeMessage(m: MemberSnap, f: MsgFacts, s: GroupSettings, now: number, isAdmin = false): Verdict {
   const recent = m.recent.filter((r) => now - r.t < RULES.repeatWindowMs).slice(-RULES.recentMax);
-  const h = f.text.trim() ? textHash(f.text) : f.mediaOnly ? "media" : "empty";
-  const comparable = h !== "" && h !== "empty" && h !== "media";
+  const h = msgHash(f);
+  const keep = (extra: Partial<Verdict> = {}): Verdict => ({ points: 0, spam: null, action: "none", muteMinutes: 0, recent: [...recent, { t: now, h }].slice(-RULES.recentMax), review: null, ...extra });
+  // Следующее фото того же альбома — не новое сообщение.
+  if (f.album && recent.some((r) => r.h === h)) return keep();
+  const comparable = h !== "" && h !== "empty" && h !== "media" && !h.startsWith("g:");
   const repeats = comparable ? recent.filter((r) => r.h === h).length : 0;
   const longText = normText(f.text).length >= RULES.repeatMinLetters;
   const newcomer = m.messages < RULES.newcomerMessages && m.joinedAt != null && now - m.joinedAt < RULES.newcomerMs;
-  let spam: Spam | null = null;
-  let action: Verdict["action"] = "none";
-  let muteMinutes = 0;
-  let warnings = m.warnings;
-  if (!isAdmin) {
-    const burst = recent.filter((r) => now - r.t < RULES.floodWindowMs).length + 1;
-    if (s.antispam && burst >= RULES.floodCount) {
-      spam = "flood";
-      action = "mute";
-      muteMinutes = RULES.floodMuteMin;
-      warnings = 0;
-    } else if (s.antispam && longText && repeats >= RULES.repeatMax) {
-      spam = "repeat";
-      action = "delete";
-      warnings += 1;
-    }
-    if (action === "delete" && warnings >= RULES.warnLimit) {
-      action = "mute";
-      muteMinutes = RULES.warnMuteMin;
-      warnings = 0;
-    }
+  if (!isAdmin && s.antispam) {
+    const window = recent.filter((r) => now - r.t < RULES.floodWindowMs);
+    const burst = new Set(window.map((r, i) => (r.h.startsWith("g:") ? r.h : `${i}`))).size + 1;
+    if (burst >= RULES.floodCount) return keep({ spam: "flood", action: "mute", muteMinutes: RULES.floodMuteMin });
   }
-  // Ссылка от новичка — не удаляем и не предупреждаем: решают админы чата (карточка в личке).
-  const review = !isAdmin && !spam && s.antilink && f.hasLink && newcomer ? ("link" as const) : null;
+  const review: Review | null = isAdmin ? null
+    : s.antispam && longText && repeats >= RULES.repeatMax ? "repeat"
+    : s.antilink && f.hasLink && newcomer ? "link"
+    : null;
   let points = 0;
-  if (!spam && s.rating) {
+  if (s.rating) {
     points = messageQuality(f);
     if (points && m.lastPointAt != null && now - m.lastPointAt < RULES.cooldownMs) points = 0;
-    // Тот же текст недавно уже был — очков нет (без наказания).
-    if (repeats > 0) points = 0;
+    // Тот же текст недавно уже был или сообщение на проверке — очков нет (без наказания).
+    if (repeats > 0 || review) points = 0;
   }
-  return { points, spam, action, muteMinutes, warnings, recent: [...recent, { t: now, h }].slice(-RULES.recentMax), review };
+  return keep({ points, review });
 }
 
 /** Длительность для /mute: «30», «30m», «2h», «1d» (по умолчанию — минуты), от минуты до 30 дней. */
@@ -300,7 +300,7 @@ export const GROUP_HELP = [
   "/ask вопрос — Юни ответит о поступлении",
   "/events — ближайшие ивенты UniHelper",
   "",
-  "<b>Админам</b>: /settings, /giveaway, /warn, /unwarn (/unwarn all — снять все), /mute 30, /unmute, /ban — ответом на сообщение участника.",
+  "<b>Админам</b>: /settings — настройки, сообщения по расписанию; /setwelcome текст — своё приветствие ({name}, {chat}; off — выключить); /giveaway; /warn, /unwarn (/unwarn all — снять все), /mute 30, /unmute, /ban — ответом на сообщение участника.",
 ].join("\n");
 
 /** Команда адресована нам: «/top» или «/top@наш_бот» (а не другому боту в чате). */
@@ -315,19 +315,19 @@ export function ownCommand(text: string | undefined, bot: string): { cmd: string
 
 export type LinkDecision = "ok" | "del" | "warn" | "ban";
 export const LINK_DECISION: Record<LinkDecision, string> = {
-  ok: "оставить — ссылки этого участника больше не проверяю",
+  ok: "оставить — этого участника больше не проверяю",
   del: "удалить",
   warn: "удалить и предупредить",
   ban: "удалить и забанить",
 };
 
 /** Карточка для админа: кто, где, что написал, кнопки решения (lr:<решение>:<id проверки>). */
-export function linkReviewCard(o: { id: number; chatTitle: string; person: Person; text: string; joinedMinAgo: number | null; messages: number; link: string | null }): { text: string; keyboard: Keyboard } {
+export function linkReviewCard(o: { id: number; reason?: Review; chatTitle: string; person: Person; text: string; joinedMinAgo: number | null; messages: number; link: string | null }): { text: string; keyboard: Keyboard } {
   const ago = o.joinedMinAgo == null ? "" : o.joinedMinAgo < 60 ? `${Math.max(1, o.joinedMinAgo)} мин. назад` : `${Math.round(o.joinedMinAgo / 60)} ч назад`;
   const excerpt = o.text.length > 500 ? `${o.text.slice(0, 497)}…` : o.text;
   return {
     text: [
-      `<b>Ссылка от нового участника</b> · ${escapeHtml(o.chatTitle)}`,
+      `<b>${o.reason === "repeat" ? "Один и тот же текст несколько раз" : "Ссылка от нового участника"}</b> · ${escapeHtml(o.chatTitle)}`,
       `${mention(o.person)}${ago ? ` · вступил(а) ${ago}` : ""} · сообщений в чате: ${o.messages}`,
       "",
       `<blockquote>${escapeHtml(excerpt)}</blockquote>`,
@@ -347,4 +347,4 @@ export function linkReviewCard(o: { id: number; chatTitle: string; person: Perso
 
 /** Строка под карточкой после решения (видят все админы, получившие карточку). */
 export const linkReviewDone = (d: LinkDecision, admin: Person, extra = 0) =>
-  `<b>Решено:</b> ${LINK_DECISION[d]}${extra && d !== "ok" ? ` (сообщений со ссылками: ${extra + 1})` : ""} — ${nameOf(admin)}`;
+  `<b>Решено:</b> ${LINK_DECISION[d]}${extra && d !== "ok" ? ` (сообщений: ${extra + 1})` : ""} — ${nameOf(admin)}`;
