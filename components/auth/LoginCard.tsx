@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import * as I from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import { SITE_URL } from "@/lib/site";
 import { supabaseBrowser, supabaseEmailLink } from "@/lib/supabaseClient";
+import { LoginMark, LoginSchoolNote } from "@/components/school/SchoolMark";
 
 // Вход и регистрация: Telegram, Google, почта. Всё рассчитано на телефон:
 // - Telegram — с перенаправлением (всплывающее окно на мобильных теряет связь со страницей);
@@ -166,9 +166,10 @@ export default function LoginCard({
   return (
     <div className="card w-full max-w-md space-y-5 p-5 sm:p-7">
       <div className="flex items-center gap-2.5">
-        <I.Logo />
+        <LoginMark />
         <H className="text-xl font-extrabold leading-tight">{title ?? (register ? "Создай аккаунт" : "Вход в UniHelper")}</H>
       </div>
+      <LoginSchoolNote />
       <p className="text-sm text-body">
         {lead ??
           (register

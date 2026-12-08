@@ -11,7 +11,7 @@ import DemoTour from "./DemoTour";
 import LangSwitch from "./LangSwitch";
 import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
-import Wordmark from "@/components/brand/Wordmark";
+import { HeaderBrand, PoweredBy, ShellBrand } from "@/components/school/SchoolMark";
 import { useNotifications } from "@/lib/useNotifications";
 
 type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
@@ -137,6 +137,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Brand />
         {nav}
         <PlanCard on={current?.href === PRICING.href} />
+        <PoweredBy />
       </aside>
 
       {open && (
@@ -160,6 +161,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <ThemeToggle />
             </div>
             <PlanCard on={current?.href === PRICING.href} onClick={close} />
+            <PoweredBy />
           </aside>
         </div>
       )}
@@ -168,7 +170,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}
-            <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg max-[420px]:hidden" /></Link>
+            <HeaderBrand />
             <button
               className="member-only relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
               aria-label={unread ? `Открыть меню: новых уведомлений ${unread}` : "Открыть меню"}
@@ -246,15 +248,8 @@ function TabBar({ path, onMenu }: { path: string; onMenu: () => void }) {
 }
 
 function Brand() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5 px-2 pb-4">
-      <I.Logo />
-      <div>
-        <div className="text-[17px]"><Wordmark /></div>
-        <div className="text-xs text-muted">Кабинет поступающего</div>
-      </div>
-    </Link>
-  );
+  // В режиме школы (из my.school) — логотип и название школы.
+  return <ShellBrand />;
 }
 
 function NavLink(props: NavItem & { on: boolean; onClick: () => void }) {

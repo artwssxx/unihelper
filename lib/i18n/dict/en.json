@@ -593,6 +593,7 @@
  "Аккаунт сохраняет профиль, моки и план на всех устройствах. Данные из этого браузера перенесутся в аккаунт.": "Your account saves your profile, mocks, and roadmap across all devices. Data from this browser will be transferred to your account.",
  "Аккаунт целиком удаляется в профиле кнопкой «Удалить аккаунт»: вместе с прогрессом, портфолио, монетами, связью с родителями и сообщениями в комьюнити.": "Your account is completely deleted in your profile via the \"Delete account\" button: along with your progress, portfolio, coins, parent links, and community messages.",
  "Аккаунт целиком удаляется в профиле кнопкой «Удалить аккаунт»: вместе с прогрессом, портфолио, монетами, связью с родителями, сообщениями в комьюнити, заявками на ивенты и уведомлениями.": "The entire account is deleted in the profile with the «Delete account» button: along with progress, portfolio, coins, connection with parents, community messages, event applications, and notifications.",
+ "Аккаунт UniHelper отдельный от школьного: школа не видит ваши эссе и заявки.": "Your UniHelper account is separate from your school account: the school does not see your essays or applications.",
  "Аккаунт: способ входа (Telegram, Google или почта) и имя, которое передал этот сервис.": "Account: sign-in method (Telegram, Google, or email) and the name provided by that service.",
  "Аккредитация": "Accreditation",
  "Аккредитация NQAAE: #": "NQAAE accreditation: #",
@@ -2736,6 +2737,7 @@
  "Нажмите «Почему такая оценка?» у любой программы.": "Click “Why this rating?” on any program.",
  "Нажмите «Проверить эссе» — ответ придёт за 10–30 секунд.": "Click “Check essay” — the answer arrives in 10–30 seconds.",
  "Назад": "Back",
+ "Назад в кабинет школы": "Back to the school portal",
  "Назад к списку": "Back to list",
  "Название": "Name",
  "Название в реестре": "Name in registry",
@@ -3132,6 +3134,7 @@
  "ноябрь # г.": "November #",
  "НОЯБРЬ # Г.": "NOVEMBER #",
  "ноября": "November",
+ "Нужен @username: латиница, цифры и «_», от # символов": "An @username is needed: Latin letters, digits and «_», at least # characters",
  "нужен #": "# required",
  "нужен # ≥ #": "needs # ≥ #",
  "нужен # ≥ # (сейчас #)": "needs # ≥ # (current #)",
@@ -3667,6 +3670,7 @@
  "платное участие": "paid participation",
  "Платные звонки со студентами, поступившими на грант": "Paid calls with students admitted on scholarship",
  "Платформа": "Platform",
+ "платформа поступления": "admissions platform",
  "плохо": "poor",
  "Площадь и периметр": "Area and perimeter",
  "Площадь круга": "Area of a circle",
@@ -4029,6 +4033,7 @@
  "ПОСТУПЛЕНИЕ": "ADMISSION",
  "Поступление без": "Admissions without",
  "Поступление без {мифов}": "Admissions without {myths}",
+ "Поступление в вузы": "University admissions",
  "Поступление в страну": "Admission to the country",
  "Поступление за рубеж —": "Applying abroad —",
  "Поступление за рубеж — {по плану, а не наугад}": "Studying abroad — {by plan, not by chance}",
@@ -6440,6 +6445,5 @@
  "YKI (уровень в отчёте)": "YKI (level in report)",
  "ZIP: битый центральный каталог": "ZIP: corrupt central directory",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: compression method # is not supported (#)",
- "ZIP: нет локального заголовка #": "ZIP: local header # not found",
- "Нужен @username: латиница, цифры и «_», от # символов": "An @username is needed: Latin letters, digits and «_», at least # characters"
+ "ZIP: нет локального заголовка #": "ZIP: local header # not found"
 }

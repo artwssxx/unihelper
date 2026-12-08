@@ -593,6 +593,7 @@
  "Аккаунт сохраняет профиль, моки и план на всех устройствах. Данные из этого браузера перенесутся в аккаунт.": "Akkaunt profilingni, sinov testlari va rejani barcha qurilmalarda saqlaydi. Ushbu brauzerdagi ma'lumotlar akkauntga ko‘chiriladi.",
  "Аккаунт целиком удаляется в профиле кнопкой «Удалить аккаунт»: вместе с прогрессом, портфолио, монетами, связью с родителями и сообщениями в комьюнити.": "Akkount profildagi «Akkountni o‘chirish» tugmasi orqali to‘liq o‘chiriladi: rivojlanish, portfolio, tangalar, ota-ona bilan aloqa va hamjamiyatdagi xabarlar bilan birga.",
  "Аккаунт целиком удаляется в профиле кнопкой «Удалить аккаунт»: вместе с прогрессом, портфолио, монетами, связью с родителями, сообщениями в комьюнити, заявками на ивенты и уведомлениями.": "Akkaunt profil tugmasi orqali to‘liq o‘chiriladi: taraqqiyot, portfolio, moneta, ota-onalar bilan aloqa, hamjamiyatdagi xabarlar, tadbirlarga arizalar va bildirishnomalar bilan birga.",
+ "Аккаунт UniHelper отдельный от школьного: школа не видит ваши эссе и заявки.": "UniHelper akkaunti maktab akkauntidan alohida: maktab sizning esselaringiz va arizalaringizni ko‘rmaydi.",
  "Аккаунт: способ входа (Telegram, Google или почта) и имя, которое передал этот сервис.": "Akkaunt: kirish usuli (Telegram, Google yoki elektron pochta) va ushbu servis uzatgan ism.",
  "Аккредитация": "Akkreditatsiya",
  "Аккредитация NQAAE: #": "NQAAE akkreditatsiyasi: #",
@@ -2736,6 +2737,7 @@
  "Нажмите «Почему такая оценка?» у любой программы.": "Istalgan dasturda «Nega bunday baho?» tugmasini bosing.",
  "Нажмите «Проверить эссе» — ответ придёт за 10–30 секунд.": "«Esseni tekshirish»ni bosing — javob 10–30 soniyada keladi.",
  "Назад": "Orqaga",
+ "Назад в кабинет школы": "Maktab kabinetiga qaytish",
  "Назад к списку": "Ro‘yxatga qaytish",
  "Название": "Nomi",
  "Название в реестре": "Reyestrdagi nomi",
@@ -3132,6 +3134,7 @@
  "ноябрь # г.": "noyabr, #",
  "НОЯБРЬ # Г.": "NOYABR, #",
  "ноября": "noyabr",
+ "Нужен @username: латиница, цифры и «_», от # символов": "@username kerak: lotin harflari, raqamlar va «_», kamida # ta belgi",
  "нужен #": "# kerak",
  "нужен # ≥ #": "# ≥ # kerak",
  "нужен # ≥ # (сейчас #)": "# ≥ # kerak (hozir #)",
@@ -3667,6 +3670,7 @@
  "платное участие": "pullik ishtirok",
  "Платные звонки со студентами, поступившими на грант": "Grantga kirgan talabalar bilan pullik qo‘ng‘iroqlar",
  "Платформа": "Platforma",
+ "платформа поступления": "qabul platformasi",
  "плохо": "yomon",
  "Площадь и периметр": "Yuza va perimetr",
  "Площадь круга": "Doiraning yuzi",
@@ -4029,6 +4033,7 @@
  "ПОСТУПЛЕНИЕ": "KIRISH",
  "Поступление без": "Miflarsiz",
  "Поступление без {мифов}": "Afsonalarsiz {qabul}",
+ "Поступление в вузы": "Oliygohlarga qabul",
  "Поступление в страну": "Mamlakatga qabul",
  "Поступление за рубеж —": "Chet elga kirish —",
  "Поступление за рубеж — {по плану, а не наугад}": "Chet elda o‘qishga kirish — {tavakkal emas, reja asosida}",
@@ -6440,6 +6445,5 @@
  "YKI (уровень в отчёте)": "YKI (hisobotdagi daraja)",
  "ZIP: битый центральный каталог": "ZIP: shikastlangan markaziy katalog",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: # siqish usuli qo‘llab-quvvatlanmaydi (#)",
- "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q",
- "Нужен @username: латиница, цифры и «_», от # символов": "@username kerak: lotin harflari, raqamlar va «_», kamida # ta belgi"
+ "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q"
 }
