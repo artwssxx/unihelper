@@ -49,6 +49,8 @@ const formFieldSchema = z.object({
   label: z.string().min(1).max(300),
   required: z.boolean().optional(),
   options: z.array(z.string().min(1).max(200)).max(40).optional(),
+  rows: z.array(z.string().min(1).max(200)).max(20).optional(),
+  oneColumn: z.boolean().optional(),
   display: z.enum(["list", "buttons"]).optional(),
   help: z.string().max(1000).optional(),
   placeholder: z.string().max(120).optional(),
@@ -77,7 +79,8 @@ export const applicationCfgSchema = z
     const ids = a.fields.map((f) => f.id);
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "id полей формы должны быть разными" });
     if (a.fields.filter((f) => f.type === "file").length > 3) ctx.addIssue({ code: "custom", message: "не больше 3 полей «Файл»" });
-    for (const f of a.fields) if ((f.type === "select" || f.type === "multiselect") && !(f.options ?? []).length) ctx.addIssue({ code: "custom", message: `у поля «${f.label}» нет вариантов` });
+    for (const f of a.fields) if ((f.type === "select" || f.type === "multiselect" || f.type === "grid") && !(f.options ?? []).length) ctx.addIssue({ code: "custom", message: `у поля «${f.label}» нет вариантов` });
+    for (const f of a.fields) if (f.type === "grid" && !(f.rows ?? []).length) ctx.addIssue({ code: "custom", message: `у сетки «${f.label}» нет строк` });
     // Условие показа — только по вопросу выше (выбор или галочка) и только его вариантами.
     a.fields.forEach((f, i) => {
       if (!f.showIf?.field) return;

@@ -38,7 +38,7 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
     for (const f of cfg.fields) {
       if (f.type === "info" || f.type === "file") continue;
       const was = prev?.answers[f.id];
-      init[f.id] = was ?? (f.type === "multiselect" ? [] : f.type === "checkbox" ? false : prefillValue(f.prefill, store));
+      init[f.id] = was ?? (f.type === "multiselect" ? [] : f.type === "grid" ? (f.rows ?? []).map(() => "") : f.type === "checkbox" ? false : prefillValue(f.prefill, store));
     }
     return init;
   });
@@ -228,6 +228,37 @@ function FieldInput({ f, value, set, err, file, uploading, onFile }: {
         {help}{err}
       </div>
     );
+  // Сетка: строки (например приоритеты 1–6), в каждой — один вариант. На телефоне — блоками, не широкой таблицей.
+  if (f.type === "grid") {
+    const rows = f.rows ?? [];
+    const cur = Array.isArray(value) ? value : [];
+    const pick = (i: number, o: string) => set(rows.map((_, k) => (k === i ? (cur[k] === o ? "" : o) : cur[k] ?? "")));
+    return (
+      <fieldset>
+        <legend className="text-sm font-semibold" translate="no">{label}</legend>
+        {f.oneColumn && <p className="mt-1 text-xs text-muted">Каждый вариант можно выбрать только в одной строке.</p>}
+        <div className="mt-2 space-y-2">
+          {rows.map((r, i) => (
+            <div key={i} role="radiogroup" aria-label={r} className="rounded-xl border border-line p-2.5">
+              <div className="text-xs font-bold text-muted" translate="no">{r}</div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {(f.options ?? []).map((o) => {
+                  const on = cur[i] === o;
+                  const taken = Boolean(f.oneColumn) && !on && cur.some((x, k) => k !== i && x === o);
+                  return (
+                    <button key={o} type="button" role="radio" aria-checked={on} disabled={taken} className="chip min-h-9 px-3 py-1.5 text-sm disabled:opacity-40" data-on={on} onClick={() => pick(i, o)}>
+                      <span translate="no">{o}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        {help}{err}
+      </fieldset>
+    );
+  }
   if (f.type === "multiselect") {
     const cur = Array.isArray(value) ? value : [];
     return (

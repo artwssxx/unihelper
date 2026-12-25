@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ApplicationCfg, applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, normTelegram, parseOwner, parseReviewCallback, reviewKeyboard, sniffType, validateApplication, visibleFieldIds } from "./eventForms";
+import { type ApplicationCfg, answerText, applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, normTelegram, parseOwner, parseReviewCallback, reviewKeyboard, sniffType, validateApplication, visibleFieldIds } from "./eventForms";
 import { applicationCfgSchema } from "./content/schemas";
 
 const cfg: ApplicationCfg = {
@@ -123,5 +123,39 @@ describe("ветвления, Telegram и документы организат�
     expect(applicationCfgSchema.safeParse(badValue).success).toBe(false);
     const http = { ...ok, consents: [{ ...team.consents[0], attachment: { url: "http://x.test/a.pdf", name: "Оферта" } }] };
     expect(applicationCfgSchema.safeParse(http).success).toBe(false);
+  });
+});
+
+describe("сетка (выбор в каждой строке, как в Google Формах)", () => {
+  const committees = ["UNCSW", "HRC", "Совет Безопасности", "GA", "Historical Crisis", "African Union"];
+  const grid = { id: "committees", type: "grid" as const, label: "Committee Preferences", required: true, rows: ["1", "2", "3"], options: committees };
+  const gcfg: ApplicationCfg = { ...emptyApplication(), consents: [], fields: [grid] };
+  it("обязательная — нужен вариант в каждой строке, только из столбцов", () => {
+    expect(validateApplication(gcfg, { committees: ["GA", "", "HRC"] }, {}, [])).toEqual({ committees: "Выбери вариант в каждой строке" });
+    expect(validateApplication(gcfg, { committees: ["GA", "HRC", "Совет Безопасности"] }, {}, [])).toEqual({});
+    // Без ограничения столбца один комитет можно выбрать в нескольких строках (как в исходной форме).
+    expect(validateApplication(gcfg, { committees: ["GA", "GA", "GA"] }, {}, [])).toEqual({});
+    expect(validateApplication(gcfg, { committees: ["GA", "Хакатон", "HRC"] }, {}, [])).toEqual({ committees: "Выбери варианты из списка" });
+    expect(validateApplication(gcfg, { committees: "GA" }, {}, [])).toEqual({ committees: "Неверное значение" });
+    expect(validateApplication(gcfg, {}, {}, [])).toEqual({ committees: "Выбери вариант в каждой строке" });
+    const optional = { ...gcfg, fields: [{ ...grid, required: false }] };
+    expect(validateApplication(optional, { committees: ["", "", ""] }, {}, [])).toEqual({});
+  });
+  it("«один ответ в столбце» — без повторов", () => {
+    const one = { ...gcfg, fields: [{ ...grid, oneColumn: true }] };
+    expect(validateApplication(one, { committees: ["GA", "GA", "HRC"] }, {}, [])).toEqual({ committees: "Каждый вариант — только в одной строке" });
+    expect(validateApplication(one, { committees: ["GA", "UNCSW", "HRC"] }, {}, [])).toEqual({});
+  });
+  it("ответ: по строкам; в карточке владельца — «строка — вариант»", () => {
+    expect(cleanAnswers(gcfg, { committees: ["GA", "HRC", "UNCSW", "лишнее"] })).toEqual({ committees: ["GA", "HRC", "UNCSW"] });
+    expect(cleanAnswers(gcfg, { committees: ["GA"] })).toEqual({ committees: ["GA", "", ""] });
+    expect(answerText(grid, ["GA", "", "HRC"])).toBe("1 — GA; 2 — —; 3 — HRC");
+    const card = applicationCard({ eventTitle: "EVR Mun", status: "submitted", cfg: gcfg, answers: { committees: ["GA", "HRC", "UNCSW"] }, consents: {}, files: [], createdAt: "2026-12-25T10:00:00Z", shortId: "A1B2" });
+    expect(card).toContain("<b>Committee Preferences:</b> 1 — GA; 2 — HRC; 3 — UNCSW");
+  });
+  it("схема: у сетки нужны строки и варианты", () => {
+    expect(applicationCfgSchema.safeParse(gcfg).success).toBe(true);
+    expect(applicationCfgSchema.safeParse({ ...gcfg, fields: [{ ...grid, rows: [] }] }).success).toBe(false);
+    expect(applicationCfgSchema.safeParse({ ...gcfg, fields: [{ ...grid, options: [] }] }).success).toBe(false);
   });
 });

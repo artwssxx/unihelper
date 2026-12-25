@@ -1,12 +1,12 @@
 // Заявки на ивенты UniHelper (registrationMode = "application"): форма из полей, согласия, оплата с чеком, статусы.
 // Чистые функции без зависимостей — общие для сайта, сервера и бота (с тестами в eventForms.test.ts).
 
-export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select", "multiselect", "checkbox", "file", "info"] as const;
+export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select", "multiselect", "grid", "checkbox", "file", "info"] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
 export const FIELD_TYPE_LABEL: Record<FieldType, string> = {
   text: "Строка", textarea: "Длинный ответ", number: "Число", email: "Почта", phone: "Телефон", telegram: "Telegram (@username)", url: "Ссылка", date: "Дата",
-  select: "Выбор одного (список)", multiselect: "Выбор нескольких (галочки)", checkbox: "Одна галочка (да/нет)", file: "Файл", info: "Пояснение (без ответа)",
+  select: "Выбор одного (список)", multiselect: "Выбор нескольких (галочки)", grid: "Сетка (выбор в каждой строке)", checkbox: "Одна галочка (да/нет)", file: "Файл", info: "Пояснение (без ответа)",
 };
 
 /** Подставить из профиля ученика (он может поправить). */
@@ -30,7 +30,15 @@ export interface FormField {
   type: FieldType;
   label: string;
   required?: boolean;
+  /** Варианты выбора; у сетки — столбцы. */
   options?: string[];
+  /**
+   * Сетка (как «Сетка множественного выбора» в Google Формах): строки — например приоритеты «1»…«6», в каждой строке
+   * выбирается один из вариантов (столбцов). Ответ — массив выбранных вариантов по строкам ("" — не выбрано).
+   */
+  rows?: string[];
+  /** Сетка: каждый вариант можно выбрать только в одной строке (как «не больше одного ответа в столбце»). */
+  oneColumn?: boolean;
   /** Выбор одного: большими кнопками (как «Есть команда / Участвую один») вместо списка. */
   display?: "list" | "buttons";
   help?: string;
@@ -158,6 +166,11 @@ export function validateApplication(cfg: ApplicationCfg, answers: Answers, conse
   for (const f of cfg.fields) {
     if (f.type === "info" || !vis.has(f.id)) continue;
     const v = answers[f.id];
+    if (f.type === "grid") {
+      const e = gridError(f, v);
+      if (e) err[f.id] = e;
+      continue;
+    }
     const empty = v == null || v === "" || v === false || (Array.isArray(v) && v.length === 0);
     if (f.type === "file") {
       if (f.required && !files.some((x) => x.field === f.id)) err[f.id] = "Прикрепи файл";
@@ -186,6 +199,19 @@ export function validateApplication(cfg: ApplicationCfg, answers: Answers, conse
   return err;
 }
 
+/** Ошибка ответа на сетку: вариант из столбцов, в каждой строке (если обязательна), без повторов (если «один в столбце»). */
+export function gridError(f: FormField, v: Answer | undefined): string | null {
+  const rows = f.rows ?? [];
+  const opts = f.options ?? [];
+  const vals = Array.isArray(v) ? v : [];
+  if (v != null && !Array.isArray(v)) return "Неверное значение";
+  if (vals.length > rows.length || vals.some((x) => x !== "" && !opts.includes(x))) return "Выбери варианты из списка";
+  const filled = rows.map((_, i) => vals[i] ?? "").filter(Boolean);
+  if (f.required && filled.length < rows.length) return "Выбери вариант в каждой строке";
+  if (f.oneColumn && new Set(filled).size !== filled.length) return "Каждый вариант — только в одной строке";
+  return null;
+}
+
 /** Только видимые поля формы (лишнее и ответы скрытых веток отбрасываем), строки обрезаны, @username — с «@». */
 export function cleanAnswers(cfg: ApplicationCfg, answers: Answers): Answers {
   const out: Answers = {};
@@ -195,6 +221,7 @@ export function cleanAnswers(cfg: ApplicationCfg, answers: Answers): Answers {
     if (v == null) continue;
     if (typeof v === "string") out[f.id] = f.type === "telegram" ? normTelegram(v) ?? v.trim().slice(0, 40) : v.trim().slice(0, f.type === "textarea" ? 4000 : 300);
     else if (typeof v === "boolean") out[f.id] = v;
+    else if (Array.isArray(v) && f.type === "grid") out[f.id] = (f.rows ?? []).map((_, i) => (typeof v[i] === "string" ? (v[i] as string).slice(0, 200) : ""));
     else if (Array.isArray(v)) out[f.id] = v.filter((x) => typeof x === "string").slice(0, 30).map((x) => x.slice(0, 200));
   }
   const vis = visibleFieldIds(cfg, out);
@@ -205,6 +232,10 @@ export function cleanAnswers(cfg: ApplicationCfg, answers: Answers): Answers {
 /** Ответ для показа: галочка — «да/нет», список — через запятую. */
 export function answerText(f: FormField, v: Answer | undefined): string {
   if (v == null || v === "") return "—";
+  if (f.type === "grid") {
+    const vals = Array.isArray(v) ? v : [];
+    return (f.rows ?? []).map((r, i) => `${r} — ${vals[i] || "—"}`).join("; ") || "—";
+  }
   if (typeof v === "boolean") return v ? "да" : "нет";
   if (Array.isArray(v)) return v.length ? v.join(", ") : "—";
   return v;

@@ -34,7 +34,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
     return a;
   };
   const addField = (type: FieldType) =>
-    set({ fields: [...cfg.fields, { id: slug(type, cfg.fields.map((f) => f.id)), type, label: "", required: type !== "info", ...(type === "select" || type === "multiselect" ? { options: ["Вариант 1", "Вариант 2"] } : {}) }] });
+    set({ fields: [...cfg.fields, { id: slug(type, cfg.fields.map((f) => f.id)), type, label: "", required: type !== "info", ...(type === "select" || type === "multiselect" || type === "grid" ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(type === "grid" ? { rows: ["1", "2", "3"] } : {}) }] });
   const setConsent = (i: number, p: Partial<Consent>) => set({ consents: cfg.consents.map((c, j) => (j === i ? { ...c, ...p } : c)) });
   // Копия поля (с тем же условием) — например, 4 поля «@username участника» для команды.
   const duplicate = (i: number) => {
@@ -69,7 +69,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
         {cfg.fields.map((f, i) => (
           <div key={i} className="space-y-2 rounded-xl border border-line p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <select className="input w-auto py-2 text-sm" value={f.type} onChange={(e) => setField(i, { type: e.target.value as FieldType, ...(["select", "multiselect"].includes(e.target.value) && !f.options?.length ? { options: ["Вариант 1", "Вариант 2"] } : {}) })} aria-label="Тип поля">
+              <select className="input w-auto py-2 text-sm" value={f.type} onChange={(e) => setField(i, { type: e.target.value as FieldType, ...(["select", "multiselect", "grid"].includes(e.target.value) && !f.options?.length ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(e.target.value === "grid" && !f.rows?.length ? { rows: ["1", "2", "3"] } : {}) })} aria-label="Тип поля">
                 {FIELD_TYPES.map((t) => <option key={t} value={t}>{FIELD_TYPE_LABEL[t]}</option>)}
               </select>
               {f.type !== "info" && (
@@ -85,9 +85,21 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
               </div>
             </div>
             <input className="input font-normal" value={f.label} placeholder={f.type === "info" ? "Заголовок пояснения" : f.type === "checkbox" ? "Текст галочки, например «Есть ноутбук»" : "Вопрос, например «Почему хочешь участвовать?»"} onChange={(e) => setField(i, { label: e.target.value })} />
-            {(f.type === "select" || f.type === "multiselect") && (
+            {f.type === "grid" && (
+              <>
+                <label className="block text-xs font-semibold text-muted">
+                  Строки сетки — по строке (например приоритеты 1, 2, 3 или вопросы)
+                  <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.rows ?? []).join("\n")} onChange={(e) => setField(i, { rows: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
+                </label>
+                <label className="flex items-center gap-2 text-sm font-semibold">
+                  <input type="checkbox" className="h-4 w-4" checked={Boolean(f.oneColumn)} onChange={(e) => setField(i, { oneColumn: e.target.checked || undefined })} />
+                  Каждый вариант — только в одной строке (не больше одного ответа в столбце)
+                </label>
+              </>
+            )}
+            {(f.type === "select" || f.type === "multiselect" || f.type === "grid") && (
               <label className="block text-xs font-semibold text-muted">
-                Варианты — по строке
+                {f.type === "grid" ? "Варианты (столбцы) — по строке" : "Варианты — по строке"}
                 <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.options ?? []).join("\n")} onChange={(e) => setField(i, { options: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
               </label>
             )}
