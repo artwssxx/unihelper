@@ -1,34 +1,32 @@
 "use client";
 
-import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteFooter } from "@/components/site/SiteChrome";
 import PageHeader from "@/components/ui/PageHeader";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
-import { FEATURE_ROWS } from "@/lib/plans";
+import { FEATURE_ROWS, PRO_PRICE_LABEL, TRIAL_DAYS } from "@/lib/plans";
+
+const until = (ms: number) => new Date(ms).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent", day: "numeric", month: "long" });
 
 export default function PricingPage() {
-  const { plan, isPro, planExpiresAt, testProAllowed, setPlan } = usePlan();
-  const { user, earlyAccessUntil, refreshPlan } = useAuth();
+  const { plan, isPro, planExpiresAt } = usePlan();
+  const { user, earlyAccessUntil, planSource, refreshPlan } = useAuth();
   useEffect(() => { void refreshPlan(); }, [refreshPlan]);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
-  // Платный ранний доступ показываем, только если оплата настроена (есть карта) или он уже куплен.
+  // Купить можно, только если оплата настроена (есть карта для перевода).
   const [payable, setPayable] = useState(false);
   useEffect(() => {
     if (!user) return;
     apiFetch("/api/plan/payments", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => setPayable(Boolean(d?.card))).catch(() => {});
   }, [user]);
 
-  async function act(a: "activate-test" | "cancel") {
-    setBusy(true);
-    setMsg(null);
-    const ok = await setPlan(a);
-    if (ok && a === "activate-test") track("pro_test_activate");
-    setBusy(false);
-    setMsg(ok ? (a === "activate-test" ? "Бесплатный Pro включён на 30 дней." : "Тариф снова Free.") : "Не получилось, попробуй ещё раз.");
-  }
+  const paid = Boolean(earlyAccessUntil);
+  const trial = isPro && planSource === "trial";
+  const status = !user ? null
+    : paid ? `Pro оплачен до ${until(earlyAccessUntil!)}.`
+    : trial && planExpiresAt ? `Пробный Pro до ${until(planExpiresAt)}. Дальше — ${PRO_PRICE_LABEL} в месяц.`
+    : isPro && planExpiresAt ? `Pro до ${until(planExpiresAt)}.`
+    : null;
 
   return (
     <div className="space-y-6">
@@ -36,9 +34,9 @@ export default function PricingPage() {
         title={<>Free и <span className="serif-accent text-primary">Pro</span></>}
         lead={
           user ? (
-            <>Сейчас у тебя: <b>{plan === "pro" ? "Pro" : "Free"}</b>{isPro && planExpiresAt ? ` до ${new Date(planExpiresAt).toLocaleDateString("ru-RU")}` : ""}.</>
+            <>Сейчас у тебя: <b>{plan === "pro" ? (trial ? "Pro, пробный" : "Pro") : "Free"}</b>{isPro && planExpiresAt ? ` до ${until(planExpiresAt)}` : ""}.</>
           ) : (
-            "Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro снимает лимиты и открывает хард-режим и больше проверок ИИ."
+            `Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro — ${PRO_PRICE_LABEL} в месяц: снимает лимиты, открывает хард-режим и больше проверок ИИ. Первые ${TRIAL_DAYS} дня после регистрации Pro бесплатно.`
           )
         }
       />
@@ -52,37 +50,29 @@ export default function PricingPage() {
         </div>
         <div className="inv-card flex flex-col gap-3 rounded-[24px] p-6">
           <div className="flex items-center justify-between"><span className="font-extrabold">Pro</span><span className="rounded-full bg-orange-strong px-2.5 py-1 text-xs font-extrabold text-white">популярный</span></div>
-          <div className="text-[32px] font-extrabold">120 000 сум <span className="text-base font-semibold text-navy-text">/ мес</span></div>
-          <p className="text-sm text-navy-text">Сезон — 550 000 сум за 6 месяцев.</p>
-          {testProAllowed && (
-            <div className="mt-2 rounded-2xl bg-navy-2 p-4">
-              <p className="text-sm text-navy-text">
-                <b className="text-white">Попробовать бесплатно:</b> {user ? "в честь открытия — Pro на 30 дней, сохранится в аккаунте." : "в честь открытия — Pro на 30 дней после входа."}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {!user ? (
-                  <Link href="/quiz?next=/pricing" className="btn-primary">Войти и получить Pro</Link>
-                ) : earlyAccessUntil ? null : isPro ? (
-                  <button className="rounded-xl border border-navy-line px-4 py-2.5 text-sm font-bold" disabled={busy} onClick={() => act("cancel")}>Вернуться на Free</button>
-                ) : (
-                  <button className="btn-primary" disabled={busy} onClick={() => act("activate-test")}>{busy ? "Включаем…" : "Получить бесплатно"}</button>
-                )}
-              </div>
-            </div>
-          )}
-          {user && (payable || earlyAccessUntil) && (
+          <div className="text-[32px] font-extrabold">{PRO_PRICE_LABEL} <span className="text-base font-semibold text-navy-text">/ мес</span></div>
+          <p className="text-sm text-navy-text">{`Новым пользователям — первые ${TRIAL_DAYS} дня Pro бесплатно, сразу после регистрации.`}</p>
           <div className="mt-2 rounded-2xl bg-navy-2 p-4">
-            <p className="text-sm text-navy-text"><b className="text-white">Ранний доступ</b> — Pro на 2 месяца за 30 000 сум и новые функции раньше всех.</p>
-            {earlyAccessUntil ? (
-              <p className="mt-3 text-sm font-bold">Ранний доступ до {new Date(earlyAccessUntil).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })}</p>
+            {!user ? (
+              <>
+                <p className="text-sm text-navy-text"><b className="text-white">{`${TRIAL_DAYS} дня Pro бесплатно`}</b> — зарегистрируйся, и пробный Pro включится сам.</p>
+                <Link href="/quiz?next=/pricing" className="btn-primary mt-3 inline-flex">Зарегистрироваться</Link>
+              </>
             ) : (
-              <Link className="btn-primary mt-3 inline-flex" href="/pricing/buy">Купить за 30 000 сум</Link>
+              <>
+                {status && <p className="text-sm font-bold text-white">{status}</p>}
+                {payable ? (
+                  <Link className="btn-primary mt-3 inline-flex" href="/pricing/buy">{paid ? "Продлить на месяц" : `Купить Pro за ${PRO_PRICE_LABEL}`}</Link>
+                ) : (
+                  <p className="mt-2 text-sm text-navy-text">Оплата скоро откроется.</p>
+                )}
+                {paid && <p className="mt-2 text-xs text-navy-text">Оплатить можно заранее — месяц добавится к сроку.</p>}
+              </>
             )}
           </div>
-          )}
+          <p className="text-xs text-navy-text">Pro на день или неделю можно открыть и за UniCoins — <Link href="/coins" className="font-bold text-white underline">в магазине монет</Link>.</p>
         </div>
       </div>
-      {msg && <p className="rounded-2xl bg-green-soft px-5 py-3 text-sm font-semibold text-green">{msg}</p>}
 
       {/* На телефоне — список: подпись и две плашки; таблица — с sm. */}
       <section className="card p-0 sm:hidden">

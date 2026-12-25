@@ -2,6 +2,15 @@
 
 export type Plan = "free" | "pro";
 
+/** Pro — один вариант: 30 000 сум за месяц (перевод на карту с чеком). Сумма совпадает с pro_launch_payments.amount. */
+export const PRO_PRICE = 30_000;
+export const PRO_PRICE_LABEL = "30 000 сум";
+/** Новым пользователям — пробный Pro на столько дней, один раз (аккаунты, созданные с TRIAL_SINCE). */
+export const TRIAL_DAYS = 3;
+export const TRIAL_SINCE = Date.parse("2026-12-25T00:00:00+05:00");
+/** Положен ли пробный Pro аккаунту, созданному в это время. */
+export const trialEligible = (createdAt: string | null | undefined) => Boolean(createdAt) && Date.parse(createdAt!) >= TRIAL_SINCE;
+
 export interface PlanLimits {
   myPrograms: number;
   fitReasons: boolean;

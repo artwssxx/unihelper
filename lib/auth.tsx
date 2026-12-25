@@ -19,6 +19,8 @@ interface AuthCtx {
   plan: Plan;
   planExpiresAt: number | null;
   earlyAccessUntil: number | null;
+  /** Откуда текущий Pro: paid — оплачен, trial — пробный, coins — за монеты, admin — от команды. */
+  planSource: string | null;
   testProAllowed: boolean;
   signOut: () => Promise<void>;
   refreshPlan: () => Promise<void>;
@@ -56,6 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [plan, setPlanState] = useState<Plan>("free");
   const [planExpiresAt, setExp] = useState<number | null>(null);
   const [earlyAccessUntil, setEarlyAccessUntil] = useState<number | null>(null);
+  const [planSource, setPlanSource] = useState<string | null>(null);
   const [testProAllowed, setTestAllowed] = useState(true);
   const synced = useRef<string | null>(null);
   const [syncedUser, setSyncedUser] = useState<string | null>(null);
@@ -68,6 +71,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setPlanState(j.plan);
       setExp(j.expiresAt);
       setEarlyAccessUntil(j.earlyAccessUntil ?? null);
+      setPlanSource(j.source ?? null);
       setTestAllowed(j.testAllowed);
     }
   }, []);
@@ -188,7 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     : null;
 
   return (
-    <Ctx.Provider value={{ ready, enabled: authEnabled, session, stateReady: !session || syncedUser === session.user.id, user, plan, planExpiresAt, earlyAccessUntil, testProAllowed, signOut, refreshPlan, setPlan }}>
+    <Ctx.Provider value={{ ready, enabled: authEnabled, session, stateReady: !session || syncedUser === session.user.id, user, plan, planExpiresAt, earlyAccessUntil, planSource, testProAllowed, signOut, refreshPlan, setPlan }}>
       {children}
     </Ctx.Provider>
   );

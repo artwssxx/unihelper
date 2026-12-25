@@ -545,9 +545,8 @@ function More({ t }: { t: T }) {
   );
 }
 
-// Куда ведут кнопки тарифов: Free — анкета, Pro — вход и бесплатный Pro на /pricing, Сезон — сравнение тарифов,
-// школы — форма для партнёров.
-const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/pricing", "/demo#partners"];
+// Куда ведут кнопки тарифов: Free — анкета, Pro — регистрация (3 дня Pro бесплатно) и тарифы, Школам — заявка партнёра.
+const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/demo#partners"];
 
 function Pricing({ t }: { t: T }) {
   return (

@@ -6,6 +6,8 @@ export interface AuthUser {
   email: string | null;
   name: string | null;
   telegramId: number | null;
+  /** Когда аккаунт создан (ISO) — для пробного Pro новым пользователям. */
+  createdAt: string | null;
 }
 
 /** Пользователь по заголовку Authorization: Bearer <access_token> (сессия Supabase Auth). */
@@ -22,5 +24,6 @@ export async function getUser(req: Request): Promise<AuthUser | null> {
     email,
     name: (m.full_name as string) || (m.name as string) || null,
     telegramId: (m.telegram_id as number) ?? null,
+    createdAt: data.user.created_at ?? null,
   };
 }

@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { LIMITS, type Plan } from "@/lib/plans";
+import { LIMITS, TRIAL_DAYS, trialEligible, type Plan } from "@/lib/plans";
 import { supabaseAdmin } from "./supabase";
 
 // Тариф хранится в подписанной cookie «uh_plan» (её ставит сервер: тестовая активация Pro
@@ -44,12 +44,25 @@ export function limitsFor(req: Request) {
   return LIMITS[planFromRequest(req)];
 }
 
-/** Тестовая активация Pro разрешена, пока нет оплаты (выключить: TEST_PRO=off). */
+/** Бесплатная «тестовая» активация Pro на 30 дней убрана: Pro платный (30 000 сум/мес), новым — пробный на 3 дня. */
 export function testProAllowed(): boolean {
-  return process.env.TEST_PRO !== "off";
+  return false;
 }
 
-export async function savePlanForUser(userId: string, plan: Plan, expiresAt: number | null, source: "test" | "paid" | "coins" | "admin" | null) {
+/**
+ * Пробный Pro новому пользователю: один раз, на TRIAL_DAYS дней, только аккаунтам, созданным с TRIAL_SINCE.
+ * Возвращает конец пробного (мс), если выдан сейчас; иначе null. Атомарно в базе (grant_pro_trial).
+ */
+export async function ensureTrial(user: { id: string; createdAt: string | null }): Promise<number | null> {
+  if (!trialEligible(user.createdAt)) return null;
+  const db = supabaseAdmin();
+  if (!db) return null;
+  const { data, error } = await db.rpc("grant_pro_trial", { p_user: user.id, p_days: TRIAL_DAYS });
+  if (error || !data) return null;
+  return Date.parse(data as string);
+}
+
+export async function savePlanForUser(userId: string, plan: Plan, expiresAt: number | null, source: "test" | "paid" | "coins" | "admin" | "trial" | null) {
   const db = supabaseAdmin();
   if (!db) return;
   await db.from("user_state").upsert({ user_id: userId, plan, plan_expires_at: expiresAt ? new Date(expiresAt).toISOString() : null, plan_source: source, updated_at: new Date().toISOString() });

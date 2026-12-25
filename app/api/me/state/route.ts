@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/server/auth";
-import { PLAN_COOKIE, signPlan } from "@/lib/server/plan";
+import { ensureTrial, PLAN_COOKIE, signPlan } from "@/lib/server/plan";
 import { supabaseAdmin } from "@/lib/server/supabase";
 
 // Состояние ученика в аккаунте: профиль, история моков, прогресс, тариф.
@@ -17,7 +17,11 @@ export async function GET(req: Request) {
   const user = await getUser(req);
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const db = supabaseAdmin()!;
-  const { data } = await db.from("user_state").select("data,plan,plan_expires_at,plan_source,display_name,telegram_username").eq("user_id", user.id).maybeSingle();
+  // Новый аккаунт — пробный Pro на 3 дня (один раз; сам решает базой, выдавать ли).
+  let { data } = await db.from("user_state").select("data,plan,plan_expires_at,plan_source,display_name,telegram_username,trial_started_at").eq("user_id", user.id).maybeSingle();
+  if (!data?.trial_started_at && (await ensureTrial(user))) {
+    ({ data } = await db.from("user_state").select("data,plan,plan_expires_at,plan_source,display_name,telegram_username,trial_started_at").eq("user_id", user.id).maybeSingle());
+  }
   const plan = data?.plan === "pro" && (!data.plan_expires_at || new Date(data.plan_expires_at) > new Date()) ? "pro" : "free";
   const res = NextResponse.json({
     user, data: data?.data ?? {}, plan, planExpiresAt: data?.plan_expires_at ?? null, planSource: data?.plan_source ?? null,

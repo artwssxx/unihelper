@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { BackLink } from "@/components/ui/PageHeader";
 import { apiFetch, useAuth } from "@/lib/auth";
+import { PRO_PRICE_LABEL } from "@/lib/plans";
 
 type Payment = { status: "pending" | "approved" | "rejected"; access_until: string | null };
 type Checkout = { card: string | null; payment: Payment | null };
@@ -12,7 +13,7 @@ const errors: Record<string, string> = {
   too_large: "Размер скриншота должен быть не больше 3 МБ.",
   invalid_image: "Прикрепи скриншот в формате PNG, JPEG или WebP.",
   duplicate: "Этот чек уже отправлен или у тебя есть чек на проверке.",
-  active: "Акционная подписка уже действует.",
+  active: "Pro уже оплачен.",
 };
 
 export default function BuyProPage() {
@@ -68,15 +69,15 @@ export default function BuyProPage() {
     <div className="mx-auto max-w-xl space-y-5">
       <BackLink href="/pricing" label="К тарифам" />
       <section className="card space-y-4">
-        <h1 className="text-3xl font-extrabold">Pro на 2 месяца</h1>
-        <p className="text-body">В честь открытия — 30 000 сум и ранний доступ к новым функциям.</p>
+        <h1 className="text-3xl font-extrabold">Pro на месяц</h1>
+        <p className="text-body">{`${PRO_PRICE_LABEL} — месяц всех функций Pro. Оплата переводом на карту, чек проверяем вручную; после подтверждения Pro включится сам.`}</p>
         {!userId ? <Link className="btn-primary inline-flex" href="/login?next=/pricing/buy">Войти для оплаты</Link> :
           payment?.status === "pending" ? <p role="status">Чек получен и ожидает подтверждения.</p> :
-          active ? <p role="status">Оплата подтверждена. Pro и ранний доступ действуют до {new Date(payment.access_until!).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })}.</p> :
           checkout?.card ? (
             <form className="space-y-4" onSubmit={submit}>
+              {active && <p role="status">Pro оплачен до {new Date(payment!.access_until!).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" })}. Можно продлить заранее — месяц добавится к сроку.</p>}
               {payment?.status === "rejected" && <p role="status">Чек отклонён. Если перевод уже сделан, приложи корректный скриншот.</p>}
-              <p>Переведи 30 000 сум на карту <strong className="block text-xl tabular-nums" translate="no">{checkout.card}</strong></p>
+              <p>Переведи {PRO_PRICE_LABEL} на карту <strong className="block text-xl tabular-nums" translate="no">{checkout.card}</strong></p>
               <label className="block text-sm font-semibold">
                 Скриншот чека (PNG, JPEG или WebP, до 3 МБ)
                 <input className="mt-2 block w-full" type="file" name="receipt" accept="image/png,image/jpeg,image/webp" required disabled={busy} />

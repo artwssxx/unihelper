@@ -120,8 +120,7 @@ const ru: LandingDict = {
     eyebrow: "ТАРИФЫ", titlePre: "Дешевле одного часа у ", titleAccent: "консультанта", popular: "популярный",
     plans: [
       { name: "Free", amt: "0 сум", items: ["Сила профиля и подбор программ", "3 программы в моём списке", "1 SAT-мок и 1 IELTS Reading в месяц", "3 проверки эссе ИИ в месяц", "Speaking, дневник и флеш-карточки"], cta: "Оценить профиль" },
-      { name: "Pro", amt: "120 000 сум", per: "в месяц", items: ["Причины оценок и что усилить", "Моки без лимита и хард-режим", "IELTS Writing с оценкой ИИ", "30 проверок эссе в месяц", "Все курсы"], cta: "Получить Pro", promo: "В честь открытия — Pro бесплатно на 30 дней после входа" },
-      { name: "Сезон", amt: "550 000 сум", per: "за 6 месяцев", items: ["Всё из Pro на весь сезон", "Консультация ментора — скоро"], cta: "Сравнить тарифы" },
+      { name: "Pro", amt: "30 000 сум", per: "в месяц", items: ["Причины оценок и что усилить", "Моки без лимита и хард-режим", "IELTS Writing с оценкой ИИ", "30 проверок эссе в месяц", "Все курсы"], cta: "Получить Pro", promo: "Первые 3 дня — бесплатно, сразу после регистрации" },
       { name: "Школам", amt: "от 30 000 сум", per: "за ученика в месяц", items: ["Кабинет консультанта", "Классные пробники в хард-режиме", "Отчёты по поступлениям"], cta: "Связаться" },
     ],
   },
@@ -209,8 +208,7 @@ const uz: LandingDict = {
     eyebrow: "TARIFLAR", titlePre: "Konsultantning bir soatidan ", titleAccent: "arzonroq", popular: "ommabop",
     plans: [
       { name: "Free", amt: "0 so‘m", items: ["Profil kuchi va dasturlar tanlovi", "Ro‘yxatda 3 ta dastur", "Oyiga 1 ta SAT sinovi va 1 ta IELTS Reading", "Oyiga 3 ta esse SI tekshiruvi", "Speaking, kundalik va fleshkartalar"], cta: "Profilni baholash" },
-      { name: "Pro", amt: "120 000 so‘m", per: "oyiga", items: ["Baholar sabablari va nimani kuchaytirish", "Cheksiz sinovlar va qattiq rejim", "SI bahosi bilan IELTS Writing", "Oyiga 30 ta esse tekshiruvi", "Barcha kurslar"], cta: "Pro ni olish", promo: "Ochilish munosabati bilan — kirgandan keyin 30 kun Pro bepul" },
-      { name: "Mavsum", amt: "550 000 so‘m", per: "6 oyga", items: ["Butun mavsum uchun Pro", "Mentor konsultatsiyasi — tez orada"], cta: "Tariflarni solishtirish" },
+      { name: "Pro", amt: "30 000 so‘m", per: "oyiga", items: ["Baholar sabablari va nimani kuchaytirish", "Cheksiz sinovlar va qattiq rejim", "SI bahosi bilan IELTS Writing", "Oyiga 30 ta esse tekshiruvi", "Barcha kurslar"], cta: "Pro ni olish", promo: "Birinchi 3 kun — ro‘yxatdan o‘tgandan so‘ng bepul" },
       { name: "Maktablarga", amt: "30 000 so‘mdan", per: "o‘quvchi uchun oyiga", items: ["Konsultant kabineti", "Qattiq rejimda sinfiy sinovlar", "Qabul bo‘yicha hisobotlar"], cta: "Bog‘lanish" },
     ],
   },
@@ -298,8 +296,7 @@ const en: LandingDict = {
     eyebrow: "PRICING", titlePre: "Cheaper than one hour with a ", titleAccent: "consultant", popular: "popular",
     plans: [
       { name: "Free", amt: "0 UZS", items: ["Profile Strength and program matching", "3 programs in your list", "1 SAT mock and 1 IELTS Reading per month", "3 AI essay checks per month", "Speaking, diary and flashcards"], cta: "Assess my profile" },
-      { name: "Pro", amt: "120,000 UZS", per: "per month", items: ["Reasons behind every label and what to improve", "Unlimited mocks and hard mode", "IELTS Writing with AI scoring", "30 essay checks per month", "All courses"], cta: "Get Pro", promo: "Launch offer: Pro free for 30 days after you sign in" },
-      { name: "Season", amt: "550,000 UZS", per: "for 6 months", items: ["Everything in Pro for the season", "Mentor consultation — coming soon"], cta: "Compare plans" },
+      { name: "Pro", amt: "30,000 UZS", per: "per month", items: ["Reasons behind every label and what to improve", "Unlimited mocks and hard mode", "IELTS Writing with AI scoring", "30 essay checks per month", "All courses"], cta: "Get Pro", promo: "First 3 days free right after you sign up" },
       { name: "Schools", amt: "from 30,000 UZS", per: "per student per month", items: ["Counselor dashboard", "Class mocks in hard mode", "Admission reports"], cta: "Contact us" },
     ],
   },
