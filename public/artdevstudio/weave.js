@@ -110,6 +110,7 @@
       wink(first.map.get(x + ',' + y)); if (x * 2 !== first.n - 1) wink(first.map.get(first.n - 1 - x + ',' + y));
     }, 1400);
   }
+  self.weaveRipple = () => first && ripple(first, (first.n - 1) / 2, first.rows / 3);
   // отдельные значки в тексте страницы
   document.querySelectorAll('.gl').forEach(e => { const [k, g, f] = e.dataset.g.split(' '); e.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 0h40v40H0z" fill="${g}"/>${G[k](f, g)}</svg>`; });
 }

@@ -200,7 +200,13 @@
     if (s.rug && !(calm && s.waved)) flutter(s.rug, s.t), s.waved = true;
     const b = s.el.getBoundingClientRect(), off = clamp((b.top + b.height / 2) / innerHeight - .5, -1, 1);
     const sway = calm ? 0 : Math.sin(s.t * .5) * .1 * clamp(s.idle, 0, 1) + off * -.45;
-    s.pivot.rotation.y = s.yaw + sway;
+    // во время экскурсии модели поворачиваются сами: ковёр покачивается, остальные делают полный круг
+    s.auto = (s.auto || 0) + ((self.touring && !s.drag ? 1 : 0) - (s.auto || 0)) * Math.min(1, dt * 1.6);
+    if (self.touring && !s.next) s.home = false;
+    const rug = s.el.dataset.model === 'carpet';
+    if (self.touring && !rug) { s.yaw += .62 * dt * s.auto; s.toured = true; }
+    else if (s.toured) { s.toured = false; s.yaw = Math.atan2(Math.sin(s.yaw), Math.cos(s.yaw)); s.home = true; }
+    s.pivot.rotation.y = s.yaw + sway + (rug ? Math.sin(s.t * .8) * .5 * s.auto : 0);
     const el = clamp(s.el0 + s.pitch, .04, 1.35), c = Math.cos(el) * s.r;
     s.cam.position.set(s.target.x + Math.sin(s.az) * c, s.target.y + Math.sin(el) * s.r, s.target.z + Math.cos(s.az) * c);
     s.cam.lookAt(s.target);
