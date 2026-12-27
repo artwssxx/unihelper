@@ -1,0 +1,10 @@
+[data-weave] svg{display:block;overflow:visible}
+.spin,.flip,.pop,.slide,.back{transform-box:fill-box}
+.spin,.flip,.pop{transform-origin:center}
+.spin,.flip,.pop,.slide,.back{transition:transform .5s cubic-bezier(.3,1.45,.5,1) var(--dl,0ms)}
+.on .spin{transform:rotate(90deg)}.on .spin.half{transform:rotate(45deg)}
+.on .flip{transform:scaleY(-1)}.on .flip.side{transform:scaleX(-1)}
+.on .pop{transform:scale(1.35)}
+.on .slide{transform:translateX(15px)}.on .slide.home{transform:translateX(-15px)}.on .slide.less{transform:translateX(9px)}.on .back{transform:translateX(-14px)}
+.lit{transition:opacity .3s var(--dl,0ms)}.on .lit{opacity:.45}
+.tick{stroke-dasharray:22;transition:stroke-dashoffset .35s var(--dl,0ms)}.on .tick{stroke-dashoffset:22}

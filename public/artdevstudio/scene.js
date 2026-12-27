@@ -38,7 +38,7 @@
   };
 
   const setup = el => {
-    const s = { el, cv: el.querySelector('canvas'), yaw: 0, vy: 0, pitch: 0, t: 0, seen: false, near: false, ready: false, idle: 0, drag: null, spin: 0, w: 0, h: 0 };
+    const s = { el, cv: el.querySelector('canvas'), yaw: 0, vy: 0, pitch: 0, t: 0, seen: false, near: false, ready: false, idle: 0, drag: null, w: 0, h: 0 };
     s.cx = s.cv.getContext('2d');
     stages.push(s); el.stage = s;
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -105,7 +105,8 @@
       o.frustumCulled = false;
       const m = o.material;
       m.envMapIntensity = .5;
-      if (m.name === 'screen' || m.name === 'phone') { o.castShadow = o.receiveShadow = false; (s.glass = s.glass || {})[m.name] = o; o.material = new THREE.MeshBasicMaterial({ color: 0x2a2a33 }); }
+      if (m.name === 'rug') { s.rug = { g: o.geometry, y: Float32Array.from({ length: o.geometry.attributes.position.count }, (_, i) => o.geometry.attributes.position.getY(i)) }; texture('img/rug.webp').then(t => { m.map = t; m.needsUpdate = true; wake(); }); }
+      if (m.name === 'screen' || m.name === 'phone') { o.castShadow = o.receiveShadow = false; (s.glass = s.glass || {})[m.name] = o; o.material = glass(); }
     });
     const d = from.sub(T);
     s.r = d.length(); s.az = Math.atan2(d.x, d.z); s.el0 = Math.asin(d.y / s.r);
@@ -120,9 +121,11 @@
     const fill = new THREE.DirectionalLight(0xffffff, .14);
     fill.position.set(6, 4, 2);
     sc.add(key, key.target, fill);
+    if (s.el.dataset.floor !== 'none') {
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .17 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = +s.el.dataset.floor || 0; floor.receiveShadow = true;
     sc.add(floor);
+    }
     if (g.animations.length) {
       s.mixer = new THREE.AnimationMixer(g.scene);
       g.animations.forEach(a => { a.duration = x.end + .1; s.mixer.clipAction(a).play(); });
@@ -136,32 +139,28 @@
     t.flipY = false; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; t.needsUpdate = true;
     return t;
   })();
-  const screens = async (s, i) => {
-    const [a, b] = s.el.dataset.screens.split(' ')[i].split(',');
-    const [ta, tb] = await Promise.all([texture('img/' + a + '.jpg'), texture('img/' + b + '.jpg')]);
-    for (const [k, t] of [['screen', ta], ['phone', tb]]) { const m = s.glass[k].material; m.map = t; m.color.set(0xffffff); m.needsUpdate = true; }
-  };
-  // смена проекта на ноутбуке: полный оборот, картинка меняется, пока экран отвёрнут
+  // экран ноутбука и телефона: новый сайт въезжает сбоку, как при листании
+  const glass = () => new THREE.ShaderMaterial({
+    uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } },
+    vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'uniform sampler2D a, b; uniform float k; varying vec2 u; void main(){ float x = u.x + k; gl_FragColor = vec4(x < 1. ? texture2D(a, vec2(x, u.y)).rgb : texture2D(b, vec2(x - 1., u.y)).rgb, 1.); }'
+  });
+  const pair = (s, i) => Promise.all(s.el.dataset.screens.split(' ')[i].split(',').map(x => texture('img/' + x + '.jpg')));
+  const put = (s, name, t) => ['screen', 'phone'].forEach((k, i) => s.glass[k].material.uniforms[name].value = t[i]);
+  const slide = (s, k) => ['screen', 'phone'].forEach(n => s.glass[n].material.uniforms.k.value = k);
+  const screens = async (s, i) => { const t = await pair(s, i); put(s, 'a', t); put(s, 'b', t); };
   self.showScreen = async (el, i) => {
     const s = el.stage;
     el.dataset.at = i;
     if (!s || !s.ready) return;
-    const n = s.n = (s.n || 0) + 1;
-    const src = el.dataset.screens.split(' ')[i].split(',');
-    await Promise.all(src.map(x => texture('img/' + x + '.jpg')));
+    const n = s.n = (s.n || 0) + 1, t = await pair(s, i);
     if (n !== s.n) return;
-    if (calm) { await screens(s, i); wake(); return; }
-    settle(s);
-    s.from = Math.atan2(Math.sin(s.yaw), Math.cos(s.yaw)); s.lean = s.pitch; s.vy = 0;
-    s.spin = .0001; s.swap = i; wake();
+    if (s.next) put(s, 'a', s.next);
+    s.yaw = Math.atan2(Math.sin(s.yaw), Math.cos(s.yaw)); s.vy = 0; s.home = true;  // если модель отвернули, она плавно вернётся экраном к зрителю
+    if (calm) { put(s, 'a', t); s.yaw = s.pitch = 0; return wake(); }
+    put(s, 'b', s.next = t); s.k = 0; wake();
   };
-
-  // оборот прервали рукой: сразу ставим новую картинку и продолжаем с этого места
-  const settle = s => {
-    if (!s.spin) return;
-    s.yaw = s.pivot.rotation.y; s.spin = 0;
-    if (s.swap != null) { screens(s, s.swap); s.swap = null; }
-  };
+  const settle = s => { s.home = false; };
 
   const fit = s => {
     const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(s.cv.clientWidth * r), h = Math.round(s.cv.clientHeight * r);
@@ -173,8 +172,16 @@
   };
   const aspect = s => {
     // холст шире сцены на AIR, чтобы модель не обрезалась при повороте
-    const a = s.w / s.h, k = Math.tan(s.x.fov * Math.PI / 360) * AIR / (+s.el.dataset.zoom || 1);
+    const a = s.w / s.h, k = Math.tan(s.x.fov * Math.PI / 360) * AIR / (+(innerWidth <= 860 && s.el.dataset.zoomS || s.el.dataset.zoom) || 1);
     s.cam.aspect = a; s.cam.fov = Math.atan(a >= 1 ? k : k / a) * 360 / Math.PI; s.cam.updateProjectionMatrix();
+  };
+
+  // ткань ковра: середина под ноутбуком спокойна, края ходят волной (та же формула, что в Blender)
+  const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const flutter = (r, t) => {
+    const p = r.g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = -p.getZ(i), ax = Math.abs(x); p.setY(i, r.y[i] + .36 * ease(1.75, 3.6, ax) * Math.sin(1.5 * ax - 2.1 * t) + .08 * ease(1.2, 2.16, Math.abs(y)) * Math.sin(2.1 * y + 1.3 * t + x)); }
+    p.needsUpdate = true; r.g.computeVertexNormals();
   };
 
   const size = { w: 0, h: 0 };
@@ -184,18 +191,16 @@
     if (s.seen && !calm) s.t += dt;
     if (s.mixer) { const { intro, end } = s.x; s.mixer.setTime(s.t < intro ? s.t : intro + (s.t - intro) % (end - intro)); }
     if (!s.drag) { s.yaw += s.vy * dt; s.vy *= Math.pow(.05, dt); if (Math.abs(s.vy) < .01) s.vy = 0; s.idle += dt; }
-    let turn = 0;
-    if (s.spin) {
-      s.spin = Math.min(1, s.spin + dt / 1.15);
-      const e = s.spin < .5 ? 4 * s.spin ** 3 : 1 - ((2 - 2 * s.spin) ** 3) / 2;
-      turn = e * Math.PI * 2;
-      s.yaw = s.from * (1 - e); s.pitch = s.lean * (1 - e);  // к концу оборота экран смотрит на зрителя
-      if (s.swap != null && e > .5) { screens(s, s.swap); s.swap = null; }
-      if (s.spin >= 1) { s.spin = 0; turn = 0; }
+    if (s.home) { const f = Math.pow(.02, dt); s.yaw *= f; s.pitch *= f; }
+    if (s.next) {
+      s.k = Math.min(1, s.k + dt / .8);
+      slide(s, s.k * s.k * (3 - 2 * s.k));
+      if (s.k === 1) { put(s, 'a', s.next); slide(s, 0); s.next = null; }
     }
+    if (s.rug && !(calm && s.waved)) flutter(s.rug, s.t), s.waved = true;
     const b = s.el.getBoundingClientRect(), off = clamp((b.top + b.height / 2) / innerHeight - .5, -1, 1);
     const sway = calm ? 0 : Math.sin(s.t * .5) * .1 * clamp(s.idle, 0, 1) + off * -.45;
-    s.pivot.rotation.y = s.yaw + sway + turn;
+    s.pivot.rotation.y = s.yaw + sway;
     const el = clamp(s.el0 + s.pitch, .04, 1.35), c = Math.cos(el) * s.r;
     s.cam.position.set(s.target.x + Math.sin(s.az) * c, s.target.y + Math.sin(el) * s.r, s.target.z + Math.cos(s.az) * c);
     s.cam.lookAt(s.target);
