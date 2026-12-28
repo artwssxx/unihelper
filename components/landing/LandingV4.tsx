@@ -315,7 +315,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
         <HeroDecor />
         <div className={cx(n.obj, n.fox)} ref={fox}>
           <i className={n.halo} aria-hidden="true" />
-          <Image src={winter.decor ? "/landing/fox-winter.webp" : "/landing/fox.webp"} width={1218} height={1408} priority sizes="(max-width: 980px) 60vw, 36vw" alt={winter.decor ? t.hero.foxWinterAlt : t.hero.foxAlt} />
+          <Image src={winter.decor ? "/landing/fox-winter.webp" : "/landing/fox.webp"} quality={90} width={1218} height={1408} priority sizes="(max-width: 980px) 60vw, 36vw" alt={winter.decor ? t.hero.foxWinterAlt : t.hero.foxAlt} />
           <Spark x={56} y={4} size={54} />
           <Spark x={12} y={42} size={40} d={-2.3} />
           <Spark x={95} y={71} size={34} d={-4.1} />
@@ -762,13 +762,13 @@ function Coins({ t }: { t: T }) {
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.item, n.coin)}>
           <div className={n.floaty}>
-            <Image src="/landing/coin.webp" width={759} height={837} sizes="30vw" alt={c.coinAlt} />
+            <Image src="/landing/coin.webp" quality={90} width={759} height={837} sizes="30vw" alt={c.coinAlt} />
             <Spark x={24} y={13} size={52} /><Spark x={80} y={62} size={34} d={-3} />
           </div>
         </div>
         <div className={cx(n.obj, n.item, n.cup)}>
           <div className={n.floaty}>
-            <Image src="/landing/key.webp" width={691} height={848} sizes="30vw" alt={c.keyAlt} />
+            <Image src="/landing/key.webp" quality={90} width={691} height={848} sizes="30vw" alt={c.keyAlt} />
             <Spark x={15} y={8} size={48} d={-1} /><Spark x={89} y={30} size={30} d={-4} />
           </div>
         </div>
@@ -777,14 +777,14 @@ function Coins({ t }: { t: T }) {
       <div className={cx(n.wrap, n.texts)}>
         <article ref={b1}>
           {/* на телефоне — без липкой сцены и смены по прокрутке: картинка прямо над текстом */}
-          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/coin.webp" width={759} height={837} sizes="60vw" alt="" /></div>
+          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/coin.webp" quality={90} width={759} height={837} sizes="60vw" alt="" /></div>
           <span className={n.chip}>{c.chip1}</span>
           <h2 className={n.h2}>{c.title1Pre}<span className={n.serif}>{c.title1Accent}</span>.</h2>
           <p>{t.more.coins.text}</p>
           <div className={n.stats}><div><b>{c.stat1}</b><span>{c.stat1s}</span></div><div><b>{c.stat2}</b><span>{c.stat2s}</span></div></div>
         </article>
         <article ref={b2}>
-          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/key.webp" width={691} height={848} sizes="60vw" alt="" /></div>
+          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/key.webp" quality={90} width={691} height={848} sizes="60vw" alt="" /></div>
           <span className={n.chip}>{c.chip2}</span>
           <h2 className={n.h2}>{c.title2Pre}<span className={n.serif}>{c.title2Accent}</span>.</h2>
           <p>{c.text2}</p>
@@ -818,7 +818,7 @@ function Pricing({ t }: { t: T }) {
               {p.per && <div className={n.per}>{p.per}</div>}
               {p.promo && <p className={n.promo}>{p.promo}</p>}
               <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
-              {i === 1 && <div className={n.orcoins}><Image src="/landing/coin.webp" width={34} height={38} alt="" />{t.pricing.orCoins}</div>}
+              {i === 1 && <div className={n.orcoins}><Image src="/landing/coin.webp" quality={90} width={34} height={38} alt="" />{t.pricing.orCoins}</div>}
               <Link href={PLAN_HREF[i]} className={cx(n.btn, i === 1 ? n.pri : n.ghost)}>{p.cta}</Link>
             </div>
           ))}
@@ -863,7 +863,7 @@ function Cta({ t }: { t: T }) {
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.letter)}>
           <div className={n.floaty}>
-            <Image src={winter.decor ? "/landing/letter-gift.webp" : "/landing/letter.webp"} width={762} height={670} sizes="(max-width: 860px) 70vw, 26vw" alt={t.cta.letterAlt} />
+            <Image src={winter.decor ? "/landing/letter-gift.webp" : "/landing/letter.webp"} quality={90} width={762} height={670} sizes="(max-width: 860px) 70vw, 26vw" alt={t.cta.letterAlt} />
             <Spark x={47} y={58} size={40} /><Spark x={88} y={16} size={28} d={-3} />
           </div>
         </div>

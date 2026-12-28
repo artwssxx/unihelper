@@ -14,7 +14,7 @@ layers = json.load(open(src))
 sc = uh.reset(); M = uh.materials()
 
 
-def spin(name, profile, material, segs=128):
+def spin(name, profile, material, segs=192):
     """Тело вращения из профиля [(радиус, высота)] вокруг Z."""
     me = bpy.data.meshes.new(name); bm = bmesh.new()
     vs = [bm.verts.new((r, 0, z)) for r, z in profile]
@@ -23,20 +23,21 @@ def spin(name, profile, material, segs=128):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob.data.materials.append(material)
-    for p in ob.data.polygons: p.use_smooth = True
-    sub = ob.modifiers.new('sub', 'SUBSURF'); sub.levels = sub.render_levels = 1
+    # бока гладкие, плоские торцы — плоские: иначе на них видны радиальные полосы от «веера» граней
+    for p in ob.data.polygons: p.use_smooth = abs(p.normal.z) < .999
+    sub = ob.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
     return ob
 
 
 def arc_tube(name, pts, radius, material):
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 8; cu.use_fill_caps = True
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = radius; cu.bevel_resolution = 12; cu.resolution_u = 32; cu.use_fill_caps = True
     sp = cu.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.use_endpoint_u = True; sp.order_u = 4
     for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
     ob = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(ob); ob.data.materials.append(material)
     return ob
 
 
-def bevel(ob, w, segs=6):
+def bevel(ob, w, segs=10):
     m = ob.modifiers.new('bevel', 'BEVEL'); m.width = w; m.segments = segs; m.limit_method = 'ANGLE'
     for p in ob.data.polygons: p.use_smooth = True
     return ob
@@ -130,19 +131,19 @@ elif kind == 'key':
 elif kind.startswith('bauble'):
     col = kind.split('-')[1]
     body_m = {'orange': M['orange'], 'blue': M['blue'], 'white': M['white'], 'gold': M['gold']}[col]
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=.5); b = bpy.context.active_object
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=.5); b = bpy.context.active_object
     for p in b.data.polygons: p.use_smooth = True
     b.data.materials.append(body_m); b.parent = root
     band_m = M['white'] if col == 'gold' else M['gold']
     for z, r in ((.0, .5), (.16, .474), (-.16, .474)):
-        bpy.ops.mesh.primitive_torus_add(major_radius=r + .004, minor_radius=.012 if z == 0 else .007, major_segments=160, minor_segments=16, location=(0, 0, z))
+        bpy.ops.mesh.primitive_torus_add(major_radius=r + .004, minor_radius=.012 if z == 0 else .007, major_segments=256, minor_segments=24, location=(0, 0, z))
         t = bpy.context.active_object; t.data.materials.append(band_m); t.parent = root
         for p in t.data.polygons: p.use_smooth = True
     cap = spin('cap', [(0, .44), (.12, .44), (.13, .47), (.12, .6), (0, .6)], M['goldsoft'], 64); cap.parent = root
     bpy.ops.mesh.primitive_torus_add(major_radius=.055, minor_radius=.012, location=(0, 0, .66), rotation=(math.radians(90), 0, 0))
     ring = bpy.context.active_object; ring.data.materials.append(M['gold']); ring.parent = root
     root.rotation_euler = (0, 0, math.radians(-18))
-    cam = uh.camera(sc, (0, -3.2, .35), (0, 0, .06), 85)
+    cam = uh.camera(sc, (0, -3.6, .4), (0, 0, .1), 85)  # с запасом сверху: кольцо подвеса не упирается в край
 
 elif kind.startswith('balloon'):
     col = M[kind.split('-')[1]]
@@ -173,14 +174,14 @@ elif kind == 'plane':
     cam = uh.camera(sc, (0, -3.4, 1.1), (0, 0, 0), 70)
 
 elif kind == 'coin':
-    bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=.5, depth=.07); c = bpy.context.active_object
+    bpy.ops.mesh.primitive_cylinder_add(vertices=256, radius=.5, depth=.07); c = bpy.context.active_object
     bevel(c, .018, 8); c.data.materials.append(M['gold']); c.parent = root
-    bpy.ops.mesh.primitive_torus_add(major_radius=.452, minor_radius=.016, major_segments=160, minor_segments=24, location=(0, 0, .036))
+    bpy.ops.mesh.primitive_torus_add(major_radius=.452, minor_radius=.016, major_segments=256, minor_segments=32, location=(0, 0, .036))
     t = bpy.context.active_object; t.data.materials.append(M['gold']); t.parent = root
     for p in t.data.polygons: p.use_smooth = True
     # насечка по ребру
-    for i in range(120):
-        a = i / 120 * math.tau
+    for i in range(160):
+        a = i / 160 * math.tau
         bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * .5, math.sin(a) * .5, 0), rotation=(0, 0, a))
         k = bpy.context.active_object; k.scale = (.006, .004, .026); k.data.materials.append(M['goldsoft']); k.parent = root
     em = uh.logo(layers, M, scale=.62, body=.03, bev=.012, rim=False, only=[1, 2, 3, 4, 6], body_mat=M['navy'])

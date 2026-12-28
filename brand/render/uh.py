@@ -67,7 +67,7 @@ def parse(d):
 def curve_obj(name, d, extrude, bevel, z, material, offset=0., scale=1.):
     to3 = lambda p: Vector(((p[0] - 438) * S * scale, -(p[1] - 500) * S * scale, 0))
     cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
-    cu.extrude = extrude; cu.bevel_depth = bevel; cu.bevel_resolution = 6; cu.offset = offset; cu.resolution_u = 24
+    cu.extrude = extrude; cu.bevel_depth = bevel; cu.bevel_resolution = 12; cu.offset = offset; cu.resolution_u = 48
     for sp in parse(d):
         if len(sp) > 2 and abs(sp[0][0][0] - sp[-1][0][0]) < 1e-6 and abs(sp[0][0][1] - sp[-1][0][1]) < 1e-6:
             sp[0][1] = sp[-1][1]; sp.pop()
@@ -157,6 +157,16 @@ def shadow_catcher(z=0., size=8):
 
 def render(sc, out, w, h, samples):
     r = sc.render; r.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_denoising = True
+    # качество: адаптивная выборка, точный шумодав (без пятен на эмали), меньше «светлячков» на золоте, больше отражений
+    for k, v in (('use_adaptive_sampling', True), ('adaptive_threshold', .006), ('denoiser', 'OPENIMAGEDENOISE'),
+                 ('denoising_prefilter', 'ACCURATE'), ('denoising_quality', 'HIGH'), ('denoising_input_passes', 'RGB_ALBEDO_NORMAL'),
+                 ('blur_glossy', .4), ('sample_clamp_indirect', 8.), ('max_bounces', 16), ('glossy_bounces', 10),
+                 ('diffuse_bounces', 6), ('transmission_bounces', 12), ('transparent_max_bounces', 16)):
+        try:
+            setattr(sc.cycles, k, v)
+        except Exception as e:
+            print('skip', k, e)
+    r.filter_size = 1.2
     r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100
     r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'
     sc.view_settings.view_transform = 'Standard'

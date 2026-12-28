@@ -18,7 +18,7 @@ export default function Baubles({ items, className = "" }: { items: Bauble[]; cl
           style={{ [b.right ? "right" : "left"]: b.x, width: b.size, ["--len" as string]: `${b.len}px`, ["--t" as string]: `${b.t ?? 4 + (i % 3) * 0.7}s`, ["--d" as string]: `${-i * 0.9}s` }}
         >
           <i className={s.string} />
-          <Image src={`/landing/bauble-${b.c}.webp`} width={W} height={H} sizes={`${b.size}px`} alt="" />
+          <Image src={`/landing/bauble-${b.c} quality={90}.webp`} width={W} height={H} sizes={`${b.size}px`} alt="" />
         </div>
       ))}
     </div>

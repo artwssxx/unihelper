@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Рендеры главной (эмаль, золото) отдаются с качеством 90: при стандартных 75 на градиентах видна «лесенка».
+  images: { qualities: [75, 90] },
   // Портфолио ArtStudio — отдельная статичная страница в public/artdevstudio, с сервисом не связана.
   async rewrites() {
     return [{ source: "/artdevstudio", destination: "/artdevstudio/index.html" }];

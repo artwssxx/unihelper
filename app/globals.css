@@ -697,3 +697,9 @@ html[data-dn="day"]::view-transition-new(root) {
 .dn-day .dn-veil { background: linear-gradient(#eaf0fd, #ffe7c4 80%); }
 @keyframes dn-veil { 0% { opacity: 0; } 45% { opacity: 0.92; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dn-sky { display: none; } }
+
+/* Облака главной на телефоне — облегчённые версии (1600 px вместо 2880) */
+@media (max-width: 860px) {
+  :root { --nt-cloud-b: url(/landing/cloud-back-m.webp); --nt-cloud-f: url(/landing/cloud-front-m.webp); }
+  :root:not([data-theme="dark"]) { --nt-cloud-b: url(/landing/cloud-back-day-m.webp); --nt-cloud-f: url(/landing/cloud-front-day-m.webp); }
+}
