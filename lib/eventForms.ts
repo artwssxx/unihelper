@@ -1,12 +1,12 @@
 // Заявки на ивенты UniHelper (registrationMode = "application"): форма из полей, согласия, оплата с чеком, статусы.
 // Чистые функции без зависимостей — общие для сайта, сервера и бота (с тестами в eventForms.test.ts).
 
-export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select", "multiselect", "grid", "checkbox", "file", "info"] as const;
+export const FIELD_TYPES = ["text", "textarea", "number", "email", "phone", "telegram", "url", "date", "select", "multiselect", "grid", "rank", "checkbox", "file", "info"] as const;
 export type FieldType = (typeof FIELD_TYPES)[number];
 
 export const FIELD_TYPE_LABEL: Record<FieldType, string> = {
   text: "Строка", textarea: "Длинный ответ", number: "Число", email: "Почта", phone: "Телефон", telegram: "Telegram (@username)", url: "Ссылка", date: "Дата",
-  select: "Выбор одного (список)", multiselect: "Выбор нескольких (галочки)", grid: "Сетка (выбор в каждой строке)", checkbox: "Одна галочка (да/нет)", file: "Файл", info: "Пояснение (без ответа)",
+  select: "Выбор одного (список)", multiselect: "Выбор нескольких (галочки)", grid: "Сетка (выбор в каждой строке)", rank: "Приоритет (расставить по порядку)", checkbox: "Одна галочка (да/нет)", file: "Файл", info: "Пояснение (без ответа)",
 };
 
 /** Подставить из профиля ученика (он может поправить). */
@@ -39,6 +39,11 @@ export interface FormField {
   rows?: string[];
   /** Сетка: каждый вариант можно выбрать только в одной строке (как «не больше одного ответа в столбце»). */
   oneColumn?: boolean;
+  /**
+   * Приоритет (type "rank"): варианты нажимают по порядку — 1-й выбор, 2-й… Ответ — массив вариантов в порядке приоритета,
+   * каждый вариант не больше одного раза. rankTop — сколько первых мест расставить (нет — все варианты).
+   */
+  rankTop?: number;
   /** Выбор одного: большими кнопками (как «Есть команда / Участвую один») вместо списка. */
   display?: "list" | "buttons";
   help?: string;
@@ -166,8 +171,8 @@ export function validateApplication(cfg: ApplicationCfg, answers: Answers, conse
   for (const f of cfg.fields) {
     if (f.type === "info" || !vis.has(f.id)) continue;
     const v = answers[f.id];
-    if (f.type === "grid") {
-      const e = gridError(f, v);
+    if (f.type === "grid" || f.type === "rank") {
+      const e = f.type === "grid" ? gridError(f, v) : rankError(f, v);
       if (e) err[f.id] = e;
       continue;
     }
@@ -212,6 +217,22 @@ export function gridError(f: FormField, v: Answer | undefined): string | null {
   return null;
 }
 
+/** Сколько мест расставить в поле «Приоритет»: rankTop, но не больше числа вариантов. */
+export const rankNeed = (f: Pick<FormField, "options" | "rankTop">): number => {
+  const n = (f.options ?? []).length;
+  return f.rankTop && f.rankTop > 0 ? Math.min(f.rankTop, n) : n;
+};
+
+/** Ошибка ответа «Приоритет»: варианты из списка, без повторов, не больше нужного; обязательное — расставлены все места. */
+export function rankError(f: FormField, v: Answer | undefined): string | null {
+  if (v != null && !Array.isArray(v)) return "Неверное значение";
+  const vals = Array.isArray(v) ? v : [];
+  const need = rankNeed(f);
+  if (vals.some((x) => !(f.options ?? []).includes(x)) || new Set(vals).size !== vals.length || vals.length > need) return "Выбери варианты из списка";
+  if (f.required && vals.length < need) return need === (f.options ?? []).length ? "Расставь все варианты по порядку" : `Выбери ${need} по порядку`;
+  return null;
+}
+
 /** Только видимые поля формы (лишнее и ответы скрытых веток отбрасываем), строки обрезаны, @username — с «@». */
 export function cleanAnswers(cfg: ApplicationCfg, answers: Answers): Answers {
   const out: Answers = {};
@@ -235,6 +256,10 @@ export function answerText(f: FormField, v: Answer | undefined): string {
   if (f.type === "grid") {
     const vals = Array.isArray(v) ? v : [];
     return (f.rows ?? []).map((r, i) => `${r} — ${vals[i] || "—"}`).join("; ") || "—";
+  }
+  if (f.type === "rank") {
+    const vals = Array.isArray(v) ? v : [];
+    return vals.length ? vals.map((x, i) => `${i + 1}. ${x}`).join("; ") : "—";
   }
   if (typeof v === "boolean") return v ? "да" : "нет";
   if (Array.isArray(v)) return v.length ? v.join(", ") : "—";

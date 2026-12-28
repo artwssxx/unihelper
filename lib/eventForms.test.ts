@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ApplicationCfg, answerText, applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, normTelegram, parseOwner, parseReviewCallback, reviewKeyboard, sniffType, validateApplication, visibleFieldIds } from "./eventForms";
+import { type ApplicationCfg, answerText, applicationCard, applicationsOpen, canEdit, cleanAnswers, emptyApplication, normTelegram, parseOwner, rankNeed, parseReviewCallback, reviewKeyboard, sniffType, validateApplication, visibleFieldIds } from "./eventForms";
 import { applicationCfgSchema } from "./content/schemas";
 
 const cfg: ApplicationCfg = {
@@ -157,5 +157,39 @@ describe("сетка (выбор в каждой строке, как в Google 
     expect(applicationCfgSchema.safeParse(gcfg).success).toBe(true);
     expect(applicationCfgSchema.safeParse({ ...gcfg, fields: [{ ...grid, rows: [] }] }).success).toBe(false);
     expect(applicationCfgSchema.safeParse({ ...gcfg, fields: [{ ...grid, options: [] }] }).success).toBe(false);
+  });
+});
+
+describe("поле «Приоритет» (расставить по порядку)", () => {
+  const topics = ["Capitalism vs. Socialism", "Feminism vs. Anti-Feminism", "Наука vs. Мораль"];
+  const rank = { id: "topics", type: "rank" as const, label: "Topic preferences", required: true, options: topics };
+  const rcfg: ApplicationCfg = { ...emptyApplication(), consents: [], fields: [rank] };
+  it("обязательное — все варианты по порядку, без повторов и чужих", () => {
+    expect(validateApplication(rcfg, { topics: [topics[1], topics[2], topics[0]] }, {}, [])).toEqual({});
+    expect(validateApplication(rcfg, { topics: [topics[1]] }, {}, [])).toEqual({ topics: "Расставь все варианты по порядку" });
+    expect(validateApplication(rcfg, {}, {}, [])).toEqual({ topics: "Расставь все варианты по порядку" });
+    expect(validateApplication(rcfg, { topics: [topics[1], topics[1], topics[0]] }, {}, [])).toEqual({ topics: "Выбери варианты из списка" });
+    expect(validateApplication(rcfg, { topics: [topics[0], "Другая тема", topics[2]] }, {}, [])).toEqual({ topics: "Выбери варианты из списка" });
+    expect(validateApplication(rcfg, { topics: topics[0] }, {}, [])).toEqual({ topics: "Неверное значение" });
+  });
+  it("rankTop — первые N мест; необязательное можно оставить пустым", () => {
+    const top2 = { ...rcfg, fields: [{ ...rank, rankTop: 2 }] };
+    expect(rankNeed({ options: topics, rankTop: 2 })).toBe(2);
+    expect(rankNeed({ options: topics, rankTop: 9 })).toBe(3);
+    expect(validateApplication(top2, { topics: [topics[2]] }, {}, [])).toEqual({ topics: "Выбери 2 по порядку" });
+    expect(validateApplication(top2, { topics: [topics[2], topics[0]] }, {}, [])).toEqual({});
+    expect(validateApplication(top2, { topics: topics }, {}, [])).toEqual({ topics: "Выбери варианты из списка" });
+    expect(validateApplication({ ...rcfg, fields: [{ ...rank, required: false }] }, { topics: [] }, {}, [])).toEqual({});
+  });
+  it("ответ — порядок; в карточке владельца «1. …; 2. …»", () => {
+    expect(cleanAnswers(rcfg, { topics: [topics[2], topics[0], topics[1]] })).toEqual({ topics: [topics[2], topics[0], topics[1]] });
+    expect(answerText(rank, [topics[2], topics[0], topics[1]])).toBe("1. Наука vs. Мораль; 2. Capitalism vs. Socialism; 3. Feminism vs. Anti-Feminism");
+    expect(answerText(rank, [])).toBe("—");
+    const card = applicationCard({ eventTitle: "Surrounded Debates", status: "submitted", cfg: rcfg, answers: { topics: [topics[1], topics[0], topics[2]] }, consents: {}, files: [], createdAt: "2026-12-28T10:00:00Z", shortId: "C3D4" });
+    expect(card).toContain("<b>Topic preferences:</b> 1. Feminism vs. Anti-Feminism; 2. Capitalism vs. Socialism; 3. Наука vs. Мораль");
+  });
+  it("схема: у приоритета нужны варианты", () => {
+    expect(applicationCfgSchema.safeParse(rcfg).success).toBe(true);
+    expect(applicationCfgSchema.safeParse({ ...rcfg, fields: [{ ...rank, options: [] }] }).success).toBe(false);
   });
 });

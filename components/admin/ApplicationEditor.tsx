@@ -34,7 +34,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
     return a;
   };
   const addField = (type: FieldType) =>
-    set({ fields: [...cfg.fields, { id: slug(type, cfg.fields.map((f) => f.id)), type, label: "", required: type !== "info", ...(type === "select" || type === "multiselect" || type === "grid" ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(type === "grid" ? { rows: ["1", "2", "3"] } : {}) }] });
+    set({ fields: [...cfg.fields, { id: slug(type, cfg.fields.map((f) => f.id)), type, label: "", required: type !== "info", ...(type === "select" || type === "multiselect" || type === "grid" || type === "rank" ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(type === "grid" ? { rows: ["1", "2", "3"] } : {}) }] });
   const setConsent = (i: number, p: Partial<Consent>) => set({ consents: cfg.consents.map((c, j) => (j === i ? { ...c, ...p } : c)) });
   // Копия поля (с тем же условием) — например, 4 поля «@username участника» для команды.
   const duplicate = (i: number) => {
@@ -69,7 +69,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
         {cfg.fields.map((f, i) => (
           <div key={i} className="space-y-2 rounded-xl border border-line p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <select className="input w-auto py-2 text-sm" value={f.type} onChange={(e) => setField(i, { type: e.target.value as FieldType, ...(["select", "multiselect", "grid"].includes(e.target.value) && !f.options?.length ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(e.target.value === "grid" && !f.rows?.length ? { rows: ["1", "2", "3"] } : {}) })} aria-label="Тип поля">
+              <select className="input w-auto py-2 text-sm" value={f.type} onChange={(e) => setField(i, { type: e.target.value as FieldType, ...(["select", "multiselect", "grid", "rank"].includes(e.target.value) && !f.options?.length ? { options: ["Вариант 1", "Вариант 2"] } : {}), ...(e.target.value === "grid" && !f.rows?.length ? { rows: ["1", "2", "3"] } : {}) })} aria-label="Тип поля">
                 {FIELD_TYPES.map((t) => <option key={t} value={t}>{FIELD_TYPE_LABEL[t]}</option>)}
               </select>
               {f.type !== "info" && (
@@ -97,10 +97,25 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
                 </label>
               </>
             )}
-            {(f.type === "select" || f.type === "multiselect" || f.type === "grid") && (
+            {(f.type === "select" || f.type === "multiselect" || f.type === "grid" || f.type === "rank") && (
               <label className="block text-xs font-semibold text-muted">
-                {f.type === "grid" ? "Варианты (столбцы) — по строке" : "Варианты — по строке"}
+                {f.type === "grid" ? "Варианты (столбцы) — по строке" : f.type === "rank" ? "Что расставить по приоритету — по строке (темы, комитеты)" : "Варианты — по строке"}
                 <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.options ?? []).join("\n")} onChange={(e) => setField(i, { options: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
+              </label>
+            )}
+            {f.type === "rank" && (
+              <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                Сколько мест расставить
+                <input
+                  type="number"
+                  min={1}
+                  max={(f.options ?? []).length || 40}
+                  className="input w-24 py-2 text-sm"
+                  placeholder="все"
+                  value={f.rankTop ?? ""}
+                  onChange={(e) => setField(i, { rankTop: e.target.value ? Math.max(1, Math.floor(Number(e.target.value))) : undefined })}
+                />
+                <span className="text-xs font-normal text-muted">пусто — все варианты по порядку; например 3 — выбрать 3 из 6</span>
               </label>
             )}
             {f.type === "select" && (

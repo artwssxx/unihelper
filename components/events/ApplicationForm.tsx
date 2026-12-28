@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { apiFetch } from "@/lib/auth";
 import type { EventItem } from "@/lib/content/events";
 import type { useStore } from "@/lib/clientStore";
-import { MAX_FILE, validateApplication, visibleFieldIds, type Answers, type ApplicationCfg, type Attachment, type FormField, type Prefill } from "@/lib/eventForms";
+import { MAX_FILE, rankNeed, validateApplication, visibleFieldIds, type Answers, type ApplicationCfg, type Attachment, type FormField, type Prefill } from "@/lib/eventForms";
 import { Check, Close, Copy, FileDoc } from "@/components/icons";
 import EventText from "@/components/events/EventText";
 import { TZ } from "@/components/ui/DateBadge";
@@ -38,7 +38,7 @@ export default function ApplicationForm({ e, store, prev, onClose, onDone }: { e
     for (const f of cfg.fields) {
       if (f.type === "info" || f.type === "file") continue;
       const was = prev?.answers[f.id];
-      init[f.id] = was ?? (f.type === "multiselect" ? [] : f.type === "grid" ? (f.rows ?? []).map(() => "") : f.type === "checkbox" ? false : prefillValue(f.prefill, store));
+      init[f.id] = was ?? (f.type === "multiselect" || f.type === "rank" ? [] : f.type === "grid" ? (f.rows ?? []).map(() => "") : f.type === "checkbox" ? false : prefillValue(f.prefill, store));
     }
     return init;
   });
@@ -255,6 +255,42 @@ function FieldInput({ f, value, set, err, file, uploading, onFile }: {
             </div>
           ))}
         </div>
+        {help}{err}
+      </fieldset>
+    );
+  }
+  // Приоритет: варианты нажимают по порядку — номер места появляется у варианта; повторное нажатие убирает его.
+  if (f.type === "rank") {
+    const opts = f.options ?? [];
+    const cur = Array.isArray(value) ? value : [];
+    const need = rankNeed(f);
+    const toggle = (o: string) => set(cur.includes(o) ? cur.filter((x) => x !== o) : cur.length < need ? [...cur, o] : cur);
+    return (
+      <fieldset>
+        <legend className="text-sm font-semibold" translate="no">{label}</legend>
+        <p className="mt-1 text-xs text-muted">{need < opts.length ? `Нажимай по порядку, начиная с самого желанного. Выбери ${need}.` : "Нажимай по порядку, начиная с самого желанного. Нажми ещё раз, чтобы убрать."}</p>
+        <div className="mt-2 space-y-2">
+          {opts.map((o) => {
+            const pos = cur.indexOf(o);
+            const full = pos < 0 && cur.length >= need;
+            return (
+              <button
+                key={o}
+                type="button"
+                aria-pressed={pos >= 0}
+                disabled={full}
+                onClick={() => toggle(o)}
+                className={`flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-semibold disabled:opacity-40 ${pos >= 0 ? "border-primary bg-primary-soft text-primary-ink" : "border-line bg-surface text-ink hover:border-primary-mid"}`}
+              >
+                <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full text-sm font-extrabold ${pos >= 0 ? "bg-primary text-white" : "border-2 border-dashed border-line"}`}>{pos >= 0 ? pos + 1 : ""}</span>
+                <span className="min-w-0 flex-1" translate="no">{o}</span>
+              </button>
+            );
+          })}
+        </div>
+        {cur.length > 0 && (
+          <button type="button" className="mt-2 min-h-9 text-sm font-semibold text-primary" onClick={() => set([])}>Сбросить порядок</button>
+        )}
         {help}{err}
       </fieldset>
     );
