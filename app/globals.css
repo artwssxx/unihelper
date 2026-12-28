@@ -330,6 +330,8 @@ html[data-lang]:not([data-tr]) body {
   --sky-neighbor: rgba(170, 190, 255, 0.24);
   --sky-fig: rgba(222, 232, 255, 0.92);
   --sky-fig-faint: rgba(200, 214, 255, 0.2);
+  --sky-accent: #a9c0ff;
+  --sky-eyebrow: #ffb38a;
 }
 
 /* ── Логотип UniHelper: лис в шапочке, профиль (components/brand/LogoMark.tsx, цвета исходного логотипа) ── */

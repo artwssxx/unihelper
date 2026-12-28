@@ -130,11 +130,16 @@
 @media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hoverHint { display: inline; } }
 
 /* path */
-.pathSec { background: var(--surface); border-block: 1px solid var(--surface-border); padding: 100px 0 120px; }
-/* «Твой путь» — карта неба вокруг Лисички: ночное небо в обеих темах (токены --sky-* в globals.css). */
-.sky { position: relative; margin-top: 56px; border-radius: 28px; overflow: hidden; isolation: isolate; color: var(--sky-text); background: radial-gradient(120% 95% at 72% 18%, var(--sky-1), var(--sky-2)); box-shadow: 0 30px 80px -34px rgba(5, 8, 22, 0.65); }
-.skyMap { position: relative; aspect-ratio: 16 / 9; }
-.skySvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* «Твой путь» — вся секция — ночное небо вокруг Лисички (одинаково в обеих темах, токены --sky-* в globals.css). */
+.skySec { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; color: var(--sky-text); background: radial-gradient(130% 70% at 70% 35%, var(--sky-1), var(--sky-2) 72%); padding: 0 0 64px; }
+/* Небо масштабируется по ширине секции (холст 1600 × 1900, от верхнего края): заголовок — над Лисичкой, легенда — сразу под ней (y = 1060). */
+.skyHead { position: absolute; top: 96px; left: 0; right: 0; }
+.skyFoot { margin-top: calc(1060 / 1600 * 100vw); margin-top: calc(1060 / 1600 * 100cqw); }
+.skySvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+.skyField { transition: transform 0.2s linear; will-change: transform; }
+.skyHead h2 { color: var(--sky-text); text-shadow: 0 2px 30px rgba(5, 8, 22, 0.8); }
+.skyHead .serif { color: var(--sky-accent); }
+.skyHead .eyebrow { color: var(--sky-eyebrow); }
 .skyGrid path { fill: none; stroke: var(--sky-grid); stroke-width: 1; }
 .skyGrid text { fill: var(--sky-faint); font-size: 13px; font-weight: 600; }
 .skyNeighbor path { fill: none; stroke: var(--sky-neighbor); stroke-width: 1.5; }
@@ -144,16 +149,34 @@
 .skyStarName { fill: var(--sky-muted); font-size: 15px; font-weight: 600; }
 .skyConst { fill: var(--sky-faint); font-size: 17px; font-weight: 800; letter-spacing: 0.32em; }
 .skyNum { fill: var(--sky-text); font-size: 26px; font-weight: 800; }
+/* Звёзды Лисички загораются, когда до них доходит линия: тусклые → яркие с ореолом, номер и имя проявляются. */
+.skyStar { opacity: 0.45; transform: scale(0.8); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); transform-box: view-box; }
+.skyStar .skyHalo { opacity: 0; transition: opacity 0.9s ease; }
+.skyStar text { opacity: 0; transition: opacity 0.6s ease 0.15s; }
+.skyStar.lit { opacity: 1; transform: scale(1); }
+.skyStar.lit .skyHalo { opacity: 1; animation: skyPulse 5s ease-in-out infinite; }
+.skyStar.lit text { opacity: 1; }
+@keyframes skyPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
 .tw { animation: skyTwinkle 4.6s ease-in-out infinite; }
-@keyframes skyTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) { .tw { animation: none; } }
-.skyLegend { list-style: none; margin: 0; padding: 6px 28px 30px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; border-top: 1px solid rgba(200, 212, 255, 0.1); padding-top: 24px; }
+@keyframes skyTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+/* Метеоры: изредка пролетают через небо секции. */
+.meteor { position: absolute; z-index: -1; width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(190, 210, 255, 0), rgba(255, 255, 255, 0.95)); transform: rotate(155deg); opacity: 0; animation: skyMeteor 12s linear infinite; pointer-events: none; }
+@keyframes skyMeteor { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 7% { opacity: 0; translate: -360px 170px; } 100% { opacity: 0; translate: -360px 170px; } }
+@media (prefers-reduced-motion: reduce) {
+  .tw, .skyStar.lit .skyHalo { animation: none; }
+  .meteor { display: none; }
+  .skyStar, .skyStar .skyHalo, .skyStar text, .skyField { transition: none; }
+}
+.skyMini { display: none; }
+.skyFoot { position: relative; }
+.skyFoot::before { content: ""; position: absolute; inset: -60px -100vw -64px; z-index: -1; background: linear-gradient(180deg, rgba(5, 8, 20, 0) 0%, rgba(5, 8, 20, 0.7) 55%, rgba(5, 8, 20, 0.85) 100%); pointer-events: none; }
+.skyLegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
 .skyLegend li { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; }
 .stepNo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800; color: var(--sky-text); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3); }
 .stepGoal { background: var(--acc); border-color: var(--acc); }
 .skyLegend h4 { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: var(--sky-text); }
 .skyLegend p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sky-muted); }
-.skyNote { margin: 22px auto 0; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.skyNote { margin: 26px auto 0; max-width: 620px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--sky-faint); }
 
 /* bento */
 .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
@@ -223,12 +246,14 @@
   .bento { grid-template-columns: 1fr; }
   .c3, .c2, .c4 { grid-column: auto; }
   .moreGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Телефон: карта неба сверху, шаги — списком под ней на том же ночном фоне. */
-  .sky { margin-top: 32px; border-radius: 22px; }
-  .skyMap { aspect-ratio: 3 / 2; }
-  .skyStarName, .skyGrid text, .skyNeighbor text, .skyConst { display: none; }
-  .skyNum { font-size: 46px; }
-  .skyLegend { grid-template-columns: 1fr; gap: 16px; padding: 18px 20px 22px; }
+  /* Телефон: небо на всю секцию, фигура Лисички — отдельной картинкой между заголовком и шагами. */
+  .skySec { padding: 72px 0 48px; }
+  .skyHead { position: static; }
+  .skyFoot { margin-top: 0; }
+  .skyFigLayer, .skyStarName, .skyGrid text, .skyNeighbor text { display: none; }
+  .skyMini { display: block; width: 100%; height: auto; margin: 18px 0 8px; }
+  .skyMiniNum { fill: var(--sky-text); font-size: 46px; font-weight: 800; }
+  .skyLegend { grid-template-columns: 1fr; gap: 16px; }
   .fan { height: auto; display: flex; flex-direction: column; gap: 14px; }
   .sc { position: static; width: auto; transform: none !important; }
   .hideM { display: none !important; }

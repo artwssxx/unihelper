@@ -3,13 +3,16 @@
 # контуры Млечного Пути. Скачать в папку и запустить:
 #   for f in stars.8.json constellations.lines.json mw.json; do curl -sO https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/$f; done
 #   python3 scripts/sky/vulpecula.py <папка с json> components/landing/vulpeculaSky.ts
-# Проекция гномоническая (как на звёздных картах), север вверху, восток слева; холст 1200×800.
+# Проекция гномоническая (как на звёздных картах), север вверху, восток слева; холст 1600×1900 — фон всей секции
+# (масштаб по ширине, от верхнего края): Лисичка — x 300…1300, сверху 520; над ней заголовок, ниже 1060 — легенда шагов.
 import json, math, sys
 
 src, out = sys.argv[1], sys.argv[2]
-W, H = 1200, 800
+W, H = 1600, 1900
+FX0, FX1, FY0 = 300, 1300, 520
 FIG = [99874, 98543, 97886, 95771, 94703]  # 23 Vul → 15 Vul → 13 Vul → α Vul (Ансер) → 1 Vul — шаги 1…5
 ALBIREO = 95947
+GAMMA_SGE = 98337
 
 stars = json.load(open(f"{src}/stars.8.json"))["features"]
 by = {f["id"]: f for f in stars}
@@ -29,9 +32,9 @@ def gnom(r, d):
 
 P = [gnom(*p) for p in fig]
 xs, ys = [p[0] for p in P], [p[1] for p in P]
-s = (1100 - 90) / (max(xs) - min(xs))
-ox = 90 - min(xs) * s
-oy = 150 - min(ys) * s
+s = (FX1 - FX0) / (max(xs) - min(xs))
+ox = FX0 - min(xs) * s
+oy = FY0 - min(ys) * s
 def scr(r, d):
     g = gnom(r, d)
     return None if g is None else (g[0] * s + ox, g[1] * s + oy)
@@ -52,7 +55,7 @@ for f in stars:
     if f["id"] in FIG:
         continue
     m = f["properties"]["mag"]
-    if m > 7.8:
+    if m > 7.2:
         continue
     lo, la = f["geometry"]["coordinates"]
     p = scr(ra(lo), la)
@@ -68,6 +71,8 @@ for h in FIG:
     main.append([round(x), round(y), round((7.9 - f["properties"]["mag"]) * 0.75, 2), color(f["properties"].get("bv"))])
 alb = by[ALBIREO]
 ax, ay = scr(ra(alb["geometry"]["coordinates"][0]), alb["geometry"]["coordinates"][1])
+gs = by[GAMMA_SGE]
+gx, gy = scr(ra(gs["geometry"]["coordinates"][0]), gs["geometry"]["coordinates"][1])
 
 # Линии соседних созвездий (Стрела, Лебедь) — блёкло, как на карте.
 lines = json.load(open(f"{src}/constellations.lines.json"))["features"]
@@ -114,7 +119,7 @@ def inter(p, q, edge):
         else:
             hi = mid
     return (p[0] + (q[0] - p[0]) * lo, p[1] + (q[1] - p[1]) * lo)
-RA_MIN, RA_MAX, DE_MIN, DE_MAX = 270, 325, 0, 45
+RA_MIN, RA_MAX, DE_MIN, DE_MAX = 255, 345, -20, 60
 edges = [lambda p: p[0] >= RA_MIN, lambda p: p[0] <= RA_MAX, lambda p: p[1] >= DE_MIN, lambda p: p[1] <= DE_MAX]
 mw = json.load(open(f"{src}/mw.json"))["features"]
 milky = []
@@ -130,10 +135,10 @@ for f in mw:
             sp = [scr(*p) for p in pts]
             if any(p is None for p in sp):
                 continue
-            # Прореживание: точки ближе 18 px не нужны (контур размыт).
+            # Прореживание: точки ближе 34 px не нужны (контур сильно размыт).
             thin = [sp[0]]
             for p in sp[1:]:
-                if (p[0] - thin[-1][0]) ** 2 + (p[1] - thin[-1][1]) ** 2 > 324:
+                if (p[0] - thin[-1][0]) ** 2 + (p[1] - thin[-1][1]) ** 2 > 1156:
                     thin.append(p)
             if len(thin) >= 3:
                 paths.append("M" + " L".join(f"{round(x)} {round(y)}" for x, y in thin) + "Z")
@@ -141,17 +146,17 @@ for f in mw:
 
 # Сетка: склонения 15°…35° через 5°, прямые восхождения 19ч…20ч40м через 20 минут.
 grid = []
-for dec in range(15, 40, 5):
-    pts = [scr(r, dec) for r in range(270, 327)]
+for dec in range(0, 45, 5):
+    pts = [scr(r, dec) for r in range(258, 342)]
     pts = [p for p in pts if p]
     vis = [p for p in pts if 0 <= p[0] <= W and 12 <= p[1] <= H - 12]
     if not vis:
         continue
     lx, ly = max(vis, key=lambda p: p[0])  # подпись у правого края
     grid.append(("dec", f"+{dec}°", "M" + " L".join(f"{round(x)} {round(y)}" for x, y in pts), round(min(lx, W - 8)), round(ly - 6)))
-for m in range(18 * 60, 21 * 60 + 1, 20):
+for m in range(17 * 60 + 40, 21 * 60 + 41, 20):
     r = m / 4
-    pts = [scr(r, d / 2) for d in range(0, 91, 2)]
+    pts = [scr(r, d / 2) for d in range(-30, 111, 2)]
     pts = [p for p in pts if p]
     vis = [p for p in pts if 12 <= p[0] <= W - 60 and 0 <= p[1] <= H]
     if not vis:
@@ -160,17 +165,17 @@ for m in range(18 * 60, 21 * 60 + 1, 20):
     grid.append(("ra", f"{m // 60}h{m % 60:02d}m" if m % 60 else f"{m // 60}h", "M" + " L".join(f"{round(x)} {round(y)}" for x, y in pts[::3] + [pts[-1]]), round(lx + 6), round(min(ly, H - 10))))
 
 data = {
-    "W": W, "H": H, "main": main, "bg": [b[:4] for b in bg], "albireo": [round(ax), round(ay)],
+    "W": W, "H": H, "main": main, "bg": [b[:4] for b in bg], "albireo": [round(ax), round(ay)], "sge": [round(gx), round(gy)],
     "neighbors": neighbors, "milky": milky, "grid": grid,
 }
 ts = (
     "// Сгенерировано scripts/sky/vulpecula.py из данных d3-celestial (BSD-3; Hipparcos, контуры Млечного Пути) — руками не править.\n"
-    "// Небо вокруг созвездия Лисички: проекция гномоническая, север вверху, восток слева, холст 1200×800.\n"
-    "// main — 5 звёзд рисунка (23, 15, 13 Vul, α Vul «Ансер», 1 Vul): [x, y, радиус, цвет]; bg — звёзды фона до 7,8 величины;\n"
+    "// Небо вокруг созвездия Лисички: проекция гномоническая, север вверху, восток слева, холст 1600×1900 (фон всей секции).\n"
+    "// main — 5 звёзд рисунка (23, 15, 13 Vul, α Vul «Ансер», 1 Vul): [x, y, радиус, цвет]; bg — звёзды фона до 7,2 величины;\n"
     "// цвет — индекс в SKY_COLORS по показателю B−V; milky — уровни яркости Млечного Пути; grid — склонения и прямые восхождения.\n"
     f"export const SKY = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))} as const;\n"
     "/** Цвет звезды по B−V: голубой → белый → жёлтый → оранжевый. */\n"
     'export const SKY_COLORS = ["#a9c1ff", "#dfe7ff", "#ffffff", "#fff1d6", "#ffd9a8", "#ffbd80"] as const;\n'
 )
 open(out, "w").write(ts)
-print("bg", len(bg), "main", main, "albireo", (round(ax), round(ay)), "milky", [len(m) for m in milky], "nb", {k: len(v) for k, v in neighbors.items()}, "bytes", len(ts))
+print("bg", len(bg), "main", main, "albireo", (round(ax), round(ay)), "sge", (round(gx), round(gy)), "milky", [len(m) for m in milky], "nb", {k: len(v) for k, v in neighbors.items()}, "bytes", len(ts))
