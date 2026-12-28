@@ -1,4 +1,5 @@
 import type { Stored } from "./clientStore";
+import { mergeNotes } from "./lessonNotes";
 import { cleanSpeaking } from "./speakingHistory";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
@@ -59,6 +60,7 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     mocks: byKey(remote.mocks, l.mocks, (x) => x.attemptId),
     events: { ...(l.events ?? {}), ...(remote.events ?? {}) },
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
+    lessonNotes: remote.lessonNotes || l.lessonNotes ? mergeNotes(remote.lessonNotes, l.lessonNotes) : undefined,
     essays: byKey(remote.essays, l.essays, (x) => x.id),
     removed: removed.length ? removed : undefined,
     cards: remote.cards || l.cards ? newest(remote.cards, l.cards, (x) => x.id) : undefined,

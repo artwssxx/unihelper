@@ -506,3 +506,10 @@ a:hover .fx-mark .fx-head { animation: fx-nod 0.8s ease-in-out; }
 .gpa-good { background: var(--color-primary-soft); color: var(--color-primary-ink); }
 .gpa-ok { background: var(--color-orange-soft); color: var(--color-orange-ink-2); }
 .gpa-weak, .gpa-bad { background: var(--color-red-soft); color: var(--color-red); }
+
+/* Калькулятор в уроке (components/lessons/LessonCalc.tsx): на широком экране урок уходит влево от панели. */
+@media (min-width: 1280px) {
+  body.calc-open .calc-shift {
+    margin-right: 460px;
+  }
+}

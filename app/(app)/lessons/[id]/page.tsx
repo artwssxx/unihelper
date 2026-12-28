@@ -13,6 +13,9 @@ import { usePlan } from "@/lib/auth";
 import { ProGate } from "@/components/ProLock";
 import LessonQuiz, { type QuizChecked } from "@/components/lessons/LessonQuiz";
 import { lessonPassed } from "@/lib/certificates";
+import LessonCalc from "@/components/lessons/LessonCalc";
+import LessonNotes from "@/components/lessons/LessonNotes";
+import { patchNote, toggleMark } from "@/lib/lessonNotes";
 
 export default function LessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -50,13 +53,31 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
   const hasQuiz = lesson.quiz.length + (lesson.questions?.length ?? 0) > 0;
   const passed = lessonPassed(lesson, store?.lessons);
+  const note = store?.lessonNotes?.[lesson.id];
+  const saved = Boolean(note?.saved);
+  const marks = note?.marks ?? [];
+  const setNote = (patch: Parameters<typeof patchNote>[2]) => update((s) => ({ lessonNotes: patchNote(s.lessonNotes, lesson.id, patch) }));
 
   return (
-    <div className="mx-auto max-w-[820px] space-y-6">
+    <div className="mx-auto max-w-[820px] space-y-6 calc-shift">
       <PageHeader
         back={{ href: "/lessons", label: course.title }}
         eyebrow={<span className="uppercase">{`${course.topic} · урок ${idx + 1} из ${inCourse.length} · ${lesson.minutes} мин`}</span>}
         title={lesson.title}
+        actions={
+          <>
+            {course.topic === "SAT Math" && <LessonCalc />}
+            <button
+              type="button"
+              onClick={() => setNote({ saved: !saved })}
+              aria-pressed={saved}
+              className={`flex min-h-10 items-center gap-2 rounded-[12px] border px-3.5 py-2 text-sm font-bold ${saved ? "border-primary bg-primary-soft text-primary-ink" : "border-line bg-surface text-ink hover:border-primary-mid"}`}
+            >
+              <I.Bookmark size={17} filled={saved} />
+              {saved ? "Сохранён" : "Сохранить"}
+            </button>
+          </>
+        }
       />
 
       {lesson.videoId ? (
@@ -92,19 +113,33 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
       <>
       <section className="card">
         <h2 className="m-0 text-xl font-extrabold">Конспект</h2>
-        <ul className="mt-4 space-y-3">
-          {lesson.summary.map((s, i) => (
-            <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary-soft text-xs font-extrabold text-primary-ink">{i + 1}</span>
-              {s}
-            </li>
-          ))}
+        <ul className="mt-4 space-y-1.5">
+          {lesson.summary.map((s, i) => {
+            const on = marks.includes(i);
+            return (
+              <li key={i} className={`-mx-2 flex items-start gap-3 rounded-xl px-2 py-1.5 text-[15px] leading-relaxed ${on ? "bg-orange-soft" : ""}`}>
+                <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-primary-soft text-xs font-extrabold text-primary-ink">{i + 1}</span>
+                <span className="min-w-0 flex-1">{s}</span>
+                <button
+                  type="button"
+                  onClick={() => setNote({ marks: toggleMark(note, i) })}
+                  aria-pressed={on}
+                  aria-label={on ? `Снять отметку с пункта ${i + 1}` : `Отметить пункт ${i + 1} как важный`}
+                  className={`-my-1 flex h-9 w-9 flex-none items-center justify-center rounded-lg hover:bg-line-3 ${on ? "text-orange" : "text-muted"}`}
+                >
+                  <I.Star size={18} filled={on} />
+                </button>
+              </li>
+            );
+          })}
         </ul>
         <label className="mt-5 flex min-h-9 items-center gap-3 text-sm font-semibold">
           <input type="checkbox" className="h-5 w-5 accent-[var(--pri)]" checked={Boolean(progress?.watched)} onChange={(e) => setProgress({ watched: e.target.checked })} />
           Конспект прочитан
         </label>
       </section>
+
+      <LessonNotes lessonId={lesson.id} title={lesson.title} course={course.title} summary={lesson.summary} />
 
       {lesson.cards?.length ? (
         <Link href={`/flashcards/lesson-${lesson.id}`} className="card flex items-center justify-between gap-3 hover:border-primary">

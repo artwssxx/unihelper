@@ -99,6 +99,22 @@ export const Book = ({ size = 18, className, color }: P) => (
 export const Copy = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
 );
+/** Отметка «важно» (filled — отмечено). */
+export const Star = ({ size = 18, className, color, filled }: P & { filled?: boolean }) => (
+  <svg {...base(size, color, className)} fill={filled ? "currentColor" : "none"}><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" /></svg>
+);
+/** Сохранить (закладка). */
+export const Bookmark = ({ size = 18, className, color, filled }: P & { filled?: boolean }) => (
+  <svg {...base(size, color, className)} fill={filled ? "currentColor" : "none"}><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+);
+/** Заметки. */
+export const Note = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M5 3h10l4 4v14H5z" /><path d="M15 3v4h4" /><path d="M8 12h8M8 16h5" /></svg>
+);
+/** Калькулятор. */
+export const Calc = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="5" y="2.5" width="14" height="19" rx="2.5" /><path d="M8.5 7h7" /><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v3M8.5 18.5h.01M12 18.5h.01" /></svg>
+);
 /** Документ (PDF, регламент, оферта). */
 export const FileDoc = ({ size = 16, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h4" /></svg>

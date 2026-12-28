@@ -15,4 +15,13 @@ describe("слияние браузера и аккаунта", () => {
     // Браузер пуст — берём восстановленную.
     expect(mergeStates({}, { profile: prof("Ташкент"), _restored: true }).profile?.city).toBe("Ташкент");
   });
+  it("заметки к урокам: по каждому уроку — более свежая запись", () => {
+    const m = mergeStates(
+      { lessonNotes: { a: { text: "браузер", updatedAt: "2026-12-10T00:00:00Z" }, b: { text: "только тут", updatedAt: "2026-12-01T00:00:00Z" } } },
+      { lessonNotes: { a: { text: "аккаунт", updatedAt: "2026-12-05T00:00:00Z" } } },
+    );
+    expect(m.lessonNotes?.a.text).toBe("браузер");
+    expect(m.lessonNotes?.b.text).toBe("только тут");
+    expect(mergeStates({}, {}).lessonNotes).toBeUndefined();
+  });
 });

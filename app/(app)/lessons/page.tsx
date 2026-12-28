@@ -13,6 +13,7 @@ import { certificateEnabled, lessonPassed } from "@/lib/certificates";
 import CourseCertificate from "@/components/lessons/CourseCertificate";
 import { fmtOf } from "@/lib/format";
 import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
+import { hasContent } from "@/lib/lessonNotes";
 
 const TOPIC_TABS = ["all", "SAT Math", "SAT Reading & Writing", "IELTS", "Эссе и гранты"] as const;
 
@@ -26,16 +27,26 @@ export default function LessonsPage() {
   const recommended = lastWeak ? lessonsForDomainsIn(LESSONS, lastWeak.weakDomains ?? []) : [];
   const courses = COURSES.filter((c) => topic === "all" || c.topic === topic);
   const locked = (isPro: boolean) => isPro && !limits.proLessons;
+  const notes = store?.lessonNotes ?? {};
+  const notesCount = LESSONS.filter((l) => hasContent(notes[l.id])).length;
 
   // Повторение и карточки — компактно и ниже первого курса: первый урок виден на телефоне сразу.
   const tools = (
-    <div className="grid gap-3 lg:grid-cols-2">
+    <div className="flex flex-wrap gap-3 [&>*]:flex-[1_1_340px]">
       <ReviewBanner />
       <Link href="/flashcards" className="card lift flex flex-col gap-3 p-5 hover:border-primary-mid sm:flex-row sm:items-center sm:gap-4">
         <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary-soft text-primary"><I.Cards size={20} /></span>
         <span className="min-w-0 flex-1">
           <b className="block text-[16px]">Флеш-карточки</b>
           <span className="mt-0.5 block text-sm text-body">Слова IELTS и SAT, связки для эссе, формулы и свои колоды — с повторением по расписанию.</span>
+        </span>
+        <span className="btn-secondary flex-none self-start px-4 py-2 text-sm sm:self-center">Открыть</span>
+      </Link>
+      <Link href="/lessons/notes" className="card lift flex flex-col gap-3 p-5 hover:border-primary-mid sm:flex-row sm:items-center sm:gap-4">
+        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-orange-soft text-orange"><I.Note size={20} /></span>
+        <span className="min-w-0 flex-1">
+          <b className="block text-[16px]">{notesCount ? `Мои заметки: ${notesCount}` : "Мои заметки"}</b>
+          <span className="mt-0.5 block text-sm text-body">Заметки к урокам, важные пункты конспектов и сохранённые уроки — с поиском.</span>
         </span>
         <span className="btn-secondary flex-none self-start px-4 py-2 text-sm sm:self-center">Открыть</span>
       </Link>
@@ -108,6 +119,8 @@ export default function LessonsPage() {
                             <span>{`${l.minutes} мин`}</span>
                             {closed ? <ProBadge /> : !l.isPro && <span>бесплатно</span>}
                             {p?.quizScore != null && <span>{`тест ${Math.round(p.quizScore * 100)}%`}</span>}
+                            {notes[l.id]?.saved && <span className="flex items-center gap-1 text-primary"><I.Bookmark size={13} filled />сохранён</span>}
+                            {notes[l.id]?.text.trim() && <span className="flex items-center gap-1"><I.Note size={13} />заметка</span>}
                           </div>
                         </div>
                         <I.ChevronRight size={18} className="flex-none text-muted" />

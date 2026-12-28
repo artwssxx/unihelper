@@ -91,6 +91,8 @@ export interface Stored {
   strengthHistory?: { score: number; at: string }[];
   events?: Record<string, EventRegistration>;
   lessons?: Record<string, { watched: boolean; quizScore?: number }>;
+  /** Заметки к урокам, отмеченные пункты конспекта и сохранённые уроки (lib/lessonNotes.ts). Только для самого ученика. */
+  lessonNotes?: import("./lessonNotes").LessonNotes;
   portfolio?: PortfolioState;
   essays?: EssayVersion[];
   /** Эссе с версиями и разборами (проверка, глубокое чтение, под программы). Заменяют старый список essays. */

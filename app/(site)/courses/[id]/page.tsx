@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import * as I from "@/components/icons";
+import LessonCalc from "@/components/lessons/LessonCalc";
 import LessonQuiz from "@/components/lessons/LessonQuiz";
 import { ProfileCta, ShareTelegram, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import StickyCta from "@/components/site/StickyCta";
@@ -41,11 +42,12 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
   return (
     <div className="min-h-screen">
       <SiteHeader active="/courses" />
-      <main className="mx-auto max-w-[860px] space-y-6 px-4 pt-4 sm:px-6 sm:pt-6">
+      <main className="calc-shift mx-auto max-w-[860px] space-y-6 px-4 pt-4 sm:px-6 sm:pt-6">
         <PageHeader
           back={{ href: "/courses", label: course?.title ?? "Курсы" }}
           eyebrow={<span className="uppercase">{`${course?.topic ?? "Урок"} · ${lesson.minutes} мин`}</span>}
           title={lesson.title}
+          actions={course?.topic === "SAT Math" && !lesson.isPro ? <LessonCalc /> : undefined}
         />
 
         {lesson.isPro ? (
