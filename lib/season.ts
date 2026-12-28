@@ -9,19 +9,23 @@ export type Season = {
   snow: boolean;
   /** Гирлянда под меню главной и под шапкой кабинета. */
   garland: boolean;
-  /** Снежные шапки на карточках и зимний лис на первом экране. */
+  /** Снежные шапки на карточках. */
   caps: boolean;
+  /** Ёлочные шары на нитях, лис со снегом на шапочке, письмо-подарок с лентой. */
+  decor: boolean;
+  /** Поздравление на первом экране главной (декабрь — «С наступающим», 1–14 января — «С Новым годом»). */
+  greeting: boolean;
 };
 
 export const SEASON_KEY = "site_season";
 export const SEASON_LS = "uh-season";
-export const DEFAULT_SEASON: Season = { winter: false, snow: true, garland: true, caps: true };
+export const DEFAULT_SEASON: Season = { winter: false, snow: true, garland: true, caps: true, decor: true, greeting: true };
 
 /** Приводит любое сохранённое значение к Season (неизвестное — по умолчанию). */
 export function parseSeason(v: unknown): Season {
   const o = v && typeof v === "object" ? (v as Record<string, unknown>) : {};
   const b = (k: keyof Season) => (typeof o[k] === "boolean" ? (o[k] as boolean) : DEFAULT_SEASON[k]);
-  return { winter: b("winter"), snow: b("snow"), garland: b("garland"), caps: b("caps") };
+  return { winter: b("winter"), snow: b("snow"), garland: b("garland"), caps: b("caps"), decor: b("decor"), greeting: b("greeting") };
 }
 
 /** Страницы без украшений: мок-экзамен (ничего не должно отвлекать), админка, бланк сертификата, опубликованное портфолио. */
@@ -31,13 +35,19 @@ export function seasonAllowed(path: string): boolean {
 }
 
 /** Какие части показывать на этой странице. */
-export function seasonParts(s: Season, path: string): { snow: boolean; garland: boolean; caps: boolean } {
+export type SeasonParts = { snow: boolean; garland: boolean; caps: boolean; decor: boolean; greeting: boolean };
+export function seasonParts(s: Season, path: string): SeasonParts {
   const on = s.winter && seasonAllowed(path);
-  return { snow: on && s.snow, garland: on && s.garland, caps: on && s.caps };
+  return { snow: on && s.snow, garland: on && s.garland, caps: on && s.caps, decor: on && s.decor, greeting: on && s.greeting };
 }
 
-/** Флаги для <html>: data-winter (зима включена) и data-winter-caps — их ставит скрипт в <head> до отрисовки по кешу. */
-export function seasonFlags(s: Season): string {
-  if (!s.winter) return "";
-  return ["w", s.snow ? "s" : "", s.garland ? "g" : "", s.caps ? "c" : ""].join("");
+/** Какое поздравление сейчас уместно (по дате в Ташкенте): декабрь — «скоро», 1–14 января — «наступил», иначе нет. */
+export function greetingKind(now: Date): { kind: "soon" | "ny"; year: number } | null {
+  const t = new Date(now.getTime() + 5 * 3600 * 1000); // UTC+5
+  const m = t.getUTCMonth(), d = t.getUTCDate(), y = t.getUTCFullYear();
+  if (m === 11) return { kind: "soon", year: y + 1 };
+  if (m === 0 && d <= 14) return { kind: "ny", year: y };
+  return null;
 }
+
+

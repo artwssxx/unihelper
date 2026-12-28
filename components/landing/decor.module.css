@@ -1,0 +1,40 @@
+/* Дневное небо светлой темы (вместо звёзд): воздушные шары, бумажный самолётик со следом, облачка, блики.
+   В тёмной теме не показывается. Анимации — только transform, вне экрана паузу ставит .rest у секции. */
+.day { position: absolute; pointer-events: none; z-index: 0; }
+:global([data-theme="dark"]) .day { display: none; }
+
+.balloon { width: var(--w); animation: bob var(--t, 9s) ease-in-out var(--d, 0s) infinite alternate; }
+.balloon img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 26px rgba(40, 60, 130, 0.16)); }
+.far img { opacity: 0.88; filter: saturate(0.85) drop-shadow(0 14px 18px rgba(40, 60, 130, 0.1)); }
+@keyframes bob { from { transform: translate(0, 0) rotate(-2deg); } to { transform: translate(var(--dx, 14px), -18px) rotate(2deg); } }
+
+.puff { width: var(--w); aspect-ratio: 2.4; animation: drift var(--t, 70s) ease-in-out infinite alternate;
+  background:
+    radial-gradient(32% 62% at 28% 66%, #fff 52%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(30% 78% at 52% 44%, #fff 52%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(28% 58% at 74% 64%, #fff 52%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(46% 30% at 50% 82%, #fff 55%, rgba(255, 255, 255, 0) 75%);
+  filter: drop-shadow(0 10px 12px rgba(70, 100, 180, 0.12)); opacity: var(--o, 0.95); }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--dx, 60px)); } }
+
+.flight { width: var(--w); aspect-ratio: 3; }
+.flight svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail { fill: none; stroke: rgba(47, 98, 232, 0.35); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.plane { position: absolute; right: -4%; top: -14%; width: 20%; animation: glide 6s ease-in-out infinite alternate; }
+.plane img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 14px rgba(40, 60, 130, 0.18)); }
+@keyframes glide { from { transform: translate(0, 0) rotate(-3deg); } to { transform: translate(6px, -8px) rotate(2deg); } }
+
+/* блик солнца — четырёхлучевая звёздочка тёплого цвета */
+.glint { width: var(--w, 34px); aspect-ratio: 1; animation: tw 4.5s ease-in-out var(--d, 0s) infinite;
+  background: radial-gradient(ellipse 50% 5%, #fff 0 10%, rgba(255, 214, 150, 0.7) 32%, transparent), radial-gradient(ellipse 5% 50%, #fff 0 10%, rgba(255, 214, 150, 0.7) 32%, transparent), radial-gradient(closest-side, #fff 0 7%, rgba(255, 200, 120, 0.45) 22%, transparent 60%); }
+@keyframes tw { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+
+.dOnly { display: block; }
+.mOnly { display: none; }
+@media (max-width: 860px) {
+  .dOnly { display: none; }
+  .mOnly { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .balloon, .puff, .plane, .glint { animation: none; }
+}

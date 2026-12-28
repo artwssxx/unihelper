@@ -10,7 +10,7 @@ export async function GET() {
   return NextResponse.json(await getSeason());
 }
 
-const body = z.object({ winter: z.boolean(), snow: z.boolean(), garland: z.boolean(), caps: z.boolean() });
+const body = z.object({ winter: z.boolean(), snow: z.boolean(), garland: z.boolean(), caps: z.boolean(), decor: z.boolean(), greeting: z.boolean() });
 
 export async function POST(req: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

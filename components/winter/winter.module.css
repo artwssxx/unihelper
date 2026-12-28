@@ -18,3 +18,11 @@
   .bulb { opacity: 1; }
   .halo { opacity: 0.25; }
 }
+
+/* Ёлочные шары на нитях */
+.baubles { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 6; pointer-events: none; }
+.bauble { position: absolute; top: 0; transform-origin: 50% 0; animation: sway var(--t) ease-in-out var(--d) infinite alternate, fadeIn 1s ease both; }
+.string { display: block; width: 1.5px; height: var(--len); margin: 0 auto; background: linear-gradient(rgba(140, 160, 210, 0.15), rgba(140, 160, 210, 0.75)); }
+.bauble img { display: block; width: 100%; height: auto; margin-top: -4px; filter: drop-shadow(0 12px 14px rgba(10, 18, 50, 0.3)); }
+@keyframes sway { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }
+@media (prefers-reduced-motion: reduce) { .bauble { animation: none; } }

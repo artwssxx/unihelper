@@ -1,5 +1,7 @@
 # Объекты UniHelper для сайта: лис (первый экран), монета UniCoin, кубок, письмо о зачислении с сургучной печатью.
 # Запуск: bl/bin/python render/scenes.py <kind> <logo.json> <out.png> [samples] [size]
+# kind: fox | coin | cup | letter — основные; fox-winter, letter-gift, bauble-<orange|blue|white|gold> — зимний слой;
+# balloon-<orange|blue>, plane — дневное небо светлой темы (свет дневной).
 import sys, os, math, json, bpy, bmesh
 sys.path.insert(0, os.path.dirname(__file__))
 import uh
@@ -42,10 +44,112 @@ def bevel(ob, w, segs=6):
 
 root = bpy.data.objects.new('root', None); bpy.context.collection.objects.link(root)
 
+def snow_cap_path():
+    # Сугроб на шапочке выпускника: вдоль задних рёбер доски (L→T→R в координатах логотипа 876×1000) — сверху бугры,
+    # снизу неровный край со «сосульками»; к углам тоньше. Кисточка и пуговица остаются видны.
+    L, T, R = (88, 470), (279, 320), (512, 350)
+    pts = []
+    for a, b, n in ((L, T, 34), (T, R, 40)):
+        for i in range(n):
+            t = i / n; pts.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    pts.append(R)
+    N = len(pts); top = []; bot = []
+    for i, (x, y) in enumerate(pts):
+        u = i / (N - 1)
+        j0, j1 = max(0, i - 1), min(N - 1, i + 1)
+        dx, dy = pts[j1][0] - pts[j0][0], pts[j1][1] - pts[j0][1]; ln = math.hypot(dx, dy)
+        nx, ny = dy / ln, -dx / ln  # наружу (вверх от доски)
+        taper = math.sin(math.pi * u) ** .55
+        bump = 5 + 9 * abs(math.sin(u * 23)) * taper
+        top.append((x + nx * bump, y + ny * bump))
+        depth = (8 + 40 * taper) + 7 * math.sin(u * 37) * taper
+        if any(abs(u - c) < .018 for c in (.2, .47, .71, .86)): depth += 20 * taper
+        bot.append((x - nx * depth, y - ny * depth))
+    ring = top + bot[::-1]
+    return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in ring) + ' Z'
+
+
+def ear_snow_path(tip, axis, length):
+    # снежок на кончике уха: капля вдоль ребра уха
+    (x, y), (ax, ay) = tip, axis; ln = math.hypot(ax, ay); ax, ay = ax / ln, ay / ln; px, py = -ay, ax
+    ring = []
+    for i in range(28):
+        a = i / 28 * math.tau
+        r = length * (.5 + .5 * math.cos(a)); w = length * .32 * math.sin(a) * (1 + .25 * math.sin(a * 5))
+        ring.append((x + ax * r + px * w, y + ay * r + py * w))
+    return 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in ring) + ' Z'
+
+
+def day_lights():
+    # дневной свет для светлой темы: тёплое солнце сверху-слева, голубое небо заполняет тени
+    uh.area('sun', (-2.2, -2.4, 3.0), 420, (1, .95, .86), 2.2)
+    uh.area('sky', (2.4, -1.6, 1.2), 160, (.72, .82, 1), 2.6)
+    uh.area('bounce', (0, -2.0, -1.8), 60, (1, .97, .92), 3.0)
+    world = bpy.data.worlds.new('day'); sc.world = world; world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (.55, .68, .95, 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .45
+
+
 if kind == 'fox':
     lg = uh.logo(layers, M); lg.parent = root
     root.rotation_euler = (math.radians(90), 0, math.radians(22))
     cam = uh.camera(sc, (.25, -4.4, .2), (0, 0, .02), 85)
+
+elif kind == 'fox-winter':
+    lg = uh.logo(layers, M, rim=True); lg.parent = root
+    snow = uh.mat('snow', '#f6f8ff', .62, coat=0., sss=.55)
+    front = (.055 + .022) + .03
+    parts = [uh.curve_obj('snowcap', snow_cap_path(), .018, .016, front, snow),
+             uh.curve_obj('snowearL', ear_snow_path((4, 98), (1, .62), 62), .012, .012, front - .012, snow),
+             uh.curve_obj('snowearR', ear_snow_path((488, 6), (-.12, 1), 60), .012, .012, front - .012, snow)]
+    for p in parts: p.parent = lg
+    root.rotation_euler = (math.radians(90), 0, math.radians(22))
+    cam = uh.camera(sc, (.25, -4.4, .2), (0, 0, .02), 85)
+
+elif kind.startswith('bauble'):
+    col = kind.split('-')[1]
+    body_m = {'orange': M['orange'], 'blue': M['blue'], 'white': M['white'], 'gold': M['gold']}[col]
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=.5); b = bpy.context.active_object
+    for p in b.data.polygons: p.use_smooth = True
+    b.data.materials.append(body_m); b.parent = root
+    band_m = M['white'] if col == 'gold' else M['gold']
+    for z, r in ((.0, .5), (.16, .474), (-.16, .474)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r + .004, minor_radius=.012 if z == 0 else .007, major_segments=160, minor_segments=16, location=(0, 0, z))
+        t = bpy.context.active_object; t.data.materials.append(band_m); t.parent = root
+        for p in t.data.polygons: p.use_smooth = True
+    cap = spin('cap', [(0, .44), (.12, .44), (.13, .47), (.12, .6), (0, .6)], M['goldsoft'], 64); cap.parent = root
+    bpy.ops.mesh.primitive_torus_add(major_radius=.055, minor_radius=.012, location=(0, 0, .66), rotation=(math.radians(90), 0, 0))
+    ring = bpy.context.active_object; ring.data.materials.append(M['gold']); ring.parent = root
+    root.rotation_euler = (0, 0, math.radians(-18))
+    cam = uh.camera(sc, (0, -3.2, .35), (0, 0, .06), 85)
+
+elif kind.startswith('balloon'):
+    col = M[kind.split('-')[1]]
+    prof = [(.1, 0), (.16, .08), (.34, .3), (.52, .62), (.6, .88), (.6, 1.06), (.52, 1.24), (.34, 1.37), (0, 1.42)]
+    env = spin('env', prof, M['white'], 24); env.parent = root
+    env.data.materials.append(col)
+    for f in env.data.polygons:
+        a = math.atan2(f.center.y, f.center.x) % math.tau
+        f.material_index = int(a / math.tau * 24) % 2
+    env.modifiers['sub'].levels = env.modifiers['sub'].render_levels = 2
+    wicker = uh.mat('wicker', '#9a6a3a', .7, coat=0.)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, -.32)); bk = bpy.context.active_object; bk.scale = (.2, .2, .17); bevel(bk, .02, 4)
+    bk.data.materials.append(wicker); bk.parent = root
+    for sx in (1, -1):
+        for sy in (1, -1):
+            r = arc_tube('rope', [(sx * .09, sy * .09, -.24), (sx * .1, sy * .1, -.1), (sx * .1, sy * .1, .02)], .006, M['navy']); r.parent = root
+    root.rotation_euler = (math.radians(6), 0, math.radians(14))
+    cam = uh.camera(sc, (0, -4.6, .9), (0, 0, .55), 70)
+
+elif kind == 'plane':
+    me = bpy.data.meshes.new('plane'); bm = bmesh.new()
+    V = [bm.verts.new(p) for p in [(0, .9, 0), (-.55, -.42, .07), (0, -.42, 0), (.55, -.42, .07), (0, -.42, -.16), (-.06, -.42, 0), (.06, -.42, 0)]]
+    for f in [(0, 1, 5), (0, 6, 3), (0, 5, 4), (0, 4, 6)]: bm.faces.new([V[i] for i in f])
+    bm.to_mesh(me); bm.free()
+    pl = bpy.data.objects.new('plane', me); bpy.context.collection.objects.link(pl); pl.data.materials.append(M['paper'])
+    sol = pl.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = .006; pl.parent = root
+    root.rotation_euler = (math.radians(14), math.radians(-28), math.radians(-58))
+    cam = uh.camera(sc, (0, -3.4, 1.1), (0, 0, 0), 70)
 
 elif kind == 'coin':
     bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=.5, depth=.07); c = bpy.context.active_object
@@ -75,7 +179,7 @@ elif kind == 'cup':
     root.rotation_euler = (0, 0, math.radians(-14)); root.location.z = -.5
     cam = uh.camera(sc, (0, -4.2, .55), (0, 0, 0.02), 70)
 
-elif kind == 'letter':
+elif kind in ('letter', 'letter-gift'):
     # конверт закрыт клапаном, сверху выглядывает письмо с золотой полосой, на клапане — сургучная печать с золотым лисом
     bpy.ops.mesh.primitive_cube_add(size=1); env = bpy.context.active_object; env.scale = (1.1, .72, .02); bevel(env, .008, 4)
     env.data.materials.append(M['paper']); env.parent = root
@@ -91,9 +195,21 @@ elif kind == 'letter':
     seal = spin('seal', [(0, 0), (.15, 0), (.17, .012), (.165, .03), (.14, .04), (0, .042)], M['wax'], 96); seal.location = (0, -.08, .016); seal.parent = root
     em = uh.logo(layers, M, scale=.2, body=.01, bev=.004, rim=False, only=[], body_mat=M['gold'])
     em.location = (.004, -.078, .06); em.parent = root
+    if kind == 'letter-gift':
+        satin = uh.mat('satin-blue', '#2f62e8', .22, coat=.4, coat_rough=.15, aniso=.6)
+        for sc_, loc in (((.11, .74, .006), (0, 0, .03)), ((1.12, .11, .006), (0, -.08, .03))):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=loc); rb = bpy.context.active_object; rb.scale = sc_; bevel(rb, .002, 2)
+            rb.data.materials.append(satin); rb.parent = root
+        for side in (1, -1):
+            loop = arc_tube('bow', [(0, -.08, .05), (side * .2, .02, .11), (side * .42, -.03, .08), (side * .38, -.2, .05), (side * .14, -.15, .06), (0, -.08, .05)], .028, satin); loop.parent = root
+            tail = arc_tube('tail', [(0, -.1, .045), (side * .1, -.24, .038), (side * .2, -.34, .034)], .024, satin); tail.parent = root
+        seal.location.z = .06; em.location.z = .104
     root.rotation_euler = (math.radians(58), math.radians(4), math.radians(-16))
     cam = uh.camera(sc, (0, -3.6, .9), (0, .02, .1), 70)
 
-uh.night_world(sc); uh.night_lights()
+if kind.startswith('balloon') or kind == 'plane':
+    day_lights()
+else:
+    uh.night_world(sc); uh.night_lights()
 uh.render(sc, out, size, size, samples)
 print('done', out)

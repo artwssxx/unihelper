@@ -50,10 +50,10 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #060a18;
-  --bg2: #0b1230;
-  --surface: #0d1431;
-  --surface-solid: #111a3a;
+  --bg: #0b1433;
+  --bg2: #0f1a42;
+  --surface: #121d4b;
+  --surface-solid: #16234f;
   --surface-border: rgba(255, 255, 255, 0.08);
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.14);
@@ -76,7 +76,9 @@
   --glow2: rgba(255, 150, 80, 0.08);
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
   --inv: #121b46;
-  --cta-glow: rgba(238, 127, 79, 0.3);
+  --cta: linear-gradient(180deg, #7290ff, #3f5de9);
+  --on-cta: #ffffff;
+  --cta-glow: rgba(91, 124, 255, 0.45);
   --inv-muted: #a3adc6;
   --inv-surface: rgba(255, 255, 255, 0.06);
   --inv-line: rgba(255, 255, 255, 0.1);
@@ -344,11 +346,11 @@ html[data-lang]:not([data-tr]) body {
 
 /* ── Ночь над облаками: главная в новом стиле (components/landing/night.module.css), одинаково в обеих темах ── */
 :root {
-  --nt-bg: #060a18;
-  --nt-glow: #22306c;
-  --nt-glow-2: #121b46;
-  --nt-panel: #0d1431;
-  --nt-screen: #091030;
+  --nt-bg: #0b1433;
+  --nt-glow: #2d3f8f;
+  --nt-glow-2: #18256a;
+  --nt-panel: #121d4b;
+  --nt-screen: #0e1841;
   --nt-line: rgba(255, 255, 255, 0.09);
   --nt-line-2: rgba(255, 255, 255, 0.16);
   --nt-fill: rgba(255, 255, 255, 0.05);
@@ -370,10 +372,10 @@ html[data-lang]:not([data-tr]) body {
   --nt-card-orange-2: #c4532a;
   --nt-shadow: rgba(0, 0, 0, 0.85);
   --nt-warm: rgba(255, 140, 60, 0.26);
-  --nt-pro: #1a2763;
-  --nt-nav: rgba(10, 15, 38, 0.72);
-  --nt-shade: rgba(6, 10, 24, 0.8);
-  --nt-veil: rgba(6, 10, 24, 0.94);
+  --nt-pro: #1e2e74;
+  --nt-nav: rgba(17, 27, 66, 0.76);
+  --nt-shade: rgba(11, 20, 51, 0.8);
+  --nt-veil: rgba(11, 20, 51, 0.94);
   --nt-sel-bg: #eef1fa;
   --nt-sel-ink: #14214d;
   --nt-on-color: #f4f6ff;
@@ -384,6 +386,11 @@ html[data-lang]:not([data-tr]) body {
   --nt-cloud-op: 0.78;
   --nt-stars-op: 1;
   --nt-sky-fade: 180px;
+  /* Главная кнопка: ночью — кобальт (оранжевый на тёмно-синем смотрелся дёшево), днём — оранжевая */
+  --nt-cta: linear-gradient(180deg, #7290ff, #3f5de9);
+  --nt-on-cta: #ffffff;
+  --nt-cta-glow: rgba(91, 124, 255, 0.5);
+  --nt-eyebrow: #a9bcff;
 }
 /* Светлая тема главной — «утро над облаками»: бледное небо, тёплое солнце за лисом, дневные облака, белые карточки, звёзд нет.
    «Твой путь» остаётся ночной полосой: созвездие видно только ночью. */
@@ -420,6 +427,10 @@ html[data-lang]:not([data-tr]) body {
   --nt-cloud-op: 0.95;
   --nt-stars-op: 0;
   --nt-sky-fade: 70px;
+  --nt-cta: linear-gradient(180deg, #f6935f, #ea7440);
+  --nt-on-cta: #14214d;
+  --nt-cta-glow: rgba(238, 127, 79, 0.42);
+  --nt-eyebrow: #b84a1e;
 }
 
 /* ── Логотип UniHelper: лис в шапочке, профиль (components/brand/LogoMark.tsx, цвета исходного логотипа) ── */

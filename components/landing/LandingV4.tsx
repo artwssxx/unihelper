@@ -7,6 +7,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Garland from "@/components/winter/Garland";
 import SnowCap from "@/components/winter/SnowCap";
 import { useWinter } from "@/lib/useSeason";
+import { greetingKind } from "@/lib/season";
+import { DayDecor, HeroDecor } from "./Decor";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import LogoMark from "@/components/brand/LogoMark";
@@ -31,6 +33,42 @@ function useReducedMotion() {
 }
 
 /** Облака секции не плывут, пока секция за экраном. */
+/** Карусель на телефоне: какая карточка сейчас видна (по прокрутке) и переход к карточке по точке. */
+function useSwipe<E extends HTMLElement>() {
+  const ref = useRef<E>(null);
+  const [st, setSt] = useState({ i: 0, n: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const upd = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const k = max > 4 ? el.children.length : 0;
+      const i = k ? Math.round((el.scrollLeft / max) * (k - 1)) : 0;
+      setSt((p) => (p.i === i && p.n === k ? p : { i, n: k }));
+    };
+    upd();
+    el.addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    return () => { el.removeEventListener("scroll", upd); removeEventListener("resize", upd); };
+  }, []);
+  const go = (i: number) => {
+    const el = ref.current;
+    if (el) el.scrollTo({ left: ((el.scrollWidth - el.clientWidth) * i) / Math.max(1, st.n - 1), behavior: "smooth" });
+  };
+  return { ref, ...st, go };
+}
+
+function Dots({ c }: { c: { i: number; n: number; go: (i: number) => void } }) {
+  if (c.n < 2) return null;
+  return (
+    <div className={n.dots}>
+      {Array.from({ length: c.n }, (_, k) => (
+        <button key={k} type="button" aria-label={`${k + 1} / ${c.n}`} aria-current={k === c.i} className={k === c.i ? n.dotOn : undefined} onClick={() => c.go(k)} />
+      ))}
+    </div>
+  );
+}
+
 function useRest<E extends HTMLElement>() {
   const ref = useRef<E>(null);
   useEffect(() => {
@@ -234,6 +272,8 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
   const [wi, setWi] = useState(0);
   const fox = useRef<HTMLDivElement>(null);
   const rest = useRest<HTMLElement>();
+  const winter = useWinter();
+  const greet = winter.greeting ? greetingKind(new Date()) : null;
   useEffect(() => setWi(0), [t]);
   useEffect(() => {
     if (reduce) return;
@@ -258,9 +298,10 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
     <>
       <header id="top" className={n.hero} ref={rest}>
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
+        <HeroDecor />
         <div className={cx(n.obj, n.fox)} ref={fox}>
           <i className={n.halo} aria-hidden="true" />
-          <Image src="/landing/fox.webp" width={1218} height={1408} priority sizes="(max-width: 980px) 60vw, 36vw" alt={t.hero.foxAlt} />
+          <Image src={winter.decor ? "/landing/fox-winter.webp" : "/landing/fox.webp"} width={1218} height={1408} priority sizes="(max-width: 980px) 60vw, 36vw" alt={winter.decor ? t.hero.foxWinterAlt : t.hero.foxAlt} />
           <Spark x={56} y={4} size={54} />
           <Spark x={12} y={42} size={40} d={-2.3} />
           <Spark x={95} y={71} size={34} d={-4.1} />
@@ -268,7 +309,11 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
         <div className={cx(n.cl, n.clF)} aria-hidden="true" />
         <div className={cx(n.wrap, n.heroIn)}>
           <div className={n.copy}>
-            <span className={n.badge}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
+            {greet ? (
+              <span className={cx(n.badge, n.badgeNy)}><b>{greet.year}</b>{greet.kind === "soon" ? t.hero.nySoon : t.hero.nyHappy}</span>
+            ) : (
+              <span className={n.badge}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
+            )}
             <h1 className={n.h1}>
               {t.hero.pre}
               <span className={n.rot}><span key={`${wi}-${t.hero.rot[wi]}`} className={n.rotWord}>{t.hero.rot[wi]}</span></span>
@@ -363,8 +408,10 @@ function Range(props: { id: string; label: string; v: number; set: (x: number) =
 
 function Fit({ t }: { t: T }) {
   const { caps } = useWinter();
+  const swF = useSwipe<HTMLDivElement>();
   return (
     <section className={n.sec}>
+      <DayDecor v="fit" />
       <div className={n.wrap}>
         <div className={s.reveal}>
           <span className={n.eyebrow}>{t.fit.eyebrow}</span>
@@ -372,11 +419,12 @@ function Fit({ t }: { t: T }) {
           <p className={n.lead}>{t.fit.text}</p>
         </div>
         {/* Три карточки в ряд: всё читается сразу, при наведении карточка приподнимается на месте. */}
-        <div className={cx(n.cards, s.reveal)}>
+        <div ref={swF.ref} className={cx(n.cards, s.reveal)}>
           {t.fit.cards.map((c, i) => (
             <article key={c.title} className={n.card}>{caps && <SnowCap seed={i} />}<small>0{i + 1}</small><h3>{c.title}</h3><p>{c.text}</p></article>
           ))}
         </div>
+        <Dots c={swF} />
       </div>
     </section>
   );
@@ -540,6 +588,7 @@ const QR_CELLS = Array.from({ length: 49 }, (_, i) => {
 
 function Features({ t, reduce }: { t: T; reduce: boolean }) {
   const f = t.features;
+  const swB = useSwipe<HTMLDivElement>();
   const [hard, setHard] = useState(false);
   const [time, setTime] = useState(18 * 60 + 42);
   const [typed, setTyped] = useState(0);
@@ -575,13 +624,14 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
 
   return (
     <section id="features" className={n.sec}>
+      <DayDecor v="features" />
       <div className={n.wrap}>
         <div className={cx(n.head, s.reveal)}>
           <span className={n.eyebrow}>{f.eyebrow}</span>
           <h2 className={n.h2}>{f.titlePre}<span className={n.serif}>{f.titleAccent}</span>{f.titlePost}</h2>
         </div>
         {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету. */}
-        <div className={n.bento}>
+        <div ref={swB.ref} className={n.bento}>
           <div className={cx(n.panel, n.w2, n.mock, s.reveal)}>
             <div>
               <h3 className={n.h3}>{f.mocks.title}</h3>
@@ -638,6 +688,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
             </div>
           </Link>
         </div>
+        <Dots c={swB} />
       </div>
     </section>
   );
@@ -666,6 +717,7 @@ function Daily({ t }: { t: T }) {
   );
   return (
     <section id="more" className={n.sec}>
+      <DayDecor v="daily" />
       <div className={n.wrap}>
         <div className={cx(n.head, s.reveal)}>
           <span className={n.eyebrow}>{m.eyebrow}</span>
@@ -728,14 +780,16 @@ const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/demo#partners"];
 
 function Pricing({ t }: { t: T }) {
   const { caps } = useWinter();
+  const swP = useSwipe<HTMLDivElement>();
   return (
     <section id="pricing" className={n.sec}>
+      <DayDecor v="pricing" />
       <div className={n.wrap}>
         <div className={cx(n.head, s.reveal)}>
           <span className={n.eyebrow}>{t.pricing.eyebrow}</span>
           <h2 className={n.h2}>{t.pricing.titlePre}<span className={n.serif}>{t.pricing.titleAccent}</span>.</h2>
         </div>
-        <div className={n.plans}>
+        <div ref={swP.ref} className={n.plans}>
           {t.pricing.plans.map((p, i) => (
             <div key={i} className={cx(n.panel, n.plan, i === 1 && n.pop, s.reveal)}>
               {caps && <SnowCap seed={i + 1} />}
@@ -750,6 +804,7 @@ function Pricing({ t }: { t: T }) {
             </div>
           ))}
         </div>
+        <Dots c={swP} />
       </div>
     </section>
   );
@@ -779,15 +834,17 @@ function Faq({ t }: { t: T }) {
 
 function Cta({ t }: { t: T }) {
   const [c, setC] = useState<string | null>(null);
+  const winter = useWinter();
   const label = useMemo(() => t.cta.countries.find((x) => x.id === c)?.label, [c, t]);
   const rest = useRest<HTMLElement>();
   return (
     <section id="cta" className={n.final} ref={rest}>
+      <DayDecor v="final" />
       <div className={n.scene}>
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.letter)}>
           <div className={n.floaty}>
-            <Image src="/landing/letter.webp" width={762} height={670} sizes="(max-width: 860px) 70vw, 26vw" alt={t.cta.letterAlt} />
+            <Image src={winter.decor ? "/landing/letter-gift.webp" : "/landing/letter.webp"} width={762} height={670} sizes="(max-width: 860px) 70vw, 26vw" alt={t.cta.letterAlt} />
             <Spark x={47} y={58} size={40} /><Spark x={88} y={16} size={28} d={-3} />
           </div>
         </div>

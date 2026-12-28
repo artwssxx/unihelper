@@ -5,7 +5,8 @@
 
 - `uh.py` — общие материалы, логотип в объёме (контуры из `components/brand/logoPaths.ts`), свет, камера, рендер.
 - `scenes.py <fox|coin|cup|letter> <logo.json> <out.png> [samples] [size]` — объекты.
-- `clouds3d.py <out.png> <seed> <w> <h> <samples> <back|front>` — полоса облаков, бесшовная по горизонтали (для бесконечного дрейфа).
+- `clouds3d.py <out.png> <seed> <w> <h> <samples> <back|front> [night|day]` — полоса облаков, бесшовная по горизонтали (для бесконечного дрейфа); `day` — дневные облака светлой темы.
+- Зима и дневное небо: `scenes.py fox-winter` (рендерить 2300 и обрезать тем же кадром, что `fox.webp`: 526,477–1744,1885), `letter-gift` (кадр `letter.webp`), `bauble-<orange|blue|white|gold>` (общий кадр 3:4 → 300×400), `balloon-<orange|blue>` (420×640, дневной свет), `plane` (400 px).
 - `logo_json.py` — слои логотипа в JSON, `export.py` — обрезка и WebP.
 
 ```

@@ -20,6 +20,8 @@ export interface LandingDict {
     sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
     /** Подпись к рендеру лиса на первом экране. */
     foxAlt: string;
+    /** Зимнее оформление: поздравление вместо «новое» (включается в админке). */
+    nySoon: string; nyHappy: string; foxWinterAlt: string;
   };
   marquee: string[];
   play: {
@@ -70,6 +72,7 @@ const ru: LandingDict = {
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
     cta: "Оценить профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", foxLabel: "Юни, лис-помощник UniHelper, играет с кубиками вузов", sticker: "без «шансов в %»", essay: "Эссе",
     foxAlt: "Лис UniHelper в шапочке выпускника — эмаль и золото",
+    nySoon: "С наступающим Новым годом!", nyHappy: "С Новым годом!", foxWinterAlt: "Лис UniHelper со снегом на шапочке выпускника",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "Need-based aid США", "Частные вузы Узбекистана", "IELTS", "SAT"],
   play: {
@@ -167,6 +170,7 @@ const uz: LandingDict = {
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
     cta: "Profilni baholash", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", foxLabel: "Yuni — UniHelper tulki-yordamchisi universitet kubiklari bilan o‘ynayapti", sticker: "«% imkoniyat»siz", essay: "Esse",
     foxAlt: "Bitiruvchi qalpog‘idagi UniHelper tulkisi — emal va oltin",
+    nySoon: "Kirib kelayotgan Yangi yil bilan!", nyHappy: "Yangi yilingiz bilan!", foxWinterAlt: "Bitiruvchi qalpog‘ida qor bilan UniHelper tulkisi",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "AQShda need-based aid", "O‘zbekistondagi xususiy OTMlar", "IELTS", "SAT"],
   play: {
@@ -264,6 +268,7 @@ const en: LandingDict = {
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
     cta: "Assess my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", foxLabel: "Yuni, the UniHelper fox, playing with university blocks", sticker: "no “% chances”", essay: "Essay",
     foxAlt: "The UniHelper fox in a graduation cap — enamel and gold",
+    nySoon: "Happy holidays!", nyHappy: "Happy New Year!", foxWinterAlt: "The UniHelper fox with snow on its graduation cap",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "US need-based aid", "Private universities in Uzbekistan", "IELTS", "SAT"],
   play: {
