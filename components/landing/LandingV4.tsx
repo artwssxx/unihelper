@@ -310,10 +310,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
     addEventListener("scroll", draw, { passive: true });
     return () => removeEventListener("scroll", draw);
   }, [reduce]);
-  const pos = [
-    { left: "3%", top: 90 }, { left: "38%", top: 110 }, { left: "55%", top: 235, width: 220 }, { left: "27%", top: 480 }, { left: "66%", top: 560 },
-  ];
-  const d = "M80 60 C 420 60, 700 40, 900 150 S 1150 330, 820 390 S 200 380, 160 520 S 500 720, 1120 700";
+  const d = "M" + SKY.map(([x, y]) => `${x} ${y}`).join(" L");
   return (
     <section id="path" className={s.pathSec}>
       <div className={s.wrap}>
@@ -321,8 +318,19 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
           <div className={s.eyebrow}>{t.path.eyebrow}</div>
           <h2 className={s.h2}>{t.path.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{t.path.titleAccent}</span>.</h2>
         </div>
+        {/* На телефоне — маленькая карта созвездия над списком шагов. */}
+        <svg className={s.skyMini} viewBox={`0 60 ${SKY_W} 640`} aria-hidden="true">
+          {SKY_BG.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * 2.4} style={{ fill: "var(--muted)" }} opacity={0.35} />)}
+          <path d={d} fill="none" style={{ stroke: "var(--pri)" }} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
+          {SKY.map(([x, y], i) => (
+            <g key={i}>
+              <circle cx={x} cy={y} r={i === 4 ? 26 : 20} style={{ fill: i === 4 ? "var(--acc)" : "var(--pri)" }} />
+              <text x={x} y={y + 11} textAnchor="middle" fontSize="30" fontWeight="800" style={{ fill: "#fff" }}>{i + 1}</text>
+            </g>
+          ))}
+        </svg>
         <div className={s.pathWrap} ref={wrap}>
-          <svg className={s.pathSvg} viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+          <svg className={s.pathSvg} viewBox={`0 0 ${SKY_W} ${SKY_H}`} aria-hidden="true">
             <defs>
               <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" style={{ stopColor: "var(--pri)" }} />
@@ -330,24 +338,44 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
                 <stop offset="1" style={{ stopColor: "var(--acc)" }} />
               </linearGradient>
             </defs>
-            <path d={d} fill="none" style={{ stroke: "var(--pri-tint)" }} strokeWidth="26" strokeLinecap="round" />
-            <path ref={road} d={d} fill="none" stroke="url(#rg)" strokeWidth="6" strokeLinecap="round" />
+            {SKY_BG.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * 1.6} style={{ fill: "var(--muted)" }} opacity={0.45} />)}
+            <path d={d} fill="none" style={{ stroke: "var(--pri-tint)" }} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+            <path ref={road} d={d} fill="none" stroke="url(#rg)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {t.path.steps.map((st, i) => (
-            <div key={st.title} className={s.ms} style={{ left: pos[i].left, top: pos[i].top, width: pos[i].width }}>
+          {t.path.steps.map((st, i) => {
+            const [x, y] = SKY[i];
+            const above = SKY_ABOVE[i], right = i === 4;
+            return (
               <div
-                className={s.dot}
-                style={i === 4 ? { width: 30, height: 30, background: "var(--acc)", borderColor: "var(--acc)", boxShadow: "0 0 0 6px var(--acc-tint)" } : i >= 2 ? { borderColor: "var(--pri2)" } : undefined}
-              />
-              <h4>{st.title}</h4>
-              <p>{st.text}</p>
-            </div>
-          ))}
+                key={st.title}
+                className={cx(s.ms, above && s.msAbove, right && s.msRight)}
+                style={{ left: `calc(${(x / SKY_W) * 100}% ${right ? "+" : "-"} 11px)`, top: `calc(${(y / SKY_H) * 100}% ${above ? "+" : "-"} 11px)` }}
+              >
+                <div
+                  className={s.dot}
+                  style={i === 4 ? { width: 30, height: 30, background: "var(--acc)", borderColor: "var(--acc)", boxShadow: "0 0 0 6px var(--acc-tint)", transform: "translate(4px, -4px)" } : i >= 2 ? { borderColor: "var(--pri2)" } : undefined}
+                />
+                <h4>{st.title}</h4>
+                <p>{st.text}</p>
+              </div>
+            );
+          })}
         </div>
+        <p className={s.skyNote}>{t.path.sky}</p>
       </div>
     </section>
   );
 }
+
+// Путь — созвездие Лисички (Vulpecula) в классическом рисунке из 5 звёзд, по-настоящему: координаты Hipparcos
+// (d3-celestial, constellations.lines.json), проекция с равным масштабом, север вверху, восток слева — как на звёздной карте.
+// Шаги 1–5: 23 Vul (HIP 99874) → 15 Vul (98543) → 13 Vul (97886) → α Vul «Анзер» (95771) → 1 Vul (94703).
+// Фон — настоящие соседние звёзды до 6-й величины (среди них Альбирео из Лебедя), радиус — по яркости.
+const SKY_W = 1200, SKY_H = 800;
+const SKY: [number, number][] = [[80, 150], [331, 155], [462, 433], [886, 388], [1100, 636]];
+/** Подпись над звездой (у 15 Vul и Анзера), иначе под ней — чтобы текст не пересекал линии. */
+const SKY_ABOVE = [false, true, false, true, false];
+const SKY_BG: [number, number, number][] = [[1116, 648, 0.9], [1074, 512, 0.9], [986, 267, 1.0], [965, 13, 1.2], [929, 734, 0.9], [924, 750, 0.9], [882, 380, 0.9], [852, 139, 2.9], [851, 139, 1.1], [841, 241, 0.9], [781, 25, 0.9], [629, 305, 0.9], [559, 334, 0.9], [503, 544, 1.3], [487, 364, 0.9], [444, 414, 0.9], [364, 507, 0.9], [320, 378, 0.9], [315, 368, 1.0], [262, 742, 1.1], [232, 468, 1.1], [169, 219, 0.9], [148, 226, 0.9], [144, 251, 0.9], [106, 83, 1.0], [89, 318, 1.4], [85, 476, 1.0], [63, 388, 0.9]];
 
 const QR_CELLS = Array.from({ length: 49 }, (_, i) => {
   const r = Math.floor(i / 7), c = i % 7;

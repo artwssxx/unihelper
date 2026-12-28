@@ -131,9 +131,16 @@
 
 /* path */
 .pathSec { background: var(--surface); border-block: 1px solid var(--surface-border); padding: 100px 0 120px; }
-.pathWrap { position: relative; margin-top: 40px; height: 760px; }
+.pathWrap { position: relative; margin-top: 100px; aspect-ratio: 3 / 2; }
 .pathSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ms { position: absolute; width: 250px; }
+.ms { position: absolute; width: clamp(180px, 20vw, 250px); display: flex; flex-direction: column; align-items: flex-start; }
+.msAbove { flex-direction: column-reverse; transform: translateY(-100%); }
+.msAbove h4 { margin-top: 0 !important; }
+.msAbove p { margin-bottom: 12px !important; }
+.msRight { align-items: flex-end; text-align: right; transform: translateX(-100%); }
+.msAbove.msRight { transform: translate(-100%, -100%); }
+.skyMini { display: none; }
+.skyNote { margin: 56px auto 0; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--surface-solid); border: 5px solid var(--pri); box-shadow: 0 0 0 6px var(--pri-tint); }
 .ms h4 { margin: 12px 0 0; font-size: 20px; font-weight: 800; }
 .ms p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
@@ -206,9 +213,14 @@
   .bento { grid-template-columns: 1fr; }
   .c3, .c2, .c4 { grid-column: auto; }
   .moreGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ms { position: static; width: auto !important; margin-top: 24px; }
+  .ms, .msAbove, .msRight { position: static; width: auto !important; margin-top: 24px; flex-direction: column; align-items: flex-start; text-align: left; transform: none; }
+  .msAbove h4 { margin-top: 12px !important; }
+  .msAbove p { margin-bottom: 0 !important; }
+  .ms > div:first-child { transform: none !important; }
   .pathSvg { display: none; }
-  .pathWrap { height: auto; }
+  .pathWrap { aspect-ratio: auto; margin-top: 8px; }
+  .skyMini { display: block; width: 100%; max-width: 520px; height: auto; margin: 8px auto 0; }
+  .skyNote { margin-top: 18px; }
   .fan { height: auto; display: flex; flex-direction: column; gap: 14px; }
   .sc { position: static; width: auto; transform: none !important; }
   .hideM { display: none !important; }
