@@ -1,39 +1,11 @@
-/* Лендинг v4 (макет unihelper-landing-v4). Цвета — из глобальных токенов app/globals.css. */
-.root { overflow-x: hidden; }
+/* Лендинг: общие правила и блок «Твой путь» (карта неба). Остальные блоки — night.module.css. Цвета — токены app/globals.css. */
+/* clip, а не hidden: hidden делает корень контейнером прокрутки, и sticky-сцены (UniCoins) перестают прилипать */
+.root { overflow-x: clip; }
 .root a { color: inherit; text-decoration: none; }
 .root button { font-family: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .14em; color: var(--acc-text); }
-.h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1.03; font-weight: 800; letter-spacing: -.035em; margin: 14px 0 0; }
-.serif { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.muted { color: var(--muted); }
-/* Стекло с размытием — только у шапки (она одна и не двигается вместе с контентом).
-   Карточкам — сплошной фон без backdrop-filter: десятки размытий тормозят прокрутку на телефонах. */
-.glass { background: var(--surface); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--surface-border); box-shadow: var(--shadow); }
-.surf { background: var(--surface); border: 1px solid var(--surface-border); box-shadow: var(--shadow); }
-.surfSolid { background: var(--surface-solid); border: 1px solid var(--surface-border); box-shadow: var(--shadow); }
-.inv { background: radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--pri2) 38%, transparent), transparent 62%), radial-gradient(60% 70% at 0% 100%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 60%), var(--inv); color: var(--inv-text); border: 1px solid var(--inv-line); box-shadow: var(--shadow); }
-.inv .muted, .inv p { color: var(--inv-muted); }
-.glassInv { background: var(--inv-surface); border: 1px solid var(--inv-line); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 24px; border-radius: 14px; font-weight: 800; font-size: 16px; border: 0; transition: transform .2s, box-shadow .2s; cursor: pointer; }
-.btn:hover { transform: translateY(-2px); }
-.btnPri { background: var(--grad); color: #fff !important; box-shadow: 0 10px 28px color-mix(in srgb, var(--pri) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
-/* Выключенная основная кнопка — серая, как btn-primary в globals.css. */
-.btnPri:disabled, .btnPri[aria-disabled="true"] { background: var(--line); color: var(--muted) !important; box-shadow: none; cursor: not-allowed; transform: none; }
-.btnGhost { background: var(--surface-solid); border: 1px solid var(--line); color: var(--text); }
-.btnSm { padding: 11px 16px; font-size: 14px; min-height: 40px; }
-.textLink { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 800; }
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .in { opacity: 1; transform: none; }
-.pill { border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; white-space: nowrap; transition: background .3s, color .3s; }
-.tPri { background: var(--pri-tint); color: var(--pri-text); }
-.tAcc { background: var(--acc-tint); color: var(--acc-text); }
-.tNeu { background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--muted); }
-.tSolid { background: var(--grad); color: #fff; }
-.tWhite { background: #fff; color: var(--inv); }
-.inv .tNeu { background: rgba(255,255,255,.12); color: var(--inv-text); }
-.inv .tPri { background: color-mix(in srgb, var(--pri) 28%, transparent); color: #DCE5FF; }
-.inv .tAcc { background: color-mix(in srgb, var(--acc) 26%, transparent); color: #FFD9C6; }
 
 /* курсор-шапочка */
 .root, .root * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M17 4 2 11l15 7 15-7z' fill='%232F62E8' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M8 14.5v6c4.5 3.2 13.5 3.2 18 0v-6L17 18.8z' fill='%23111834' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M29 12v8' stroke='%23EE7F4F' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='29' cy='22' r='2.2' fill='%23EE7F4F' stroke='%23fff'/%3E%3C/svg%3E") 17 6, auto; }
@@ -41,93 +13,21 @@
 @media (pointer: coarse) { .root, .root * { cursor: auto !important; } }
 
 /* nav */
-.nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-.navIn { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-radius: 18px; padding: 10px 10px 10px 18px; }
-.brandLink { display: flex; align-items: center; gap: 10px; min-height: 40px; flex: none; }
-.brand { font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
-.navLinks { display: flex; gap: 24px; font-size: 15px; font-weight: 700; color: var(--muted); }
-.navLinks a:hover { color: var(--text); }
-.navAct { display: flex; gap: 8px; align-items: center; }
-.lang { display: inline-flex; border-radius: 12px; padding: 3px; border: 1px solid var(--line); background: var(--surface); }
-.lang button { border: 0; background: transparent; font-weight: 800; font-size: 12px; padding: 0 9px; min-height: 34px; min-width: 32px; border-radius: 9px; color: var(--muted); }
-.lang button[aria-pressed="true"] { background: var(--grad); color: #fff; }
 
 /* hero */
-.heroBg { position: relative; padding: 130px 0 40px; overflow: hidden; }
-.heroBg::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 80% 35%, var(--glow1), transparent 65%), radial-gradient(40% 50% at 60% 90%, var(--glow2), transparent 60%); pointer-events: none; }
-.heroBg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent); pointer-events: none; }
-.hero { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
-.hero h1 { font-size: clamp(46px, 7vw, 88px); line-height: .98; letter-spacing: -.045em; font-weight: 800; margin: 22px 0 0; }
-.badge { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 14px; font-weight: 700; box-shadow: none !important; }
-.badge b { background: var(--acc-strong); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12px; }
-.rot { display: inline-block; position: relative; }
-.rotWord { display: inline-block; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; animation: rotIn .6s cubic-bezier(.2,.8,.2,1); }
-@keyframes rotIn { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
-.underline { position: absolute; left: 0; bottom: -6px; width: 100%; height: 12px; }
 /* Орбита: --r1/--r2 — радиусы внешнего и внутреннего колец; по ним рисуются и пунктирные круги, и подписи. */
-/* Отрицательные поля по краям центрируют орбиту по колонке, даже когда она шире колонки (телефон) — в той же точке, что и лис. */
-.orbit { --r1: min(280px, 46vw); --r2: min(185px, 30vw); position: relative; width: min(560px, 92vw); aspect-ratio: 1; margin: 0 calc(50% - min(280px, 46vw)); }
-.ring { position: absolute; z-index: 2; inset: 0; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--text) 16%, transparent); animation: spin 60s linear infinite; }
-.r1 { --rr: var(--r1); inset: calc(50% - var(--r1)); }
-.r2 { --rr: var(--r2); inset: calc(50% - var(--r2)); border-style: solid; border-color: color-mix(in srgb, var(--text) 9%, transparent); animation-duration: 42s; animation-direction: reverse; }
-.chip { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--rr)); }
-.chip > span { position: absolute; transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); white-space: nowrap; border-radius: 999px; padding: 9px 14px; font-weight: 800; font-size: 14px; display: flex; gap: 8px; align-items: center; background: var(--surface-solid); border: 1px solid var(--surface-border); box-shadow: var(--shadow); animation: cs1 60s linear infinite; } /* движутся — без backdrop-filter, иначе размытие пересчитывается каждый кадр */
-.r2 .chip > span { animation: cs2 42s linear infinite; }
-@keyframes cs1 { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); } to { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a) - 360deg)); } }
-@keyframes cs2 { from { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); } to { transform: translate(-50%, -50%) rotate(calc(360deg - var(--a))); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-.chip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.core { position: absolute; inset: 31%; border-radius: 50%; background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--pri) 70%, #fff), var(--pri) 45%, var(--pri2)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 30px 90px color-mix(in srgb, var(--pri2) 45%, transparent), inset 0 2px 0 rgba(255,255,255,.35); }
-.core::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--pri) 35%, transparent); animation: pulse 3s ease-out infinite; }
-@keyframes pulse { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
-.coreLabel { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); white-space: nowrap; background: var(--surface-solid); color: var(--text); border: 1px solid var(--surface-border); box-shadow: var(--shadow); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; z-index: 3; }
-.coreLabel b { font-weight: 800; }
+/* Отрицательные поля по краям центрируют орбиту по колонке, даже когда она шире колонки (телефон) — в той же точке, что и лис. */ /* движутся — без backdrop-filter, иначе размытие пересчитывается каждый кадр */
 /* Маскот Юни в центре синего круга, за подписями орбиты (кольца выше, z-index 2). */
-.foxStage { position: absolute; left: 50%; top: 50%; width: calc(min(560px, 92vw) * 0.47); transform: translate(-50%, -54%); z-index: 1; }
-.foxStage svg { display: block; width: 100%; height: auto; }
-.sticker { position: absolute; z-index: 2; background: var(--acc-strong); color: #fff; font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 12px; transform: rotate(-8deg); box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 35%, transparent); }
 /* Наклейка — над орбитой, вне кольца подписей (раньше стояла на кольце и закрывала подписи). */
-.heroSticker { right: 0; top: -48px; z-index: 3; }
 
 /* marquee */
-.marquee { overflow: hidden; border-radius: 20px; padding: 18px 0; box-shadow: none !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.track { display: flex; gap: 44px; width: max-content; animation: slide 38s linear infinite; font-weight: 800; font-size: 22px; color: var(--muted); }
-.track span { display: flex; align-items: center; gap: 44px; }
 /* Разделитель — точка (не символ «✦»). */
-.track span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); flex: none; }
-@keyframes slide { to { transform: translateX(-50%); } }
 
 /* playground */
-.play { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px; }
-.ctrl { flex: 1 1 380px; min-width: 0; padding: 30px; border-radius: 28px; }
-.ctrl label { display: block; font-weight: 700; font-size: 15px; margin-top: 22px; }
-.ctrl label:first-child { margin-top: 0; }
-.row { display: flex; justify-content: space-between; align-items: baseline; }
-.ctrl output { font-weight: 800; color: var(--pri-text); font-size: 18px; }
-.ctrl input[type=range] { width: 100%; margin-top: 10px; accent-color: var(--pri); height: 28px; }
-.toggle { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-weight: 700; }
-.toggle input { width: 22px; height: 22px; accent-color: var(--pri); }
-.out { flex: 1.2 1 460px; min-width: 0; border-radius: 28px; padding: 30px; }
-.gauge { width: 196px; height: 196px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
-.gauge > div { width: 158px; height: 158px; border-radius: 50%; background: var(--inv); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.prog { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; border-radius: 16px; padding: 14px 16px; }
 
 /* fan */
-.fan { position: relative; height: 360px; max-width: 520px; margin: 0 auto; }
-.sc { position: absolute; left: 50%; top: 30px; width: 300px; padding: 26px; border-radius: 24px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.s1 { transform: translate(-50%, 0) rotate(-10deg) translateX(-40px); }
-.s2 { background: var(--grad); color: #fff; transform: translate(-50%, 0); z-index: 2; box-shadow: 0 24px 50px color-mix(in srgb, var(--pri) 35%, transparent); }
 /* Funding Fit: тёмный текст на оранжевом. В тёмной теме градиент без светлого конца — текст светлый (контраст ≥ 4,5). */
-.s3 { background: linear-gradient(150deg, color-mix(in srgb, var(--acc) 30%, var(--surface-solid)), var(--acc)); transform: translate(-50%, 0) rotate(10deg) translateX(40px); color: var(--text); }
-:global([data-theme="dark"]) .s3 { background: linear-gradient(150deg, color-mix(in srgb, var(--acc) 22%, var(--surface-solid)), color-mix(in srgb, var(--acc) 52%, var(--surface-solid))); border: 1px solid var(--surface-border); }
-.fan:hover .s1 { transform: translate(-50%, 0) rotate(-16deg) translateX(-150px); }
-.fan:hover .s3 { transform: translate(-50%, 0) rotate(16deg) translateX(150px); }
-.fan:hover .s2 { transform: translate(-50%, -14px); }
-.sc h3 { margin: 12px 0 0; font-size: 23px; font-weight: 800; }
-.sc p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; }
 /* «Наведи на карточки» — только с мышью и пока карточки стоят веером (шире 900 px). */
-.hoverHint { display: none; }
-@media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hoverHint { display: inline; } }
 
 /* path */
 /* «Твой путь» — вся секция — ночное небо вокруг Лисички (одинаково в обеих темах, токены --sky-* в globals.css). */
@@ -138,8 +38,6 @@
 .skySvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .skyField { transition: transform 0.2s linear; will-change: transform; }
 .skyHead h2 { color: var(--sky-text); text-shadow: 0 2px 30px rgba(5, 8, 22, 0.8); }
-.skyHead .serif { color: var(--sky-accent); }
-.skyHead .eyebrow { color: var(--sky-eyebrow); }
 .skyGrid path { fill: none; stroke: var(--sky-grid); stroke-width: 1; }
 .skyGrid text { fill: var(--sky-faint); font-size: 13px; font-weight: 600; }
 .skyNeighbor path { fill: none; stroke: var(--sky-neighbor); stroke-width: 1.5; }
@@ -189,73 +87,19 @@
 .skyNote { margin: 26px auto 0; max-width: 620px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--sky-faint); }
 
 /* bento */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
-.b { display: block; padding: 26px; border-radius: 24px; overflow: hidden; position: relative; transition: transform .3s; }
-.b:hover { transform: translateY(-4px); }
-.b h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
-.b p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
-.c3 { grid-column: span 3; } .c2 { grid-column: span 2; } .c4 { grid-column: span 4; }
-.mini { margin-top: 20px; border-radius: 18px; padding: 16px; background: color-mix(in srgb, var(--text) 4%, transparent); border: 1px solid var(--line); }
-.check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; padding: 8px 0; }
-.check i { width: 20px; height: 20px; border-radius: 6px; border: 2px solid color-mix(in srgb, var(--text) 22%, transparent); display: inline-flex; align-items: center; justify-content: center; flex: none; transition: all .3s; }
-.done i { background: var(--pri); border-color: var(--pri); }
-.done i::after { content: ""; width: 8px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translateY(-1px); }
-.qr { width: 74px; height: 74px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; flex: none; }
-.qr i { background: var(--text); border-radius: 2px; }
-.qr i.o { background: transparent; }
-.mode { display: inline-flex; border-radius: 12px; padding: 4px; }
-.mode button { border: 0; background: transparent; color: var(--inv-muted) !important; font-weight: 800; font-size: 13px; padding: 8px 14px; min-height: 36px; border-radius: 9px; }
-.mode button.on { background: #fff; color: var(--inv) !important; }
-.mode button.on.h { background: var(--acc-strong); color: #fff !important; }
 
 /* «Ещё возможности» */
-.moreGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
-.moreIcon { display: inline-flex; width: 46px; height: 46px; border-radius: 14px; align-items: center; justify-content: center; background: var(--pri-tint); color: var(--pri-text); }
-.moreIconAcc { background: var(--acc-tint); color: var(--acc-text); }
 
 /* pricing */
-.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 44px; }
-.pc { padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 24px; position: relative; overflow: hidden; }
 /* Pro заметно отличается и в тёмной теме, где тёмная карточка почти сливается с фоном. */
-.pcPro { border: 2px solid var(--pri); box-shadow: 0 0 0 4px var(--pri-tint), var(--shadow); }
-.amt { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
-.amt span { display: block; font-size: 15px; font-weight: 600; margin-top: 4px; color: var(--soft); }
-.promo { margin: 0; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; line-height: 1.45; background: var(--inv-surface); border: 1px solid var(--inv-line); color: var(--inv-text) !important; }
-.pc ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
-.pc ul li { display: flex; gap: 10px; align-items: baseline; }
 /* Маркер — точка, не символ-стрелка. */
-.pc ul li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pri); flex: none; transform: translateY(-2px); }
-.inv .amt span { color: var(--inv-muted); }
-.inv ul { color: var(--inv-muted); }
-.inv ul li::before { background: var(--acc-soft); }
 
 /* faq */
-.faq { border-radius: 18px; padding: 0 24px; }
-.faq summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-size: 17px; font-weight: 800; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 24px; color: var(--pri); transition: transform .3s; }
-.faq[open] summary::after { transform: rotate(45deg); }
-.faq p { margin: 0 0 20px; font-size: 15px; line-height: 1.65; color: var(--muted); }
 
 /* cta */
-.cta { background: radial-gradient(50% 70% at 0% 100%, color-mix(in srgb, var(--acc) 40%, transparent), transparent 60%), var(--grad); border-radius: 36px; padding: 72px 32px; color: #fff; text-align: center; position: relative; overflow: hidden; box-shadow: 0 40px 80px color-mix(in srgb, var(--pri2) 30%, transparent); }
-.ctaAccent { color: color-mix(in srgb, var(--acc-soft) 45%, #fff); }
-.ask { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; position: relative; }
-.ask button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; border-radius: 999px; padding: 10px 16px; min-height: 40px; font-weight: 700; font-size: 14px; transition: all .2s; }
-.ask button:hover, .ask button[aria-pressed="true"] { background: #fff; color: var(--pri2); }
-.wordmark { font-size: clamp(70px, 17vw, 250px); font-weight: 800; letter-spacing: -.06em; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--pri) 30%, transparent); text-align: center; user-select: none; margin-top: 40px; }
-.footCols { display: flex; gap: 56px; flex-wrap: wrap; }
-.footCols b { margin-bottom: 4px; }
 /* Ссылки подвала — с нажимаемой высотой 36 px (на телефоне мелкие строки было трудно попасть пальцем). */
-.footCols a, .footBtn { display: inline-flex; align-items: center; min-height: 36px; }
-.footCols a:hover, .footBtn:hover { color: var(--text); }
-.footBtn { background: none; border: 0; padding: 0; font: inherit; text-align: left; }
 
 @media (max-width: 900px) {
-  .navLinks { display: none; }
-  .bento { grid-template-columns: 1fr; }
-  .c3, .c2, .c4 { grid-column: auto; }
-  .moreGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Телефон: небо на всю секцию, фигура Лисички — отдельной картинкой между заголовком и шагами. */
   .skySec { padding: 72px 0 48px; }
   .skyHead { position: static; }
@@ -264,33 +108,18 @@
   .skyMini { display: block; width: 100%; height: auto; margin: 18px 0 8px; }
   .skyMiniNum { fill: var(--sky-text); font-size: 46px; font-weight: 800; }
   .skyLegend { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  .fan { height: auto; display: flex; flex-direction: column; gap: 14px; }
-  .sc { position: static; width: auto; transform: none !important; }
-  .hideM { display: none !important; }
   /* Подписи орбиты ближе к центру, мельче и в две строки — не обрезаются краем экрана. */
-  .orbit { --r1: min(240px, 34vw); --r2: min(160px, 26vw); }
-  .chip > span { font-size: 12px; padding: 7px 10px; gap: 6px; white-space: normal; width: max-content; max-width: min(112px, 29vw); line-height: 1.15; text-align: center; border-radius: 14px; }
   /* Кольцо подписей стало меньше орбиты — наклейка в её углу, подписи туда не доходят. */
-  .heroSticker { right: auto; left: 0; top: -6px; }
 }
 @media (max-width: 640px) {
-  .moreGrid { grid-template-columns: 1fr; }
-  .footCols { gap: 32px 40px; }
   /* Внутренние подписи (IELTS, SAT, эссе) на узком экране наезжают на подпись ядра — оставляем только кольцо. */
-  .r2 .chip { display: none; }
 }
 /* Узкие телефоны (до 480px): шапка в одну строку — знак, язык, «Войти» и «Начать». */
-@media (max-width: 480px) {
-  .nav { top: 8px; padding: 0 10px; }
-  .navIn { gap: 8px; padding: 6px 6px 6px 10px; }
-  .brand { display: none; }
-  .navAct { gap: 6px; }
-  .lang button { padding: 0 6px; font-size: 11px; min-width: 30px; }
-  .btnSm { padding-inline: 12px !important; }
-  .heroSticker { transform: rotate(-6deg); font-size: 12px; padding: 7px 10px; }
-  .coreLabel { font-size: 12px; padding: 6px 11px; bottom: -14px; }
-}
 @media (prefers-reduced-motion: reduce) {
   .root * { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* верх неба «Твоего пути» плавно переходит в ночь страницы (звёзды карты остаются над переходом) */
+.skySec::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; background: linear-gradient(var(--nt-bg), transparent); z-index: 0; pointer-events: none; }
+.skySec { margin-top: 72px; }

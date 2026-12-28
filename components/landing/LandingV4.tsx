@@ -1,25 +1,47 @@
 "use client";
 
 import ConsentLink from "@/components/ConsentLink";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import ThemeToggle from "@/components/ThemeToggle";
 import * as I from "@/components/icons";
 import LogoMark from "@/components/brand/LogoMark";
-import FoxMascot from "@/components/brand/FoxMascot";
 import { LANDING, LANGS, type Lang } from "@/lib/i18n/landing";
 import { setLang, useLang } from "@/lib/i18n/lang";
 import s from "./landing.module.css";
+import n from "./night.module.css";
 import { SKY, SKY_COLORS } from "./vulpeculaSky";
+
+// Главная в новом стиле «ночь над облаками»: объекты — рендеры Blender из public/landing (исходники — brand/render),
+// облака плывут двумя слоями, на золоте вспыхивают звёздочки. Блок «Твой путь» — карта неба (vulpeculaSky.ts), стили — landing.module.css.
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 /** Десятичные: в русском и узбекском — запятая («6,5»), в английском — точка. */
 const dec = (x: number, lang: Lang) => (lang === "en" ? x.toFixed(1) : x.toFixed(1).replace(".", ","));
+const TG_BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME || "unihelperapp_bot";
 
 function useReducedMotion() {
   const [r, setR] = useState(false);
   useEffect(() => setR(matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   return r;
+}
+
+/** Облака секции не плывут, пока секция за экраном. */
+function useRest<E extends HTMLElement>() {
+  const ref = useRef<E>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle(n.rest, !e.isIntersecting), { rootMargin: "100px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+/** Звёздочка-блик: позиция в % объекта, размер, задержка. */
+function Spark({ x, y, size, d = 0 }: { x: number; y: number; size: number; d?: number }) {
+  return <i className={n.spark} style={{ left: `${x}%`, top: `${y}%`, ["--s" as string]: `${size}px`, ["--d" as string]: `${d}s` }} aria-hidden="true" />;
 }
 
 export default function LandingV4() {
@@ -29,8 +51,7 @@ export default function LandingV4() {
   const reduce = useReducedMotion();
   const chooseLang = (l: Lang) => setLang(l);
 
-  // Появление блоков при прокрутке. Перезапускается при смене языка: блоки, созданные заново, тоже должны появиться
-  // (иначе они остаются прозрачными — так пропадал FAQ на английском).
+  // Появление блоков при прокрутке. Перезапускается при смене языка: блоки, созданные заново, тоже должны появиться.
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -49,14 +70,16 @@ export default function LandingV4() {
   }, [lang]);
 
   return (
-    <div className={s.root}>
+    <div className={cx(s.root, n.root)}>
+      <Stars />
       <Nav t={t} lang={lang} chooseLang={chooseLang} />
-      <Hero t={t} lang={lang} reduce={reduce} />
+      <Hero t={t} reduce={reduce} />
       <Playground t={t} lang={lang} />
       <Fit t={t} />
       <Path t={t} reduce={reduce} />
       <Features t={t} reduce={reduce} />
-      <More t={t} />
+      <Daily t={t} />
+      <Coins t={t} />
       <Pricing t={t} />
       <Faq t={t} />
       <Cta t={t} />
@@ -67,117 +90,137 @@ export default function LandingV4() {
 
 type T = (typeof LANDING)["ru"];
 
+/** Звёзды на всю страницу — один раз на canvas (и при изменении размера окна). */
+function Stars() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    const draw = () => {
+      let seed = 7;
+      const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio, 2);
+      cv.width = w * k; cv.height = h * k;
+      const g = cv.getContext("2d");
+      if (!g) return;
+      g.scale(k, k);
+      for (let i = 0, cnt = Math.round((w * h) / 2300); i < cnt; i++) {
+        g.globalAlpha = 0.3 + r() * 0.7;
+        g.fillStyle = SKY_COLORS[(r() * 5) | 0];
+        g.beginPath(); g.arc(r() * w, r() * h, r() ** 3 * 1.5 + 0.35, 0, 7); g.fill();
+      }
+    };
+    draw();
+    addEventListener("resize", draw);
+    return () => removeEventListener("resize", draw);
+  }, []);
+  return <canvas ref={ref} className={n.stars} aria-hidden="true" />;
+}
+
 function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) => void }) {
+  // Прячется при прокрутке вниз, возвращается при прокрутке вверх.
+  const [hide, setHide] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const on = () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setHide(y > last && y > 200);
+      last = y;
+    };
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
   return (
-    <nav className={s.nav} aria-label="Главное меню">
-      <div className={cx(s.navIn, s.glass)}>
-        <a href="#top" className={s.brandLink} aria-label="UniHelper">
-          <LogoMark size={40} />
-          <span className={s.brand} translate="no"><span className="wm-uni">uni</span>Helper</span>
-        </a>
-        {/* Тот же набор, что в шапке остальных публичных страниц (SiteHeader), и «Демо» для инвесторов. */}
-        <div className={s.navLinks}>
-          <a href="#features">{t.nav.features}</a>
-          <a href="#pricing">{t.nav.pricing}</a>
-          <Link href="/courses">{t.nav.courses}</Link>
-          <Link href="/blog">{t.nav.blog}</Link>
-          <Link href="/team">{t.nav.team}</Link>
-          <Link href="/demo">{t.nav.demo}</Link>
+    <nav className={cx(n.nav, hide && n.navHide)} aria-label="Главное меню">
+      <a href="#top" className={n.brand} aria-label="UniHelper">
+        <LogoMark size={32} />
+        <span translate="no"><span className="wm-uni">uni</span>Helper</span>
+      </a>
+      {/* Тот же набор, что в шапке остальных публичных страниц (SiteHeader), и «Демо» для инвесторов. */}
+      <div className={n.links}>
+        <a href="#features">{t.nav.features}</a>
+        <a href="#pricing">{t.nav.pricing}</a>
+        <Link href="/courses">{t.nav.courses}</Link>
+        <Link href="/blog">{t.nav.blog}</Link>
+        <Link href="/team">{t.nav.team}</Link>
+        <Link href="/demo">{t.nav.demo}</Link>
+      </div>
+      <div className={n.navAct}>
+        <div className={n.lang} role="group" aria-label="Язык / Til / Language" translate="no">
+          {LANGS.map((l) => (
+            <button key={l.id} aria-pressed={lang === l.id} onClick={() => chooseLang(l.id)}>{l.label}</button>
+          ))}
         </div>
-        <div className={s.navAct}>
-          <div className={s.lang} role="group" aria-label="Язык / Til / Language" translate="no">
-            {LANGS.map((l) => (
-              <button key={l.id} aria-pressed={lang === l.id} onClick={() => chooseLang(l.id)}>{l.label}</button>
-            ))}
-          </div>
-          <span className={s.hideM}><ThemeToggle /></span>
-          {/* «Войти» видна и на телефоне — компактная. Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
-          <Link href="/login" className={cx(s.btn, s.btnGhost, s.btnSm, "guest-only")}>{t.nav.login}</Link>
-          <Link href="/quiz" className={cx(s.btn, s.btnPri, s.btnSm, "guest-only")}>{t.nav.start}</Link>
-          <Link href="/dashboard" className={cx(s.btn, s.btnPri, s.btnSm, "member-only")}>{t.nav.cabinet}</Link>
-        </div>
+        {/* Главная всегда ночная, поэтому переключателя темы здесь нет — он на остальных страницах. Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
+        <Link href="/login" className={cx(n.btn, n.ghost, "guest-only")}>{t.nav.login}</Link>
+        <Link href="/quiz" className={cx(n.btn, n.pri, "guest-only")}>{t.nav.start}</Link>
+        <Link href="/dashboard" className={cx(n.btn, n.pri, "member-only")}>{t.nav.cabinet}</Link>
       </div>
     </nav>
   );
 }
 
-function Hero({ t, lang, reduce }: { t: T; lang: Lang; reduce: boolean }) {
+function Hero({ t, reduce }: { t: T; reduce: boolean }) {
   const [wi, setWi] = useState(0);
+  const fox = useRef<HTMLDivElement>(null);
+  const rest = useRest<HTMLElement>();
   useEffect(() => setWi(0), [t]);
   useEffect(() => {
     if (reduce) return;
-    const id = setInterval(() => setWi((w) => (w + 1) % t.hero.rot.length), 2200);
+    const id = setInterval(() => setWi((w) => (w + 1) % t.hero.rot.length), 2600);
     return () => clearInterval(id);
   }, [reduce, t]);
-  const outer = ["GKS Korea", "Stipendium Hungaricum", "DAAD", "Türkiye Bursları", "Need-based aid"];
-  const inner = [`IELTS ${dec(7, lang)}`, "SAT ≈ 1300", t.hero.essay];
+  // Лис чуть следит за курсором (без перерисовки React — через CSS-переменные).
+  useEffect(() => {
+    if (reduce) return;
+    const on = (e: PointerEvent) => {
+      const el = fox.current;
+      if (!el) return;
+      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+      el.style.setProperty("--mx", `${x * 16}px`);
+      el.style.setProperty("--my", `${y * 10}px`);
+      el.style.setProperty("--mr", `${x * 3}deg`);
+    };
+    addEventListener("pointermove", on, { passive: true });
+    return () => removeEventListener("pointermove", on);
+  }, [reduce]);
   return (
-    <header id="top" className={s.heroBg}>
-      <div className={cx(s.wrap, s.hero)}>
-        <div style={{ flex: "1 1 520px", minWidth: 0 }}>
-          <span className={cx(s.surfSolid, s.badge)}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
-          <h1>
-            {t.hero.pre}
-            <span className={s.rot}>
-              <span key={`${wi}-${t.hero.rot[wi]}`} className={s.rotWord}>{t.hero.rot[wi]}</span>
-              <svg className={s.underline} viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M2 9C50 2 150 2 198 7" fill="none" style={{ stroke: "var(--acc-soft)" }} strokeWidth="5" strokeLinecap="round" />
-              </svg>
-            </span>
-            {t.hero.post}
-            <br />
-            {t.hero.l2pre}
-            <span className={s.serif} style={{ fontSize: "1.08em", color: "var(--acc)" }}>{t.hero.accent}</span>
-            {t.hero.l2post}
-          </h1>
-          <p className={s.muted} style={{ margin: "26px 0 0", fontSize: 19, lineHeight: 1.6, maxWidth: 520 }}>{t.hero.sub}</p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 34 }}>
-            <Link href="/quiz" className={cx(s.btn, s.btnPri)}>
-              {t.hero.cta}
-              <I.ArrowRight size={18} />
-            </Link>
-            <a href="#path" className={cx(s.btn, s.btnGhost)}>{t.hero.how}</a>
+    <>
+      <header id="top" className={n.hero} ref={rest}>
+        <div className={cx(n.cl, n.clB)} aria-hidden="true" />
+        <div className={cx(n.obj, n.fox)} ref={fox}>
+          <i className={n.halo} aria-hidden="true" />
+          <Image src="/landing/fox.webp" width={1218} height={1408} priority sizes="(max-width: 980px) 60vw, 36vw" alt={t.hero.foxAlt} />
+          <Spark x={56} y={4} size={54} />
+          <Spark x={12} y={42} size={40} d={-2.3} />
+          <Spark x={95} y={71} size={34} d={-4.1} />
+        </div>
+        <div className={cx(n.cl, n.clF)} aria-hidden="true" />
+        <div className={cx(n.wrap, n.heroIn)}>
+          <div className={n.copy}>
+            <span className={n.badge}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
+            <h1 className={n.h1}>
+              {t.hero.pre}
+              <span className={n.rot}><span key={`${wi}-${t.hero.rot[wi]}`} className={n.rotWord}>{t.hero.rot[wi]}</span></span>
+              {t.hero.post}
+              <br />
+              {t.hero.l2pre}
+              <span className={n.serif}>{t.hero.accent}</span>
+              {t.hero.l2post}
+            </h1>
+            <p className={n.lead}>{t.hero.sub}</p>
+            <div className={n.btns}>
+              <Link href="/quiz" className={cx(n.btn, n.pri)}>{t.hero.cta}<I.ArrowRight size={18} /></Link>
+              <a href="#path" className={cx(n.btn, n.ghost)}>{t.hero.how}</a>
+            </div>
           </div>
         </div>
-        <div style={{ flex: "1 1 460px", minWidth: 0, position: "relative" }}>
-          {/* Радиусы колец и размер подписей — в CSS (--r1/--r2): на телефоне подписи ближе к центру и мельче,
-              чтобы не обрезались краем экрана. Лис — в центре синего круга, под подписями орбиты. */}
-          <div className={s.orbit} aria-hidden="true">
-            <div className={cx(s.ring, s.r1)}>
-              {outer.map((c, i) => (
-                <div key={c} className={s.chip} style={{ ["--a" as string]: `${i * 72}deg` }}>
-                  <span><i style={{ background: i % 2 ? "var(--acc)" : "var(--pri)" }} />{c}</span>
-                </div>
-              ))}
-            </div>
-            <div className={cx(s.ring, s.r2)}>
-              {inner.map((c, i) => {
-                const a = [30, 150, 270][i];
-                return (
-                  <div key={i} className={s.chip} style={{ ["--a" as string]: `${a}deg` }}>
-                    <span>{c}{i === 2 && <I.Pen size={14} />}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className={s.core}>
-              <div className={s.coreLabel}><b>{t.hero.core}</b> {t.hero.coreSub}</div>
-            </div>
-            <div className={cx(s.sticker, s.heroSticker)}>{t.hero.sticker}</div>
-          </div>
-          <div className={s.foxStage}>
-            <FoxMascot className="fx-on-blue" label={t.hero.foxLabel} />
-          </div>
-        </div>
+      </header>
+      <div className={n.marquee} aria-hidden="true">
+        <div>{[...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee].map((m, i) => <span key={i}>{m}</span>)}</div>
       </div>
-      <div className={s.wrap} style={{ position: "relative", zIndex: 1, marginTop: 28 }}>
-        <div className={cx(s.marquee, s.surfSolid)}>
-          <div className={s.track}>
-            {[...t.marquee, ...t.marquee].map((m, i) => <span key={i}>{m}</span>)}
-          </div>
-        </div>
-      </div>
-    </header>
+    </>
   );
 }
 
@@ -190,57 +233,44 @@ function Playground({ t, lang }: { t: T; lang: Lang }) {
   const p = t.play;
   const sc = ((g - 3) / 2) * 30 + ((ie - 4) / 5) * 25 + ((sa - 800) / 800) * 20 + (ac / 8) * 15 + (es ? 10 : 0);
   const lvl = sc < 40 ? 0 : sc < 60 ? 1 : sc < 80 ? 2 : 3;
-  const deg = Math.max(6, Math.min(100, sc)) * 3.6;
+  const arc = (Math.max(4, Math.min(100, sc)) / 100) * 389.6;
   const tip = ie < 6 ? p.tips.ielts : ac < 3 ? p.tips.act : !es ? p.tips.essay : sa < 1300 ? p.tips.sat : p.tips.ok;
-  const P = ({ k, label }: { k: "no" | "real" | "amb" | "high"; label: string }) => (
-    <span className={cx(s.pill, k === "no" ? s.tAcc : k === "high" ? s.tSolid : k === "real" ? s.tPri : s.tNeu)}>{label}</span>
-  );
+  const KIND = { no: n.pNo, real: n.pReal, amb: n.pAmb, high: n.pHigh } as const;
+  const P = ({ k }: { k: keyof typeof KIND }) => <span className={cx(n.pill, KIND[k])}>{p.pills[k]}</span>;
   const p1 = ie < 5.5 ? "no" : es && sc >= 60 ? "high" : "real";
   const p2 = ie < 6 ? "no" : sc >= 60 ? "real" : "amb";
   const p3 = ie < 6.5 ? "no" : es && sc >= 75 ? "real" : "amb";
   return (
-    <section id="play" className={s.wrap} style={{ padding: "110px 24px 40px" }}>
-      <div className={s.reveal} style={{ maxWidth: 780 }}>
-        <div className={s.eyebrow}>{p.eyebrow}</div>
-        <h2 className={s.h2}>{p.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{p.titleAccent}</span>{p.titlePost}</h2>
-      </div>
-      <div className={cx(s.play, s.reveal)}>
-        <div className={cx(s.ctrl, s.surf)}>
-          <Range id="gpa" label={p.gpa} v={g} set={setG} min={3} max={5} step={0.1} fmt={(x) => dec(x, lang)} />
-          <Range id="ielts" label={p.ielts} v={ie} set={setIe} min={4} max={9} step={0.5} fmt={(x) => dec(x, lang)} />
-          <Range id="sat" label={p.sat} v={sa} set={setSa} min={800} max={1600} step={10} fmt={(x) => String(x)} />
-          <Range id="act" label={p.act} v={ac} set={setAc} min={0} max={8} step={1} fmt={(x) => String(x)} />
-          <div className={s.toggle}>
-            <input id="essay" type="checkbox" checked={es} onChange={(e) => setEs(e.target.checked)} />
-            <label htmlFor="essay" style={{ margin: 0 }}>{p.essay}</label>
-          </div>
-          <p className={s.muted} style={{ margin: "22px 0 0", fontSize: 13, lineHeight: 1.5 }}>{p.note}</p>
+    <section id="play" className={n.sec}>
+      <div className={n.wrap}>
+        <div className={cx(n.head, s.reveal)}>
+          <span className={n.eyebrow}>{p.eyebrow}</span>
+          <h2 className={n.h2}>{p.titlePre}<span className={n.serif}>{p.titleAccent}</span>{p.titlePost}</h2>
         </div>
-        <div className={cx(s.out, s.inv)}>
-          <div style={{ display: "flex", gap: 26, alignItems: "center", flexWrap: "wrap" }}>
-            <div className={s.gauge} style={{ background: `conic-gradient(from 220deg, var(--pri) 0deg, var(--pri2) ${deg * 0.6}deg, var(--acc) ${deg}deg, rgba(255,255,255,.1) ${deg}deg)` }}>
-              <div>
-                <div style={{ fontSize: 13, color: "var(--inv-muted)", fontWeight: 700 }}>{p.strength}</div>
-                <div style={{ fontSize: 16, fontWeight: 800, marginTop: 4, padding: "0 8px", lineHeight: 1.2 }} aria-live="polite">{p.levels[lvl]}</div>
-              </div>
-            </div>
-            <div style={{ flex: "1 1 200px" }}>
-              <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".12em", color: "var(--acc-soft)" }}>{p.improve}</div>
-              <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: 1.6, color: "var(--inv-text)" }} aria-live="polite">{tip}</p>
-            </div>
+        <div className={cx(n.panel, n.play, s.reveal)}>
+          <div>
+            <Range id="gpa" label={p.gpa} v={g} set={setG} min={3} max={5} step={0.1} fmt={(x) => dec(x, lang)} />
+            <Range id="ielts" label={p.ielts} v={ie} set={setIe} min={4} max={9} step={0.5} fmt={(x) => dec(x, lang)} />
+            <Range id="sat" label={p.sat} v={sa} set={setSa} min={800} max={1600} step={10} fmt={(x) => String(x)} />
+            <Range id="act" label={p.act} v={ac} set={setAc} min={0} max={8} step={1} fmt={(x) => String(x)} />
+            <label className={n.chk}><input type="checkbox" checked={es} onChange={(e) => setEs(e.target.checked)} />{p.essay}</label>
+            <p className={n.note}>{p.note}</p>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 26 }}>
-            <div className={cx(s.prog, s.glassInv)}>
-              <div><div style={{ fontWeight: 800 }}>{p.p1}</div><div style={{ fontSize: 12, color: "var(--inv-muted)" }}>{p.p1s}</div></div>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}><P k={p1} label={p.pills[p1]} /><span className={cx(s.pill, s.tWhite)}>{p.pills.backup}</span></div>
+          <div>
+            <div className={n.res}>
+              <svg width="136" height="136" viewBox="0 0 150 150" aria-hidden="true">
+                <defs><linearGradient id="nt-ring" x1="0" x2="1"><stop offset="0" stopColor="var(--nt-blue)" /><stop offset="1" stopColor="var(--nt-acc)" /></linearGradient></defs>
+                <circle cx="75" cy="75" r="62" fill="none" stroke="var(--nt-fill-2)" strokeWidth="12" />
+                <circle cx="75" cy="75" r="62" fill="none" stroke="url(#nt-ring)" strokeWidth="12" strokeLinecap="round" transform="rotate(-90 75 75)" strokeDasharray={`${arc} 390`} style={{ transition: "stroke-dasharray .4s" }} />
+                <text x="75" y="70" textAnchor="middle" fill="var(--nt-muted)" fontSize="12" fontWeight="700">{p.strength}</text>
+                <text x="75" y="92" textAnchor="middle" fill="var(--nt-ink)" fontSize="15" fontWeight="800">{p.levels[lvl]}</text>
+              </svg>
+              <div className={n.tip}><b>{p.improve}</b><p aria-live="polite">{tip}</p></div>
             </div>
-            <div className={cx(s.prog, s.glassInv)}>
-              <div><div style={{ fontWeight: 800 }}>{p.p2}</div><div style={{ fontSize: 12, color: "var(--inv-muted)" }}>{p.p2s}</div></div>
-              <P k={p2} label={p.pills[p2]} />
-            </div>
-            <div className={cx(s.prog, s.glassInv)}>
-              <div><div style={{ fontWeight: 800 }}>{p.p3}</div><div style={{ fontSize: 12, color: "var(--inv-muted)" }}>{p.p3s}</div></div>
-              <P k={p3} label={p.pills[p3]} />
+            <div className={n.progs}>
+              <div className={n.prog}><div><b>{p.p1}</b><small>{p.p1s}</small></div><div className={n.pills}><P k={p1} /><span className={cx(n.pill, n.pBack)}>{p.pills.backup}</span></div></div>
+              <div className={n.prog}><div><b>{p.p2}</b><small>{p.p2s}</small></div><div className={n.pills}><P k={p2} /></div></div>
+              <div className={n.prog}><div><b>{p.p3}</b><small>{p.p3s}</small></div><div className={n.pills}><P k={p3} /></div></div>
             </div>
           </div>
         </div>
@@ -249,45 +279,29 @@ function Playground({ t, lang }: { t: T; lang: Lang }) {
   );
 }
 
-function Range(props: { id: string; label: string; v: number; set: (n: number) => void; min: number; max: number; step: number; fmt: (n: number) => string }) {
+function Range(props: { id: string; label: string; v: number; set: (x: number) => void; min: number; max: number; step: number; fmt: (x: number) => string }) {
   return (
-    <label htmlFor={props.id}>
-      <span className={s.row}><span>{props.label}</span><output>{props.fmt(props.v)}</output></span>
+    <label htmlFor={props.id} className={n.rng}>
+      <span><span>{props.label}</span><output>{props.fmt(props.v)}</output></span>
       <input id={props.id} type="range" min={props.min} max={props.max} step={props.step} value={props.v} onChange={(e) => props.set(Number(e.target.value))} />
     </label>
   );
 }
 
 function Fit({ t }: { t: T }) {
-  const [c1, c2, c3] = t.fit.cards;
   return (
-    <section className={s.wrap} style={{ padding: "80px 24px" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 40, alignItems: "center" }}>
-        <div className={s.reveal} style={{ flex: "1 1 420px", minWidth: 0 }}>
-          <div className={s.eyebrow}>{t.fit.eyebrow}</div>
-          <h2 className={s.h2}>{t.fit.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{t.fit.titleAccent}</span>{t.fit.titlePost}</h2>
-          <p className={s.muted} style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.65, maxWidth: 460 }}>
-            {t.fit.text}
-            {/* Подсказка про наведение — только там, где есть мышь и карточки стоят веером. */}
-            <span className={s.hoverHint}> {t.fit.hover}</span>
-          </p>
+    <section className={n.sec}>
+      <div className={n.wrap}>
+        <div className={s.reveal}>
+          <span className={n.eyebrow}>{t.fit.eyebrow}</span>
+          <h2 className={n.h2}>{t.fit.titlePre}<span className={n.serif}>{t.fit.titleAccent}</span>{t.fit.titlePost}</h2>
+          <p className={n.lead}>{t.fit.text}</p>
         </div>
-        <div className={s.reveal} style={{ flex: "1 1 460px", minWidth: 0 }}>
-          {/* Порядок 01, 02, 03 и в разметке (на телефоне карточки идут столбиком); веер на десктопе держит z-index. */}
-          <div className={s.fan}>
-            <div className={cx(s.sc, s.s1, s.surf)}>
-              <div style={{ fontSize: 12, fontWeight: 800, color: "var(--soft)", letterSpacing: ".1em" }}>01</div>
-              <h3>{c1.title}</h3><p className={s.muted}>{c1.text}</p>
-            </div>
-            <div className={cx(s.sc, s.s2)}>
-              <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.75, letterSpacing: ".1em" }}>02</div>
-              <h3>{c2.title}</h3><p style={{ opacity: 0.9 }}>{c2.text}</p>
-            </div>
-            <div className={cx(s.sc, s.s3)}>
-              <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".1em", opacity: 0.7 }}>03</div>
-              <h3>{c3.title}</h3><p style={{ opacity: 0.85 }}>{c3.text}</p>
-            </div>
-          </div>
+        {/* Три карточки в ряд: всё читается сразу, при наведении карточка приподнимается на месте. */}
+        <div className={cx(n.cards, s.reveal)}>
+          {t.fit.cards.map((c, i) => (
+            <article key={c.title} className={n.card}><small>0{i + 1}</small><h3>{c.title}</h3><p>{c.text}</p></article>
+          ))}
         </div>
       </div>
     </section>
@@ -343,7 +357,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
     return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [reduce]);
   const d = "M" + SKY.main.map(([x, y]) => `${x} ${y}`).join(" L");
-  const n = t.path.names;
+  const nm = t.path.names;
   return (
     <section id="path" className={s.skySec} ref={sec}>
       {/* Небо всей секции: настоящие звёзды вокруг Лисички (components/landing/vulpeculaSky.ts, d3-celestial). */}
@@ -366,13 +380,13 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
           </g>
           <g className={s.skyNeighbor}>
             {[...SKY.neighbors.Sge, ...SKY.neighbors.Cyg].map((p, i) => <path key={i} d={p} />)}
-            <text x={960} y={445} textAnchor="end">{n.cyg}</text>
+            <text x={960} y={445} textAnchor="end">{nm.cyg}</text>
           </g>
           {SKY.bg.map(([x, y, r, c], i) => {
             const tw = r > 1.3 && i % 3 === 0;
             return <circle key={i} cx={x} cy={y} r={r} fill={SKY_COLORS[c]} className={tw ? s.tw : undefined} style={tw ? { animationDelay: `${(i * 0.37) % 6}s`, animationDuration: `${3.5 + (i % 5)}s` } : undefined} />;
           })}
-          <text className={s.skyStarName} x={SKY.albireo[0] + 14} y={SKY.albireo[1] + 5}>{n.albireo}</text>
+          <text className={s.skyStarName} x={SKY.albireo[0] + 14} y={SKY.albireo[1] + 5}>{nm.albireo}</text>
         </g>
         <g className={s.skyFigLayer}>
           <path d={d} fill="none" className={s.skyFigFaint} />
@@ -383,7 +397,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
               <circle cx={x} cy={y} r={r * 2.3} fill={SKY_COLORS[c]} />
             </g>
           ))}
-          <text className={s.skyConst} x={SKY.main[0][0] - 60} y={SKY.main[0][1] - 90}>{n.fox}</text>
+          <text className={s.skyConst} x={SKY.main[0][0] - 60} y={SKY.main[0][1] - 90}>{nm.fox}</text>
         </g>
       </svg>
       {/* Компьютер: шаги — короткими подписями прямо у звёзд (координаты холста → доля ширины секции). */}
@@ -400,7 +414,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
             <div>
               <b>{st.title}</b>
               <span>{st.short}</span>
-              <i>{n.stars[i]}</i>
+              <i>{nm.stars[i]}</i>
             </div>
           </div>
         );
@@ -409,8 +423,8 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
 
       <div className={cx(s.wrap, s.skyHead)}>
         <div className={s.reveal} style={{ textAlign: "center", maxWidth: 760, margin: "0 auto" }}>
-          <div className={s.eyebrow}>{t.path.eyebrow}</div>
-          <h2 className={s.h2}>{t.path.titlePre}<span className={s.serif}>{t.path.titleAccent}</span>.</h2>
+          <div className={n.eyebrow}>{t.path.eyebrow}</div>
+          <h2 className={n.h2}>{t.path.titlePre}<span className={n.serif}>{t.path.titleAccent}</span>.</h2>
         </div>
       </div>
 
@@ -486,155 +500,150 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
   const mm = `${String(Math.floor(time / 60)).padStart(2, "0")}:${String(time % 60).padStart(2, "0")}`;
 
   return (
-    <section id="features" className={s.wrap} style={{ padding: "110px 24px 60px" }}>
-      <div className={s.reveal} style={{ maxWidth: 760 }}>
-        <div className={s.eyebrow}>{f.eyebrow}</div>
-        <h2 className={s.h2}>{f.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{f.titleAccent}</span>{f.titlePost}</h2>
-      </div>
-      {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету, уроки — на бесплатные курсы. */}
-      <div className={s.bento}>
-        <div className={cx(s.b, s.c4, s.inv, s.reveal)}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center" }}>
-            <div style={{ flex: "1 1 240px" }}>
-              <h3>{f.mocks.title}</h3>
-              <p>{f.mocks.text}</p>
-              <div className={cx(s.mode, s.glassInv)} style={{ marginTop: 18 }} role="group" aria-label={f.mocks.title}>
-                <button className={cx(!hard && s.on)} aria-pressed={!hard} onClick={() => setHard(false)}>{f.mocks.light}</button>
-                <button className={cx(s.h, hard && s.on)} aria-pressed={hard} onClick={() => setHard(true)}>{f.mocks.hard}</button>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <Link href="/quiz" className={s.textLink} style={{ color: "var(--acc-soft)" }}>
-                  {f.mocks.cta}
-                  <I.ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-            <div className={s.glassInv} style={{ flex: "1 1 260px", borderRadius: 20, padding: 20, transition: "box-shadow .3s", boxShadow: hard ? "0 0 0 2px var(--acc)" : "none" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, fontWeight: 800 }}>
-                <span style={{ background: hard ? "var(--acc-strong)" : "var(--pri)", color: "#fff", borderRadius: 8, padding: "4px 10px" }}>{hard ? f.mocks.hardTag : f.mocks.lightTag}</span>
-                <span style={{ fontVariantNumeric: "tabular-nums", fontSize: 18 }}>{mm}</span>
-              </div>
-              <div style={{ fontSize: 13, color: "var(--inv-muted)", marginTop: 14 }}>{f.mocks.progress}</div>
-              <div style={{ height: 7, borderRadius: 99, background: "rgba(255,255,255,.12)", marginTop: 10 }}>
-                <div style={{ width: "63%", height: 7, borderRadius: 99, background: "linear-gradient(90deg,var(--pri),var(--acc-soft))" }} />
-              </div>
-              <div style={{ fontSize: 13, color: "var(--inv-muted)", marginTop: 14 }}>{hard ? f.mocks.hardNote : f.mocks.lightNote}</div>
-            </div>
-          </div>
+    <section id="features" className={n.sec}>
+      <div className={n.wrap}>
+        <div className={cx(n.head, s.reveal)}>
+          <span className={n.eyebrow}>{f.eyebrow}</span>
+          <h2 className={n.h2}>{f.titlePre}<span className={n.serif}>{f.titleAccent}</span>{f.titlePost}</h2>
         </div>
-
-        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
-          <h3>{f.advisor.title}</h3>
-          <p>{f.advisor.text}</p>
-          <div className={s.mini}>
-            <div style={{ background: "var(--surface-solid)", border: "1px solid var(--line)", borderRadius: "14px 14px 14px 4px", padding: "10px 12px", fontSize: 13, fontWeight: 600 }}>{f.advisor.q}</div>
-            <div ref={typingRef} style={{ background: "var(--grad)", color: "#fff", borderRadius: "14px 14px 4px 14px", padding: "10px 12px", fontSize: 13, marginTop: 8, marginLeft: 24, minHeight: 38 }}>
-              {f.advisor.a.slice(0, typed)}
-              {typed < f.advisor.a.length ? "▍" : ""}
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
-          <h3>{f.roadmap.title}</h3>
-          <p>{f.roadmap.text}</p>
-          <div className={s.mini}>
-            {f.roadmap.checks.map((c, i) => (
-              <div key={c} className={cx(s.check, i < checked && s.done)}><i />{c}</div>
-            ))}
-          </div>
-        </Link>
-
-        <Link href="/quiz" className={cx(s.b, s.c2, s.surf, s.reveal)}>
-          <h3>{f.events.title}</h3>
-          <p>{f.events.text}</p>
-          <div className={s.mini} style={{ display: "flex", gap: 14, alignItems: "center", borderStyle: "dashed" }}>
-            <div className={s.qr} aria-hidden="true">{QR_CELLS.map((on, i) => <i key={i} className={on ? undefined : s.o} />)}</div>
+        {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету. */}
+        <div className={n.bento}>
+          <div className={cx(n.panel, n.w2, n.mock, s.reveal)}>
             <div>
-              <div style={{ fontWeight: 800, fontSize: 15 }}>{f.events.event}</div>
-              <div className={s.muted} style={{ fontSize: 12.5, marginTop: 4 }}>{f.events.ticket}</div>
+              <h3 className={n.h3}>{f.mocks.title}</h3>
+              <p>{f.mocks.text}</p>
+              <div className={n.tog} role="group" aria-label={f.mocks.title}>
+                <button aria-pressed={!hard} onClick={() => setHard(false)}>{f.mocks.light}</button>
+                <button aria-pressed={hard} onClick={() => setHard(true)}>{f.mocks.hard}</button>
+              </div>
+              <div><Link href="/quiz" className={n.more}>{f.mocks.cta}<I.ArrowRight size={16} /></Link></div>
+            </div>
+            <div className={cx(n.screen, hard && n.screenHard)}>
+              <div className={n.screenTop}><span className={n.tag}>{hard ? f.mocks.hardTag : f.mocks.lightTag}</span><span className={n.timer}>{mm}</span></div>
+              <small>{f.mocks.progress}</small>
+              <div className={n.bar}><i /></div>
+              <small>{hard ? f.mocks.hardNote : f.mocks.lightNote}</small>
             </div>
           </div>
-        </Link>
 
-        <Link
-          href="/courses"
-          className={cx(s.b, s.c2, s.reveal)}
-          style={{ background: "linear-gradient(155deg,color-mix(in srgb,var(--acc) 22%,var(--surface-solid)),color-mix(in srgb,var(--acc) 55%,var(--surface-solid)))", border: "1px solid var(--line)" }}
-        >
-          <h3>{f.lessons.title}</h3>
-          <p style={{ color: "var(--text)", opacity: 0.75 }}>{f.lessons.text}</p>
-          <div className={s.mini} style={{ background: "var(--surface-solid)", display: "flex", gap: 12, alignItems: "center" }}>
-            <span style={{ width: 46, height: 46, borderRadius: "50%", background: "var(--acc)", display: "flex", alignItems: "center", justifyContent: "center", flex: "none", boxShadow: "0 8px 20px color-mix(in srgb,var(--acc) 40%,transparent)" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            </span>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: 14 }}>{f.lessons.lesson}</div>
-              <div className={s.muted} style={{ fontSize: 12.5 }}>{f.lessons.of}</div>
-            </div>
-          </div>
-        </Link>
+          <Link href="/quiz" className={cx(n.panel, s.reveal)}>
+            <h3 className={n.h3}>{f.advisor.title}</h3>
+            <p>{f.advisor.text}</p>
+            <div className={cx(n.bubble, n.me)}>{f.advisor.q}</div>
+            <div className={n.bubble} ref={typingRef}>{f.advisor.a.slice(0, typed)}{typed < f.advisor.a.length ? "▍" : ""}</div>
+          </Link>
 
-        <Link href="/quiz" className={cx(s.b, s.c3, s.surf, s.reveal)}>
-          <h3>{f.portfolio.title}</h3>
-          <p>{f.portfolio.text}</p>
-          <div style={{ marginTop: 18, border: "1px solid var(--line)", borderRadius: 14, overflow: "hidden", background: "color-mix(in srgb,var(--text) 3%,transparent)" }}>
-            <div style={{ display: "flex", gap: 6, alignItems: "center", padding: "9px 12px", borderBottom: "1px solid var(--line)", fontSize: 12, fontWeight: 700, color: "var(--soft)" }}>
-              {[0, 1, 2].map((i) => <i key={i} style={{ width: 9, height: 9, borderRadius: "50%", background: "var(--line)" }} />)}
-              <span style={{ marginLeft: 8 }} translate="no">unihelper.uz/p/aziz</span>
+          <Link href="/quiz" className={cx(n.panel, s.reveal)}>
+            <h3 className={n.h3}>{f.roadmap.title}</h3>
+            <p>{f.roadmap.text}</p>
+            <ul className={n.checks}>
+              {f.roadmap.checks.map((c, i) => (
+                <li key={c} className={cx(i < checked && n.done)}><i>{i < checked && <I.Check size={13} />}</i>{c}</li>
+              ))}
+            </ul>
+          </Link>
+
+          <Link href="/quiz" className={cx(n.panel, s.reveal)}>
+            <h3 className={n.h3}>{f.events.title}</h3>
+            <p>{f.events.text}</p>
+            <div className={n.ticket}>
+              <div className={n.qr} aria-hidden="true">{QR_CELLS.map((on, i) => <i key={i} className={on ? undefined : n.o} />)}</div>
+              <div><b>{f.events.event}</b><small>{f.events.ticket}</small></div>
             </div>
-            <div style={{ padding: 18, display: "flex", gap: 14, alignItems: "center" }}>
-              <div style={{ width: 52, height: 52, borderRadius: "50%", background: "linear-gradient(135deg,var(--pri),var(--pri2) 55%,var(--acc))", flex: "none" }} />
-              <div>
-                <div style={{ fontWeight: 800 }} translate="no">Азиз К.</div>
-                <div className={s.muted} style={{ fontSize: 13 }}>{f.portfolio.bio}</div>
+          </Link>
+
+          <Link href="/quiz" className={cx(n.panel, s.reveal)}>
+            <h3 className={n.h3}>{f.portfolio.title}</h3>
+            <p>{f.portfolio.text}</p>
+            <div className={n.browser}>
+              <div className={n.url} translate="no">unihelper.uz/p/aziz</div>
+              <div className={n.bbody}>
+                <div className={n.who}><span className={n.ava} /><div><b translate="no">Азиз К.</b><small>{f.portfolio.bio}</small></div></div>
+                <div className={n.blocks}><i /><i /><i /></div>
               </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8, padding: "0 18px 18px" }}>
-              <div style={{ height: 56, borderRadius: 10, background: "var(--pri-tint)" }} />
-              <div style={{ height: 56, borderRadius: 10, background: "var(--acc-tint)" }} />
-              <div style={{ height: 56, borderRadius: 10, background: "var(--pri-tint)" }} />
-            </div>
-          </div>
-        </Link>
-
-        <Link href="/quiz?country=UZ" className={cx(s.b, s.c3, s.reveal)} style={{ background: "var(--grad)", color: "#fff", border: "1px solid var(--line)" }}>
-          <h3>{f.local.title}</h3>
-          <p style={{ color: "#fff", opacity: 0.85 }}>{f.local.text}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
-            {f.local.tags.map((tag, i) => (
-              <span key={tag} className={s.pill} style={i === 3 ? { background: "#fff", color: "var(--pri2)", fontSize: 13, padding: "8px 12px" } : { background: "rgba(255,255,255,.16)", fontSize: 13, padding: "8px 12px" }}>{tag}</span>
-            ))}
-          </div>
-        </Link>
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
-const MORE_ICONS = { speaking: I.Mic, diary: I.Book, flash: I.Cards, community: I.Users, parents: I.Shield, coins: I.Coin } as const;
-
-/** «Ещё возможности»: разделы кабинета, которых нет в сетке выше. Гостю они закрыты — ведём на анкету. */
-function More({ t }: { t: T }) {
-  const m = t.more;
-  const keys = Object.keys(MORE_ICONS) as (keyof typeof MORE_ICONS)[];
+/** «Готовься каждый день»: разделы кабинета, которых нет в сетке выше, — плотным списком. Гостю они закрыты — ведём на анкету. */
+function Daily({ t }: { t: T }) {
+  const m = t.more, f = t.features;
+  const items = [
+    { k: "speaking", Icon: I.Mic, it: m.speaking, href: "/quiz" },
+    { k: "diary", Icon: I.Book, it: m.diary, href: "/quiz" },
+    { k: "flash", Icon: I.Cards, it: m.flash, href: "/quiz" },
+    { k: "lessons", Icon: I.Play, it: f.lessons, href: "/courses" },
+    { k: "community", Icon: I.Users, it: m.community, href: "/quiz" },
+    { k: "parents", Icon: I.Shield, it: m.parents, href: "/quiz" },
+    { k: "local", Icon: I.Globe, it: f.local, href: "/quiz?country=UZ" },
+    { k: "review", Icon: I.Star, it: m.review, href: "/quiz" },
+  ];
+  const half = Math.ceil(items.length / 2);
+  const col = (list: typeof items) => (
+    <ul>
+      {list.map(({ k, Icon, it, href }) => (
+        <li key={k}><Link href={href}><span className={n.ic}><Icon size={20} /></span><div><b>{it.title}</b><p>{it.text}</p></div></Link></li>
+      ))}
+    </ul>
+  );
   return (
-    <section id="more" className={s.wrap} style={{ padding: "50px 24px 60px" }}>
-      <div className={s.reveal} style={{ maxWidth: 760 }}>
-        <div className={s.eyebrow}>{m.eyebrow}</div>
-        <h2 className={s.h2}>{m.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{m.titleAccent}</span>{m.titlePost}</h2>
+    <section id="more" className={n.sec}>
+      <div className={n.wrap}>
+        <div className={cx(n.head, s.reveal)}>
+          <span className={n.eyebrow}>{m.eyebrow}</span>
+          <h2 className={n.h2}>{m.titlePre}<span className={n.serif}>{m.titleAccent}</span>{m.titlePost}</h2>
+        </div>
+        <div className={cx(n.daily, s.reveal)}>{col(items.slice(0, half))}{col(items.slice(half))}</div>
       </div>
-      <div className={s.moreGrid}>
-        {keys.map((k, i) => {
-          const Icon = MORE_ICONS[k];
-          return (
-            <Link key={k} href="/quiz" className={cx(s.b, s.surf, s.reveal)}>
-              <span className={cx(s.moreIcon, i % 2 === 1 && s.moreIconAcc)}><Icon size={22} /></span>
-              <h3 style={{ marginTop: 16 }}>{m[k].title}</h3>
-              <p>{m[k].text}</p>
-            </Link>
-          );
-        })}
+    </section>
+  );
+}
+
+/** UniCoins и награды: монета стоит в облаках, при прокрутке ко второму абзацу её сменяет кубок. */
+function Coins({ t }: { t: T }) {
+  const c = t.coins;
+  const [second, setSecond] = useState(false);
+  const rest = useRest<HTMLElement>();
+  const b1 = useRef<HTMLElement>(null), b2 = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setSecond(e.target === b2.current); }, { rootMargin: "-50% 0px -50% 0px" });
+    [b1.current, b2.current].forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <section id="coins" className={cx(n.coins, second && n.second)} ref={rest}>
+      <div className={n.stage}>
+        <div className={cx(n.cl, n.clB)} aria-hidden="true" />
+        <div className={cx(n.obj, n.item, n.coin)}>
+          <div className={n.floaty}>
+            <Image src="/landing/coin.webp" width={759} height={837} sizes="(max-width: 860px) 50vw, 30vw" alt={c.coinAlt} />
+            <Spark x={24} y={13} size={52} /><Spark x={80} y={62} size={34} d={-3} />
+          </div>
+        </div>
+        <div className={cx(n.obj, n.item, n.cup)}>
+          <div className={n.floaty}>
+            <Image src="/landing/cup.webp" width={793} height={700} sizes="(max-width: 860px) 50vw, 30vw" alt={c.cupAlt} />
+            <Spark x={15} y={8} size={48} d={-1} /><Spark x={89} y={30} size={30} d={-4} />
+          </div>
+        </div>
+        <div className={cx(n.cl, n.clF)} aria-hidden="true" />
+      </div>
+      <div className={cx(n.wrap, n.texts)}>
+        <article ref={b1}>
+          <span className={n.chip}>{c.chip1}</span>
+          <h2 className={n.h2}>{c.title1Pre}<span className={n.serif}>{c.title1Accent}</span>.</h2>
+          <p>{t.more.coins.text}</p>
+          <div className={n.stats}><div><b>{c.stat1}</b><span>{c.stat1s}</span></div><div><b>{c.stat2}</b><span>{c.stat2s}</span></div></div>
+        </article>
+        <article ref={b2}>
+          <span className={n.chip}>{c.chip2}</span>
+          <h2 className={n.h2}>{c.title2Pre}<span className={n.serif}>{c.title2Accent}</span>.</h2>
+          <p>{c.text2}</p>
+        </article>
       </div>
     </section>
   );
@@ -645,22 +654,26 @@ const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/demo#partners"];
 
 function Pricing({ t }: { t: T }) {
   return (
-    <section id="pricing" className={s.wrap} style={{ padding: "80px 24px" }}>
-      <div className={s.reveal} style={{ maxWidth: 760 }}>
-        <div className={s.eyebrow}>{t.pricing.eyebrow}</div>
-        <h2 className={s.h2}>{t.pricing.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{t.pricing.titleAccent}</span>.</h2>
-      </div>
-      <div className={s.price}>
-        {t.pricing.plans.map((p, i) => (
-          <div key={i} className={cx(s.pc, i === 1 ? cx(s.inv, s.pcPro) : s.surf, s.reveal)}>
-            {i === 1 && <span className={s.sticker} style={{ right: 18, top: 18, transform: "rotate(6deg)" }}>{t.pricing.popular}</span>}
-            <div style={{ fontWeight: 800 }}>{p.name}</div>
-            <div className={s.amt}>{p.amt}{p.per && <span>{p.per}</span>}</div>
-            {p.promo && <p className={s.promo}>{p.promo}</p>}
-            <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
-            <Link href={PLAN_HREF[i]} className={cx(s.btn, i === 1 ? s.btnPri : s.btnGhost)} style={{ marginTop: "auto" }}>{p.cta}</Link>
-          </div>
-        ))}
+    <section id="pricing" className={n.sec}>
+      <div className={n.wrap}>
+        <div className={cx(n.head, s.reveal)}>
+          <span className={n.eyebrow}>{t.pricing.eyebrow}</span>
+          <h2 className={n.h2}>{t.pricing.titlePre}<span className={n.serif}>{t.pricing.titleAccent}</span>.</h2>
+        </div>
+        <div className={n.plans}>
+          {t.pricing.plans.map((p, i) => (
+            <div key={i} className={cx(n.panel, n.plan, i === 1 && n.pop, s.reveal)}>
+              {i === 1 && <span className={n.popl}>{t.pricing.popular}</span>}
+              <h3>{p.name}</h3>
+              <div className={n.amt}>{p.amt}</div>
+              {p.per && <div className={n.per}>{p.per}</div>}
+              {p.promo && <p className={n.promo}>{p.promo}</p>}
+              <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              {i === 1 && <div className={n.orcoins}><Image src="/landing/coin.webp" width={34} height={38} alt="" />{t.pricing.orCoins}</div>}
+              <Link href={PLAN_HREF[i]} className={cx(n.btn, i === 1 ? n.pri : n.ghost)}>{p.cta}</Link>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -668,15 +681,21 @@ function Pricing({ t }: { t: T }) {
 
 function Faq({ t }: { t: T }) {
   return (
-    <section id="faq" style={{ maxWidth: 860, margin: "0 auto", padding: "60px 24px 100px" }}>
-      <h2 className={cx(s.h2, s.reveal)} style={{ textAlign: "center", marginBottom: 36 }}>{t.faq.title}</h2>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {t.faq.items.map((f, i) => (
-          <details key={i} className={cx(s.faq, s.surf, s.reveal)} open={i === 0}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+    <section id="faq" className={n.sec}>
+      <div className={cx(n.wrap, n.faq)}>
+        <div className={s.reveal}>
+          <span className={n.eyebrow}>{t.faq.eyebrow}</span>
+          <h2 className={n.h2}>{t.faq.title}</h2>
+          <a className={cx(n.btn, n.ghost)} href={`https://t.me/${TG_BOT}`} target="_blank" rel="noreferrer"><I.Send size={18} />{t.faq.write}</a>
+        </div>
+        <div className={s.reveal}>
+          {t.faq.items.map((f, i) => (
+            <details key={i} open={i === 0}>
+              <summary>{f.q}<span className={n.plus} aria-hidden="true"><I.Plus size={16} /></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -685,66 +704,71 @@ function Faq({ t }: { t: T }) {
 function Cta({ t }: { t: T }) {
   const [c, setC] = useState<string | null>(null);
   const label = useMemo(() => t.cta.countries.find((x) => x.id === c)?.label, [c, t]);
+  const rest = useRest<HTMLElement>();
   return (
-    <section id="cta" className={s.wrap} style={{ paddingBottom: 40 }}>
-      <div className={cx(s.cta, s.reveal)}>
-        <div style={{ position: "absolute", right: -60, top: -60, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,.08)" }} />
-        <h2 className={s.h2} style={{ position: "relative", maxWidth: 820, margin: "0 auto" }}>
-          {t.cta.titlePre}<span className={cx(s.serif, s.ctaAccent)}>{t.cta.titleAccent}</span>{t.cta.titlePost}
-        </h2>
-        <div className={s.ask} role="group">
+    <section id="cta" className={n.final} ref={rest}>
+      <div className={n.scene}>
+        <div className={cx(n.cl, n.clB)} aria-hidden="true" />
+        <div className={cx(n.obj, n.letter)}>
+          <div className={n.floaty}>
+            <Image src="/landing/letter.webp" width={762} height={670} sizes="(max-width: 860px) 70vw, 26vw" alt={t.cta.letterAlt} />
+            <Spark x={47} y={58} size={40} /><Spark x={88} y={16} size={28} d={-3} />
+          </div>
+        </div>
+        <div className={cx(n.cl, n.clF)} aria-hidden="true" />
+      </div>
+      <div className={cx(n.wrap, n.finalIn)}>
+        <h2 className={n.h2}>{t.cta.titlePre}<span className={n.serif}>{t.cta.titleAccent}</span>{t.cta.titlePost}</h2>
+        <div className={n.countries} role="group">
           {t.cta.countries.map((x) => (
-            <button key={x.id} aria-pressed={c === x.id} onClick={() => setC(x.id)}>{x.label}</button>
+            <button key={x.id} aria-pressed={c === x.id} onClick={() => setC(c === x.id ? null : x.id)}>{x.label}</button>
           ))}
         </div>
-        <Link href={c ? `/quiz?country=${c}` : "/quiz"} className={s.btn} style={{ position: "relative", marginTop: 30, background: "#fff", color: "var(--pri2)" }}>
+        <Link href={c ? `/quiz?country=${c}` : "/quiz"} className={cx(n.btn, n.pri)}>
           {label ? t.cta.goFor.replace("{c}", label) : t.cta.go}
           <I.ArrowRight size={18} />
         </Link>
-        <p style={{ position: "relative", margin: "16px 0 0", fontSize: 14, opacity: 0.85 }}>{t.cta.note}</p>
+        <p className={n.note}>{t.cta.note}</p>
       </div>
     </section>
   );
 }
 
 function Footer({ t }: { t: T }) {
-  const col = { display: "flex", flexDirection: "column", alignItems: "flex-start" } as const;
   return (
-    <footer className={s.wrap} style={{ padding: "60px 24px 30px" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between", fontSize: 14, color: "var(--muted)" }}>
-        <div style={{ maxWidth: 300, lineHeight: 1.6 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, color: "var(--text)" }}><LogoMark size={32} /><span translate="no"><span className="wm-uni">uni</span>Helper</span></div>
-          {t.footer.tagline}
+    <footer className={n.foot}>
+      <div className={cx(n.wrap, n.fgrid)}>
+        <div>
+          <div className={n.brand}><LogoMark size={30} /><span translate="no"><span className="wm-uni">uni</span>Helper</span></div>
+          <p>{t.footer.tagline}</p>
         </div>
         {/* Колонки — как в SiteFooter остальных публичных страниц. Разделы кабинета гостю закрыты — туда не ведём. */}
-        <div className={s.footCols}>
-          <div style={col}>
-            <b style={{ color: "var(--text)" }}>{t.footer.product}</b>
-            <a href="#features">{t.nav.features}</a>
-            <a href="#pricing">{t.nav.pricing}</a>
-            <a href="#faq">{t.nav.faq}</a>
-            <Link href="/courses">{t.nav.courses}</Link>
-            <Link href="/blog">{t.nav.blog}</Link>
-            <Link href="/login" className="guest-only">{t.nav.login}</Link>
-            <ConsentLink className={s.footBtn} />
-          </div>
-          <div style={col}>
-            <b style={{ color: "var(--text)" }}>{t.footer.partners}</b>
-            <Link href="/demo#partners">{t.footer.schools}</Link>
-            <Link href="/demo#partners">{t.footer.unis}</Link>
-            <Link href="/demo#partners">{t.footer.organizers}</Link>
-            <Link href="/demo">{t.footer.investors}</Link>
-          </div>
-          <div style={col}>
-            <b style={{ color: "var(--text)" }}>{t.footer.company}</b>
-            <Link href="/team">{t.footer.team}</Link>
-            <Link href="/privacy">{t.footer.privacy}</Link>
-            <Link href="/demo#partners">{t.footer.contacts}</Link>
-          </div>
+        <div>
+          <h4>{t.footer.product}</h4>
+          <a href="#features">{t.nav.features}</a>
+          <a href="#pricing">{t.nav.pricing}</a>
+          <a href="#faq">{t.nav.faq}</a>
+          <Link href="/courses">{t.nav.courses}</Link>
+          <Link href="/blog">{t.nav.blog}</Link>
+          <Link href="/login" className="guest-only">{t.nav.login}</Link>
+          <ConsentLink />
+        </div>
+        <div>
+          <h4>{t.footer.partners}</h4>
+          <Link href="/demo#partners">{t.footer.schools}</Link>
+          <Link href="/demo#partners">{t.footer.unis}</Link>
+          <Link href="/demo#partners">{t.footer.organizers}</Link>
+          <Link href="/demo">{t.footer.investors}</Link>
+        </div>
+        <div>
+          <h4>{t.footer.company}</h4>
+          <Link href="/team">{t.footer.team}</Link>
+          <Link href="/privacy">{t.footer.privacy}</Link>
+          <Link href="/demo#partners">{t.footer.contacts}</Link>
         </div>
       </div>
-      <div className={s.wordmark} aria-hidden="true" translate="no">uniHelper</div>
-      <div style={{ fontSize: 13, color: "var(--soft)", textAlign: "center", marginTop: 20 }}>© 2026 UniHelper</div>
+      <div className={n.giant} aria-hidden="true" translate="no"><span>uni</span>Helper</div>
+      <p className={n.copyr}>© 2026 UniHelper</p>
     </footer>
   );
 }

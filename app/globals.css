@@ -334,6 +334,37 @@ html[data-lang]:not([data-tr]) body {
   --sky-eyebrow: #ffb38a;
 }
 
+/* ── Ночь над облаками: главная в новом стиле (components/landing/night.module.css), одинаково в обеих темах ── */
+:root {
+  --nt-bg: #060a18;
+  --nt-glow: #22306c;
+  --nt-glow-2: #121b46;
+  --nt-panel: #0d1431;
+  --nt-screen: #091030;
+  --nt-line: rgba(255, 255, 255, 0.09);
+  --nt-line-2: rgba(255, 255, 255, 0.16);
+  --nt-fill: rgba(255, 255, 255, 0.05);
+  --nt-fill-2: rgba(255, 255, 255, 0.08);
+  --nt-ink: #eef1fa;
+  --nt-muted: #a9b2ca;
+  --nt-faint: #7883a2;
+  --nt-acc: #ee7f4f;
+  --nt-acc-soft: #ffb38a;
+  --nt-on-acc: #14214d;
+  --nt-accent: #a9c0ff;
+  --nt-rot: #8fa8ff;
+  --nt-blue: #5b7cff;
+  --nt-blue-2: #3046c9;
+  --nt-card-navy: #24357c;
+  --nt-card-navy-2: #131d4a;
+  --nt-card-blue: #4b6dff;
+  --nt-card-orange: #f58a52;
+  --nt-card-orange-2: #c4532a;
+  --nt-shadow: rgba(0, 0, 0, 0.85);
+  --nt-warm: rgba(255, 140, 60, 0.26);
+  --nt-pro: #1a2763;
+}
+
 /* ── Логотип UniHelper: лис в шапочке, профиль (components/brand/LogoMark.tsx, цвета исходного логотипа) ── */
 :root {
   --lg-fox: #ff7b1a;

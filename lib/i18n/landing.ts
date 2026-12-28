@@ -18,6 +18,8 @@ export interface LandingDict {
     badgeNew: string; badge: string;
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
     sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
+    /** Подпись к рендеру лиса на первом экране. */
+    foxAlt: string;
   };
   marquee: string[];
   play: {
@@ -44,14 +46,19 @@ export interface LandingDict {
   /** «Ещё возможности» — разделы кабинета, которых нет в основной сетке. */
   more: {
     eyebrow: string; titlePre: string; titleAccent: string; titlePost: string;
-    speaking: Item; diary: Item; flash: Item; community: Item; parents: Item; coins: Item;
+    speaking: Item; diary: Item; flash: Item; community: Item; parents: Item; coins: Item; review: Item;
+  };
+  /** Сцена «UniCoins и награды»: монета, при прокрутке — кубок. Текст про монеты — more.coins.text. */
+  coins: {
+    chip1: string; title1Pre: string; title1Accent: string; stat1: string; stat1s: string; stat2: string; stat2s: string;
+    chip2: string; title2Pre: string; title2Accent: string; text2: string; coinAlt: string; cupAlt: string;
   };
   pricing: {
-    eyebrow: string; titlePre: string; titleAccent: string; popular: string;
+    eyebrow: string; titlePre: string; titleAccent: string; popular: string; orCoins: string;
     plans: { name: string; amt: string; per?: string; items: string[]; cta: string; promo?: string }[];
   };
-  faq: { title: string; items: { q: string; a: string }[] };
-  cta: { titlePre: string; titleAccent: string; titlePost: string; countries: { id: string; label: string }[]; go: string; goFor: string; note: string };
+  faq: { eyebrow: string; title: string; write: string; items: { q: string; a: string }[] };
+  cta: { titlePre: string; titleAccent: string; titlePost: string; countries: { id: string; label: string }[]; go: string; goFor: string; note: string; letterAlt: string };
   footer: { tagline: string; product: string; partners: string; schools: string; unis: string; organizers: string; investors: string; company: string; team: string; privacy: string; contacts: string };
 }
 
@@ -62,6 +69,7 @@ const ru: LandingDict = {
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкент"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
     cta: "Оценить профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", foxLabel: "Юни, лис-помощник UniHelper, играет с кубиками вузов", sticker: "без «шансов в %»", essay: "Эссе",
+    foxAlt: "Лис UniHelper в шапочке выпускника — эмаль и золото",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "Need-based aid США", "Частные вузы Узбекистана", "IELTS", "SAT"],
   play: {
@@ -119,9 +127,15 @@ const ru: LandingDict = {
     community: { title: "Комьюнити «ищу команду»", text: "Найди команду для хакатона или проекта. Общение только внутри сайта: контакты скрыты, у каждого сообщения есть «Пожаловаться»." },
     parents: { title: "Кабинет для родителей", text: "Родитель видит только итоги: силу профиля, моки, план и вузы — без переписки и эссе. Только если ты сам дал код; отключить можно в любой момент." },
     coins: { title: "UniCoins за прогресс", text: "Монеты за новые рекорды в моках, шаги плана и ежедневные задания. Трать их в магазине на разовое открытие Pro-функций." },
+    review: { title: "Разбор заявки целиком", text: "Эссе, активности и список вузов глазами приёмной комиссии — что усилить до отправки." },
+  },
+  coins: {
+    chip1: "UniCoins", title1Pre: "Монеты за ", title1Accent: "прогресс", stat1: "Pro на день", stat1s: "или на неделю за монеты", stat2: "Уровни", stat2s: "и достижения",
+    chip2: "Награды", title2Pre: "Топ недели и ", title2Accent: "призёры", text2: "В Telegram-чатах бот считает содержательные сообщения и раз в неделю подводит итоги. У ивентов — призёры и розыгрыши.",
+    coinAlt: "Монета UniCoin с лисом", cupAlt: "Кубок с лисом",
   },
   pricing: {
-    eyebrow: "ТАРИФЫ", titlePre: "Дешевле одного часа у ", titleAccent: "консультанта", popular: "популярный",
+    eyebrow: "ТАРИФЫ", titlePre: "Дешевле одного часа у ", titleAccent: "консультанта", popular: "популярный", orCoins: "или Pro на день и неделю за UniCoins",
     plans: [
       { name: "Free", amt: "0 сум", items: ["Сила профиля и подбор программ", "3 программы в моём списке", "1 SAT-мок и 1 IELTS Reading в месяц", "3 проверки эссе ИИ в месяц", "Speaking, дневник и флеш-карточки"], cta: "Оценить профиль" },
       { name: "Pro", amt: "30 000 сум", per: "в месяц", items: ["Причины оценок и что усилить", "Моки без лимита и хард-режим", "IELTS Writing с оценкой ИИ", "30 проверок эссе в месяц", "Все курсы"], cta: "Получить Pro", promo: "Первые 3 дня — бесплатно, сразу после регистрации" },
@@ -129,7 +143,7 @@ const ru: LandingDict = {
     ],
   },
   faq: {
-    title: "Частые вопросы",
+    eyebrow: "ВОПРОСЫ", title: "Частые вопросы", write: "Написать в Telegram",
     items: [
       { q: "Это заменяет консультанта?", a: "Для большинства шагов — да: подборка программ, план, проверка эссе, моки. Консультации менторов — студентов, поступивших на грант, — появятся в тарифе «Сезон»." },
       { q: "Почему нет шанса в процентах?", a: "Средние баллы поступивших не дают личной вероятности. Мы показываем, насколько ты подходишь программе и грантам, почему, и что ещё не оценено." },
@@ -140,7 +154,7 @@ const ru: LandingDict = {
   cta: {
     titlePre: "Куда ты ", titleAccent: "хочешь", titlePost: " поступить?",
     countries: [{ id: "KR", label: "Корея" }, { id: "HU", label: "Венгрия" }, { id: "US", label: "США" }, { id: "DE", label: "Германия" }, { id: "TR", label: "Турция" }, { id: "UZ", label: "Узбекистан" }],
-    go: "Оценить профиль", goFor: "Подобрать программы: {c}", note: "Бесплатно. Вход через Telegram, Google или почту — минута, потом анкета на 3 минуты.",
+    go: "Оценить профиль", goFor: "Подобрать программы: {c}", note: "Бесплатно. Вход через Telegram, Google или почту — минута, потом анкета на 3 минуты.", letterAlt: "Письмо о зачислении с сургучной печатью",
   },
   footer: { tagline: "Помощник по поступлению за рубеж и в частные вузы Узбекистана.", product: "Продукт", partners: "Партнёрам", schools: "Школам", unis: "Вузам", organizers: "Организаторам", investors: "Инвесторам", company: "Компания", team: "Команда", privacy: "Конфиденциальность", contacts: "Контакты" },
 };
@@ -152,6 +166,7 @@ const uz: LandingDict = {
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
     cta: "Profilni baholash", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", foxLabel: "Yuni — UniHelper tulki-yordamchisi universitet kubiklari bilan o‘ynayapti", sticker: "«% imkoniyat»siz", essay: "Esse",
+    foxAlt: "Bitiruvchi qalpog‘idagi UniHelper tulkisi — emal va oltin",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "AQShda need-based aid", "O‘zbekistondagi xususiy OTMlar", "IELTS", "SAT"],
   play: {
@@ -209,9 +224,15 @@ const uz: LandingDict = {
     community: { title: "Hamjamiyat: «jamoa qidiryapman»", text: "Xakaton yoki loyiha uchun jamoa top. Muloqot faqat sayt ichida: kontaktlar yashirin, har bir xabarda «Shikoyat qilish» bor." },
     parents: { title: "Ota-onalar uchun kabinet", text: "Ota-ona faqat natijalarni ko‘radi: profil kuchi, sinovlar, reja va OTMlar — yozishmalar va essesiz. Faqat sen kod bersang; istalgan vaqtda o‘chirib qo‘yish mumkin." },
     coins: { title: "Rivojlanish uchun UniCoins", text: "Sinovlardagi yangi rekordlar, reja qadamlari va kunlik vazifalar uchun tangalar. Ularni do‘konda Pro funksiyalarini bir martalik ochishga sarfla." },
+    review: { title: "Arizani to‘liq tahlil qilish", text: "Esse, faoliyatlar va OTMlar ro‘yxati qabul komissiyasi nigohida — yuborishdan oldin nimani kuchaytirish kerak." },
+  },
+  coins: {
+    chip1: "UniCoins", title1Pre: "Rivojlanish uchun ", title1Accent: "tangalar", stat1: "Bir kunlik Pro", stat1s: "yoki bir haftalik — tangalar evaziga", stat2: "Darajalar", stat2s: "va yutuqlar",
+    chip2: "Mukofotlar", title2Pre: "Hafta topi va ", title2Accent: "g‘oliblar", text2: "Telegram chatlarida bot mazmunli xabarlarni sanaydi va har hafta yakun chiqaradi. Tadbirlarda — g‘oliblar va sovg‘a o‘yinlari.",
+    coinAlt: "Tulki tasvirli UniCoin tangasi", cupAlt: "Tulki tasvirli kubok",
   },
   pricing: {
-    eyebrow: "TARIFLAR", titlePre: "Konsultantning bir soatidan ", titleAccent: "arzonroq", popular: "ommabop",
+    eyebrow: "TARIFLAR", titlePre: "Konsultantning bir soatidan ", titleAccent: "arzonroq", popular: "ommabop", orCoins: "yoki bir kunlik va bir haftalik Pro — UniCoins evaziga",
     plans: [
       { name: "Free", amt: "0 so‘m", items: ["Profil kuchi va dasturlar tanlovi", "Ro‘yxatda 3 ta dastur", "Oyiga 1 ta SAT sinovi va 1 ta IELTS Reading", "Oyiga 3 ta esse SI tekshiruvi", "Speaking, kundalik va fleshkartalar"], cta: "Profilni baholash" },
       { name: "Pro", amt: "30 000 so‘m", per: "oyiga", items: ["Baholar sabablari va nimani kuchaytirish", "Cheksiz sinovlar va qattiq rejim", "SI bahosi bilan IELTS Writing", "Oyiga 30 ta esse tekshiruvi", "Barcha kurslar"], cta: "Pro ni olish", promo: "Birinchi 3 kun — ro‘yxatdan o‘tgandan so‘ng bepul" },
@@ -219,7 +240,7 @@ const uz: LandingDict = {
     ],
   },
   faq: {
-    title: "Ko‘p beriladigan savollar",
+    eyebrow: "SAVOLLAR", title: "Ko‘p beriladigan savollar", write: "Telegram’da yozish",
     items: [
       { q: "Bu konsultantni almashtiradimi?", a: "Ko‘p qadamlar uchun — ha: dasturlar tanlovi, reja, esse tekshiruvi, sinov testlari. Grant bilan kirgan talabalar — mentorlar bilan konsultatsiyalar «Mavsum» tarifida paydo bo‘ladi." },
       { q: "Nega foizdagi imkoniyat yo‘q?", a: "Qabul qilinganlarning o‘rtacha ballari shaxsiy ehtimollikni bermaydi. Biz dastur va grantlarga qanchalik mosligingni, nega ekanini va hali nima baholanmaganini ko‘rsatamiz." },
@@ -230,7 +251,7 @@ const uz: LandingDict = {
   cta: {
     titlePre: "Qayerga o‘qishga ", titleAccent: "kirmoqchisan", titlePost: "?",
     countries: [{ id: "KR", label: "Koreya" }, { id: "HU", label: "Vengriya" }, { id: "US", label: "AQSh" }, { id: "DE", label: "Germaniya" }, { id: "TR", label: "Turkiya" }, { id: "UZ", label: "O‘zbekiston" }],
-    go: "Profilni baholash", goFor: "Dasturlarni tanlash: {c}", note: "Bepul. Telegram, Google yoki pochta orqali kirish — bir daqiqa, keyin 3 daqiqalik so‘rovnoma.",
+    go: "Profilni baholash", goFor: "Dasturlarni tanlash: {c}", note: "Bepul. Telegram, Google yoki pochta orqali kirish — bir daqiqa, keyin 3 daqiqalik so‘rovnoma.", letterAlt: "Muhrlangan qabul xati",
   },
   footer: { tagline: "Xorijga va O‘zbekistondagi xususiy OTMlarga kirishda yordamchi.", product: "Mahsulot", partners: "Hamkorlarga", schools: "Maktablarga", unis: "OTMlarga", organizers: "Tashkilotchilarga", investors: "Investorlarga", company: "Kompaniya", team: "Jamoa", privacy: "Maxfiylik", contacts: "Kontaktlar" },
 };
@@ -242,6 +263,7 @@ const en: LandingDict = {
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
     cta: "Assess my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", foxLabel: "Yuni, the UniHelper fox, playing with university blocks", sticker: "no “% chances”", essay: "Essay",
+    foxAlt: "The UniHelper fox in a graduation cap — enamel and gold",
   },
   marquee: ["Stipendium Hungaricum", "GKS Korea", "Türkiye Bursları", "DAAD", "US need-based aid", "Private universities in Uzbekistan", "IELTS", "SAT"],
   play: {
@@ -299,9 +321,15 @@ const en: LandingDict = {
     community: { title: "Community: “looking for a team”", text: "Find a team for a hackathon or a project. Messaging stays on the site: contacts are hidden and every message has “Report”." },
     parents: { title: "Parent dashboard", text: "Parents see only the results: profile strength, mocks, plan and universities — no chats or essays. Only if you share your code, and you can disconnect them any time." },
     coins: { title: "UniCoins for progress", text: "Coins for new mock records, roadmap steps and daily tasks. Spend them in the shop to unlock Pro features one at a time." },
+    review: { title: "Full application review", text: "Essays, activities and your university list through an admissions officer’s eyes — what to strengthen before you apply." },
+  },
+  coins: {
+    chip1: "UniCoins", title1Pre: "Coins for ", title1Accent: "progress", stat1: "Pro for a day", stat1s: "or a week, paid in coins", stat2: "Levels", stat2s: "and achievements",
+    chip2: "Rewards", title2Pre: "Top of the week and ", title2Accent: "winners", text2: "In Telegram chats the bot counts meaningful messages and sums up every week. Events have winners and giveaways.",
+    coinAlt: "UniCoin with the fox", cupAlt: "Trophy with the fox",
   },
   pricing: {
-    eyebrow: "PRICING", titlePre: "Cheaper than one hour with a ", titleAccent: "consultant", popular: "popular",
+    eyebrow: "PRICING", titlePre: "Cheaper than one hour with a ", titleAccent: "consultant", popular: "popular", orCoins: "or Pro for a day or a week with UniCoins",
     plans: [
       { name: "Free", amt: "0 UZS", items: ["Profile Strength and program matching", "3 programs in your list", "1 SAT mock and 1 IELTS Reading per month", "3 AI essay checks per month", "Speaking, diary and flashcards"], cta: "Assess my profile" },
       { name: "Pro", amt: "30,000 UZS", per: "per month", items: ["Reasons behind every label and what to improve", "Unlimited mocks and hard mode", "IELTS Writing with AI scoring", "30 essay checks per month", "All courses"], cta: "Get Pro", promo: "First 3 days free right after you sign up" },
@@ -309,7 +337,7 @@ const en: LandingDict = {
     ],
   },
   faq: {
-    title: "FAQ",
+    eyebrow: "QUESTIONS", title: "FAQ", write: "Message us on Telegram",
     items: [
       { q: "Does this replace a consultant?", a: "For most steps, yes: program matching, the plan, essay checks, mock tests. Consultations with mentors — students who won scholarships — are coming in the Season plan." },
       { q: "Why no percentage chance?", a: "Average scores of admitted students don't give a personal probability. We show how well you fit programs and scholarships, why, and what isn't assessed yet." },
@@ -320,7 +348,7 @@ const en: LandingDict = {
   cta: {
     titlePre: "Where do you ", titleAccent: "want", titlePost: " to study?",
     countries: [{ id: "KR", label: "Korea" }, { id: "HU", label: "Hungary" }, { id: "US", label: "USA" }, { id: "DE", label: "Germany" }, { id: "TR", label: "Türkiye" }, { id: "UZ", label: "Uzbekistan" }],
-    go: "Assess my profile", goFor: "Match programs: {c}", note: "Free. Sign in with Telegram, Google or email in a minute, then a 3-minute questionnaire.",
+    go: "Assess my profile", goFor: "Match programs: {c}", note: "Free. Sign in with Telegram, Google or email in a minute, then a 3-minute questionnaire.", letterAlt: "Acceptance letter with a wax seal",
   },
   footer: { tagline: "Your guide to studying abroad and at private universities in Uzbekistan.", product: "Product", partners: "Partners", schools: "Schools", unis: "Universities", organizers: "Organizers", investors: "Investors", company: "Company", team: "Team", privacy: "Privacy", contacts: "Contacts" },
 };
