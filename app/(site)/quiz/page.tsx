@@ -18,6 +18,7 @@ import CertificateUpload from "@/components/quiz/CertificateUpload";
 import LanguageSkills from "@/components/LanguageSkills";
 import type { ImportResult } from "@/components/grades/GradesImport";
 import { SOURCE_NAME } from "@/lib/diary";
+import { inTelegram } from "@/lib/mocks/client";
 import { gradesSummary } from "@/lib/grades";
 import { gradesFrom } from "@/lib/schoolImport";
 import { isCountry } from "@/lib/countries";
@@ -54,7 +55,12 @@ const STEPS = 9; // 8 вопросов + контакты
 // Анкета — первый шаг регистрации: после неё вход (Telegram, Google или почта), и только потом кабинет.
 export default function Quiz() {
   const router = useRouter();
-  const { user, enabled, ready, stateReady } = useAuth();
+  const { user, enabled, ready, stateReady, signOut } = useAuth();
+  // Случайно вошёл не в тот аккаунт (например, через Telegram создался новый) — выйти и войти в свой.
+  const [switched, setSwitched] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [tgHint, setTgHint] = useState(false);
+  useEffect(() => setTgHint(inTelegram()), []);
   const [self, setSelf] = useState("/quiz");
   const [registering, setRegistering] = useState(false);
   const [next, setNext] = useState("/dashboard");
@@ -187,6 +193,18 @@ export default function Quiz() {
   if (enabled && (!ready || (user && !stateReady))) return <div className="card h-64 animate-pulse" aria-busy />;
   if (enabled && user && hasProfile && !editing) return <div className="card h-64 animate-pulse" aria-busy />;
   // Один заголовок и один абзац — в самой карточке входа (раньше над ней дублировались заголовок и текст).
+  if (enabled && !user && switched) {
+    return (
+      <div className="flex flex-col items-center gap-4 pt-2">
+        <LoginCard next={self} mode="login" signupHint={false} title="Войди в свой аккаунт" lead="Тем же способом, что и в первый раз: Telegram, Google или почта. Анкета и прогресс подтянутся сами." />
+        {tgHint && (
+          <p className="w-full max-w-md rounded-2xl bg-line-3 px-4 py-3 text-sm text-body">
+            Если аккаунт через Google или почту, открой unihelper.net в обычном браузере: в Telegram вход через Google не работает. Чтобы бот сразу открывал этот аккаунт, войди в него и нажми в профиле «Подключить Telegram».
+          </p>
+        )}
+      </div>
+    );
+  }
   if (enabled && !user) {
     return (
       <div className="flex flex-col items-center gap-4 pt-2">
@@ -201,8 +219,29 @@ export default function Quiz() {
     );
   }
 
+  async function switchAccount() {
+    setLeaving(true);
+    try {
+      await signOut();
+      setSwitched(true);
+    } finally {
+      setLeaving(false);
+    }
+  }
+  const who = user ? (user.provider === "telegram" ? `${user.name ?? "Telegram"} (Telegram)` : user.email ?? user.name ?? "") : "";
+
   return (
     <div className="space-y-6 pt-2">
+      {enabled && user && !editing && (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border border-line bg-surface px-4 py-3">
+          <p className="min-w-0 text-sm text-body">
+            <span>Ты вошёл как</span> <b className="text-ink" translate="no">{who || "новый аккаунт"}</b>. <span>Уже есть аккаунт с анкетой?</span>
+          </p>
+          <button type="button" className="btn-secondary min-h-10 px-3.5 py-2 text-sm" disabled={leaving} onClick={switchAccount}>
+            {leaving ? "Выходим…" : "Выйти и войти в него"}
+          </button>
+        </div>
+      )}
       {nextEvent && <EventInvite id={nextEvent} stage="quiz" />}
       <div className="space-y-2">
         <div className="flex justify-between text-sm text-muted">

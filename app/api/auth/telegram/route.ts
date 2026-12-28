@@ -22,6 +22,22 @@ export async function POST(req: Request) {
   const tg: TgUser | null = parsed.data.mode === "widget" ? verifyLoginWidget(parsed.data.data, token) : verifyWebAppInitData(parsed.data.initData, token);
   if (!tg?.id) return NextResponse.json({ error: "bad_signature" }, { status: 401 });
 
+  // Telegram привязан через бота к основному аккаунту (почта, Google) — входим в него, а не в отдельный «телеграмный»:
+  // telegram_id в user_state уникален, привязка (lib/server/tgBot.ts) переносит его на аккаунт, выдавший подписанную ссылку.
+  const { data: owner } = await db.from("user_state").select("user_id").eq("telegram_id", tg.id).maybeSingle();
+  if (owner?.user_id) {
+    const { data: u } = await db.auth.admin.getUserById(owner.user_id);
+    const mail = u?.user?.email;
+    if (mail && !mail.endsWith("@telegram.unihelper.app")) {
+      const link = await db.auth.admin.generateLink({ type: "magiclink", email: mail });
+      if (!link.error && link.data.properties?.hashed_token) {
+        await db.from("user_state").update({ telegram_username: tg.username ?? null }).eq("user_id", owner.user_id);
+        return NextResponse.json({ tokenHash: link.data.properties.hashed_token });
+      }
+      console.error("[tg login] linked", link.error?.message);
+    }
+  }
+
   const email = `tg${tg.id}@telegram.unihelper.app`;
   const name = [tg.first_name, tg.last_name].filter(Boolean).join(" ") || tg.username || "Telegram";
   const meta = { full_name: name, telegram_id: tg.id, telegram_username: tg.username ?? null, avatar_url: tg.photo_url ?? null, provider: "telegram" };
