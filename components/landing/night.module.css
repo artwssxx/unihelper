@@ -77,6 +77,7 @@
 .kicker b { color: #f6c45f; font-weight: 800; }
 @keyframes kTw { 0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.75; } 50% { transform: scale(1.08) rotate(45deg); opacity: 1; } }
 .hero h1 { margin-top: 22px; }
+.copy > h1:first-child { margin-top: 0; }
 .rot { display: block; width: fit-content; position: relative; color: var(--nt-rot); white-space: nowrap; }
 .rot::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.02em; height: 0.07em; border-radius: 9px; background: var(--nt-acc); transform-origin: left center; animation: ulIn 0.5s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes ulIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -186,10 +187,13 @@
 .stage .clB { bottom: 0; height: clamp(200px, 26vw, 360px); z-index: -1; }
 .stage .clF { bottom: -6%; height: clamp(130px, 16vw, 220px); z-index: 3; }
 .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 50% at 70% 52%, rgba(255, 170, 80, 0.16), transparent 70%); z-index: -1; }
-.item { left: 58%; bottom: 16%; width: clamp(260px, 30vw, 430px); transition: opacity 0.7s, transform 0.9s cubic-bezier(0.65, 0, 0.25, 1); }
-.cup { opacity: 0; transform: translateX(30%) scale(0.9); }
-.second .coin { opacity: 0; transform: translateX(-30%) scale(0.9); }
-.second .cup { opacity: 1; transform: none; }
+.coins { --sw: 0; }
+.item { left: 58%; bottom: 16%; width: clamp(260px, 30vw, 430px); will-change: transform, opacity; }
+/* --sw (0…1) ставит прокрутка: монета уходит влево с поворотом, ключ приходит справа — на то же место */
+.coin { opacity: calc(1 - var(--sw)); transform: translateX(calc(var(--sw) * -22%)) scale(calc(1 - var(--sw) * 0.12)) rotate(calc(var(--sw) * -10deg)); }
+.cup { opacity: var(--sw); transform: translateX(calc((1 - var(--sw)) * 22%)) scale(calc(0.88 + var(--sw) * 0.12)) rotate(calc((1 - var(--sw)) * 10deg)); }
+/* ключ выше монеты — уже на ~10 %, чтобы оба объекта занимали одну и ту же область */
+.cup .floaty img { width: 90%; margin-inline: auto; }
 .floaty { animation: float 8s ease-in-out infinite; }
 .texts { position: relative; z-index: 4; margin-top: -100svh; padding-bottom: 35svh; }
 .texts article { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; max-width: 440px; }

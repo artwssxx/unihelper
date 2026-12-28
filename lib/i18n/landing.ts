@@ -15,8 +15,6 @@ type Step = Item & { short: string };
 export interface LandingDict {
   nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string; tg: string; ig: string };
   hero: {
-    /** Строка над заголовком: для кого сайт. */
-    kicker: string;
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
     sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
     /** Подпись к рендеру лиса на первом экране. */
@@ -68,7 +66,6 @@ export interface LandingDict {
 const ru: LandingDict = {
   nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть", tg: "Наш Telegram-канал", ig: "Наш Instagram" },
   hero: {
-    kicker: "Для 9–11 классов и студентов 1–2 курса",
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкент"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
     cta: "Оценить профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", foxLabel: "Юни, лис-помощник UniHelper, играет с кубиками вузов", sticker: "без «шансов в %»", essay: "Эссе",
@@ -103,7 +100,7 @@ const ru: LandingDict = {
   },
   path: {
     eyebrow: "ТВОЙ ПУТЬ", titlePre: "От 9 класса до письма о ", titleAccent: "зачислении",
-    sky: "5 шагов — 5 звёзд созвездия Лисички (Vulpecula). Звёзды, их цвета, Млечный Путь и соседний Лебедь с Альбирео — как на настоящем небе.",
+    sky: "5 шагов — 5 звёзд созвездия Лисички (Vulpecula).",
     names: { fox: "ЛИСИЧКА · VULPECULA", sge: "Стрела", cyg: "Лебедь", albireo: "Альбирео", stars: ["23 Vul", "15 Vul", "13 Vul", "Ансер · α Vul", "1 Vul"] },
     steps: [
       { title: "9 класс · старт", short: "Профиль и дорожная карта", text: "Профиль, сила профиля, первые цели и дорожная карта." },
@@ -166,7 +163,6 @@ const ru: LandingDict = {
 const uz: LandingDict = {
   nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish", tg: "Telegram kanalimiz", ig: "Instagram sahifamiz" },
   hero: {
-    kicker: "9–11-sinflar va 1–2-kurs talabalari uchun",
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
     cta: "Profilni baholash", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", foxLabel: "Yuni — UniHelper tulki-yordamchisi universitet kubiklari bilan o‘ynayapti", sticker: "«% imkoniyat»siz", essay: "Esse",
@@ -201,7 +197,7 @@ const uz: LandingDict = {
   },
   path: {
     eyebrow: "SENING YO‘LING", titlePre: "9-sinfdan ", titleAccent: "qabul xatigacha",
-    sky: "5 qadam — Tulkicha (Vulpecula) yulduz turkumining 5 ta yulduzi. Yulduzlar, ularning ranglari, Somon yo‘li va Albireo bilan qo‘shni Oqqush — haqiqiy osmondagidek.",
+    sky: "5 qadam — Tulkicha (Vulpecula) yulduz turkumining 5 ta yulduzi.",
     names: { fox: "TULKICHA · VULPECULA", sge: "O‘q", cyg: "Oqqush", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
       { title: "9-sinf · start", short: "Profil va yo‘l xaritasi", text: "Profil, profil kuchi, birinchi maqsadlar va yo‘l xaritasi." },
@@ -264,7 +260,6 @@ const uz: LandingDict = {
 const en: LandingDict = {
   nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close", tg: "Our Telegram channel", ig: "Our Instagram" },
   hero: {
-    kicker: "For grades 9–11 and 1st–2nd year students",
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
     cta: "Assess my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", foxLabel: "Yuni, the UniHelper fox, playing with university blocks", sticker: "no “% chances”", essay: "Essay",
@@ -299,7 +294,7 @@ const en: LandingDict = {
   },
   path: {
     eyebrow: "YOUR PATH", titlePre: "From grade 9 to your ", titleAccent: "offer letter",
-    sky: "5 steps — the 5 stars of Vulpecula, the Little Fox. The stars, their colours, the Milky Way and neighbouring Cygnus with Albireo are as in the real sky.",
+    sky: "5 steps — the 5 stars of Vulpecula, the Little Fox.",
     names: { fox: "VULPECULA · LITTLE FOX", sge: "Sagitta", cyg: "Cygnus", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
       { title: "Grade 9 · start", short: "Profile and roadmap", text: "Profile, Profile Strength, first goals and a roadmap." },

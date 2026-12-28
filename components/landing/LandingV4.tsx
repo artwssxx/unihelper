@@ -323,11 +323,13 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
         <div className={cx(n.cl, n.clF)} aria-hidden="true" />
         <div className={cx(n.wrap, n.heroIn)}>
           <div className={n.copy}>
-            {/* Строка над заголовком: для кого сайт (зимой — поздравление). Золотая звёздочка — тот же мотив, что вспыхивает на объектах. */}
-            <p className={n.kicker}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5Z" fill="currentColor" /></svg>
-              {greet ? <span><b>{greet.year}</b> · {greet.kind === "soon" ? t.hero.nySoon : t.hero.nyHappy}</span> : <span>{t.hero.kicker}</span>}
-            </p>
+            {/* Строка над заголовком — только зимой, с поздравлением (включается в админке). Золотая звёздочка — мотив блёсток на объектах. */}
+            {greet && (
+              <p className={n.kicker}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5Z" fill="currentColor" /></svg>
+                <span><b>{greet.year}</b> · {greet.kind === "soon" ? t.hero.nySoon : t.hero.nyHappy}</span>
+              </p>
+            )}
             <h1 className={n.h1}>
               {t.hero.pre}
               {/* Слово страны — своей строкой фиксированной высоты: при смене слова остальные строки не перестраиваются. */}
@@ -748,16 +750,29 @@ function Daily({ t }: { t: T }) {
 /** UniCoins и награды: монета стоит в облаках, при прокрутке ко второму абзацу её сменяет кубок. */
 function Coins({ t }: { t: T }) {
   const c = t.coins;
-  const [second, setSecond] = useState(false);
   const rest = useRest<HTMLElement>();
   const b1 = useRef<HTMLElement>(null), b2 = useRef<HTMLElement>(null);
+  // Монета → ключ идёт за прокруткой (--sw от 0 до 1), а не переключается по порогу: плавно в обе стороны, без рывков.
   useEffect(() => {
-    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setSecond(e.target === b2.current); }, { rootMargin: "-50% 0px -50% 0px" });
-    [b1.current, b2.current].forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    const el = b2.current, sec = el?.closest("section") as HTMLElement | null;
+    if (!el || !sec) return;
+    let raf = 0, on = false;
+    const upd = () => {
+      raf = 0;
+      const vh = innerHeight, top = el.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - top) / (vh * 0.5)));
+      sec.style.setProperty("--sw", (p * p * (3 - 2 * p)).toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !on) { on = true; addEventListener("scroll", onScroll, { passive: true }); upd(); }
+      else if (!e.isIntersecting && on) { on = false; removeEventListener("scroll", onScroll); }
+    });
+    io.observe(sec);
+    return () => { io.disconnect(); removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <section id="coins" className={cx(n.coins, second && n.second)} ref={rest}>
+    <section id="coins" className={n.coins} ref={rest}>
       <div className={n.stage}>
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.item, n.coin)}>
