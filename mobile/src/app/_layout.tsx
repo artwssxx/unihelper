@@ -27,12 +27,13 @@ function Root() {
     <NavTheme value={{ ...nav, colors: { ...nav.colors, background: t.bg, card: t.bg, text: t.ink, border: t.line, primary: t.blue } }}>
       <StatusBar style={t.dark ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, animation: "fade_from_bottom", contentStyle: { backgroundColor: t.bg } }}>
-        <Stack.Protected guard={!!session}>
+        {/* Без входа закрытые экраны ведут на «Вход», после входа «Вход» ведёт во вкладки (иначе Router выбирает первый доступный экран). */}
+        <Stack.Protected guard={!session} redirectTo="(tabs)">
+          <Stack.Screen name="login" />
+        </Stack.Protected>
+        <Stack.Protected guard={!!session} redirectTo="login">
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="program/[id]" options={{ animation: "slide_from_right" }} />
-        </Stack.Protected>
-        <Stack.Protected guard={!session}>
-          <Stack.Screen name="login" />
         </Stack.Protected>
         <Stack.Screen name="auth" />
       </Stack>
