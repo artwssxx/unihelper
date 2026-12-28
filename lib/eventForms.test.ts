@@ -187,6 +187,9 @@ describe("поле «Приоритет» (расставить по поряд�
     expect(answerText(rank, [])).toBe("—");
     const card = applicationCard({ eventTitle: "Surrounded Debates", status: "submitted", cfg: rcfg, answers: { topics: [topics[1], topics[0], topics[2]] }, consents: {}, files: [], createdAt: "2026-12-28T10:00:00Z", shortId: "C3D4" });
     expect(card).toContain("<b>Topic preferences:</b> 1. Feminism vs. Anti-Feminism; 2. Capitalism vs. Socialism; 3. Наука vs. Мораль");
+    expect(card).not.toContain("команда UniHelper");
+    const team = applicationCard({ eventTitle: "Surrounded Debates", status: "submitted", cfg: rcfg, answers: { topics }, consents: {}, files: [], createdAt: "2026-12-28T10:00:00Z", shortId: "E5F6", byTeam: true });
+    expect(team).toContain("Заявку внесла команда UniHelper со слов участника");
   });
   it("схема: у приоритета нужны варианты", () => {
     expect(applicationCfgSchema.safeParse(rcfg).success).toBe(true);

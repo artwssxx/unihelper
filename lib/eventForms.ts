@@ -291,10 +291,13 @@ const money = (n: number, cur: string) => `${Math.round(n).toLocaleString("ru-RU
 export function applicationCard(p: {
   eventTitle: string; status: AppStatus; cfg: ApplicationCfg; answers: Answers; consents: Record<string, boolean>; files: FileMeta[];
   createdAt: string; shortId: string; reply?: string | null; updated?: boolean;
+  /** Заявку внесла команда UniHelper со слов участника (у него нет аккаунта) — организатору это видно. */
+  byTeam?: boolean;
 }): string {
   const lines = [
     `<b>${p.updated ? "Заявка обновлена" : "Новая заявка"}</b> · «${esc(p.eventTitle)}»`,
     `Статус: <b>${STATUS_LABEL[p.status]}</b> · №${esc(p.shortId)} · ${new Date(p.createdAt).toLocaleString("ru-RU", { timeZone: "Asia/Tashkent", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`,
+    ...(p.byTeam ? ["Заявку внесла команда UniHelper со слов участника — связаться с ним можно по Telegram из заявки."] : []),
     "",
   ];
   const vis = visibleFieldIds(p.cfg, p.answers);

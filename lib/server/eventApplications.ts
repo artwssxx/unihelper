@@ -177,7 +177,7 @@ export async function deliverToOwner(app: AppRow, ev: EventItem & { application:
   if (!owner) return false;
   const card = applicationCard({
     eventTitle: ev.title, status: app.status, cfg: ev.application, answers: app.answers, consents: Object.fromEntries(Object.keys(app.consents ?? {}).map((k) => [k, true])),
-    files: app.files, createdAt: app.created_at, shortId: app.id.slice(0, 8), reply: app.reply, updated,
+    files: app.files, createdAt: app.created_at, shortId: app.id.slice(0, 8), reply: app.reply, updated, byTeam: app.history[0]?.by === "admin",
   });
   const r = await send(owner, card, reviewKeyboard(app.id));
   if (!r.ok) return false;
@@ -190,6 +190,26 @@ export async function deliverToOwner(app: AppRow, ev: EventItem & { application:
   }
   await c.from("event_applications").update({ owner_tg: owner, delivered_at: new Date().toISOString() }).eq("id", app.id);
   return true;
+}
+
+const lastTry = new Map<string, number>();
+/**
+ * Досылка заявок, которые не дошли до владельца: сбой Telegram при подаче или заявку внесла команда (из базы).
+ * Из фоновой проверки бота (botTick): заявки за 14 дней, каждую — не чаще раза в 10 минут на экземпляр;
+ * только что поданные не трогаем — их доставляет сама подача.
+ */
+export async function deliverUndelivered(limit = 10): Promise<number> {
+  const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
+  const { data } = await db().from("event_applications").select("*").is("delivered_at", null).neq("status", "cancelled").gte("created_at", since).order("created_at").limit(30);
+  let n = 0;
+  for (const app of (data ?? []) as AppRow[]) {
+    if (n >= limit) break;
+    if (Date.now() - Date.parse(app.updated_at) < 60_000 || Date.now() - (lastTry.get(app.id) ?? 0) < 600_000) continue;
+    lastTry.set(app.id, Date.now());
+    const ev = await applicationEvent(app.event_id);
+    if (ev && (await deliverToOwner(app, ev, app.history.filter((h) => h.status === "submitted").length > 1))) n++;
+  }
+  return n;
 }
 
 /** Владелец впервые написал боту: дошлём заявки, которые ждали его. */

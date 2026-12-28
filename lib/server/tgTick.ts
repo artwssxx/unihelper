@@ -4,9 +4,10 @@ import { runBroadcasts } from "./tgAdmin";
 import { finishDueGiveaways } from "./tgGiveaways";
 import { kickExpiredCaptchas } from "./tgGroups";
 import { runScheduledPosts } from "./tgPosts";
+import { deliverUndelivered } from "./eventApplications";
 
 // Отложенные дела бота без частого cron (на бесплатном Vercel cron — раз в сутки): итоги розыгрышей в срок,
-// удаление не прошедших капчу, продолжение рассылок, сообщения в чаты по расписанию. Запускается после обработки обновлений бота (не чаще раза
+// удаление не прошедших капчу, продолжение рассылок, сообщения в чаты по расписанию, досылка заявок на ивенты организаторам. Запускается после обработки обновлений бота (не чаще раза
 // в минуту на экземпляр) и из ежедневного cron. Повторный запуск безопасен: розыгрыш захватывается статусом.
 
 /**
@@ -32,6 +33,8 @@ export async function botTick(force = false): Promise<void> {
     finishDueGiveaways(scope),
     scope ? Promise.resolve(0) : runBroadcasts(force ? 40_000 : 15_000),
     runScheduledPosts(scope),
+    // Заявки на ивенты, не дошедшие до организатора (локально с TG_TICK_ONLY_CHATS не трогаем — база общая).
+    scope ? Promise.resolve(0) : deliverUndelivered(),
   ]);
   for (const x of r) if (x.status === "rejected") console.error("[tg tick]", String(x.reason).slice(0, 200));
 }
