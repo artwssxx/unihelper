@@ -83,6 +83,9 @@ export const Chat = ({ size = 18, className, color }: P) => (
 export const Send = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M21 3 10 14" /><path d="m21 3-7 18-4-7-7-4z" /></svg>
 );
+export const Instagram = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" /></svg>
+);
 export const Coin = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5.5" /><path d="M10.5 10v2.6a1.5 1.5 0 0 0 3 0V10" /></svg>
 );

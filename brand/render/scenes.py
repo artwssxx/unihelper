@@ -1,6 +1,6 @@
 # Объекты UniHelper для сайта: лис (первый экран), монета UniCoin, кубок, письмо о зачислении с сургучной печатью.
 # Запуск: bl/bin/python render/scenes.py <kind> <logo.json> <out.png> [samples] [size]
-# kind: fox | coin | cup | letter — основные; fox-winter, letter-gift, bauble-<orange|blue|white|gold> — зимний слой;
+# kind: fox | coin | cup | letter | key — основные; fox-winter, letter-gift, bauble-<orange|blue|white|gold> — зимний слой;
 # balloon-<orange|blue>, plane — дневное небо светлой темы (свет дневной).
 import sys, os, math, json, bpy, bmesh
 sys.path.insert(0, os.path.dirname(__file__))
@@ -105,6 +105,27 @@ elif kind == 'fox-winter':
     for p in parts: p.parent = lg
     root.rotation_euler = (math.radians(90), 0, math.radians(22))
     cam = uh.camera(sc, (.25, -4.4, .2), (0, 0, .02), 85)
+
+elif kind == 'key':
+    # золотой ключ с лисом в кольце — «монеты открывают Pro» (блок UniCoins на главной)
+    bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.062, major_segments=128, minor_segments=32, location=(0, 0, .42), rotation=(math.radians(90), 0, 0))
+    ring = bpy.context.active_object; ring.data.materials.append(M['gold']); ring.parent = root
+    for p_ in ring.data.polygons: p_.use_smooth = True
+    disc = spin('disc', [(0, -.02), (.25, -.02), (.255, 0), (.25, .02), (0, .02)], M['navy'], 96)
+    disc.rotation_euler = (math.radians(90), 0, 0); disc.location = (0, 0, .42); disc.parent = root
+    em = uh.logo(layers, M, scale=.4, body=.02, bev=.008, rim=False)
+    em.rotation_euler = (math.radians(90), 0, 0); em.location = (.005, -.03, .43); em.parent = root
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=.05, depth=1.0, location=(0, 0, -.34)); sh = bpy.context.active_object
+    bevel(sh, .012, 4); sh.data.materials.append(M['gold']); sh.parent = root
+    for z in (.08, .02):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.062, minor_radius=.018, major_segments=64, minor_segments=16, location=(0, 0, z))
+        c_ = bpy.context.active_object; c_.data.materials.append(M['gold']); c_.parent = root
+        for p_ in c_.data.polygons: p_.use_smooth = True
+    for (x, z, w, h) in ((.12, -.74, .17, .1), (.1, -.58, .12, .08), (.13, -.44, .18, .06)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, z)); tb = bpy.context.active_object; tb.scale = (w, .07, h)
+        bevel(tb, .01, 3); tb.data.materials.append(M['gold']); tb.parent = root
+    root.rotation_euler = (math.radians(4), math.radians(-32), math.radians(-14)); root.location.z = .1
+    cam = uh.camera(sc, (0, -4.0, .3), (0, 0, 0), 70)
 
 elif kind.startswith('bauble'):
     col = kind.split('-')[1]

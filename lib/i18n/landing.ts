@@ -13,7 +13,7 @@ type Item = { title: string; text: string };
 type Step = Item & { short: string };
 
 export interface LandingDict {
-  nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string };
+  nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string; tg: string; ig: string };
   hero: {
     badgeNew: string; badge: string;
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
@@ -53,7 +53,7 @@ export interface LandingDict {
   /** Сцена «UniCoins и награды»: монета, при прокрутке — кубок. Текст про монеты — more.coins.text. */
   coins: {
     chip1: string; title1Pre: string; title1Accent: string; stat1: string; stat1s: string; stat2: string; stat2s: string;
-    chip2: string; title2Pre: string; title2Accent: string; text2: string; coinAlt: string; cupAlt: string;
+    chip2: string; title2Pre: string; title2Accent: string; text2: string; coinAlt: string; keyAlt: string;
   };
   pricing: {
     eyebrow: string; titlePre: string; titleAccent: string; popular: string; orCoins: string;
@@ -65,7 +65,7 @@ export interface LandingDict {
 }
 
 const ru: LandingDict = {
-  nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть" },
+  nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть", tg: "Наш Telegram-канал", ig: "Наш Instagram" },
   hero: {
     badgeNew: "новое", badge: "Моки SAT и IELTS с хард-режимом",
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкент"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
@@ -134,8 +134,8 @@ const ru: LandingDict = {
   },
   coins: {
     chip1: "UniCoins", title1Pre: "Монеты за ", title1Accent: "прогресс", stat1: "Pro на день", stat1s: "или на неделю за монеты", stat2: "Уровни", stat2s: "и достижения",
-    chip2: "Награды", title2Pre: "Топ недели и ", title2Accent: "призёры", text2: "В Telegram-чатах бот считает содержательные сообщения и раз в неделю подводит итоги. У ивентов — призёры и розыгрыши.",
-    coinAlt: "Монета UniCoin с лисом", cupAlt: "Кубок с лисом",
+    chip2: "Магазин", title2Pre: "Монеты открывают ", title2Accent: "Pro", text2: "Трать UniCoins на Pro на день или неделю — или открой одну функцию разово: хард-мок, проверку IELTS Writing, эссе сверх лимита, ещё сообщения AI Advisor.",
+    coinAlt: "Монета UniCoin с лисом", keyAlt: "Золотой ключ с лисом",
   },
   pricing: {
     eyebrow: "ТАРИФЫ", titlePre: "Дешевле одного часа у ", titleAccent: "консультанта", popular: "популярный", orCoins: "или Pro на день и неделю за UniCoins",
@@ -163,7 +163,7 @@ const ru: LandingDict = {
 };
 
 const uz: LandingDict = {
-  nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish" },
+  nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish", tg: "Telegram kanalimiz", ig: "Instagram sahifamiz" },
   hero: {
     badgeNew: "yangi", badge: "Qattiq rejimli SAT va IELTS sinov testlari",
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
@@ -232,8 +232,8 @@ const uz: LandingDict = {
   },
   coins: {
     chip1: "UniCoins", title1Pre: "Rivojlanish uchun ", title1Accent: "tangalar", stat1: "Bir kunlik Pro", stat1s: "yoki bir haftalik — tangalar evaziga", stat2: "Darajalar", stat2s: "va yutuqlar",
-    chip2: "Mukofotlar", title2Pre: "Hafta topi va ", title2Accent: "g‘oliblar", text2: "Telegram chatlarida bot mazmunli xabarlarni sanaydi va har hafta yakun chiqaradi. Tadbirlarda — g‘oliblar va sovg‘a o‘yinlari.",
-    coinAlt: "Tulki tasvirli UniCoin tangasi", cupAlt: "Tulki tasvirli kubok",
+    chip2: "Do‘kon", title2Pre: "Tangalar bilan — ", title2Accent: "Pro", text2: "UniCoins’ni bir kunlik yoki bir haftalik Pro’ga sarfla — yoki bitta funksiyani bir martaga och: qattiq rejimli sinov, IELTS Writing tekshiruvi, limitdan ortiq esse, AI Advisor uchun qo‘shimcha xabarlar.",
+    coinAlt: "Tulki tasvirli UniCoin tangasi", keyAlt: "Tulki tasvirli oltin kalit",
   },
   pricing: {
     eyebrow: "TARIFLAR", titlePre: "Konsultantning bir soatidan ", titleAccent: "arzonroq", popular: "ommabop", orCoins: "yoki bir kunlik va bir haftalik Pro — UniCoins evaziga",
@@ -261,7 +261,7 @@ const uz: LandingDict = {
 };
 
 const en: LandingDict = {
-  nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close" },
+  nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close", tg: "Our Telegram channel", ig: "Our Instagram" },
   hero: {
     badgeNew: "new", badge: "SAT and IELTS mocks with hard mode",
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
@@ -330,8 +330,8 @@ const en: LandingDict = {
   },
   coins: {
     chip1: "UniCoins", title1Pre: "Coins for ", title1Accent: "progress", stat1: "Pro for a day", stat1s: "or a week, paid in coins", stat2: "Levels", stat2s: "and achievements",
-    chip2: "Rewards", title2Pre: "Top of the week and ", title2Accent: "winners", text2: "In Telegram chats the bot counts meaningful messages and sums up every week. Events have winners and giveaways.",
-    coinAlt: "UniCoin with the fox", cupAlt: "Trophy with the fox",
+    chip2: "Shop", title2Pre: "Coins unlock ", title2Accent: "Pro", text2: "Spend UniCoins on Pro for a day or a week — or unlock one feature once: a hard-mode mock, an IELTS Writing check, an extra essay check, more AI Advisor messages.",
+    coinAlt: "UniCoin with the fox", keyAlt: "Golden key with the fox",
   },
   pricing: {
     eyebrow: "PRICING", titlePre: "Cheaper than one hour with a ", titleAccent: "consultant", popular: "popular", orCoins: "or Pro for a day or a week with UniCoins",

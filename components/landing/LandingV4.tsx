@@ -8,6 +8,7 @@ import Garland from "@/components/winter/Garland";
 import SnowCap from "@/components/winter/SnowCap";
 import { useWinter } from "@/lib/useSeason";
 import { greetingKind } from "@/lib/season";
+import { SOCIAL_LINKS } from "@/lib/site";
 import { DayDecor, HeroDecor } from "./Decor";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
@@ -134,6 +135,16 @@ export default function LandingV4() {
 type T = (typeof LANDING)["ru"];
 
 /** Телефон: «Оценить профиль» внизу экрана — после первого экрана и до финала (там своя кнопка). */
+/** Кнопки на наш Telegram-канал и Instagram (меню, лист меню на телефоне, подвал). */
+function Socials({ t, labels = false, className }: { t: T; labels?: boolean; className?: string }) {
+  return (
+    <div className={cx(n.soc, className)}>
+      <a href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener noreferrer" aria-label={t.nav.tg}><I.Send size={18} />{labels && <span>Telegram</span>}</a>
+      <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label={t.nav.ig}><I.Instagram size={18} />{labels && <span>Instagram</span>}</a>
+    </div>
+  );
+}
+
 function MobileCta({ t }: { t: T }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -231,6 +242,7 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
         <Link href="/demo">{t.nav.demo}</Link>
       </div>
       <div className={n.navAct}>
+        <Socials t={t} className={n.socNav} />
         {langs}
         <span className={n.theme}><ThemeToggle /></span>
         {/* Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
@@ -256,6 +268,7 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
             <Link href="/team" onClick={close}>{t.nav.team}<I.ChevronRight size={20} /></Link>
             <Link href="/demo" onClick={close}>{t.nav.demo}<I.ChevronRight size={20} /></Link>
           </div>
+          <Socials t={t} labels className={n.socSheet} />
           <div className={n.sheetFoot}>
             <div className={n.sheetRow}>{langs}<span className={n.theme}><ThemeToggle /></span></div>
             <Link href="/login" className={cx(n.btn, n.ghost, "guest-only")} onClick={close}>{t.nav.login}</Link>
@@ -317,9 +330,10 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
             )}
             <h1 className={n.h1}>
               {t.hero.pre}
-              <span className={n.rot}><span key={`${wi}-${t.hero.rot[wi]}`} className={n.rotWord}>{t.hero.rot[wi]}</span></span>
+              {/* Слово страны — своей строкой фиксированной высоты: при смене слова остальные строки не перестраиваются. */}
+              <span key={`${wi}-${t.hero.rot[wi]}`} className={n.rot}><span className={n.rotWord}>{t.hero.rot[wi]}</span></span>
               {t.hero.post}
-              <br />
+              {t.hero.post && <br />}
               {t.hero.l2pre}
               <span className={n.serif}>{t.hero.accent}</span>
               {t.hero.l2post}
@@ -329,6 +343,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
               <Link href="/quiz" className={cx(n.btn, n.pri)}>{t.hero.cta}<I.ArrowRight size={18} /></Link>
               <a href="#path" className={cx(n.btn, n.ghost)}>{t.hero.how}</a>
             </div>
+            <Socials t={t} labels className={n.socHero} />
           </div>
         </div>
       </header>
@@ -747,13 +762,13 @@ function Coins({ t }: { t: T }) {
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.item, n.coin)}>
           <div className={n.floaty}>
-            <Image src="/landing/coin.webp" width={759} height={837} sizes="(max-width: 860px) 50vw, 30vw" alt={c.coinAlt} />
+            <Image src="/landing/coin.webp" width={759} height={837} sizes="30vw" alt={c.coinAlt} />
             <Spark x={24} y={13} size={52} /><Spark x={80} y={62} size={34} d={-3} />
           </div>
         </div>
         <div className={cx(n.obj, n.item, n.cup)}>
           <div className={n.floaty}>
-            <Image src="/landing/cup.webp" width={793} height={700} sizes="(max-width: 860px) 50vw, 30vw" alt={c.cupAlt} />
+            <Image src="/landing/key.webp" width={691} height={848} sizes="30vw" alt={c.keyAlt} />
             <Spark x={15} y={8} size={48} d={-1} /><Spark x={89} y={30} size={30} d={-4} />
           </div>
         </div>
@@ -761,12 +776,15 @@ function Coins({ t }: { t: T }) {
       </div>
       <div className={cx(n.wrap, n.texts)}>
         <article ref={b1}>
+          {/* на телефоне — без липкой сцены и смены по прокрутке: картинка прямо над текстом */}
+          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/coin.webp" width={759} height={837} sizes="60vw" alt="" /></div>
           <span className={n.chip}>{c.chip1}</span>
           <h2 className={n.h2}>{c.title1Pre}<span className={n.serif}>{c.title1Accent}</span>.</h2>
           <p>{t.more.coins.text}</p>
           <div className={n.stats}><div><b>{c.stat1}</b><span>{c.stat1s}</span></div><div><b>{c.stat2}</b><span>{c.stat2s}</span></div></div>
         </article>
         <article ref={b2}>
+          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/key.webp" width={691} height={848} sizes="60vw" alt="" /></div>
           <span className={n.chip}>{c.chip2}</span>
           <h2 className={n.h2}>{c.title2Pre}<span className={n.serif}>{c.title2Accent}</span>.</h2>
           <p>{c.text2}</p>
@@ -875,6 +893,7 @@ function Footer({ t }: { t: T }) {
         <div>
           <div className={n.brand}><LogoMark size={30} /><span translate="no"><span className="wm-uni">uni</span>Helper</span></div>
           <p>{t.footer.tagline}</p>
+          <Socials t={t} className={n.socFoot} />
         </div>
         {/* Колонки — как в SiteFooter остальных публичных страниц. Разделы кабинета гостю закрыты — туда не ведём. */}
         <div>
