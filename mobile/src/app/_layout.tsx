@@ -1,3 +1,4 @@
+import "~/lib/intlShim";
 import { InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif";
 import { Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold, useFonts } from "@expo-google-fonts/manrope";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavTheme } from "expo-router";
@@ -34,6 +35,17 @@ function Root() {
         <Stack.Protected guard={!!session} redirectTo="login">
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="program/[id]" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="quiz" options={{ animation: "slide_from_bottom" }} />
+          <Stack.Screen name="coins" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="pro" options={{ animation: "slide_from_bottom" }} />
+          <Stack.Screen name="plan" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="web" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="yuni" options={{ animation: "slide_from_bottom" }} />
+          <Stack.Screen name="mocks/index" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="mocks/run" options={{ animation: "fade", gestureEnabled: false }} />
+          <Stack.Screen name="mocks/result" options={{ animation: "fade" }} />
+          <Stack.Screen name="mocks/history" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="event/[id]" options={{ animation: "slide_from_bottom" }} />
         </Stack.Protected>
         <Stack.Screen name="auth" />
       </Stack>

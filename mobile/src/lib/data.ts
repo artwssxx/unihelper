@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSyncExternalStore } from "react";
 import type { EventItem } from "@/lib/content/events";
+import { LIMITS } from "@/lib/plans";
 import type { Profile, Program } from "@/lib/types";
 import { SITE } from "./config";
 import { supabase } from "./supabase";
@@ -9,12 +10,18 @@ import { supabase } from "./supabase";
 // приложение открывается сразу, а свежие данные подтягиваются в фоне.
 
 export type StepStatus = "todo" | "doing" | "done";
+/** Как MockHistoryItem в lib/clientStore.ts (сайт). */
+export type MockHistory = {
+  attemptId: string; exam: "sat" | "ielts"; section: "math" | "rw" | "reading" | "writing"; mode: "light" | "hard";
+  status: "completed" | "interrupted"; finishedAt: string; scoreLow?: number; scoreHigh?: number; band?: number;
+  weakDomains?: string[]; part?: string; raw?: { correct: number; total: number }; level?: number;
+};
 export type UserData = {
   profile?: Profile;
   contact?: { fullName?: string };
   myPrograms?: string[];
   roadmap?: Record<string, StepStatus>;
-  mocks?: { id: string; type: string; mode?: string; at?: string; score?: number; band?: number; scaled?: { low: number; high: number } }[];
+  mocks?: MockHistory[];
   strengthHistory?: { score: number; at: string }[];
 };
 export type Me = { user: { id: string; email?: string | null; name?: string | null }; data: UserData; plan: "pro" | "free"; planExpiresAt: string | null; planSource: string | null };
@@ -62,11 +69,52 @@ export function refresh(): Promise<void> {
   return inflight;
 }
 
+// Данные ученика на телефоне — при выходе удаляем всё, чтобы следующий аккаунт на этом телефоне их не увидел (тема остаётся).
+const PERSONAL = /^uh-(cache|checkin|mock-|quiz-draft|yuni)/;
+
 export async function clearData() {
   set({ me: null, content: null, error: null, at: 0 });
-  await AsyncStorage.removeItem(CACHE).catch(() => {});
+  try {
+    const keys = (await AsyncStorage.getAllKeys()).filter((k) => PERSONAL.test(k));
+    if (keys.length) await AsyncStorage.multiRemove(keys);
+  } catch {}
 }
 
 export function useData(): State {
   return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state, () => state);
+}
+
+/** Изменить данные ученика без потерь: берём свежее состояние с сервера (сайт мог что-то поменять), правим, сохраняем целиком. */
+export async function saveData(patch: (d: Record<string, unknown>) => Record<string, unknown>): Promise<boolean> {
+  try {
+    const fresh = await api("/api/me/state");
+    if (!fresh.ok) return false;
+    const cur = ((await fresh.json()) as { data?: Record<string, unknown> }).data ?? {};
+    const res = await api("/api/me/state", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ data: patch(cur) }) });
+    if (!res.ok) return false;
+    await refresh();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Поправить данные на экране сразу (до ответа сервера). */
+export function patchMe(fn: (d: UserData) => UserData) {
+  if (state.me) set({ me: { ...state.me, data: fn(state.me.data) } });
+}
+
+/** «Мой список»: добавить или убрать программу (сразу на экране, затем на сервере). Лимит Free — как на сайте (LIMITS). */
+export async function toggleMine(id: string): Promise<"added" | "removed" | "limit" | "error"> {
+  const cur = state.me?.data.myPrograms ?? [];
+  const has = cur.includes(id);
+  const limit = LIMITS[state.me?.plan === "pro" ? "pro" : "free"].myPrograms;
+  if (!has && cur.length >= limit) return "limit";
+  patchMe((d) => ({ ...d, myPrograms: has ? (d.myPrograms ?? []).filter((x) => x !== id) : [...(d.myPrograms ?? []), id] }));
+  const ok = await saveData((d) => {
+    const list = Array.isArray(d.myPrograms) ? (d.myPrograms as string[]) : [];
+    return { ...d, myPrograms: has ? list.filter((x) => x !== id) : list.includes(id) ? list : [...list, id] };
+  });
+  if (!ok) { refresh(); return "error"; }
+  return has ? "removed" : "added";
 }

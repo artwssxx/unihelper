@@ -3,7 +3,7 @@ import { z } from "zod";
 import { profileSchema } from "@/lib/profileSchema";
 import { aiEnabled, streamChat } from "@/lib/server/ai";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
-import { limitsFor } from "@/lib/server/plan";
+import { limitsForRequest } from "@/lib/server/plan";
 import { consumeUnlock } from "@/lib/server/coins";
 import { langOf } from "@/lib/server/replyLang";
 import { studentSnapshot } from "@/lib/advisorContext";
@@ -32,7 +32,9 @@ export async function POST(req: Request) {
   const { profile, profileId, messages } = parsed.data;
   if (messages[messages.length - 1].role !== "user") return NextResponse.json({ error: "invalid" }, { status: 400 });
 
-  const daily = limitsFor(req).chatPerDay ?? DAILY_LIMIT;
+  // Приложение для телефона ходит без cookie тарифа — для него тариф берём из аккаунта.
+  const bearerUser = req.headers.get("authorization") ? await getUser(req).catch(() => null) : null;
+  const daily = (await limitsForRequest(req, bearerUser?.id)).chatPerDay ?? DAILY_LIMIT;
   const quota = takeQuota(clientKey(req, profileId) + ":chat:" + daily, daily);
   // Лимит исчерпан — пакет сообщений за UniCoins (каждое сообщение тратит одно).
   if (!quota.ok && !(await consumeUnlock(req, "chat_pack"))) return NextResponse.json({ error: "limit", limit: daily, coins: "chat_pack" }, { status: 429 });

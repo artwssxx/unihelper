@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeInDown, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
@@ -22,6 +23,8 @@ export default function Yuni() {
   const { me } = useData();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  useEffect(() => { if (q) setText(q); }, [q]);
   const [busy, setBusy] = useState(false);
   const list = useRef<FlatList<Msg>>(null);
   useEffect(() => { AsyncStorage.getItem(KEY).then((v) => v && setMsgs(JSON.parse(v))).catch(() => {}); }, []);
@@ -52,7 +55,10 @@ export default function Yuni() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <Sky />
       <View style={[styles.head, { paddingTop: ins.top + 10, borderBottomColor: t.line }]}>
-        <Image source={require("../../../assets/renders/fox.webp")} style={styles.ava} contentFit="contain" />
+        <Press onPress={() => router.back()} haptic="select" accessibilityLabel="Назад" style={{ width: 36, height: 44, justifyContent: "center" }}>
+          <Icon name="back" size={22} color={t.accent} />
+        </Press>
+        <Image source={require("../../assets/renders/fox.webp")} style={styles.ava} contentFit="contain" />
         <View style={{ flex: 1 }}>
           <Txt v="h3">Юни</Txt>
           <Txt v="tiny" color="faint">{busy ? "печатает…" : "ИИ-советник · отвечает с учётом твоего профиля"}</Txt>
@@ -68,7 +74,7 @@ export default function Yuni() {
         ListEmptyComponent={<Empty onPick={send} />}
         renderItem={({ item }) => <Bubble m={item} />}
       />
-      <View style={[styles.inputBar, { paddingBottom: ins.bottom + 92, borderTopColor: t.line }]}>
+      <View style={[styles.inputBar, { paddingBottom: ins.bottom + 12, borderTopColor: t.line }]}>
         <View style={[styles.input, { backgroundColor: t.surface, borderColor: t.line2 }]}>
           <TextInput value={text} onChangeText={setText} placeholder="Спроси Юни…" placeholderTextColor={t.faint} multiline style={{ flex: 1, color: t.ink, fontFamily: FONT.regular, fontSize: 15, maxHeight: 120, paddingVertical: 10 }} />
           <Press onPress={() => send(text)} haptic="medium" disabled={busy || !text.trim()} style={[styles.send, { backgroundColor: text.trim() ? t.blue : t.fill }]}>

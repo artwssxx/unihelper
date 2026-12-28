@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const db = supabaseAdmin();
   const user = db ? await getUser(req) : null;
   if (!db || !user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  if (!takeQuota(`app-session:${user.id}`, 30).ok) return NextResponse.json({ error: "limit" }, { status: 429 });
+  if (!takeQuota(`app-session:${user.id}`, 200).ok) return NextResponse.json({ error: "limit" }, { status: 429 });
   const { data } = await db.auth.admin.getUserById(user.id);
   const email = data?.user?.email;
   if (!email) return NextResponse.json({ error: "no_email" }, { status: 400 });

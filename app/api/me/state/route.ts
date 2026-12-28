@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/server/auth";
 import { ensureTrial, PLAN_COOKIE, signPlan } from "@/lib/server/plan";
+import { launchAccessUntil } from "@/lib/server/proLaunch";
 import { supabaseAdmin } from "@/lib/server/supabase";
 
 // Состояние ученика в аккаунте: профиль, история моков, прогресс, тариф.
@@ -22,11 +23,15 @@ export async function GET(req: Request) {
   if (!data?.trial_started_at && (await ensureTrial(user))) {
     ({ data } = await db.from("user_state").select("data,plan,plan_expires_at,plan_source,display_name,telegram_username,trial_started_at").eq("user_id", user.id).maybeSingle());
   }
-  const plan = data?.plan === "pro" && (!data.plan_expires_at || new Date(data.plan_expires_at) > new Date()) ? "pro" : "free";
+  const accountPro = data?.plan === "pro" && (!data.plan_expires_at || new Date(data.plan_expires_at) > new Date());
+  // Оплата Pro переводом (pro_launch_payments) пишет срок только в оплату — учитываем её здесь же (приложение берёт тариф отсюда).
+  const paidUntil = await launchAccessUntil(user.id).catch(() => null);
+  const plan = accountPro || paidUntil ? "pro" : "free";
+  const expiresAt = paidUntil && (!accountPro || (data?.plan_expires_at && Date.parse(data.plan_expires_at) < paidUntil)) ? new Date(paidUntil).toISOString() : data?.plan_expires_at ?? null;
   const res = NextResponse.json({
-    user, data: data?.data ?? {}, plan, planExpiresAt: data?.plan_expires_at ?? null, planSource: data?.plan_source ?? null,
+    user, data: data?.data ?? {}, plan, planExpiresAt: expiresAt, planSource: paidUntil && expiresAt === new Date(paidUntil).toISOString() ? "paid" : data?.plan_source ?? null,
   });
-  return withPlanCookie(res, plan, data?.plan_expires_at ?? null);
+  return withPlanCookie(res, plan, expiresAt);
 }
 
 export async function PUT(req: Request) {

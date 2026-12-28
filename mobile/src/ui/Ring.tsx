@@ -2,12 +2,18 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming, runOnJS, useAnimatedReaction } from "react-native-reanimated";
 import Svg, { Circle, Defs, LinearGradient, Stop } from "react-native-svg";
+import { useTheme } from "~/theme/ThemeProvider";
 import { Txt } from "./Txt";
 
 const ACircle = Animated.createAnimatedComponent(Circle);
 
 /** Кольцо силы профиля (1–100, «из 100»): заполняется плавно, число набирается вместе с ним. */
-export function Ring({ value, size = 132, stroke = 11, label }: { value: number | null; size?: number; stroke?: number; label?: string }) {
+/** tone="theme" — на фоне экрана (цвета темы), по умолчанию — на тёмной эмали (белый текст). */
+export function Ring({ value, size = 132, stroke = 11, label, tone = "light" }: { value: number | null; size?: number; stroke?: number; label?: string; tone?: "light" | "theme" }) {
+  const { t } = useTheme();
+  const ink = tone === "theme" ? t.ink : "#ffffff";
+  const sub = tone === "theme" ? t.faint : "rgba(255,255,255,0.7)";
+  const track = tone === "theme" ? t.line2 : "rgba(255,255,255,0.12)";
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   const p = useSharedValue(0);
   const [shown, setShown] = useState(0);
@@ -24,11 +30,11 @@ export function Ring({ value, size = 132, stroke = 11, label }: { value: number 
             <Stop offset="1" stopColor="#8fa8ff" />
           </LinearGradient>
         </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.12)" strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
         <ACircle cx={size / 2} cy={size / 2} r={r} stroke="url(#rg)" strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={`${c} ${c}`} animatedProps={props} />
       </Svg>
-      <Txt v="num" color="white">{value == null || !Number.isFinite(value) ? "—" : shown}</Txt>
-      <Txt v="tiny" style={{ color: "rgba(255,255,255,0.7)", marginTop: -2 }}>{label ?? "из 100"}</Txt>
+      <Txt v="num" style={{ color: ink, fontSize: size > 150 ? 52 : 40, lineHeight: size > 150 ? 56 : 44 }}>{value == null || !Number.isFinite(value) ? "—" : shown}</Txt>
+      <Txt v="tiny" style={{ color: sub, marginTop: -2 }}>{label ?? "из 100"}</Txt>
     </View>
   );
 }

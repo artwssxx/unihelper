@@ -44,6 +44,28 @@ export function limitsFor(req: Request) {
   return LIMITS[planFromRequest(req)];
 }
 
+/**
+ * Тариф для запросов без cookie (приложение для телефона ходит с токеном в заголовке Authorization):
+ * cookie говорит «pro» — верим ей; иначе смотрим аккаунт — Pro в user_state или одобренная оплата (pro_launch_payments).
+ */
+export async function planForRequest(req: Request, userId?: string | null): Promise<Plan> {
+  if (planFromRequest(req) === "pro") return "pro";
+  if (!userId || !req.headers.get("authorization")) return "free";
+  const db = supabaseAdmin();
+  if (!db) return "free";
+  const now = new Date().toISOString();
+  const [st, paid] = await Promise.all([
+    db.from("user_state").select("plan,plan_expires_at").eq("user_id", userId).maybeSingle().then((r) => r.data, () => null),
+    db.from("pro_launch_payments").select("access_until").eq("user_id", userId).eq("status", "approved").gt("access_until", now).limit(1).maybeSingle().then((r) => r.data, () => null),
+  ]);
+  if (paid) return "pro";
+  return st?.plan === "pro" && (!st.plan_expires_at || st.plan_expires_at > now) ? "pro" : "free";
+}
+
+export async function limitsForRequest(req: Request, userId?: string | null) {
+  return LIMITS[await planForRequest(req, userId)];
+}
+
 /** Бесплатная «тестовая» активация Pro на 30 дней убрана: Pro платный (30 000 сум/мес), новым — пробный на 3 дня. */
 export function testProAllowed(): boolean {
   return false;

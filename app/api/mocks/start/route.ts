@@ -13,7 +13,8 @@ import type { Question } from "@/lib/mocks/types";
 import { sign, type AttemptState } from "@/lib/mocks/token";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
 import { freshPoolCount, growPoolStep, pickPoolTest } from "@/lib/server/readingPool";
-import { limitsFor } from "@/lib/server/plan";
+import { limitsForRequest } from "@/lib/server/plan";
+import { getUser } from "@/lib/server/auth";
 import { consumeUnlock } from "@/lib/server/coins";
 
 const body = z.object({
@@ -42,7 +43,8 @@ export async function POST(req: Request) {
   if (isPartial(scope) && mode === "hard") return NextResponse.json({ error: "partial_light_only" }, { status: 400 });
 
   // Тариф: хард-режим и IELTS Writing — в Pro.
-  const limits = limitsFor(req);
+  // Приложение для телефона ходит без cookie тарифа — для него тариф берём из аккаунта.
+  const limits = await limitsForRequest(req, req.headers.get("authorization") ? (await getUser(req).catch(() => null))?.id : null);
   // Без Pro — можно открыть за UniCoins (купленное открытие тратится здесь).
   // Writing без Pro — тренировка: без оценки ИИ (её решает /api/mocks/writing), хард-режим — по общим правилам ниже.
 

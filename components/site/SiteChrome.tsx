@@ -33,7 +33,7 @@ function Brand({ wordmark = "sm" }: { wordmark?: "sm" | "always" }) {
  */
 export function SiteHeader({ active }: { active?: string }) {
   return (
-    <header className="mx-auto flex max-w-[1180px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
+    <header className="app-chrome mx-auto flex max-w-[1180px] items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
       <Brand />
       <nav aria-label="Разделы сайта" className="hidden items-center gap-1 text-sm font-bold lg:flex">
         {NAV.map((n) => (
@@ -61,7 +61,7 @@ export function SiteHeader({ active }: { active?: string }) {
 /** Упрощённая шапка (вход, анкета): логотип, язык и, по желанию, «На главную» (на телефоне на главную ведёт логотип). */
 export function SiteHeaderSimple({ home = false, className = "max-w-[720px]" }: { home?: boolean; className?: string }) {
   return (
-    <header className={`mx-auto flex w-full items-center justify-between gap-3 px-4 py-4 sm:py-5 ${className}`}>
+    <header className={`app-chrome mx-auto flex w-full items-center justify-between gap-3 px-4 py-4 sm:py-5 ${className}`}>
       <Brand wordmark="always" />
       <div className="flex flex-none items-center gap-2">
         <LangSwitch compact />
@@ -91,7 +91,7 @@ const fl = "inline-flex min-h-9 items-center hover:text-ink";
 export function SiteFooter({ short = false }: { short?: boolean }) {
   if (short) {
     return (
-      <footer data-sticky-stop className="mx-auto mt-12 w-full max-w-[720px] border-t border-line px-4 py-6 text-sm text-muted">
+      <footer data-sticky-stop className="app-chrome mx-auto mt-12 w-full max-w-[720px] border-t border-line px-4 py-6 text-sm text-muted">
         <nav className="flex flex-wrap gap-x-5 font-bold" aria-label="Ссылки в подвале">
           <Link href="/" className={fl}>На главную</Link>
           <Link href="/team" className={fl}>Команда</Link>
@@ -103,7 +103,7 @@ export function SiteFooter({ short = false }: { short?: boolean }) {
     );
   }
   return (
-    <footer data-sticky-stop className="mx-auto mt-16 w-full max-w-[1180px] border-t border-line px-4 pb-8 pt-10 text-sm text-muted sm:px-6">
+    <footer data-sticky-stop className="app-chrome mx-auto mt-16 w-full max-w-[1180px] border-t border-line px-4 pb-8 pt-10 text-sm text-muted sm:px-6">
       <div className="flex flex-wrap justify-between gap-10">
         <div className="max-w-[300px] leading-relaxed">
           <Link href="/" className="flex items-center gap-2 text-ink" aria-label="UniHelper — на главную">

@@ -1,0 +1,256 @@
+import cfg from "@/config/mocks.json";
+import { fmtNum, fmtOf } from "@/lib/format";
+import { DOMAIN_LABEL } from "@/lib/mocks/labels";
+import { isPartial, parseScope, scopeLabel, scopeMinutes, scopeQuery, TOPIC_QUESTIONS, TOPICS, type MockScope } from "@/lib/mocks/scope";
+import { LIMITS } from "@/lib/plans";
+import type { Me } from "~/lib/data";
+import type { GlyphName } from "./glyphs";
+import type { Exam, MockHistoryItem, NativeSection, Section, SpeakingRow } from "./types";
+
+// Что можно пройти и сколько это длится — из того же конфига, что у сайта (config/mocks.json, lib/mocks/scope.ts).
+
+export type SectionKey = NativeSection | "writing" | "speaking";
+export type Tone = "blue" | "orange";
+
+export interface SectionDef {
+  key: SectionKey;
+  exam: Exam;
+  family: "SAT" | "IELTS";
+  title: string;
+  text: string;
+  facts: string[];
+  minutes: number;
+  minutesLabel?: string;
+  glyph: GlyphName;
+  tone: Tone;
+  native: boolean;
+}
+
+export const plural = (n: number, forms: [string, string, string]) => {
+  const a = Math.abs(n) % 100, b = a % 10;
+  return forms[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b >= 2 && b <= 4 ? 1 : 2];
+};
+export const questionsWord = (n: number) => `${n} ${plural(n, ["вопрос", "вопроса", "вопросов"])}`;
+
+const M = cfg.sat.math, RW = cfg.sat.rw, RD = cfg.ielts.reading, WR = cfg.ielts.writing;
+
+export const SECTIONS: SectionDef[] = [
+  {
+    key: "math", exam: "sat", family: "SAT", title: "Math", glyph: "math", tone: "blue", native: true,
+    text: "Алгебра, Advanced Math, данные и геометрия. Второй модуль подстраивается под первый.",
+    facts: [`${M.modules} модуля`, questionsWord(M.questionsPerModule * M.modules)], minutes: M.minutesPerModule * M.modules,
+  },
+  {
+    key: "rw", exam: "sat", family: "SAT", title: "Reading & Writing", glyph: "text", tone: "blue", native: true,
+    text: "Слова в контексте, доказательства, пунктуация и переходы — короткие тексты, как на digital SAT.",
+    facts: [`${RW.modules} модуля`, questionsWord(RW.questionsPerModule * RW.modules)], minutes: RW.minutesPerModule * RW.modules,
+  },
+  {
+    key: "reading", exam: "ielts", family: "IELTS", title: "Reading", glyph: "book", tone: "orange", native: true,
+    text: "3 академических текста: True/False/Not Given, заголовки, пропуски и выбор ответа.",
+    facts: ["3 текста", questionsWord(RD.questions)], minutes: RD.minutes,
+  },
+  {
+    key: "writing", exam: "ielts", family: "IELTS", title: "Writing", glyph: "pen", tone: "orange", native: false,
+    text: "Task 1 по диаграмме и эссе Task 2. Band по 4 критериям с цитатами из текста.",
+    facts: ["2 задания", `от ${WR.task1MinWords} и ${WR.task2MinWords} слов`], minutes: WR.minutes,
+  },
+  {
+    key: "speaking", exam: "ielts", family: "IELTS", title: "Speaking", glyph: "mic", tone: "orange", native: false,
+    text: "Экзаменатор задаёт вопросы вслух, ты отвечаешь в микрофон. Оценка по 4 критериям IELTS.",
+    facts: ["3 части", "голосом"], minutes: 12, minutesLabel: "≈12",
+  },
+];
+
+export const sectionDef = (k: SectionKey) => SECTIONS.find((s) => s.key === k)!;
+
+export const SECTION_TITLE: Record<Section, string> = {
+  math: "SAT · Math",
+  rw: "SAT · Reading & Writing",
+  reading: "IELTS · Reading",
+  writing: "IELTS · Writing",
+};
+
+export const topicName = (t: string) => DOMAIN_LABEL[t] ?? t;
+
+// ───── Части мока: те же варианты, что в выборе «Что пройти» на сайте ─────
+
+export interface PartOption {
+  id: string;
+  scope: MockScope;
+  title: string;
+  sub?: string;
+  level?: 1 | 2 | 3;
+}
+export interface PartGroup {
+  label?: string;
+  note?: string;
+  kind: "cards" | "tiles" | "chips";
+  options: PartOption[];
+}
+
+const FULL: MockScope = { kind: "full" };
+export const scopeId = (s: MockScope) => scopeQuery(s) || "full";
+
+export function partGroups(section: SectionKey): PartGroup[] {
+  if (section === "math" || section === "rw") {
+    const spec = section === "math" ? M : RW;
+    const topicMin = scopeMinutes(section, { kind: "topic", topic: "" }, TOPIC_QUESTIONS, { minutes: spec.minutesPerModule, questions: spec.questionsPerModule });
+    return [
+      {
+        kind: "cards",
+        options: [
+          { id: "full", scope: FULL, title: "Полный мок", sub: `${spec.modules} модуля · ${questionsWord(spec.questionsPerModule * spec.modules)} · ${spec.minutesPerModule * spec.modules} мин` },
+          { id: scopeId({ kind: "module" }), scope: { kind: "module" }, title: "Один модуль", sub: `${questionsWord(spec.questionsPerModule)} · ${spec.minutesPerModule} мин` },
+        ],
+      },
+      {
+        label: "Одна тема",
+        note: `${questionsWord(TOPIC_QUESTIONS)} от простых к сложным · около ${topicMin} мин`,
+        kind: "chips",
+        options: TOPICS[section]!.map((t) => ({ id: scopeId({ kind: "topic", topic: t }), scope: { kind: "topic", topic: t }, title: topicName(t) })),
+      },
+    ];
+  }
+  if (section === "reading") {
+    const lv = [["проще", 1], ["средний", 2], ["сложнее", 3]] as const;
+    return [
+      { kind: "cards", options: [{ id: "full", scope: FULL, title: "Полный мок", sub: `3 текста · ${questionsWord(RD.questions)} · ${RD.minutes} мин` }] },
+      {
+        label: "Один текст",
+        note: "Около 13 вопросов · 20 мин",
+        kind: "tiles",
+        options: lv.map(([sub, n]) => ({ id: scopeId({ kind: "passage", n }), scope: { kind: "passage", n }, title: `Текст ${n}`, sub, level: n })),
+      },
+      {
+        label: "Один тип вопросов",
+        note: "Из разных текстов · около 20 мин",
+        kind: "chips",
+        options: TOPICS.reading!.map((t) => ({ id: scopeId({ kind: "topic", topic: t }), scope: { kind: "topic", topic: t }, title: t })),
+      },
+    ];
+  }
+  if (section === "writing") {
+    return [{
+      kind: "cards",
+      options: [
+        { id: "full", scope: FULL, title: "Оба задания", sub: `Task 1 + Task 2 · ${WR.minutes} мин` },
+        { id: scopeId({ kind: "task", n: 1 }), scope: { kind: "task", n: 1 }, title: "Только Task 1", sub: "Описание диаграммы · 20 мин" },
+        { id: scopeId({ kind: "task", n: 2 }), scope: { kind: "task", n: 2 }, title: "Только Task 2", sub: "Эссе · 40 мин" },
+      ],
+    }];
+  }
+  return [];
+}
+
+/** Параметры адреса экрана мока (как ?part=…&topic=…&n=… у сайта). */
+export function runParams(exam: Exam, section: Section, s: MockScope): Record<string, string> {
+  const p: Record<string, string> = { exam, section };
+  if (s.kind === "module") p.part = "module";
+  if (s.kind === "topic") { p.part = "topic"; p.topic = s.topic; }
+  if (s.kind === "passage" || s.kind === "task") { p.part = s.kind; p.n = String(s.n); }
+  return p;
+}
+
+export function scopeFromParams(exam: Exam, section: Section, p: { part?: string; topic?: string; n?: string }): MockScope {
+  return parseScope(exam, section, { part: p.part ?? null, topic: p.topic ?? null, n: p.n ?? null });
+}
+
+/** Адрес мока на сайте — для Writing (пока проходится там). */
+export const sitePath = (exam: Exam, section: Section, s: MockScope) => `/mocks/run?exam=${exam}&section=${section}&mode=light${scopeQuery(s)}`;
+
+/** Подробности перед стартом: что внутри и сколько длится. */
+export function specLines(section: NativeSection, s: MockScope): { glyph: GlyphName; text: string }[] {
+  const sat = section === "math" || section === "rw";
+  const spec = section === "math" ? M : RW;
+  const lines: { glyph: GlyphName; text: string }[] = [];
+  if (s.kind === "full" && sat) lines.push({ glyph: "layers", text: `${spec.modules} адаптивных модуля по ${questionsWord(spec.questionsPerModule)}` }, { glyph: "history", text: `${spec.minutesPerModule} минут на модуль` });
+  else if (s.kind === "module") lines.push({ glyph: "layers", text: `Только первый модуль: ${questionsWord(spec.questionsPerModule)}` }, { glyph: "history", text: `${spec.minutesPerModule} минут` });
+  else if (s.kind === "topic" && sat) lines.push({ glyph: "target", text: `${questionsWord(TOPIC_QUESTIONS)} одной темы — от простых к сложным` }, { glyph: "history", text: `Около ${scopeMinutes(section, s, TOPIC_QUESTIONS, { minutes: spec.minutesPerModule, questions: spec.questionsPerModule })} минут` });
+  else if (s.kind === "topic") lines.push({ glyph: "target", text: "Вопросы одного типа из разных текстов" }, { glyph: "history", text: "Около 20 минут" });
+  else if (s.kind === "passage") lines.push({ glyph: "book", text: "Один текст и его вопросы, около 13" }, { glyph: "history", text: "20 минут" });
+  else lines.push({ glyph: "book", text: `3 текста, ${questionsWord(RD.questions)}` }, { glyph: "history", text: `${RD.minutes} минут` });
+  lines.push({ glyph: "pause", text: "Таймер мягкий — можно поставить паузу" });
+  if (sat) lines.push({ glyph: "bulb", text: "Подсказка и разбор сразу после ответа" });
+  else lines.push({ glyph: "text", text: "Текст и вопросы переключаются внизу экрана" });
+  lines.push({ glyph: "flag", text: "Отмечай вопросы и возвращайся к ним через сетку" });
+  return lines;
+}
+
+// ───── История и лимиты ─────
+
+const isItem = (x: unknown): x is MockHistoryItem => {
+  const o = x as MockHistoryItem | null;
+  return Boolean(o && typeof o === "object" && typeof o.attemptId === "string" && typeof o.finishedAt === "string" && typeof o.section === "string");
+};
+
+/** История моков из аккаунта (store.mocks сайта) + ещё не сохранённые попытки с телефона, свежие сверху. */
+export function historyOf(me: Me | null, pending: MockHistoryItem[] = []): MockHistoryItem[] {
+  const raw = (me?.data as unknown as { mocks?: unknown } | undefined)?.mocks;
+  const list = Array.isArray(raw) ? raw.filter(isItem) : [];
+  const ids = new Set(list.map((m) => m.attemptId));
+  return [...list, ...pending.filter((p) => !ids.has(p.attemptId))].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt));
+}
+
+export function speakingOf(me: Me | null): SpeakingRow[] {
+  const raw = (me?.data as unknown as { speaking?: unknown } | undefined)?.speaking;
+  if (!Array.isArray(raw)) return [];
+  const out: SpeakingRow[] = [];
+  for (const x of raw) {
+    const o = x as Record<string, unknown> | null;
+    if (!o || typeof o.overall !== "number" || typeof o.finishedAt !== "string" || !Number.isFinite(Date.parse(o.finishedAt))) continue;
+    out.push({
+      id: typeof o.id === "string" ? o.id : o.finishedAt,
+      finishedAt: o.finishedAt,
+      overall: o.overall,
+      low: typeof o.low === "number" ? o.low : o.overall,
+      high: typeof o.high === "number" ? o.high : o.overall,
+      typed: o.typed === true,
+      topic: typeof o.topic === "string" ? o.topic : "",
+    });
+  }
+  return out.sort((a, b) => b.finishedAt.localeCompare(a.finishedAt));
+}
+
+/** Что уже видел ученик (чтобы вопросы не повторялись) — как seenQuestions у сайта. */
+export function seenOf(me: Me | null): string[] {
+  const raw = (me?.data as unknown as { seenQuestions?: unknown } | undefined)?.seenQuestions;
+  return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string" && x.length <= 40).slice(-3000) : [];
+}
+export function profileIdOf(me: Me | null): string | null {
+  const v = (me?.data as unknown as { profileId?: unknown } | undefined)?.profileId;
+  return typeof v === "string" && v.length <= 64 ? v : null;
+}
+
+/** Лимит Free: полный SAT-мок и полный IELTS Reading — по одному в месяц; части мока — без лимита (как на сайте). */
+export function fullMockLock(section: SectionKey, plan: "pro" | "free" | undefined, history: MockHistoryItem[]): string | null {
+  const limits = LIMITS[plan === "pro" ? "pro" : "free"];
+  const month = new Date().toISOString().slice(0, 7);
+  const full = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
+  if ((section === "math" || section === "rw") && full.filter((h) => h.exam === "sat").length >= limits.satMocksPerMonth)
+    return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, он уже пройден. Модуль или тема — без лимита.`;
+  if (section === "reading" && full.filter((h) => h.section === "reading").length >= limits.ieltsReadingPerMonth)
+    return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, он уже пройден. Один текст или тип вопросов — без лимита.`;
+  return null;
+}
+
+/** Балл строки истории: диапазон, band, уровень части или «прервано». */
+export function scoreText(h: MockHistoryItem): { main: string; sub?: string; bad?: boolean } {
+  if (h.status === "interrupted") return { main: "прервано", bad: true };
+  if (h.part && (h.level != null || h.raw)) return { main: h.level != null ? `уровень ≈ ${fmtNum(h.level)}` : "часть", sub: h.raw ? `верно ${fmtOf(h.raw.correct, h.raw.total)}` : undefined };
+  if (h.scoreLow) return { main: `≈ ${h.scoreLow}–${h.scoreHigh}` };
+  if (h.band != null) return { main: `band ≈ ${fmtNum(h.band)}` };
+  return { main: "сдано" };
+}
+
+export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : "mic");
+export const toneFor = (s: Section | "speaking"): Tone => (s === "math" || s === "rw" ? "blue" : "orange");
+
+export const shortDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });
+
+export const fmtTime = (sec: number) => {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+};
+
+export { isPartial, scopeLabel };

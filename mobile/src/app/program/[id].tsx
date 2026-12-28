@@ -1,13 +1,13 @@
 import * as WebBrowser from "expo-web-browser";
 import { router, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
-import { ScrollView, View } from "react-native";
+import { Alert, ScrollView, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { countryName } from "@/lib/countries";
 import { evaluateProgram } from "@/lib/scoring/fit";
 import { ADMISSION, FUNDING, admissionTone, fundingTone } from "~/lib/fit";
-import { useData } from "~/lib/data";
+import { toggleMine, useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
@@ -64,6 +64,18 @@ export default function ProgramScreen() {
             {program.deadlineNote ? <Row k="Сроки" v={program.deadlineNote} /> : null}
           </Card>
         </Animated.View>
+        <Button
+          title={(me?.data.myPrograms ?? []).includes(program.id) ? "Убрать из моего списка" : "Добавить в мой список"}
+          kind={(me?.data.myPrograms ?? []).includes(program.id) ? "ghost" : "primary"}
+          icon={<Icon name="star" size={18} color={(me?.data.myPrograms ?? []).includes(program.id) ? t.ink : t.onCta} />}
+          onPress={async () => {
+            const r = await toggleMine(program.id);
+            if (r === "limit") Alert.alert("Список заполнен", "В бесплатном тарифе в «Моём списке» до 3 программ. В Pro — без лимита.", [
+              { text: "Понятно", style: "cancel" }, { text: "Про Pro", onPress: () => router.push("/pro") },
+            ]);
+            else if (r === "error") Alert.alert("Не сохранилось", "Проверь интернет и попробуй ещё раз.");
+          }}
+        />
         {program.url && <Button title="Официальный сайт" kind="ghost" icon={<Icon name="external" size={18} color={t.ink} />} onPress={() => WebBrowser.openBrowserAsync(program.url!)} />}
         {!program.verifiedAt && <Txt v="tiny" color="faint">Данные ещё не проверены экспертом — сверяй на официальном сайте.</Txt>}
       </ScrollView>
