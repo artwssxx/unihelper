@@ -1,11 +1,13 @@
 # Пухлые облака (метаболы) под ночным небом: бесшовная по горизонтали полоса, прозрачный фон.
 # Ортокамера ровно на один период P; каждое облако продублировано на ±P — картинка стыкуется сама с собой.
-# Запуск: bl/bin/python render/clouds3d.py <out.png> <seed> <w> <h> <samples> <layer: back|front>
+# Запуск: bl/bin/python render/clouds3d.py <out.png> <seed> <w> <h> <samples> <layer: back|front> [night|day]
+# day — дневные облака для светлой темы: белые, солнце сверху, голубые тени от неба.
 import sys, os, math, random, bpy
 sys.path.insert(0, os.path.dirname(__file__))
 import uh
 
 out, seed, W, H, samples, layer = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
+DAY = len(sys.argv) > 7 and sys.argv[7] == 'day'
 random.seed(seed)
 sc = uh.reset()
 P = 8.0                       # ширина периода, м
@@ -15,7 +17,7 @@ mb = bpy.data.metaballs.new('clouds'); mb.resolution = .05; mb.render_resolution
 ob = bpy.data.objects.new('clouds', mb); bpy.context.collection.objects.link(ob)
 m = bpy.data.materials.new('cloud'); m.use_nodes = True
 b = m.node_tree.nodes['Principled BSDF']
-b.inputs['Base Color'].default_value = (.42, .5, .78, 1); b.inputs['Roughness'].default_value = .9
+b.inputs['Base Color'].default_value = (.86, .89, .97, 1) if DAY else (.42, .5, .78, 1); b.inputs['Roughness'].default_value = .9
 b.inputs['Subsurface Weight'].default_value = .6; b.inputs['Subsurface Radius'].default_value = (.6, .7, 1); b.inputs['Subsurface Scale'].default_value = .25
 b.inputs['Coat Weight'].default_value = 0
 mb.materials.append(m)
@@ -38,13 +40,13 @@ for i in range(40):
 def sun(name, rot, strength, color):
     li = bpy.data.lights.new(name, 'SUN'); li.energy = strength; li.color = color; li.angle = math.radians(12)
     o = bpy.data.objects.new(name, li); o.rotation_euler = rot; bpy.context.collection.objects.link(o)
-sun('moon', (math.radians(32), math.radians(-30), math.radians(10)), 1.3, (.72, .8, 1))
-sun('rim', (math.radians(-70), 0, 0), .5, (.5, .58, 1))
-pl = bpy.data.lights.new('warm', 'POINT'); pl.energy = 160 if layer == 'back' else 90; pl.color = (1, .62, .35); pl.shadow_soft_size = 1.5
+sun('moon', (math.radians(32), math.radians(-30), math.radians(10)), 2.0 if DAY else 1.3, (1, .95, .88) if DAY else (.72, .8, 1))
+sun('rim', (math.radians(-70), 0, 0), .45 if DAY else .5, (.75, .85, 1) if DAY else (.5, .58, 1))
+pl = bpy.data.lights.new('warm', 'POINT'); pl.energy = (60 if DAY else 160) if layer == 'back' else (40 if DAY else 90); pl.color = (1, .62, .35); pl.shadow_soft_size = 1.5
 po = bpy.data.objects.new('warm', pl); po.location = (0, -1.2, base + 1.1); bpy.context.collection.objects.link(po)
 
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (.008, .012, .04, 1)
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (.2, .27, .45, 1) if DAY else (.008, .012, .04, 1)
 world.node_tree.nodes['Background'].inputs['Strength'].default_value = 1
 
 cd = bpy.data.cameras.new('cam'); cd.type = 'ORTHO'; cd.ortho_scale = P

@@ -3,6 +3,7 @@ import * as I from "@/components/icons";
 import { t } from "@/lib/i18n/ru";
 import { LEVEL_NAMES, nextBand } from "@/lib/scoring/strength";
 import type { StrengthResult } from "@/lib/types";
+import WinterCap from "@/components/winter/WinterCap";
 
 const SHORT: Record<string, string> = { academics: "Учёба", tests: "Тесты", activities: "Активности", leadership: "Лидерство", essays: "Эссе" };
 const ADVERB = ["начально", "развивается", "сильно", "очень сильно"];
@@ -15,6 +16,7 @@ export default function StrengthCard({ s, cta = true, className = "", prev }: { 
   return (
     <div className={`grad-card relative overflow-hidden rounded-[24px] p-6 text-white sm:p-7 ${className}`}>
       <div className="absolute -right-12 -top-12 h-[200px] w-[200px] rounded-full bg-white/[.08]" aria-hidden />
+      <WinterCap inside />
       <span className="inline-block rounded-[10px] bg-surface-solid px-3 py-1.5 text-[13px] font-extrabold text-ink">Сила профиля</span>
       <div className="relative mt-5 flex flex-wrap items-center gap-7">
         <div className="flex flex-none flex-col items-center gap-2">

@@ -4,6 +4,7 @@ import "./globals.css";
 import Analytics from "@/components/Analytics";
 import I18n from "@/components/I18n";
 import TelegramBridge from "@/components/TelegramBridge";
+import WinterLayer from "@/components/winter/WinterLayer";
 import { AuthProvider } from "@/lib/auth";
 import { SITE_URL } from "@/lib/site";
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <TelegramBridge />
           <I18n />
           <Analytics />
+          <WinterLayer />
         </AuthProvider>
       </body>
     </html>

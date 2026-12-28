@@ -1,0 +1,20 @@
+/* Зимний слой поверх обычного стиля: снег, гирлянда, снежные шапки. Включается в админке («Оформление»). */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; animation: fadeIn 1.2s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.garland { position: absolute; pointer-events: none; overflow: visible; animation: fadeIn 0.8s ease both; }
+.wire { color: #2a3352; }
+:global([data-theme="dark"]) .wire { color: #7d8bb8; }
+.bulb { animation: blink 2.6s ease-in-out infinite; animation-delay: var(--d); }
+.halo { animation: halo 2.6s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes blink { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes halo { 0%, 100% { opacity: 0.08; } 50% { opacity: 0.42; } }
+
+.cap { position: absolute; left: 7%; width: 88%; top: -10px; height: 18px; pointer-events: none; z-index: 2; filter: drop-shadow(0 2px 2px rgba(20, 33, 77, 0.18)); animation: fadeIn 0.8s ease both; }
+.capIn { top: -2px; left: 0; width: 100%; height: 16px; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb, .halo, .snow, .garland, .cap { animation: none; }
+  .bulb { opacity: 1; }
+  .halo { opacity: 0.25; }
+}

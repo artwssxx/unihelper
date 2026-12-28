@@ -121,5 +121,6 @@
 }
 
 /* верх неба «Твоего пути» плавно переходит в ночь страницы (звёзды карты остаются над переходом) */
-.skySec::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; background: linear-gradient(var(--nt-bg), transparent); z-index: 0; pointer-events: none; }
+.skySec::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--nt-sky-fade); background: linear-gradient(var(--nt-bg), transparent); z-index: 0; pointer-events: none; }
 .skySec { margin-top: 72px; }
+.skySec::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--nt-sky-fade); background: linear-gradient(transparent, var(--nt-bg)); z-index: 0; pointer-events: none; }

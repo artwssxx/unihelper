@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
 import { Achievements, LevelCard, ProgressRewards, Quests } from "@/components/coins/GameBlocks";
 import PageHeader from "@/components/ui/PageHeader";
+import WinterCap from "@/components/winter/WinterCap";
 import { apiFetch, useAuth } from "@/lib/auth";
 import { ACHIEVEMENTS, REASON_RU, REPEAT, SHOP, SOCIALS, TASKS, type CoinState, type ShopItem, type TaskId } from "@/lib/coins";
 import { useStore } from "@/lib/clientStore";
@@ -66,6 +67,7 @@ export default function CoinsPage() {
       <PageHeader title="Копи монеты, открывай Pro" />
       <section className="grad-card relative overflow-hidden rounded-[24px] p-6 text-white sm:p-7" aria-label="Баланс">
         <div className="absolute -right-10 -top-10 h-[180px] w-[180px] rounded-full bg-white/[.08]" aria-hidden />
+        <WinterCap inside seed={1} />
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <div className="text-[13px] font-extrabold uppercase tracking-[0.14em] opacity-85">Баланс</div>

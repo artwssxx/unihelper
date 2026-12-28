@@ -12,6 +12,8 @@ import LangSwitch from "./LangSwitch";
 import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
 import Wordmark from "@/components/brand/Wordmark";
+import WinterGarland from "@/components/winter/WinterGarland";
+import { useWinter } from "@/lib/useSeason";
 import { useNotifications } from "@/lib/useNotifications";
 
 type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
@@ -71,6 +73,7 @@ export function initials(name?: string): string {
 }
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
+  const { garland } = useWinter();
   const path = usePathname();
   const store = useStore();
   const { user, ready } = useAuth();
@@ -132,7 +135,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen">
+    <div className="relative flex min-h-screen">
+      <WinterGarland className="inset-x-0 top-0 z-[35] w-full" />
       <aside className="member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-5 shadow-none lg:block">
         <Brand />
         {nav}
@@ -164,7 +168,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className={`min-w-0 flex-1 px-4 pb-28 pt-4 sm:px-8 sm:pt-6 lg:pb-12 ${store?.demo?.active && store.demo.tour ? "xl:pr-[400px]" : ""}`}>
+      <main className={`min-w-0 flex-1 px-4 pb-28 sm:px-8 lg:pb-12 ${garland ? "pt-9 sm:pt-8" : "pt-4 sm:pt-6"} ${store?.demo?.active && store.demo.tour ? "xl:pr-[400px]" : ""}`}>
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}

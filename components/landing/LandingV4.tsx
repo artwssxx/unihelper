@@ -3,6 +3,10 @@
 import ConsentLink from "@/components/ConsentLink";
 import Image from "next/image";
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
+import Garland from "@/components/winter/Garland";
+import SnowCap from "@/components/winter/SnowCap";
+import { useWinter } from "@/lib/useSeason";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import LogoMark from "@/components/brand/LogoMark";
@@ -84,11 +88,33 @@ export default function LandingV4() {
       <Faq t={t} />
       <Cta t={t} />
       <Footer t={t} />
+      <MobileCta t={t} />
     </div>
   );
 }
 
 type T = (typeof LANDING)["ru"];
+
+/** Телефон: «Оценить профиль» внизу экрана — после первого экрана и до финала (там своя кнопка). */
+function MobileCta({ t }: { t: T }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById("top"), fin = document.getElementById("cta");
+    if (!hero || !fin) return;
+    let heroIn = true, finIn = false;
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) { if (e.target === hero) heroIn = e.isIntersecting; else finIn = e.isIntersecting; }
+      setOn(!heroIn && !finIn);
+    });
+    io.observe(hero); io.observe(fin);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className={cx(n.mcta, on && n.mctaOn, "guest-only")} aria-hidden={!on}>
+      <Link href="/quiz" className={cx(n.btn, n.pri)} tabIndex={on ? 0 : -1}>{t.hero.cta}<I.ArrowRight size={18} /></Link>
+    </div>
+  );
+}
 
 /** Звёзды на всю страницу — один раз на canvas (и при изменении размера окна). */
 function Stars() {
@@ -120,6 +146,25 @@ function Stars() {
 function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) => void }) {
   // Прячется при прокрутке вниз, возвращается при прокрутке вверх.
   const [hide, setHide] = useState(false);
+  const [open, setOpen] = useState(false);
+  const winter = useWinter();
+  // Открытое меню: страница под ним не прокручивается, Escape закрывает.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", key);
+    return () => { document.body.style.overflow = prev; removeEventListener("keydown", key); };
+  }, [open]);
+  const close = () => setOpen(false);
+  const langs = (
+    <div className={n.lang} role="group" aria-label="Язык / Til / Language" translate="no">
+      {LANGS.map((l) => (
+        <button key={l.id} aria-pressed={lang === l.id} onClick={() => chooseLang(l.id)}>{l.label}</button>
+      ))}
+    </div>
+  );
   useEffect(() => {
     let last = scrollY;
     const on = () => {
@@ -132,6 +177,7 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
     return () => removeEventListener("scroll", on);
   }, []);
   return (
+    <>
     <nav className={cx(n.nav, hide && n.navHide)} aria-label="Главное меню">
       <a href="#top" className={n.brand} aria-label="UniHelper">
         <LogoMark size={32} />
@@ -147,17 +193,40 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
         <Link href="/demo">{t.nav.demo}</Link>
       </div>
       <div className={n.navAct}>
-        <div className={n.lang} role="group" aria-label="Язык / Til / Language" translate="no">
-          {LANGS.map((l) => (
-            <button key={l.id} aria-pressed={lang === l.id} onClick={() => chooseLang(l.id)}>{l.label}</button>
-          ))}
-        </div>
-        {/* Главная всегда ночная, поэтому переключателя темы здесь нет — он на остальных страницах. Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
-        <Link href="/login" className={cx(n.btn, n.ghost, "guest-only")}>{t.nav.login}</Link>
+        {langs}
+        <span className={n.theme}><ThemeToggle /></span>
+        {/* Вошедшему вместо «Войти» и «Начать» — «Кабинет». */}
+        <Link href="/login" className={cx(n.btn, n.ghost, n.login, "guest-only")}>{t.nav.login}</Link>
         <Link href="/quiz" className={cx(n.btn, n.pri, "guest-only")}>{t.nav.start}</Link>
         <Link href="/dashboard" className={cx(n.btn, n.pri, "member-only")}>{t.nav.cabinet}</Link>
+        <button type="button" className={n.burger} aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen(true)}><I.Menu size={20} /></button>
       </div>
+      {winter.garland && <Garland className={n.garland} />}
     </nav>
+      {/* Лист меню — вне <nav>: у панели есть размытие и сдвиг, внутри неё fixed считался бы от панели, а не от экрана. */}
+      {open && (
+        <div className={n.sheet} role="dialog" aria-modal="true" aria-label={t.nav.menu}>
+          <div className={n.sheetTop}>
+            <a href="#top" className={n.brand} onClick={close}><LogoMark size={30} /><span translate="no"><span className="wm-uni">uni</span>Helper</span></a>
+            <button type="button" className={n.burger} aria-label={t.nav.close} onClick={close}><I.Close size={20} /></button>
+          </div>
+          <div className={n.sheetLinks}>
+            <a href="#features" onClick={close}>{t.nav.features}<I.ChevronRight size={20} /></a>
+            <a href="#pricing" onClick={close}>{t.nav.pricing}<I.ChevronRight size={20} /></a>
+            <Link href="/courses" onClick={close}>{t.nav.courses}<I.ChevronRight size={20} /></Link>
+            <Link href="/blog" onClick={close}>{t.nav.blog}<I.ChevronRight size={20} /></Link>
+            <Link href="/team" onClick={close}>{t.nav.team}<I.ChevronRight size={20} /></Link>
+            <Link href="/demo" onClick={close}>{t.nav.demo}<I.ChevronRight size={20} /></Link>
+          </div>
+          <div className={n.sheetFoot}>
+            <div className={n.sheetRow}>{langs}<span className={n.theme}><ThemeToggle /></span></div>
+            <Link href="/login" className={cx(n.btn, n.ghost, "guest-only")} onClick={close}>{t.nav.login}</Link>
+            <Link href="/quiz" className={cx(n.btn, n.pri, "guest-only")} onClick={close}>{t.nav.start}</Link>
+            <Link href="/dashboard" className={cx(n.btn, n.pri, "member-only")} onClick={close}>{t.nav.cabinet}</Link>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -225,6 +294,7 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
 }
 
 function Playground({ t, lang }: { t: T; lang: Lang }) {
+  const winter = useWinter();
   const [g, setG] = useState(4.6);
   const [ie, setIe] = useState(6.5);
   const [sa, setSa] = useState(1250);
@@ -248,7 +318,8 @@ function Playground({ t, lang }: { t: T; lang: Lang }) {
           <h2 className={n.h2}>{p.titlePre}<span className={n.serif}>{p.titleAccent}</span>{p.titlePost}</h2>
         </div>
         <div className={cx(n.panel, n.play, s.reveal)}>
-          <div>
+          {winter.caps && <SnowCap seed={1} />}
+          <div className={n.sl}>
             <Range id="gpa" label={p.gpa} v={g} set={setG} min={3} max={5} step={0.1} fmt={(x) => dec(x, lang)} />
             <Range id="ielts" label={p.ielts} v={ie} set={setIe} min={4} max={9} step={0.5} fmt={(x) => dec(x, lang)} />
             <Range id="sat" label={p.sat} v={sa} set={setSa} min={800} max={1600} step={10} fmt={(x) => String(x)} />
@@ -256,7 +327,7 @@ function Playground({ t, lang }: { t: T; lang: Lang }) {
             <label className={n.chk}><input type="checkbox" checked={es} onChange={(e) => setEs(e.target.checked)} />{p.essay}</label>
             <p className={n.note}>{p.note}</p>
           </div>
-          <div>
+          <div className={n.sum}>
             <div className={n.res}>
               <svg width="136" height="136" viewBox="0 0 150 150" aria-hidden="true">
                 <defs><linearGradient id="nt-ring" x1="0" x2="1"><stop offset="0" stopColor="var(--nt-blue)" /><stop offset="1" stopColor="var(--nt-acc)" /></linearGradient></defs>
@@ -267,6 +338,8 @@ function Playground({ t, lang }: { t: T; lang: Lang }) {
               </svg>
               <div className={n.tip}><b>{p.improve}</b><p aria-live="polite">{tip}</p></div>
             </div>
+          </div>
+          <div className={n.pg}>
             <div className={n.progs}>
               <div className={n.prog}><div><b>{p.p1}</b><small>{p.p1s}</small></div><div className={n.pills}><P k={p1} /><span className={cx(n.pill, n.pBack)}>{p.pills.backup}</span></div></div>
               <div className={n.prog}><div><b>{p.p2}</b><small>{p.p2s}</small></div><div className={n.pills}><P k={p2} /></div></div>
@@ -289,6 +362,7 @@ function Range(props: { id: string; label: string; v: number; set: (x: number) =
 }
 
 function Fit({ t }: { t: T }) {
+  const { caps } = useWinter();
   return (
     <section className={n.sec}>
       <div className={n.wrap}>
@@ -300,7 +374,7 @@ function Fit({ t }: { t: T }) {
         {/* Три карточки в ряд: всё читается сразу, при наведении карточка приподнимается на месте. */}
         <div className={cx(n.cards, s.reveal)}>
           {t.fit.cards.map((c, i) => (
-            <article key={c.title} className={n.card}><small>0{i + 1}</small><h3>{c.title}</h3><p>{c.text}</p></article>
+            <article key={c.title} className={n.card}>{caps && <SnowCap seed={i} />}<small>0{i + 1}</small><h3>{c.title}</h3><p>{c.text}</p></article>
           ))}
         </div>
       </div>
@@ -423,8 +497,8 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
 
       <div className={cx(s.wrap, s.skyHead)}>
         <div className={s.reveal} style={{ textAlign: "center", maxWidth: 760, margin: "0 auto" }}>
-          <div className={n.eyebrow}>{t.path.eyebrow}</div>
-          <h2 className={n.h2}>{t.path.titlePre}<span className={n.serif}>{t.path.titleAccent}</span>.</h2>
+          <div className={cx(n.eyebrow, n.skyEyebrow)}>{t.path.eyebrow}</div>
+          <h2 className={n.h2}>{t.path.titlePre}<span className={cx(n.serif, n.skySerif)}>{t.path.titleAccent}</span>.</h2>
         </div>
       </div>
 
@@ -653,6 +727,7 @@ function Coins({ t }: { t: T }) {
 const PLAN_HREF = ["/quiz", "/quiz?next=/pricing", "/demo#partners"];
 
 function Pricing({ t }: { t: T }) {
+  const { caps } = useWinter();
   return (
     <section id="pricing" className={n.sec}>
       <div className={n.wrap}>
@@ -663,6 +738,7 @@ function Pricing({ t }: { t: T }) {
         <div className={n.plans}>
           {t.pricing.plans.map((p, i) => (
             <div key={i} className={cx(n.panel, n.plan, i === 1 && n.pop, s.reveal)}>
+              {caps && <SnowCap seed={i + 1} />}
               {i === 1 && <span className={n.popl}>{t.pricing.popular}</span>}
               <h3>{p.name}</h3>
               <div className={n.amt}>{p.amt}</div>

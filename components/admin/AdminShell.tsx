@@ -24,6 +24,7 @@ const NAV = [
   { href: "/admin/telegram", label: "Telegram-бот", icon: I.Send },
   { href: "/admin/integrations", label: "eMaktab и EMIS", icon: I.Globe },
   { href: "/admin/ai", label: "ИИ-провайдеры", icon: I.Spark },
+  { href: "/admin/season", label: "Оформление", icon: I.Star },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
