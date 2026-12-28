@@ -319,7 +319,17 @@ html[data-lang]:not([data-tr]) body {
   .coin-pop { animation: none; }
 }
 
-/* ── Лис UniHelper: логотип и маскот Юни (components/brand) ── */
+/* ── Логотип UniHelper: лис в шапочке, профиль (components/brand/LogoMark.tsx, цвета исходного логотипа) ── */
+:root {
+  --lg-fox: #ff7b1a;
+  --lg-fur: #f4f5fc;
+  --lg-cap: #111c45;
+  --lg-cap-shade: #090e25;
+  --lg-cap-edge: #b8c6e1;
+  --lg-nose: #060817;
+}
+
+/* ── Лис-маскот Юни (components/brand: FoxMascot, FoxMark — аватар Юни) ── */
 :root {
   --fx-fur: #ee7f4f;
   --fx-fur-2: #d9612e;
@@ -465,7 +475,7 @@ a:hover .fx-mark .fx-head { animation: fx-nod 0.8s ease-in-out; }
   .fx * { animation: none !important; transition: none !important; }
 }
 /* Надпись UniHelper: «Helper» градиентом сайта (components/brand/Wordmark.tsx). */
-.wm-helper { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wm-uni { color: var(--lg-fox); }
 
 /* Чат AI Advisor */
 .advisor-hero {

@@ -1,7 +1,7 @@
 "use client";
 
 import * as I from "@/components/icons";
-import FoxMark from "@/components/brand/FoxMark";
+import LogoMark from "@/components/brand/LogoMark";
 import type { TeamMember } from "@/lib/content/team";
 import { useLang } from "@/lib/i18n/lang";
 
@@ -32,7 +32,7 @@ export default function TeamGrid({ members }: { members: TeamMember[] }) {
                 <img src={m.photo} alt={m.name} loading="lazy" className="h-full w-full object-cover" />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-primary-soft">
-                  <FoxMark size={96} />
+                  <LogoMark size={104} />
                   <span className="text-3xl font-extrabold text-primary-ink" translate="no">{initials(m.name)}</span>
                 </div>
               )}

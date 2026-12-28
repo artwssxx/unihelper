@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import * as I from "@/components/icons";
-import FoxMark from "@/components/brand/FoxMark";
+import LogoMark from "@/components/brand/LogoMark";
 import FoxMascot from "@/components/brand/FoxMascot";
 import { LANDING, LANGS, type Lang } from "@/lib/i18n/landing";
 import { setLang, useLang } from "@/lib/i18n/lang";
@@ -71,8 +71,8 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
     <nav className={s.nav} aria-label="Главное меню">
       <div className={cx(s.navIn, s.glass)}>
         <a href="#top" className={s.brandLink} aria-label="UniHelper">
-          <FoxMark size={36} />
-          <span className={s.brand} translate="no">Uni<span className="wm-helper">Helper</span></span>
+          <LogoMark size={40} />
+          <span className={s.brand} translate="no"><span className="wm-uni">uni</span>Helper</span>
         </a>
         {/* Тот же набор, что в шапке остальных публичных страниц (SiteHeader), и «Демо» для инвесторов. */}
         <div className={s.navLinks}>
@@ -618,7 +618,7 @@ function Footer({ t }: { t: T }) {
     <footer className={s.wrap} style={{ padding: "60px 24px 30px" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between", fontSize: 14, color: "var(--muted)" }}>
         <div style={{ maxWidth: 300, lineHeight: 1.6 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, color: "var(--text)" }}><FoxMark size={30} /><span translate="no">Uni<span className="wm-helper">Helper</span></span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, color: "var(--text)" }}><LogoMark size={32} /><span translate="no"><span className="wm-uni">uni</span>Helper</span></div>
           {t.footer.tagline}
         </div>
         {/* Колонки — как в SiteFooter остальных публичных страниц. Разделы кабинета гостю закрыты — туда не ведём. */}
@@ -648,7 +648,7 @@ function Footer({ t }: { t: T }) {
           </div>
         </div>
       </div>
-      <div className={s.wordmark} aria-hidden="true">UniHelper</div>
+      <div className={s.wordmark} aria-hidden="true" translate="no">uniHelper</div>
       <div style={{ fontSize: 13, color: "var(--soft)", textAlign: "center", marginTop: 20 }}>© 2026 UniHelper</div>
     </footer>
   );
