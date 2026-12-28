@@ -15,7 +15,7 @@ const pos = (x: Partial<Record<"left" | "right" | "top" | "bottom", string>>, v:
 function Balloon({ c, style, far = false, className = "" }: { c: "orange" | "blue"; style: V; far?: boolean; className?: string }) {
   return (
     <div className={`${d.day} ${d.balloon} ${far ? d.far : ""} ${className}`} style={style} aria-hidden="true">
-      <Image src={`/landing/balloon-${c} quality={90}.webp`} width={420} height={640} sizes="120px" alt="" />
+      <Image src={`/landing/balloon-${c}.webp`} quality={90} width={560} height={853} sizes="120px" alt="" />
     </div>
   );
 }
@@ -26,7 +26,7 @@ function Flight({ style, className = "" }: { style: V; className?: string }) {
   return (
     <div className={`${d.day} ${d.flight} ${className}`} style={style} aria-hidden="true">
       <svg viewBox="0 0 300 100" preserveAspectRatio="none"><path className={d.trail} d="M0 92 C 70 90, 120 70, 160 52 S 250 18, 284 8" /></svg>
-      <div className={d.plane}><Image src="/landing/plane.webp" quality={90} width={400} height={260} sizes="90px" alt="" /></div>
+      <div className={d.plane}><Image src="/landing/plane.webp" quality={90} width={600} height={390} sizes="90px" alt="" /></div>
     </div>
   );
 }

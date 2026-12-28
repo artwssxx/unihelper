@@ -14,7 +14,7 @@ layers = json.load(open(src))
 sc = uh.reset(); M = uh.materials()
 
 
-def spin(name, profile, material, segs=192):
+def spin(name, profile, material, segs=128):
     """Тело вращения из профиля [(радиус, высота)] вокруг Z."""
     me = bpy.data.meshes.new(name); bm = bmesh.new()
     vs = [bm.verts.new((r, 0, z)) for r, z in profile]
@@ -23,9 +23,9 @@ def spin(name, profile, material, segs=192):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob.data.materials.append(material)
-    # бока гладкие, плоские торцы — плоские: иначе на них видны радиальные полосы от «веера» граней
-    for p in ob.data.polygons: p.use_smooth = abs(p.normal.z) < .999
-    sub = ob.modifiers.new('sub', 'SUBSURF'); sub.levels = 1; sub.render_levels = 2
+    # Сглаживание одного уровня: при 2 уровнях и большем числе сегментов в центре торца (веер граней) видна рябь.
+    for p in ob.data.polygons: p.use_smooth = True
+    sub = ob.modifiers.new('sub', 'SUBSURF'); sub.levels = sub.render_levels = 1
     return ob
 
 
