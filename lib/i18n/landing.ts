@@ -9,6 +9,8 @@ export const LANGS: { id: Lang; label: string }[] = [
 ];
 
 type Item = { title: string; text: string };
+/** Шаг «Твоего пути»: short — коротко, подписью у звезды на карте. */
+type Step = Item & { short: string };
 
 export interface LandingDict {
   nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string };
@@ -28,7 +30,7 @@ export interface LandingDict {
   };
   /** hover — подсказка «наведи на карточки»: видна только там, где есть наведение мышью. */
   fit: { eyebrow: string; titlePre: string; titleAccent: string; titlePost: string; text: string; hover: string; cards: [Item, Item, Item] };
-  path: { eyebrow: string; titlePre: string; titleAccent: string; steps: [Item, Item, Item, Item, Item]; sky: string; names: { fox: string; sge: string; cyg: string; albireo: string; stars: [string, string, string, string, string] } };
+  path: { eyebrow: string; titlePre: string; titleAccent: string; steps: [Step, Step, Step, Step, Step]; sky: string; names: { fox: string; sge: string; cyg: string; albireo: string; stars: [string, string, string, string, string] } };
   features: {
     eyebrow: string; titlePre: string; titleAccent: string; titlePost: string;
     mocks: Item & { light: string; hard: string; lightTag: string; hardTag: string; progress: string; lightNote: string; hardNote: string; cta: string };
@@ -92,11 +94,11 @@ const ru: LandingDict = {
     sky: "5 шагов — 5 звёзд созвездия Лисички (Vulpecula). Звёзды, их цвета, Млечный Путь и соседний Лебедь с Альбирео — как на настоящем небе.",
     names: { fox: "ЛИСИЧКА · VULPECULA", sge: "Стрела", cyg: "Лебедь", albireo: "Альбирео", stars: ["23 Vul", "15 Vul", "13 Vul", "Ансер · α Vul", "1 Vul"] },
     steps: [
-      { title: "9 класс · старт", text: "Профиль, сила профиля, первые цели и дорожная карта." },
-      { title: "10 класс · тесты", text: "Моки SAT и IELTS, уроки по слабым темам, официальный экзамен." },
-      { title: "Лето · активности", text: "Ивенты, олимпиады, проект. Участие с QR — сразу в портфолио." },
-      { title: "11 класс · эссе", text: "Эссе с ИИ-разбором, рекомендации, сайт-портфолио." },
-      { title: "Заявки отправлены", text: "Чек-листы по каждому вузу и напоминания до дедлайна." },
+      { title: "9 класс · старт", short: "Профиль и дорожная карта", text: "Профиль, сила профиля, первые цели и дорожная карта." },
+      { title: "10 класс · тесты", short: "Моки SAT и IELTS", text: "Моки SAT и IELTS, уроки по слабым темам, официальный экзамен." },
+      { title: "Лето · активности", short: "Ивенты и олимпиады", text: "Ивенты, олимпиады, проект. Участие с QR — сразу в портфолио." },
+      { title: "11 класс · эссе", short: "Эссе и портфолио", text: "Эссе с ИИ-разбором, рекомендации, сайт-портфолио." },
+      { title: "Заявки отправлены", short: "Чек-листы и дедлайны", text: "Чек-листы по каждому вузу и напоминания до дедлайна." },
     ],
   },
   features: {
@@ -182,11 +184,11 @@ const uz: LandingDict = {
     sky: "5 qadam — Tulkicha (Vulpecula) yulduz turkumining 5 ta yulduzi. Yulduzlar, ularning ranglari, Somon yo‘li va Albireo bilan qo‘shni Oqqush — haqiqiy osmondagidek.",
     names: { fox: "TULKICHA · VULPECULA", sge: "O‘q", cyg: "Oqqush", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
-      { title: "9-sinf · start", text: "Profil, profil kuchi, birinchi maqsadlar va yo‘l xaritasi." },
-      { title: "10-sinf · testlar", text: "SAT va IELTS sinov testlari, zaif mavzular bo‘yicha darslar, rasmiy imtihon." },
-      { title: "Yoz · faoliyat", text: "Tadbirlar, olimpiadalar, loyiha. QR bilan ishtirok — darhol portfolioga." },
-      { title: "11-sinf · esse", text: "SI tahlili bilan esse, tavsiyanomalar, portfolio sayt." },
-      { title: "Arizalar yuborildi", text: "Har bir OTM bo‘yicha cheklistlar va muddatgacha eslatmalar." },
+      { title: "9-sinf · start", short: "Profil va yo‘l xaritasi", text: "Profil, profil kuchi, birinchi maqsadlar va yo‘l xaritasi." },
+      { title: "10-sinf · testlar", short: "SAT va IELTS testlari", text: "SAT va IELTS sinov testlari, zaif mavzular bo‘yicha darslar, rasmiy imtihon." },
+      { title: "Yoz · faoliyat", short: "Tadbirlar va olimpiadalar", text: "Tadbirlar, olimpiadalar, loyiha. QR bilan ishtirok — darhol portfolioga." },
+      { title: "11-sinf · esse", short: "Esse va portfolio", text: "SI tahlili bilan esse, tavsiyanomalar, portfolio sayt." },
+      { title: "Arizalar yuborildi", short: "Cheklistlar va muddatlar", text: "Har bir OTM bo‘yicha cheklistlar va muddatgacha eslatmalar." },
     ],
   },
   features: {
@@ -272,11 +274,11 @@ const en: LandingDict = {
     sky: "5 steps — the 5 stars of Vulpecula, the Little Fox. The stars, their colours, the Milky Way and neighbouring Cygnus with Albireo are as in the real sky.",
     names: { fox: "VULPECULA · LITTLE FOX", sge: "Sagitta", cyg: "Cygnus", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
-      { title: "Grade 9 · start", text: "Profile, Profile Strength, first goals and a roadmap." },
-      { title: "Grade 10 · tests", text: "SAT and IELTS mocks, lessons on weak topics, the official exam." },
-      { title: "Summer · activities", text: "Events, olympiads, a project. QR check-in goes straight to your portfolio." },
-      { title: "Grade 11 · essays", text: "Essays with AI feedback, recommendations, a portfolio website." },
-      { title: "Applications sent", text: "Checklists for every university and reminders before deadlines." },
+      { title: "Grade 9 · start", short: "Profile and roadmap", text: "Profile, Profile Strength, first goals and a roadmap." },
+      { title: "Grade 10 · tests", short: "SAT and IELTS mocks", text: "SAT and IELTS mocks, lessons on weak topics, the official exam." },
+      { title: "Summer · activities", short: "Events and olympiads", text: "Events, olympiads, a project. QR check-in goes straight to your portfolio." },
+      { title: "Grade 11 · essays", short: "Essays and portfolio", text: "Essays with AI feedback, recommendations, a portfolio website." },
+      { title: "Applications sent", short: "Checklists and deadlines", text: "Checklists for every university and reminders before deadlines." },
     ],
   },
   features: {

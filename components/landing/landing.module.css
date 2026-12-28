@@ -134,7 +134,7 @@
 .skySec { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; color: var(--sky-text); background: radial-gradient(130% 70% at 70% 35%, var(--sky-1), var(--sky-2) 72%); padding: 0 0 64px; }
 /* Небо масштабируется по ширине секции (холст 1600 × 1900, от верхнего края): заголовок — над Лисичкой, легенда — сразу под ней (y = 1060). */
 .skyHead { position: absolute; top: 96px; left: 0; right: 0; }
-.skyFoot { margin-top: calc(1060 / 1600 * 100vw); margin-top: calc(1060 / 1600 * 100cqw); }
+.skyFoot { margin-top: calc(1000 / 1600 * 100vw + 150px); margin-top: calc(1000 / 1600 * 100cqw + 150px); }
 .skySvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .skyField { transition: transform 0.2s linear; will-change: transform; }
 .skyHead h2 { color: var(--sky-text); text-shadow: 0 2px 30px rgba(5, 8, 22, 0.8); }
@@ -148,7 +148,6 @@
 .skyFig { stroke: var(--sky-fig); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .skyStarName { fill: var(--sky-muted); font-size: 15px; font-weight: 600; }
 .skyConst { fill: var(--sky-faint); font-size: 17px; font-weight: 800; letter-spacing: 0.32em; }
-.skyNum { fill: var(--sky-text); font-size: 26px; font-weight: 800; }
 /* Звёзды Лисички загораются, когда до них доходит линия: тусклые → яркие с ореолом, номер и имя проявляются. */
 .skyStar { opacity: 0.45; transform: scale(0.8); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 1.6, 0.4, 1); transform-box: view-box; }
 .skyStar .skyHalo { opacity: 0; transition: opacity 0.9s ease; }
@@ -170,7 +169,18 @@
 .skyMini { display: none; }
 .skyFoot { position: relative; }
 .skyFoot::before { content: ""; position: absolute; inset: -60px -100vw -64px; z-index: -1; background: linear-gradient(180deg, rgba(5, 8, 20, 0) 0%, rgba(5, 8, 20, 0.7) 55%, rgba(5, 8, 20, 0.85) 100%); pointer-events: none; }
-.skyLegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+/* Шаги у звёзд (компьютер): номер, название, коротко, имя звезды; загораются вместе со звездой. */
+.skyPin { position: absolute; display: flex; gap: 10px; align-items: flex-start; width: max-content; max-width: 240px; opacity: 0.35; transition: opacity 0.7s ease; }
+.skyPin.lit { opacity: 1; }
+.skyPin .stepNo { flex: none; }
+.skyPin b { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--sky-text); }
+.skyPin div > span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--sky-muted); }
+.skyPin i { display: block; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--sky-faint); }
+.pin_below { transform: translate(-50%, 24px); flex-direction: column; align-items: center; text-align: center; }
+.pin_right { transform: translate(24px, -72%); }
+.pin_left { transform: translate(calc(-100% - 24px), -28%); flex-direction: row-reverse; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .skyPin { transition: none; } }
+.skyLegend { list-style: none; margin: 0; padding: 0; display: none; }
 .skyLegend li { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; }
 .stepNo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800; color: var(--sky-text); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3); }
 .stepGoal { background: var(--acc); border-color: var(--acc); }
@@ -250,10 +260,10 @@
   .skySec { padding: 72px 0 48px; }
   .skyHead { position: static; }
   .skyFoot { margin-top: 0; }
-  .skyFigLayer, .skyStarName, .skyGrid text, .skyNeighbor text { display: none; }
+  .skyFigLayer, .skyStarName, .skyGrid text, .skyNeighbor text, .skyPin { display: none; }
   .skyMini { display: block; width: 100%; height: auto; margin: 18px 0 8px; }
   .skyMiniNum { fill: var(--sky-text); font-size: 46px; font-weight: 800; }
-  .skyLegend { grid-template-columns: 1fr; gap: 16px; }
+  .skyLegend { display: grid; grid-template-columns: 1fr; gap: 16px; }
   .fan { height: auto; display: flex; flex-direction: column; gap: 14px; }
   .sc { position: static; width: auto; transform: none !important; }
   .hideM { display: none !important; }

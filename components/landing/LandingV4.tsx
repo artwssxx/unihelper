@@ -296,8 +296,8 @@ function Fit({ t }: { t: T }) {
 
 /** Номер шага у звезды — с той стороны, где нет линий (сдвиг x, y в координатах карты). */
 const NUM_AT: [number, number][] = [[20, -14], [-20, -14], [20, -14], [-20, -14], [-14, 38]];
-/** Где подпись звезды: слева (-1) или справа (1) — со стороны, куда не уходят линии. */
-const NAME_SIDE = [-1, 1, -1, 1, 1];
+/** Подпись шага у звезды (компьютер) — со стороны, куда не уходят линии: под звездой, справа выше центра, слева ниже центра. */
+const PIN: ("below" | "right" | "left")[] = ["below", "right", "left", "right", "below"];
 /** Доля пути по линии фигуры, на которой линия доходит до каждой звезды. */
 const STAR_AT = (() => {
   const m = SKY.main;
@@ -318,6 +318,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
   const sec = useRef<HTMLElement>(null);
   const field = useRef<SVGGElement>(null);
   const stars = useRef<(SVGGElement | null)[]>([]);
+  const pins = useRef<(HTMLDivElement | null)[]>([]);
   useEffect(() => {
     const r = road.current, w = sec.current;
     if (!r || !w) return;
@@ -331,6 +332,7 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
       const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.8 - b.top) / (b.height * 0.75)));
       r.style.strokeDashoffset = String(L * (1 - p));
       stars.current.forEach((g, i) => g?.classList.toggle(s.lit, p >= STAR_AT[i] - 0.001));
+      pins.current.forEach((el, i) => el?.classList.toggle(s.lit, p >= STAR_AT[i] - 0.001));
       // Лёгкий параллакс: дальние звёзды чуть отстают от прокрутки.
       if (field.current && !reduce) field.current.style.transform = `translateY(${Math.round((b.top / innerHeight) * 24)}px)`;
     };
@@ -379,13 +381,30 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
             <g key={i} ref={(el) => { stars.current[i] = el; }} className={s.skyStar} style={{ transformOrigin: `${x}px ${y}px` }}>
               <circle cx={x} cy={y} r={r * 11} fill="url(#skyGlow)" className={s.skyHalo} />
               <circle cx={x} cy={y} r={r * 2.3} fill={SKY_COLORS[c]} />
-              <text className={s.skyStarName} x={x + NAME_SIDE[i] * 16} y={y + 5} textAnchor={NAME_SIDE[i] < 0 ? "end" : "start"}>{n.stars[i]}</text>
-              <text className={s.skyNum} x={x + NUM_AT[i][0]} y={y + NUM_AT[i][1]} textAnchor={NUM_AT[i][0] < 0 ? "end" : "start"}>{i + 1}</text>
             </g>
           ))}
           <text className={s.skyConst} x={SKY.main[0][0] - 60} y={SKY.main[0][1] - 90}>{n.fox}</text>
         </g>
       </svg>
+      {/* Компьютер: шаги — короткими подписями прямо у звёзд (координаты холста → доля ширины секции). */}
+      {t.path.steps.map((st, i) => {
+        const [x, y] = SKY.main[i];
+        return (
+          <div
+            key={st.title}
+            ref={(el) => { pins.current[i] = el; }}
+            className={cx(s.skyPin, s[`pin_${PIN[i]}`])}
+            style={{ left: `calc(${x / 16}cqw)`, top: `calc(${y / 16}cqw)` }}
+          >
+            <span className={cx(s.stepNo, i === 4 && s.stepGoal)}>{i + 1}</span>
+            <div>
+              <b>{st.title}</b>
+              <span>{st.short}</span>
+              <i>{n.stars[i]}</i>
+            </div>
+          </div>
+        );
+      })}
       {METEORS.map((m, i) => <span key={i} className={s.meteor} style={{ left: m.left, top: m.top, animationDelay: m.delay, animationDuration: m.dur }} />)}
 
       <div className={cx(s.wrap, s.skyHead)}>
