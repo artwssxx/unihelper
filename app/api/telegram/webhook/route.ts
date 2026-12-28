@@ -10,6 +10,7 @@ import { handleGroupUpdate } from "@/lib/server/tgGroups";
 import { handlePostsUpdate } from "@/lib/server/tgPosts";
 import { handleGiveawayUpdate } from "@/lib/server/tgGiveaways";
 import { handleAdminUpdate } from "@/lib/server/tgAdmin";
+import { handleWishUpdate } from "@/lib/server/tgWishes";
 import { botTick } from "@/lib/server/tgTick";
 
 export const maxDuration = 60;
@@ -26,6 +27,8 @@ export async function POST(req: Request) {
   // Сначала — заявки на ивенты, затем команда бота (модераторы и админы: ивенты, оплаты, жалобы), иначе обычная логика.
   after(async () => {
     try {
+      // Подарки-пожелания: нажатие на подарок в посте канала или группы — окошко с пожеланием.
+      if (await handleWishUpdate(update)) return;
       // Группы и каналы: актив, анти-спам, вступления, модерация, рейтинги — отдельно от личных чатов.
       if (await handleGroupUpdate(update)) return;
       // Приветствие и сообщения по расписанию (кнопки и ввод админа чата в личке).

@@ -21,7 +21,7 @@ export function adminMenuRows(): InlineButton[][] {
     [btn("Группы и каналы", "ad:groups"), btn("Розыгрыши", "ad:gws")],
     [btn("Статистика", "st:stats"), btn("Оплаты Pro", "st:pays")],
     [btn("Жалобы", "st:reports"), btn("Команда", "st:team")],
-    [btn("Настройки бота", "ad:setup")],
+    [btn("Подарки-пожелания", "ad:wish"), btn("Настройки бота", "ad:setup")],
   ];
 }
 

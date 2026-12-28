@@ -16,6 +16,7 @@ import { send, setupBot, tg } from "./tgBot";
 import { giveawayList } from "./tgGiveaways";
 import { ratingFor, ratingRows } from "./tgGroups";
 import { staffRole } from "./tgStaff";
+import { wishAdminCallback } from "./tgWishes";
 
 // Админка в боте (только администраторы из bot_staff): пользователи (поиск, карточка, Pro, UniCoins, сообщение),
 // рассылка по сегментам (пачками, с отпиской), группы и каналы (статистика, настройки, рейтинг), розыгрыши,
@@ -365,6 +366,7 @@ async function callback(db: Db, cq: TgCallback) {
       return answer(s.ok ? "Рейтинг отправлен в чат" : "Бот не смог написать в чат", !s.ok);
     }
     case "gws": await answer(); return edit(await giveawayList(db, from.id));
+    case "wish": return wishAdminCallback(db, cq, from, a1, a2, { edit, answer, log: async (action, ref) => { await log(db, from, action, ref); } });
     case "setup": {
       await answer("Обновляю…");
       const r = await setupBot();
