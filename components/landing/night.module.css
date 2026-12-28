@@ -71,8 +71,11 @@
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, var(--nt-bg)); z-index: 3; pointer-events: none; }
 .heroIn { position: relative; z-index: 4; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
 .copy { max-width: min(560px, 52vw); text-shadow: 0 2px 24px var(--nt-shade); }
-.badge { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; background: var(--nt-fill-2); border: 1px solid var(--nt-line); font-size: 14px; font-weight: 700; text-shadow: none; }
-.badge b { background: var(--nt-acc); color: var(--nt-on-acc); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nt-eyebrow); text-shadow: none; }
+.kicker svg { width: 18px; height: 18px; flex: none; color: #f6c45f; filter: drop-shadow(0 0 6px rgba(255, 200, 100, 0.55)); animation: kTw 4.5s ease-in-out infinite; }
+.kicker::after { content: ""; width: 64px; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: 0.55; }
+.kicker b { color: #f6c45f; font-weight: 800; }
+@keyframes kTw { 0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.75; } 50% { transform: scale(1.08) rotate(45deg); opacity: 1; } }
 .hero h1 { margin-top: 22px; }
 .rot { display: block; width: fit-content; position: relative; color: var(--nt-rot); white-space: nowrap; }
 .rot::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.02em; height: 0.07em; border-radius: 9px; background: var(--nt-acc); transform-origin: left center; animation: ulIn 0.5s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -279,7 +282,10 @@
   .hero .clB { top: 150px; height: 230px; }
   .hero .clF { top: 300px; height: 140px; }
   .copy { padding: 22px 0 34px; }
-  .badge { font-size: 13px; }
+  /* на телефоне звёздочка — в строке перед первым словом: при переносе текст остаётся по центру */
+  .kicker { display: block; font-size: 12px; letter-spacing: 0.12em; line-height: 1.6; max-width: 330px; margin: 0 auto; }
+  .kicker svg { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; margin-right: 8px; }
+  .kicker::after { display: none; }
   .hero h1 { font-size: 40px; margin-top: 16px; }
   .hero .lead { font-size: 16px; margin-top: 14px; }
   .btns { flex-direction: column; gap: 10px; margin-top: 22px; }
@@ -341,7 +347,6 @@
   .dots .dotOn::before { width: 20px; background: var(--nt-eyebrow); }
   /* первый экран: лис крупнее и по центру, текст — по центру под ним */
   .copy { text-align: center; margin: 0 auto; }
-  .badge { margin: 0 auto; }
   .hero h1 { font-size: 42px; }
   .rot { margin: 0 auto; }
   .rot::after { left: 6%; right: 6%; transform-origin: center; }
@@ -370,7 +375,7 @@
 /* Содержимое секций — над дневным декором (шары, облачка) */
 .sec > .wrap { position: relative; z-index: 1; }
 /* Зимнее поздравление вместо «новое» */
-.badgeNy b { background: linear-gradient(180deg, #ffd27a, #e9a73a); color: #3a2604; }
+:root:not([data-theme="dark"]) .kicker svg, :root:not([data-theme="dark"]) .kicker b { color: #d9931f; }
 .dots { display: none; }
 /* Соцсети: Telegram-канал и Instagram */
 .soc { display: flex; gap: 6px; }

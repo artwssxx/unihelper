@@ -15,7 +15,8 @@ type Step = Item & { short: string };
 export interface LandingDict {
   nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string; tg: string; ig: string };
   hero: {
-    badgeNew: string; badge: string;
+    /** Строка над заголовком: для кого сайт. */
+    kicker: string;
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
     sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
     /** Подпись к рендеру лиса на первом экране. */
@@ -67,7 +68,7 @@ export interface LandingDict {
 const ru: LandingDict = {
   nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть", tg: "Наш Telegram-канал", ig: "Наш Instagram" },
   hero: {
-    badgeNew: "новое", badge: "Моки SAT и IELTS с хард-режимом",
+    kicker: "Для 9–11 классов и студентов 1–2 курса",
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкент"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
     cta: "Оценить профиль", how: "Как это работает", core: "Твой профиль", coreSub: "в центре плана", foxLabel: "Юни, лис-помощник UniHelper, играет с кубиками вузов", sticker: "без «шансов в %»", essay: "Эссе",
@@ -165,7 +166,7 @@ const ru: LandingDict = {
 const uz: LandingDict = {
   nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish", tg: "Telegram kanalimiz", ig: "Instagram sahifamiz" },
   hero: {
-    badgeNew: "yangi", badge: "Qattiq rejimli SAT va IELTS sinov testlari",
+    kicker: "9–11-sinflar va 1–2-kurs talabalari uchun",
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
     cta: "Profilni baholash", how: "Qanday ishlaydi", core: "Sening profiling", coreSub: "reja markazida", foxLabel: "Yuni — UniHelper tulki-yordamchisi universitet kubiklari bilan o‘ynayapti", sticker: "«% imkoniyat»siz", essay: "Esse",
@@ -263,7 +264,7 @@ const uz: LandingDict = {
 const en: LandingDict = {
   nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close", tg: "Our Telegram channel", ig: "Our Instagram" },
   hero: {
-    badgeNew: "new", badge: "SAT and IELTS mocks with hard mode",
+    kicker: "For grades 9–11 and 1st–2nd year students",
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
     cta: "Assess my profile", how: "How it works", core: "Your profile", coreSub: "at the centre of the plan", foxLabel: "Yuni, the UniHelper fox, playing with university blocks", sticker: "no “% chances”", essay: "Essay",

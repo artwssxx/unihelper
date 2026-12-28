@@ -323,11 +323,11 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
         <div className={cx(n.cl, n.clF)} aria-hidden="true" />
         <div className={cx(n.wrap, n.heroIn)}>
           <div className={n.copy}>
-            {greet ? (
-              <span className={cx(n.badge, n.badgeNy)}><b>{greet.year}</b>{greet.kind === "soon" ? t.hero.nySoon : t.hero.nyHappy}</span>
-            ) : (
-              <span className={n.badge}><b>{t.hero.badgeNew}</b>{t.hero.badge}</span>
-            )}
+            {/* Строка над заголовком: для кого сайт (зимой — поздравление). Золотая звёздочка — тот же мотив, что вспыхивает на объектах. */}
+            <p className={n.kicker}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5-.6-5.6-4.9-9.9-10.5-10.5C7.1 11.4 11.4 7.1 12 1.5Z" fill="currentColor" /></svg>
+              {greet ? <span><b>{greet.year}</b> · {greet.kind === "soon" ? t.hero.nySoon : t.hero.nyHappy}</span> : <span>{t.hero.kicker}</span>}
+            </p>
             <h1 className={n.h1}>
               {t.hero.pre}
               {/* Слово страны — своей строкой фиксированной высоты: при смене слова остальные строки не перестраиваются. */}
