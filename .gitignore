@@ -47,3 +47,6 @@ next-env.d.ts
 
 # рабочие копии фоновых исполнителей
 .claude/worktrees/
+
+# кеш Python (скрипты рендера в brand/render)
+__pycache__/
