@@ -1,4 +1,4 @@
-import type { AxisResult, Profile, StrengthLevel, StrengthResult } from "../types";
+import type { AssessmentState, AxisResult, Profile, StrengthLevel, StrengthResult } from "../types";
 import { gradesGpa100, gradesSummary, gradeText, SUBJECT_RU } from "../grades";
 import { profileMajors } from "../profileConst";
 import { STRENGTH_POINTS as SP, STRENGTH_RULES, SUBJECT_RULES } from "./config";
@@ -119,14 +119,16 @@ function leadership(p: Profile): AxisResult {
 }
 
 function essays(p: Profile): AxisResult {
-  const states = [p.essays, p.recommendations];
+  // Неизвестное значение (старые или чужие данные) — как «не оценено», иначе ось и вся сила профиля превращались в NaN.
+  const known = (s: unknown): AssessmentState => (s === "weak" || s === "ok" || s === "strong" ? s : "not_assessed");
+  const states = [known(p.essays), known(p.recommendations)];
   if (states.every((s) => s === "not_assessed"))
     return { axis: "essays", level: null, points: null, note: "не оценено: эссе и рекомендации" };
   const map = { not_assessed: null, weak: 1, ok: 2, strong: 3 } as const;
   const vals = states.map((s) => map[s]).filter((v): v is 1 | 2 | 3 => v != null);
   const lvl = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) as StrengthLevel;
   const q = states.filter((s): s is "weak" | "ok" | "strong" => s !== "not_assessed").map((s) => SP.qualitative[s]);
-  return { axis: "essays", level: lvl, points: Math.round(q.reduce((a, b) => a + b, 0) / q.length), note: p.essays === "not_assessed" ? "эссе не оценено" : "оценено" };
+  return { axis: "essays", level: lvl, points: Math.round(q.reduce((a, b) => a + b, 0) / q.length), note: states[0] === "not_assessed" ? "эссе не оценено" : "оценено" };
 }
 
 /** Совет по оси — по реальным цифрам ученика (не предлагать IELTS 6.5+, если у него уже 7). */

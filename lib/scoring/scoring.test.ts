@@ -315,3 +315,17 @@ describe("надёжность оценки: экзамены, важные пр
     expect(admissionFit(p, prog({ acceptanceRate: 0.5, typical: { gpa100: null, ielts: null, sat: null }, verifiedAt: null })).confidence).toBe("medium");
   });
 });
+
+describe("strength: unknown assessment values", () => {
+  it("treats unknown essay/recommendation values as not assessed instead of NaN", () => {
+    const odd = { ...base, essays: "draft", recommendations: "none" } as unknown as Profile;
+    const r = scoreProfile(odd);
+    expect(Number.isFinite(r.score)).toBe(true);
+    const e = r.axes.find((a) => a.axis === "essays")!;
+    expect(e.level).toBeNull();
+    expect(e.points).toBeNull();
+    const half = scoreProfile({ ...base, essays: "ok", recommendations: "none" } as unknown as Profile);
+    expect(Number.isFinite(half.score)).toBe(true);
+    expect(half.axes.find((a) => a.axis === "essays")!.level).toBe(2);
+  });
+});

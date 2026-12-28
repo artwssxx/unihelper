@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source not "../public/artdevstudio";
+@source not "../mobile";
 
 /* Дизайн-система UniHelper v4: Cobalt + Indigo · Apricot · холодные нейтральные, стекло, светлая и тёмная темы.
    Тема — атрибут data-theme на <html> (ставится до отрисовки в app/layout.tsx). */
