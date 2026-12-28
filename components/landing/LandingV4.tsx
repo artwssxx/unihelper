@@ -277,7 +277,8 @@ function Hero({ t, reduce }: { t: T; reduce: boolean }) {
   useEffect(() => setWi(0), [t]);
   useEffect(() => {
     if (reduce) return;
-    const id = setInterval(() => setWi((w) => (w + 1) % t.hero.rot.length), 2600);
+    // Пока идёт смена дня и ночи (data-dn), слово не меняем: иначе строки сдвигаются и текст на миг двоится.
+    const id = setInterval(() => { if (!document.documentElement.dataset.dn) setWi((w) => (w + 1) % t.hero.rot.length); }, 2600);
     return () => clearInterval(id);
   }, [reduce, t]);
   // Лис чуть следит за курсором (без перерисовки React — через CSS-переменные).
