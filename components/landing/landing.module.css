@@ -131,19 +131,29 @@
 
 /* path */
 .pathSec { background: var(--surface); border-block: 1px solid var(--surface-border); padding: 100px 0 120px; }
-.pathWrap { position: relative; margin-top: 100px; aspect-ratio: 3 / 2; }
-.pathSvg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ms { position: absolute; width: clamp(180px, 20vw, 250px); display: flex; flex-direction: column; align-items: flex-start; }
-.msAbove { flex-direction: column-reverse; transform: translateY(-100%); }
-.msAbove h4 { margin-top: 0 !important; }
-.msAbove p { margin-bottom: 12px !important; }
-.msRight { align-items: flex-end; text-align: right; transform: translateX(-100%); }
-.msAbove.msRight { transform: translate(-100%, -100%); }
-.skyMini { display: none; }
-.skyNote { margin: 56px auto 0; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.dot { width: 22px; height: 22px; border-radius: 50%; background: var(--surface-solid); border: 5px solid var(--pri); box-shadow: 0 0 0 6px var(--pri-tint); }
-.ms h4 { margin: 12px 0 0; font-size: 20px; font-weight: 800; }
-.ms p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+/* «Твой путь» — карта неба вокруг Лисички: ночное небо в обеих темах (токены --sky-* в globals.css). */
+.sky { position: relative; margin-top: 56px; border-radius: 28px; overflow: hidden; isolation: isolate; color: var(--sky-text); background: radial-gradient(120% 95% at 72% 18%, var(--sky-1), var(--sky-2)); box-shadow: 0 30px 80px -34px rgba(5, 8, 22, 0.65); }
+.skyMap { position: relative; aspect-ratio: 16 / 9; }
+.skySvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.skyGrid path { fill: none; stroke: var(--sky-grid); stroke-width: 1; }
+.skyGrid text { fill: var(--sky-faint); font-size: 13px; font-weight: 600; }
+.skyNeighbor path { fill: none; stroke: var(--sky-neighbor); stroke-width: 1.5; }
+.skyNeighbor text { fill: var(--sky-faint); font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+.skyFigFaint { stroke: var(--sky-fig-faint); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.skyFig { stroke: var(--sky-fig); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.skyStarName { fill: var(--sky-muted); font-size: 15px; font-weight: 600; }
+.skyConst { fill: var(--sky-faint); font-size: 17px; font-weight: 800; letter-spacing: 0.32em; }
+.skyNum { fill: var(--sky-text); font-size: 26px; font-weight: 800; }
+.tw { animation: skyTwinkle 4.6s ease-in-out infinite; }
+@keyframes skyTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .tw { animation: none; } }
+.skyLegend { list-style: none; margin: 0; padding: 6px 28px 30px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; border-top: 1px solid rgba(200, 212, 255, 0.1); padding-top: 24px; }
+.skyLegend li { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; align-items: start; }
+.stepNo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 800; color: var(--sky-text); background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3); }
+.stepGoal { background: var(--acc); border-color: var(--acc); }
+.skyLegend h4 { margin: 2px 0 0; font-size: 16px; font-weight: 800; color: var(--sky-text); }
+.skyLegend p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sky-muted); }
+.skyNote { margin: 22px auto 0; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
 /* bento */
 .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
@@ -213,14 +223,12 @@
   .bento { grid-template-columns: 1fr; }
   .c3, .c2, .c4 { grid-column: auto; }
   .moreGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ms, .msAbove, .msRight { position: static; width: auto !important; margin-top: 24px; flex-direction: column; align-items: flex-start; text-align: left; transform: none; }
-  .msAbove h4 { margin-top: 12px !important; }
-  .msAbove p { margin-bottom: 0 !important; }
-  .ms > div:first-child { transform: none !important; }
-  .pathSvg { display: none; }
-  .pathWrap { aspect-ratio: auto; margin-top: 8px; }
-  .skyMini { display: block; width: 100%; max-width: 520px; height: auto; margin: 8px auto 0; }
-  .skyNote { margin-top: 18px; }
+  /* Телефон: карта неба сверху, шаги — списком под ней на том же ночном фоне. */
+  .sky { margin-top: 32px; border-radius: 22px; }
+  .skyMap { aspect-ratio: 3 / 2; }
+  .skyStarName, .skyGrid text, .skyNeighbor text, .skyConst { display: none; }
+  .skyNum { font-size: 46px; }
+  .skyLegend { grid-template-columns: 1fr; gap: 16px; padding: 18px 20px 22px; }
   .fan { height: auto; display: flex; flex-direction: column; gap: 14px; }
   .sc { position: static; width: auto; transform: none !important; }
   .hideM { display: none !important; }

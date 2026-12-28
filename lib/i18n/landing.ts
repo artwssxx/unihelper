@@ -28,7 +28,7 @@ export interface LandingDict {
   };
   /** hover — подсказка «наведи на карточки»: видна только там, где есть наведение мышью. */
   fit: { eyebrow: string; titlePre: string; titleAccent: string; titlePost: string; text: string; hover: string; cards: [Item, Item, Item] };
-  path: { eyebrow: string; titlePre: string; titleAccent: string; steps: [Item, Item, Item, Item, Item]; sky: string };
+  path: { eyebrow: string; titlePre: string; titleAccent: string; steps: [Item, Item, Item, Item, Item]; sky: string; names: { fox: string; sge: string; cyg: string; albireo: string; stars: [string, string, string, string, string] } };
   features: {
     eyebrow: string; titlePre: string; titleAccent: string; titlePost: string;
     mocks: Item & { light: string; hard: string; lightTag: string; hardTag: string; progress: string; lightNote: string; hardNote: string; cta: string };
@@ -89,7 +89,8 @@ const ru: LandingDict = {
   },
   path: {
     eyebrow: "ТВОЙ ПУТЬ", titlePre: "От 9 класса до письма о ", titleAccent: "зачислении",
-    sky: "5 шагов — 5 звёзд созвездия Лисички (Vulpecula), как на настоящей звёздной карте.",
+    sky: "5 шагов — 5 звёзд созвездия Лисички (Vulpecula). Звёзды, их цвета, Млечный Путь и соседний Лебедь с Альбирео — как на настоящем небе.",
+    names: { fox: "ЛИСИЧКА · VULPECULA", sge: "Стрела", cyg: "Лебедь", albireo: "Альбирео", stars: ["23 Vul", "15 Vul", "13 Vul", "Ансер · α Vul", "1 Vul"] },
     steps: [
       { title: "9 класс · старт", text: "Профиль, сила профиля, первые цели и дорожная карта." },
       { title: "10 класс · тесты", text: "Моки SAT и IELTS, уроки по слабым темам, официальный экзамен." },
@@ -178,7 +179,8 @@ const uz: LandingDict = {
   },
   path: {
     eyebrow: "SENING YO‘LING", titlePre: "9-sinfdan ", titleAccent: "qabul xatigacha",
-    sky: "5 qadam — Tulkicha (Vulpecula) yulduz turkumining 5 ta yulduzi, haqiqiy yulduz xaritasidagidek.",
+    sky: "5 qadam — Tulkicha (Vulpecula) yulduz turkumining 5 ta yulduzi. Yulduzlar, ularning ranglari, Somon yo‘li va Albireo bilan qo‘shni Oqqush — haqiqiy osmondagidek.",
+    names: { fox: "TULKICHA · VULPECULA", sge: "O‘q", cyg: "Oqqush", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
       { title: "9-sinf · start", text: "Profil, profil kuchi, birinchi maqsadlar va yo‘l xaritasi." },
       { title: "10-sinf · testlar", text: "SAT va IELTS sinov testlari, zaif mavzular bo‘yicha darslar, rasmiy imtihon." },
@@ -267,7 +269,8 @@ const en: LandingDict = {
   },
   path: {
     eyebrow: "YOUR PATH", titlePre: "From grade 9 to your ", titleAccent: "offer letter",
-    sky: "5 steps — the 5 stars of Vulpecula, the Little Fox constellation, placed as on a real star chart.",
+    sky: "5 steps — the 5 stars of Vulpecula, the Little Fox. The stars, their colours, the Milky Way and neighbouring Cygnus with Albireo are as in the real sky.",
+    names: { fox: "VULPECULA · LITTLE FOX", sge: "Sagitta", cyg: "Cygnus", albireo: "Albireo", stars: ["23 Vul", "15 Vul", "13 Vul", "Anser · α Vul", "1 Vul"] },
     steps: [
       { title: "Grade 9 · start", text: "Profile, Profile Strength, first goals and a roadmap." },
       { title: "Grade 10 · tests", text: "SAT and IELTS mocks, lessons on weak topics, the official exam." },

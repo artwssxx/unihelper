@@ -10,6 +10,7 @@ import FoxMascot from "@/components/brand/FoxMascot";
 import { LANDING, LANGS, type Lang } from "@/lib/i18n/landing";
 import { setLang, useLang } from "@/lib/i18n/lang";
 import s from "./landing.module.css";
+import { SKY, SKY_COLORS } from "./vulpeculaSky";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 /** Десятичные: в русском и узбекском — запятая («6,5»), в английском — точка. */
@@ -293,6 +294,11 @@ function Fit({ t }: { t: T }) {
   );
 }
 
+/** Номер шага у звезды — с той стороны, где нет линий (сдвиг x, y в координатах карты). */
+const NUM_AT: [number, number][] = [[20, -14], [-20, -14], [20, -14], [-20, -14], [-14, 38]];
+/** Где подпись звезды: слева (-1) или справа (1) — со стороны, куда не уходят линии. */
+const NAME_SIDE = [-1, 1, -1, 1, 1];
+
 function Path({ t, reduce }: { t: T; reduce: boolean }) {
   const road = useRef<SVGPathElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -310,7 +316,6 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
     addEventListener("scroll", draw, { passive: true });
     return () => removeEventListener("scroll", draw);
   }, [reduce]);
-  const d = "M" + SKY.map(([x, y]) => `${x} ${y}`).join(" L");
   return (
     <section id="path" className={s.pathSec}>
       <div className={s.wrap}>
@@ -318,48 +323,20 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
           <div className={s.eyebrow}>{t.path.eyebrow}</div>
           <h2 className={s.h2}>{t.path.titlePre}<span className={s.serif} style={{ color: "var(--pri)" }}>{t.path.titleAccent}</span>.</h2>
         </div>
-        {/* На телефоне — маленькая карта созвездия над списком шагов. */}
-        <svg className={s.skyMini} viewBox={`0 60 ${SKY_W} 640`} aria-hidden="true">
-          {SKY_BG.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * 2.4} style={{ fill: "var(--muted)" }} opacity={0.35} />)}
-          <path d={d} fill="none" style={{ stroke: "var(--pri)" }} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity={0.75} />
-          {SKY.map(([x, y], i) => (
-            <g key={i}>
-              <circle cx={x} cy={y} r={i === 4 ? 26 : 20} style={{ fill: i === 4 ? "var(--acc)" : "var(--pri)" }} />
-              <text x={x} y={y + 11} textAnchor="middle" fontSize="30" fontWeight="800" style={{ fill: "#fff" }}>{i + 1}</text>
-            </g>
-          ))}
-        </svg>
-        <div className={s.pathWrap} ref={wrap}>
-          <svg className={s.pathSvg} viewBox={`0 0 ${SKY_W} ${SKY_H}`} aria-hidden="true">
-            <defs>
-              <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" style={{ stopColor: "var(--pri)" }} />
-                <stop offset=".6" style={{ stopColor: "var(--pri2)" }} />
-                <stop offset="1" style={{ stopColor: "var(--acc)" }} />
-              </linearGradient>
-            </defs>
-            {SKY_BG.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * 1.6} style={{ fill: "var(--muted)" }} opacity={0.45} />)}
-            <path d={d} fill="none" style={{ stroke: "var(--pri-tint)" }} strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-            <path ref={road} d={d} fill="none" stroke="url(#rg)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {t.path.steps.map((st, i) => {
-            const [x, y] = SKY[i];
-            const above = SKY_ABOVE[i], right = i === 4;
-            return (
-              <div
-                key={st.title}
-                className={cx(s.ms, above && s.msAbove, right && s.msRight)}
-                style={{ left: `calc(${(x / SKY_W) * 100}% ${right ? "+" : "-"} 11px)`, top: `calc(${(y / SKY_H) * 100}% ${above ? "+" : "-"} 11px)` }}
-              >
-                <div
-                  className={s.dot}
-                  style={i === 4 ? { width: 30, height: 30, background: "var(--acc)", borderColor: "var(--acc)", boxShadow: "0 0 0 6px var(--acc-tint)", transform: "translate(4px, -4px)" } : i >= 2 ? { borderColor: "var(--pri2)" } : undefined}
-                />
-                <h4>{st.title}</h4>
-                <p>{st.text}</p>
-              </div>
-            );
-          })}
+        {/* Как на звёздной карте: у звёзд — номера и имена, шаги — легендой под картой (слева направо, как звёзды). */}
+        <div className={s.sky} ref={wrap}>
+          <div className={s.skyMap}><SkyMap t={t} road={road} /></div>
+          <ol className={s.skyLegend}>
+            {t.path.steps.map((st, i) => (
+              <li key={st.title}>
+                <span className={cx(s.stepNo, i === 4 && s.stepGoal)}>{i + 1}</span>
+                <div>
+                  <h4>{st.title}</h4>
+                  <p>{st.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
         <p className={s.skyNote}>{t.path.sky}</p>
       </div>
@@ -367,15 +344,57 @@ function Path({ t, reduce }: { t: T; reduce: boolean }) {
   );
 }
 
-// Путь — созвездие Лисички (Vulpecula) в классическом рисунке из 5 звёзд, по-настоящему: координаты Hipparcos
-// (d3-celestial, constellations.lines.json), проекция с равным масштабом, север вверху, восток слева — как на звёздной карте.
-// Шаги 1–5: 23 Vul (HIP 99874) → 15 Vul (98543) → 13 Vul (97886) → α Vul «Анзер» (95771) → 1 Vul (94703).
-// Фон — настоящие соседние звёзды до 6-й величины (среди них Альбирео из Лебедя), радиус — по яркости.
-const SKY_W = 1200, SKY_H = 800;
-const SKY: [number, number][] = [[80, 150], [331, 155], [462, 433], [886, 388], [1100, 636]];
-/** Подпись над звездой (у 15 Vul и Анзера), иначе под ней — чтобы текст не пересекал линии. */
-const SKY_ABOVE = [false, true, false, true, false];
-const SKY_BG: [number, number, number][] = [[1116, 648, 0.9], [1074, 512, 0.9], [986, 267, 1.0], [965, 13, 1.2], [929, 734, 0.9], [924, 750, 0.9], [882, 380, 0.9], [852, 139, 2.9], [851, 139, 1.1], [841, 241, 0.9], [781, 25, 0.9], [629, 305, 0.9], [559, 334, 0.9], [503, 544, 1.3], [487, 364, 0.9], [444, 414, 0.9], [364, 507, 0.9], [320, 378, 0.9], [315, 368, 1.0], [262, 742, 1.1], [232, 468, 1.1], [169, 219, 0.9], [148, 226, 0.9], [144, 251, 0.9], [106, 83, 1.0], [89, 318, 1.4], [85, 476, 1.0], [63, 388, 0.9]];
+/**
+ * Настоящее небо вокруг Лисички (components/landing/vulpeculaSky.ts, данные d3-celestial): Млечный Путь, сетка координат,
+ * соседние Стрела и Лебедь, звёзды до 7,8 величины в своих цветах (по B−V), часть мерцает; рисунок Лисички — 5 шагов пути.
+ */
+function SkyMap({ t, road }: { t: T; road: React.RefObject<SVGPathElement | null> }) {
+  const d = "M" + SKY.main.map(([x, y]) => `${x} ${y}`).join(" L");
+  const n = t.path.names;
+  return (
+    <svg className={s.skySvg} viewBox={`0 0 ${SKY.W} ${SKY.H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="skyGlow">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="0.25" stopColor="#cfdcff" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#cfdcff" stopOpacity="0" />
+        </radialGradient>
+        <filter id="skyMw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22" /></filter>
+      </defs>
+      <g filter="url(#skyMw)" fill="#b9c8ff">
+        {SKY.milky.map((p, i) => (p ? <path key={i} d={p} opacity={0.06 + i * 0.035} /> : null))}
+      </g>
+      <g className={s.skyGrid}>
+        {SKY.grid.map(([, , p], i) => <path key={i} d={p} />)}
+        {SKY.grid.map(([k, label, , lx, ly], i) =>
+          k === "ra" && ly < SKY.H - 100 ? null : (
+            <text key={`l${i}`} x={lx} y={Math.min(ly, 722)} textAnchor={k === "dec" ? "end" : "start"}>{label}</text>
+          ),
+        )}
+      </g>
+      <g className={s.skyNeighbor}>
+        {[...SKY.neighbors.Sge, ...SKY.neighbors.Cyg].map((p, i) => <path key={i} d={p} />)}
+        <text x={470} y={784}>{n.sge}</text>
+        <text x={700} y={104} textAnchor="end">{n.cyg}</text>
+      </g>
+      {SKY.bg.map(([x, y, r, c], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={SKY_COLORS[c]} className={r > 1.6 && i % 3 === 0 ? s.tw : undefined} style={r > 1.6 && i % 3 === 0 ? { animationDelay: `${(i * 0.37) % 5}s` } : undefined} />
+      ))}
+      <text className={s.skyStarName} x={SKY.albireo[0] + 14} y={SKY.albireo[1] + 5}>{n.albireo}</text>
+      <path d={d} fill="none" className={s.skyFigFaint} />
+      <path ref={road} d={d} fill="none" className={s.skyFig} />
+      {SKY.main.map(([x, y, r, c], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r={r * 11} fill="url(#skyGlow)" className={s.tw} style={{ animationDelay: `${i * 0.9}s` }} />
+          <circle cx={x} cy={y} r={r * 2.3} fill={SKY_COLORS[c]} />
+          <text className={s.skyStarName} x={x + NAME_SIDE[i] * 16} y={y + 5} textAnchor={NAME_SIDE[i] < 0 ? "end" : "start"}>{n.stars[i]}</text>
+          <text className={s.skyNum} x={x + NUM_AT[i][0]} y={y + NUM_AT[i][1]} textAnchor={NUM_AT[i][0] < 0 ? "end" : "start"}>{i + 1}</text>
+        </g>
+      ))}
+      <text className={s.skyConst} x={36} y={688}>{n.fox}</text>
+    </svg>
+  );
+}
 
 const QR_CELLS = Array.from({ length: 49 }, (_, i) => {
   const r = Math.floor(i / 7), c = i % 7;

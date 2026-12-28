@@ -319,6 +319,19 @@ html[data-lang]:not([data-tr]) body {
   .coin-pop { animation: none; }
 }
 
+/* ── Ночное небо (лендинг, «Твой путь» — карта Лисички): одинаково в обеих темах ── */
+:root {
+  --sky-1: #17214d;
+  --sky-2: #050814;
+  --sky-text: #f4f6ff;
+  --sky-muted: rgba(226, 232, 255, 0.74);
+  --sky-faint: rgba(200, 212, 255, 0.42);
+  --sky-grid: rgba(150, 170, 255, 0.13);
+  --sky-neighbor: rgba(170, 190, 255, 0.24);
+  --sky-fig: rgba(222, 232, 255, 0.92);
+  --sky-fig-faint: rgba(200, 214, 255, 0.2);
+}
+
 /* ── Логотип UniHelper: лис в шапочке, профиль (components/brand/LogoMark.tsx, цвета исходного логотипа) ── */
 :root {
   --lg-fox: #ff7b1a;
