@@ -1,19 +1,14 @@
 "use client";
 
-/** Переключатель светлой / тёмной темы (хранится в localStorage «uh-theme»). */
+import { switchTheme } from "@/lib/themeSwitch";
+
+/** Переключатель светлой / тёмной темы (хранится в localStorage «uh-theme»); смена — как закат и рассвет (lib/themeSwitch). */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   return (
     <button
       aria-label="Переключить тему"
       title="Переключить тему"
-      onClick={() => {
-        const root = document.documentElement;
-        const t = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = t;
-        try {
-          localStorage.setItem("uh-theme", t);
-        } catch {}
-      }}
+      onClick={() => switchTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")}
       className={`flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface transition hover:-rotate-12 ${className}`}
     >
       <svg className="theme-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
