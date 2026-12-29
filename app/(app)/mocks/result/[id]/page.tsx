@@ -12,7 +12,9 @@ import { lessonsForDomainsIn, useContent } from "@/lib/useContent";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { SECTION_TITLE, fmtTime, loadResult, type StoredResult, type WritingResult } from "@/lib/mocks/client";
 import { isPartial, scopeLabel } from "@/lib/mocks/scope";
+import { PERCENTILE_NOTE, PERCENTILE_SOURCE, satScoreContext } from "@/lib/mocks/satContext";
 import type { MockResult, ReviewItem } from "@/lib/mocks/types";
+import { writingBand, writingChecks } from "@/lib/writingRules";
 
 const L = "ABCDEFGH";
 const BACK = { href: "/mocks", label: "Моки" };
@@ -93,6 +95,10 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
         {prev && <p className="mt-4 border-t border-navy-line pt-3 text-sm font-semibold text-navy-text">{prev}</p>}
       </ScoreHero>
 
+      {res.exam === "sat" && !partial && res.scoreLow != null && res.scoreHigh != null && (res.section === "math" || res.section === "rw") && (
+        <SatContextCard low={res.scoreLow} high={res.scoreHigh} section={res.section} />
+      )}
+
       <section className="grid gap-5 lg:grid-cols-2">
         <div className="card">
           <h2 className="m-0 text-xl font-extrabold">Точность по темам</h2>
@@ -131,6 +137,31 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
 
       <Review items={res.review} />
     </div>
+  );
+}
+
+/** Контекст примерного балла SAT: процентиль по официальной таблице College Board и порог готовности (lib/mocks/satContext). */
+function SatContextCard({ low, high, section }: { low: number; high: number; section: "math" | "rw" }) {
+  const c = satScoreContext(low, high, section);
+  const b = c.benchmark;
+  const tone = b.status === "above" ? "bg-green-soft text-green" : b.status === "below" ? "bg-orange-soft text-orange-ink-2" : "bg-primary-soft text-primary-ink";
+  return (
+    <section className="card grid gap-6 md:grid-cols-2">
+      <div>
+        <h2 className="lbl m-0 uppercase">Процентиль</h2>
+        <p className="mt-1 text-3xl font-extrabold">{c.label}</p>
+        <p className="mt-1 text-sm font-semibold text-muted">{PERCENTILE_NOTE}</p>
+        <p className="mt-3 text-sm leading-relaxed text-body">{c.detail}</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">{`${PERCENTILE_SOURCE}: ${c.table}.`}</p>
+      </div>
+      <div>
+        <h2 className="lbl m-0 uppercase">Порог готовности College Board</h2>
+        <p className="mt-1 text-3xl font-extrabold">{b.benchmark}</p>
+        <span className={`pill mt-2 ${tone}`}>{b.status === "above" ? "выше порога" : b.status === "below" ? "ниже порога" : "около порога"}</span>
+        <p className="mt-3 text-sm leading-relaxed text-body">{b.text}</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted">College and Career Readiness: 480 по Reading and Writing, 530 по Math.</p>
+      </div>
+    </section>
   );
 }
 
@@ -205,9 +236,10 @@ function Review({ items }: { items: ReviewItem[] }) {
                 )}
                 {!it.choices && (
                   <p>
-                    Твой ответ: <b className={it.correct ? "text-green" : "text-red"}>{it.given || "—"}</b> · Правильный: <b className="text-green">{it.answer}</b>
+                    Твой ответ: <b className={it.correct ? "text-green" : "text-red"} translate="no">{it.given || "—"}</b> · Правильный: <b className="text-green">{it.answer}</b>
                   </p>
                 )}
+                {it.note && <p className="rounded-xl bg-orange-soft px-4 py-3 font-semibold text-orange-ink-2">{it.note}</p>}
                 <p className="rounded-xl bg-primary-soft px-4 py-3 text-primary-ink">{it.explanation}</p>
                 {it.strategy && (
                   <p className="rounded-xl border border-line px-4 py-3 text-body">
@@ -226,9 +258,8 @@ function Review({ items }: { items: ReviewItem[] }) {
 function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "hard" }) {
   const tasks = (["task1", "task2"] as const).filter((k) => r[k]);
   const range = (t: { overallLow: number; overallHigh: number }) => (t.overallLow === t.overallHigh ? fmtNum(t.overallLow) : `${fmtNum(t.overallLow)}–${fmtNum(t.overallHigh)}`);
-  // Итог двух заданий — как в истории попыток: среднее середин диапазонов, с шагом 0,5.
-  const mids = tasks.map((k) => (r[k]!.overallLow + r[k]!.overallHigh) / 2);
-  const both = tasks.length === 2 ? Math.round((mids.reduce((a, b) => a + b, 0) / mids.length) * 2) / 2 : null;
+  // Итог двух заданий — как в истории попыток: Task 2 весит вдвое больше Task 1 (ielts-writing-task2-weight), шаг 0,5.
+  const both = tasks.length === 2 ? writingBand([r.task1, r.task2]) : null;
   return (
     <div className="space-y-6">
       <PageHeader
@@ -251,7 +282,7 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
         <ScoreHero
           label={both != null ? "Примерный band за два задания" : "Примерный band задания"}
           value={both != null ? `≈ ${fmtNum(both)}` : `≈ ${range(r[tasks[0]]!)}`}
-          note="Примерная оценка, не официальный балл."
+          note={both != null ? "Примерная оценка, не официальный балл. Task 2 весит вдвое больше Task 1 — как на экзамене." : "Примерная оценка, не официальный балл."}
           tiles={[
             ...tasks.map((k) => ({ label: k === "task1" ? "Task 1" : "Task 2", value: range(r[k]!) })),
             { label: "Режим", value: mode === "hard" ? "хард" : "лёгкий" },
@@ -260,6 +291,8 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
       )}
       {(["task1", "task2"] as const).map((k) => {
         const ev = r[k];
+        const text = r.texts?.[k] ?? "";
+        const checks = writingChecks(k === "task1" ? 1 : 2, text, r.minWords[k], r.prompts?.[k] ?? "");
         return (
           <section key={k} className="card space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -271,6 +304,14 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
                 </span>
               </div>
             </div>
+            {ev?.rules?.length ? (
+              <div className="rounded-2xl bg-orange-soft px-4 py-3 text-sm text-orange-ink-2">
+                <p className="m-0 font-extrabold">Официальные правила IELTS, которые учёл код</p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-5 font-semibold">
+                  {ev.rules.map((x, i) => <li key={i}>{x}</li>)}
+                </ul>
+              </div>
+            ) : null}
             {ev ? (
               <>
                 <div className="grid gap-3 md:grid-cols-2">
@@ -290,6 +331,25 @@ function WritingResultView({ r, mode }: { r: WritingResult; mode: "light" | "har
               </>
             ) : (
               <p className="text-sm text-muted">{r.texts?.[k]?.trim() ? "Оценки нет." : "Задание не выполнено."}</p>
+            )}
+            {checks.length > 0 && (
+              <div className="rounded-2xl border border-line p-4">
+                <h3 className="lbl m-0 uppercase">Разбор по правилам</h3>
+                <p className="mt-1 text-xs text-muted">Проверка формы текста кодом — не оценка band.</p>
+                <ul className="mt-3 space-y-2.5">
+                  {checks.map((c) => (
+                    <li key={c.key} className="flex gap-2.5 text-sm">
+                      <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full ${c.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>
+                        {c.ok ? <I.Check size={12} /> : <I.Warn size={12} color="currentColor" />}
+                      </span>
+                      <span className="min-w-0">
+                        <b className="block">{c.title}</b>
+                        <span className="text-body" translate={c.key === "linkers" && c.ok ? "no" : undefined}>{c.detail}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             {r.texts?.[k] && (
               <details className="group rounded-xl bg-line-3 p-4 text-sm">

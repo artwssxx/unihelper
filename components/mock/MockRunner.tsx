@@ -19,6 +19,7 @@ import ReviewScreen from "./ReviewScreen";
 import SatView from "./SatView";
 import WritingView from "./WritingView";
 import { crossedAlert, moduleStats, wordCount, writingShortfall } from "@/lib/mocks/runnerUi";
+import { writingHistoryFields } from "@/lib/writingRules";
 import { apiFetch } from "@/lib/auth";
 import { CoinUnlockButton } from "@/components/ProLock";
 import { BackLink } from "@/components/ui/PageHeader";
@@ -216,14 +217,13 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error === "interrupted" ? "Попытка уже прервана." : "Не удалось отправить работу.");
-        const wr: WritingResult = { ...json, texts: cur.essays };
+        const w = cur.att.writing;
+        const wr: WritingResult = { ...json, texts: cur.essays, ...(w ? { prompts: { task1: w.task1.prompt, task2: w.task2.prompt } } : {}) };
         saveResult(cur.att.attemptId, { kind: "writing", result: wr, finishedAt: new Date().toISOString(), mode: cur.mode });
-        const bands = [wr.task1, wr.task2].filter(Boolean).map((t) => (t!.overallLow + t!.overallHigh) / 2);
         pushHistory({
           attemptId: cur.att.attemptId, exam: "ielts", section: "writing", mode: cur.mode, status: "completed", finishedAt: new Date().toISOString(),
-          // Одно задание — не полный Writing: band в историю не пишем.
-          band: bands.length && !isPartial(cur.scope) ? Math.round((bands.reduce((s, b) => s + b, 0) / bands.length) * 2) / 2 : undefined,
-          ...(isPartial(cur.scope) ? { part: scopeLabel(cur.scope), level: bands.length ? Math.round(bands[0] * 2) / 2 : undefined } : {}),
+          // Полный Writing — band (Task 2 весит вдвое больше), одно задание — часть и уровень (как в приложении).
+          ...writingHistoryFields([wr.task1, wr.task2], isPartial(cur.scope) ? scopeLabel(cur.scope) : null),
         }, cur.att.taskIds ?? []);
         return done(cur.att.attemptId);
       }

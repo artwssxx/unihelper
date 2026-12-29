@@ -21,7 +21,7 @@ import { loadResult, pendingItems } from "~/features/mocks/api";
 import { SECTION_TITLE, fmtTime, historyOf, isPartial, runParams, scopeLabel, scoreText, shortDate } from "~/features/mocks/catalog";
 import { Glyph } from "~/features/mocks/glyphs";
 import { nav } from "~/features/mocks/nav";
-import { Burst, DomainBars, Gauge, ReviewList, Tips, Tiles, useCountUp } from "~/features/mocks/result";
+import { Burst, DomainBars, Gauge, ReviewList, SatContextCard, Tips, Tiles, useCountUp } from "~/features/mocks/result";
 import { RoundButton, goBack } from "~/features/mocks/ui";
 import type { MockHistoryItem, MockResult, StoredResult } from "~/features/mocks/types";
 
@@ -122,6 +122,12 @@ function Full({ r, fresh, history }: { r: StoredResult; fresh: boolean; history:
             ? "Хард-режим: балл добавлен в силу профиля с пометкой «по моку». Для требований вузов он не используется."
             : "Лёгкий режим: балл тренировочный и в силу профиля не идёт."}
       </Txt>
+
+      {res.exam === "sat" && !partial && res.scoreLow != null && res.scoreHigh != null && (res.section === "math" || res.section === "rw") ? (
+        <Animated.View entering={FadeInDown.delay(120).duration(500)}>
+          <SatContextCard low={res.scoreLow} high={res.scoreHigh} section={res.section} />
+        </Animated.View>
+      ) : null}
 
       {fresh ? <CoinsCard finishedAt={r.finishedAt} /> : null}
 

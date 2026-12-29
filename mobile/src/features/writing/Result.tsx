@@ -78,11 +78,11 @@ export function WritingResultView({ s, fresh, busy, onRecheck }: { s: StoredWrit
   );
 }
 
-/** Главный балл: два задания — итог (среднее середин диапазонов), одно — диапазон задания. */
+/** Главный балл: два задания — итог (Task 2 весит вдвое больше Task 1), одно — диапазон задания. */
 function BandHero({ s, keys }: { s: StoredWriting; keys: TaskKey[] }) {
   const r = s.result;
   const evals = keys.map((k) => r[k]).filter((e): e is TaskEval => Boolean(e));
-  const both = keys.length === 2 && evals.length === 2 ? writingBand(evals) : null;
+  const both = keys.length === 2 && evals.length === 2 ? writingBand([r.task1, r.task2]) : null;
   const low = both ?? evals[0].overallLow;
   const high = both ?? evals[0].overallHigh;
   const lowN = useCountUp(low, { step: 0.5 });
@@ -100,7 +100,9 @@ function BandHero({ s, keys }: { s: StoredWriting; keys: TaskKey[] }) {
         </Animated.View>
       </Gauge>
       <Tiles items={[...keys.map((k) => ({ label: TASK_NAME[k], value: r[k] ? range(r[k]!) : "—" })), { label: "Режим", value: "лёгкий" }]} />
-      <Txt v="tiny" style={{ color: "rgba(255,255,255,0.55)", textAlign: "center" }}>Оценка ИИ по 4 официальным критериям. Не официальный балл.</Txt>
+      <Txt v="tiny" style={{ color: "rgba(255,255,255,0.55)", textAlign: "center" }}>
+        {both != null ? "Оценка по 4 официальным критериям, Task 2 весит вдвое больше Task 1. Не официальный балл." : "Оценка по 4 официальным критериям. Не официальный балл."}
+      </Txt>
     </View>
   );
 }
@@ -139,7 +141,7 @@ function TaskCard({ s, k }: { s: StoredWriting; k: TaskKey }) {
   const text = s.texts[k] ?? "";
   const n = s.result.counts[k] ?? 0;
   const min = s.result.minWords[k] ?? (k === "task1" ? 150 : 250);
-  const checks = writingChecks(k === "task1" ? 1 : 2, text, min);
+  const checks = writingChecks(k === "task1" ? 1 : 2, text, min, s.tasks[k]?.prompt ?? "");
   return (
     <Card style={{ gap: 14 }}>
       <View style={styles.taskHead}>
@@ -151,6 +153,17 @@ function TaskCard({ s, k }: { s: StoredWriting; k: TaskKey }) {
         <Txt color="muted">Задание не выполнено.</Txt>
       ) : ev ? (
         <>
+          {ev.rules?.length ? (
+            <View style={[styles.rulesBox, { backgroundColor: t.warnBg }]}>
+              <Txt v="small" style={{ color: t.ink, fontFamily: FONT.bold }}>Официальные правила IELTS, которые учёл код</Txt>
+              {ev.rules.map((x, i) => (
+                <View key={i} style={styles.check}>
+                  <Glyph name="flag" size={14} color={t.warn} />
+                  <Txt v="small" style={{ flex: 1, color: t.ink }}>{x}</Txt>
+                </View>
+              ))}
+            </View>
+          ) : null}
           {ev.criteria.map((c, i) => <Criterion key={c.name} name={c.name} band={c.band} comment={c.comment} quotes={c.quotes} delay={200 + i * 120} />)}
           {ev.tips.length ? (
             <View style={{ gap: 8 }}>
@@ -269,6 +282,7 @@ const styles = StyleSheet.create({
   tip: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   tipNum: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", marginTop: 1 },
   rules: { borderRadius: 18, padding: 14, gap: 12 },
+  rulesBox: { borderRadius: 16, padding: 12, gap: 8 },
   check: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   checkDot: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", marginTop: 1 },
   fold: { borderRadius: 16, paddingHorizontal: 14, paddingVertical: 4 },

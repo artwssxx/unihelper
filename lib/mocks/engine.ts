@@ -10,6 +10,8 @@ import { buildReadingBank } from "./bank/ieltsReading";
 import type { Difficulty, DomainStat, MockResult, Mode, PublicQuestion, Question, ReviewItem, Section } from "./types";
 import { isPartial, partLevel, type MockScope } from "./scope";
 import { strategyFor } from "./hints";
+import { checkText, textNote, withAnswerRules } from "./ieltsAnswer";
+import { DOMAIN_SHARE, domainTargets, orderModule, planCells, type SatSection } from "./blueprint";
 
 // Чистая логика моков: подбор вопросов, проверка, подсчёт. Без сети и хранилища — покрыта тестами.
 
@@ -17,7 +19,8 @@ let BANK: Map<string, Question> | null = null;
 export function bank(): Map<string, Question> {
   if (!BANK) {
     BANK = new Map();
-    for (const q of [...buildMathBank(), ...buildRwBank(), ...buildReadingBank()]) BANK.set(q.id, q);
+    // IELTS: правила ответа (лимит слов) — из инструкции группы на все вопросы блока.
+    for (const q of [...buildMathBank(), ...buildRwBank(), ...withAnswerRules(buildReadingBank())]) BANK.set(q.id, q);
   }
   return BANK;
 }
@@ -70,7 +73,8 @@ export function getQuestion(id: string): Question | undefined {
 /** Вопросы из пула тестов в базе (IELTS Reading от ИИ): сервер подгружает их перед проверкой. */
 export function registerQuestions(qs: Question[]) {
   if (GEN.size > 20_000) GEN.clear();
-  for (const q of qs) GEN.set(q.id, q);
+  // Тест пула приходит целиком и по порядку: лимит слов из инструкции группы переносим на весь блок.
+  for (const q of withAnswerRules(qs)) GEN.set(q.id, q);
 }
 
 const PROCEDURAL = /^(rwp-|rdp-)/;
@@ -133,14 +137,15 @@ function diversify(qs: Question[]): Question[] {
 }
 
 /**
- * Подбор вопросов модуля по долям сложности. Сначала — ещё не виденные учеником,
- * при нехватке нужной сложности добираем ближайшей.
+ * Подбор вопросов модуля. Число вопросов каждой сложности — по долям адаптивной ветки (mix). С section — ещё и по
+ * официальным долям доменов (lib/mocks/blueprint: план «домен × сложность»), насколько хватает банка и генераторов,
+ * и в порядке Bluebook. Сначала — ещё не виденные учеником, потом виденные, повтор шаблона — в последнюю очередь.
  */
 export function pickQuestions(
   pool: Question[],
   count: number,
   mix: Record<string, number>,
-  opts: { exclude?: Set<string>; seen?: Set<string>; rand: Rand },
+  opts: { exclude?: Set<string>; seen?: Set<string>; rand: Rand; section?: SatSection },
 ): string[] {
   const exclude = opts.exclude ?? new Set();
   const seen = opts.seen ?? new Set();
@@ -148,20 +153,20 @@ export function pickQuestions(
   // Процедурные вопросы (новый текст на каждый сид) по базе не «стареют» — только по точному ID.
   const isSeen = (q: Question) => seen.has(q.id) || (!PROCEDURAL.test(q.id) && seen.has(baseOf(q.id)));
   const avail = pool.filter((q) => !exclude.has(q.id) && !exclude.has(baseOf(q.id)));
-  const byDiff = (d: number) =>
-    [...diversify(shuffle(avail.filter((q) => q.difficulty === d && !isSeen(q)), opts.rand)),
-     ...diversify(shuffle(avail.filter((q) => q.difficulty === d && isSeen(q)), opts.rand))];
+  const ordered = (list: Question[]) =>
+    [...diversify(shuffle(list.filter((q) => !isSeen(q)), opts.rand)), ...diversify(shuffle(list.filter((q) => isSeen(q)), opts.rand))];
+  const byDiff = (d: number) => ordered(avail.filter((q) => q.difficulty === d));
   const chosen: Question[] = [];
   const families = new Set<string>();
   // Сначала по одному варианту каждого шаблона; повтор шаблона (с другими числами) — только при нехватке.
   const skillCount = (q: Question) => chosen.filter((c) => c.skill === q.skill).length;
-  const takeFrom = (list: Question[], n: number, allowRepeat: boolean) => {
+  const takeFrom = (list: Question[], n: number, allowRepeat: boolean, skillCap = Infinity) => {
     let took = 0;
     // Повторяя шаблон, берём сначала навыки, которых в модуле меньше всего.
     const ordered = allowRepeat ? [...list].sort((a, b) => skillCount(a) - skillCount(b)) : list;
     for (const q of ordered) {
       if (took >= n) break;
-      if (chosen.includes(q) || (!allowRepeat && families.has(baseOf(q.id)))) continue;
+      if (chosen.includes(q) || (!allowRepeat && families.has(baseOf(q.id))) || skillCount(q) >= skillCap) continue;
       chosen.push(q);
       families.add(baseOf(q.id));
       took++;
@@ -175,9 +180,35 @@ export function pickQuestions(
     if (diff === 0) break;
     if ((mix[String(t.d)] ?? 0) > 0) { t.n += Math.sign(diff); diff -= Math.sign(diff); }
   }
-  for (const t of targets) {
-    const got = takeFrom(byDiff(t.d), t.n, false);
-    if (got < t.n) takeFrom(byDiff(t.d), t.n - got, true);
+  if (opts.section) {
+    // План «домен × сложность»: сложность — точно (адаптивность), доли доменов — насколько позволяет банк.
+    const cell = (D: string, d: Difficulty) => avail.filter((q) => q.domain === D && q.difficulty === d);
+    const plan = planCells(
+      { 1: targets[0].n, 2: targets[1].n, 3: targets[2].n },
+      domainTargets(count, DOMAIN_SHARE[opts.section], avail.map((q) => q.domain)),
+      (D, d) => {
+        const qs = cell(D, d);
+        const fresh = new Set(qs.filter((q) => !isSeen(q)).map((q) => baseOf(q.id)));
+        const old = new Set(qs.filter((q) => isSeen(q)).map((q) => baseOf(q.id)).filter((b) => !fresh.has(b)));
+        return { fresh: fresh.size, seen: old.size, repeat: qs.length - fresh.size - old.size };
+      },
+    );
+    // Трудные клетки — первыми: их меньше всего. Не больше 3 вопросов одного навыка, пока есть из чего выбрать.
+    for (const d of [3, 2, 1] as Difficulty[]) {
+      for (const D of Object.keys(plan)) {
+        const n = plan[D][d];
+        if (!n) continue;
+        const list = ordered(cell(D, d));
+        let got = takeFrom(list, n, false, 3);
+        if (got < n) got += takeFrom(list, n - got, true, 3);
+        if (got < n) takeFrom(list, n - got, true);
+      }
+    }
+  } else {
+    for (const t of targets) {
+      const got = takeFrom(byDiff(t.d), t.n, false);
+      if (got < t.n) takeFrom(byDiff(t.d), t.n - got, true);
+    }
   }
   if (chosen.length < count) {
     // нехватка: ближайшая по весу сложность
@@ -185,24 +216,31 @@ export function pickQuestions(
     for (const d of weighted) takeFrom(byDiff(d), count - chosen.length, false);
     for (const d of weighted) takeFrom(byDiff(d), count - chosen.length, true);
   }
-  // в модуле вопросы идут от простых к сложным, как на digital SAT
-  return chosen.slice(0, count).sort((a, b) => a.difficulty - b.difficulty).map((q) => q.id);
+  // Порядок как в Bluebook: Math — от лёгкого к трудному, RW — блоками доменов (lib/mocks/blueprint).
+  return orderModule(chosen.slice(0, count), opts.section).map((q) => q.id);
 }
 
 export function buildSatModule1(section: "math" | "rw", seen: Set<string>, rand: Rand): string[] {
-  return pickQuestions(satPool(section, rand), satSpec(section).questionsPerModule, cfg.sat.module1Mix, { seen, rand });
+  return pickQuestions(satPool(section, rand), satSpec(section).questionsPerModule, cfg.sat.module1Mix, { seen, rand, section });
 }
 
-/** Модуль 2: вопросы модуля 1 исключены, их шаблоны — в конце очереди (как виденные). */
+/** Один и тот же вопрос с перемешанными вариантами — тот же вопрос: шаблоны Math и процедурные тексты RW — новые. */
+const sameContent = (id: string) => !/^(m-|rwp-|rdp-)/.test(id);
+
+/**
+ * Модуль 2: вопросы модуля 1 исключены (вопросы банка и генераторов предложений — вместе с перестановками вариантов),
+ * их шаблоны — в конце очереди (как виденные).
+ */
 export function buildSatModule2(section: "math" | "rw", path: "easy" | "hard", exclude: Set<string>, seen: Set<string>, rand: Rand): string[] {
   const avoid = new Set([...seen, ...[...exclude].map(baseOf)]);
-  return pickQuestions(satPool(section, rand), satSpec(section).questionsPerModule, cfg.sat.module2Mix[path], { exclude, seen: avoid, rand });
+  const out = new Set([...exclude, ...[...exclude].filter(sameContent).map(baseOf)]);
+  return pickQuestions(satPool(section, rand), satSpec(section).questionsPerModule, cfg.sat.module2Mix[path], { exclude: out, seen: avoid, rand, section });
 }
 
 /** Практика по одной теме SAT: вопросы одного домена, простые → сложные. */
 export function buildSatTopic(section: "math" | "rw", domain: string, count: number, seen: Set<string>, rand: Rand): string[] {
   const pool = satPool(section, rand).filter((q) => q.domain === domain);
-  return pickQuestions(pool, count, { "1": 0.3, "2": 0.4, "3": 0.3 }, { seen, rand });
+  return pickQuestions(pool, count, { "1": 0.3, "2": 0.4, "3": 0.3 }, { seen, rand, section });
 }
 
 /** Часть теста IELTS Reading: вопросы одного пассажа или одного типа и только нужные им тексты. */
@@ -216,8 +254,6 @@ export function readingPart<P extends { id: string }>(qs: Pick<Question, "id" | 
 export function buildReadingTest(rand: Rand = Math.random): string[] {
   return sectionQuestions("reading").map((q) => (permutable(q) ? `${q.id}~${newSeed(rand)}` : q.id));
 }
-
-const norm = (s: string) => s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").replace(/^(the|a|an) /, "");
 
 /** Число из ввода SAT Math: «3/4», «-7/2», «.75», «0,75»; null — не число. */
 export function parseSpr(raw: string): number | null {
@@ -256,8 +292,8 @@ export function isCorrect(q: Question, given: string | null | undefined): boolea
   if (given == null || given === "") return false;
   if (q.answerType === "mcq") return given.trim().toUpperCase() === q.answer;
   if (q.answerType === "spr") return sprCorrect(q.answer, given);
-  const ok = [q.answer, ...(q.accept ?? [])].map(norm);
-  return ok.includes(norm(given));
+  // IELTS: лимит слов, британское/американское написание, один ответ, числа в Short-answer (lib/mocks/ieltsAnswer).
+  return checkText(q, given).ok;
 }
 
 const W = cfg.sat.difficultyWeights as Record<string, number>;
@@ -349,6 +385,7 @@ export function buildResult(args: {
         id, domain: q.domain, skill: q.skill, difficulty: q.difficulty, stem: q.stem, passage: q.passage,
         choices: q.choices, answer: q.answer, given, correct, explanation: q.explanation, timeSec, module: m.module,
         ...(correct ? {} : { strategy: strategyFor(q) ?? undefined }),
+        ...(!correct && q.answerType === "text" && textNote(q, given) ? { note: textNote(q, given)! } : {}),
       });
       const key = args.section === "reading" ? q.skill : q.domain;
       const s = stats.get(key) ?? { domain: key, correct: 0, total: 0 };

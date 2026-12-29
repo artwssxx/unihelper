@@ -107,7 +107,7 @@ const Q: Raw[] = [
     stem: "Many irrigation canals were ______, which allowed water to soak into the sand.", answer: "unlined",
     explanation: "«Many of these canals were unlined»." },
   { id: "r10", passageId: "p1", domain: "Passage 1", skill: "Sentence completion", difficulty: 1, answerType: "text",
-    stem: "In Moynaq, old ______ on dry land have become a symbol of the disaster.", answer: "fishing boats", accept: ["boats", "rusting fishing boats"],
+    stem: "In Moynaq, old ______ on dry land have become a symbol of the disaster.", answer: "fishing boats", accept: ["boats"],
     explanation: "«rusting fishing boats now stand on dry ground»." },
   { id: "r11", passageId: "p1", domain: "Passage 1", skill: "Sentence completion", difficulty: 2, answerType: "text",
     stem: "The dry former seabed is now often known as the ______.", answer: "Aralkum Desert", accept: ["Aralkum"],
