@@ -10,6 +10,7 @@ import { useWinter } from "@/lib/useSeason";
 import { greetingKind } from "@/lib/season";
 import { SOCIAL_LINKS } from "@/lib/site";
 import { DayDecor, HeroDecor } from "./Decor";
+import EventsBlock from "./EventsBlock";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import LogoMark from "@/components/brand/LogoMark";
@@ -122,6 +123,7 @@ export default function LandingV4() {
       <Path t={t} reduce={reduce} />
       <Features t={t} reduce={reduce} />
       <Daily t={t} />
+      <EventsBlock t={t} />
       <Coins t={t} />
       <Pricing t={t} />
       <Faq t={t} />
@@ -235,6 +237,7 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
       {/* Тот же набор, что в шапке остальных публичных страниц (SiteHeader), и «Демо» для инвесторов. */}
       <div className={n.links}>
         <a href="#features">{t.nav.features}</a>
+        <Link href="/events-info">{t.nav.events}</Link>
         <a href="#pricing">{t.nav.pricing}</a>
         <Link href="/courses">{t.nav.courses}</Link>
         <Link href="/blog">{t.nav.blog}</Link>
@@ -262,6 +265,7 @@ function Nav({ t, lang, chooseLang }: { t: T; lang: Lang; chooseLang: (l: Lang) 
           </div>
           <div className={n.sheetLinks}>
             <a href="#features" onClick={close}>{t.nav.features}<I.ChevronRight size={20} /></a>
+            <Link href="/events-info" onClick={close}>{t.nav.events}<I.ChevronRight size={20} /></Link>
             <a href="#pricing" onClick={close}>{t.nav.pricing}<I.ChevronRight size={20} /></a>
             <Link href="/courses" onClick={close}>{t.nav.courses}<I.ChevronRight size={20} /></Link>
             <Link href="/blog" onClick={close}>{t.nav.blog}<I.ChevronRight size={20} /></Link>
@@ -648,7 +652,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
           <span className={n.eyebrow}>{f.eyebrow}</span>
           <h2 className={n.h2}>{f.titlePre}<span className={n.serif}>{f.titleAccent}</span>{f.titlePost}</h2>
         </div>
-        {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету. */}
+        {/* Разделы кабинета гостю закрыты (экран входа), поэтому карточки ведут на анкету; ивенты — на открытую страницу /events-info. */}
         <div ref={swB.ref} className={n.bento}>
           <div className={cx(n.panel, n.w2, n.mock, s.reveal)}>
             <div>
@@ -685,7 +689,7 @@ function Features({ t, reduce }: { t: T; reduce: boolean }) {
             </ul>
           </Link>
 
-          <Link href="/quiz" className={cx(n.panel, s.reveal)}>
+          <Link href="/events-info" className={cx(n.panel, s.reveal)}>
             <h3 className={n.h3}>{f.events.title}</h3>
             <p>{f.events.text}</p>
             <div className={n.ticket}>
@@ -916,6 +920,7 @@ function Footer({ t }: { t: T }) {
           <a href="#features">{t.nav.features}</a>
           <a href="#pricing">{t.nav.pricing}</a>
           <a href="#faq">{t.nav.faq}</a>
+          <Link href="/events-info">{t.nav.events}</Link>
           <Link href="/courses">{t.nav.courses}</Link>
           <Link href="/blog">{t.nav.blog}</Link>
           <Link href="/login" className="guest-only">{t.nav.login}</Link>
@@ -925,7 +930,7 @@ function Footer({ t }: { t: T }) {
           <h4>{t.footer.partners}</h4>
           <Link href="/demo#partners">{t.footer.schools}</Link>
           <Link href="/demo#partners">{t.footer.unis}</Link>
-          <Link href="/demo#partners">{t.footer.organizers}</Link>
+          <Link href="/events-info#organizers">{t.footer.organizers}</Link>
           <Link href="/demo">{t.footer.investors}</Link>
         </div>
         <div>

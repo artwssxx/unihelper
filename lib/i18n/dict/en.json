@@ -8066,5 +8066,7 @@
  "YKI (уровень в отчёте)": "YKI (level in report)",
  "ZIP: битый центральный каталог": "ZIP: corrupt central directory",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: compression method # is not supported (#)",
- "ZIP: нет локального заголовка #": "ZIP: local header # not found"
+ "ZIP: нет локального заголовка #": "ZIP: local header # not found",
+ "Ивенты в UniHelper — олимпиады, хакатоны, MUN и летние школы": "Events on UniHelper — olympiads, hackathons, MUN and summer schools",
+ "Одна анкета для всех ивентов: запись в одно касание, билет с QR, подбор под твои направления и подтверждённое участие в портфолио. Организаторам — публикация через Telegram-бота, заявки, оплата с чеком и отметка по QR.": "One questionnaire for all events: one-tap registration, ticket with QR, matching for your tracks, and verified participation in your portfolio. For organizers — publishing via Telegram bot, applications, payment with receipt and QR check-in."
 }
