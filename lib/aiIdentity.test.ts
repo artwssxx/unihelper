@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IDENTITY_LINE, identityFilter, revealsModel, scrubIdentity, sentences } from "./aiIdentity";
+import { IDENTITY_LINE, fixLanguageSlips, identityFilter, revealsModel, scrubIdentity, sentences } from "./aiIdentity";
 
 describe("revealsModel", () => {
   it.each([
@@ -72,5 +72,21 @@ describe("sentences", () => {
   it("склеивается обратно без потерь", () => {
     const t = "**IELTS 6.5** — ок. Вопрос?\n\n- пункт 1\n- 2.5 балла!  Конец";
     expect(sentences(t).join("")).toBe(t);
+  });
+});
+
+describe("fixLanguageSlips", () => {
+  it("язык обучения через народ → прилагательное", () => {
+    expect(fixLanguageSlips("обучение в Studienkolleg идет на немцах, даже если")).toBe("обучение в Studienkolleg идет на немецком, даже если");
+    expect(fixLanguageSlips("На корейцах учатся первый год.")).toBe("На корейском учатся первый год.");
+    expect(fixLanguageSlips("программы на англичанах и на французах")).toBe("программы на английском и на французском");
+  });
+  it("другие слова не трогает", () => {
+    expect(fixLanguageSlips("на немецком языке; немцах нет")).toBe("на немецком языке; немцах нет");
+    expect(fixLanguageSlips("на немцахх")).toBe("на немцахх");
+  });
+  it("в потоке тоже чинится", () => {
+    const f = identityFilter("ru");
+    expect(f.feed("Учёба идёт на нем") + f.feed("цах. Нужен B1.") + f.flush()).toBe("Учёба идёт на немецком. Нужен B1.");
   });
 });

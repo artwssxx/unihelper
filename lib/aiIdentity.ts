@@ -102,7 +102,8 @@ export function scrubIdentity(text: string, lang: IdLang = "ru"): string {
 export function identityFilter(lang: IdLang = "ru") {
   let buf = "";
   let said = false;
-  const clean = (t: string) => {
+  const clean = (raw: string) => {
+    const t = lang === "ru" ? fixLanguageSlips(raw) : raw;
     const s = scrubIdentity(t, lang);
     if (s === t) return t;
     // Фразу «Я — Юни…» — не больше одного раза за ответ.
@@ -130,4 +131,19 @@ export function identityFilter(lang: IdLang = "ru") {
       return rest ? clean(rest) : "";
     },
   };
+}
+
+// Частая ошибка бесплатных моделей в русском: язык обучения назван через народ — «учёба на немцах»
+// вместо «на немецком». В нашей теме такая фраза почти всегда значит язык, поэтому чиним по словарю.
+const LANG_BY_PEOPLE: [string, string][] = [
+  ["немцах", "немецком"], ["англичанах", "английском"], ["французах", "французском"], ["итальянцах", "итальянском"],
+  ["испанцах", "испанском"], ["корейцах", "корейском"], ["японцах", "японском"], ["китайцах", "китайском"],
+  ["турках", "турецком"], ["венграх", "венгерском"], ["чехах", "чешском"], ["поляках", "польском"],
+  ["финнах", "финском"], ["шведах", "шведском"], ["голландцах", "нидерландском"], ["казахах", "казахском"],
+];
+const SLIP = new RegExp(`(^|[^\\p{L}])([Нн]а) (${LANG_BY_PEOPLE.map(([a]) => a).join("|")})(?![\\p{L}])`, "gu");
+
+/** «на немцах» → «на немецком» (и другие языки обучения). Остальной текст не трогаем. */
+export function fixLanguageSlips(text: string): string {
+  return text.replace(SLIP, (_m, pre: string, na: string, people: string) => `${pre}${na} ${LANG_BY_PEOPLE.find(([a]) => a === people)![1]}`);
 }
