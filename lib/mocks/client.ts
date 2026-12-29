@@ -68,16 +68,22 @@ export type StoredResult =
 export interface WritingCriterion { name: string; band: number; quotes: string[]; comment: string }
 export interface WritingResult {
   attemptId: string;
+  /** Свои слова — без фрагментов, переписанных из задания (они не засчитываются). */
   counts: { task1: number; task2: number };
+  /** Сколько слов переписано из задания (старые результаты — без поля). */
+  copied?: { task1: number; task2: number };
   minWords: { task1: number; task2: number };
   ai: boolean;
   /** Оценка ИИ закрыта тарифом (Free без попытки за UniCoins): показать «в Pro», а не «недоступна». */
   pro?: boolean;
   limit?: boolean;
   error?: string;
-  task1?: { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[] } | null;
-  task2?: { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[] } | null;
+  /** rules — официальные правила IELTS, которые применил код (потолки и пометки), lib/writingRules. */
+  task1?: { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[]; rules?: string[] } | null;
+  task2?: { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[]; rules?: string[] } | null;
   texts?: { task1: string; task2: string };
+  /** Тексты заданий — для разбора по правилам (переписанное из задания). */
+  prompts?: { task1: string; task2: string };
 }
 
 export function saveResult(id: string, r: StoredResult) {

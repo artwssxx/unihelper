@@ -28,12 +28,16 @@ export interface WritingActive {
 }
 
 export interface WritingCriterion { name: string; band: number; quotes: string[]; comment: string }
-export interface TaskEval { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[] }
+/** rules — официальные правила IELTS, которые применил код (потолки и пометки), lib/writingRules. */
+export interface TaskEval { criteria: WritingCriterion[]; overallLow: number; overallHigh: number; tips: string[]; rules?: string[] }
 
 /** Ответ /api/mocks/writing — как WritingResult у сайта. */
 export interface WritingResult {
   attemptId: string;
+  /** Свои слова — без фрагментов, переписанных из задания (они не засчитываются). */
   counts: Record<TaskKey, number>;
+  /** Сколько слов переписано из задания. */
+  copied?: Record<TaskKey, number>;
   minWords: Record<TaskKey, number>;
   ai: boolean;
   /** Оценка ИИ закрыта тарифом (Free без открытия за UniCoins). */

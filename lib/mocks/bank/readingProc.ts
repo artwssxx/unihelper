@@ -1,5 +1,6 @@
 import type { Passage, Question } from "../types";
 import { rng } from "./satMath";
+import { withAnswerRules } from "../ieltsAnswer";
 
 // IELTS Academic Reading — процедурные тексты: каждый текст собирается из набора фактов по сиду, а вопросы
 // строятся из тех же фактов, поэтому ответ однозначен по построению: TRUE — пересказ факта, FALSE — прямое
@@ -84,10 +85,10 @@ function craft(r: R): Built {
 
 // ───────── Тема 2: полевое исследование вида ─────────
 const SPECIES = [
-  { name: "the Fergana mountain hare", kind: "hare", habitat: "rocky slopes", food: "the bark of young shrubs", method: "small GPS collars", count: "hares" },
-  { name: "the Kyzylkum desert tortoise", kind: "tortoise", habitat: "sandy plains", food: "spring flowers", method: "radio tags glued to the shell", count: "tortoises" },
-  { name: "the Pamir snow finch", kind: "finch", habitat: "high meadows", food: "insects and seeds", method: "lightweight leg rings", count: "birds" },
-  { name: "the Chatkal river trout", kind: "trout", habitat: "cold mountain streams", food: "insect larvae", method: "electronic tags", count: "fish" },
+  { name: "the Fergana mountain hare", kind: "hare", habitat: "rocky slopes", food: "the bark of young shrubs", method: "small GPS collars", tool: ["collars", "GPS collars"], count: "hares" },
+  { name: "the Kyzylkum desert tortoise", kind: "tortoise", habitat: "sandy plains", food: "spring flowers", method: "radio tags glued to the shell", tool: ["radio tags", "tags"], count: "tortoises" },
+  { name: "the Pamir snow finch", kind: "finch", habitat: "high meadows", food: "insects and seeds", method: "lightweight leg rings", tool: ["rings", "leg rings"], count: "birds" },
+  { name: "the Chatkal river trout", kind: "trout", habitat: "cold mountain streams", food: "insect larvae", method: "electronic tags", tool: ["tags", "electronic tags"], count: "fish" },
 ];
 const FINDINGS = [
   ["moved to higher ground earlier each year", "rising spring temperatures"],
@@ -127,7 +128,7 @@ function science(r: R): Built {
       { kind: "mcq", stem: `What did the team discover about the animals' behaviour?`, correct: `They ${finding}`, wrong: wrongFindings.map((f) => `They ${f}`), why: `«the animals ${finding}».` },
       { kind: "mcq", stem: `What is one criticism of the study mentioned in the passage?`, correct: "The number of sites may be too small", wrong: ["The study lasted too long to be useful", "The team ignored the animals' diet", "The results were published too late"], why: `Критики считают, что ${sites} мест мало.` },
       { kind: "mcq", stem: `What does the team plan to do next?`, correct: plan.replace(/^./, (x) => x.toUpperCase()), wrong: shuffled(["extend the study to neighbouring countries", "work with farmers to protect key areas", "use drones to count populations", "publish all the data openly"].filter((x) => x !== plan), r).map((x) => x.replace(/^./, (y) => y.toUpperCase())), why: `«The team now plans to ${plan}».` },
-      { kind: "gap", stem: `The researchers used __________ to track each animal.`, answer: s.method.split(" ").slice(-1)[0], accept: [s.method, s.method.split(" ").slice(-2).join(" ")], why: `«using ${s.method}».` },
+      { kind: "gap", stem: `The researchers used __________ to track each animal.`, answer: s.tool[0], accept: s.tool.slice(1), why: `«using ${s.method}».` },
       { kind: "gap", stem: `In total, the team monitored __________ ${s.count}.`, answer: String(animals), why: `«monitored ${animals} ${s.count}».` },
       { kind: "gap", stem: `Above the temperature threshold, daytime activity fell by about __________ per cent.`, answer: String(pct), why: `«fell by about ${pct} per cent».` },
     ],
@@ -209,7 +210,7 @@ function passageQuestions(topic: Topic, pos: number, seed: number, start: number
     const order = shuffled([0, 1, 2, 3], qr);
     return { ...base, skill: "Multiple choice", stem: q.stem, choices: order.map((k) => opts[k]), answerType: "mcq", answer: LETTERS[order.indexOf(0)] };
   });
-  return { passage: { id: pid, title: b.title, text: b.paragraphs.join("\n\n") }, questions };
+  return { passage: { id: pid, title: b.title, text: b.paragraphs.join("\n\n") }, questions: withAnswerRules(questions) };
 }
 
 /** Новый процедурный тест: три текста (ремесло, исследование, изобретение), 40 вопросов. */

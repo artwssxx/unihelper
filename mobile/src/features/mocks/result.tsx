@@ -4,6 +4,7 @@ import Animated, { Easing, FadeIn, FadeInDown, LinearTransition, useAnimatedProp
 import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop } from "react-native-svg";
 import { fmtOf } from "@/lib/format";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
+import { PERCENTILE_NOTE, PERCENTILE_SOURCE, satScoreContext } from "@/lib/mocks/satContext";
 import { useTheme } from "~/theme/ThemeProvider";
 import { FONT, NIGHT } from "~/theme/tokens";
 import { Card } from "~/ui/Card";
@@ -182,6 +183,38 @@ export function Tips({ tips }: { tips: string[] }) {
   );
 }
 
+/** Контекст балла SAT (как у сайта): процентиль по официальной таблице College Board и порог готовности. */
+export function SatContextCard({ low, high, section }: { low: number; high: number; section: "math" | "rw" }) {
+  const { t } = useTheme();
+  const c = satScoreContext(low, high, section);
+  const b = c.benchmark;
+  const fg = b.status === "above" ? t.good : b.status === "below" ? t.warn : t.accent;
+  const bg = b.status === "above" ? t.goodBg : b.status === "below" ? t.warnBg : t.infoBg;
+  return (
+    <Card style={{ gap: 14 }}>
+      <View style={{ gap: 4 }}>
+        <Txt v="eyebrow">Процентиль</Txt>
+        <Txt style={{ fontFamily: FONT.heavy, fontSize: 30, lineHeight: 36, color: t.ink }}>{c.label}</Txt>
+        <Txt v="small" color="muted">{PERCENTILE_NOTE}</Txt>
+        <Txt v="small">{c.detail}</Txt>
+        <Txt v="tiny" color="faint">{`${PERCENTILE_SOURCE}: ${c.table}.`}</Txt>
+      </View>
+      <View style={[styles.bench, { borderTopColor: t.line }]}>
+        <Glyph name="target" size={22} color={fg} />
+        <View style={{ flex: 1, gap: 4 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <Txt v="title">{`Порог готовности: ${b.benchmark}`}</Txt>
+            <View style={[styles.benchPill, { backgroundColor: bg }]}>
+              <Txt v="tiny" style={{ color: fg }}>{b.status === "above" ? "выше порога" : b.status === "below" ? "ниже порога" : "около порога"}</Txt>
+            </View>
+          </View>
+          <Txt v="small" color="muted">{b.text}</Txt>
+        </View>
+      </View>
+    </Card>
+  );
+}
+
 /** Тема вопроса для подписи: SAT — домен, IELTS Reading — тип вопроса (как у сайта). */
 const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^Passage \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
 
@@ -241,9 +274,15 @@ function ReviewRow({ it, n, open, onToggle }: { it: ReviewItem; n: number; open:
             </View>
           ) : (
             <Txt v="small">
-              Твой ответ: <Txt v="small" style={{ color: it.correct ? t.good : t.bad }}>{it.given || "—"}</Txt> · Правильный: <Txt v="small" style={{ color: t.good }}>{it.answer}</Txt>
+              Твой ответ: <Txt v="small" noTranslate style={{ color: it.correct ? t.good : t.bad }}>{it.given || "—"}</Txt> · Правильный: <Txt v="small" style={{ color: t.good }}>{it.answer}</Txt>
             </Txt>
           )}
+          {it.note ? (
+            <View style={[styles.expl, { backgroundColor: t.warnBg }]}>
+              <Glyph name="flag" size={17} color={t.warn} />
+              <Txt v="small" style={{ flex: 1, color: t.ink }}>{it.note}</Txt>
+            </View>
+          ) : null}
           <View style={[styles.expl, { backgroundColor: t.infoBg }]}>
             <Glyph name="bulb" size={17} color={t.accent} />
             <Txt v="small" style={{ flex: 1, color: t.ink }}>{it.explanation}</Txt>
@@ -273,4 +312,6 @@ const styles = StyleSheet.create({
   mark: { width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center", marginTop: 1 },
   choice: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 },
   expl: { flexDirection: "row", gap: 10, borderRadius: 14, padding: 12 },
+  bench: { flexDirection: "row", gap: 12, alignItems: "flex-start", borderTopWidth: 1, paddingTop: 14 },
+  benchPill: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
 });

@@ -6,6 +6,16 @@ export type Mode = "light" | "hard";
 export type Difficulty = 1 | 2 | 3;
 export type AnswerType = "mcq" | "spr" | "text";
 
+/** Правила вписанного ответа IELTS из инструкции группы (ставит код — lib/mocks/ieltsAnswer). */
+export interface AnswerRules {
+  /** Лимит слов («NO MORE THAN TWO WORDS» → 2); через дефис — одно слово. */
+  maxWords?: number;
+  /** «… AND/OR A NUMBER»: сверх лимита слов можно одно число. */
+  number?: boolean;
+  /** Short-answer questions: число можно писать цифрами или словами. */
+  numbersAsWords?: boolean;
+}
+
 export interface Question {
   id: string;
   exam: Exam;
@@ -26,6 +36,8 @@ export interface Question {
   answer: string;
   /** Другие допустимые варианты ответа (text). */
   accept?: string[];
+  /** IELTS: правила ответа из инструкции группы (у всех вопросов блока, не только у первого). */
+  rules?: AnswerRules;
   explanation: string;
   hint?: string;
   source: "code" | "human" | "ai";
@@ -55,6 +67,8 @@ export interface ReviewItem {
   explanation: string;
   /** Как решать такие задания (для неверных ответов) — стратегия по типу, lib/mocks/hints. */
   strategy?: string;
+  /** IELTS: почему вписанный ответ не засчитан по правилам (лимит слов, два ответа вместо одного). */
+  note?: string;
   timeSec: number;
   module: number;
 }
