@@ -7,7 +7,7 @@ export default function AdminTeam() {
     <ContentManager
       kind="team"
       title="Команда"
-      subtitle="Люди на странице /team. Порядок — по полю «Порядок» (меньше — раньше). Роль и текст — по-русски; узбекский и английский можно оставить пустыми — тогда покажем русский. Снимите «Опубликовано», чтобы спрятать человека."
+      subtitle="Люди на странице /team. Порядок — по полю «Порядок» (меньше — раньше). Роль и текст — по-русски; узбекский и английский можно оставить пустыми — тогда покажем русский. Новый человек сразу виден на странице; снимите «Опубликован», чтобы спрятать. Страница обновляется в течение минуты после сохранения."
       columns={[
         { label: "Человек", render: (d) => <><div className="font-bold">{String(d.name)}</div><div className="text-xs text-muted">{String(d.role)}</div></> },
         { label: "Порядок", render: (d) => String(d.order) },
@@ -23,7 +23,7 @@ export default function AdminTeam() {
       template={() => ({
         id: "new-member", name: "", role: "", bio: "", photo: null, highlights: [],
         links: { telegram: null, linkedin: null, instagram: null, email: null },
-        uz: { role: "", bio: "" }, en: { role: "", bio: "" }, order: 10, published: false,
+        uz: { role: "", bio: "" }, en: { role: "", bio: "" }, order: 10, published: true,
       })}
     />
   );
