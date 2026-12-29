@@ -1,8 +1,8 @@
 // Стипендии из официальных страниц: data/catalog/scholarships/*.json → scholarships + catalog_deadlines + field_evidence.
 // Запись без доказательства для суммы, права участия, покрытия или сроков — пропускается с причиной.
 
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { basename, join } from "node:path";
 import { scholarshipFileSchema, scholarshipProblems, scholarshipRows } from "@/lib/ingest/scholarship";
 import { ensureSource, finishRun, recordRelease, startRun, upsertScholarship } from "@/lib/server/ingest";
 import type { Ctx } from "./run";
@@ -21,14 +21,20 @@ export const OFFICIAL_SOURCE = {
   status: "active",
 };
 
+/** --file — папка или один файл (например, только новые записи: data/catalog/scholarships/added.json). */
+function inputFiles(path: string): string[] {
+  if (statSync(path).isFile()) return [path];
+  return readdirSync(path).filter((f) => f.endsWith(".json")).sort().map((f) => join(path, f));
+}
+
 export async function run(ctx: Ctx) {
-  const dir = ctx.file ?? join(process.cwd(), "data/catalog/scholarships");
-  const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+  const files = inputFiles(ctx.file ?? join(process.cwd(), "data/catalog/scholarships"));
   const c = { files: files.length, records: 0, valid: 0, skipped: 0, saved: 0, failed: 0 };
   const items: ReturnType<typeof scholarshipRows>[] = [];
   const seen = new Set<string>();
-  for (const f of files) {
-    const arr = JSON.parse(readFileSync(join(dir, f), "utf8")) as unknown[];
+  for (const file of files) {
+    const f = basename(file);
+    const arr = JSON.parse(readFileSync(file, "utf8")) as unknown[];
     for (const raw of arr) {
       c.records++;
       const p = scholarshipFileSchema.safeParse(raw);
