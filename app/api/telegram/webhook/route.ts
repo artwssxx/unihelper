@@ -11,6 +11,7 @@ import { handlePostsUpdate } from "@/lib/server/tgPosts";
 import { handleGiveawayUpdate } from "@/lib/server/tgGiveaways";
 import { handleAdminUpdate } from "@/lib/server/tgAdmin";
 import { handleWishUpdate } from "@/lib/server/tgWishes";
+import { handleAppLoginUpdate } from "@/lib/server/tgAppLogin";
 import { botTick } from "@/lib/server/tgTick";
 
 export const maxDuration = 60;
@@ -27,6 +28,8 @@ export async function POST(req: Request) {
   // Сначала — заявки на ивенты, затем команда бота (модераторы и админы: ивенты, оплаты, жалобы), иначе обычная логика.
   after(async () => {
     try {
+      // Вход в приложение для телефона через бота (/start al_… и кнопки al:…) — раньше всего: черновики мастеров не должны его перехватить.
+      if (await handleAppLoginUpdate(update)) return;
       // Подарки-пожелания: нажатие на подарок в посте канала или группы — окошко с пожеланием.
       if (await handleWishUpdate(update)) return;
       // Группы и каналы: актив, анти-спам, вступления, модерация, рейтинги — отдельно от личных чатов.
