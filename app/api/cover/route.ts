@@ -18,8 +18,8 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
   const original = () => NextResponse.redirect(u, { status: 302, headers: { "cache-control": "public, max-age=300" } });
-  const res = await fetch(u, { signal: AbortSignal.timeout(8000) }).catch(() => null);
-  if (!res?.ok) return original();
+  const res = await fetch(u, { signal: AbortSignal.timeout(8000) }).catch((e) => { console.error("[cover] fetch", String(e)); return null; });
+  if (!res?.ok) { console.error("[cover] fetch status", res?.status); return original(); }
   const buf = Buffer.from(await res.arrayBuffer());
   if (!buf.length || buf.length > MAX_BYTES) return original();
   try {
@@ -30,7 +30,8 @@ export async function GET(req: Request) {
         "cache-control": "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=86400, immutable",
       },
     });
-  } catch {
+  } catch (e) {
+    console.error("[cover] render", e instanceof Error ? `${e.name}: ${e.message}` : String(e));
     return original();
   }
 }
