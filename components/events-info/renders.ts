@@ -8,7 +8,7 @@ export const EV = {
   /** Билет на ивент с QR и золотыми краями — первый экран. */
   ticket: { src: "/landing/events/ticket.webp", w: 900, h: 442 },
   /** Золотая медаль на сине-оранжевой ленте — олимпиады и достижения. */
-  medal: { src: "/landing/events/medal.webp", w: 614, h: 1233 },
+  medal: { src: "/landing/events/medal.webp", w: 654, h: 1157 },
   /** Календарь с золотыми кольцами и галочкой — даты и напоминания. */
   calendar: { src: "/landing/events/calendar.webp", w: 744, h: 787 },
   /** Мегафон — анонсы, первый экран для организаторов. */

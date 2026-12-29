@@ -135,17 +135,21 @@ if kind == 'ticket':
     cam = uh.camera(sc, (0, -3.6, .9), (.02, 0, .05), 62)
 
 elif kind == 'medal':
-    # Медаль олимпиады: золотой диск с рантом, синий центр с лисом, лента оранжево-синяя.
+    # Медаль олимпиады: золотой диск с рантом, синий центр с лисом, лента оранжево-синяя под золотой планкой.
     disc = cyl('disc', (0, 0, 0), .42, .06, M['gold'], rot=(math.radians(90), 0, 0), verts=192, bev=.014, parent=root)
     torus('rim', (0, -.032, 0), .38, .018, M['gold'], rot=(math.radians(90), 0, 0), parent=root)
     cyl('inner', (0, -.03, 0), .33, .012, M['navy'], rot=(math.radians(90), 0, 0), verts=192, bev=.004, parent=root)
     em = uh.logo(layers, M, scale=.5, body=.02, bev=.008, rim=False); em.rotation_euler = (math.radians(90), 0, 0); em.location = (.01, -.05, .0); em.parent = root
     torus('loop', (0, 0, .47), .06, .014, M['gold'], rot=(0, math.radians(90), 0), parent=root)
+    # Лента — короткая «галочка» от кольца вверх и золотая планка сверху: медаль цельная, лента нигде не обрезана
+    # (раньше концы ленты уходили за край кадра, и на странице медаль «висела ни на чём»).
     for side, col in ((1, M['orange']), (-1, M['navy'])):
-        rb = box('ribbon', (side * .17, .03, .9), (.2, .02, .86), col, .006, 4, root)
+        rb = box('ribbon', (side * .15, .03, .8), (.2, .02, .7), col, .006, 4, root)
         rb.rotation_euler = (0, math.radians(side * 16), 0)
-        st = box('stripe', (side * .17, .018, .9), (.05, .012, .86), M['gold'] if col == M['navy'] else M['white'], .003, 2, root)
+        st = box('stripe', (side * .15, .018, .8), (.05, .012, .7), M['gold'] if col == M['navy'] else M['white'], .003, 2, root)
         st.rotation_euler = (0, math.radians(side * 16), 0)
+    box('bar', (0, .02, 1.16), (.9, .08, .11), M['gold'], .035, 8, root)
+    box('bar-line', (0, -.022, 1.16), (.72, .006, .022), M['navy'], .004, 3, root)
     root.rotation_euler = (0, 0, math.radians(-16)); root.location.z = -.25
     cam = uh.camera(sc, (0, -4.2, .35), (0, 0, .12), 70)
 
