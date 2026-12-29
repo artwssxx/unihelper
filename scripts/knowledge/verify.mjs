@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 // Сверка базы знаний Юни с первоисточниками: открывает source_url каждого факта и ищет на странице цитату (excerpt).
 // Запуск: node scripts/knowledge/verify.mjs <файл.json …> [--out=отчёт.json] [--concurrency=6]
+// Отчёт базы знаний Юни (дата сверки, итоги, не найденные цитаты — их показывает админка «Свежесть базы знаний»):
+//   [NODE_PATH=<папка с playwright>] node --max-http-header-size=65536 scripts/knowledge/verify.mjs data/knowledge/*.json --out=data/knowledge/verify-report.json
+// Файлы не со списком фактов (eval.json — контрольные вопросы, прошлый отчёт) пропускаются.
 // Итог по факту: ok — цитата найдена; partial — найдена заметная часть; missing — страница открылась, цитаты нет;
 // unreachable — страница не открылась (блокировка ботов, PDF, сеть). В базу берём ok/partial; остальное — на ручную проверку.
 import fs from "node:fs";
+import path from "node:path";
 
 const args = process.argv.slice(2);
 const files = args.filter((a) => !a.startsWith("--"));
@@ -124,8 +128,18 @@ function match(text, excerpt) {
 }
 
 const only = opt.only ? new Set(fs.existsSync(opt.only) ? JSON.parse(fs.readFileSync(opt.only, "utf8")) : opt.only.split(",")) : null;
+const outPath = opt.out ? path.resolve(opt.out) : null;
+const used = [];
 const facts = files
-  .flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")).map((x) => ({ ...x, _file: f })))
+  .filter((f) => path.resolve(f) !== outPath)
+  .flatMap((f) => {
+    const list = JSON.parse(fs.readFileSync(f, "utf8"));
+    // Не список фактов (контрольные вопросы, отчёт) — пропускаем.
+    if (!Array.isArray(list)) return [];
+    const withSource = list.filter((x) => x && typeof x === "object" && (x.source_url || x.official_url));
+    if (withSource.length) used.push(f.split("/").pop());
+    return withSource.map((x) => ({ ...x, _file: f }));
+  })
   .filter((x) => !only || only.has(x.id ?? `${x.country ?? ""}:${x.field ?? ""}`));
 const out = [];
 let i = 0;
@@ -158,4 +172,16 @@ if (browser) await browser.close();
 const by = (s) => out.filter((x) => x.status === s).length;
 console.log(`проверено ${out.length}: ok ${by("ok")}, partial ${by("partial")}, missing ${by("missing")}, unreachable ${by("unreachable")}, без цитаты ${by("no-excerpt")}`);
 for (const x of out.filter((x) => x.status === "missing" || x.status === "no-excerpt")) console.log(`  ${x.status.padEnd(10)} ${x.id}  ${x.url}`);
-if (opt.out) fs.writeFileSync(opt.out, JSON.stringify(out, null, 1));
+if (opt.out) {
+  // Отчёт — объект: дата сверки, команда, итоги и результат по каждому факту (порядок стабильный — удобно сравнивать в git).
+  const results = out.sort((a, b) => a.file.localeCompare(b.file) || a.id.localeCompare(b.id));
+  const summary = { total: out.length, ok: by("ok"), partial: by("partial"), missing: by("missing"), unreachable: by("unreachable"), "no-excerpt": by("no-excerpt") };
+  const report = {
+    checked_at: new Date().toISOString(),
+    command: `node scripts/knowledge/verify.mjs ${used.map((f) => `data/knowledge/${f}`).join(" ")} --out=${opt.out}`,
+    files: used,
+    summary,
+    results,
+  };
+  fs.writeFileSync(opt.out, JSON.stringify(report, null, 1) + "\n");
+}

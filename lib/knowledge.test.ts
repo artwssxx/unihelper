@@ -73,10 +73,23 @@ describe("searchKnowledge", () => {
 
 describe("formatKnowledge", () => {
   it("с источником и датой, длинный текст обрезан", () => {
-    const out = formatKnowledge([F("x", { title: "Заголовок", text: "слово ".repeat(200), source_url: "https://www.daad.de/en/x" })], 100);
+    const out = formatKnowledge([F("x", { title: "Заголовок", text: "слово ".repeat(200), source_url: "https://www.daad.de/en/x" })], 100, new Date("2026-12-29"));
     expect(out).toMatch(/^1\. Заголовок\. /);
     expect(out).toContain("(источник: https://www.daad.de/en/x; данные на: 2027 entry)");
     expect(out.length).toBeLessThan(220);
+  });
+  it("факт прошлого цикла помечен сразу после заголовка", () => {
+    const now = new Date("2026-12-29");
+    expect(formatKnowledge([F("a", { title: "GKS-U: квота", text: "3 места.", as_of: "2026 GKS-U (предыдущий цикл)" })], 500, now)).toBe(
+      "1. GKS-U: квота (прошлый цикл — новые даты не опубликованы или уточнить). 3 места. (источник: https://example.gov/page; данные на: 2026 GKS-U (предыдущий цикл))",
+    );
+    // «2027 entry» в декабре 2026 — текущий набор; в сентябре 2027 — уже прошлый.
+    expect(formatKnowledge([F("b", { title: "UCAS", text: "до 13 января." })], 500, now)).not.toContain("прошлый цикл");
+    expect(formatKnowledge([F("b", { title: "UCAS", text: "до 13 января." })], 500, new Date("2027-09-15"))).toContain("UCAS (прошлый цикл");
+    // Стипендия, у которой прошли все сроки.
+    const sch = F("c", { title: "DAAD", text: "Срок 2 ноября.", as_of: "цикл 2027/28", deadlines: [{ closes: "2026-11-02", status: "confirmed" }] });
+    expect(formatKnowledge([sch], 500, now)).toContain("DAAD (сроки этого набора прошли");
+    expect(formatKnowledge([sch], 500, new Date("2026-10-01"))).not.toContain("(сроки");
   });
 });
 

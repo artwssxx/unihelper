@@ -12,7 +12,8 @@ import {
   type DigestEvent, type DigestStep, type Keyboard, type TgUpdate,
 } from "@/lib/telegram/bot";
 import type { Profile, Program } from "@/lib/types";
-import { aiEnabled, streamChat } from "./ai";
+import { appendTurn, chatMessages, freshHistory, NEW_CHAT_CALLBACK, NEW_CHAT_COMMANDS, NEW_CHAT_TEXT, type AiTurn } from "@/lib/telegram/aiHistory";
+import { aiEnabled, isBusyReply, streamChat } from "./ai";
 import { getContent } from "./contentStore";
 import { takeQuota } from "./rateLimit";
 import { supabaseAdmin } from "./supabase";
@@ -138,13 +139,54 @@ function mocksText(data: Record<string, unknown>): string {
 }
 const fmtBand = (x: number) => String(x).replace(".", ",");
 
+// ── История переписки с Юни (tg_ai_history, только сервер) ──
+// Последние сообщения ученика и ответы Юни, обрезанные, не старше суток: Юни понимает уточнения («а в Корее?»).
+// Личные данные: не в аналитику, не родителям, не в админку; /new и кнопка «Новый разговор» удаляют сразу.
+
+async function loadHistory(db: SupabaseClient, tgId: number, userId: string): Promise<AiTurn[]> {
+  const { data, error } = await db.from("tg_ai_history").select("user_id,messages").eq("telegram_id", tgId).maybeSingle();
+  if (error) console.error("[tg] history", error.message);
+  // Telegram привязали к другому аккаунту — чужую историю не берём.
+  if (!data || data.user_id !== userId) return [];
+  return freshHistory(data.messages, Date.now());
+}
+
+async function saveHistory(db: SupabaseClient, tgId: number, userId: string, messages: AiTurn[]): Promise<void> {
+  const { error } = await db
+    .from("tg_ai_history")
+    .upsert({ telegram_id: tgId, user_id: userId, messages, updated_at: new Date().toISOString() }, { onConflict: "telegram_id" });
+  if (error) console.error("[tg] history save", error.message);
+}
+
+async function dropHistory(db: SupabaseClient, tgId: number): Promise<void> {
+  await db.from("tg_ai_history").delete().eq("telegram_id", tgId);
+}
+
+// Автоочистка истории старше суток — не чаще раза в час на инстанс.
+let historyCleanedAt = 0;
+async function cleanupHistory(db: SupabaseClient): Promise<void> {
+  if (Date.now() - historyCleanedAt < 3_600_000) return;
+  historyCleanedAt = Date.now();
+  const { error } = await db.rpc("tg_ai_history_cleanup");
+  if (error) console.error("[tg] history cleanup", error.message);
+}
+
+/** Клавиатура под ответом Юни: продолжить в приложении и начать разговор заново. */
+const answerKb = (): Keyboard => ({
+  inline_keyboard: [[{ text: "Продолжить в приложении", web_app: { url: appUrl(SITE_URL, "/assistant") } }], [{ text: "Новый разговор", callback_data: NEW_CHAT_CALLBACK }]],
+});
+
 // ── Обработка обновления ──
 
 export async function handleUpdate(u: TgUpdate): Promise<void> {
   const db = supabaseAdmin();
   if (u.callback_query) {
     const cq = u.callback_query;
-    if (cq.data?.startsWith("notify:") && db) {
+    if (cq.data === NEW_CHAT_CALLBACK) {
+      if (db) await dropHistory(db, cq.from.id);
+      await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Начали новый разговор" });
+      await send(cq.from.id, NEW_CHAT_TEXT);
+    } else if (cq.data?.startsWith("notify:") && db) {
       const on = cq.data === "notify:on";
       const row = await stateByTelegram(db, cq.from.id);
       if (row) await db.from("user_state").update({ tg_notify: on }).eq("user_id", row.user_id);
@@ -165,6 +207,8 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
       return;
     }
     await db.from("user_state").update({ telegram_id: null }).eq("telegram_id", from.id).neq("user_id", userId);
+    // Новый аккаунт — переписка с Юни начинается заново.
+    await dropHistory(db, from.id);
     const { error } = await db
       .from("user_state")
       .upsert({ user_id: userId, telegram_id: from.id, telegram_username: from.username ?? null, tg_notify: true, tg_linked_at: new Date().toISOString() }, { onConflict: "user_id" });
@@ -219,6 +263,11 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     await send(chatId, on ? "Напоминания включены: раз в неделю пришлю план, а ещё — новые сообщения из комьюнити." : "Напоминания выключены. Включить снова — /notify.");
     return;
   }
+  if (cmd && NEW_CHAT_COMMANDS.includes(cmd.cmd)) {
+    if (db) await dropHistory(db, from.id);
+    await send(chatId, NEW_CHAT_TEXT);
+    return;
+  }
   if (cmd) {
     await send(chatId, HELP_TEXT);
     return;
@@ -249,7 +298,9 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
       return "";
     }
   })();
-  const reader = streamChat(data.profile as Profile, [{ role: "user", content: q.slice(0, 2000) }], "ru", snapshot).getReader();
+  // Последние сообщения разговора (не старше суток) — чтобы Юни понимала уточнения «а в Корее?».
+  const history = db ? await loadHistory(db, from.id, row.user_id) : [];
+  const reader = streamChat(data.profile as Profile, chatMessages(history, q), "ru", snapshot).getReader();
   const dec = new TextDecoder();
   let answer = "";
   for (;;) {
@@ -257,8 +308,19 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     if (done) break;
     answer += dec.decode(value, { stream: true });
   }
-  answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").trim().slice(0, 3800) || "Не получилось ответить. Попробуй переформулировать вопрос.";
-  await tg("sendMessage", { chat_id: chatId, text: answer, link_preview_options: { is_disabled: true }, reply_markup: openKb("Продолжить в приложении", "/assistant") });
+  answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").trim().slice(0, 3800);
+  const failed = !answer || isBusyReply(answer);
+  await tg("sendMessage", {
+    chat_id: chatId,
+    text: answer || "Не получилось ответить. Попробуй переформулировать вопрос.",
+    link_preview_options: { is_disabled: true },
+    reply_markup: answerKb(),
+  });
+  // Ошибку ИИ в историю не пишем: следующий вопрос пойдёт с прежним разговором.
+  if (db && !failed) {
+    await saveHistory(db, from.id, row.user_id, appendTurn(history, q, answer, Date.now()));
+    await cleanupHistory(db);
+  }
 }
 
 // ── Уведомления о сообщениях комьюнити ──

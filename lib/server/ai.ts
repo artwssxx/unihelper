@@ -1,5 +1,6 @@
 import { IDENTITY_RULE, fixLanguageSlips, identityFilter, scrubIdentity } from "@/lib/aiIdentity";
-import { countriesBrief, knowledgeBlock, uniBlock } from "./knowledge";
+import { countriesBrief, followUpBlock, knowledgeBlock, uniBlock } from "./knowledge";
+import { isFollowUp } from "@/lib/knowledge";
 import { timelineLine } from "@/lib/advisorContext";
 import { routeLines } from "@/lib/entryRoutes";
 import { mentionedCountries } from "@/lib/knowledge";
@@ -54,7 +55,7 @@ ${IDENTITY_RULE}
 
 ФАКТЫ И ИСТОЧНИКИ
 - ПРОВЕРЕННЫЕ ЗНАНИЯ, ПУТИ ИЗ УЗБЕКИСТАНА и ОФИЦИАЛЬНЫЕ ДАННЫЕ О ВУЗАХ собраны командой UniHelper с официальных страниц — это главный источник цифр, сроков и требований. Не меняй цифры и не достраивай их.
-- Источник ставь сразу после того факта, который из него взят, — полной ссылкой из знаний (https://…), чтобы ученик мог открыть и проверить. Не ставь ссылку к утверждению, которого на той странице нет, и не приписывай к ссылке год, если он не часть факта (цикл набора — только рядом со сроком: «подача до 30 сентября, цикл 2027»).
+- Источник ставь сразу после того факта, который из него взят, — полной ссылкой из знаний (https://…), чтобы ученик мог открыть и проверить. Подпись источника — только ссылка: служебное «данные на: …» из знаний не переписывай и не переводи. Не ставь ссылку к утверждению, которого на той странице нет, и не приписывай к ссылке год, если он не часть факта (цикл набора — только рядом со сроком: «подача до 30 сентября, цикл 2027»).
 - Если путей несколько (напрямую, через подготовительный год — Studienkolleg или foundation, через 1–2 курса вуза в Узбекистане), назови все и коротко сравни: сколько времени, на каком языке, сколько стоит, кому какой подходит.
 - Отвечай операционно, когда это есть в знаниях: что сделать, где подать (платформа или сайт), до какого срока, какие документы и кто их заверяет или переводит (нотариус, апостиль), какой язык и уровень нужен для какого типа программы, сколько стоит. Чего в знаниях нет — прямо назови, что уточнить и на каком официальном сайте, без общих фраз вроде «нужен B1 или B2».
 - Политику конкретного вуза (test-optional или test-required, need-blind, сроки, доля принятых, баллы SAT) называй только если она есть в знаниях или в ОФИЦИАЛЬНЫХ ДАННЫХ О ВУЗАХ; иначе скажи, что её нужно проверить на сайте вуза, — не угадывай.
@@ -134,17 +135,23 @@ const BUSY: Record<Lang, string> = {
   en: "The AI assistant is busy right now. Please try again in a minute.",
 };
 
+/** Ответ — заглушка «ИИ перегружен» (её не сохраняем в историю переписки). */
+export const isBusyReply = (text: string) => Object.values(BUSY).some((b) => text.includes(b));
+
 /**
  * Проверенные знания под вопрос: факты базы знаний (официальные источники) и цифры вузов, названных в вопросе.
- * Короткий уточняющий вопрос («а в Корее?») ищем вместе с предыдущим.
+ * Уточняющий вопрос («а в Корее?») ищем по теме предыдущего вопроса и стране из уточнения; короткий вопрос
+ * без своих фактов — вместе с предыдущим.
  */
 async function references(history: ChatMessage[], countries: string[]): Promise<string> {
   const asks = history.filter((m) => m.role === "user").map((m) => m.content);
   const last = asks[asks.length - 1] ?? "";
+  const prev = asks.length > 1 ? asks[asks.length - 2] : "";
   // Вузы из вопроса — первыми: их страна сужает подбор фактов («Purdue» → факты США, а не чужих стран).
   const uni = await uniBlock(last).catch(() => ({ text: "", countries: [] as string[] }));
-  let know = knowledgeBlock(last, countries, 6, uni.countries);
-  if (!know && last.length < 80 && asks.length > 1) know = knowledgeBlock(`${asks[asks.length - 2]}\n${last}`, countries, 6, uni.countries);
+  let know = prev && isFollowUp(last) ? followUpBlock(prev, last, countries, uni.countries) : "";
+  if (!know) know = knowledgeBlock(last, countries, 6, uni.countries);
+  if (!know && last.length < 80 && prev) know = knowledgeBlock(`${prev}\n${last}`, countries, 6, uni.countries);
   const unis = uni.text;
   // Страна в вопросе («как поступить в Германию») — все официальные пути из Узбекистана, а не один.
   const routes = routeLines([...mentionedCountries(last), ...uni.countries]);

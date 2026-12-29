@@ -22,6 +22,7 @@ export interface ScholarshipRecord {
   deadlines?: { cycle?: string | null; closes_at?: string | null; opens_at?: string | null; status?: string | null; note?: string | null; applicant_category?: string | null }[];
   evidence?: { quote?: string; excerpt?: string }[];
   verification_status?: string | null;
+  verified_at?: string | null;
 }
 
 export interface CountryFactRecord {
@@ -33,6 +34,7 @@ export interface CountryFactRecord {
   source_url: string;
   excerpt?: string | null;
   note?: string | null;
+  retrieved_at?: string | null;
 }
 
 const LEVEL: Record<string, string> = { bachelor: "бакалавриат", master: "магистратура", phd: "PhD", exchange: "обмен", short: "короткая программа", associate: "associate degree", research: "исследовательская программа" };
@@ -78,6 +80,9 @@ export function scholarshipFact(s: ScholarshipRecord): KnowledgeFact {
     excerpt: s.evidence?.map((e) => e.quote ?? e.excerpt).find(Boolean),
     as_of: cycle ? `цикл ${cycle}` : "2026",
     kind: "official",
+    // Сроки — для свежести базы: все прошли → в промпте пометка (lib/knowledgeFreshness).
+    deadlines: (s.deadlines ?? []).map((d) => ({ closes: d.closes_at ?? null, status: d.status ?? null, cycle: d.cycle ?? null })),
+    checked: s.verified_at ?? null,
   };
 }
 
@@ -111,5 +116,6 @@ export function countryFact(f: CountryFactRecord, i: number): KnowledgeFact {
     excerpt: f.excerpt ?? undefined,
     as_of: f.as_of ?? "2026",
     kind: "official",
+    checked: f.retrieved_at ?? null,
   };
 }
