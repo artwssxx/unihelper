@@ -81,6 +81,12 @@ export function usePractice() {
   return { view, ready: Boolean(me), loading, waiting: count(mine) > 0, plan: me?.plan ?? "free" };
 }
 
+/** Практика для расчётов вне экранов (напоминания о повторении): аккаунт + ещё не отправленное с телефона. */
+export function practiceWithPending(data: Record<string, unknown> | undefined, uid: string | null): PracticeFields {
+  const base = practiceOf(data);
+  return uid && snap.uid === uid && !isEmptyPractice(snap.pending) ? mergePractice(base, snap.pending) : base;
+}
+
 /** Текущий вид (аккаунт + ожидающее) — для изменений вне отрисовки. */
 const current = () => mergePractice(server, snap.pending);
 

@@ -31,6 +31,7 @@ export function ReminderSettingsCard() {
       )}
       <Row on={s.notices} onChange={(v) => set({ notices: v })} title="Ответы организаторов" sub="Решения по заявкам и новые сообщения — даже когда приложение закрыто" />
       <Row on={s.events} onChange={(v) => set({ events: v })} title="Ивенты" sub="Вечером накануне и за час до начала" />
+      <Row on={s.cards} onChange={(v) => set({ cards: v })} title="Повторение" sub="За час до вечернего напоминания, если карточки или ошибки ждут повторения" />
       <Row on={s.streak} onChange={(v) => set({ streak: v })} title="Серия UniCoins" sub="Если сегодня ещё не заходил" />
       <Row on={s.plan} onChange={(v) => set({ plan: v })} title="План на неделю" sub="По понедельникам, когда скоро сроки" />
       <View style={{ paddingVertical: 10, gap: 8 }}>

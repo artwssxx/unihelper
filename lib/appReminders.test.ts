@@ -37,6 +37,27 @@ describe("app reminders", () => {
     expect(new Date(r[0].at).toISOString()).toBe("2027-01-04T05:00:00.000Z");
     expect(r[0].body).toBe("Сдать IELTS — и ещё 1");
   });
+  it("repetition reminders an hour before the evening one, only on days something is due", () => {
+    const only = { ...DEFAULT_REMINDERS, events: false, streak: false, plan: false };
+    // нечего повторять — тишина
+    expect(planReminders({ ...base, settings: only, due: { flash: [], mistakes: [] } })).toEqual([]);
+    const r = planReminders({ ...base, settings: only, due: {
+      flash: ["2026-12-28T10:00:00Z", "2026-12-29T15:00:00Z", "2027-01-01T03:00:00Z"], // 2 к концу сегодня, ещё 1 — 1 января
+      mistakes: ["2026-12-30T08:00:00Z"],
+    } });
+    expect(r.map((x) => x.id)).toEqual(["cards-0", "cards-1", "cards-2", "cards-3", "cards-4", "cards-5", "cards-6"]);
+    expect(new Date(r[0].at).toISOString()).toBe("2026-12-29T13:00:00.000Z"); // сегодня 18:00 по Ташкенту
+    expect(r[0].title).toBe("На повторение: 2");
+    expect(r[0].url).toBe("/flashcards");
+    expect(r[1].title).toBe("На повторение: 3");
+    expect(r[1].body).toBe("Карточки — 2, ошибки из моков — 1. Пять минут сегодня — и интервалы сработают.");
+    expect(r[3].title).toBe("На повторение: 4");
+    // уже повторял сегодня — сегодня не напоминаем; выключено — ничего
+    expect(planReminders({ ...base, settings: only, due: { flash: ["2026-12-28T10:00:00Z"], mistakes: [], reviewedToday: true } })[0].id).toBe("cards-1");
+    expect(planReminders({ ...base, settings: { ...only, cards: false }, due: { flash: ["2026-12-28T10:00:00Z"], mistakes: [] } })).toEqual([]);
+    // только ошибки моков — ведём в повторение ошибок
+    expect(planReminders({ ...base, settings: only, due: { flash: [], mistakes: ["2026-12-28T10:00:00Z"] } })[0].url).toBe("/review");
+  });
   it("caps and sorts", () => {
     const events = Array.from({ length: 30 }, (_, i) => ({ id: `e${i}`, title: `E${i}`, startsAt: new Date(NOW + (i + 2) * 86400_000).toISOString() }));
     const r = planReminders({ ...base, events, registered: events.map((e) => e.id), max: 10 });

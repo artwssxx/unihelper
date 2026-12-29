@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import type { EventItem } from "@/lib/content/events";
 import { DEFAULT_REMINDERS, planReminders, type ReminderSettings } from "@/lib/appReminders";
+import { studyDay } from "@/lib/flashcards";
+import { practiceWithPending } from "~/features/flashcards/practice";
 import { buildRoadmap, effectiveStatus } from "@/lib/roadmap";
 import { getCoins } from "./coins";
 import { getDataState } from "./data";
@@ -64,10 +66,18 @@ export function syncReminders(): Promise<void> {
           .map((it) => ({ id: it.id, title: it.title, due: String(it.due) }))
         : [];
       const coins = getCoins();
+      // Повторение: сроки карточек (FSRS) и ошибок из моков; сегодня уже повторял — сегодня не напоминаем.
+      const sr = practiceWithPending(me.data as Record<string, unknown>, me.user.id);
+      const today = studyDay(new Date());
+      const due = {
+        flash: Object.values(sr.flash ?? {}).map((p) => p.dueAt ?? ""),
+        mistakes: (sr.cards ?? []).map((c) => c.dueAt ?? ""),
+        reviewedToday: (sr.flashDays?.[today]?.n ?? 0) > 0 || (sr.cards ?? []).some((c) => Boolean(c.lastReviewAt) && studyDay(new Date(c.lastReviewAt as string)) === today),
+      };
       const plan = planReminders({
         now: Date.now(), settings, registered, steps,
         events: ((content?.events ?? []) as EventItem[]).map((e) => ({ id: e.id, title: e.title, startsAt: e.startsAt, noTime: e.noTime, location: e.location })),
-        checkedInToday: Boolean(coins?.checkedInToday), streak: coins?.streak ?? 0,
+        checkedInToday: Boolean(coins?.checkedInToday), streak: coins?.streak ?? 0, due,
       });
       await Notifications.setNotificationChannelAsync(CHANNEL, { name: tr("Напоминания"), importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" });
       await Notifications.cancelAllScheduledNotificationsAsync();
