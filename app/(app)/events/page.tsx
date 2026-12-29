@@ -24,6 +24,7 @@ const badgeDates = (e: EventItem) => ({ date: hasDate(e) ? new Date(e.startsAt) 
 const badgeTone = (e: EventItem) => (eventFormat(e) === "offline" ? "primary" : "orange");
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
+import { coverSrc, isOurCover } from "@/lib/coverLayout";
 
 const FIELDS = [
   { id: "name", label: "Имя" },
@@ -378,21 +379,42 @@ function onlineKind(type: string): OnlineKind {
 }
 
 /**
- * Обложка целиком, без обрезки: сама картинка вписана в рамку 16:9, а пустые поля заполняет её же размытая копия.
- * Афиши бывают вертикальными и с текстом — так ничего не срезается. Нажатие открывает картинку крупно.
+ * Обложка 16:9 из сервиса обложек (lib/coverLayout.ts): афиша целиком на спокойном фоне её цветов, 16:9 — во весь кадр.
+ * Нажатие открывает оригинал крупно.
  */
 function EventCover({ e, onZoom }: { e: EventItem; onZoom: () => void }) {
   const bd = badgeDates(e);
   const [broken, setBroken] = useState(false);
+  // Наша обложка приходит уже собранной 16:9 (app/api/cover); не получилось — старый способ: оригинал на размытой копии.
+  const [raw, setRaw] = useState(false);
+  const sb = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const ready = !raw && isOurCover(e.cover, sb);
   if (broken) return null;
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-line-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={e.cover} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" />
-      <button type="button" onClick={onZoom} className="relative block h-full w-full cursor-zoom-in" aria-label="Открыть обложку крупно">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={e.cover} alt="" loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-contain" />
-      </button>
+      {ready ? (
+        <button type="button" onClick={onZoom} className="relative block h-full w-full cursor-zoom-in" aria-label="Открыть обложку крупно">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={coverSrc(e.cover, sb, 1280)!}
+            srcSet={`${coverSrc(e.cover, sb, 640)} 640w, ${coverSrc(e.cover, sb, 1280)} 1280w`}
+            sizes="(max-width: 860px) 100vw, 640px"
+            alt=""
+            loading="lazy"
+            onError={() => setRaw(true)}
+            className="h-full w-full object-cover"
+          />
+        </button>
+      ) : (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={e.cover} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" />
+          <button type="button" onClick={onZoom} className="relative block h-full w-full cursor-zoom-in" aria-label="Открыть обложку крупно">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={e.cover} alt="" loading="lazy" onError={() => setBroken(true)} className="h-full w-full object-contain" />
+          </button>
+        </>
+      )}
       <div className="pointer-events-none absolute left-3 top-3">
         <DateBadge date={bd.date} end={bd.end} tone="plain" />
       </div>

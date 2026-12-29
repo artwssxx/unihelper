@@ -4,6 +4,7 @@ import { FORMAT_LABEL, eventFormat, typeName, whenText } from "@/lib/content/eve
 import { useLang } from "@/lib/i18n/lang";
 import { useContent } from "@/lib/useContent";
 import { Calendar } from "@/components/icons";
+import { coverSrc, isOurCover } from "@/lib/coverLayout";
 
 // Ивент, на который человек пришёл по ссылке записи: на экране входа и в анкете — чтобы было видно,
 // ради чего регистрация и что после неё сразу откроется запись.
@@ -18,7 +19,7 @@ export default function EventInvite({ id, stage }: { id: string; stage: "login" 
     <section className="flex gap-4 rounded-2xl border border-line bg-primary-soft p-4" aria-label="Ивент по ссылке">
       {e.cover ? (
         // eslint-disable-next-line @next/next/no-img-element -- обложка из ленты ивентов
-        <img src={e.cover} alt="" className="hidden aspect-[16/9] w-36 flex-none rounded-xl bg-line-3 object-contain sm:block" />
+        <img src={coverSrc(e.cover, process.env.NEXT_PUBLIC_SUPABASE_URL, 640) ?? e.cover} alt="" className={`hidden aspect-[16/9] w-36 flex-none rounded-xl bg-line-3 sm:block ${isOurCover(e.cover, process.env.NEXT_PUBLIC_SUPABASE_URL) ? "object-cover" : "object-contain"}`} />
       ) : null}
       <div className="min-w-0">
         <div className="text-xs font-bold uppercase tracking-wide text-primary-ink">{stage === "login" ? "Запись на ивент" : "После анкеты — запись на ивент"}</div>

@@ -1,18 +1,19 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useMemo, useState } from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { PixelRatio, StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from "react-native-reanimated";
 import Svg, { Circle, Path } from "react-native-svg";
 import { typeName, type EventItem } from "@/lib/content/events";
-import { SITE } from "~/lib/config";
+import { SITE, SUPABASE_URL } from "~/lib/config";
+import { coverSrc, coverWidthFor, isOurCover } from "@/lib/coverLayout";
 import { useTheme } from "~/theme/ThemeProvider";
 import type { Theme } from "~/theme/tokens";
 import { Txt } from "~/ui/Txt";
 import { XIcon, type XIconName } from "./icons";
 
-// Обложка ивента — как на сайте: картинка целиком (афиши бывают вертикальными и с текстом), пустые поля
-// заполняет её же размытая копия. Нет обложки или не загрузилась — своя «эмаль» по типу ивента с рендером.
+// Обложка ивента — как на сайте: из сервиса обложек (lib/coverLayout.ts) — 16:9, афиша целиком на фоне её цветов;
+// чужая картинка — целиком на размытой копии. Нет обложки или не загрузилась — своя «эмаль» по типу ивента с рендером.
 
 /** Ссылка на обложку: из хранилища — как есть, относительная — от сайта. */
 export function coverUrl(e: Pick<EventItem, "cover">): string | null {
@@ -75,11 +76,26 @@ export function EventCover({ e, style, progress, reveal, label = "normal" }: Pro
   const { t } = useTheme();
   const url = coverUrl(e);
   const [broken, setBroken] = useState(false);
+  const [raw, setRaw] = useState(false);
+  const { width } = useWindowDimensions();
   const zero = useSharedValue(0), one = useSharedValue(1);
   const p = progress ?? zero, rv = reveal ?? one;
   const bg = useAnimatedStyle(() => ({ transform: [{ translateY: p.value * 16 }, { scale: 1.3 }] }));
   const fg = useAnimatedStyle(() => ({ transform: [{ scale: 0.9 + 0.1 * rv.value }], opacity: 0.55 + 0.45 * rv.value }));
   if (!url || broken) return <CoverArt e={e} style={style} progress={p} label={label} />;
+  // Наша обложка — уже собранная 16:9 (сайт, /api/cover): афиша на спокойном фоне её цветов, без размытой копии.
+  // Не загрузилась — старый способ: оригинал целиком на размытой копии.
+  const ready = !raw && isOurCover(url, SUPABASE_URL);
+  if (ready) {
+    const src = coverSrc(url, SUPABASE_URL, coverWidthFor(width, PixelRatio.get()), SITE)!;
+    return (
+      <View style={[styles.frame, { backgroundColor: t.navy[1] }, style]}>
+        <Animated.View style={[StyleSheet.absoluteFill, fg]}>
+          <Image source={{ uri: src }} contentFit="cover" style={StyleSheet.absoluteFill} transition={260} cachePolicy="memory-disk" onError={() => setRaw(true)} accessibilityIgnoresInvertColors />
+        </Animated.View>
+      </View>
+    );
+  }
   return (
     <View style={[styles.frame, { backgroundColor: t.navy[1] }, style]}>
       <Animated.View style={[StyleSheet.absoluteFill, bg]}>
