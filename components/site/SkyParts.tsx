@@ -6,7 +6,7 @@ import { Art, type Render } from "./Sky";
 import StickyCta from "./StickyCta";
 import s from "./sky.module.css";
 
-// Общие части страниц блога, курсов и команды в стиле главной (небо — в Sky.tsx, стили — sky.module.css).
+// Общие части страниц курсов и команды в стиле главной (блог — журнал, components/blog) (небо — в Sky.tsx, стили — sky.module.css).
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -45,11 +45,12 @@ export function SectionHead({ eyebrow, title, sub, id, className }: { eyebrow?: 
 
 /**
  * Призыв в конце страницы — постер ночного неба (в обеих темах, как «Твой путь» на главной): рендер, облака снизу.
+ * art={null} — без объекта (когда свой рендер страницы уже показан на первом экране).
  * data-sticky-stop прячет закреплённую кнопку на телефоне, пока постер на экране.
  */
-export function SkyCta({ eyebrow, title, text, actions, art = "letter", className }: { eyebrow: ReactNode; title: ReactNode; text: ReactNode; actions?: ReactNode; art?: Render; className?: string }) {
+export function SkyCta({ eyebrow, title, text, actions, art = "letter", className }: { eyebrow: ReactNode; title: ReactNode; text: ReactNode; actions?: ReactNode; art?: Render | null; className?: string }) {
   return (
-    <section data-sticky-stop className={cx(s.cta, s.enamel, s.tNight, s.dots, className)}>
+    <section data-sticky-stop className={cx(s.cta, s.enamel, s.tNight, s.dots, !art && s.ctaNoArt, className)}>
       <div>
         <span className={s.eyebrowSky}>{eyebrow}</span>
         <h2>{title}</h2>
@@ -63,7 +64,7 @@ export function SkyCta({ eyebrow, title, text, actions, art = "letter", classNam
           )}
         </div>
       </div>
-      <Art name={art} sizes="(max-width: 860px) 44vw, 250px" className={s.ctaArt} />
+      {art && <Art name={art} sizes="(max-width: 860px) 44vw, 250px" className={s.ctaArt} />}
       <i className={s.cloudStrip} aria-hidden="true" />
     </section>
   );

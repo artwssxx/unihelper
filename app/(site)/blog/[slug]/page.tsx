@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import * as I from "@/components/icons";
-import { fmtDate, PostCard, postArt, PostMeta } from "@/components/site/Blog";
+import { Byline, Mag, MagBar, QuietCta, RUBRICS, rubricHref, RubricArt, StoryRow } from "@/components/blog/Magazine";
+import m from "@/components/blog/magazine.module.css";
+import { magSerif } from "@/components/blog/serif";
 import Prose, { headings } from "@/components/site/Prose";
-import { ShareTelegram } from "@/components/site/SiteChrome";
-import { SkyHero } from "@/components/site/Sky";
-import { cx, SectionHead, SkyCta, SkyPage } from "@/components/site/SkyParts";
-import s from "@/components/site/sky.module.css";
+import { SkyPage } from "@/components/site/SkyParts";
 import { publishedPosts } from "@/lib/server/blog";
 import { SITE_URL } from "@/lib/site";
 
@@ -29,13 +28,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** «Поделиться в Telegram» — стандартная ссылка t.me/share, без скриптов; в журнале — тихой ссылкой. */
+function Share({ url, text }: { url: string; text: string }) {
+  const href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={m.share}>
+      <I.Send size={16} />
+      <span className={m.shareLabel}>Поделиться в Telegram</span>
+    </a>
+  );
+}
+
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const all = await publishedPosts();
   const p = all.find((x) => x.id === slug);
   if (!p) notFound();
   const toc = headings(p.body);
-  const more = all.filter((x) => x.id !== p.id && x.category === p.category).concat(all.filter((x) => x.id !== p.id && x.category !== p.category)).slice(0, 3);
+  const same = all.filter((x) => x.id !== p.id && x.category === p.category);
+  // «Ещё в рубрике»; если в рубрике больше нет статей — свежие из журнала.
+  const more = (same.length ? same : all.filter((x) => x.id !== p.id)).slice(0, 3);
+  const rubrics = RUBRICS.filter((x) => all.some((y) => y.category === x));
+  const url = `${SITE_URL}/blog/${p.id}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -44,71 +58,64 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     datePublished: p.publishedAt,
     author: { "@type": "Organization", name: p.author },
     publisher: { "@type": "Organization", name: "UniHelper" },
-    mainEntityOfPage: `${SITE_URL}/blog/${p.id}`,
+    mainEntityOfPage: url,
   };
-  const url = `${SITE_URL}/blog/${p.id}`;
 
   return (
-    <SkyPage active="/blog" sticky>
+    <SkyPage active="/blog">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <main>
-        <SkyHero variant="post" obj={postArt(p)} compact>
-          <Link href="/blog" className={s.back}>
-            <I.ChevronLeft size={18} />
-            Все статьи
-          </Link>
-          <div className="mt-6"><PostMeta p={p} /></div>
-          <h1 className={s.h1}>{p.title}</h1>
-          <p className={s.lead}>{p.excerpt}</p>
-        </SkyHero>
+      <Mag font={magSerif.variable}>
+        <MagBar active={p.category} rubrics={rubrics} />
 
-        <div className={s.wrap}>
-          {/* Содержание — справа, если в статье больше одного подзаголовка; иначе статья — одной колонкой по центру. */}
-          <div className={toc.length > 1 ? "grid gap-8 lg:grid-cols-[minmax(0,780px)_minmax(0,1fr)] xl:gap-12" : "mx-auto max-w-[820px]"}>
-            <article className={cx(s.panel, s.paper, "min-w-0")}>
-              <Prose body={p.body} />
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-                <p className={cx(s.faint, "text-sm font-semibold")}>{p.author} · {fmtDate(p.publishedAt)}</p>
-                <ShareTelegram url={url} text={p.title} />
+        <article className={m.wrap}>
+          <header className={m.head}>
+            <Link href={rubricHref(p.category)} className={`${m.kicker} ${m.headKicker}`}>{p.category}</Link>
+            <h1 className={m.title}>{p.title}</h1>
+            <p className={m.dek}>{p.excerpt}</p>
+            <div className={m.byline}>
+              <Byline p={p} />
+              <Share url={url} text={p.title} />
+            </div>
+            <RubricArt c={p.category} size="(max-width: 860px) 60vw, 330px" className={m.cover} />
+          </header>
+
+          {/* Содержание — справа на широком экране, если в статье больше одного подзаголовка. */}
+          <div className={m.bodyGrid}>
+            <div className="min-w-0">
+              <Prose body={p.body} className={m.prose} />
+              <div className={m.end}>
+                <Byline p={p} />
+                <Share url={url} text={p.title} />
               </div>
-            </article>
+            </div>
             {toc.length > 1 && (
-              <aside className="hidden lg:block">
-                <nav className={cx(s.panel, s.toc)} aria-label="Содержание статьи">
-                  <span className={s.eyebrow}>Содержание</span>
-                  <ol>
-                    {toc.map((h, i) => (
-                      <li key={h.id}>
-                        <a href={`#${h.id}`}>
-                          <span aria-hidden="true">{i + 1}</span>
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              </aside>
+              <nav className={m.toc} aria-labelledby="toc-title">
+                <h2 id="toc-title" className={m.railHead}>Содержание</h2>
+                <ol>
+                  {toc.map((h) => (
+                    <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>
+                  ))}
+                </ol>
+              </nav>
             )}
           </div>
+        </article>
 
-          <SkyCta
-            className={s.sec}
-            eyebrow="Бесплатно"
-            title={<span data-i18n-phrase>Оцени свой <span className={s.serif}>профиль</span>{" "}</span>}
-            text="Узнай, какие программы и гранты тебе подходят и что усилить. Бесплатно: вход через Telegram, Google или почту, потом анкета на 3 минуты."
-            art="key"
-          />
-
+        <div className={m.wrap}>
+          <QuietCta wide />
           {more.length > 0 && (
-            <section className={s.sec} aria-labelledby="more">
-              <SectionHead id="more" eyebrow="Блог" title="Ещё почитать" />
-              <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {more.map((x) => <PostCard key={x.id} p={x} as="h3" />)}
+            <section className={m.more} aria-labelledby="more-title">
+              <div className={m.moreHead}>
+                <h2 id="more-title">{same.length ? "Ещё в рубрике" : "Ещё в журнале"}</h2>
+                <Link href={same.length ? rubricHref(p.category) : "/blog"}>{same.length ? p.category : "Все статьи"}</Link>
               </div>
+              <ul className={`${m.list} ${m.moreList}`}>
+                {more.map((x) => <StoryRow key={x.id} p={x} kicker={!same.length} />)}
+              </ul>
             </section>
           )}
         </div>
-      </main>
+      </Mag>
     </SkyPage>
   );
 }

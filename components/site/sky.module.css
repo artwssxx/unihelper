@@ -1,4 +1,4 @@
-/* Блог, курсы и команда в стиле главной: «ночь над облаками» (тёмная тема) и «утро над облаками» (светлая).
+/* Курсы и команда в стиле главной (блог — журнал, components/blog/magazine.module.css): «ночь над облаками» (тёмная тема) и «утро над облаками» (светлая).
    Одна шкала с главной (components/landing/night.module.css): h1 до 64 px, h2 до 42 px, текст 16–18 px.
    Цвета — только токены --nt-* и --sky-* из globals.css. Анимации — только CSS: вне экрана пауза (data-rest),
    при reduced-motion их нет. Никакого backdrop-filter. */
@@ -200,50 +200,6 @@
 /* рисунок на эмали: рендер с бликом и полоса облаков снизу */
 .cloudStrip { position: absolute; left: -2%; right: -2%; bottom: -6px; height: 34%; z-index: 0; pointer-events: none; background: var(--nt-cloud-f) center bottom / 100% 100% no-repeat; opacity: 0.55; }
 
-/* ───────── блог ───────── */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--nt-line-2); background: var(--nt-panel); font-weight: 800; font-size: 14px; color: var(--nt-ink); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
-.chip:hover { border-color: var(--nt-accent); }
-.chip[aria-current="page"] { background: var(--nt-sel-bg); border-color: var(--nt-sel-bg); color: var(--nt-sel-ink); }
-.chip small { font-size: 12px; font-weight: 800; opacity: 0.55; font-variant-numeric: tabular-nums; }
-
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; font-weight: 700; color: var(--nt-faint); }
-.cat { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: color-mix(in srgb, var(--nt-blue) 14%, transparent); color: var(--nt-accent); }
-.cat i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.metaSky { color: var(--sky-muted); }
-.metaSky .cat { background: color-mix(in srgb, var(--sky-eyebrow) 18%, transparent); color: var(--sky-eyebrow); }
-
-/* главная статья — постер ночного неба (в обеих темах, как «Твой путь» на главной) */
-.feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 28px; min-height: 360px; padding: 44px 48px; border-radius: 28px; color: var(--sky-text); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.feature:hover { transform: translateY(-4px); }
-.feature h2 { margin: 16px 0 0; font-size: clamp(28px, 3vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
-.feature p { margin-top: 14px; font-size: 17px; line-height: 1.6; color: var(--sky-muted); max-width: 520px; }
-.feature .btn { margin-top: 24px; }
-.featureArt { position: relative; justify-self: center; width: min(100%, 330px); animation: float 7s ease-in-out infinite; }
-.featureArt::before { content: ""; position: absolute; inset: 0 -14% -8%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--nt-acc) 28%, transparent), transparent); z-index: -1; }
-.feature .cloudStrip { height: 26%; opacity: 0.5; background-image: url(/landing/cloud-front-m.webp); }
-
-.post { display: flex; flex-direction: column; overflow: hidden; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s; }
-.post:hover { transform: translateY(-4px); border-color: var(--nt-line-2); }
-.post:hover .postTitle { color: var(--nt-accent); }
-.post:hover .coverArt { translate: 0 -6px; rotate: -3deg; }
-.postBody { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 24px; }
-.postTitle { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; transition: color 0.2s; }
-.postText { font-size: 15px; line-height: 1.6; color: var(--nt-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-
-.cover { position: relative; overflow: hidden; aspect-ratio: 16 / 8; }
-.coverArt { position: absolute; z-index: 1; left: 50%; bottom: 12%; width: var(--cw, 30%); margin-left: calc(var(--cw, 30%) / -2); transition: translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.4s; }
-.coverArt::before { content: ""; position: absolute; inset: -6% -16% -10%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--nt-on-color) 22%, transparent), transparent); z-index: -1; }
-.coverRound { border-radius: 22px; }
-
-/* статья */
-.paper { padding: 44px 52px 40px; }
-.toc { position: sticky; top: 24px; padding: 22px 22px 18px; }
-.toc ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
-.toc a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: baseline; min-height: 36px; padding: 7px 0; font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--nt-muted); transition: color 0.2s; }
-.toc a:hover { color: var(--nt-ink); }
-.toc a span { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-weight: 400; font-size: 18px; color: var(--nt-acc-soft); }
-
 /* ───────── курсы ───────── */
 .course { display: flex; flex-direction: column; overflow: hidden; }
 .courseHead { position: relative; display: flex; align-items: flex-end; min-height: 200px; padding: 26px 28px 24px; }
@@ -345,6 +301,7 @@
 .ctaArt::before { content: ""; position: absolute; inset: 0 -16% -10%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--nt-acc) 26%, transparent), transparent); z-index: -1; }
 .cta .cloudStrip { height: 30%; opacity: 0.55; background-image: url(/landing/cloud-front-m.webp); }
 .cta > div:first-child { position: relative; z-index: 2; }
+.ctaNoArt { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 72px; }
 
 /* закреплённая кнопка на телефоне — «таблетка», как на главной */
 .mcta { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; display: flex; justify-content: center; pointer-events: none; transform: translateY(160%); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -387,17 +344,6 @@
   .compact .kicker { justify-content: flex-start; }
   .compact .h1 { font-size: clamp(28px, 8vw, 34px); }
   .compact .lead { margin-left: 0; }
-  /* блог */
-  .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 4px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .feature { grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 0; padding: 22px 22px 28px; border-radius: 24px; }
-  .featureArt { order: -1; width: min(44vw, 176px); }
-  .feature h2 { font-size: 26px; margin-top: 12px; }
-  .feature p { font-size: 15.5px; }
-  .feature .btn { width: 100%; min-height: 50px; }
-  .postBody { padding: 16px 18px 20px; }
-  .postTitle { font-size: 19px; }
-  .paper { padding: 0; background: none; border: 0; box-shadow: none; }
   .empty { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 14px; padding: 26px 22px; }
   .emptyArt { width: 120px; }
   /* курсы */

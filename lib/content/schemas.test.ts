@@ -34,6 +34,11 @@ describe("блог", () => {
     expect(b.map((x) => x.type)).toEqual(["p", "h", "ul", "p"]);
     expect(b[3]).toEqual({ type: "p", text: "<script>alert(1)</script>" });
   });
+  it("разбор текста: «> » — цитата (строки склеиваются), смешанный блок — абзацы", () => {
+    const b = parseBody("> Первая строка\n> вторая строка\n\n> цитата\nне цитата");
+    expect(b[0]).toEqual({ type: "q", text: "Первая строка вторая строка" });
+    expect(b.slice(1).map((x) => x.type)).toEqual(["p", "p"]);
+  });
 });
 
 describe("участник команды (/admin/team)", () => {
