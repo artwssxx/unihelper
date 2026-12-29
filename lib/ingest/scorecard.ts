@@ -59,7 +59,8 @@ export function scorecardRow(r: Record<string, string>): ScorecardRecord | null 
     host: hostOf(website),
     control,
     stats: {
-      acceptance_rate: rate != null && rate >= 0 && rate <= 1 ? rate : null,
+      // 0 — не «никого не приняли», а пропуск в отчёте вуза (Alliant University): не показываем.
+      acceptance_rate: rate != null && rate > 0 && rate <= 1 ? rate : null,
       sat_25: satSum(vr25, mt25),
       sat_75: satSum(vr75, mt75),
       act_25: int(r.ACTCM25),

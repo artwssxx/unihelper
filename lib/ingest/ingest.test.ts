@@ -97,6 +97,10 @@ describe("College Scorecard → статистика и стоимость", () 
       ["tuition", "out_of_state", 64796], ["total", "all", 89279], ["net_price", "us_federal_aid", 19148],
     ]);
   });
+  it("доля принятых 0 — пропуск в отчёте, а не цифра", () => {
+    expect(scorecardRow({ ...row, ADM_RATE: "0" })!.stats.acceptance_rate).toBeNull();
+    expect(scorecardRow({ ...row, ADM_RATE: "1" })!.stats.acceptance_rate).toBe(1);
+  });
   it("закрытые, 2-летние и только дистанционные — пропускаем", () => {
     expect(scorecardRow({ ...row, CURROPER: "0" })).toBeNull();
     expect(scorecardRow({ ...row, ICLEVEL: "2" })).toBeNull();
