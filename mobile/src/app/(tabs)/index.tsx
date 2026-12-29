@@ -10,7 +10,8 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { rankEvents, typeName, upcoming, whenText, type EventItem } from "@/lib/content/events";
 import { buildRoadmap, effectiveStatus } from "@/lib/roadmap";
-import { LEVEL_NAMES, scoreProfile } from "@/lib/scoring/strength";
+import { scoreProfile } from "@/lib/scoring/strength";
+import { LEVEL_TITLE } from "~/lib/levels";
 import { refreshCoins, useCoins } from "~/lib/coins";
 import { SITE } from "~/lib/config";
 import { refresh, useData, type MockHistory } from "~/lib/data";
@@ -151,7 +152,7 @@ export default function Home() {
             {profile ? (
               <View style={{ flex: 1, gap: 4 }}>
                 <Txt v="tiny" color="faint">СИЛА ПРОФИЛЯ</Txt>
-                <Txt v="h3">{strength && LEVEL_NAMES[strength.overall] ? LEVEL_NAMES[strength.overall][0].toUpperCase() + LEVEL_NAMES[strength.overall].slice(1) : ""}</Txt>
+                <Txt v="h3">{strength ? LEVEL_TITLE[strength.overall] ?? "" : ""}</Txt>
                 <Txt v="tiny" color="faint">Это не шанс поступления — это то, насколько сильна твоя заявка сейчас.</Txt>
               </View>
             ) : me ? (

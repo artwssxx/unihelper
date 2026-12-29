@@ -5,7 +5,8 @@ import { StyleSheet, View } from "react-native";
 import type { Diary } from "@/lib/diary";
 import { isParentAccount } from "@/lib/familyForm";
 import { majorsLabel } from "@/lib/majorsLabel";
-import { LEVEL_NAMES, scoreProfile } from "@/lib/scoring/strength";
+import { scoreProfile } from "@/lib/scoring/strength";
+import { LEVEL_TITLE } from "~/lib/levels";
 import type { Profile } from "@/lib/types";
 import { tr } from "~/i18n";
 import { refresh, useData, type Me } from "~/lib/data";
@@ -104,7 +105,7 @@ function Hero({ me, profile }: { me: Me; profile: Profile | null }) {
           <Ring value={s.score} size={112} stroke={10} />
           <View style={{ flex: 1, gap: 6 }}>
             <Txt v="eyebrow" style={{ color: "#a9bcff" }}>Сила профиля</Txt>
-            <Txt v="title" color="white">{LEVEL_NAMES[s.overall]}</Txt>
+            <Txt v="title" color="white">{LEVEL_TITLE[s.overall]}</Txt>
             <Txt v="tiny" style={{ color: "rgba(255,255,255,0.6)" }}>из 100 · не шанс поступления</Txt>
           </View>
         </View>

@@ -4,7 +4,7 @@ import { Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800Ext
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavTheme, usePathname, type ErrorBoundaryProps } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AuthProvider, useAuth } from "~/lib/auth";
@@ -12,7 +12,7 @@ import { clearData, loadCache, refresh } from "~/lib/data";
 import { syncNoticeTask } from "~/lib/noticeTask"; // объявляет фоновую задачу уведомлений при загрузке
 import { installReporting, report, setReportScreen } from "~/lib/report";
 import { setAnalyticsContext, trackScreen } from "~/lib/analytics";
-import { getLang, tr } from "~/i18n";
+import { langReady, tr, useLang } from "~/i18n";
 import { ThemeProvider, useTheme } from "~/theme/ThemeProvider";
 import { ErrorScreen } from "~/ui/ErrorScreen";
 import { OfflineBanner } from "~/ui/OfflineBanner";
@@ -25,21 +25,27 @@ function Root() {
   const { session, ready } = useAuth();
   const path = usePathname();
   useEffect(() => { setReportScreen(path); if (session) void trackScreen(path); }, [path, session]);
-  useEffect(() => { setAnalyticsContext({ theme: t.dark ? "dark" : "light", lang: getLang() }); }, [t.dark]);
   const [fonts] = useFonts({ Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Manrope_800ExtraBold, InstrumentSerif_400Regular_Italic });
+  // Язык: ждём выбор ученика с телефона до первого кадра (иначе первый экран нарисуется на языке телефона).
+  // При смене языка экраны рисуются заново (key): React Compiler кеширует tr("…") в разметке, и без этого
+  // открытые экраны остались бы на прошлом языке. Состояние навигации хранит контейнер — открытые экраны остаются.
+  const lang = useLang();
+  const [langLoaded, setLangLoaded] = useState(false);
+  useEffect(() => { langReady.finally(() => setLangLoaded(true)); }, []);
+  useEffect(() => { setAnalyticsContext({ theme: t.dark ? "dark" : "light", lang }); }, [t.dark, lang]);
   useEffect(() => {
     if (!ready) return;
     if (session) loadCache().then(refresh);
     else clearData();
     void syncNoticeTask(Boolean(session));
   }, [ready, session]);
-  useEffect(() => { if (fonts && ready) SplashScreen.hideAsync().catch(() => {}); }, [fonts, ready]);
-  if (!fonts || !ready) return null;
+  useEffect(() => { if (fonts && ready && langLoaded) SplashScreen.hideAsync().catch(() => {}); }, [fonts, ready, langLoaded]);
+  if (!fonts || !ready || !langLoaded) return null;
   const nav = t.dark ? DarkTheme : DefaultTheme;
   return (
     <NavTheme value={{ ...nav, colors: { ...nav.colors, background: t.bg, card: t.bg, text: t.ink, border: t.line, primary: t.blue } }}>
       <StatusBar style={t.dark ? "light" : "dark"} />
-      <Stack unstable_screenErrorBoundary={ErrorScreen} screenOptions={{ headerShown: false, animation: "fade_from_bottom", contentStyle: { backgroundColor: t.bg } }}>
+      <Stack key={lang} unstable_screenErrorBoundary={ErrorScreen} screenOptions={{ headerShown: false, animation: "fade_from_bottom", contentStyle: { backgroundColor: t.bg } }}>
         {/* Без входа закрытые экраны ведут на «Вход», после входа «Вход» ведёт во вкладки (иначе Router выбирает первый доступный экран). */}
         <Stack.Protected guard={!session} redirectTo="(tabs)">
           <Stack.Screen name="login" />

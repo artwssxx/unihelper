@@ -51,13 +51,15 @@ export const useLang = (): Lang => useSyncExternalStore(subscribe, getLang, getL
 
 const cache: Record<Exclude<Lang, "ru">, Map<string, string>> = { uz: new Map(), en: new Map() };
 
-/** Перевод русской строки на текущий язык; нет в словаре — строка как есть. */
-export function tr(text: string): string {
-  if (lang === "ru" || !text) return text;
-  const c = cache[lang];
+/** Перевод русской строки на текущий язык; нет в словаре — строка как есть.
+ *  В компонентах передавай язык из useLang() вторым аргументом: React Compiler кеширует вызов по аргументам,
+ *  и без языка среди них перевод не обновится при смене uz ↔ en (ru ↔ * — обновится, но полагаться не стоит). */
+export function tr(text: string, l: Lang = lang): string {
+  if (l === "ru" || !text) return text;
+  const c = cache[l];
   const hit = c.get(text);
   if (hit != null) return hit;
-  const out = translateText(dictOf(lang), text) ?? text;
+  const out = translateText(dictOf(l), text) ?? text;
   if (c.size > 4000) c.clear();
   c.set(text, out);
   return out;
@@ -75,24 +77,24 @@ const cyr = (s: string) => s.match(/[А-Яа-яЁё]/g)?.length ?? 0;
 
 /** Подряд идущие строки и числа: сначала целиком («{n} из {m}» → «# из #»); не вышло — по частям,
  *  как их видит сборщик словаря (каждый кусок JSX-текста — свой ключ), берём вариант, где меньше русского. */
-function trRun(run: (string | number)[]): string {
-  const whole = tr(run.join(""));
+function trRun(run: (string | number)[], l: Lang): string {
+  const whole = tr(run.join(""), l);
   if (run.length < 2 || !cyr(whole)) return whole;
-  const parts = run.map((p) => (typeof p === "string" ? tr(p) : String(p))).join("");
+  const parts = run.map((p) => (typeof p === "string" ? tr(p, l) : String(p))).join("");
   return cyr(parts) < cyr(whole) ? parts : whole;
 }
 
 /** Перевод детей Txt: строки и числа подряд склеиваются и переводятся целиком («{n} из {m}» → ключ «# из #»),
  *  вложенные элементы (другой Txt, иконка) остаются как есть — они переводят себя сами. */
-export function trNode(node: ReactNode): ReactNode {
-  if (lang === "ru") return node;
-  if (typeof node === "string") return tr(node);
+export function trNode(node: ReactNode, l: Lang = lang): ReactNode {
+  if (l === "ru") return node;
+  if (typeof node === "string") return tr(node, l);
   if (!Array.isArray(node)) return node;
   const flat = Children.toArray(node);
-  if (flat.every(isText)) return trRun(flat);
+  if (flat.every(isText)) return trRun(flat, l);
   const out: ReactNode[] = [];
   let run: (string | number)[] = [];
-  const flush = () => { if (run.length) { out.push(trRun(run)); run = []; } };
+  const flush = () => { if (run.length) { out.push(trRun(run, l)); run = []; } };
   for (const p of flat) {
     if (isText(p)) run.push(p);
     else { flush(); out.push(p); }

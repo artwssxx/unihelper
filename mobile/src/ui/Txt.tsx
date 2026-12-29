@@ -32,8 +32,8 @@ export function Txt({ v = "body", color, serif, style, noTranslate, children, ac
   const c = color === "white" ? "#fff" : color ? t[color] : v === "eyebrow" ? t.eyebrow : t.ink;
   const raw = noTranslate || lang === "ru";
   return (
-    <Text {...rest} accessibilityLabel={raw || !accessibilityLabel ? accessibilityLabel : tr(accessibilityLabel)} style={[STYLE[v], { color: c }, serif && { fontFamily: FONT.serif, letterSpacing: 0 }, style]}>
-      {raw ? children : trNode(children)}
+    <Text {...rest} accessibilityLabel={raw || !accessibilityLabel ? accessibilityLabel : tr(accessibilityLabel, lang)} style={[STYLE[v], { color: c }, serif && { fontFamily: FONT.serif, letterSpacing: 0 }, style]}>
+      {raw ? children : trNode(children, lang)}
     </Text>
   );
 }
