@@ -1,0 +1,148 @@
+#!/usr/bin/env node
+// Сверка базы знаний Юни с первоисточниками: открывает source_url каждого факта и ищет на странице цитату (excerpt).
+// Запуск: node scripts/knowledge/verify.mjs <файл.json …> [--out=отчёт.json] [--concurrency=6]
+// Итог по факту: ok — цитата найдена; partial — найдена заметная часть; missing — страница открылась, цитаты нет;
+// unreachable — страница не открылась (блокировка ботов, PDF, сеть). В базу берём ok/partial; остальное — на ручную проверку.
+import fs from "node:fs";
+
+const args = process.argv.slice(2);
+const files = args.filter((a) => !a.startsWith("--"));
+const opt = Object.fromEntries(args.filter((a) => a.startsWith("--")).map((a) => a.slice(2).split("=")));
+const CONC = Number(opt.concurrency ?? 6);
+
+const norm = (s) =>
+  String(s ?? "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&#39;|&apos;|&rsquo;|&lsquo;/g, "'")
+    .replace(/[‘’ʼ`´]/g, "'")
+    .replace(/[“”«»]/g, '"')
+    .replace(/[‐-―−]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const textOf = (html) =>
+  norm(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " "),
+  );
+
+// Один хост — по очереди и с паузой: сайты отвечают заглушкой на частые запросы.
+const hostQueue = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function viaHost(url, fn) {
+  const host = new URL(url).host;
+  const prev = hostQueue.get(host) ?? Promise.resolve();
+  const next = prev.then(() => sleep(400)).then(fn);
+  hostQueue.set(host, next.catch(() => {}));
+  return next;
+}
+
+const pages = new Map();
+async function page(url, fresh = false) {
+  if (!fresh && pages.has(url)) return pages.get(url);
+  const p = viaHost(url, async () => {
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(url, { signal: ctl.signal, redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (compatible; UniHelper-knowledge-check/1.0)", accept: "text/html,application/xhtml+xml,*/*" } });
+      clearTimeout(t);
+      if (!r.ok) return { err: `HTTP ${r.status}` };
+      const type = r.headers.get("content-type") ?? "";
+      if (!/text|html|json|xml/.test(type)) return { err: `тип ${type.split(";")[0]}` };
+      return { text: textOf(await r.text()) };
+    } catch (e) {
+      return { err: String(e?.cause?.code ?? e?.name ?? e).slice(0, 60) };
+    }
+  });
+  pages.set(url, p);
+  return p;
+}
+
+// Браузер (Playwright из окружения) — только для страниц, где обычной загрузки не хватило.
+let browser = null;
+const renderedPages = new Map();
+async function rendered(url) {
+  if (renderedPages.has(url)) return renderedPages.get(url);
+  const p = viaHost(url, async () => {
+    try {
+      if (!browser) {
+        const { createRequire } = await import("node:module");
+        const { chromium } = createRequire(import.meta.url)("playwright");
+        browser = await chromium.launch();
+      }
+      const ctx = await browser.newContext({ locale: "en-US" });
+      const pg = await ctx.newPage();
+      await pg.goto(url, { waitUntil: "networkidle", timeout: 30000 }).catch(() => pg.waitForTimeout(3000));
+      // Раскрыть аккордеоны и вкладки, где часто прячется нужный абзац.
+      const text = await pg.evaluate(() => {
+        document.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
+        return document.body.innerText + " " + document.body.textContent;
+      });
+      await ctx.close();
+      return { text: norm(text), via: "browser" };
+    } catch (e) {
+      return { err: String(e?.message ?? e).slice(0, 60) };
+    }
+  });
+  renderedPages.set(url, p);
+  return p;
+}
+
+// Цитата найдена целиком, или большая часть её «кусков» по 6 слов.
+function match(text, excerpt) {
+  const ex = norm(excerpt).replace(/^[."'…\s]+|[."'…\s]+$/g, "");
+  if (!ex) return "no-excerpt";
+  if (text.includes(ex)) return "ok";
+  // Цитата из нескольких кусков через «…» — каждый кусок ищем отдельно.
+  const parts = ex.split(/\s*(?:…|\.\.\.)\s*/).filter((x) => x.length >= 12);
+  if (parts.length > 1) {
+    const found = parts.filter((x) => text.includes(x) || match(text, x) !== "missing").length / parts.length;
+    return found === 1 ? "ok" : found >= 0.6 ? "partial" : "missing";
+  }
+  const words = ex.split(" ");
+  if (words.length < 6) return text.includes(ex.slice(0, 40)) ? "ok" : "missing";
+  const chunks = [];
+  for (let i = 0; i + 6 <= words.length; i += 3) chunks.push(words.slice(i, i + 6).join(" "));
+  const hit = chunks.filter((c) => text.includes(c)).length / chunks.length;
+  return hit >= 0.6 ? "partial" : "missing";
+}
+
+const facts = files.flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")).map((x) => ({ ...x, _file: f })));
+const out = [];
+let i = 0;
+async function worker() {
+  while (i < facts.length) {
+    const f = facts[i++];
+    const url = f.source_url ?? f.official_url;
+    const excerpt = f.excerpt ?? f.evidence?.[0]?.quote;
+    let p = await page(url);
+    let status = p.err ? "unreachable" : match(p.text, excerpt);
+    // Не нашли — ещё одна попытка с новой загрузкой (сайт мог отдать заглушку).
+    if (status === "missing") {
+      p = await page(url, true);
+      status = p.err ? "unreachable" : match(p.text, excerpt);
+    }
+    // Страница рисует текст скриптом (DAAD, study-in-germany) — открываем в браузере.
+    if (status === "missing" || (status === "unreachable" && !/тип application\/pdf/.test(p.err ?? ""))) {
+      const b = await rendered(url);
+      if (b.text) {
+        status = match(b.text, excerpt);
+        p = b;
+      }
+    }
+    out.push({ id: f.id ?? `${f.country ?? ""}:${f.field ?? ""}`, file: f._file.split("/").pop(), status, url, note: p.err ?? p.via ?? null });
+  }
+}
+await Promise.all(Array.from({ length: CONC }, worker));
+if (browser) await browser.close();
+
+const by = (s) => out.filter((x) => x.status === s).length;
+console.log(`проверено ${out.length}: ok ${by("ok")}, partial ${by("partial")}, missing ${by("missing")}, unreachable ${by("unreachable")}, без цитаты ${by("no-excerpt")}`);
+for (const x of out.filter((x) => x.status === "missing" || x.status === "no-excerpt")) console.log(`  ${x.status.padEnd(10)} ${x.id}  ${x.url}`);
+if (opt.out) fs.writeFileSync(opt.out, JSON.stringify(out, null, 1));

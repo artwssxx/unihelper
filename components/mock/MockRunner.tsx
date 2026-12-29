@@ -443,7 +443,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
           onFinish={submitModule}
         />
       ) : section === "reading" ? (
-        <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} />
+        <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} light={mode === "light"} />
       ) : isWriting ? (
         <WritingView a={a} setEssay={setEssay} hard={mode === "hard"} only={onlyTask} />
       ) : (

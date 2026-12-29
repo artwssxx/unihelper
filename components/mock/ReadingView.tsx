@@ -6,6 +6,7 @@ import type { ActiveAttempt } from "@/lib/mocks/client";
 import { LETTERS, moduleStats } from "@/lib/mocks/runnerUi";
 import PassageMarker from "./PassageMarker";
 import { FlagDot } from "./ReviewScreen";
+import { strategyFor } from "@/lib/mocks/hints";
 
 const SIZES = [15, 16, 18, 20];
 const SIZE_KEY = "uh-reading-fs";
@@ -17,6 +18,8 @@ export default function ReadingView(props: {
   goTo: (i: number) => void;
   toggleFlag: (qid: string) => void;
   onReview: () => void;
+  /** Лёгкий режим: у каждого блока вопросов — «Как решать такие задания». */
+  light?: boolean;
 }) {
   const { a } = props;
   const passages = a.att.passages ?? [];
@@ -86,6 +89,12 @@ export default function ReadingView(props: {
             return (
               <div key={q.id} className="space-y-3" data-q={i}>
                 {q.group && <p className="rounded-xl bg-primary-soft px-4 py-3 text-[0.9em] font-semibold leading-relaxed text-primary-ink">{q.group}</p>}
+                {q.group && props.light && strategyFor(q) && (
+                  <details className="rounded-xl border border-line px-4 py-2.5 text-[0.88em] leading-relaxed text-body">
+                    <summary className="cursor-pointer font-bold text-ink">Как решать такие задания</summary>
+                    <p className="mt-1.5">{strategyFor(q)}</p>
+                  </details>
+                )}
                 <div
                   className={`rounded-2xl border-[1.5px] bg-surface p-4 transition-colors ${i === a.cur ? "border-primary" : "border-line"}`}
                   onFocus={() => i !== a.cur && props.goTo(i)}

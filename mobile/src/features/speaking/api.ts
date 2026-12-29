@@ -6,7 +6,7 @@ import type { Take } from "./audio";
 
 // IELTS Speaking — те же запросы, что у сайта (app/(app)/mocks/speaking/page.tsx):
 // POST /api/mocks/speaking/transcribe — multipart: qid + audio (WAV 16 кГц, «answer.wav»)
-//   → { text, durationSec, confidence, longPauses, provider, flagged? } (flagged — у чтения вслух);
+//   → { text, durationSec, confidence, longPauses, flagged? } (flagged — у чтения вслух);
 // POST /api/mocks/speaking/evaluate — multipart: data = JSON { answers, read } + audio (запись Part 2, WAV до 4 МБ)
 //   → { result: SpeakingResult, attemptId, limited? }. 5 оценок ИИ в день, дальше — по правилам.
 // Аудио сервер нигде не хранит; на телефоне файл удаляется сразу после отправки. В историю (store.speaking) — только баллы.

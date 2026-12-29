@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getQuestion, isCorrect } from "@/lib/mocks/engine";
 import { verify } from "@/lib/mocks/token";
 import { ensurePoolQuestions } from "@/lib/server/readingPool";
+import { hintFor, strategyFor } from "@/lib/mocks/hints";
 
 const body = z.object({ token: z.string().max(200_000), qid: z.string().max(40), answer: z.string().max(200).optional(), hint: z.boolean().optional() });
 
@@ -15,6 +16,8 @@ export async function POST(req: Request) {
   await ensurePoolQuestions([parsed.data.qid]);
   const q = getQuestion(parsed.data.qid);
   if (!q) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (parsed.data.hint) return NextResponse.json({ hint: q.hint ?? "Перечитайте условие и исключите заведомо неверные варианты." });
-  return NextResponse.json({ correct: isCorrect(q, parsed.data.answer), answer: q.answer, accept: q.accept ?? [], explanation: q.explanation });
+  // Подсказка: своя подсказка вопроса или стратегия по типу задания (ответ не раскрывает).
+  if (parsed.data.hint) return NextResponse.json(hintFor(q));
+  const correct = isCorrect(q, parsed.data.answer);
+  return NextResponse.json({ correct, answer: q.answer, accept: q.accept ?? [], explanation: q.explanation, strategy: correct ? null : strategyFor(q) });
 }

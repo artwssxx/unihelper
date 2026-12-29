@@ -9,6 +9,7 @@ import { buildRwBank } from "./bank/satRw";
 import { buildReadingBank } from "./bank/ieltsReading";
 import type { Difficulty, DomainStat, MockResult, Mode, PublicQuestion, Question, ReviewItem, Section } from "./types";
 import { isPartial, partLevel, type MockScope } from "./scope";
+import { strategyFor } from "./hints";
 
 // Чистая логика моков: подбор вопросов, проверка, подсчёт. Без сети и хранилища — покрыта тестами.
 
@@ -317,6 +318,7 @@ export function buildResult(args: {
       review.push({
         id, domain: q.domain, skill: q.skill, difficulty: q.difficulty, stem: q.stem, passage: q.passage,
         choices: q.choices, answer: q.answer, given, correct, explanation: q.explanation, timeSec, module: m.module,
+        ...(correct ? {} : { strategy: strategyFor(q) ?? undefined }),
       });
       const key = args.section === "reading" ? q.skill : q.domain;
       const s = stats.get(key) ?? { domain: key, correct: 0, total: 0 };

@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const file = form?.get("audio");
   const qid = String(form?.get("qid") ?? "");
   if (!(file instanceof Blob) || !(speakingQuestion(qid) || readAloud(qid))) return NextResponse.json({ error: "invalid" }, { status: 400 });
-  if (file.size < 1000) return NextResponse.json({ text: "", durationSec: 0, confidence: null, longPauses: 0, provider: "none" });
+  if (file.size < 1000) return NextResponse.json({ text: "", durationSec: 0, confidence: null, longPauses: 0 });
   if (file.size > MAX_BYTES) return NextResponse.json({ error: "too_large" }, { status: 413 });
   const mime = /^audio\/(wav|x-wav|webm|ogg|mp4|mpeg)/.test(file.type) ? file.type.split(";")[0] : "audio/wav";
   try {
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     const ref = readAloud(qid);
     if (!ref) {
       const t = await transcribe(audio);
-      return NextResponse.json({ text: t.text.slice(0, 4000), durationSec: t.durationSec, confidence: t.confidence, longPauses: t.longPauses, provider: t.provider.split(":")[0] });
+      return NextResponse.json({ text: t.text.slice(0, 4000), durationSec: t.durationSec, confidence: t.confidence, longPauses: t.longPauses });
     }
     // Чтение вслух: все распознаватели в строгом режиме и, параллельно, ИИ слушает чтение с текстом перед глазами.
     // Основной текст — первый распознаватель; ошибки, услышанные другими, добавляются как найденные слова.
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     const [main, ...others] = all;
     const fromOthers = others.flatMap((t) => checkReading(ref.text, t.text).mismatches.map((m) => ({ word: m.expected, heard: m.heard, note: null })));
     const flagged = [...(listened ?? []), ...fromOthers].slice(0, 30);
-    return NextResponse.json({ text: main.text.slice(0, 4000), durationSec: main.durationSec, confidence: main.confidence, longPauses: main.longPauses, provider: all.map((t) => t.provider.split(":")[0]).join("+"), flagged });
+    return NextResponse.json({ text: main.text.slice(0, 4000), durationSec: main.durationSec, confidence: main.confidence, longPauses: main.longPauses, flagged });
   } catch (err) {
     console.error("[stt]", (err as Error).message.slice(0, 200));
     return NextResponse.json({ error: "stt_failed" }, { status: 502 });

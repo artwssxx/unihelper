@@ -25,6 +25,8 @@ export interface Check {
   answer: string;
   accept?: string[];
   explanation: string;
+  /** Как решать такие задания — для неверного ответа. */
+  strategy?: string | null;
 }
 
 /** Идущая попытка: хранится на телефоне после каждого ответа — можно выйти и продолжить. */

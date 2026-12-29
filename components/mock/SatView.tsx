@@ -7,7 +7,7 @@ import { LETTERS, keyAction, pickAnswer, toggleStrike } from "@/lib/mocks/runner
 import Calculator from "@/components/calc/Calculator";
 import QuestionGrid from "./QuestionGrid";
 
-type Check = { correct: boolean; answer: string; explanation: string };
+type Check = { correct: boolean; answer: string; explanation: string; strategy?: string | null };
 
 export default function SatView(props: {
   a: ActiveAttempt;
@@ -184,6 +184,7 @@ export default function SatView(props: {
             <div className={`mt-5 rounded-2xl px-5 py-4 text-[15px] leading-relaxed ${check.correct ? "bg-green-soft" : "bg-red-soft"}`}>
               <p className={`font-extrabold ${check.correct ? "text-green" : "text-red"}`}>{check.correct ? "Верно" : "Неверно"}</p>
               <p className="mt-1 text-ink">{check.explanation}</p>
+              {check.strategy && <p className="mt-2 text-body"><b className="text-ink">Как решать такие задания.</b> {check.strategy}</p>}
             </div>
           )}
         </div>

@@ -209,6 +209,11 @@ function Review({ items }: { items: ReviewItem[] }) {
                   </p>
                 )}
                 <p className="rounded-xl bg-primary-soft px-4 py-3 text-primary-ink">{it.explanation}</p>
+                {it.strategy && (
+                  <p className="rounded-xl border border-line px-4 py-3 text-body">
+                    <b className="text-ink">Как решать такие задания.</b> {it.strategy}
+                  </p>
+                )}
               </div>
             </details>
           );

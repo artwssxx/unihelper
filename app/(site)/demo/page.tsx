@@ -135,7 +135,7 @@ export default function DemoPage() {
           </div>
           <div className="card">
             <h3 className="text-lg font-extrabold">Стоимость ИИ</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-body">MVP работает на бесплатном тарифе Google Gemini. Провайдер переключается настройкой: при росте можно перейти на платную модель с лимитами по тарифам и кэшем ответов.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-body">MVP работает на бесплатных тарифах ИИ с запасными вариантами: если один недоступен, ответ даёт следующий. При росте можно перейти на платные тарифы с лимитами и кэшем ответов.</p>
           </div>
         </div>
       </section>

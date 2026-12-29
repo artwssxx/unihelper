@@ -53,6 +53,8 @@ export interface ReviewItem {
   given: string | null;
   correct: boolean;
   explanation: string;
+  /** Как решать такие задания (для неверных ответов) — стратегия по типу, lib/mocks/hints. */
+  strategy?: string;
   timeSec: number;
   module: number;
 }

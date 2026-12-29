@@ -5,7 +5,7 @@ import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop } from "react-nati
 import { fmtOf } from "@/lib/format";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { useTheme } from "~/theme/ThemeProvider";
-import { NIGHT } from "~/theme/tokens";
+import { FONT, NIGHT } from "~/theme/tokens";
 import { Card } from "~/ui/Card";
 import { Press } from "~/ui/Press";
 import { Segmented } from "~/ui/Segmented";
@@ -248,6 +248,12 @@ function ReviewRow({ it, n, open, onToggle }: { it: ReviewItem; n: number; open:
             <Glyph name="bulb" size={17} color={t.accent} />
             <Txt v="small" style={{ flex: 1, color: t.ink }}>{it.explanation}</Txt>
           </View>
+          {it.strategy ? (
+            <Txt v="small" style={{ color: t.muted }}>
+              <Txt v="small" style={{ color: t.ink, fontFamily: FONT.bold }}>Как решать такие задания. </Txt>
+              {it.strategy}
+            </Txt>
+          ) : null}
         </Animated.View>
       ) : null}
     </Animated.View>

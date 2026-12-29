@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { studentSnapshot } from "./advisorContext";
+import { studentSnapshot, timelineLine } from "./advisorContext";
 import { PROGRAMS } from "@/data/programs";
 import type { Profile } from "./types";
 
@@ -37,5 +37,24 @@ describe("контекст ассистента", () => {
     const s = studentSnapshot({ speaking: [sp("a", "2026-10-01T10:00:00Z", 5.5), sp("b", "2026-11-01T10:00:00Z", 6.5), sp("c", "2026-11-20T10:00:00Z", 6)] }, PROGRAMS, profile);
     expect(s).toContain("IELTS Speaking ≈ 6 (FC 6, LR —, GRA —, P —); попыток 3, прошлая ≈ 6.5, лучшая ≈ 6.5");
     expect(s).not.toContain("МОКИ: ещё не проходил.");
+  });
+});
+
+describe("timelineLine", () => {
+  const dec = new Date("2026-12-29T10:00:00+05:00");
+  it("10 класс в декабре — до сезона подачи ещё 9 месяцев", () => {
+    const l = timelineLine(10, dec);
+    expect(l).toContain("10 класс; школа заканчивается летом 2028");
+    expect(l).toContain("сентябрь 2027 – май 2028");
+    expect(l).toContain("до начала его сезона подачи 9 мес.");
+  });
+  it("11 класс в декабре — сезон подачи идёт сейчас", () => {
+    expect(timelineLine(11, dec)).toContain("сейчас идёт его сезон подачи");
+  });
+  it("11 класс в июне — сезон прошёл", () => {
+    expect(timelineLine(11, new Date("2027-06-10T10:00:00+05:00"))).toContain("сезон подачи этого года прошёл");
+  });
+  it("студент 1 курса", () => {
+    expect(timelineLine(12, dec)).toContain("1 курс вуза; уже окончил школу");
   });
 });

@@ -12,6 +12,7 @@ import { hasEnglishTrack, programLangsLabel } from "./languages";
 import { dayLessons, gpaLabel, shiftIso, upcomingHomework, type Diary, type DiaryLesson } from "./diary";
 import { tashToday } from "./eventWhen";
 import { profileGpa100 } from "./scoring/strength";
+import { cycleStartYear } from "./roadmap";
 
 const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
@@ -117,4 +118,26 @@ export function diaryLines(diary: Diary, profile: Profile | null, now = new Date
   if (hw.length) out.push(`- Домашка дальше: ${hw.map((h) => `${h.date} ${h.subject}: ${clip(h.text ?? "по ссылке", 120)}`).join("; ")}.`);
   if (diary.absences?.total) out.push(`- Пропусков: ${diary.absences.total}.`);
   return out;
+}
+
+const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+
+/**
+ * Где ученик во времени: класс, когда выпуск и когда его основной сезон подачи (сентябрь — весна следующего года).
+ * Юни опирается на это, чтобы не советовать «подай в январе» девятикласснику и не откладывать дела одиннадцатикласснику.
+ */
+export function timelineLine(grade: number, now = new Date()): string {
+  const start = cycleStartYear(grade, now);
+  const nowIdx = now.getFullYear() * 12 + now.getMonth();
+  const seasonFrom = start * 12 + 8; // сентябрь года начала сезона
+  const seasonTo = (start + 1) * 12 + 4; // май следующего года
+  const who = grade <= 11 ? `${grade} класс` : `${grade - 11} курс вуза`;
+  const grad = grade <= 11 ? `школа заканчивается летом ${start + 1}` : "уже окончил школу";
+  const where =
+    nowIdx < seasonFrom
+      ? `до начала его сезона подачи ${Math.max(1, seasonFrom - nowIdx)} мес. — время на экзамены, активности и оценки`
+      : nowIdx <= seasonTo
+        ? "сейчас идёт его сезон подачи — приоритет: сроки, документы, эссе, экзамены"
+        : "основной сезон подачи этого года прошёл — ближайший вариант: следующий набор или весенние/поздние наборы";
+  return `СРОКИ УЧЕНИКА: ${who}; ${grad}; сезон подачи — ${MONTHS[8]} ${start} – ${MONTHS[4]} ${start + 1} (учёба с осени ${start + 1}); ${where}. Сегодня ${MONTHS[now.getMonth()]} ${now.getFullYear()}.`;
 }

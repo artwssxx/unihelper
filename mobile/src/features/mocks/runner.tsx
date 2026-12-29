@@ -297,6 +297,12 @@ export function SatPane(props: {
               <Txt v="title" style={{ color: check.correct ? t.good : t.bad }}>{check.correct ? "Верно" : q.answerType === "mcq" ? `Неверно · правильный ответ ${check.answer}` : "Неверно"}</Txt>
             </View>
             <Txt v="small" style={{ color: t.ink }}>{check.explanation}</Txt>
+            {check.strategy ? (
+              <Txt v="small" style={{ color: t.muted }}>
+                <Txt v="small" style={{ color: t.ink, fontFamily: FONT.bold }}>Как решать такие задания. </Txt>
+                {check.strategy}
+              </Txt>
+            ) : null}
           </Animated.View>
         ) : null}
       </Animated.View>

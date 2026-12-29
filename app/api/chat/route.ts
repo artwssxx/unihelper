@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const headers = { "content-type": "text/plain; charset=utf-8", "x-remaining": String(quota.remaining) };
   if (!aiEnabled()) {
     return new Response(
-      "Демо-режим: ИИ-помощник заработает, когда в .env.local будет задан ANTHROPIC_API_KEY. Ваш профиль и подборка уже посчитаны правилами — их можно посмотреть на странице результата.",
+      "Юни сейчас не на связи. Твой профиль и подборка уже посчитаны правилами — их можно посмотреть в разделах «Вузы» и «План».",
       { headers },
     );
   }
