@@ -38,11 +38,11 @@ export default function EventsBlock({ t }: { t: LandingDict }) {
           <div className={ev.scene}>
             <i className={ev.glow} aria-hidden="true" />
             <div className={cx(ev.obj, ev.medal)}><div className={ev.float}>
-              <Image src={EV.medal.src} width={EV.medal.w} height={EV.medal.h} quality={90} sizes="(max-width: 860px) 26vw, 150px" alt="" />
+              <Image src={EV.medal.src} width={EV.medal.w} height={EV.medal.h} quality={90} sizes="(max-width: 860px) 62px, 90px" alt="" />
             </div></div>
             <div className={cx(ev.obj, ev.ticket)}><div className={ev.float}>
-              <Image src={EV.ticket.src} width={EV.ticket.w} height={EV.ticket.h} quality={90} sizes="(max-width: 860px) 70vw, 420px" alt={e.ticketAlt} />
-              <Spark x={20} y={24} size={46} /><Spark x={82} y={66} size={32} d={-3.4} />
+              <Image src={EV.ticket.src} width={EV.ticket.w} height={EV.ticket.h} quality={90} sizes="(max-width: 860px) 92vw, 540px" alt={e.ticketAlt} />
+              <Spark x={12} y={18} size={46} /><Spark x={90} y={12} size={32} d={-3.4} />
             </div></div>
             <div className={cx(ev.obj, ev.cal)}><div className={ev.float}>
               <Image src={EV.calendar.src} width={EV.calendar.w} height={EV.calendar.h} quality={90} sizes="(max-width: 860px) 26vw, 150px" alt="" />

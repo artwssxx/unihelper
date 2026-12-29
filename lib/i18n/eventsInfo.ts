@@ -11,7 +11,7 @@ type Qa = { q: string; a: string };
 export interface EventsInfoDict {
   hero: Title & { eyebrow: string; sub: string; cta: string; ctaMember: string; bot: string; facts: [string, string, string]; ticketAlt: string; medalAlt: string; calendarAlt: string };
   sw: { label: string; students: string; organizers: string };
-  types: Title & { eyebrow: string; text: string; items: [Item, Item, Item, Item, Item, Item, Item, Item]; medalAlt: string };
+  types: Title & { eyebrow: string; text: string; items: [Item, Item, Item, Item, Item, Item, Item, Item] };
   signup: Title & {
     eyebrow: string; text: string; points: [string, string, string, string];
     mock: { title: string; event: string; ready: string; share: string; fields: [string, string, string, string]; consent: string; btn: string };
@@ -62,7 +62,6 @@ const ru: EventsInfoDict = {
       { title: "Кейсы и клубы", text: "Кейс-чемпионаты и клубы по интересам." },
       { title: "Онлайн-контесты", text: "Codeforces, CodeChef и хакатоны Devpost — по твоему профилю." },
     ],
-    medalAlt: "Золотая медаль на ленте",
   },
   signup: {
     eyebrow: "ЗАПИСЬ В ОДНО КАСАНИЕ", titlePre: "Анкета уже ", titleAccent: "заполнена", titlePost: ".",
@@ -215,7 +214,6 @@ const uz: EventsInfoDict = {
       { title: "Keyslar va klublar", text: "Keys-chempionatlar va qiziqishlar bo‘yicha klublar." },
       { title: "Onlayn musobaqalar", text: "Codeforces, CodeChef va Devpost xakatonlari — profilingga ko‘ra." },
     ],
-    medalAlt: "Lentadagi oltin medal",
   },
   signup: {
     eyebrow: "BIR BOSISHDA YOZILISH", titlePre: "So‘rovnoma allaqachon ", titleAccent: "to‘ldirilgan", titlePost: ".",
@@ -368,7 +366,6 @@ const en: EventsInfoDict = {
       { title: "Cases and clubs", text: "Case championships and interest clubs." },
       { title: "Online contests", text: "Codeforces, CodeChef and Devpost hackathons — matched to your profile." },
     ],
-    medalAlt: "Gold medal on a ribbon",
   },
   signup: {
     eyebrow: "ONE-TAP SIGN-UP", titlePre: "Your questionnaire is ", titleAccent: "already", titlePost: " done.",

@@ -191,15 +191,15 @@ function Hero({ t }: { t: T }) {
       <div className={cx(n.cl, n.clB, e.cloudB)} aria-hidden="true" />
       <div className={e.scene}>
         <i className={e.halo} aria-hidden="true" />
-        <Obj r={EV.medal} alt={h.medalAlt} sizes="(max-width: 980px) 30vw, 14vw" className={e.sMedal}>
-          <Spark x={46} y={60} size={34} d={-2.2} />
+        <Obj r={EV.medal} alt={h.medalAlt} sizes="(max-width: 980px) 16vw, 9vw" className={e.sMedal}>
+          <Spark x={34} y={74} size={34} d={-2.2} />
         </Obj>
-        <Obj r={EV.ticket} alt={h.ticketAlt} sizes="(max-width: 980px) 74vw, 34vw" className={e.sTicket} priority>
-          <Spark x={18} y={22} size={48} />
-          <Spark x={84} y={70} size={36} d={-3.6} />
+        <Obj r={EV.ticket} alt={h.ticketAlt} sizes="(max-width: 980px) 84vw, 42vw" className={e.sTicket} priority>
+          <Spark x={14} y={20} size={48} />
+          <Spark x={88} y={14} size={34} d={-3.6} />
         </Obj>
-        <Obj r={EV.calendar} alt={h.calendarAlt} sizes="(max-width: 980px) 30vw, 14vw" className={e.sCal}>
-          <Spark x={70} y={18} size={30} d={-1.2} />
+        <Obj r={EV.calendar} alt={h.calendarAlt} sizes="(max-width: 980px) 22vw, 13vw" className={e.sCal}>
+          <Spark x={24} y={10} size={30} d={-1.2} />
         </Obj>
       </div>
       <div className={cx(n.cl, n.clF, e.cloudF)} aria-hidden="true" />
@@ -263,16 +263,10 @@ function Switch({ t, reduce }: { t: T; reduce: boolean }) {
 const TYPE_ICONS = [I.Award, I.Keyboard, I.Globe, I.Book, I.Play, I.Users, I.Target, I.Timer];
 
 function Types({ t }: { t: T }) {
-  const rest = useRest<HTMLDivElement>();
   return (
     <div className={e.sec}>
-      <div className={cx(n.wrap, e.typesTop)}>
+      <div className={n.wrap}>
         <Head eyebrow={t.types.eyebrow} t={t.types} lead={t.types.text} />
-        <div className={e.typesObj} ref={rest}>
-          <Obj r={EV.medal} alt={t.types.medalAlt} sizes="(max-width: 860px) 40vw, 220px" className={e.objStatic}>
-            <Spark x={40} y={58} size={40} d={-1.4} />
-          </Obj>
-        </div>
       </div>
       <div className={n.wrap}>
         <ul className={cx(e.types, s.reveal)}>
@@ -545,9 +539,9 @@ function Organizers({ t }: { t: T }) {
         </div>
         <div className={e.orgScene}>
           <i className={e.halo} aria-hidden="true" />
-          <Obj r={EV.megaphone} alt={o.megaphoneAlt} sizes="(max-width: 980px) 64vw, 30vw" className={e.sMega}>
-            <Spark x={30} y={30} size={44} d={-0.8} />
-            <Spark x={78} y={62} size={30} d={-3.2} />
+          <Obj r={EV.megaphone} alt={o.megaphoneAlt} sizes="(max-width: 980px) 70vw, 34vw" className={e.sMega}>
+            <Spark x={58} y={34} size={44} d={-0.8} />
+            <Spark x={92} y={12} size={30} d={-3.2} />
           </Obj>
         </div>
       </div>
@@ -569,9 +563,10 @@ function Organizers({ t }: { t: T }) {
           </div>
         </article>
         <article className={cx(n.panel, e.checkin, s.reveal)}>
-          <Obj r={EV.badge} alt={o.badgeAlt} sizes="(max-width: 860px) 40vw, 180px" className={e.badgeObj}>
-            <Spark x={50} y={62} size={30} d={-2.6} />
+          <Obj r={EV.badge} alt={o.badgeAlt} sizes="(max-width: 860px) 62px, 84px" className={e.badgeObj}>
+            <Spark x={46} y={78} size={26} d={-2.6} />
           </Obj>
+          <span className={e.cardIc}><I.QrIcon size={20} /></span>
           <h3 className={n.h3}>{c.checkin.title}</h3>
           <p>{c.checkin.text}</p>
         </article>
@@ -665,7 +660,8 @@ function Final({ t }: { t: T }) {
     <section className={e.final} ref={rest}>
       <div className={e.finalScene}>
         <div className={cx(n.cl, n.clB, e.cloudB2)} aria-hidden="true" />
-        <Obj r={EV.ticket} alt="" sizes="(max-width: 860px) 60vw, 300px" className={e.finalObj}>
+        <i className={e.finalHalo} aria-hidden="true" />
+        <Obj r={EV.ticket} alt="" sizes="(max-width: 860px) 80vw, 430px" className={e.finalObj}>
           <Spark x={24} y={26} size={36} d={-1} />
         </Obj>
         <div className={cx(n.cl, n.clF, e.cloudF2)} aria-hidden="true" />
