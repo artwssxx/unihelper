@@ -99,7 +99,7 @@ export function uniFactsLine(name: string, country: string, f: UniFacts | null):
       u.tuition != null ? `обучение и сборы для приезжих ${usd(u.tuition)} в год` : null,
       u.total != null ? `полная стоимость года ${usd(u.total)}` : null,
     ].filter(Boolean);
-    if (us.length) parts.push(`${us.join(", ")} [источник: College Scorecard${u.release ? `, ${u.release}` : ""}]`);
+    if (us.length) parts.push(`${u.campus ? `цифры по кампусу ${u.campus}: ` : ""}${us.join(", ")} [источник: College Scorecard${u.release ? `, ${u.release}` : ""}]`);
   }
   const kf = (f.keyFacts ?? [])
     .filter((x) => !x.unverified && isFactField(x.field))
