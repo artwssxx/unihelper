@@ -2,7 +2,7 @@ import "server-only";
 import { appUrl, parseCommand, type TgUpdate } from "@/lib/telegram/bot";
 import {
   ACCEPTED_TEXT, ACCOUNT_FOUND, ACCOUNT_MISSING, ASK_NAME, ASK_READY, ASK_REASON, BETA_INTRO, DECLINED_READY, REJECTED_TEXT,
-  accountPrompt, betaLink, betaSummary, checkName, checkReason, isBetaStart, parseBetaCallback, readyKeyboard, resolvedLine, resumeText, staffCard,
+  accountPrompt, appendReason, betaLink, betaSummary, checkName, checkReason, isBetaStart, parseBetaCallback, readyKeyboard, reasonDraft, resolvedLine, resumeText, staffCard,
   type BetaApp,
 } from "@/lib/telegram/beta";
 import { SITE_URL } from "@/lib/site";
@@ -124,6 +124,27 @@ export async function handleBetaUpdate(u: TgUpdate): Promise<boolean> {
       await say(chat, ASK_REASON);
       return true;
     }
+    if (c.kind === "reason") {
+      if (a.status !== "draft" || a.step !== "reason") {
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Этот шаг уже пройден" });
+        return true;
+      }
+      if (cq.message) await tg("editMessageReplyMarkup", { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } });
+      if (!c.done) {
+        await tg("answerCallbackQuery", { callback_query_id: cq.id });
+        await patch(db, a.id, { reason: null });
+        await say(chat, ASK_REASON);
+        return true;
+      }
+      const r = checkReason(a.reason ?? "");
+      if (!r.ok) {
+        await tg("answerCallbackQuery", { callback_query_id: cq.id, text: r.error, show_alert: true });
+        return true;
+      }
+      await tg("answerCallbackQuery", { callback_query_id: cq.id });
+      await askAccountOrSubmit(db, { ...a, reason: r.value }, chat);
+      return true;
+    }
     // «Я создал(а) аккаунт»
     if (a.status !== "awaiting_account") {
       await tg("answerCallbackQuery", { callback_query_id: cq.id, text: a.status === "submitted" ? "Заявка уже у команды" : "Сначала ответь на вопросы" });
@@ -161,6 +182,11 @@ export async function handleBetaUpdate(u: TgUpdate): Promise<boolean> {
     const a = await active(db, m.from.id);
     if (a) {
       if (a.status === "awaiting_account") return askAccountOrSubmit(db, a, m.chat.id).then(() => true);
+      if (a.status === "draft" && a.step === "reason" && a.reason) {
+        const d = reasonDraft(a.reason);
+        await say(m.chat.id, d.text, d.reply_markup ? { reply_markup: d.reply_markup } : {});
+        return true;
+      }
       await say(m.chat.id, resumeText(a), a.step === "ready" && a.status === "draft" ? { reply_markup: readyKeyboard() } : {});
       return true;
     }
@@ -187,11 +213,11 @@ export async function handleBetaUpdate(u: TgUpdate): Promise<boolean> {
     await say(m.chat.id, ASK_READY, { reply_markup: readyKeyboard() });
     return true;
   }
-  const r = checkReason(m.text);
-  if (!r.ok) return say(m.chat.id, `${r.error}\n\n${ASK_REASON}`).then(() => true);
-  const next: Row = { ...a, reason: r.value };
-  await patch(db, a.id, { reason: r.value });
-  await askAccountOrSubmit(db, next, m.chat.id);
+  // Ответ на 3-й вопрос можно присылать несколькими сообщениями: копим и идём дальше только по «Готово».
+  const reason = appendReason(a.reason, m.text);
+  await patch(db, a.id, { reason });
+  const draft = reasonDraft(reason);
+  await say(m.chat.id, draft.text, draft.reply_markup ? { reply_markup: draft.reply_markup } : {});
   return true;
 }
 

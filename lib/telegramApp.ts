@@ -120,6 +120,17 @@ export function setTgThemeMode(mode: TgThemeMode) {
     else localStorage.setItem(THEME_KEY, mode);
   } catch {}
   themeSubs.forEach((f) => f());
+  // Сразу и без анимации: в WebView Telegram переход через View Transitions бывает ненадёжным, а связка
+  // (TelegramBridge) не подключается, если Telegram открыл страницу без initData (например, кнопкой клавиатуры).
+  applyTgTheme();
+}
+/** Поставить на странице тему мини-приложения (выбор ученика или схема Telegram) без анимации. */
+export function applyTgTheme() {
+  if (typeof document === "undefined") return;
+  const scheme = (window as unknown as { Telegram?: { WebApp?: { colorScheme?: "light" | "dark" } } }).Telegram?.WebApp?.colorScheme;
+  const want = tgTheme(getTgThemeMode(), scheme);
+  const root = document.documentElement;
+  if (root.dataset.theme !== want) root.dataset.theme = want;
 }
 function subscribeTheme(cb: () => void) {
   themeSubs.add(cb);

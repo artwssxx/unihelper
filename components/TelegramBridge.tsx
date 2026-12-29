@@ -4,7 +4,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getWebApp, setTgSheet, subscribeTgTheme, tgSupports, tgWantedTheme, useTgSheet, type WebApp } from "@/lib/telegramApp";
 import { tgBackFallback, tgBackInApp, tgShowBack } from "@/lib/tgShell";
-import { switchTheme } from "@/lib/themeSwitch";
 
 // Связка с Telegram Mini App: режим «кабинет как приложение» (data-tg), кнопка «Назад» Telegram, тема,
 // цвета шапки и нижней полосы, отступы безопасной зоны, без закрытия приложения свайпом вниз.
@@ -57,16 +56,16 @@ export default function TelegramBridge() {
         if (tgSupports(wa, "7.10")) wa.setBottomBarColor?.(bg);
       } catch {}
     };
-    const follow = (animate: boolean) => {
+    // Без анимации View Transitions: в WebView Telegram она бывает ненадёжной (тема «не менялась»).
+    const follow = () => {
       const want = tgWantedTheme(wa);
       if (root.dataset.theme === want) return paint();
-      if (animate) switchTheme(want);
-      else root.dataset.theme = want;
+      root.dataset.theme = want;
     };
     const mo = new MutationObserver(paint);
     mo.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    follow(false);
-    const onTg = () => follow(true);
+    follow();
+    const onTg = () => follow();
     wa.onEvent?.("themeChanged", onTg);
     const off = subscribeTgTheme(onTg);
     return () => {

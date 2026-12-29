@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountPrompt, betaLink, betaSummary, checkName, checkReason, isBetaStart, parseBetaCallback, resumeText, staffCard, type BetaApp } from "./beta";
+import { accountPrompt, appendReason, betaLink, betaSummary, checkName, checkReason, isBetaStart, parseBetaCallback, reasonDraft, resumeText, staffCard, type BetaApp } from "./beta";
 
 const app = (o: Partial<BetaApp> = {}): BetaApp => ({
   id: "0b6a3c1e-2f4d-4a5b-9c8d-7e6f5a4b3c2d", telegram_id: 42, username: "aziz", full_name: "Азиз Каримов", ready: true,
@@ -35,6 +35,9 @@ describe("кнопки", () => {
     expect(parseBetaCallback("bt:ready:y")).toEqual({ kind: "ready", yes: true });
     expect(parseBetaCallback("bt:ready:n")).toEqual({ kind: "ready", yes: false });
     expect(parseBetaCallback("bt:check")).toEqual({ kind: "check" });
+    expect(parseBetaCallback("bt:rs:ok")).toEqual({ kind: "reason", done: true });
+    expect(parseBetaCallback("bt:rs:redo")).toEqual({ kind: "reason", done: false });
+    expect(parseBetaCallback("bt:rs:x")).toBeNull();
     expect(parseBetaCallback(`bt:ok:${app().id}`)).toEqual({ kind: "decide", id: app().id, accept: true });
     expect(parseBetaCallback("bt:no:not-a-uuid")).toBeNull();
     expect(parseBetaCallback("ap:ok:1")).toBeNull();
@@ -59,5 +62,23 @@ describe("команде", () => {
     expect(betaSummary([{ status: "submitted" }, { status: "accepted" }, { status: "submitted" }], "L")).toContain("Ждут решения: 2");
     expect(resumeText(app({ status: "draft", step: "reason" }))).toMatch(/Почему/);
     expect(resumeText(app({ status: "submitted" }))).toMatch(/ждём ответа/);
+  });
+});
+
+describe("ответ на 3-й вопрос несколькими сообщениями", () => {
+  it("сообщения копятся, «Готово» появляется только когда ответ полный", () => {
+    const one = appendReason(null, "Хочу помочь сделать приложение лучше.");
+    const d1 = reasonDraft(one);
+    expect(d1.text).toContain("отправь ещё сообщение");
+    expect(JSON.stringify(d1.reply_markup)).not.toContain("bt:rs:ok");
+    const two = appendReason(one, "Каждый день готовлюсь к IELTS и SAT.");
+    expect(two).toBe("Хочу помочь сделать приложение лучше.\nКаждый день готовлюсь к IELTS и SAT.");
+    const d2 = reasonDraft(two);
+    expect(JSON.stringify(d2.reply_markup)).toContain("bt:rs:ok");
+    expect(JSON.stringify(d2.reply_markup)).toContain("bt:rs:redo");
+  });
+  it("текст экранируется и не длиннее 1000 символов", () => {
+    expect(reasonDraft("<b>Хочу</b> помочь. Очень хочу помочь проекту.").text).toContain("&lt;b&gt;");
+    expect(appendReason("а".repeat(990), "б".repeat(50)).length).toBe(1000);
   });
 });

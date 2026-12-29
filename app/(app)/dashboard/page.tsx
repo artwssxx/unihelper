@@ -96,7 +96,7 @@ export default function Dashboard() {
   const first = store?.contact?.fullName?.split(/\s+/)[0];
   const today = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
   const hour = new Date().getHours();
-  const hello = hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
+  const hello = hour < 5 ? "Доброй ночи" : hour < 12 ? "Доброе утро" : hour < 18 ? "Добрый день" : "Добрый вечер";
   const top = data.steps[0]?.i;
 
   return (
