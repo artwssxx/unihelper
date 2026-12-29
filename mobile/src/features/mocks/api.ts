@@ -12,30 +12,33 @@ export class MockError extends Error {
   }
 }
 
-async function post(path: string, body: unknown): Promise<{ status: number; json: Record<string, unknown> | null }> {
-  const res = await api(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+async function post(path: string, body: unknown, extra?: Record<string, string>): Promise<{ status: number; json: Record<string, unknown> | null }> {
+  const res = await api(path, { method: "POST", headers: { "content-type": "application/json", ...extra }, body: JSON.stringify(body) });
   const json = (await res.json().catch(() => null)) as Record<string, unknown> | null;
   return { status: res.status, json };
 }
 
-export async function startAttempt(p: { exam: Exam; section: NativeSection; scope: MockScope; seen: string[]; profileId: string | null }): Promise<AttemptPayload> {
+export async function startAttempt(p: { exam: Exam; section: NativeSection; scope: MockScope; seen: string[]; profileId: string | null; mode?: "light" | "hard" }): Promise<AttemptPayload> {
   const s = p.scope;
+  const mode = p.mode ?? "light";
   let r: Awaited<ReturnType<typeof post>>;
   try {
     r = await post("/api/mocks/start", {
       exam: p.exam,
       section: p.section,
-      // В приложении только лёгкий режим: хард — в браузере на компьютере.
-      mode: "light",
+      // Хард в приложении: «полный экран» — само приложение на переднем плане (lib/mocks/hardApp.ts).
+      mode,
       seen: p.seen,
-      device: { telegram: false, coarse: true },
+      device: { telegram: false, coarse: true, app: true },
       profileId: p.profileId,
       scope: s.kind === "full" ? null : { part: s.kind, topic: s.kind === "topic" ? s.topic : null, n: s.kind === "passage" || s.kind === "task" ? s.n : null },
-    });
+    }, { "x-uh-app": "1" });
   } catch {
     throw new MockError("network", "Нет связи с сервером. Проверь интернет и попробуй ещё раз.");
   }
   if (r.status === 429) throw new MockError("rate", "Слишком много попыток подряд. Подожди минуту и начни снова.");
+  if (r.status === 402) throw new MockError("pro", "Хард-режим — в Pro. Или открой одну попытку за UniCoins.");
+  if (r.status === 403) throw new MockError("hard", "Хард-режим сейчас недоступен. Обнови приложение или пройди мок в лёгком режиме.");
   const att = r.json as unknown as AttemptPayload | null;
   if (r.status >= 400 || !att?.token || !Array.isArray(att.questions) || !att.questions.length) throw new MockError("start", "Не удалось собрать мок. Попробуй ещё раз.");
   return att;
@@ -185,4 +188,21 @@ export async function pushHistory(item: MockHistoryItem, seen: string[]): Promis
   const list = (await readPending()).filter((p) => p.item.attemptId !== item.attemptId);
   await AsyncStorage.setItem(PENDING, JSON.stringify([...list, { item, seen }])).catch(() => {});
   return flushPending();
+}
+
+/** Хард-режим: сообщаем серверу о прерывании (попытка закрывается, балл не засчитывается). */
+export async function reportViolation(token: string, type: "tab_hidden" | "blur" | "unload"): Promise<void> {
+  try { await post("/api/mocks/event", { token, type }); } catch {}
+}
+
+/** Разбор прерванной попытки: правильные ответы и решения по тем же вопросам (сервер считает попытку прерванной). */
+export async function fetchReview(token: string, answers: Record<string, string>): Promise<MockResult["review"] | null> {
+  try {
+    const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== "").map(([k, v]) => [k, v.slice(0, 200)]));
+    const r = await post("/api/mocks/review", { token, answers: clean });
+    const review = r.json?.review;
+    return r.status < 400 && Array.isArray(review) ? (review as MockResult["review"]) : null;
+  } catch {
+    return null;
+  }
 }

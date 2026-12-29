@@ -22,7 +22,7 @@ const body = z.object({
   section: z.enum(["math", "rw", "reading", "writing"]),
   mode: z.enum(["light", "hard"]),
   seen: z.array(z.string().max(40)).max(3000).optional(),
-  device: z.object({ telegram: z.boolean(), coarse: z.boolean() }).optional(),
+  device: z.object({ telegram: z.boolean(), coarse: z.boolean(), app: z.boolean().optional() }).optional(),
   profileId: z.string().max(64).nullish(),
   /** Часть мока: один модуль, тема, пассаж или задание (см. lib/mocks/scope.ts). */
   scope: z.object({ part: z.string().max(20).nullish(), topic: z.string().max(60).nullish(), n: z.union([z.number(), z.string().max(2)]).nullish() }).nullish(),
@@ -49,7 +49,10 @@ export async function POST(req: Request) {
   // Writing без Pro — тренировка: без оценки ИИ (её решает /api/mocks/writing), хард-режим — по общим правилам ниже.
 
   // Хард-режим: только браузер на компьютере, вне Telegram (на телефоне уведомления дают ложные срабатывания).
-  if (mode === "hard" && (isMobileUA(req.headers.get("user-agent") ?? "") || device?.telegram || device?.coarse)) {
+  // Хард: компьютер вне Telegram или приложение UniHelper — там свой «полный экран»: выход из приложения прерывает
+  // попытку (lib/mocks/hardApp.ts). Мобильный браузер и Telegram — только лёгкий режим.
+  const nativeApp = device?.app === true && req.headers.get("x-uh-app") === "1";
+  if (mode === "hard" && !nativeApp && (isMobileUA(req.headers.get("user-agent") ?? "") || device?.telegram || device?.coarse)) {
     return NextResponse.json({ error: "hard_desktop_only" }, { status: 403 });
   }
   if (mode === "hard" && !limits.hardMode && !(await consumeUnlock(req, "hard_mock"))) {

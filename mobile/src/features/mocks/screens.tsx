@@ -5,24 +5,43 @@ import Animated, { Easing, FadeIn, FadeInDown, FadeInUp, FadeOutUp, ZoomIn, useA
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
+import { Press } from "~/ui/Press";
+import { Segmented } from "~/ui/Segmented";
+import { CoinGlyph } from "~/features/coins/glyphs";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
 import { SECTION_TITLE, fmtTime, glyphFor, isPartial, questionsWord, scopeLabel, specLines, toneFor } from "./catalog";
-import { Glyph } from "./glyphs";
+import { Glyph, type GlyphName } from "./glyphs";
 import { GlyphBadge, RoundButton } from "./ui";
-import type { Active, Exam, MockScope, NativeSection } from "./types";
+import { ReviewList } from "./result";
+import type { Active, Exam, MockScope, NativeSection, ReviewItem } from "./types";
 
-// Экраны вокруг мока: перед стартом, между модулями, ожидание ответа сервера, пауза.
+// Экраны вокруг мока: перед стартом, между модулями, ожидание ответа сервера, пауза, прерывание хард-попытки.
+
+const HARD_RULES: { glyph: GlyphName; text: string; strong?: boolean }[] = [
+  { glyph: "lock", text: "Не выходи из приложения до конца модуля: свернул, открыл другое приложение или ответил на звонок — попытка прервана.", strong: true },
+  { glyph: "pause", text: "Таймер идёт на сервере: паузы нет, перезапуск приложения не останавливает время." },
+  { glyph: "bulb", text: "Подсказок и проверки ответа нет — разбор после сдачи." },
+  { glyph: "xCircle", text: "Скриншоты и запись экрана отключены." },
+  { glyph: "spark", text: "Перед стартом включи «Не беспокоить» и поставь телефон на зарядку." },
+];
 
 /** Перед стартом: что внутри, сколько длится, правила лёгкого режима. */
 export function Intro(props: {
   exam: Exam; section: NativeSection; scope: MockScope; busy: boolean; error: string | null; other: Active | null; onStart: () => void; onClose: () => void;
   lock: { text: string; label: string; onPart: () => void } | null;
+  /** Хард-режим: выбранный режим, переключатель (нет — хард для этого мока недоступен), согласие и открытие за монеты. */
+  mode: "light" | "hard";
+  onMode?: (m: "light" | "hard") => void;
+  agree: boolean;
+  onAgree: (v: boolean) => void;
+  coin: { price: number; busy: boolean; onBuy: () => void } | null;
 }) {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { section, scope } = props;
   const sat = props.exam === "sat";
+  const hard = props.mode === "hard";
   const [fam, ...rest] = SECTION_TITLE[section].split(" · ");
   return (
     <View style={{ flex: 1 }}>
@@ -32,19 +51,43 @@ export function Intro(props: {
         <Animated.View entering={FadeInDown.duration(520)} style={{ gap: 14, marginTop: 6 }}>
           <Breathing><GlyphBadge glyph={glyphFor(section)} tone={toneFor(section)} size={68} /></Breathing>
           <View style={{ gap: 4 }}>
-            <Txt v="eyebrow">{`${fam} · лёгкий режим`}</Txt>
+            <Txt v="eyebrow">{hard ? `${fam} · хард-режим` : `${fam} · лёгкий режим`}</Txt>
             <Txt v="h1">{rest.join(" · ")}</Txt>
             {isPartial(scope) ? <Txt v="h3" serif style={{ color: t.acc, fontSize: 24, lineHeight: 28 }}>{scopeLabel(scope)}</Txt> : null}
           </View>
         </Animated.View>
+        {props.onMode ? (
+          <View style={{ gap: 8 }}>
+            <Segmented<"light" | "hard"> items={[{ key: "light", label: "Лёгкий" }, { key: "hard", label: "Хард" }]} value={props.mode} onChange={props.onMode} />
+            <Txt v="small" color="muted">{hard ? "Как на экзамене: жёсткий таймер, без паузы и подсказок. Результат идёт в силу профиля." : "Тренировка: таймер можно остановить, есть подсказка и проверка ответа."}</Txt>
+          </View>
+        ) : null}
         <View style={{ gap: 2 }}>
-          {specLines(section, scope).map((l, i) => (
+          {specLines(section, scope, props.mode).map((l, i) => (
             <Animated.View key={l.text} entering={FadeInDown.delay(120 + i * 60).duration(420)} style={styles.spec}>
               <View style={[styles.specIcon, { backgroundColor: t.fill }]}><Glyph name={l.glyph} size={18} color={t.accent} /></View>
               <Txt style={{ flex: 1 }}>{l.text}</Txt>
             </Animated.View>
           ))}
         </View>
+        {hard ? (
+          <Animated.View entering={FadeInDown.duration(320)} style={[styles.hardBox, { backgroundColor: t.surface, borderColor: t.line }]}>
+            <Txt v="title">Правила хард-режима</Txt>
+            {HARD_RULES.map((r) => (
+              <View key={r.text} style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
+                <Glyph name={r.glyph} size={17} color={r.strong ? t.warn : t.accent} />
+                <Txt v="small" style={{ flex: 1, color: r.strong ? t.ink : t.muted, fontWeight: r.strong ? "700" : undefined }}>{r.text}</Txt>
+              </View>
+            ))}
+            <Txt v="tiny" color="faint">Честно: хард-режим не видит второе устройство. Это тренировка самодисциплины, а не прокторинг.</Txt>
+            <Press onPress={() => props.onAgree(!props.agree)} haptic="select" accessibilityRole="checkbox" accessibilityState={{ checked: props.agree }} style={[styles.agree, { borderColor: props.agree ? t.accent : t.line2, backgroundColor: props.agree ? t.infoBg : "transparent" }]}>
+              <View style={[styles.box, { borderColor: props.agree ? t.accent : t.line2, backgroundColor: props.agree ? t.accent : "transparent" }]}>
+                {props.agree ? <Glyph name="check" size={14} color={t.onCta} /> : null}
+              </View>
+              <Txt v="small" style={{ flex: 1, color: t.ink }}>Понимаю: выход из приложения до конца завершит попытку без балла</Txt>
+            </Press>
+          </Animated.View>
+        ) : null}
         {sat && scope.kind === "full" ? (
           <Animated.View entering={FadeIn.delay(500)} style={[styles.note, { backgroundColor: t.infoBg }]}>
             <Glyph name="layers" size={18} color={t.accent} />
@@ -66,7 +109,7 @@ export function Intro(props: {
             <Txt v="small" style={{ flex: 1, color: t.ink }}>{`Незаконченный мок «${SECTION_TITLE[props.other.section]}» будет заменён этим.`}</Txt>
           </View>
         ) : null}
-        <Txt v="small" color="faint">Балл мока — примерная оценка диапазоном, а не официальный результат. Лёгкий режим в силу профиля не идёт. Хард-режим — в браузере на компьютере.</Txt>
+        <Txt v="small" color="faint">{hard ? "Балл мока — примерная оценка диапазоном, а не официальный результат. Хард-мок идёт в силу профиля с пометкой «по моку»." : "Балл мока — примерная оценка диапазоном, а не официальный результат. Лёгкий режим в силу профиля не идёт."}</Txt>
         {props.error ? (
           <Animated.View entering={FadeInDown.duration(260)} style={[styles.note, { backgroundColor: t.badBg }]}>
             <Glyph name="xCircle" size={18} color={t.bad} />
@@ -80,9 +123,21 @@ export function Intro(props: {
             <Button title={props.lock.label} onPress={props.lock.onPart} icon={<Glyph name="play" size={18} color={t.onCta} fill={t.onCta} />} />
             <Button title="Подробнее о Pro" kind="ghost" onPress={() => router.push("/pro")} />
           </>
+        ) : props.coin ? (
+          <>
+            <Button title={`Открыть за ${props.coin.price} UniCoins`} loading={props.coin.busy} onPress={props.coin.onBuy} icon={<CoinGlyph size={20} />} />
+            <Button title="Подробнее о Pro" kind="ghost" onPress={() => router.push("/pro")} />
+          </>
         ) : (
-          <Button title={props.busy ? "Готовим вопросы…" : "Начать мок"} loading={props.busy} onPress={props.onStart} icon={<Glyph name="play" size={18} color={t.onCta} fill={t.onCta} />} />
+          <Button
+            title={props.busy ? "Готовим вопросы…" : hard ? "Начать хард-мок" : "Начать мок"}
+            loading={props.busy}
+            disabled={hard && !props.agree}
+            onPress={props.onStart}
+            icon={<Glyph name={hard ? "lock" : "play"} size={18} color={t.onCta} fill={hard ? "none" : t.onCta} />}
+          />
         )}
+        {hard && !props.agree && !props.coin && !props.lock ? <Txt v="tiny" color="faint" style={{ textAlign: "center" }}>Отметь, что правила понятны</Txt> : null}
       </View>
     </View>
   );
@@ -216,6 +271,57 @@ export function Closed({ onNew, onBack }: { onNew: () => void; onBack: () => voi
   );
 }
 
+/** Хард-попытка прервана: что случилось, что сохранилось, разбор и как дойти до конца в следующий раз. */
+export function Interrupted(props: {
+  reason: string;
+  answered: number;
+  review: ReviewItem[] | null;
+  reviewBusy: boolean;
+  onReview: () => void;
+  onNew: () => void;
+  onBack: () => void;
+}) {
+  const { t } = useTheme();
+  const ins = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1 }}>
+      <Sky />
+      <ScrollView contentContainerStyle={{ paddingTop: ins.top + 24, paddingHorizontal: 22, paddingBottom: 24, gap: 14 }} showsVerticalScrollIndicator={false}>
+        <Animated.View entering={ZoomIn.duration(380)} style={[styles.bigCheck, { backgroundColor: t.warnBg, borderColor: t.warn, alignSelf: "center" }]}>
+          <Glyph name="lock" size={36} color={t.warn} />
+        </Animated.View>
+        <Txt v="h2" style={{ textAlign: "center" }}>Попытка прервана</Txt>
+        <Txt color="muted" style={{ textAlign: "center" }}>{`${props.reason} В хард-режиме это завершает попытку — балл не засчитан.`}</Txt>
+        <View style={[styles.note, { backgroundColor: t.fill }]}>
+          <Glyph name="check" size={18} color={t.accent} />
+          <Txt v="small" style={{ flex: 1, color: t.ink }}>
+            {props.answered ? `Сохранились ответы на ${questionsWord(props.answered)} — в разборе видно, где ошибка.` : "Ответов не было — разбор покажет вопросы с решениями."}
+          </Txt>
+        </View>
+        <View style={{ gap: 6 }}>
+          <Txt v="title">Чтобы дойти до конца в следующий раз</Txt>
+          {["Включи «Не беспокоить»: уведомление и звонок уводят из приложения.", "Закрой мессенджеры и поставь телефон на зарядку.", "Не открывай шторку и другие приложения до конца модуля."].map((x) => (
+            <View key={x} style={{ flexDirection: "row", gap: 10 }}>
+              <Txt color="accent">•</Txt>
+              <Txt v="small" color="muted" style={{ flex: 1 }}>{x}</Txt>
+            </View>
+          ))}
+        </View>
+        {props.review ? (
+          <Animated.View entering={FadeInDown.duration(360)} style={{ gap: 10, marginTop: 4 }}>
+            <ReviewList items={props.review} />
+          </Animated.View>
+        ) : null}
+      </ScrollView>
+      <View style={{ paddingHorizontal: 22, paddingBottom: Math.max(ins.bottom, 12) + 10, paddingTop: 8, gap: 10 }}>
+        {!props.review ? <Button title="Разбор ответов" loading={props.reviewBusy} onPress={props.onReview} icon={<Glyph name="checkCircle" size={18} color={t.onCta} />} /> : null}
+        <Button title="Новая попытка" kind={props.review ? "primary" : "ghost"} onPress={props.onNew} />
+        <Button title="К мокам" kind="ghost" onPress={props.onBack} />
+      </View>
+    </View>
+  );
+}
+
 /** Загрузка экрана мока. */
 export function Loading() {
   return (
@@ -228,6 +334,9 @@ export function Loading() {
 
 const styles = StyleSheet.create({
   spec: { flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 8 },
+  hardBox: { gap: 10, borderRadius: 20, borderWidth: 1, padding: 16 },
+  agree: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14, borderWidth: 1.5, padding: 12, marginTop: 2 },
+  box: { width: 22, height: 22, borderRadius: 7, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
   specIcon: { width: 38, height: 38, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   note: { flexDirection: "row", gap: 10, alignItems: "flex-start", borderRadius: 16, padding: 14 },
   bigCheck: { width: 92, height: 92, borderRadius: 46, borderWidth: 2, alignItems: "center", justifyContent: "center" },

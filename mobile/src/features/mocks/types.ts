@@ -45,6 +45,8 @@ export interface Active {
   cur: number;
   /** Мягкий таймер лёгкого режима: сколько секунд осталось. */
   remaining: number;
+  /** Хард-режим (нет — лёгкий): таймер по сроку сервера, без паузы и подсказок, выход из приложения прерывает. */
+  mode?: "light" | "hard";
 }
 
 /** Строка истории в аккаунте (store.mocks у сайта, lib/clientStore.ts → MockHistoryItem). */

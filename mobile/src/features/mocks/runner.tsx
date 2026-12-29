@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef, useState, type ComponentRef } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 import Animated, {
   Easing, FadeIn, FadeInDown, FadeInLeft, FadeInRight, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withSpring, withTiming,
@@ -10,6 +10,8 @@ import { FONT } from "~/theme/tokens";
 import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
+import { hardRemaining } from "@/lib/mocks/hardApp";
+import { timerTone } from "@/lib/mocks/runnerUi";
 import { fmtTime } from "./catalog";
 import { Glyph } from "./glyphs";
 import type { Active, Check, PublicQuestion } from "./types";
@@ -41,11 +43,42 @@ export function TopBar(props: { a: Active; title: string; sub?: string; running:
           {props.sub ? <Txt v="tiny" color="faint" numberOfLines={1}>{props.sub}</Txt> : null}
         </View>
         {props.onCalc ? <Press onPress={props.onCalc} haptic="select" accessibilityLabel="Калькулятор" style={[styles.round, { backgroundColor: t.fill }]}><Glyph name="calc" size={19} color={t.ink} /></Press> : null}
-        <TimerChip key={`${a.att.attemptId}-${a.att.module}`} initial={a.remaining} running={props.running} paused={props.paused} onPress={props.onTimer} onTick={props.onTick} onExpire={props.onExpire} />
+        {a.mode === "hard" ? (
+          <HardTimer key={`${a.att.attemptId}-${a.att.module}`} a={a} onTick={props.onTick} onExpire={props.onExpire} />
+        ) : (
+          <TimerChip key={`${a.att.attemptId}-${a.att.module}`} initial={a.remaining} running={props.running} paused={props.paused} onPress={props.onTimer} onTick={props.onTick} onExpire={props.onExpire} />
+        )}
       </View>
       <View style={[styles.track, { backgroundColor: t.line }]}>
         <Animated.View style={[styles.trackFill, { backgroundColor: t.blue }, bar]} />
       </View>
+    </View>
+  );
+}
+
+/** Таймер хард-режима: по сроку сервера (lib/mocks/hardApp.ts), без паузы — идёт, даже если экран не обновлялся. */
+function HardTimer({ a, onTick, onExpire }: { a: Active; onTick: (rem: number) => void; onExpire: () => void }) {
+  const { t } = useTheme();
+  const calc = useCallback(() => Math.ceil(hardRemaining(a.att.deadlineAt, a.att.serverNow, a.receivedAt, Date.now())), [a.att.deadlineAt, a.att.serverNow, a.receivedAt]);
+  const [rem, setRem] = useState(calc);
+  const fired = useRef(false);
+  useEffect(() => {
+    const id = setInterval(() => setRem(calc()), 1000);
+    return () => clearInterval(id);
+  }, [calc]);
+  useEffect(() => {
+    onTick(rem);
+    if (rem <= 0 && !fired.current) {
+      fired.current = true;
+      onExpire();
+    }
+  }, [rem, onTick, onExpire]);
+  const tone = timerTone(rem);
+  const fg = tone === "calm" ? t.ink : tone === "warn" ? t.warn : t.bad;
+  return (
+    <View accessibilityLabel={`Осталось ${fmtTime(rem)}`} style={[styles.timer, { backgroundColor: tone === "calm" ? t.fill : tone === "warn" ? t.warnBg : t.badBg, borderColor: "transparent" }]}>
+      <Glyph name="lock" size={13} color={fg} />
+      <Txt style={[styles.time, { color: fg }]}>{fmtTime(rem)}</Txt>
     </View>
   );
 }
@@ -245,7 +278,7 @@ export function SatPane(props: {
           <GridIn value={given} onChange={(v) => props.setAnswer(q.id, v)} locked={Boolean(check)} check={check} />
         )}
 
-        {!check ? (
+        {!check && a.mode !== "hard" ? (
           <View style={styles.tools}>
             <ToolButton glyph="bulb" label={hint ? "Подсказка открыта" : "Подсказка"} disabled={busy || Boolean(hint)} onPress={() => props.onHint(q)} />
             <ToolButton glyph="checkCircle" label="Проверить" strong disabled={busy || !given} loading={busy} onPress={() => props.onCheck(q)} />

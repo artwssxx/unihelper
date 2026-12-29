@@ -161,7 +161,7 @@ export function scopeFromParams(exam: Exam, section: Section, p: { part?: string
 export const sitePath = (exam: Exam, section: Section, s: MockScope) => `/mocks/run?exam=${exam}&section=${section}&mode=light${scopeQuery(s)}`;
 
 /** Подробности перед стартом: что внутри и сколько длится. */
-export function specLines(section: NativeSection, s: MockScope): { glyph: GlyphName; text: string }[] {
+export function specLines(section: NativeSection, s: MockScope, mode: "light" | "hard" = "light"): { glyph: GlyphName; text: string }[] {
   const sat = section === "math" || section === "rw";
   const spec = section === "math" ? M : RW;
   const lines: { glyph: GlyphName; text: string }[] = [];
@@ -171,8 +171,9 @@ export function specLines(section: NativeSection, s: MockScope): { glyph: GlyphN
   else if (s.kind === "topic") lines.push({ glyph: "target", text: "Вопросы одного типа из разных текстов" }, { glyph: "history", text: "Около 20 минут" });
   else if (s.kind === "passage") lines.push({ glyph: "book", text: "Один текст и его вопросы, около 13" }, { glyph: "history", text: "20 минут" });
   else lines.push({ glyph: "book", text: `3 текста, ${questionsWord(RD.questions)}` }, { glyph: "history", text: `${RD.minutes} минут` });
-  lines.push({ glyph: "pause", text: "Таймер мягкий — можно поставить паузу" });
-  if (sat) lines.push({ glyph: "bulb", text: "Подсказка и разбор сразу после ответа" });
+  if (mode === "hard") lines.push({ glyph: "lock", text: "Жёсткий таймер на сервере — без паузы" });
+  else lines.push({ glyph: "pause", text: "Таймер мягкий — можно поставить паузу" });
+  if (sat) lines.push(mode === "hard" ? { glyph: "checkCircle", text: "Разбор — после сдачи модуля" } : { glyph: "bulb", text: "Подсказка и разбор сразу после ответа" });
   else lines.push({ glyph: "text", text: "Текст и вопросы переключаются внизу экрана" });
   lines.push({ glyph: "flag", text: "Отмечай вопросы и возвращайся к ним через сетку" });
   return lines;

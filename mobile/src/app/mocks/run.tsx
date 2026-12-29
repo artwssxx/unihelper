@@ -1,39 +1,53 @@
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, BackHandler, KeyboardAvoidingView, View } from "react-native";
+import { AppState, BackHandler, KeyboardAvoidingView, Platform, View } from "react-native";
+import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
+import { usePreventScreenCapture } from "expo-screen-capture";
+import { APP_VIOLATION_TEXT, appGuard, appHardAllowed, hardRemaining, type AppEvent, type AppViolation, type GuardState } from "@/lib/mocks/hardApp";
+import { buyItem } from "~/features/coins/api";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { refreshCoins } from "~/lib/coins";
 import { useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Txt } from "~/ui/Txt";
-import { MockError, checkAnswer, fetchHint, loadActive, pendingItems, pushHistory, saveActive, saveResult, startAttempt, submitAttempt } from "~/features/mocks/api";
+import { MockError, checkAnswer, fetchHint, fetchReview, loadActive, pendingItems, pushHistory, reportViolation, saveActive, saveResult, startAttempt, submitAttempt } from "~/features/mocks/api";
 import { SECTION_TITLE, fullMockLock, historyOf, isPartial, profileIdOf, runParams, scopeFromParams, scopeId, scopeLabel, seenOf } from "~/features/mocks/catalog";
 import { ReadingBottom, ReadingPane, type ReadView } from "~/features/mocks/reading";
 import { NavGrid, SatBottom, SatPane, TopBar } from "~/features/mocks/runner";
-import { Between, Busy, Closed, Intro, Loading, PauseCover, Toast } from "~/features/mocks/screens";
+import { Between, Busy, Closed, Interrupted, Intro, Loading, PauseCover, Toast } from "~/features/mocks/screens";
 import { nav } from "~/features/mocks/nav";
 import { Dialog, Sheet } from "~/features/mocks/Sheet";
-import type { Active, Exam, MockHistoryItem, NativeSection, PublicQuestion } from "~/features/mocks/types";
+import type { Active, Exam, MockHistoryItem, NativeSection, PublicQuestion, ReviewItem } from "~/features/mocks/types";
 import { CalcSheet } from "~/features/calc";
 
-// Прохождение мока в приложении — только лёгкий режим (хард — в браузере на компьютере, как на сайте).
+// Прохождение мока в приложении: лёгкий режим и хард (lib/mocks/hardApp.ts — ушёл из приложения = попытка прервана).
 // Порядок как у сайта (components/mock/MockRunner.tsx): /api/mocks/start → ответы на телефоне → /api/mocks/submit
 // (SAT: модуль 2 по результату модуля 1) → результат. Каждый ответ сразу сохраняется: можно выйти и продолжить.
 
-type Phase = "loading" | "intro" | "starting" | "running" | "between" | "submitting" | "closed";
+type Phase = "loading" | "intro" | "starting" | "running" | "between" | "submitting" | "closed" | "interrupted";
 
 export default function Run() {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { me } = useData();
-  const params = useLocalSearchParams<{ exam?: string; section?: string; part?: string; topic?: string; n?: string }>();
+  const params = useLocalSearchParams<{ exam?: string; section?: string; part?: string; topic?: string; n?: string; mode?: string }>();
   const exam = params.exam as Exam;
   const section = params.section as NativeSection;
   const valid = (exam === "sat" && (section === "math" || section === "rw")) || (exam === "ielts" && section === "reading");
   const scope = valid ? scopeFromParams(exam, section, params) : ({ kind: "full" } as const);
   const sid = scopeId(scope);
+  const hardOk = valid && appHardAllowed(section, scope);
+  const [mode, setMode] = useState<"light" | "hard">(params.mode === "hard" ? "hard" : "light");
+  const [agree, setAgree] = useState(false);
+  const [coinOffer, setCoinOffer] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const [violation, setViolation] = useState<AppViolation | null>(null);
+  const [review, setReview] = useState<ReviewItem[] | null>(null);
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const guard = useRef<GuardState>({ awayAt: null });
+  const ended = useRef(false);
 
   const [phase, setPhase] = useState<Phase>("loading");
   const [a, setA] = useState<Active | null>(null);
@@ -45,7 +59,7 @@ export default function Run() {
   const [toast, setToast] = useState<string | null>(null);
   const [grid, setGrid] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
-  const [ask, setAsk] = useState<"finish" | "exit" | null>(null);
+  const [ask, setAsk] = useState<"finish" | "exit" | "quitHard" | null>(null);
   const [dir, setDir] = useState(1);
   const [busy, setBusy] = useState<string | null>(null);
   const [view, setView] = useState<ReadView>("text");
@@ -63,7 +77,11 @@ export default function Run() {
     pendingItems().then((p) => !off && setPending(p));
     loadActive().then((act) => {
       if (off) return;
-      if (act && act.exam === exam && act.section === section && scopeId(act.scope) === sid) {
+      if (act && act.exam === exam && act.section === section && scopeId(act.scope) === sid && act.mode === "hard") {
+        // Хард-попытка пережила перезапуск приложения — как перезагрузка страницы на сайте: попытка прервана.
+        setA(act);
+        endHard(act, "unload");
+      } else if (act && act.exam === exam && act.section === section && scopeId(act.scope) === sid) {
         remRef.current = act.remaining;
         setA(act);
         setPaused(true);
@@ -78,6 +96,8 @@ export default function Run() {
   }, [valid, exam, section, sid]);
 
   useEffect(() => { latest.current = a; }, [a]);
+  const phaseRef = useRef<Phase>(phase);
+  useEffect(() => { phaseRef.current = phase; }, [phase]);
 
   // Сохраняем попытку на телефоне после каждого изменения и раз в 10 секунд (таймер).
   const persist = useCallback(() => {
@@ -109,17 +129,58 @@ export default function Run() {
     return () => sub.remove();
   }, [persist]);
 
+  // ───── Хард-режим: ушёл из приложения — попытка прервана (lib/mocks/hardApp.ts) ─────
+  function endHard(cur: Active, type: AppViolation) {
+    if (ended.current) return;
+    ended.current = true;
+    reportViolation(cur.att.token, type);
+    saveActive(null);
+    pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString() }, []);
+    setViolation(type);
+    setAsk(null);
+    setGrid(false);
+    setCalcOpen(false);
+    setPhase("interrupted");
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+  }
+  const hardLive = a?.mode === "hard" && (phase === "running" || phase === "submitting");
+  useEffect(() => {
+    if (!hardLive) return;
+    guard.current = { awayAt: null };
+    const on = (ev: AppEvent) => {
+      const r = appGuard(guard.current, ev, Date.now());
+      guard.current = r.state;
+      const cur = latest.current;
+      if (r.violation && cur && phaseRef.current === "running") endHard(cur, r.violation);
+    };
+    const subs = [
+      AppState.addEventListener("change", (st) => on(st === "active" ? "active" : st === "background" ? "background" : "inactive")),
+      // Android: шторка уведомлений и системные окна поверх приложения.
+      ...(Platform.OS === "android" ? [AppState.addEventListener("blur", () => on("blur")), AppState.addEventListener("focus", () => on("focus"))] : []),
+    ];
+    return () => subs.forEach((x) => x.remove());
+  }, [hardLive]);
+
+  async function loadReview() {
+    if (!a) return;
+    setReviewBusy(true);
+    const r = await fetchReview(a.att.token, a.answers);
+    setReviewBusy(false);
+    if (r) setReview(r);
+    else setToast("Не удалось загрузить разбор — нет связи.");
+  }
+
   // Неверный адрес (например, Writing — он проходится на сайте) — обратно к мокам.
   useEffect(() => { if (!valid) nav.hub(); }, [valid]);
 
   // Системная «Назад» во время мока — спросить, а не выкинуть.
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (phase === "running" || phase === "between") { setAsk("exit"); return true; }
+      if (phase === "running" || phase === "between") { setAsk(a?.mode === "hard" ? "quitHard" : "exit"); return true; }
       return phase === "submitting" || phase === "starting";
     });
     return () => sub.remove();
-  }, [phase]);
+  }, [phase, a?.mode]);
 
   useEffect(() => {
     if (!toast) return;
@@ -127,7 +188,7 @@ export default function Run() {
     return () => clearTimeout(id);
   }, [toast]);
 
-  const running = phase === "running" && !paused && appActive;
+  const running = phase === "running" && ((!paused && appActive) || a?.mode === "hard");
 
   /** Время на текущем вопросе — как у сайта (times[qid] в секундах). */
   const withTime = (cur: Active): Active => {
@@ -144,12 +205,17 @@ export default function Run() {
     setError(null);
     setPhase("starting");
     try {
-      const att = await startAttempt({ exam, section, scope, seen: seenOf(me), profileId: profileIdOf(me) });
+      const hard = hardOk && mode === "hard";
+      const att = await startAttempt({ exam, section, scope, seen: seenOf(me), profileId: profileIdOf(me), mode: hard ? "hard" : "light" });
+      const now = Date.now();
       const act: Active = {
-        v: 1, exam, section, scope, att, receivedAt: Date.now(), answers: {}, times: {}, flags: [], crossed: {}, checks: {}, hints: {}, cur: 0,
-        remaining: att.durationSec,
+        v: 1, exam, section, scope, att, receivedAt: now, answers: {}, times: {}, flags: [], crossed: {}, checks: {}, hints: {}, cur: 0,
+        remaining: hard ? Math.ceil(hardRemaining(att.deadlineAt, att.serverNow, now, now)) : att.durationSec,
+        ...(hard ? { mode: "hard" as const } : {}),
       };
-      remRef.current = att.durationSec;
+      ended.current = false;
+      setCoinOffer(false);
+      remRef.current = act.remaining;
       qStart.current = Date.now();
       setA(act);
       setOther(null);
@@ -159,9 +225,22 @@ export default function Run() {
       setPhase("running");
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     } catch (e) {
+      if (e instanceof MockError && e.code === "pro") setCoinOffer(true);
       setError(e instanceof Error ? e.message : "Не удалось начать мок.");
       setPhase("intro");
     }
+  }
+
+  // Хард без Pro: одна попытка за UniCoins (как кнопка «за UniCoins» на сайте), потом сразу старт.
+  async function buyHard() {
+    setBuying(true);
+    const r = await buyItem("hard_mock");
+    setBuying(false);
+    if (!r.ok) return setError(r.message ?? "Не получилось открыть хард-мок.");
+    refreshCoins();
+    setCoinOffer(false);
+    setError(null);
+    start();
   }
 
   const goTo = (i: number) => {
@@ -224,10 +303,17 @@ export default function Run() {
           ...cur, att: { ...cur.att, ...out.next }, receivedAt: Date.now(), answers: {}, times: {}, flags: [], crossed: {}, checks: {}, hints: {}, cur: 0,
           remaining: out.next.durationSec,
         };
-        remRef.current = out.next.durationSec;
+        const hardNext = cur.mode === "hard";
+        if (hardNext) next.remaining = Math.ceil(hardRemaining(out.next.deadlineAt, out.next.serverNow, next.receivedAt, Date.now()));
+        remRef.current = next.remaining;
         setA(next);
         setDir(1);
-        setPhase("between");
+        // Хард: время модуля 2 уже идёт на сервере — без экрана-паузы, сразу к вопросам.
+        if (hardNext) {
+          qStart.current = Date.now();
+          setPhase("running");
+          setToast(`Модуль ${cur.att.module} сдан. Модуль ${next.att.module} начался — время пошло.`);
+        } else setPhase("between");
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         return;
       }
@@ -265,6 +351,7 @@ export default function Run() {
     setResumed(false);
   };
   const togglePause = () => {
+    if (a?.mode === "hard") return setToast("В хард-режиме паузы нет — как на экзамене.");
     if (paused) return resume();
     if (a) setA({ ...withTime(a), remaining: remRef.current });
     setPaused(true);
@@ -280,8 +367,30 @@ export default function Run() {
     return (
       <Intro
         exam={exam} section={section} scope={scope} busy={phase === "starting"} error={error} other={other} onStart={start} onClose={nav.hub}
-        lock={lock ? { text: lock, label: section === "reading" ? "Пройти один текст" : "Пройти один модуль", onPart: () => nav.run(runParams(exam, section, part), true) } : null}
+        lock={lock && !(hardOk && mode === "hard") ? { text: lock, label: section === "reading" ? "Пройти один текст" : "Пройти один модуль", onPart: () => nav.run(runParams(exam, section, part), true) } : null}
+        mode={hardOk ? mode : "light"}
+        onMode={hardOk ? (m) => { setMode(m); setError(null); setCoinOffer(false); } : undefined}
+        agree={agree}
+        onAgree={setAgree}
+        coin={hardOk && mode === "hard" && coinOffer ? { price: 40, busy: buying, onBuy: buyHard } : null}
       />
+    );
+  }
+  if (phase === "interrupted" && a) {
+    const answered = Object.values(a.answers).filter((v) => (v ?? "") !== "").length;
+    return (
+      <View style={{ flex: 1 }}>
+        <Interrupted
+          reason={APP_VIOLATION_TEXT[violation ?? "unload"]}
+          answered={answered}
+          review={review}
+          reviewBusy={reviewBusy}
+          onReview={loadReview}
+          onNew={() => { setA(null); setReview(null); setViolation(null); setAgree(false); setPhase("intro"); }}
+          onBack={nav.hub}
+        />
+        {toast ? <Toast text={toast} top={ins.top + 16} /> : null}
+      </View>
     );
   }
   if (phase === "closed" || !a) {
@@ -305,7 +414,8 @@ export default function Run() {
   const moreModules = exam === "sat" && a.att.module < a.att.totalModules;
   const finishLabel = moreModules ? "Завершить модуль" : "Завершить тест";
   const title = SECTION_TITLE[section].replace(" · ", " ");
-  const sub = isPartial(a.scope) ? scopeLabel(a.scope) : a.att.totalModules > 1 ? `Модуль ${a.att.module} из ${a.att.totalModules}` : "Лёгкий режим";
+  const hard = a.mode === "hard";
+  const sub = isPartial(a.scope) ? scopeLabel(a.scope) : [a.att.totalModules > 1 ? `Модуль ${a.att.module} из ${a.att.totalModules}` : "", hard ? "Хард-режим" : a.att.totalModules > 1 ? "" : "Лёгкий режим"].filter(Boolean).join(" · ");
   const groups = isReading
     ? (a.att.passages ?? []).map((p, pi) => ({ label: `Текст ${pi + 1} · ${p.title}`, idx: a.att.questions.map((q, i) => (q.passageId === p.id ? i : -1)).filter((i) => i >= 0) })).filter((g) => g.idx.length)
     : [{ idx: a.att.questions.map((_, i) => i) }];
@@ -329,7 +439,8 @@ export default function Run() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <TopBar a={a} title={title} sub={sub} running={running} paused={paused} onClose={() => setAsk("exit")} onTimer={togglePause} onTick={onTick} onExpire={submit} onCalc={section === "math" ? () => setCalcOpen(true) : undefined} />
+      {hard && phase === "running" ? <HardGuards /> : null}
+      <TopBar a={a} title={title} sub={sub} running={running} paused={paused} onClose={() => setAsk(hard ? "quitHard" : "exit")} onTimer={togglePause} onTick={onTick} onExpire={submit} onCalc={section === "math" ? () => setCalcOpen(true) : undefined} />
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         {isReading ? (
           <ReadingPane a={a} view={view} jump={jump} focusQ={focusQ} goPassage={goPassage} setAnswer={setAnswer} toggleFlag={toggleFlag} onFinish={() => setAsk("finish")} />
@@ -343,7 +454,7 @@ export default function Run() {
         )}
       </KeyboardAvoidingView>
 
-      {paused ? (
+      {paused && !hard ? (
         <View style={{ position: "absolute", left: 0, right: 0, bottom: 0, top: ins.top + 60 }}>
           <PauseCover a={a} resumed={resumed} onResume={resume} />
         </View>
@@ -391,9 +502,36 @@ export default function Run() {
           { label: "Бросить попытку", kind: "danger", onPress: abandon },
         ]}
       />
+      <Dialog
+        open={ask === "quitHard"}
+        onClose={() => setAsk(null)}
+        title="Выйти из хард-мока?"
+        text="В хард-режиме выход завершает попытку без балла. Ответы сохранятся для разбора."
+        tone="warn"
+        icon="lock"
+        actions={[
+          { label: "Продолжить мок", kind: "primary", onPress: () => setAsk(null) },
+          { label: "Выйти и прервать попытку", kind: "danger", onPress: () => endHard(a, "unload") },
+        ]}
+      />
       <CalcSheet open={calcOpen} onClose={() => setCalcOpen(false)} />
       {toast ? <Toast text={toast} top={ins.top + 64} /> : null}
       {phase === "submitting" ? <Busy text={moreModules ? "Собираем модуль 2…" : "Считаем результат…"} /> : null}
     </View>
   );
+}
+
+/** Пока идёт хард-попытка: экран не гаснет, скриншоты и запись экрана запрещены (на Android скрыт и предпросмотр в «Недавних»). */
+function HardGuards() {
+  useEffect(() => {
+    if (Platform.OS === "web") return;
+    let on = false;
+    activateKeepAwakeAsync("uh-hard-mock").then(() => { on = true; }).catch(() => {});
+    return () => { if (on) deactivateKeepAwake("uh-hard-mock").catch(() => {}); };
+  }, []);
+  return Platform.OS === "web" ? null : <NoCapture />;
+}
+function NoCapture() {
+  usePreventScreenCapture("uh-hard-mock");
+  return null;
 }
