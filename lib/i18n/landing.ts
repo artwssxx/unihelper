@@ -13,7 +13,7 @@ type Item = { title: string; text: string };
 type Step = Item & { short: string };
 
 export interface LandingDict {
-  nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string; tg: string; ig: string };
+  nav: { play: string; path: string; features: string; pricing: string; faq: string; demo: string; login: string; start: string; theme: string; blog: string; courses: string; team: string; cabinet: string; menu: string; close: string; tg: string; ig: string; events: string };
   hero: {
     pre: string; rot: string[]; post: string; l2pre: string; accent: string; l2post: string;
     sub: string; cta: string; how: string; core: string; coreSub: string; foxLabel: string; sticker: string; essay: string;
@@ -54,6 +54,11 @@ export interface LandingDict {
     chip1: string; title1Pre: string; title1Accent: string; stat1: string; stat1s: string; stat2: string; stat2s: string;
     chip2: string; title2Pre: string; title2Accent: string; text2: string; coinAlt: string; keyAlt: string;
   };
+  /** Блок «Ивенты» — ведёт на страницу /events-info (ученикам и организаторам). */
+  events: {
+    eyebrow: string; titlePre: string; titleAccent: string; titlePost: string; text: string;
+    points: [string, string, string, string]; more: string; org: string; ticketAlt: string;
+  };
   pricing: {
     eyebrow: string; titlePre: string; titleAccent: string; popular: string; orCoins: string;
     plans: { name: string; amt: string; per?: string; items: string[]; cta: string; promo?: string }[];
@@ -64,7 +69,7 @@ export interface LandingDict {
 }
 
 const ru: LandingDict = {
-  nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть", tg: "Наш Telegram-канал", ig: "Наш Instagram" },
+  nav: { play: "Попробовать", path: "Путь", features: "Возможности", pricing: "Тарифы", faq: "FAQ", demo: "Демо", login: "Войти", start: "Начать", theme: "Переключить тему", blog: "Блог", courses: "Курсы", team: "Команда", cabinet: "Кабинет", menu: "Меню", close: "Закрыть", tg: "Наш Telegram-канал", ig: "Наш Instagram", events: "Ивенты" },
   hero: {
     pre: "Поступай ", rot: ["в Корею", "в Венгрию", "в США", "в Германию", "в Турцию", "в Ташкент"], post: "", l2pre: "по ", accent: "плану", l2post: ", а не наугад.",
     sub: "Портфолио, честная оценка, подбор программ и грантов, моки и дорожная карта — в одном месте. На узбекском, русском и английском.",
@@ -135,6 +140,13 @@ const ru: LandingDict = {
     chip2: "Магазин", title2Pre: "Монеты открывают ", title2Accent: "Pro", text2: "Трать UniCoins на Pro на день или неделю — или открой одну функцию разово: хард-мок, проверку IELTS Writing, эссе сверх лимита, ещё сообщения AI Advisor.",
     coinAlt: "Монета UniCoin с лисом", keyAlt: "Золотой ключ с лисом",
   },
+  events: {
+    eyebrow: "ИВЕНТЫ", titlePre: "Одна анкета — ", titleAccent: "все", titlePost: " ивенты.",
+    text: "Олимпиады, хакатоны, MUN, летние школы и волонтёрство — в одной ленте под твои направления. И онлайн-контесты Codeforces, CodeChef и Devpost, подобранные по профилю.",
+    points: ["Запись в одно касание", "Билет с QR на сайте и в боте", "Анонсы по направлениям в Telegram", "Участие — в портфолио с пометкой «подтверждено»"],
+    more: "Всё об ивентах", org: "Организаторам",
+    ticketAlt: "Эмалевый билет на ивент с QR-кодом",
+  },
   pricing: {
     eyebrow: "ТАРИФЫ", titlePre: "Дешевле одного часа у ", titleAccent: "консультанта", popular: "популярный", orCoins: "или Pro на день и неделю за UniCoins",
     plans: [
@@ -161,7 +173,7 @@ const ru: LandingDict = {
 };
 
 const uz: LandingDict = {
-  nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish", tg: "Telegram kanalimiz", ig: "Instagram sahifamiz" },
+  nav: { play: "Sinab ko‘rish", path: "Yo‘l", features: "Imkoniyatlar", pricing: "Tariflar", faq: "FAQ", demo: "Demo", login: "Kirish", start: "Boshlash", theme: "Mavzuni almashtirish", blog: "Blog", courses: "Kurslar", team: "Jamoa", cabinet: "Kabinet", menu: "Menyu", close: "Yopish", tg: "Telegram kanalimiz", ig: "Instagram sahifamiz", events: "Tadbirlar" },
   hero: {
     pre: "", rot: ["Koreyaga", "Vengriyaga", "AQShga", "Germaniyaga", "Turkiyaga", "Toshkentga"], post: " o‘qishga kir —", l2pre: "", accent: "reja", l2post: " bilan, tavakkal emas.",
     sub: "Portfolio, halol baho, dastur va grantlarni tanlash, sinov testlari va yo‘l xaritasi — bir joyda. O‘zbek, rus va ingliz tillarida.",
@@ -232,6 +244,13 @@ const uz: LandingDict = {
     chip2: "Do‘kon", title2Pre: "Tangalar bilan — ", title2Accent: "Pro", text2: "UniCoins’ni bir kunlik yoki bir haftalik Pro’ga sarfla — yoki bitta funksiyani bir martaga och: qattiq rejimli sinov, IELTS Writing tekshiruvi, limitdan ortiq esse, AI Advisor uchun qo‘shimcha xabarlar.",
     coinAlt: "Tulki tasvirli UniCoin tangasi", keyAlt: "Tulki tasvirli oltin kalit",
   },
+  events: {
+    eyebrow: "TADBIRLAR", titlePre: "Bitta so‘rovnoma — ", titleAccent: "barcha", titlePost: " tadbirlar.",
+    text: "Olimpiadalar, xakatonlar, MUN, yozgi maktablar va volontyorlik — yo‘nalishlaringga mos bitta lentada. Profilingga ko‘ra tanlangan Codeforces, CodeChef va Devpost onlayn musobaqalari ham.",
+    points: ["Bir bosishda yozilish", "Saytda va botda QR chipta", "Telegram’da yo‘nalishlar bo‘yicha e’lonlar", "Ishtirok — «tasdiqlangan» belgisi bilan portfolioda"],
+    more: "Tadbirlar haqida batafsil", org: "Tashkilotchilarga",
+    ticketAlt: "QR kodli emal tadbir chiptasi",
+  },
   pricing: {
     eyebrow: "TARIFLAR", titlePre: "Konsultantning bir soatidan ", titleAccent: "arzonroq", popular: "ommabop", orCoins: "yoki bir kunlik va bir haftalik Pro — UniCoins evaziga",
     plans: [
@@ -258,7 +277,7 @@ const uz: LandingDict = {
 };
 
 const en: LandingDict = {
-  nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close", tg: "Our Telegram channel", ig: "Our Instagram" },
+  nav: { play: "Try it", path: "Path", features: "Features", pricing: "Pricing", faq: "FAQ", demo: "Demo", login: "Log in", start: "Start", theme: "Toggle theme", blog: "Blog", courses: "Courses", team: "Team", cabinet: "Dashboard", menu: "Menu", close: "Close", tg: "Our Telegram channel", ig: "Our Instagram", events: "Events" },
   hero: {
     pre: "Study ", rot: ["in Korea", "in Hungary", "in the US", "in Germany", "in Türkiye", "in Tashkent"], post: "", l2pre: "with a ", accent: "plan", l2post: ", not by chance.",
     sub: "Portfolio, honest assessment, matching programs and scholarships, mock tests and a roadmap — in one place. In Uzbek, Russian and English.",
@@ -328,6 +347,13 @@ const en: LandingDict = {
     chip1: "UniCoins", title1Pre: "Coins for ", title1Accent: "progress", stat1: "Pro for a day", stat1s: "or a week, paid in coins", stat2: "Levels", stat2s: "and achievements",
     chip2: "Shop", title2Pre: "Coins unlock ", title2Accent: "Pro", text2: "Spend UniCoins on Pro for a day or a week — or unlock one feature once: a hard-mode mock, an IELTS Writing check, an extra essay check, more AI Advisor messages.",
     coinAlt: "UniCoin with the fox", keyAlt: "Golden key with the fox",
+  },
+  events: {
+    eyebrow: "EVENTS", titlePre: "One questionnaire — ", titleAccent: "every", titlePost: " event.",
+    text: "Olympiads, hackathons, MUN, summer schools and volunteering — in one feed matched to your fields. Plus online contests from Codeforces, CodeChef and Devpost, picked for your profile.",
+    points: ["One-tap sign-up", "QR ticket on the site and in the bot", "Announcements for your fields on Telegram", "Participation in your portfolio, marked “confirmed”"],
+    more: "All about events", org: "For organizers",
+    ticketAlt: "Enamel event ticket with a QR code",
   },
   pricing: {
     eyebrow: "PRICING", titlePre: "Cheaper than one hour with a ", titleAccent: "consultant", popular: "popular", orCoins: "or Pro for a day or a week with UniCoins",

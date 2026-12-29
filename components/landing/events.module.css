@@ -1,0 +1,54 @@
+/* Блок «Ивенты» на главной: тёмно-синяя эмалевая полоса в обеих темах (как карточки «Сила профиля»), билет выходит за верхний край.
+   Цвета — токены --nt-*; анимации — только transform, вне экрана — пауза (.rest), при reduced-motion — без движения. */
+.band { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 24px; margin-top: 56px; padding: 56px 56px 56px 60px; border-radius: 32px; color: var(--nt-on-color);
+  background: radial-gradient(60% 70% at 86% 30%, color-mix(in srgb, var(--nt-acc) 30%, transparent), transparent 62%), radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, var(--nt-card-blue) 34%, transparent), transparent 64%), linear-gradient(165deg, var(--nt-card-navy), var(--nt-card-navy-2));
+  box-shadow: 0 40px 80px -48px var(--nt-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.text { position: relative; z-index: 2; order: -1; }
+.eyebrow { color: #ffc39f; }
+.serif { color: #ffb38a; }
+.band h2 { color: var(--nt-on-color); }
+.band .lead { margin-top: 14px; max-width: 520px; font-size: 17px; line-height: 1.6; color: rgba(236, 241, 255, 0.82); }
+.points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.points li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.points span { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #cfdcff; }
+.points li:nth-child(even) span { background: color-mix(in srgb, var(--nt-acc) 26%, transparent); border-color: color-mix(in srgb, var(--nt-acc) 45%, transparent); color: #ffc39f; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.band .cta { color: var(--nt-on-cta); }
+.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, 0.32); color: var(--nt-on-color) !important; }
+.ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* сцена: билет выходит за верхний край полосы, медаль за ним, календарь впереди */
+.scene { position: relative; align-self: stretch; min-height: 380px; }
+.glow { position: absolute; inset: 0 4% 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 170, 90, 0.28), transparent); pointer-events: none; }
+.obj { position: absolute; }
+.obj img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 34px rgba(4, 8, 30, 0.45)); }
+.float { position: relative; animation: evBob 8s ease-in-out infinite; }
+@keyframes evBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.rest .float { animation-play-state: paused; }
+.ticket { left: 50%; top: -128px; width: min(118%, 470px); translate: -50% 0; z-index: 2; }
+.ticket .float { animation-duration: 7s; }
+.medal { left: -2%; top: -40px; width: 30%; z-index: 1; rotate: -12deg; }
+.medal .float { animation-duration: 9s; animation-delay: -3s; }
+.cal { right: -4%; bottom: -26px; width: 32%; z-index: 3; rotate: 9deg; }
+.cal .float { animation-duration: 8.5s; animation-delay: -5s; }
+
+@media (max-width: 1080px) {
+  .band { padding: 44px 40px; }
+  .points { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .band { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 96px; padding: 0 22px 26px; border-radius: 26px; }
+  .text { order: 0; }
+  .scene { min-height: 0; height: min(62vw, 300px); }
+  .ticket { top: -96px; width: min(84vw, 360px); }
+  .medal { left: 0; top: -60px; width: min(24vw, 104px); }
+  .cal { right: 0; bottom: 4px; width: min(25vw, 108px); }
+  .band .lead { font-size: 16px; }
+  .points { margin-top: 18px; gap: 10px; }
+  .points li { font-size: 14.5px; }
+  .btns { flex-direction: column; gap: 10px; margin-top: 22px; }
+  .btns > * { width: 100%; min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+}
