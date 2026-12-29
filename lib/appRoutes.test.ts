@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appRouteFor, sitePath } from "./appRoutes";
+import { siteEquivalent, appRouteFor, sitePath } from "./appRoutes";
 
 describe("ссылки сайта → экраны приложения", () => {
   it("путь без адреса: свои адреса — да, чужие — нет", () => {
@@ -69,5 +69,16 @@ describe("ссылки сайта → экраны приложения", () => 
     expect(appRouteFor("/profile")).toBe("/profile");
     expect(appRouteFor("/parent")).toBe("/parent");
     expect(appRouteFor("https://unihelper.net/join/AB12CD34")).toBe("/profile/join?code=AB12CD34");
+  });
+  it("maps app screens back to site addresses for analytics, without ids", () => {
+    expect(siteEquivalent("/")).toBe("/dashboard");
+    expect(siteEquivalent("/event/abc123")).toBe("/events");
+    expect(siteEquivalent("/program/kr-snu")).toBe("/programs");
+    expect(siteEquivalent("/yuni")).toBe("/assistant");
+    expect(siteEquivalent("/review")).toBe("/lessons/review");
+    expect(siteEquivalent("/app-review")).toBe("/review");
+    expect(siteEquivalent("/essays/x1")).toBe("/essays");
+    expect(siteEquivalent("/mocks/run?exam=sat")).toBe("/mocks/run");
+    expect(siteEquivalent("/flashcards/lesson-1")).toBe("/flashcards");
   });
 });

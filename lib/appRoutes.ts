@@ -73,3 +73,28 @@ export function appRouteFor(link: string | null | undefined): string | null {
   }
   return null;
 }
+
+/**
+ * Обратно: экран приложения → адрес сайта для Метрики (одна функция — один адрес и на сайте, и в приложении).
+ * ID в пути не передаём: ивент, программа, колода и т. п. сводятся к разделу.
+ */
+export function siteEquivalent(appPath: string): string {
+  const p = (appPath || "/").split(/[?#]/)[0];
+  const parts = p.split("/").filter(Boolean);
+  const head = parts[0] ?? "";
+  const MAP: Record<string, string> = {
+    "": "/dashboard", yuni: "/assistant", plan: "/roadmap", pro: "/pricing", "app-review": "/review", more: "/app/more",
+    event: "/events", e: "/events", apply: "/events", program: "/programs", unis: "/programs", compare: "/programs",
+    login: "/app/login", auth: "/app/login", quiz: "/quiz", web: "/app/web",
+  };
+  if (head in MAP) return MAP[head];
+  if (head === "review") return "/lessons/review";
+  if (head === "lessons") return parts[1] === "notes" ? "/lessons/notes" : "/lessons";
+  if (head === "mocks") return parts[1] ? `/mocks/${parts[1] === "run" ? "run" : parts[1]}` : "/mocks";
+  if (head === "flashcards") return "/flashcards";
+  if (head === "essays") return "/essays";
+  if (head === "community") return "/community";
+  if (head === "activities") return "/activities";
+  if (head === "profile") return "/profile";
+  return `/${head}`;
+}
