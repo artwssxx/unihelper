@@ -3,7 +3,7 @@
 import Link from "next/link";
 import * as I from "@/components/icons";
 import { refreshCoins } from "@/lib/useCoins";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import NeedProfile from "@/components/NeedProfile";
 import PageHeader from "@/components/ui/PageHeader";
 import { update } from "@/lib/clientStore";
@@ -27,6 +27,15 @@ export default function RoadmapPage() {
   const [title, setTitle] = useState("");
   const [track, setTrack] = useState<Track>("activities");
   const [month, setMonth] = useState("");
+  // Вид на компьютере: список по месяцам (по умолчанию — читается легче) или шкала-таблица с дорожками. Запоминаем.
+  const [view, setView] = useState<"list" | "table">("list");
+  useEffect(() => {
+    try { if (localStorage.getItem("uh-roadmap-view") === "table") setView("table"); } catch {}
+  }, []);
+  const pickView = (v: "list" | "table") => {
+    setView(v);
+    try { localStorage.setItem("uh-roadmap-view", v); } catch {}
+  };
 
   const items: RoadmapItem[] = useMemo(() => {
     if (!profile) return [];
@@ -62,8 +71,18 @@ export default function RoadmapPage() {
         }
       />
 
-      {/* Десктоп: шкала по месяцам с 4 дорожками */}
-      <div className="relative hidden md:block">
+      <div className="hidden justify-end md:flex">
+        <div className="tabs-row" role="tablist" aria-label="Вид плана">
+          {([["list", "Список"], ["table", "Шкала"]] as const).map(([v, label]) => (
+            <button key={v} role="tab" aria-selected={view === v} onClick={() => pickView(v)} className={`min-h-9 rounded-xl px-3.5 text-sm font-bold ${view === v ? "bg-primary text-white" : "border border-line bg-surface text-ink hover:border-primary-mid"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Десктоп, вид «Шкала»: таблица по месяцам с 4 дорожками */}
+      <div className={`relative hidden ${view === "table" ? "md:block" : ""}`}>
       <section className="overflow-x-auto rounded-[24px] border border-line bg-surface" aria-label="Дорожная карта по месяцам">
         <div className="grid min-w-max" style={{ gridTemplateColumns: `140px repeat(${months.length}, 220px)` }}>
           <div className="sticky left-0 z-10 border-b border-r border-line bg-surface" />
@@ -79,8 +98,8 @@ export default function RoadmapPage() {
       {months.length > 4 && <div className="pointer-events-none absolute inset-y-px right-px w-16 rounded-r-[24px] bg-gradient-to-l from-surface-solid to-transparent" aria-hidden />}
       </div>
 
-      {/* Мобильный: список по месяцам */}
-      <section className="space-y-4 md:hidden">
+      {/* Список по месяцам: на телефоне всегда, на компьютере — в две колонки, если выбран «Список» */}
+      <section className={`space-y-4 ${view === "table" ? "md:hidden" : "md:grid md:grid-cols-2 md:items-start md:gap-4 md:space-y-0"}`}>
         {months.map((m) => (
           <div key={m} className="card p-5">
             <h2 className="text-lg font-extrabold">{monthLabel(m)}</h2>
