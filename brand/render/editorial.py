@@ -1,5 +1,6 @@
-# Объекты блога и страницы команды: свои, не повторяют главную.
+# Объекты блога, курсов и страницы команды: свои, не повторяют главную.
 # Блог: book (журнал/обложка блога), scroll (Гранты), pencil (Тесты), pen (Эссе), compass (Стратегия), paper (Новости UniHelper).
+# Курсы: backpack (первый экран), triangle (SAT Math), magnifier (SAT Reading & Writing), headphones (IELTS), bulb (Эссе и гранты).
 # Команда: puzzle — три сцепленных кусочка пазла наших цветов.
 # Материал и свет — как у остальных объектов (uh.py). Экспорт — brand/render/export.py → public/landing/editorial/.
 # Запуск: /tmp/bl/bin/python brand/render/editorial.py <kind> <logo.json> <out.png> [samples] [size]
@@ -248,6 +249,105 @@ elif kind == 'puzzle':
     em = uh.logo(layers, M, scale=.3, body=.014, bev=.006, rim=False, only=[2, 3, 4, 6]); em.location = (-.27, .25, .11); em.parent = root
     root.rotation_euler = (math.radians(52), 0, math.radians(-12))
     uh.camera(sc, (0, -3.6, .9), (0, -.02, 0), 60)
+
+elif kind == 'backpack':
+    # Курсы (первый экран): школьный рюкзак — синий корпус, оранжевый карман с лисом, клапан, ручка и ремешки с пряжками.
+    box('body', (0, 0, 0), (.74, .36, .92), M['navy'], .14, 10, root)
+    box('lid', (0, -.02, .36), (.76, .4, .26), M['blue'], .11, 10, root)
+    box('pocket', (0, -.2, -.2), (.56, .12, .42), M['orange'], .07, 8, root)
+    tube('zip', [(-.24, -.265, .0), (0, -.272, .02), (.24, -.265, .0)], .009, M['gold'])
+    bpy.data.objects['zip'].parent = root
+    cyl('puller', (.2, -.272, -.03), .018, .06, M['gold'], verts=24, bev=.006, parent=root)
+    for sx in (-.2, .2):
+        box('strap', (sx, -.215, .17), (.07, .02, .42), M['white'], .008, 3, root)
+        box('buckle', (sx, -.232, .03), (.1, .02, .07), M['gold'], .01, 4, root)
+    torus('handle', (0, 0, .5), .12, .028, M['white'], rot=(math.radians(90), 0, 0), parent=root)
+    em = uh.logo(layers, M, scale=.18, body=.012, bev=.005, rim=False); em.location = (0, -.275, -.22); em.rotation_euler = (math.radians(90), 0, 0); em.parent = root
+    root.rotation_euler = (0, 0, math.radians(-24))
+    uh.camera(sc, (0, -3.6, .7), (0, 0, .02), 62)
+
+elif kind == 'triangle':
+    # SAT Math: оранжевый угольник с вырезом и делениями поверх белого транспортира с синей шкалой.
+    me = bpy.data.meshes.new('tri'); bm = bmesh.new()
+    O = [(-.5, -.34), (.46, -.34), (-.5, .52)]; I_ = [(-.36, -.22), (.16, -.22), (-.36, .24)]
+    vo = [bm.verts.new((x, y, 0)) for x, y in O]; vi = [bm.verts.new((x, y, 0)) for x, y in I_]
+    for k in range(3):
+        bm.faces.new([vo[k], vo[(k + 1) % 3], vi[(k + 1) % 3], vi[k]])
+    ext = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
+    for v in [e for e in ext['geom'] if isinstance(e, bmesh.types.BMVert)]: v.co.z += .04
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    tri = bpy.data.objects.new('tri', me); bpy.context.collection.objects.link(tri); tri.data.materials.append(M['orange']); bevel(tri, .008, 3)
+    tri.parent = root; tri.location = (-.12, .02, .05); tri.rotation_euler = (0, 0, math.radians(-8))
+    for k in range(12):
+        L = .05 if k % 4 == 0 else .028
+        box('mark', (-.44 + k * .07, -.34 + L / 2 + .012, .042), (.008, L, .004), M['white'], .002, 2, tri)
+    me = bpy.data.meshes.new('prot'); bm = bmesh.new()
+    prof = [(.3, 0, 0), (.56, 0, 0), (.56, 0, .025), (.3, 0, .025), (.3, 0, 0)]
+    vs = [bm.verts.new(p) for p in prof]; es = [bm.edges.new((vs[i], vs[i + 1])) for i in range(len(vs) - 1)]
+    bmesh.ops.spin(bm, geom=vs + es, cent=(0, 0, 0), axis=(0, 0, 1), angle=math.pi, steps=96, use_duplicate=False)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5); bm.to_mesh(me); bm.free()
+    pr = bpy.data.objects.new('prot', me); bpy.context.collection.objects.link(pr); pr.data.materials.append(M['white']); bevel(pr, .006, 3)
+    pr.parent = root; pr.location = (.12, -.1, 0); pr.rotation_euler = (0, 0, math.radians(14))
+    box('base', (0, .012, .0125), (1.12, .024, .025), M['white'], .004, 2, pr)
+    for k in range(19):
+        a = k / 18 * math.pi; L = .06 if k % 3 == 0 else .03
+        b = box('deg', (math.cos(a) * (.55 - L / 2), math.sin(a) * (.55 - L / 2), .027), (L, .008, .003), M['navy'], .001, 2, pr); b.rotation_euler = (0, 0, a)
+    cyl('center', (0, 0, .028), .02, .004, M['orange'], verts=32, parent=pr)
+    root.rotation_euler = (math.radians(56), 0, math.radians(8))
+    uh.camera(sc, (0, -3.5, .8), (0, .02, 0), 60)
+
+elif kind == 'magnifier':
+    # SAT Reading & Writing: лупа с золотым ободом над карточкой с текстом; под стеклом строка выделена оранжевым.
+    card = box('card', (0, 0, 0), (.9, 1.1, .02), M['paper'], .01, 4, root)
+    lines(root, -.37, .42, .012, [.7, .64, .7, .5], .085, M['navy'])
+    box('hl', (.02, .02, .013), (.46, .05, .003), M['orange'], .002, 2, root)
+    lines(root, -.37, .02, .014, [.3], .085, M['navy'])
+    lines(root, -.37, -.15, .012, [.7, .66, .7, .58, .4], .085, M['navy'])
+    lens = bpy.data.objects.new('lens', None); bpy.context.collection.objects.link(lens); lens.parent = root; lens.location = (.08, .02, .2)
+    torus('rim', (0, 0, 0), .3, .035, M['gold'], parent=lens)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=.29, location=(0, 0, 0)); g = bpy.context.active_object
+    g.scale = (1, 1, .1); g.data.materials.append(uh.mat('glass', '#ffffff', .02, coat=0.)); g.parent = lens
+    gb = g.data.materials[0].node_tree.nodes['Principled BSDF']; gb.inputs['Transmission Weight'].default_value = 1.; gb.inputs['IOR'].default_value = 1.35; gb.inputs['Alpha'].default_value = .3
+    a = math.radians(-40); ux, uy = math.cos(a), math.sin(a)
+    cyl('collar', (ux * .37, uy * .37, 0), .045, .1, M['gold'], rot=(0, math.radians(90), a), verts=48, bev=.01, parent=lens)
+    cyl('handle', (ux * .6, uy * .6, 0), .05, .38, M['navy'], rot=(0, math.radians(90), a), verts=48, bev=.02, parent=lens)
+    root.rotation_euler = (math.radians(56), 0, math.radians(-10))
+    uh.camera(sc, (0, -3.6, .8), (.06, -.02, .02), 58)
+
+elif kind == 'headphones':
+    # IELTS (Listening и Speaking): наушники — синее оголовье с оранжевой подушкой, белые чашки, золотые крепления.
+    arc = [(math.cos(t) * .5, 0, math.sin(t) * .56) for t in [math.pi * k / 12 for k in range(13)]]
+    tube('band', arc, .045, M['navy'], order=4); bpy.data.objects['band'].parent = root
+    pad = [(math.cos(t) * .47, 0, math.sin(t) * .53 - .02) for t in [math.pi * (2 + k) / 12 for k in range(9)]]
+    tube('pad', pad, .04, M['orange'], order=4); bpy.data.objects['pad'].parent = root
+    for sx in (-1, 1):
+        cyl('slider', (sx * .5, 0, -.06), .03, .16, M['gold'], verts=32, bev=.008, parent=root)
+        cyl('cup', (sx * .52, 0, -.3), .2, .13, M['white'], rot=(0, math.radians(90), 0), verts=96, bev=.04, parent=root)
+        cyl('cap', (sx * .6, 0, -.3), .12, .02, M['blue'], rot=(0, math.radians(90), 0), verts=96, bev=.008, parent=root)
+        torus('cushion', (sx * .44, 0, -.3), .15, .045, M['orange'], rot=(0, math.radians(90), 0), parent=root)
+    em = uh.logo(layers, M, scale=.13, body=.01, bev=.004, rim=False); em.location = (.615, 0, -.3); em.rotation_euler = (math.radians(90), 0, math.radians(90)); em.parent = root
+    root.rotation_euler = (math.radians(8), 0, math.radians(-34))
+    uh.camera(sc, (0, -3.6, .6), (0, 0, .02), 62)
+
+elif kind == 'bulb':
+    # Эссе и гранты: лампочка-идея — стеклянная колба, оранжевая нить и золотой цоколь с резьбой.
+    glass = spin('glass', [(0, 1.02), (.16, 1.0), (.3, .92), (.38, .76), (.37, .6), (.3, .46), (.22, .34), (.19, .24), (.19, .2)], uh.mat('glass', '#ffffff', .02, coat=0.), 96, 1); glass.parent = root
+    gb = glass.data.materials[0].node_tree.nodes['Principled BSDF']; gb.inputs['Transmission Weight'].default_value = 1.; gb.inputs['Alpha'].default_value = .35
+    sol = glass.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = .01
+    prof = [(0, -.14), (.08, -.14), (.12, -.1)]
+    z = -.08
+    while z < .2:
+        prof += [(.18, z), (.2, z + .025)]; z += .05
+    prof += [(.19, .21), (0, .21)]
+    base = spin('base', prof, M['gold'], 96, 1); base.parent = root
+    cyl('tip', (0, 0, -.15), .07, .03, M['navy'], verts=48, bev=.01, parent=root)
+    tube('stem1', [(-.04, 0, .2), (-.05, 0, .42), (-.09, 0, .56)], .008, M['gold']).parent = root
+    tube('stem2', [(.04, 0, .2), (.05, 0, .42), (.09, 0, .56)], .008, M['gold']).parent = root
+    fil = [(-.09 + .18 * k / 16, 0, .56 + .05 * math.sin(k / 16 * math.pi * 6)) for k in range(17)]
+    tube('fil', fil, .012, uh.mat('glow', '#ffb14a', .3, coat=0.)).parent = root
+    fm = bpy.data.materials['glow'].node_tree.nodes['Principled BSDF']; fm.inputs['Emission Color'].default_value = uh.srgb('#ff9a2e'); fm.inputs['Emission Strength'].default_value = 4.
+    root.rotation_euler = (0, 0, math.radians(-12)); root.location = (0, 0, -.4)
+    uh.camera(sc, (0, -3.6, .5), (0, 0, .02), 60)
 
 else:
     raise SystemExit('unknown kind ' + kind)

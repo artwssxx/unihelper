@@ -45,6 +45,11 @@ const OBJ_STYLE: Partial<Record<Render, Record<string, string>>> = {
   cup: { ow: "clamp(250px, 26vw, 360px)", owm: "min(46vw, 184px)", ob: "16%", cft: "122px" },
   plane: { ow: "clamp(240px, 26vw, 360px)", owm: "min(46vw, 184px)", ob: "30%", cft: "80px" },
   puzzle: { ow: "clamp(250px, 27vw, 370px)", owm: "min(48vw, 196px)", ob: "14%", cft: "124px" },
+  backpack: { ow: "clamp(210px, 22vw, 300px)", owm: "min(38vw, 152px)", ob: "12%", cft: "134px" },
+  triangle: { ow: "clamp(250px, 27vw, 370px)", owm: "min(48vw, 196px)", ob: "16%", cft: "120px" },
+  magnifier: { ow: "clamp(240px, 26vw, 350px)", owm: "min(46vw, 184px)", ob: "14%", cft: "124px" },
+  headphones: { ow: "clamp(240px, 25vw, 340px)", owm: "min(44vw, 176px)", ob: "14%", cft: "126px" },
+  bulb: { ow: "clamp(170px, 17vw, 240px)", owm: "min(32vw, 128px)", ob: "12%", cft: "140px" },
 };
 
 /**

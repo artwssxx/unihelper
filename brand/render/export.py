@@ -80,10 +80,10 @@ for layer in ('back', 'front'):
             # облегчённая версия для телефонов (подставляется в globals.css при ширине ≤ 860 px)
             save(im.resize((1600, round(1600 * im.height / im.width)), Image.LANCZOS), f'cloud-{layer}{suffix}-m', q=86)
 
-# Объекты страницы ивентов (brand/render/events.py) → public/landing/events/, блога и команды (editorial.py) → public/landing/editorial/,
+# Объекты страницы ивентов (brand/render/events.py) → public/landing/events/, блога, курсов и команды (editorial.py) → public/landing/editorial/,
 # у каждой папки sizes.json для width/height в <Image>.
 import json
-for folder, names in (('events', ('ticket', 'medal', 'calendar', 'megaphone', 'badge', 'portfolio')), ('editorial', ('book', 'scroll', 'pencil', 'pen', 'compass', 'paper', 'puzzle'))):
+for folder, names in (('events', ('ticket', 'medal', 'calendar', 'megaphone', 'badge', 'portfolio')), ('editorial', ('book', 'scroll', 'pencil', 'pen', 'compass', 'paper', 'puzzle', 'backpack', 'triangle', 'magnifier', 'headphones', 'bulb'))):
   ev_sizes = {}
   for k in names:
     if has(k):

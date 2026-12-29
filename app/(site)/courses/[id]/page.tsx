@@ -45,7 +45,7 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
   const hasQuiz = lesson.quiz.length + (lesson.questions?.length ?? 0) > 0;
 
   return (
-    <SkyPage active="/courses" sticky>
+    <SkyPage active="/courses">
       <main>
         <SkyHero variant="lesson" obj={look?.art} compact>
           <Link href="/courses" className={s.back}>
@@ -153,7 +153,7 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
             eyebrow="Бесплатно"
             title={<span data-i18n-phrase>Учись по <span className={s.serif}>своему плану</span>{" "}</span>}
             text="Сохраняй прогресс, получай уроки по своим ошибкам в моках и план подготовки по месяцам — бесплатно."
-            art={look?.art === "cup" ? "key" : "cup"}
+            art="backpack"
           />
         </div>
       </main>

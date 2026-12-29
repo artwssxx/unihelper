@@ -303,11 +303,6 @@
 .cta > div:first-child { position: relative; z-index: 2; }
 .ctaNoArt { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 72px; }
 
-/* закреплённая кнопка на телефоне — «таблетка», как на главной */
-.mcta { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30; display: flex; justify-content: center; pointer-events: none; transform: translateY(160%); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.mcta a { pointer-events: auto; min-height: 52px; padding: 0 26px; border-radius: 999px; box-shadow: 0 18px 40px -14px var(--nt-cta-glow), 0 0 0 6px color-mix(in srgb, var(--nt-bg) 55%, transparent); }
-.mctaOn { transform: none; }
-@media (min-width: 640px) { .mcta { display: none; } }
 
 /* ───────── планшет и телефон ───────── */
 @media (max-width: 1080px) {
@@ -386,5 +381,4 @@
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before { animation: none !important; transition: none !important; }
   .tw, .spark { opacity: 0.8; }
-  .mcta { transition: none; }
 }

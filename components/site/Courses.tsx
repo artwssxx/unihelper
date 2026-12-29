@@ -5,10 +5,10 @@ import s from "./sky.module.css";
 // Вид курсов на публичных страницах (/courses и урок): эмаль и рендер у каждого курса, подпись «N мин · M вопросов».
 
 export const COURSE_LOOK: Record<Course["topic"], { tone: string; art: Render; w: string }> = {
-  "SAT Math": { tone: s.tNavy, art: "cup", w: "32%" },
-  "SAT Reading & Writing": { tone: s.tBlue, art: "letter", w: "34%" },
-  IELTS: { tone: s.tDusk, art: "plane", w: "36%" },
-  "Эссе и гранты": { tone: s.tNight, art: "coin", w: "26%" },
+  "SAT Math": { tone: s.tNavy, art: "triangle", w: "34%" },
+  "SAT Reading & Writing": { tone: s.tBlue, art: "magnifier", w: "32%" },
+  IELTS: { tone: s.tDusk, art: "headphones", w: "32%" },
+  "Эссе и гранты": { tone: s.tNight, art: "bulb", w: "22%" },
 };
 
 export const quizCount = (l: { quiz: string[]; questions?: unknown[] }) => l.quiz.length + (l.questions?.length ?? 0);

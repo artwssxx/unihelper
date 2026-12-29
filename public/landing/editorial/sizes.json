@@ -26,5 +26,25 @@
   "puzzle": {
     "width": 841,
     "height": 769
+  },
+  "backpack": {
+    "width": 530,
+    "height": 721
+  },
+  "triangle": {
+    "width": 806,
+    "height": 576
+  },
+  "magnifier": {
+    "width": 718,
+    "height": 630
+  },
+  "headphones": {
+    "width": 722,
+    "height": 738
+  },
+  "bulb": {
+    "width": 490,
+    "height": 732
   }
 }

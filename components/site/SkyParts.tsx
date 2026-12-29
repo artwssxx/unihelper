@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import * as I from "@/components/icons";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { Art, type Render } from "./Sky";
-import StickyCta from "./StickyCta";
 import s from "./sky.module.css";
 
 // Общие части страниц курсов и команды в стиле главной (блог — журнал, components/blog) (небо — в Sky.tsx, стили — sky.module.css).
@@ -18,8 +17,8 @@ export function ru(n: number, one: string, few: string, many: string): string {
   return many;
 }
 
-/** Каркас страницы: шапка над небом, содержимое, подвал и (по желанию) закреплённая кнопка на телефоне. */
-export function SkyPage({ active, sticky = false, children }: { active?: string; sticky?: boolean; children: ReactNode }) {
+/** Каркас страницы: шапка над небом, содержимое, подвал. Висящих кнопок поверх текста нет — призыв в конце страницы (SkyCta). */
+export function SkyPage({ active, children }: { active?: string; children: ReactNode }) {
   return (
     <div className={cx(s.page, "min-h-screen")}>
       <div className={s.chrome}>
@@ -27,7 +26,6 @@ export function SkyPage({ active, sticky = false, children }: { active?: string;
       </div>
       {children}
       <SiteFooter />
-      {sticky && <StickyCta />}
     </div>
   );
 }
@@ -46,11 +44,10 @@ export function SectionHead({ eyebrow, title, sub, id, className }: { eyebrow?: 
 /**
  * Призыв в конце страницы — постер ночного неба (в обеих темах, как «Твой путь» на главной): рендер, облака снизу.
  * art={null} — без объекта (когда свой рендер страницы уже показан на первом экране).
- * data-sticky-stop прячет закреплённую кнопку на телефоне, пока постер на экране.
  */
 export function SkyCta({ eyebrow, title, text, actions, art = "letter", className }: { eyebrow: ReactNode; title: ReactNode; text: ReactNode; actions?: ReactNode; art?: Render | null; className?: string }) {
   return (
-    <section data-sticky-stop className={cx(s.cta, s.enamel, s.tNight, s.dots, !art && s.ctaNoArt, className)}>
+    <section className={cx(s.cta, s.enamel, s.tNight, s.dots, !art && s.ctaNoArt, className)}>
       <div>
         <span className={s.eyebrowSky}>{eyebrow}</span>
         <h2>{title}</h2>

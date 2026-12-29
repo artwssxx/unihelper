@@ -86,12 +86,12 @@ const fl = "inline-flex min-h-9 items-center hover:text-ink";
 
 /**
  * Подвал публичных страниц: колонки как на лендинге (Продукт, Партнёрам, Компания).
- * short — одна строка ссылок для анкеты и входа. data-sticky-stop — прячет закреплённую кнопку StickyCta.
+ * short — одна строка ссылок для анкеты и входа.
  */
 export function SiteFooter({ short = false }: { short?: boolean }) {
   if (short) {
     return (
-      <footer data-sticky-stop className="app-chrome mx-auto mt-12 w-full max-w-[720px] border-t border-line px-4 py-6 text-sm text-muted">
+      <footer className="app-chrome mx-auto mt-12 w-full max-w-[720px] border-t border-line px-4 py-6 text-sm text-muted">
         <nav className="flex flex-wrap gap-x-5 font-bold" aria-label="Ссылки в подвале">
           <Link href="/" className={fl}>На главную</Link>
           <Link href="/team" className={fl}>Команда</Link>
@@ -103,7 +103,7 @@ export function SiteFooter({ short = false }: { short?: boolean }) {
     );
   }
   return (
-    <footer data-sticky-stop className="app-chrome mx-auto mt-16 w-full max-w-[1180px] border-t border-line px-4 pb-8 pt-10 text-sm text-muted sm:px-6">
+    <footer className="app-chrome mx-auto mt-16 w-full max-w-[1180px] border-t border-line px-4 pb-8 pt-10 text-sm text-muted sm:px-6">
       <div className="flex flex-wrap justify-between gap-10">
         <div className="max-w-[300px] leading-relaxed">
           <Link href="/" className="flex items-center gap-2 text-ink" aria-label="UniHelper — на главную">
@@ -142,7 +142,7 @@ export function SiteFooter({ short = false }: { short?: boolean }) {
 /** Карточка-призыв: бесплатная оценка профиля. Рамка inv-card видна и в тёмной теме. */
 export function ProfileCta({ text = "Узнай, какие программы и гранты тебе подходят и что усилить. Бесплатно: вход через Telegram, Google или почту, потом анкета на 3 минуты." }: { text?: string }) {
   return (
-    <div data-sticky-stop className="inv-card rounded-[24px] p-6 sm:p-8">
+    <div className="inv-card rounded-[24px] p-6 sm:p-8">
       <div className="text-xs font-extrabold tracking-[0.16em] text-navy-text">БЕСПЛАТНО</div>
       <div className="mt-2 text-2xl font-extrabold tracking-tight">Оцени свой профиль</div>
       <p className="mt-2 max-w-[560px] text-navy-text">{text}</p>

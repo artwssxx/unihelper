@@ -22,9 +22,9 @@ export default async function CoursesPage() {
   const courses = COURSES.map((c) => ({ c, ls: lessons.filter((l) => l.courseId === c.id) })).filter((x) => x.ls.length > 0);
 
   return (
-    <SkyPage active="/courses" sticky>
+    <SkyPage active="/courses">
       <main>
-        <SkyHero variant="courses" obj="key">
+        <SkyHero variant="courses" obj="backpack">
           <span className={s.kicker}>Бесплатные курсы</span>
           <h1 className={s.h1} data-i18n-phrase>Учись без <span className={s.serif}>регистрации</span>{" "}</h1>
           <p className={s.lead}>{`${free.length} бесплатных уроков: короткий конспект и мини-тест с разбором. Остальные уроки и прогресс по ним — в кабинете, в тарифе Pro.`}</p>
@@ -82,7 +82,7 @@ export default async function CoursesPage() {
             eyebrow="Бесплатно"
             title={<span data-i18n-phrase>Уроки по <span className={s.serif}>твоим ошибкам</span>{" "}</span>}
             text="Уроки подбираются по ошибкам в твоих моках. Оцени профиль — и UniHelper соберёт план подготовки по месяцам."
-            art="cup"
+            art={null}
           />
         </div>
       </main>
