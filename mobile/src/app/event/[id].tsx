@@ -48,7 +48,7 @@ export default function EventScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height: winH } = useWindowDimensions();
   const { me, content } = useData();
   const regs = useEventRegs();
   const lang = useLang();
@@ -190,10 +190,13 @@ export default function EventScreen() {
         onScroll={onScroll}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: ins.bottom + (hasBottom ? 120 : 40), paddingHorizontal: 18, gap: 16 }}
       >
         {/* Прозрачная «крышка» над обложкой: нажатие открывает её крупно (сама обложка — под прокруткой). */}
-        <Pressable onPress={() => setZoom(true)} disabled={!coverUrl(e)} accessibilityLabel={tr("Открыть обложку крупно")} style={{ height: H - 52, marginHorizontal: -18 }} />
+        <Pressable onPress={() => setZoom(true)} disabled={!coverUrl(e)} accessibilityLabel={tr("Открыть обложку крупно")} style={{ height: H - 28 }} />
+        {/* Содержимое — на непрозрачном листе, который наезжает на обложку: раньше текст без фона
+            проезжал прямо поверх фото и постера при прокрутке. */}
+        <View style={[styles.sheet, { backgroundColor: t.bg, minHeight: winH - ins.top - 56, paddingBottom: ins.bottom + (hasBottom ? 120 : 40) }]}>
+        <View style={[styles.grabber, { backgroundColor: t.line2 }]} />
         <Animated.View entering={FadeInDown.delay(60).duration(480)} style={{ gap: 10 }}>
           <View style={styles.chips}>
             <TypeChip e={e} />
@@ -267,6 +270,7 @@ export default function EventScreen() {
           </Press>
         </Animated.View>
         {note && !hasBottom && <Txt v="small" color="faint" style={{ textAlign: "center" }}>{note}</Txt>}
+        </View>
       </Animated.ScrollView>
 
       <Animated.View style={[styles.bar, { paddingTop: ins.top, height: ins.top + 56, backgroundColor: t.bg, borderBottomColor: t.line }, bar]} pointerEvents="none">
@@ -476,6 +480,8 @@ function CoverZoom({ e, open, onClose }: { e: EventItem; open: boolean; onClose:
 
 const styles = StyleSheet.create({
   hero: { position: "absolute", left: 0, right: 0, top: 0, overflow: "hidden" },
+  sheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 18, paddingTop: 14, gap: 16 },
+  grabber: { alignSelf: "center", width: 40, height: 4, borderRadius: 2, marginBottom: 2 },
   topShade: { position: "absolute", left: 0, right: 0, top: 0 },
   fade: { position: "absolute", left: 0, right: 0, bottom: 0, height: 110 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
