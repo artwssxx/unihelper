@@ -1,9 +1,10 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { majorsLabel } from "@/lib/majorsLabel";
+import { tr } from "~/i18n";
 import { refresh } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
@@ -19,6 +20,7 @@ import { MiniPage } from "./PageView";
 import { PrivacyBlock } from "./Privacy";
 import { PublishBlock, StatusPill } from "./Publish";
 import { SectionsBlock } from "./Sections";
+import { sharePortfolioPdf } from "./pdf";
 import { flushPortfolio, reloadServer, retrySync, usePortfolio } from "./store";
 import { StyleBlock } from "./Style";
 import { TextsBlock } from "./Texts";
@@ -60,6 +62,20 @@ export function PortfolioEditor() {
   const [scrollOn, setScrollOn] = useState(true);
   const [editId, setEditId] = useState<string | null>(null);
   const [pulling, setPulling] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  // PDF из того же снимка, что увидят другие; ссылка внизу — только если страница опубликована.
+  const makePdf = async () => {
+    if (!st.snap || pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      await sharePortfolioPdf(st.snap, st.published?.url ?? null);
+    } catch {
+      Alert.alert(tr("PDF не получился"), tr("Попробуй ещё раз. Если не выходит — открой портфолио на сайте и нажми «Скачать PDF»."));
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   // Ушли с экрана — отправляем то, что ещё не ушло.
   useFocusEffect(useCallback(() => () => { void flushPortfolio(); }, []));
@@ -120,6 +136,10 @@ export function PortfolioEditor() {
                   <Glyph name="eye" size={18} color="#fff" width={2.2} />
                   <Txt v="title" color="white" style={{ flex: 1 }}>Предпросмотр на весь экран</Txt>
                   <Glyph name="chevron" size={18} color="rgba(255,255,255,0.7)" width={2.2} />
+                </Press>
+                <Press onPress={() => void makePdf()} disabled={pdfBusy} haptic="medium" scale={0.97} accessibilityRole="button" accessibilityState={{ busy: pdfBusy }} style={[styles.previewBtn, pdfBusy && { opacity: 0.6 }]}>
+                  <Glyph name="share" size={18} color="#fff" width={2.2} />
+                  <Txt v="title" color="white" style={{ flex: 1 }}>{pdfBusy ? "Готовим PDF…" : "Скачать PDF"}</Txt>
                 </Press>
               </Card>
             </Animated.View>
