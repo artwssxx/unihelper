@@ -37,6 +37,9 @@ describe("база знаний Юни: типичные вопросы", () => 
     ["need-blind для иностранцев — какие вузы США?", /need-blind|need-blind|mit|yale|princeton/],
     ["Stipendium Hungaricum дедлайн 2027", /hungaricum|hu-sh/],
     ["Koreyada GKS granti shartlari qanday?", /gks/],
+    ["Сколько стоит Studienkolleg в Германии?", /de-(stk|tudias|sachsen|hh|kit|lmu)/],
+    ["Нужен ли APS для поступления в Германию из Узбекистана?", /de-aps/],
+    ["Какой уровень немецкого нужен для Studienkolleg?", /de-(kmk-stk-german|tub-stk-b2|hh-stk|bay-stk|lmu-stk|kit-stk-b1)/],
   ];
   it.each(cases)("%s", (q, re) => {
     const ids = top(q, 4);

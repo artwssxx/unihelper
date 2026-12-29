@@ -8,6 +8,7 @@ import admissionsEurope from "./admissions_europe.json";
 import admissionsWorld from "./admissions_world.json";
 import uzbekistan from "./uzbekistan.json";
 import scholarships from "./scholarships.json";
+import germanyOps from "./germany_ops.json";
 
 export const KNOWLEDGE_FILES: Record<string, KnowledgeFact[]> = {
   tests: tests as KnowledgeFact[],
@@ -16,4 +17,5 @@ export const KNOWLEDGE_FILES: Record<string, KnowledgeFact[]> = {
   admissions_world: admissionsWorld as KnowledgeFact[],
   uzbekistan: uzbekistan as KnowledgeFact[],
   scholarships: scholarships as KnowledgeFact[],
+  germany_ops: germanyOps as KnowledgeFact[],
 };

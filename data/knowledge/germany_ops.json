@@ -1,0 +1,1009 @@
+[
+ {
+  "id": "de-stk-course-types",
+  "topic": "admissions",
+  "title": "Studienkolleg: курсы M, T, W, G, S и колледжи при вузах и при FH",
+  "text": "Studienkolleg бывают университетские и при Fachhochschule (FH). Университетские готовят по курсам: M — медицина, биология, фармация; T — математика, естественные и технические науки; W — экономика и социальные науки; G — гуманитарные науки и германистика; S — языки. Курсы при FH: TI, WW, GD, SW. После университетского Studienkolleg можно учиться в университете или FH, после колледжа при FH — как правило, только в FH.",
+  "tags": [
+   "Studienkolleg",
+   "Schwerpunktkurs",
+   "T-Kurs",
+   "M-Kurs",
+   "W-Kurs",
+   "G-Kurs",
+   "курс Studienkolleg",
+   "какой курс выбрать",
+   "Fachhochschule",
+   "Germaniya",
+   "tayyorlov kursi"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkollegs.de/Studienkollegsarten.html",
+  "excerpt": "Wer erfolgreich ein Universitätskolleg besucht hat, kann im Anschluss an einer Universität oder Fachhochschule studieren. Wer ein Fachhochschulkolleg besucht hat, kann i.d.R. keine Universität besuchen, wohl aber eine Fachhochschule.",
+  "as_of": "страница studienkollegs.de, 2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-fsp-exam-subjects",
+  "topic": "admissions",
+  "title": "Feststellungsprüfung: письменные экзамены по курсам T, M, W, G",
+  "text": "По рамочному положению KMK письменная часть Feststellungsprüfung — немецкий и ещё два обязательных предмета курса. Курс T: немецкий, математика (с информатикой), физика или химия. Курс M: немецкий, биология и/или химия, физика или математика. Курс W: немецкий, математика, экономика (VWL/BWL). Курс G: немецкий, история, немецкая литература/английский или обществознание. Устно могут спрашивать любой предмет курса.",
+  "tags": [
+   "Feststellungsprüfung",
+   "FSP",
+   "экзамен Studienkolleg",
+   "предметы",
+   "T-Kurs",
+   "M-Kurs",
+   "W-Kurs",
+   "KMK",
+   "imtihon"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/Rahmenordnung2006.pdf",
+  "excerpt": "Fächer der schriftlichen Prüfung sind Deutsch und zwei weitere Pflichtfächer des jeweiligen Schwerpunktkurses (vgl. Abschn. 3.1 und 3.2). Fächer der mündlichen Prüfung können alle im jeweiligen Schwerpunktkurs unterrichteten Fächer sein.",
+  "as_of": "решение KMK 15.04.1994 в ред. 21.09.2006",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-stk-duration-retake",
+  "topic": "admissions",
+  "title": "Studienkolleg: 2 семестра, каждый можно повторить 1 раз; FSP — одна пересдача",
+  "text": "Подготовка в Studienkolleg рассчитана на 2 семестра (можно сократить до одного или продлить максимум на два). Каждый семестр можно повторить только один раз; перейти в другой Studienkolleg, как правило, нельзя. Несданную Feststellungsprüfung можно пересдать один раз; кто провалил её дважды, к экзамену в другом Studienkolleg не допускается.",
+  "tags": [
+   "Studienkolleg",
+   "длительность",
+   "повтор семестра",
+   "пересдача FSP",
+   "Feststellungsprüfung",
+   "Wiederholung",
+   "KMK"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/Rahmenordnung2006.pdf",
+  "excerpt": "Die Vorbereitung am Studienkolleg ist auf zwei Semester angelegt. Sie kann in begründeten Fällen um höchstens zwei Semester verlängert oder auf ein Semester verkürzt werden. Jedes Semester kann nur einmal wiederholt werden. … Bewerber, die die Feststellungsprüfung zweimal nicht bestanden haben, können an keinem anderen Studienkolleg zu einer weiteren Prüfung zugelassen werden.",
+  "as_of": "решение KMK 15.04.1994 в ред. 21.09.2006",
+  "kind": "official"
+ },
+ {
+  "id": "de-stk-fsp-valid-germany-nrw",
+  "topic": "admissions",
+  "title": "FSP действует по всей Германии (кроме части экзаменов в NRW)",
+  "text": "С Feststellungsprüfung можно подавать в университеты или FH по всей Германии, а не только туда, где сдан экзамен. Исключение — земля Северный Рейн — Вестфалия: там есть Feststellungsprüfung, которые действуют только в этой земле.",
+  "tags": [
+   "Feststellungsprüfung",
+   "FSP",
+   "признание",
+   "вся Германия",
+   "NRW",
+   "Nordrhein-Westfalen",
+   "Studienkolleg"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkollegs.de/FAQ.html",
+  "excerpt": "Nein, mit einer Feststellungsprüfung können Sie sich in ganz Deutschland an allen Universitäten bzw. an allen Fachhochschulen / Hochschulen bewerben. Im Bundesland NRW gibt es Feststellungsprüfungen, die nur in diesem Bundesland gelten.",
+  "as_of": "страница studienkollegs.de, 2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-stk-state-cost-semesterbeitrag",
+  "topic": "admissions",
+  "title": "Государственный Studienkolleg: обучение бесплатно, семестровый взнос 100–400 евро",
+  "text": "Посещение государственного Studienkolleg обычно бесплатное, но каждый семестр платится Semesterbeitrag — от 100 до 400 евро в зависимости от колледжа. Нужны медицинская страховка и свои учебники. Стипендий слушателям Studienkolleg обычно не дают.",
+  "tags": [
+   "Studienkolleg",
+   "стоимость",
+   "Semesterbeitrag",
+   "семестровый взнос",
+   "бесплатно",
+   "стипендия",
+   "narx",
+   "cost"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkollegs.de/Kosten.html",
+  "excerpt": "Der Besuch eines staatlichen Studienkollegs ist in der Regel kostenfrei, aber pro Semester muss ein Semesterbeitrag dessen Höhe, je nach Kolleg, zwischen 100 und 400 Euro liegt, bezahlt werden. … Studienkollegiaten bekommen normalerweise keine Stipendien.",
+  "as_of": "страница studienkollegs.de, 2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-stk-german-b1",
+  "topic": "admissions",
+  "title": "KMK: для приёма в Studienkolleg — немецкий уровня DSD I / Goethe B1",
+  "text": "По решению KMK немецкий для приёма в Studienkolleg подтверждается Deutsches Sprachdiplom первой ступени (DSD I) или равноценным сертификатом — например, Goethe-Zertifikat B1, сданным за рубежом.",
+  "tags": [
+   "Studienkolleg",
+   "немецкий",
+   "B1",
+   "DSD I",
+   "Goethe B1",
+   "уровень языка",
+   "KMK",
+   "nemis tili"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/zab/fileadmin/Dateien/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/Zugang-auslaendischer-Bildungsnachweis-Deutschkenntnisse_16_12_2020.pdf",
+  "excerpt": "Die für die Aufnahme in ein Studienkolleg erforderlichen deutschen Sprachkenntnisse werden durch das Deutsche Sprachdiplom der Kultusministerkonferenz - Erste Stufe - oder ein von der Kultusministerkonferenz als gleichwertig anerkanntes Sprachzeugnis nachgewiesen. … das Zertifikat B 1 des Goethe-Instituts, sofern die Prüfung im Ausland abgelegt wurde.",
+  "as_of": "решение KMK 02.06.1995 в ред. 16.12.2020",
+  "kind": "official"
+ },
+ {
+  "id": "de-stk-aufnahmetest-ranking",
+  "topic": "admissions",
+  "title": "Вступительный тест в Studienkolleg: обычно немецкий и математика, сдаётся в Германии",
+  "text": "Желающих больше, чем мест, поэтому места в Studienkolleg обычно распределяют по рейтингу вступительного теста — чаще всего по немецкому и математике (в некоторых колледжах только немецкий). Как правило, на тест нужно приехать в Германию.",
+  "tags": [
+   "Aufnahmeprüfung",
+   "Aufnahmetest",
+   "вступительный тест",
+   "Studienkolleg",
+   "математика",
+   "немецкий",
+   "kirish imtihoni"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkollegs.de/Bewerbungsablauf.html",
+  "excerpt": "Da die Studienkollegs mehr Bewerber als Plätze haben, werden die vorhandenen Plätze i.d.R. über ein Ranking vergeben. Dazu findet – je nach Studienkolleg – meist ein Aufnahmetest in Deutsch und Mathematik statt. … Normalerweise aber müssen Sie zur Aufnahmeprüfung nach Deutschland in das Studienkolleg kommen.",
+  "as_of": "страница studienkollegs.de",
+  "kind": "official"
+ },
+ {
+  "id": "de-uniassist-stk-deadlines-earlier",
+  "topic": "admissions",
+  "title": "uni-assist: сроки Studienkolleg часто раньше, чем у бакалавриата",
+  "text": "uni-assist предупреждает: сроки подачи в Studienkolleg часто раньше сроков на бакалавриат, а uni-assist не всегда обрабатывает заявки в Studienkolleg даже у вузов-участников. Условия (сроки, переводы, язык) задают сами вузы и Studienkolleg.",
+  "tags": [
+   "uni-assist",
+   "Studienkolleg",
+   "дедлайн",
+   "сроки подачи",
+   "deadline",
+   "muddat"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.uni-assist.de/en/how-to-apply/get-information/studienkolleg-preparatory-course/",
+  "excerpt": "application deadlines for Studienkollegs are often set earlier than those for university studies. … uni-assist is not automatically responsible for all applications to a uni-assist university. In some cases, uni-assist handles applications for university courses, but not applications for the Studienkolleg, for example.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-bay-stk-aufnahme-b1plus-b2",
+  "topic": "admissions",
+  "title": "Бавария: заявка в Studienkolleg — через вуз; на экзамене немецкий B1+/B2 и математика",
+  "text": "По баварскому положению о Studienkolleg заявку в университетский Studienkolleg подают в тот университет, где хотят учиться. Все сдают вступительный экзамен: немецкий не ниже B1+/B2, а для курсов T, M, W (и колледжа при FH) — ещё основы математики. Экзамен можно пересдать дважды; права на место нет.",
+  "tags": [
+   "Бавария",
+   "Bayern",
+   "Studienkolleg München",
+   "LMU",
+   "TUM",
+   "Aufnahmeprüfung",
+   "B2",
+   "математика",
+   "StKO"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.gesetze-bayern.de/Content/Document/BayStKO2019-6",
+  "excerpt": "Die Bewerbung um Aufnahme in das Studienkolleg Univ. ist an die Universität zu richten, an der die Bewerberin oder der Bewerber das Studium aufnehmen wollen. … Sie kann zweimal wiederholt werden. … Kenntnisse der deutschen Sprache nachweisen, die mindestens dem Niveau B1+/B2 des Gemeinsamen europäischen Referenzrahmens für Sprachen (GeR) entsprechen",
+  "as_of": "StKO от 16.10.2019, текст действует с 01.08.2021",
+  "kind": "official"
+ },
+ {
+  "id": "de-lmu-stk-deadline-b2-course",
+  "topic": "admissions",
+  "title": "LMU: Studienkolleg — подача до 15 января / 15 июля, нужен интенсив-курс немецкого B2",
+  "text": "В Studienkolleg München подают не напрямую, а в университет (LMU) через его портал, выбрав «Vorbereitungsstudium» и будущую специальность. Крайний срок — 15 января (летний семестр) и 15 июля (зимний), срок пресекательный. Гражданам вне ЕС нужно подтверждение текущего интенсивного курса немецкого (20 часов в неделю) уровня не ниже B2, не старше 12 месяцев к концу срока подачи.",
+  "tags": [
+   "LMU",
+   "Studienkolleg München",
+   "дедлайн",
+   "15 июля",
+   "15 января",
+   "B2",
+   "Intensivkurs",
+   "Bavaria",
+   "muddat"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.lmu.de/de/studium/internationale-vollzeit-studierende/studienbewerbung/bewerbungshilfen-und-faq/leitfaden-fuer-die-bewerbung-zum-studienkolleg/index.html",
+  "excerpt": "Es ist nicht möglich, sich um einen Platz direkt am Studienkolleg zu bewerben. Die Bewerbung muss an die Universität geschickt werden, an der man später studieren möchte. Die Bewerbung muss bis spätestens 15. Januar (für das nächste Sommersemester) bzw. 15. Juli (für das nächste Wintersemester) eingereicht sein (Ausschlussfrist).",
+  "as_of": "2026–2027 (страница LMU)",
+  "kind": "official"
+ },
+ {
+  "id": "de-lmu-stk-test-visa",
+  "topic": "admissions",
+  "title": "Studienkolleg München: тест по немецкому и математике в сентябре и феврале",
+  "text": "Если LMU допускает заявку, она присылает приглашение на вступительный тест Studienkolleg München — с ним же подают на визу. Тест — немецкий и математика (для курса G только немецкий), проходит в сентябре и феврале в Мюнхене; из-за конкурса его сдают все заявители.",
+  "tags": [
+   "Studienkolleg München",
+   "Aufnahmetest",
+   "тест",
+   "виза",
+   "LMU",
+   "TUM",
+   "сентябрь",
+   "февраль"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.lmu.de/de/studium/internationale-vollzeit-studierende/studienbewerbung/bewerbungshilfen-und-faq/leitfaden-fuer-die-bewerbung-zum-studienkolleg/index.html",
+  "excerpt": "Mit diesem Schreiben muss man auch das Visum beantragen . Der Aufnahmetest in Deutsch und Mathematik (im G-Kurs nur Deutsch) findet jeweils im September und im Februar beim Studienkolleg München statt. Wegen der großen Anfrage und der begrenzten Anzahl der Studienplätze im Studienkolleg müssen alle Bewerbenden am Aufnahmetest teilnehmen.",
+  "as_of": "2026–2027 (страница LMU)",
+  "kind": "official"
+ },
+ {
+  "id": "de-lmu-stk-cost-exmatriculation",
+  "topic": "admissions",
+  "title": "Studienkolleg München: бесплатно, но два провала семестра закрывают учёбу в Германии",
+  "text": "Studienkolleg München бесплатный: учебники около 50 евро за семестр, Semesterbeitrag платится при зачислении в университет. Занятия 32–36 часов в неделю, посещение обязательно. Кто не ходит на занятия или дважды не сдаёт семестр, отчисляется — после этого ни другой Studienkolleg, ни учёба в немецком университете невозможны.",
+  "tags": [
+   "Studienkolleg München",
+   "стоимость",
+   "отчисление",
+   "Exmatrikulation",
+   "посещаемость",
+   "LMU"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.lmu.de/de/studium/internationale-vollzeit-studierende/studienbewerbung/bewerbungshilfen-und-faq/leitfaden-fuer-die-bewerbung-zum-studienkolleg/index.html",
+  "excerpt": "Der Besuch des Studienkollegs ist gebührenfrei. Lehrbücher und Unterrichtsmittel müssen die Studierenden selbst kaufen (ca. 50 € pro Semester). … Studierende, die den Unterricht nicht regelmäßig besuchen oder ein Semester zweimal nicht bestehen, werden exmatrikuliert. In diesem Fall ist weder ein weiterer Besuch eines Studienkollegs noch ein Studium an einer deutschen Universität möglich.",
+  "as_of": "2026–2027 (страница LMU)",
+  "kind": "official"
+ },
+ {
+  "id": "de-hh-stk-deadlines",
+  "topic": "admissions",
+  "title": "Studienkolleg Hamburg: подача 1 июля – 1 сентября и 1 января – 1 марта",
+  "text": "В Studienkolleg Hamburg первый раз подают с 1 июля по 1 сентября на следующий летний семестр (занятия с января) и с 1 января по 1 марта на зимний (занятия с августа).",
+  "tags": [
+   "Studienkolleg Hamburg",
+   "Гамбург",
+   "дедлайн",
+   "сроки подачи",
+   "Bewerbungsfrist",
+   "muddat"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkolleg-hamburg.de/bewerbung/uebersicht-termine/",
+  "excerpt": "Die Bewerbung ist möglich vom 1. Juli bis zum 1. September für das folgende Sommersemester (Beginn im Januar) und vom 1. Januar bis zum 1. März für das Wintersemester (Beginn im August).",
+  "as_of": "страница от 06.08.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-hh-stk-no-test-b2-points",
+  "topic": "admissions",
+  "title": "Studienkolleg Hamburg: без вступительного экзамена, нужен немецкий B2",
+  "text": "В Studienkolleg Hamburg нет вступительного экзамена: места распределяют по оценкам школьного аттестата и уровню немецкого. Нужен сертификат немецкого не ниже B2 (Goethe, telc, TestDaF TDN 3 во всех частях, DSH, ÖSD, DSD II), не старше трёх лет; подать можно только на один тип курса.",
+  "tags": [
+   "Studienkolleg Hamburg",
+   "без экзамена",
+   "B2",
+   "немецкий",
+   "рейтинг",
+   "баллы",
+   "Zulassungsverfahren"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkolleg-hamburg.de/bewerbung/fachkurs/bewerbungsablauf/",
+  "excerpt": "Die gute Nachricht vorweg: Bei uns brauchen Sie keine Aufnahmeprüfung zu machen. Die Plätze werden nach Deutschkenntnissen und Heimatnoten vergeben. … eine beglaubigte Kopie eines deutschen Sprachzeugnisses auf dem Niveau B2 oder einem höheren Niveau. … Das Sprachzeugnis darf beim Bewerbungseingang nicht älter als drei Jahre sein.",
+  "as_of": "страница от 21.12.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-hh-stk-certified-copies-post",
+  "topic": "admissions",
+  "title": "Studienkolleg Hamburg: заверенные копии только по почте, скан не принимают",
+  "text": "Studienkolleg Hamburg принимает заверенные копии только почтой — скан или загрузка не подходят. За рубежом заверить копию могут выдавшее документ учреждение, министерство образования, посольство или консульство Германии либо уполномоченные органы и нотариусы страны. Переводчики не могут заверять документы на языке оригинала.",
+  "tags": [
+   "заверение",
+   "beglaubigte Kopie",
+   "нотариус",
+   "посольство Германии",
+   "Studienkolleg Hamburg",
+   "документы",
+   "notarius"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkolleg-hamburg.de/bewerbung/fachkurs/bewerbungsablauf/",
+  "excerpt": "Sie müssen Ihre amtlich beglaubigten Kopien per Post an das Studienkolleg Hamburg schicken. Ein Scan oder Upload von beglaubigten Dokumenten ist nicht ausreichend. … Wichtig: Übersetzer und Übersetzerinnen dürfen Dokumente in Original-Sprache nicht beglaubigen.",
+  "as_of": "страница от 21.12.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-hh-stk-semesterbeitrag-400",
+  "topic": "admissions",
+  "title": "Studienkolleg Hamburg: курсы бесплатны, семестровый взнос около 400 евро",
+  "text": "Курсы Studienkolleg Hamburg бесплатные, но слушателей зачисляют в Университет Гамбурга, и дважды в год они платят Semesterbeitrag — сейчас около 400 евро (в него входит проездной). На стипендии можно подавать только после начала учёбы по специальности.",
+  "tags": [
+   "Studienkolleg Hamburg",
+   "Semesterbeitrag",
+   "400 евро",
+   "стоимость",
+   "стипендия",
+   "narx"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://studienkolleg-hamburg.de/informationen/faq/finanzierung/",
+  "excerpt": "Unsere Kollegiaten und Kollegiatinnen werden an der Universität Hamburg immatrikuliert und müssen ebenso wie die Studentinnen und Studenten der Universität am Beginn jedes Semesters, also zweimal im Jahr, einen Semesterbeitrag von derzeit rund 400 € bezahlen.",
+  "as_of": "страница от 04.10.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-tub-stk-deadlines-2027",
+  "topic": "admissions",
+  "title": "Studienkolleg TU Berlin: подача 01.10–31.12.2026 (лето 2027) и 01.05–15.08.2027 (зима 2027/28)",
+  "text": "TU Berlin принимает заявки в свой Studienkolleg на летний семестр 2027 с 01.10.2026 по 31.12.2026, на зимний семестр 2027/28 — с 01.05.2027 по 15.08.2027.",
+  "tags": [
+   "TU Berlin",
+   "Studienkolleg",
+   "дедлайн",
+   "2027",
+   "сроки подачи",
+   "Berlin",
+   "muddat"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.tu.berlin/studierendensekretariat/fristen-und-termine-fuer-die-bewerbung-einschreibung-an-der-tu-berlin",
+  "excerpt": "für Studienkolleg Bewerbung für das Studienkolleg: 01.10.2026 bis 31.12.2026 … für Studienkolleg Bewerbung für das Studienkolleg: 01.05.2027 bis 15.08.2027",
+  "as_of": "летний семестр 2027 и зимний 2027/28",
+  "kind": "official"
+ },
+ {
+  "id": "de-tub-stk-b2-vpd",
+  "topic": "admissions",
+  "title": "Studienkolleg TU Berlin: немецкий B2 и VPD от uni-assist",
+  "text": "Для Studienkolleg TU Berlin нужен немецкий не ниже B2 (для курса W — ещё английский от A2). Сначала получают в uni-assist документ VPD для TU Berlin (обработка может занять 4–6 недель), затем подают онлайн на портале TU Berlin; разрешена одна заявка. Studienkolleg TU Berlin готовит только по курсам T и W.",
+  "tags": [
+   "TU Berlin",
+   "Studienkolleg",
+   "B2",
+   "VPD",
+   "Vorprüfungsdokumentation",
+   "uni-assist",
+   "T-Kurs",
+   "W-Kurs"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.tu.berlin/studierendensekretariat/bewerbung-einschreibung-bachelor/studieninteressierte-mit-auslaendischen-bildungsnachweisen/bewerbung/bewerbungsgruppe-a",
+  "excerpt": "Neben der indirekten Hochschulzugangsberechtigung benötigen Sie für die Bewerbung deutsche Sprachkenntnisse mindestens auf dem Niveau B2 des Gemeinsamen Europäischen Referenzrahmens (GER). Bewerben Sie sich für den Schwerpunkt W, benötigen Sie zusätzlich englische Sprachkenntnisse mindestens auf dem Niveau A2 (GER).",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-tub-stk-aufnahmetest",
+  "topic": "admissions",
+  "title": "Studienkolleg TU Berlin: тест по немецкому и математике, пересдача один раз",
+  "text": "Все, кто подаёт в курсы T и W TU Berlin, сдают вступительный тест по немецкому и математике (около часа на предмет); с приглашением на тест можно подавать на визу. Тест к летнему семестру — в январе, к зимнему — в августе; пересдать его можно только один раз. Учёба, тест и FSP бесплатны, платится только Semesterbeitrag.",
+  "tags": [
+   "TU Berlin",
+   "Aufnahmetest",
+   "вступительный тест",
+   "математика",
+   "немецкий",
+   "виза",
+   "Semesterbeitrag"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.tu.berlin/international/studierende/studienkolleg/kurse-und-pruefungen",
+  "excerpt": "Mit der Einladung können Sie Ihr Visum beantragen. Der Aufnahmetest findet in den Fächern Deutsch und Mathematik statt und dauert pro Fach ca. 1 Stunde. … Der Aufnahmetest kann nur einmal wiederholt werden.",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-kit-stk-deadline-70pct",
+  "topic": "admissions",
+  "title": "Studienkolleg KIT: подача до 15 июля / 15 января, нужен средний балл от 70%",
+  "text": "В Studienkolleg KIT (только курс T) подают через портал KIT до 15 июля (зимний семестр) и до 15 января (летний). Мест мало, поэтому на вступительный тест не приглашают тех, у кого средний балл аттестата ниже 70% (от минимальной до максимальной оценки шкалы страны). Бакалавриат в KIT начинается только зимой.",
+  "tags": [
+   "KIT",
+   "Karlsruhe",
+   "Studienkolleg",
+   "T-Kurs",
+   "дедлайн",
+   "средний балл",
+   "70%",
+   "GPA"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.intl.kit.edu/istudies/9424.php",
+  "excerpt": "Candidates who in their school certificates do not achieve at least an average of 70% (of the country-specific minimum and maximum score) unfortunately cannot receive an invitation to the admission exam. … Application deadline: Winter term: July, 15th Summer term: January, 15th",
+  "as_of": "страница KIT (обновлена 08.2022)",
+  "kind": "official"
+ },
+ {
+  "id": "de-kit-stk-b1-simple-copies",
+  "topic": "admissions",
+  "title": "Studienkolleg KIT: немецкий от B1, простые копии без заверения",
+  "text": "Для заявки в Studienkolleg KIT достаточно немецкого уровня B1 (рекомендуется B2). Документы об образовании подают на языке оригинала с официальным переводом на немецкий или английский; для заявки достаточно простых незаверенных копий.",
+  "tags": [
+   "KIT",
+   "Studienkolleg",
+   "B1",
+   "B2",
+   "копии",
+   "перевод",
+   "документы"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.intl.kit.edu/istudies/9424.php",
+  "excerpt": "Simple, non-notarized copies of all documents are sufficient for the application. … To apply, you need B1 level skills (CEFR). Accepted proof: B1 language certificates (CEFR). B2 level skills are recommended.",
+  "as_of": "страница KIT (обновлена 08.2022)",
+  "kind": "official"
+ },
+ {
+  "id": "de-kit-stk-aufnahmetest-math",
+  "topic": "admissions",
+  "title": "Studienkolleg KIT: тест — немецкий onSET и математика за 11 класс, без интегралов",
+  "text": "Вступительный тест в курс T Studienkolleg KIT — два онлайн-экзамена примерно по часу в один день: математика (материал до 11 класса немецкой гимназии, интегралов нет) и немецкий (onSET, 8 текстов с пропусками).",
+  "tags": [
+   "KIT",
+   "Aufnahmetest",
+   "onSET",
+   "математика",
+   "немецкий",
+   "тест",
+   "Karlsruhe"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stk.kit.edu/t-kurs.php",
+  "excerpt": "Der Aufnahmetest für T-Kurs-Bewerber besteht aus zwei Teilen: ca. einstündige Online-Prüfung im Fach Mathematik ca. einstündige Online-Prüfung im Fach Deutsch … Lehrstoff einschließlich der 11. Klasse eines deutschen Gymnasiums … Integralrechnung ist kein Bestandteil des Aufnahmetests.",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-kit-stk-fee-no-bw-tuition",
+  "topic": "admissions",
+  "title": "Studienkolleg KIT: 190,70 евро за семестр, без платы 1500 евро для иностранцев",
+  "text": "Слушатели Studienkolleg KIT платят каждый семестр 190,70 евро взносов. Плата 1500 евро за семестр для иностранцев в Баден-Вюртемберге берётся только на бакалавриате и магистратуре — в Studienkolleg её нет.",
+  "tags": [
+   "KIT",
+   "Studienkolleg",
+   "стоимость",
+   "190,70",
+   "Baden-Württemberg",
+   "1500 евро",
+   "tuition"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.intl.kit.edu/istudies/9424.php",
+  "excerpt": "Total 190,70 € Fees for international Students Tuition fees for international students in the amount of 1.500 € are only charged for bachelor's and master's programmes. Students attending the preparatory course (Studienkolleg) to prepare the assessment exam (Feststellungsprüfung) don’t pay tuition fees for international students",
+  "as_of": "страница KIT (обновлена 08.2022)",
+  "kind": "official"
+ },
+ {
+  "id": "de-kit-stk-test-needs-visa",
+  "topic": "admissions",
+  "title": "KIT: на вступительный тест Studienkolleg — только со студенческой визой",
+  "text": "KIT предупреждает: участвовать во вступительном тесте Studienkolleg можно только со студенческой визой (цели учёбы, § 16 закона о пребывании).",
+  "tags": [
+   "виза",
+   "Studienkolleg",
+   "Aufnahmetest",
+   "KIT",
+   "§ 16",
+   "студенческая виза",
+   "viza"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.intl.kit.edu/istudies/9424.php",
+  "excerpt": "Taking part in the entrance exam is only possible with a student visa (study purposes § 16).",
+  "as_of": "страница KIT (обновлена 08.2022)",
+  "kind": "official"
+ },
+ {
+  "id": "de-han-stk-via-university",
+  "topic": "admissions",
+  "title": "Niedersächsisches Studienkolleg (Ганновер): заявка через вуз, 8–10 недель до приглашения",
+  "text": "В Niedersächsisches Studienkolleg напрямую не подают: сначала заявка в вуз Нижней Саксонии (часть — через uni-assist), вуз записывает на тест. Через uni-assist от заявки до допуска к тесту может пройти 8–10 недель и больше. Большинство программ начинаются только в зимнем семестре.",
+  "tags": [
+   "Hannover",
+   "Ганновер",
+   "Niedersachsen",
+   "Studienkolleg",
+   "uni-assist",
+   "сроки",
+   "8–10 недель"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stk.uni-hannover.de/kursteilnahme/bewerbung",
+  "excerpt": "Es ist nicht möglich, sich direkt beim Studienkolleg zu bewerben … Der Vorlauf von der Bewerbung bis zur Zulassung zum Aufnahmetest am Studienkolleg kann 8 -10 Wochen betragen oder auch noch länger dauern.",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-han-stk-aufnahmetest",
+  "topic": "admissions",
+  "title": "Studienkolleg Hannover: приглашение на тест — от B1; тест 25.02.2027",
+  "text": "Niedersächsisches Studienkolleg приглашает на вступительный тест на основании сертификата немецкого уровня B1. Тест: немецкий C-Test для всех; курс M — биология, химия, математика; T и W — математика; G/S — история и политика. Тест к летнему семестру 2027 — 25.02.2027. Курсы G с 2026 года — только в зимнем семестре.",
+  "tags": [
+   "Hannover",
+   "Studienkolleg",
+   "Aufnahmetest",
+   "C-Test",
+   "B1",
+   "2027",
+   "математика"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stk.uni-hannover.de/kursteilnahme/aufnahmetest",
+  "excerpt": "Die Einladung zum zweiten Teil des Aufnahmeverfahrens erfolgt auf Grundlage eines nachgewiesenen Sprachniveaus B1. Aufnahmetest (nach Einladung) Deutsch (C-Test): für alle Teilnehmer M-Kurs: Biologie, Chemie, Mathematik G/S-Kurs: Geschichte, Politik W/T-Kurs: Mathematik",
+  "as_of": "летний семестр 2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-sachsen-stk-deadlines",
+  "topic": "admissions",
+  "title": "Studienkolleg Sachsen (Лейпциг): через uni-assist; сроки зависят от вуза",
+  "text": "В Studienkolleg Sachsen подают через uni-assist на специальность в один из четырёх вузов Саксонии (немецкий — от B2). Сроки: Университет Лейпцига — 1 ноября – 15 декабря (летний семестр) и 1 апреля – 15 июня (зимний); TU Dresden и TU Chemnitz — 1 ноября – 15 января и 1 апреля – 15 июля; TU Freiberg — 1 сентября – 31 октября и 1 марта – 30 апреля.",
+  "tags": [
+   "Studienkolleg Sachsen",
+   "Leipzig",
+   "Лейпциг",
+   "TU Dresden",
+   "uni-assist",
+   "дедлайн",
+   "B2"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stksachs.uni-leipzig.de/bewerben/schwerpunktkurse-fsp",
+  "excerpt": "Universität Leipzig für das folgende Sommersemester: 01. November bis 15. Dezember für das folgende Wintersemester: 01. April bis 15. Juni Technische Universität Dresden und Technische Universität Chemnitz für das folgende Sommersemester: 01. November bis 15. Januar für das folgende Wintersemester: 01. April bis 15. Juli",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-sachsen-stk-fees-850",
+  "topic": "admissions",
+  "title": "Studienkolleg Sachsen: государственный, но 850 евро за семестр",
+  "text": "Studienkolleg Sachsen при Университете Лейпцига берёт плату: 850 евро за семестр курса (включая FSP), 50 евро за вступительный тест (не возвращаются) и Semesterbeitrag Университета Лейпцига около 340 евро. Освобождение от платы за курс возможно только для отдельных групп (например, с защитным статусом).",
+  "tags": [
+   "Studienkolleg Sachsen",
+   "Leipzig",
+   "стоимость",
+   "850 евро",
+   "Semesterbeitrag",
+   "narx",
+   "fee"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stksachs.uni-leipzig.de/bewerben/schwerpunktkurse-fsp",
+  "excerpt": "Falls Sie im Aufnahmetest ein positives Ergebnis erzielen und ein Platzangebot am Studienkolleg Sachsen erhalten, müssen Sie eine Gebühr für die Schwerpunktkursausbildung (inklusive FSP) in Höhe von 850 Euro pro Semester zahlen. … Der Semesterbeitrag für die Immatrikulation an der Universität Leipzig und die UniCard: ca. 340 Euro",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-sachsen-stk-aufnahmetest",
+  "topic": "admissions",
+  "title": "Studienkolleg Sachsen: тест обязателен всем, математика уровня 10 класса",
+  "text": "В Studienkolleg Sachsen вступительный тест сдают все, даже с сильными сертификатами: немецкий C-Test (4 текста) и для курсов T, M, W — математика, в основном на уровне 10 класса, без калькулятора. Тест проходит очно в Лейпциге на компьютере; ближайший — 1 марта 2027, к зимнему семестру — обычно в конце августа.",
+  "tags": [
+   "Studienkolleg Sachsen",
+   "Aufnahmetest",
+   "C-Test",
+   "математика",
+   "Leipzig",
+   "2027",
+   "тест"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.stksachs.uni-leipzig.de/bewerben/schwerpunktkurse-fsp",
+  "excerpt": "Jede:r Bewerber:in muss den Aufnahmetest absolvieren, auch wenn für ihn:sie bereits qualifizierende Sprachzertifikate vorliegen. … Der größte Teil der Aufgaben entspricht dem Mathematikniveau der Sekundarstufe I (etwa 10. Klasse).",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-tudias-private-fee-2027",
+  "topic": "admissions",
+  "title": "Частный TUDIAS Studienkolleg (Дрезден): 3500 + 3800 евро и 250 евро взноса",
+  "text": "TUDIAS Studienkolleg в Дрездене — частный (TUDIAS TU Dresden Institute of Advanced Studies GmbH). Летний семестр 2027: регистрационный взнос 250 евро, 1-й семестр 3500 евро, 2-й — 3800 евро; цены с зимнего семестра 2027/28 опубликуют в конце февраля 2027. Платить можно целиком или частями (до 4 платежей при сумме от 1000 евро).",
+  "tags": [
+   "TUDIAS",
+   "частный Studienkolleg",
+   "Dresden",
+   "стоимость",
+   "3500 евро",
+   "private",
+   "narx"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.tudias.de/de/studienkolleg/kursgebuehren.html",
+  "excerpt": "Zeitraum Sommersemester 2027 Preis Anmeldegebühr 250,00 EUR 1. Semester 2. Semester 3.500,00 EUR 3.800,00 EUR Die Kursgebühren ab dem Wintersemester 2027/28 werden Ende Februar 2027 veröffentlicht.",
+  "as_of": "летний семестр 2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-uniassist-school-docs",
+  "topic": "admissions",
+  "title": "uni-assist: аттестат целиком с оценками, документы должны быть «официальными»",
+  "text": "Для бакалавриата и Studienkolleg в My assist загружают школьный аттестат целиком — вместе с перечнем всех предметов и оценок. Официальным считается документ с подписью и печатью выдавшего учреждения, отметкой об автоматической выдаче или кодом проверки. Каждый документ загружают один раз, даже при заявках в несколько вузов.",
+  "tags": [
+   "uni-assist",
+   "документы",
+   "аттестат",
+   "оценки",
+   "transcript",
+   "My assist",
+   "hujjatlar"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.uni-assist.de/en/how-to-apply/plan-your-application/educational-certificates-translations/",
+  "excerpt": "Upload the certificate that entitles you to start university studies in your home country. Upload the certificate in its entirety, including the overview of all subjects and grades (transcript). … official certificates are those bearing a signature and stamp from the issuing institution, a reference to their automatic issuance or a verification code.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-aps-not-for-uzbekistan",
+  "topic": "admissions",
+  "title": "APS нужен только из Китая, Индии и Вьетнама — не из Узбекистана",
+  "text": "Сертификат APS (Akademische Prüfstelle при посольстве Германии) немецкие вузы требуют только у выпускников из Китая, Индии и Вьетнама. Узбекистана в этом перечне нет.",
+  "tags": [
+   "APS",
+   "Akademische Prüfstelle",
+   "Узбекистан",
+   "документы",
+   "не нужен",
+   "Germaniya"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://www.lmu.de/de/studium/internationale-vollzeit-studierende/studienbewerbung/bewerbungshilfen-und-faq/leitfaden-fuer-die-bewerbung-zum-studienkolleg/index.html",
+  "excerpt": "Bewerbende mit Schulabschlüssen aus der Volksrepublik China, Indien und Vietnam legen das Zertifikat der „Akademischen Prüfstelle bei der Deutschen Botschaft“ (APS) vor.",
+  "as_of": "2026–2027 (страница LMU)",
+  "kind": "official"
+ },
+ {
+  "id": "de-anabin-uz-11-shahodatnoma-2021",
+  "topic": "admissions",
+  "title": "anabin: с 2021 года аттестат за 11 классов называется «shahodatnoma»",
+  "text": "В базе anabin аттестат за 11 классов Узбекистана записан как «Umumiy o‘rta ta‘lim to‘g‘risida attestat» (до 2020) / «Umumiy o‘rta ta‘lim to‘g‘risida shahodatnoma» (с 2021). Свидетельство за 9 классов с 2023 года называется «Tayanch o‘rta ta‘lim to‘g‘risida shahodatnoma» и в вуз не даёт доступа. Правило для 11 классов прежнее: Studienkolleg/FSP по любому курсу или прямой доступ после 1 года вуза по той же специальности.",
+  "tags": [
+   "anabin",
+   "shahodatnoma",
+   "attestat",
+   "11 классов",
+   "9 классов",
+   "Tayanch",
+   "аттестат",
+   "Studienkolleg"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://anabin.kmk.org/api/public/certificates?filter=%7B%22country%22%3A%7B%22%24oid%22%3A%226729e86c8dccc94e46b985d1%22%7D%7D&limit=50",
+  "excerpt": "Umumiy o’rta ta’lim to’g’risida attestat (bis 2020) / Umumiy o’rta ta’lim to’g’risida shahodatnoma (ab 2021) (nach 11 Schuljahren) … Tayanch o’rta ta’lim to’g’risida shahodatnoma (ab 2023) (nach 9 Schuljahren)",
+  "as_of": "база anabin, 12.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-anabin-uz-academic-lyceum",
+  "topic": "admissions",
+  "title": "anabin: диплом академического лицея — как аттестат (Studienkolleg или 1 год вуза)",
+  "text": "Диплом академического лицея Узбекистана («Akademik litsey diplomi») anabin оценивает так же, как аттестат: доступ через Feststellungsprüfung/Studienkolleg по любому курсу или прямой доступ по профилю после одного года учёбы в государственном или признанном частном вузе.",
+  "tags": [
+   "академический лицей",
+   "akademik litsey",
+   "anabin",
+   "Studienkolleg",
+   "1 год вуза",
+   "litsey"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://anabin.kmk.org/api/public/certificates?filter=%7B%22country%22%3A%7B%22%24oid%22%3A%226729e86c8dccc94e46b985d1%22%7D%7D&limit=50",
+  "excerpt": "Akademik litsey diplomi / Diploma of Academic Lyceum … Feststellungsprüfung/Studienkolleg (für alle Schwerpunktkurse) … Direkter Zugang (fachorientiert) … Die nachzuweisenden Studienzeiten müssen an einer staatlichen oder einer staatlich anerkannten privaten Hochschule erbracht worden sein.",
+  "as_of": "база anabin, 12.2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-uz-alo-attestat",
+  "topic": "admissions",
+  "title": "Аттестат с отличием даёт те же права, что обычный",
+  "text": "По решению KMK 2021 года правила для аттестата Узбекистана (Studienkolleg либо 1 год вуза для прямого поступления) действуют и для аттестата с отличием («a’lo darajali») — отличие не открывает прямого поступления.",
+  "tags": [
+   "аттестат с отличием",
+   "a’lo darajali",
+   "medal",
+   "KMK",
+   "Studienkolleg",
+   "Germaniya"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+  "excerpt": "Die Beschlussziffern (3) und (4) gelten auch für das Sekundarschulabschluss-zeugnis „Umumiy o’rta ta’lim to’g’risida a’lo darajali attestat“ (Attestat über die allgemeine mittlere Bildung mit Auszeichnung).",
+  "as_of": "решение KMK от 24.06.2021, с летнего семестра 2022",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-bavarian-formula",
+  "topic": "admissions",
+  "title": "Перевод оценок: модифицированная баварская формула KMK",
+  "text": "Иностранные оценки переводят в немецкую шкалу (1,0 — лучшая, 4,0 — минимальная проходная) по модифицированной баварской формуле: X = 1 + 3 × (Nmax − Nd) / (Nmax − Nmin), где Nmax — лучшая оценка шкалы, Nmin — минимальная проходная (обе — по оценке ZAB/anabin), Nd — средний балл ученика. Результат берут с одним знаком после запятой без округления.",
+  "tags": [
+   "баварская формула",
+   "bayerische Formel",
+   "перевод оценок",
+   "Notenumrechnung",
+   "GPA",
+   "средний балл",
+   "KMK",
+   "baho"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/GesNot05.pdf",
+  "excerpt": "Ausländische Notenwerte werden mit Hilfe der sog. Modifizierten bayerischen Formel (s. Anlage) umgerechnet. Bei der Umrechnung wird die zu ermittelnde Note auf eine Stelle nach dem Komma bestimmt; es wird nicht gerundet.",
+  "as_of": "решение KMK 15.03.1991 в ред. 12.09.2013",
+  "kind": "official"
+ },
+ {
+  "id": "de-kmk-fsp-grade-average",
+  "topic": "admissions",
+  "title": "Итоговая оценка после Studienkolleg = среднее аттестата и FSP",
+  "text": "Если поступление требует Feststellungsprüfung, итоговую оценку для конкурса считают как среднее арифметическое оценки иностранного аттестата (после перевода) и оценки FSP.",
+  "tags": [
+   "Feststellungsprüfung",
+   "итоговая оценка",
+   "Gesamtnote",
+   "средний балл",
+   "аттестат",
+   "KMK",
+   "NC"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/GesNot05.pdf",
+  "excerpt": "Setzt der Hochschulzugang das Bestehen der Feststellungsprüfung bzw. eine Abschlussprüfung für Berechtigte nach dem Bundesvertriebenengesetz voraus, wird die Gesamtnote durch arithmetische Mittelbildung aus der Note der ausländischen Bildungsnachweise und der jeweils abgelegten Prüfung errechnet.",
+  "as_of": "решение KMK 15.03.1991 в ред. 12.09.2013",
+  "kind": "official"
+ },
+ {
+  "id": "de-rodt-dsh2-testdaf4",
+  "topic": "admissions",
+  "title": "Немецкоязычный бакалавриат: DSH-2 или TestDaF TDN 4 во всех частях",
+  "text": "По рамочному положению HRK/KMK о языковых экзаменах (RO-DT) для допуска на любые немецкоязычные программы достаточно DSH с общим результатом не ниже DSH-2 или TestDaF с уровнем TDN 4 во всех четырёх частях. Вуз может установить для отдельных программ требования ниже или выше.",
+  "tags": [
+   "DSH-2",
+   "TestDaF",
+   "TDN 4",
+   "немецкий",
+   "бакалавриат на немецком",
+   "RO-DT",
+   "nemis tili"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/Dateien/doc/Bildung/Auslandsschulwesen/ServiceDSD/2004_06_25-RO_DT.pdf",
+  "excerpt": "Eine mindestens mit dem Gesamtergebnis DSH-2 bestandene DSH gilt … als Nachweis der sprachlichen Studierfähigkeit für die Zulassung oder Einschreibung zu allen Studiengängen und Studienabschlüssen. … Ein in allen Teilprüfungen mindestens mit dem Ergebnis TDN 4 abgelegter TestDaF gilt",
+  "as_of": "RO-DT в ред. HRK 04.11.2025 и KMK 27.11.2025",
+  "kind": "official"
+ },
+ {
+  "id": "de-rodt-exempt-c2-telc",
+  "topic": "admissions",
+  "title": "Goethe C2, ÖSD C2 и telc Deutsch C1 Hochschule освобождают от DSH/TestDaF",
+  "text": "От экзамена DSH/TestDaF освобождены обладатели Goethe-Zertifikat C2 (GDS), ÖSD C2 и сертификата «telc Deutsch C1 Hochschule». Обычного Goethe-Zertifikat C1 в этом перечне нет.",
+  "tags": [
+   "Goethe C2",
+   "telc C1 Hochschule",
+   "ÖSD C2",
+   "немецкий",
+   "RO-DT",
+   "сертификат"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.kmk.org/fileadmin/Dateien/doc/Bildung/Auslandsschulwesen/ServiceDSD/2004_06_25-RO_DT.pdf",
+  "excerpt": "Inhaberinnen und Inhaber eines Zeugnisses über das bestandene „Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom (GDS)“. … Inhaberinnen und Inhaber eines Zeugnisses über das bestandene „Österreichische Sprachdiplom C2 (ÖSD C2)“. … Inhaberinnen und Inhaber eines Zeugnisses über die bestandene Prüfung „telc Deutsch C1 Hochschule“.",
+  "as_of": "RO-DT в ред. HRK 04.11.2025 и KMK 27.11.2025",
+  "kind": "official"
+ },
+ {
+  "id": "de-tum-english-ielts-65",
+  "topic": "admissions",
+  "title": "TUM: англоязычные программы — IELTS 6.5, TOEFL iBT 88, PTE 65",
+  "text": "Для англоязычных программ TUM принимает IELTS Academic (в т. ч. Online) от 6.5, TOEFL iBT от 88 (засчитывается только результат одной даты, не MyBest), PTE Academic от 65, Cambridge CAE/CPE. На части бакалавриатов (например, Management and Technology) английский проверяют в рамках отбора, сертификат при подаче не нужен.",
+  "tags": [
+   "TUM",
+   "IELTS 6.5",
+   "TOEFL 88",
+   "английский",
+   "бакалавриат на английском",
+   "Munich",
+   "ingliz tili"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates",
+  "excerpt": "IELTS Academic with a minimum overall band score of 6.5. … Internet based Test (iBT): 88. Only the Test Date Score is valid, MyBest Score will not be accepted. … PTE Academic with an Overall Score of at least 65 points.",
+  "as_of": "2026–2027",
+  "kind": "official"
+ },
+ {
+  "id": "de-hsrw-english-b2-ielts55",
+  "topic": "admissions",
+  "title": "Hochschule Rhein-Waal: английский B2 = IELTS 5.5 или TOEFL iBT 72",
+  "text": "Hochschule Rhein-Waal (FH с многими англоязычными бакалавриатами) в списке принимаемых подтверждений английского относит к уровню B2 IELTS Academic от 5.5 и TOEFL iBT от 72, к уровню C1 — IELTS 7.0 и TOEFL iBT 95.",
+  "tags": [
+   "Rhein-Waal",
+   "HSRW",
+   "IELTS 5.5",
+   "TOEFL 72",
+   "английский",
+   "B2",
+   "FH"
+  ],
+  "countries": [
+   "DE"
+  ],
+  "source_url": "https://www.hochschule-rhein-waal.de/fileadmin/upload_redaktion/Dezernate/Studierendenangelegenheiten/ZSB/_Dokumente/Accepted_English_Language_Proofs-40.pdf",
+  "excerpt": "Category: B2 C1 English Language Proof IELTS TOEFL IETLS Academic (minimum score 5.5) TOEFL iBT (at least 72 points) IETLS Academic (minimum score 7.0) TOEFL iBT (at least 95 points)",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-visa-processing-4-6-weeks",
+  "topic": "admissions",
+  "title": "Посольство в Ташкенте: учебная виза — обычно 4–6 недель, языковые курсы — 3–6 месяцев",
+  "text": "Посольство Германии в Ташкенте рассматривает заявление на национальную визу для учёбы обычно 4–6 недель, а для языковых курсов — от 3 до 6 месяцев с момента подачи полного пакета. Загранпаспорт должен действовать ещё не меньше года с даты подачи.",
+  "tags": [
+   "виза",
+   "Ташкент",
+   "посольство Германии",
+   "срок рассмотрения",
+   "национальная виза",
+   "viza",
+   "muddat"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/1604000-1604000",
+  "excerpt": "Так обработка ходатайства на национальную визу для учебы или для осуществления трудовой деятельности занимает, как правило, от 4 до 6 недель, а обработка заявлений на воссоединение семьи и посещение языковых курсов от 3 до 6 месяцев с момента подачи полного пакета документов.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-visa-no-remonstration-2025",
+  "topic": "admissions",
+  "title": "С 01.07.2025 отказ в немецкой визе нельзя обжаловать ремонстрацией — только подать заново",
+  "text": "С 1 июля 2025 года МИД Германии по всему миру отменил возможность подать апелляцию (ремонстрацию) на отказ в визе. После отказа можно в любое время подать заявление заново; право обратиться в суд сохраняется.",
+  "tags": [
+   "виза",
+   "отказ",
+   "апелляция",
+   "ремонстрация",
+   "Remonstration",
+   "посольство Германии",
+   "viza rad"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/2716470-2716470",
+  "excerpt": "Федеральным министерством иностранных дел было принято решение с 01 июля 2025 г. отменить по всему миру возможность подачи апелляции на отклонение заявлений о выдаче визы. … у всех заявителей, разумеется, есть возможность при отклонении заявления о выдаче визы в любое время вновь подать такое заявление.",
+  "as_of": "с 01.07.2025",
+  "kind": "official"
+ },
+ {
+  "id": "de-visa-tls-book-early",
+  "topic": "admissions",
+  "title": "TLScontact Ташкент: запись бесплатна, подавать можно за 6 месяцев до поездки",
+  "text": "Заявления на визы для учёбы и подготовки к ней в Ташкенте принимает TLScontact; запись бесплатна, у турагентств нет особого доступа. Посольство просит записываться заранее, особенно в пиковый сезон и перед праздниками; заявление можно подать за 6 месяцев до поездки.",
+  "tags": [
+   "TLScontact",
+   "TLS",
+   "Ташкент",
+   "запись",
+   "виза",
+   "6 месяцев",
+   "viza navbat"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/service/1444270-1444270",
+  "excerpt": "Пожалуйста, не забудьте записаться на прием заранее, особенно в высокий/пиковый сезон и перед праздниками. Заявку можно подать еще за 6 месяцев до планируемой поездки.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "de-visa-applicant-docs",
+  "topic": "admissions",
+  "title": "Виза абитуриента (Studienbewerber): мотивационное письмо и CV с заверенным переводом",
+  "text": "Для визы абитуриента посольство в Ташкенте просит подтверждение предварительного места в вузе, регистрации на учёбу или итоговое сообщение uni-assist, а также резюме в виде таблицы и собственноручно подписанное мотивационное письмо — оба с заверенным переводом на немецкий.",
+  "tags": [
+   "виза",
+   "Studienbewerber",
+   "абитуриент",
+   "мотивационное письмо",
+   "CV",
+   "uni-assist",
+   "перевод"
+  ],
+  "countries": [
+   "DE",
+   "UZ"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/2447024-2447024",
+  "excerpt": "Для абитуриентов Подтверждение о предварительном закрепленном месте учебы в немецком вузе/ профильном вузе, либо Подтверждение о регистрации на учебу, либо Заключительное сообщение от UNI ASSIST Автобиография в форме таблицы … с заверенным переводом на немецкий язык. Самостоятельно составленное и лично подписанное мотивационное письмо",
+  "as_of": "2026",
+  "kind": "official"
+ }
+]

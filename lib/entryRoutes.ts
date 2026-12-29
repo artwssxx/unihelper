@@ -44,15 +44,18 @@ const R: Record<string, EntryRoute> = {
     country: "DE",
     need: "foundation",
     summary:
-      "Германия: аттестат за 11 классов даёт право на Studienkolleg (≈2 семестра, на немецком, в государственных — бесплатно) и экзамен Feststellungsprüfung; после 1 успешного курса вуза в Узбекистане — прямое поступление по той же или смежной специальности (решение KMK 2021).",
+      "Германия: два пути. 1) Аттестат или диплом лицея → Studienkolleg (≈2 семестра, на немецком; в государственных платишь только семестровый взнос 100–400 €, частные — от 3 500 € за семестр) и экзамен Feststellungsprüfung; для допуска нужен немецкий от B1 (Гамбург, TU Berlin, LMU и Саксония требуют B2) и вступительный тест по немецкому и математике в Германии; подача через вуз или uni-assist, окна у колледжей разные (KIT и LMU — до 15 июля и 15 января). 2) Успешный 1 курс вуза в Узбекистане по той же специальности → прямое поступление по профилю (решение KMK 2021). APS гражданам Узбекистана не нужен.",
     cap: "ambitious",
     capReason: "после 11 классов — только через Studienkolleg (на немецком) или 1 курс вуза по той же специальности",
     uniYearsToLift: 1,
     steps: [
       { id: "route-de-path", forSchool: true, title: "Германия: выбрать путь — Studienkolleg (нужен немецкий) или 1 курс вуза в Узбекистане по той же специальности", monthsBefore: 12 },
+      { id: "route-de-german-b2", forSchool: true, title: "Германия: немецкий до B2 — минимум для Studienkolleg B1, но Гамбург, TU Berlin, LMU и Саксония требуют B2", monthsBefore: 12 },
+      { id: "route-de-stk-apply", forSchool: true, title: "Германия: подать в Studienkolleg через вуз или uni-assist (обработка 4–6 недель; окна у колледжей разные — KIT и LMU до 15 июля и 15 января)", monthsBefore: 4 },
+      { id: "route-de-aufnahmetest", forSchool: true, title: "Германия: подготовиться к вступительному тесту Studienkolleg — немецкий и школьная математика, сдаётся очно в Германии (нужна виза)", monthsBefore: 2 },
       { id: "route-de-notary", title: "Германия: перевод документов у узбекского нотариуса для uni-assist (подать за 8 недель до срока)", monthsBefore: 3 },
     ],
-    sources: ["https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html", "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/uz/"],
+    sources: ["https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html", "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/uz/", "https://studienkollegs.de/Bewerbungsablauf.html"],
     college: [
       { maxYears: 0, cap: "not_eligible", reason: "с дипломом колледжа в Германию — только после 1 курса вуза (тогда Studienkolleg по профилю колледжа), напрямую — после 2 курсов" },
       { maxYears: 1, cap: "ambitious", reason: "с дипломом колледжа и 1 курсом вуза — Studienkolleg только по профилю колледжа; напрямую — после 2 курсов" },
