@@ -108,6 +108,9 @@ const STOP = new Set(
   ),
 );
 
+// Слишком общие слова: «университет» есть почти в каждом факте и сам по себе не тема вопроса.
+const GENERIC = new Set(["univer", "универ", "colleg", "вуз", "вуза", "вузы", "вузе", "вузов", "oliy", "studen", "студен", "учиться", "учитьс", "study", "studyi"]);
+
 const norm = (s: string) =>
   s
     .toLowerCase()
@@ -139,7 +142,9 @@ export function tokens(text: string): string[] {
     const word = w.replace(/^'+|'+$/g, "");
     // Числа без слов («11» в задаче) не тема: возраст, класс и годы ловят понятия (#attestat и т. п.).
     if (!word || STOP.has(word) || word.length < 3 || /^\d+$/.test(word)) continue;
-    out.push(word.length > 6 ? word.slice(0, 6) : word);
+    const stem = word.length > 6 ? word.slice(0, 6) : word;
+    if (GENERIC.has(stem)) continue;
+    out.push(stem);
   }
   return out;
 }
@@ -172,13 +177,17 @@ export interface SearchOptions {
   /** Минимальная сумма очков: ниже — факт не по теме. */
   minScore?: number;
   topics?: KnowledgeTopic[];
+  /** Страны, о которых спрашивают, но не названные словами (страна вуза из вопроса). */
+  askedCountries?: string[];
+  /** Вопрос точно про эти страны (назван их вуз): факты других стран не берём совсем. */
+  strictCountries?: boolean;
 }
 
 /** Лучшие факты под вопрос. Пустой массив — в базе ничего по теме. */
 export function searchKnowledge(index: KnowledgeIndex, query: string, o: SearchOptions = {}): KnowledgeFact[] {
   const q = [...new Set(tokens(query))];
   if (!q.length) return [];
-  const asked = q.filter((t) => t.startsWith("@")).map((t) => t.slice(1));
+  const asked = [...new Set([...q.filter((t) => t.startsWith("@")).map((t) => t.slice(1)), ...(o.askedCountries ?? [])])];
   const n = index.facts.length;
   const idf = (tok: string) => Math.log(1 + (n - (index.df.get(tok) ?? 0) + 0.5) / ((index.df.get(tok) ?? 0) + 0.5));
   const scored: { f: KnowledgeFact; s: number }[] = [];
@@ -213,7 +222,7 @@ export function searchKnowledge(index: KnowledgeIndex, query: string, o: SearchO
   // Спросили про конкретные страны — факты других стран не показываем, если есть свои.
   if (asked.length) {
     const own = ok.filter((x) => !x.f.countries?.length || x.f.countries.some((c) => asked.includes(c)));
-    if (own.length) ok = own;
+    if (own.length || o.strictCountries) ok = own;
   }
   return ok
     .sort((a, b) => b.s - a.s)

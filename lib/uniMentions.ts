@@ -111,5 +111,6 @@ export function uniFactsLine(name: string, country: string, f: UniFacts | null):
   if (kf.length) parts.push(`${kf.join("; ")} [источник: национальные базы данных каталога]`);
   if (f.programs) parts.push(`программ в национальных базах: ${f.programs}`);
   if (!parts.length) return null;
+  if (!f.us && !kf.length) parts.push("официальных цифр приёма в каталоге нет — не называй долю принятых и баллы SAT, предложи сверить на сайте вуза");
   return `- ${name} (${country}): ${parts.join("; ")}`;
 }

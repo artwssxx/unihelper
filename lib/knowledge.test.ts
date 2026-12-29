@@ -62,6 +62,10 @@ describe("searchKnowledge", () => {
     expect(ids("привет, как дела?")).toEqual([]);
     expect(ids("реши уравнение 2x+3=7")).toEqual([]);
   });
+  it("страна вуза из вопроса: факты других стран не берём", () => {
+    expect(ids("какие стипендии есть", { askedCountries: ["KR"], strictCountries: true })).toEqual(["gks"]);
+    expect(ids("foundation аттестат", { askedCountries: ["US"], strictCountries: true })).toEqual([]);
+  });
   it("страны профиля помогают, когда в вопросе страны нет", () => {
     expect(ids("какие есть гранты", { profileCountries: ["KR"] })[0]).toBe("gks");
   });
