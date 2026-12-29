@@ -16,6 +16,7 @@ import { useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
 import { useCoins } from "@/lib/useCoins";
 import * as I from "@/components/icons";
+import ClampText from "@/components/ui/ClampText";
 
 const SHOW = [
   { id: "phone", label: "телефон" },
@@ -183,7 +184,7 @@ export default function PortfolioPage() {
     <div className="space-y-6">
       <PageHeader
         title={<>Твоя страница для приёмной <span className="serif-accent text-primary">комиссии</span></>}
-        lead={<span className="line-clamp-2 sm:line-clamp-none">Собирается из профиля. Меняй шаблон и цвет, перетаскивай разделы, добавляй свои блоки и публикуй по ссылке. Контакты и баллы скрыты, пока ты сам их не включишь, — скрытое даже не уходит на сервер.</span>}
+        lead={<ClampText>Собирается из профиля. Меняй шаблон и цвет, перетаскивай разделы, добавляй свои блоки и публикуй по ссылке. Контакты и баллы скрыты, пока ты сам их не включишь, — скрытое даже не уходит на сервер.</ClampText>}
       />
 
       <div className="tabs-row xl:hidden" role="tablist" aria-label="Редактор и предпросмотр">

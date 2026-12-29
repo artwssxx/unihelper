@@ -17,6 +17,7 @@ import { profileGpa100 } from "@/lib/scoring/strength";
 import { useContent } from "@/lib/useContent";
 import { useDiaryAutoRefresh } from "@/lib/useDiaryAutoRefresh";
 import { useProfile } from "@/lib/useProfile";
+import ClampText from "@/components/ui/ClampText";
 
 const fmtDay = (iso: string, opts: Intl.DateTimeFormatOptions) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("ru-RU", opts); };
 
@@ -39,7 +40,7 @@ export default function DiaryPage() {
     <div className="space-y-6">
       <PageHeader
         title={<>Оценки, расписание и <span className="serif-accent text-primary">домашка</span></>}
-        lead={<span className="line-clamp-2 sm:line-clamp-none">Всё из eMaktab или EMIS в одном месте — и сразу видно, как оценки влияют на поступление и что подтянуть.</span>}
+        lead={<ClampText>Всё из eMaktab или EMIS в одном месте — и сразу видно, как оценки влияют на поступление и что подтянуть.</ClampText>}
       />
       {note && <p className="rounded-2xl bg-green-soft px-5 py-3 text-sm font-semibold text-green" role="status">{note}</p>}
       {!diary ? <Connect onDone={done} /> : <DiaryView diary={diary} onDone={done} programs={[...programs, ...(store?.customUnis ?? [])]} />}

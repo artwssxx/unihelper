@@ -11,6 +11,7 @@ import { fmtOf } from "@/lib/format";
 import { TRACKS, buildRoadmap, effectiveStatus, monthLabel, type RoadmapItem, type StepStatus, type Track } from "@/lib/roadmap";
 import { useContent } from "@/lib/useContent";
 import { useProfile } from "@/lib/useProfile";
+import ClampText from "@/components/ui/ClampText";
 
 
 // Галочка — «готово»; кнопка рядом переключает «в работе».
@@ -52,7 +53,7 @@ export default function RoadmapPage() {
     <div className="space-y-6">
       <PageHeader
         title="План до поступления"
-        lead={<span className="line-clamp-2 sm:line-clamp-none">Строится из твоего класса, целей и силы профиля по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяй на официальных сайтах.</span>}
+        lead={<ClampText>Строится из твоего класса, целей и силы профиля по шаблонам эксперта. Сроки заявок — ориентировочно, по прошлому году: сверяй на официальных сайтах.</ClampText>}
         actions={
           <div className="flex items-center gap-3 rounded-2xl bg-green-soft px-4 py-2.5 text-green" role="status">
             <I.Check size={18} />

@@ -33,6 +33,7 @@ import { useProfile } from "@/lib/useProfile";
 import * as I from "@/components/icons";
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
+import ClampText from "@/components/ui/ClampText";
 
 type Tab = "match" | "mine" | "custom" | "world";
 type LabelFilter = FitLabel | "all" | "eligible";
@@ -274,7 +275,7 @@ export default function ProgramsPage() {
     <div className="space-y-6">
       <PageHeader
         title={<>Программы и <span className="serif-accent text-primary">гранты</span></>}
-        lead={<span className="line-clamp-2 sm:line-clamp-none">Две отдельные оценки — поступление и финансирование — по каждой программе, без процентов. Каталог обновляет эксперт; свои вузы ты можешь добавить сам.</span>}
+        lead={<ClampText>Две отдельные оценки — поступление и финансирование — по каждой программе, без процентов. Каталог обновляет эксперт; свои вузы ты можешь добавить сам.</ClampText>}
       />
 
       {!hasBackup && (

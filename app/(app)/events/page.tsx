@@ -25,6 +25,7 @@ const badgeTone = (e: EventItem) => (eventFormat(e) === "offline" ? "primary" : 
 import EmptyState from "@/components/ui/EmptyState";
 import PageHeader from "@/components/ui/PageHeader";
 import { coverSrc, isOurCover } from "@/lib/coverLayout";
+import ClampText from "@/components/ui/ClampText";
 
 const FIELDS = [
   { id: "name", label: "Имя" },
@@ -277,7 +278,7 @@ export default function EventsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Олимпиады, волонтёрство, летние школы"
-        lead={<span className="line-clamp-2 sm:line-clamp-none">Ивенты по датам: запись в один клик, если организатор подключён к UniHelper. Участие, подтверждённое организатором, само попадает в портфолио.</span>}
+        lead={<ClampText>Ивенты по датам: запись в один клик, если организатор подключён к UniHelper. Участие, подтверждённое организатором, само попадает в портфолио.</ClampText>}
       />
 
       {/* Один ряд фильтров: формат и «Мои записи», тип ивента, направление. */}
