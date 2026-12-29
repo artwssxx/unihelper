@@ -13,8 +13,10 @@ import ThemeToggle from "./ThemeToggle";
 import * as I from "./icons";
 import Wordmark from "@/components/brand/Wordmark";
 import WinterGarland from "@/components/winter/WinterGarland";
+import TgTabBar from "@/components/tg/TgTabBar";
 import { useWinter } from "@/lib/useSeason";
 import { useNotifications } from "@/lib/useNotifications";
+import { useTgMode } from "@/lib/telegramApp";
 
 type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
 
@@ -60,7 +62,9 @@ const PROFILE: NavItem = { href: "/profile", label: "Профиль", icon: I.Us
 const COINS: NavItem = { href: "/coins", label: "UniCoins", icon: I.Coin };
 const PARENT: NavItem = { href: "/parent", label: "Родителям", icon: I.Family };
 const PRICING: NavItem = { href: "/pricing", label: "Тарифы", icon: I.Card };
-const ALL = [...GROUPS.flatMap((g) => g.items), PROFILE, COINS, PARENT, PRICING];
+// «Ещё» — вкладка нижней панели в Telegram Mini App (components/tg), в меню сайта её нет.
+const MORE: NavItem = { href: "/more", label: "Ещё", icon: I.More };
+const ALL = [...GROUPS.flatMap((g) => g.items), PROFILE, COINS, PARENT, PRICING, MORE];
 
 export function initials(name?: string): string {
   if (!name) return "UH";
@@ -79,6 +83,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ready } = useAuth();
   const { unread } = useNotifications();
   const [open, setOpen] = useState(false);
+  // В Telegram Mini App кабинет выглядит как приложение: своя нижняя панель и «Ещё» вместо бокового меню и бургера.
+  const tg = useTgMode();
   const current = ALL.find((n) => path === n.href || path.startsWith(n.href + "/"));
   // Заголовок вкладки браузера — по разделу, чтобы вкладки и история различались.
   // Next подставляет <title> из метаданных позже (потоком) и перетирает наш — следим за <head> и возвращаем свой.
@@ -137,7 +143,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-screen">
       <WinterGarland className="inset-x-0 top-0 z-[35] w-full" />
-      <aside className="app-chrome member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-5 shadow-none lg:block">
+      <aside className="app-chrome tg-hide member-only glass sticky top-0 hidden h-screen w-[250px] flex-none overflow-y-auto rounded-none border-y-0 border-l-0 px-4 py-5 shadow-none lg:block">
         <Brand />
         {nav}
         <PlanCard on={current?.href === PRICING.href} />
@@ -168,13 +174,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className={`min-w-0 flex-1 px-4 pb-28 sm:px-8 lg:pb-12 ${garland ? "pt-9 sm:pt-8" : "pt-4 sm:pt-6"} ${store?.demo?.active && store.demo.tour ? "xl:pr-[400px]" : ""}`}>
+      <main className={`app-main min-w-0 flex-1 px-4 pb-28 sm:px-8 lg:pb-12 ${garland ? "pt-9 sm:pt-8" : "pt-4 sm:pt-6"} ${store?.demo?.active && store.demo.tour ? "xl:pr-[400px]" : ""}`}>
         <header className="app-chrome flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {/* Гость (например, на тарифах): логотип вместо меню — разделы кабинета ему всё равно закрыты. */}
             <Link href="/" className="guest-only flex items-center gap-2"><I.Logo size={28} /><Wordmark className="text-lg max-[420px]:hidden" /></Link>
             <button
-              className="member-only relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
+              className="tg-hide member-only relative flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface lg:hidden"
               aria-label={unread ? `Открыть меню: новых уведомлений ${unread}` : "Открыть меню"}
               onClick={() => setOpen(true)}
             >
@@ -186,7 +192,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {/* На телефоне — только монеты и аватар; язык, тема и уведомления — в меню */}
           <div className="flex flex-none items-center gap-2 sm:gap-2.5">
             <CoinPill />
-            <div className="hidden items-center gap-2.5 sm:flex">
+            <div className="tg-hide hidden items-center gap-2.5 sm:flex">
               <LangSwitch />
               <ThemeToggle />
               <BellLink />
@@ -215,6 +221,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </main>
       {store?.demo?.active && <DemoTour demo={store.demo} />}
       <TabBar path={path} onMenu={() => setOpen(true)} />
+      {tg && (
+        <div className="app-chrome member-only">
+          <TgTabBar path={path} unread={unread} />
+        </div>
+      )}
     </div>
   );
 }
@@ -231,7 +242,7 @@ const TABS = [
 function TabBar({ path, onMenu }: { path: string; onMenu: () => void }) {
   const item = "flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-bold";
   return (
-    <nav aria-label="Основные разделы" className="app-chrome member-only fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface-solid px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="Основные разделы" className="app-chrome tg-hide member-only fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface-solid px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
       {TABS.map((t) => {
         const on = path === t.href || path.startsWith(t.href + "/");
         return (

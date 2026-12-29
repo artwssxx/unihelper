@@ -99,7 +99,7 @@ export default function CoinsPage() {
 
       {/* Результат действия — всплывашкой над нижней панелью: кнопки на телефоне далеко от верха страницы. */}
       {msg && (
-        <p role="status" className={`coin-pop fixed inset-x-4 bottom-24 z-40 rounded-2xl px-5 py-3 text-sm font-semibold shadow-lg lg:bottom-6 lg:left-auto lg:right-6 lg:w-[380px] ${msg.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{msg.text}</p>
+        <p role="status" className={`tg-above-bar coin-pop fixed inset-x-4 bottom-24 z-40 rounded-2xl px-5 py-3 text-sm font-semibold shadow-lg lg:bottom-6 lg:left-auto lg:right-6 lg:w-[380px] ${msg.ok ? "bg-green-soft text-green" : "bg-orange-soft text-orange-ink-2"}`}>{msg.text}</p>
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">

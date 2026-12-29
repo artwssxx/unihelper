@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2F62E8" };
 
 // До первой отрисовки: тема (без вспышки светлой), флаги «есть сессия» / «демо» (по ним CSS
-// прячет экран входа, пока кабинет загружается у вошедших) и язык: для uz/en страница скрыта,
+// прячет экран входа, пока кабинет загружается у вошедших), «приложение» / «Telegram» (data-app / data-tg) и язык: для uz/en страница скрыта,
 // пока словарь не применён (не дольше 3 с — потом показываем как есть).
-const HEAD_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('uh-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){d.dataset.theme='light'}try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||'')){d.dataset.auth='1';break}}var s=JSON.parse(localStorage.getItem('unihelper:v1')||'{}');if(s.demo&&s.demo.active)d.dataset.demo='1';try{if(/[?&]uh_app=1/.test(location.search))sessionStorage.setItem('uh-app','1');if(sessionStorage.getItem('uh-app')==='1')d.dataset.app='1'}catch(e){}var l=localStorage.getItem('uh-lang');if(l==='uz'||l==='en'){d.lang=l;d.dataset.lang=l;setTimeout(function(){d.dataset.tr='1'},3000)}}catch(e){}})()`;
+const HEAD_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('uh-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){d.dataset.theme='light'}try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||'')){d.dataset.auth='1';break}}var s=JSON.parse(localStorage.getItem('unihelper:v1')||'{}');if(s.demo&&s.demo.active)d.dataset.demo='1';try{if(/[?&]uh_app=1/.test(location.search))sessionStorage.setItem('uh-app','1');if(sessionStorage.getItem('uh-app')==='1')d.dataset.app='1';else if(sessionStorage.getItem('uh-tg')==='1')d.dataset.tg='1'}catch(e){}var l=localStorage.getItem('uh-lang');if(l==='uz'||l==='en'){d.lang=l;d.dataset.lang=l;setTimeout(function(){d.dataset.tr='1'},3000)}}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

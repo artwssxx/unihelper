@@ -8,6 +8,8 @@ import { finishTelegramLogin } from "@/components/auth/LoginCard";
 import * as I from "@/components/icons";
 import { safePath } from "@/lib/telegram/client";
 import { eventIdFromStart, eventJoinPath } from "@/lib/eventLinks";
+import { getTgThemeMode } from "@/lib/telegramApp";
+import { tgTheme } from "@/lib/tgShell";
 
 // Точка входа Telegram Mini App: бот открывает /tg?to=<раздел>, вход — по подписанному initData.
 type TgWebApp = {
@@ -57,7 +59,9 @@ export default function TelegramMiniApp() {
     } catch {}
     wa.ready();
     wa.expand();
-    if (wa.colorScheme) document.documentElement.dataset.theme = wa.colorScheme;
+    // Режим кабинета «как приложение» (components/tg) и тема: «Как в Telegram» или выбор ученика в «Ещё».
+    if (document.documentElement.dataset.app !== "1") document.documentElement.dataset.tg = "1";
+    document.documentElement.dataset.theme = tgTheme(getTgThemeMode(), wa.colorScheme);
     // startapp=ev_<id> (прямая ссылка на мини-приложение) — сразу запись на этот ивент.
     const sp = wa.initDataUnsafe?.start_param ?? "";
     const ev = eventIdFromStart(sp);
