@@ -3,6 +3,7 @@
 import { CONTROL_TYPES, controlValues, emptyApplication, FIELD_TYPE_LABEL, FIELD_TYPES, PREFILL, type ApplicationCfg, type Attachment, type Consent, type FieldType, type FormField, type Prefill } from "@/lib/eventForms";
 import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
+import LinesInput from "./LinesInput";
 
 // Конструктор заявки на ивент UniHelper (админка): владелец в боте, срок, пояснение, поля любых типов, согласия, оплата.
 // Ветвления: поле можно показывать только при нужном ответе на вопрос выше (выбор или галочка). К вопросу, пояснению
@@ -89,7 +90,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
               <>
                 <label className="block text-xs font-semibold text-muted">
                   Строки сетки — по строке (например приоритеты 1, 2, 3 или вопросы)
-                  <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.rows ?? []).join("\n")} onChange={(e) => setField(i, { rows: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
+                  <LinesInput className="input mt-1 min-h-20 text-sm font-normal text-ink" value={f.rows ?? []} onChange={(x) => setField(i, { rows: x })} />
                 </label>
                 <label className="flex items-center gap-2 text-sm font-semibold">
                   <input type="checkbox" className="h-4 w-4" checked={Boolean(f.oneColumn)} onChange={(e) => setField(i, { oneColumn: e.target.checked || undefined })} />
@@ -100,7 +101,7 @@ export default function ApplicationEditor({ value, onChange }: { value: Applicat
             {(f.type === "select" || f.type === "multiselect" || f.type === "grid" || f.type === "rank") && (
               <label className="block text-xs font-semibold text-muted">
                 {f.type === "grid" ? "Варианты (столбцы) — по строке" : f.type === "rank" ? "Что расставить по приоритету — по строке (темы, комитеты)" : "Варианты — по строке"}
-                <textarea className="input mt-1 min-h-20 text-sm font-normal text-ink" value={(f.options ?? []).join("\n")} onChange={(e) => setField(i, { options: e.target.value.split("\n").map((x) => x.trimStart()).filter((x, k, a) => x || k < a.length - 1) })} />
+                <LinesInput className="input mt-1 min-h-20 text-sm font-normal text-ink" value={f.options ?? []} onChange={(x) => setField(i, { options: x })} />
               </label>
             )}
             {f.type === "rank" && (

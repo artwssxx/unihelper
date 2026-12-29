@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { COUNTRIES, MAJORS } from "@/lib/profileSchema";
 import ApplicationEditor from "./ApplicationEditor";
+import LinesInput from "./LinesInput";
 import type { ApplicationCfg } from "@/lib/eventForms";
 import { eventFormat, eventWhen, FORMAT_LABEL, type EventFormat } from "@/lib/content/events";
 import { startsAtOf } from "@/lib/eventWhen";
@@ -128,11 +129,7 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
           return (
             <label key={k} className="block text-sm font-semibold sm:col-span-2">
               {label}
-              <textarea
-                className="input mt-1.5 min-h-20 font-normal"
-                value={(v as string[]).join("\n")}
-                onChange={(e) => set(k, e.target.value.split("\n").map((x) => x.trimEnd()).filter((x, i, a) => x || i < a.length - 1))}
-              />
+              <LinesInput className="input mt-1.5 min-h-20 font-normal" value={v as string[]} onChange={(x) => set(k, x)} />
             </label>
           );
         }
