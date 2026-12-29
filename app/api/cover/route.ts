@@ -50,11 +50,17 @@ async function render(input: Buffer, outW: number): Promise<Buffer> {
   const { box } = plan;
   const upscale = box.w > info.width || box.h > info.height;
   const radius = Math.round(plan.h * 0.028);
-  const poster = await sharp(data)
+  // Маска скругления — по фактическому размеру после resize: из-за округления он бывает на пиксель меньше
+  // плана, и маска больше картинки роняет composite («must have same dimensions or smaller»).
+  const sized = await sharp(data)
     .resize(box.w, box.h, { fit: "inside", kernel: "lanczos3" })
     .sharpen(upscale ? { sigma: 0.9 } : { sigma: 0.5 })
     .ensureAlpha()
-    .composite([{ input: Buffer.from(`<svg width="${box.w}" height="${box.h}"><rect width="${box.w}" height="${box.h}" rx="${radius}" ry="${radius}" fill="#fff"/></svg>`), blend: "dest-in" }])
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const pw = sized.info.width, ph = sized.info.height;
+  const poster = await sharp(sized.data)
+    .composite([{ input: Buffer.from(`<svg width="${pw}" height="${ph}"><rect width="${pw}" height="${ph}" rx="${radius}" ry="${radius}" fill="#fff"/></svg>`), blend: "dest-in" }])
     .png()
     .toBuffer({ resolveWithObject: true });
   // Позиция по фактическому размеру после resize (fit inside мог дать на пиксель меньше).
