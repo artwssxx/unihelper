@@ -1,0 +1,3102 @@
+{
+ "checked_at": "2026-12-29T18:45:13.961Z",
+ "command": "node scripts/knowledge/verify.mjs data/knowledge/admissions_europe.json data/knowledge/admissions_world.json data/knowledge/essays.json data/knowledge/scholarships.json data/knowledge/tests.json data/knowledge/uzbekistan.json --out=data/knowledge/verify-report.json",
+ "files": [
+  "admissions_europe.json",
+  "admissions_world.json",
+  "essays.json",
+  "scholarships.json",
+  "tests.json",
+  "uzbekistan.json"
+ ],
+ "summary": {
+  "total": 440,
+  "ok": 404,
+  "partial": 10,
+  "missing": 26,
+  "unreachable": 0,
+  "no-excerpt": 0
+ },
+ "results": [
+  {
+   "id": "be-fwb-equivalence-15-july",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.ulb.be/fr/informations-pour-les-etudiants-etrangers/equivalence",
+   "note": null
+  },
+  {
+   "id": "de-blocked-account-992",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://tiflis.diplo.de/ge-de/service/visum/2722272-2722272",
+   "note": null
+  },
+  {
+   "id": "de-kmk-uz-attestat-plus-1-year",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+   "note": null
+  },
+  {
+   "id": "de-kmk-uz-attestat-studienkolleg",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+   "note": null
+  },
+  {
+   "id": "de-kmk-uz-kasb-hunar-kolleji",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+   "note": null
+  },
+  {
+   "id": "de-kmk-uz-shahodatnoma-9",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+   "note": null
+  },
+  {
+   "id": "de-tashkent-embassy-student-visa",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://taschkent.diplo.de/resource/blob/2122768/e65c24fa93a4abd5ac5b128fe0f7f9ca/nationales-visum-studium-data.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "de-uniassist-processing-time",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.uni-assist.de/en/how-to-apply/plan-your-application/standard-procedure/",
+   "note": null
+  },
+  {
+   "id": "de-uniassist-studienkolleg-german-only",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.uni-assist.de/en/how-to-apply/get-information/studienkolleg-preparatory-course/",
+   "note": null
+  },
+  {
+   "id": "de-uniassist-uz-notary-translation",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/uz/",
+   "note": null
+  },
+  {
+   "id": "ee-dreamapply-fee",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinestonia.ee/how-apply",
+   "note": null
+  },
+  {
+   "id": "ee-entry-requirements",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinestonia.ee/general-requirements",
+   "note": null
+  },
+  {
+   "id": "ee-tuition-range",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinestonia.ee/tuition-fees",
+   "note": null
+  },
+  {
+   "id": "es-public-fees-work",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/spain",
+   "note": null
+  },
+  {
+   "id": "es-russia-11-years-bachiller",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://educacionfpydeportes.gob.es/dam/jcr:18477614-9773-4ce5-ba29-213493e6a13c/rusia.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "es-unedasiss-dates-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://unedasiss.uned.es/fechas_clave",
+   "note": null
+  },
+  {
+   "id": "es-unedasiss-non-eu-pce",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://unedasiss.uned.es/publico_destino",
+   "note": null
+  },
+  {
+   "id": "fi-fees-application-fee",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+   "note": null
+  },
+  {
+   "id": "fi-helsinki-sat-group1",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-bachelors-programmes",
+   "note": null
+  },
+  {
+   "id": "fi-joint-application-jan-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinfinland.fi/news-events/joint-application-autumn-2026",
+   "note": null
+  },
+  {
+   "id": "fi-migri-800",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+   "note": null
+  },
+  {
+   "id": "fi-post-study-2-years",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinfinland.fi/admissions/student-residence-permit",
+   "note": null
+  },
+  {
+   "id": "fr-dap-documents-b2",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.ouzbekistan.campusfrance.org/dossier-d-admission-prealable-dap",
+   "note": null
+  },
+  {
+   "id": "fr-dap-uzbekistan-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.ouzbekistan.campusfrance.org/dossier-d-admission-prealable-dap",
+   "note": null
+  },
+  {
+   "id": "fr-differentiated-fees-2026",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.campusfrance.org/en/tuition-fees-France",
+   "note": null
+  },
+  {
+   "id": "fr-private-fees",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.campusfrance.org/en/tuition-fees-France",
+   "note": null
+  },
+  {
+   "id": "fr-visa-uzbekistan-funds",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.ouzbekistan.campusfrance.org/dolgosrochnaya-viza-dlya-poezdki-na-uchyobu",
+   "note": null
+  },
+  {
+   "id": "fr-work-964-hours",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.campusfrance.org/en/working-student",
+   "note": null
+  },
+  {
+   "id": "hu-sh-age-18",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-benefits",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-certificate-by-august",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-deadline-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
+   "note": null
+  },
+  {
+   "id": "hu-sh-hungarian-course-stipend",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-hungarian-prep-foundation",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-timeline",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "hu-sh-uzbekistan-partner",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/33-sending-partners",
+   "note": "pdf"
+  },
+  {
+   "id": "ie-fees-work",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/ireland",
+   "note": null
+  },
+  {
+   "id": "it-11-years-options",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Allegato_1-Circolare_2026_2027.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "it-foundation-short",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Allegato_1-Circolare_2026_2027.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "it-means-of-support",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Circolare_2026-2027_studenti_internazionali.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "it-pisa-fees-flat-rate",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/reduction-of-tuition-fees/",
+   "note": null
+  },
+  {
+   "id": "it-residence-permit-8-days",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://universitaly-private.cineca.it/uploads/universitaly-pubblico/Circolare_2026-2027_studenti_internazionali.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "it-uzbekistan-not-poor-country-list",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.mur.gov.it/sites/default/files/2026-03/Decreto%20Ministeriale%20n.%20176%20del%2024-2-2026.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "it-visa-deadline-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.universitaly.it/en/studenti-stranieri",
+   "note": null
+  },
+  {
+   "id": "kg-auca-11-years-equivalence",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://auca.kg/en/apply_international/",
+   "note": null
+  },
+  {
+   "id": "kg-auca-financial-aid",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://auca.kg/en/financial_aid/",
+   "note": null
+  },
+  {
+   "id": "kg-auca-international-docs",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://auca.kg/en/apply_international/",
+   "note": null
+  },
+  {
+   "id": "kz-nu-cost-grants",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.nu.edu.kz/en/admissions",
+   "note": null
+  },
+  {
+   "id": "kz-nu-requirements-2027",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://apply.nu.edu.kz/en/admissions",
+   "note": null
+  },
+  {
+   "id": "kz-nu-sat-no-superscore",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://nu.edu.kz/wp-content/uploads/2025/12/admission-policy-and-procedures-to-the-nazarbayev-university-foundation-year-program-and-undergraduate-program-of-the-autonomous-organization-of-education-nazarbayev-university-4-1-2.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "kz-state-scholarship-foreigners-2026",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+   "note": null
+  },
+  {
+   "id": "lt-deadlines-fees",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyin.lt/how-to-apply/application-procedure/",
+   "note": null
+  },
+  {
+   "id": "lv-12-years-standard",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinlatvia.lv/admission/entrance-requirements/attested-certificate-or-qualification",
+   "note": null
+  },
+  {
+   "id": "lv-aic-recognition",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinlatvia.lv/admission/entrance-requirements/recognition-of-diploma",
+   "note": null
+  },
+  {
+   "id": "lv-fees",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinlatvia.lv/admission/fees-costs/tuition-fees",
+   "note": null
+  },
+  {
+   "id": "nl-fees-non-eu",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinnl.org/finances/tuition-fees",
+   "note": null
+  },
+  {
+   "id": "nl-ind-study-amount-2026",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://ind.nl/en/required-amounts-income-requirements",
+   "note": null
+  },
+  {
+   "id": "nl-living-costs",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinnl.org/finances/daily-student-expenses-and-cost-of-living-in-the-netherlands",
+   "note": null
+  },
+  {
+   "id": "nl-maastricht-no-foundation",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.maastrichtuniversity.nl/non-Dutch-diplomas-equivalent-VWO",
+   "note": null
+  },
+  {
+   "id": "nl-studielink-deadlines",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinnl.org/plan-your-stay/how-to-apply",
+   "note": null
+  },
+  {
+   "id": "nl-utwente-uz-not-direct",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+   "note": null
+  },
+  {
+   "id": "no-fees-non-eu",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinnorway.no/cost-and-requirements",
+   "note": null
+  },
+  {
+   "id": "no-gsu-uzbekistan-1-year",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://hkdir.no/en/foreign-education/lists-and-databases/higher-education-entrance-qualification-gsu",
+   "note": "browser"
+  },
+  {
+   "id": "pl-nawa-uzbekistan-individual-info",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://nawa.gov.pl/images/OPRACOWANIA-2025/Uzbekistan_1.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ro-documents-apostille",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinromania.gov.ro/recognition",
+   "note": null
+  },
+  {
+   "id": "ro-fees-living",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+   "note": null
+  },
+  {
+   "id": "ro-letter-of-acceptance",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.studyinromania.gov.ro/procedures",
+   "note": null
+  },
+  {
+   "id": "ru-budget-uzbek-only-with-vnzh",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinrussia.ru/education",
+   "note": null
+  },
+  {
+   "id": "ru-medical-30-days",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinrussia.ru/education",
+   "note": null
+  },
+  {
+   "id": "ru-olympiads-sodruzhestvo",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinrussia.ru/education",
+   "note": null
+  },
+  {
+   "id": "ru-open-doors-2026-27",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinrussia.ru/education",
+   "note": null
+  },
+  {
+   "id": "ru-quota-portal-closed",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://education-in-russia.com/",
+   "note": null
+  },
+  {
+   "id": "ru-quota-stages",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://studyinrussia.ru/education",
+   "note": null
+  },
+  {
+   "id": "se-math-requirement",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.universityadmissions.se/en/entry-requirements/bachelors-requirements/",
+   "note": null
+  },
+  {
+   "id": "se-uzbekistan-certificates-accepted",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://www.universityadmissions.se/en/apply-to-bachelors/provide-application-documents-bachelors/country-instructions/uzbekistan/",
+   "note": null
+  },
+  {
+   "id": "sk-slovak-free-english-paid",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia",
+   "note": null
+  },
+  {
+   "id": "uz-shahodatnoma-name-confusion",
+   "file": "admissions_europe.json",
+   "status": "ok",
+   "url": "https://nawa.gov.pl/images/OPRACOWANIA-2025/Uzbekistan_1.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ca-memorial-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/uzbekistan/",
+   "note": null
+  },
+  {
+   "id": "ca-off-campus-work",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+   "note": null
+  },
+  {
+   "id": "ca-ontario-ouac",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
+   "note": null
+  },
+  {
+   "id": "ca-pal-tal",
+   "file": "admissions_world.json",
+   "status": "partial",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
+   "note": null
+  },
+  {
+   "id": "ca-queens-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.queensu.ca/admission/applying/admission-requirements/uzbekistan",
+   "note": null
+  },
+  {
+   "id": "ca-study-permit-funds",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+   "note": null
+  },
+  {
+   "id": "ca-waterloo-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://uwaterloo.ca/future-students/admissions/admission-requirements/computer-science/high-school/international/uzbekistan",
+   "note": null
+  },
+  {
+   "id": "cn-cgs-2027-timeline",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+   "note": null
+  },
+  {
+   "id": "cn-cgs-age-csca",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+   "note": null
+  },
+  {
+   "id": "cn-cgs-documents",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+   "note": null
+  },
+  {
+   "id": "cn-cgs-language",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+   "note": null
+  },
+  {
+   "id": "gb-birmingham-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.birmingham.ac.uk/study/international/country/uzbekistan",
+   "note": null
+  },
+  {
+   "id": "gb-edinburgh-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ed.ac.uk/studying/international/country/asia/central-west-asia/uzbekistan",
+   "note": null
+  },
+  {
+   "id": "gb-exeter-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.exeter.ac.uk/international-students/uzbekistan/",
+   "note": null
+  },
+  {
+   "id": "gb-graduate-route",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/graduate-visa",
+   "note": null
+  },
+  {
+   "id": "gb-immigration-health-surcharge",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+   "note": null
+  },
+  {
+   "id": "gb-liverpool-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.liverpool.ac.uk/international/countries/uzbekistan.php",
+   "note": null
+  },
+  {
+   "id": "gb-lse-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.lse.ac.uk/study-at-lse/international-students/uzbekistan",
+   "note": "browser"
+  },
+  {
+   "id": "gb-manchester-foundation-13-years",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.manchester.ac.uk/study/international/admissions/foundation-courses/",
+   "note": null
+  },
+  {
+   "id": "gb-manchester-socsci-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.socialsciences.manchester.ac.uk/study/international-students/country-specific-information/asia/",
+   "note": null
+  },
+  {
+   "id": "gb-nottingham-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/country-info/countryinformation/uzbekistan.aspx",
+   "note": null
+  },
+  {
+   "id": "gb-qmul-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.qmul.ac.uk/international-students/regions/turkiye-caucasus-and-central-asia/entry-requirements/uzbekistan/",
+   "note": null
+  },
+  {
+   "id": "gb-student-visa-basics",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/student-visa",
+   "note": null
+  },
+  {
+   "id": "gb-student-visa-english-b2",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://www.gov.uk/student-visa/knowledge-of-english",
+   "note": "browser"
+  },
+  {
+   "id": "gb-student-visa-funds",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/student-visa/money",
+   "note": null
+  },
+  {
+   "id": "gb-tb-test-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk",
+   "note": "browser"
+  },
+  {
+   "id": "gb-ucas-2027-deadlines",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+   "note": null
+  },
+  {
+   "id": "gb-ucas-2027-late-dates",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+   "note": null
+  },
+  {
+   "id": "gb-ucas-choices-fee-2027",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
+   "note": null
+  },
+  {
+   "id": "gb-ucas-personal-statement-format",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement",
+   "note": null
+  },
+  {
+   "id": "hk-cuhk-not-listed",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/requirements/",
+   "note": null
+  },
+  {
+   "id": "hk-hku-routes",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://admissions.hku.hk/node/141",
+   "note": "browser"
+  },
+  {
+   "id": "hk-hkust-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://join.hkust.edu.hk/admissions/international-qualifications?general_requirement=46761",
+   "note": null
+  },
+  {
+   "id": "hk-student-visa-sponsor",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+   "note": null
+  },
+  {
+   "id": "hk-student-work",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+   "note": null
+  },
+  {
+   "id": "jp-mext-2027-undergrad-background",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "kr-gist-2027-eligibility",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://ewww.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "my-emgs-process",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://educationmalaysia.gov.my/get-in-touch/faq",
+   "note": null
+  },
+  {
+   "id": "my-twelve-years",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://educationmalaysia.gov.my/get-in-touch/faq",
+   "note": null
+  },
+  {
+   "id": "sg-ntu-2027-window",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications",
+   "note": null
+  },
+  {
+   "id": "sg-ntu-uzbekistan",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+   "note": null
+  },
+  {
+   "id": "sg-nus-other-high-school",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://nus.edu.sg/oam/docs/default-source/nus-publications/intlprospectus.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sg-nus-test-minimums",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://nus.edu.sg/oam/docs/default-source/default-document-library/standardised_test.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sg-students-pass",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.ica.gov.sg/reside/STP/apply",
+   "note": null
+  },
+  {
+   "id": "us-amherst-english-required",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.amherst.edu/admission/apply/international",
+   "note": null
+  },
+  {
+   "id": "us-amherst-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.amherst.edu/admission/apply/international",
+   "note": null
+  },
+  {
+   "id": "us-bowdoin-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+   "note": null
+  },
+  {
+   "id": "us-brown-testing-required",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.brown.edu/first-year/standardized-tests",
+   "note": null
+  },
+  {
+   "id": "us-common-app-colleges",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/",
+   "note": null
+  },
+  {
+   "id": "us-common-app-counselor-documents",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-common-app-deadline-local-time",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-common-app-essay-prompts",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/42daa63548ea40d8cb5f17c9efca75fc/How-to-Approach-the-Essay.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-common-app-fee-waiver-policies",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/653ded5d8d0d5d685e10ae814a7b2c85/Understanding-App-Fees-and-Waivers.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-common-app-international-fees",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-css-profile-outage-2027",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://cssprofile.collegeboard.org/",
+   "note": null
+  },
+  {
+   "id": "us-css-profile-what",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-dartmouth-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://financialaid.dartmouth.edu/apply-aid/international-students",
+   "note": null
+  },
+  {
+   "id": "us-early-decision-vs-early-action",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-f1-entry-30-days",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+   "note": null
+  },
+  {
+   "id": "us-f1-on-campus-work",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://studyinthestates.dhs.gov/students/work/working-in-the-united-states",
+   "note": null
+  },
+  {
+   "id": "us-harvard-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+   "note": null
+  },
+  {
+   "id": "us-harvard-testing-required",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+   "note": null
+  },
+  {
+   "id": "us-harvard-translations",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+   "note": null
+  },
+  {
+   "id": "us-i20-sevis",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+   "note": null
+  },
+  {
+   "id": "us-mit-aid-deadline-extended",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+   "note": "browser"
+  },
+  {
+   "id": "us-mit-deadlines-2027",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+   "note": "browser"
+  },
+  {
+   "id": "us-mit-international-same",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/apply/firstyear/international/",
+   "note": null
+  },
+  {
+   "id": "us-mit-need-blind",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/afford/cost-aid-basics/access-affordability/",
+   "note": null
+  },
+  {
+   "id": "us-mit-required-documents",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+   "note": "browser"
+  },
+  {
+   "id": "us-mit-testing-english",
+   "file": "admissions_world.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/firstyear/tests-scores/",
+   "note": "browser"
+  },
+  {
+   "id": "us-mit-transcript-predicted",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/apply/firstyear/international/",
+   "note": null
+  },
+  {
+   "id": "us-princeton-english-test",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/international-students",
+   "note": null
+  },
+  {
+   "id": "us-princeton-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/international-students",
+   "note": null
+  },
+  {
+   "id": "us-princeton-test-optional-2027",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/standardized-testing",
+   "note": null
+  },
+  {
+   "id": "us-rea-regular-rolling",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-school-report-recommendations",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "us-stanford-need-aware-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.stanford.edu/apply/international/index.html",
+   "note": "browser"
+  },
+  {
+   "id": "us-stanford-testing-required",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.stanford.edu/apply/first-year/testing.html",
+   "note": "browser"
+  },
+  {
+   "id": "us-stanford-translations",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admission.stanford.edu/apply/international/index.html",
+   "note": "browser"
+  },
+  {
+   "id": "us-yale-need-blind-international",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/international",
+   "note": null
+  },
+  {
+   "id": "us-yale-testing-required",
+   "file": "admissions_world.json",
+   "status": "partial",
+   "url": "https://admissions.yale.edu/international",
+   "note": null
+  },
+  {
+   "id": "uz-educationusa-el-yurt-umidi",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/new-educationusa-center-tashkent/",
+   "note": null
+  },
+  {
+   "id": "uz-educationusa-tashkent",
+   "file": "admissions_world.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/educationusa-advising-center/",
+   "note": null
+  },
+  {
+   "id": "cds-mit-c7-2025-26",
+   "file": "essays.json",
+   "status": "missing",
+   "url": "https://ir.mit.edu/projects/2025-26-common-data-set/",
+   "note": "browser"
+  },
+  {
+   "id": "cds-stanford-c7-2025-26",
+   "file": "essays.json",
+   "status": "missing",
+   "url": "https://drive.google.com/file/d/1GIPKgVj1d86dkmLkHI_mZVCk_iY6kiCp/view",
+   "note": "browser"
+  },
+  {
+   "id": "cds-yale-c7-2025-26",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://oir.yale.edu/sites/default/files/yale_cds_2025-26_md_20260616.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "certification-of-finances",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://drew.edu/wp-content/uploads/2024/10/25-26-Certification-of-Finances.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "chevening-postgraduate-only",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.chevening.org/scholarships/who-can-apply/eligibility/",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-activities-2026-27-changes",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/files/webinar_decks/Whats-New-with-Common-App-First-Year-2026-2027.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-activities-char-limits",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/f45949473bb80a91c80aface729d83df/Approaching-Activities.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-activities-up-to-10",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-additional-info-300-words",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-additional-info-cut-2025",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/files/Whats-New-25-26.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-ai-own-work-affirmation",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-ask-recommendation-3-weeks",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/bd27e890c7338673cbde71a9ce883bef/Understanding-Rec-Process.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-challenges-circumstances-250",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-deadline-local-time",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-essay-guide-new-information",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/42daa63548ea40d8cb5f17c9efca75fc/How-to-Approach-the-Essay.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-honors-up-to-5",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/72c7fb82f0c0c0b7832c341d2d5cb486/Gather-Materials-First-Year_3.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-intl-fee-waiver",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-intl-no-counselor",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-personal-essay-650-max",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-prompt-1-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-2-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-3-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-4-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-5-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-6-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-7-2026-27",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/apply/essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-prompt-popularity-2025-26",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/blog/announcing-2026-2027-common-app-essay-prompts",
+   "note": "browser"
+  },
+  {
+   "id": "commonapp-responsibilities-checklist",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/sites/default/files/2026-08/first-year%20application.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-school-forms",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "commonapp-uzbekistan-top-countries",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.commonapp.org/files/webinar_decks/Whats-New-with-Common-App-First-Year-2026-2027.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "cornell-need-aware-international",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://finaid.cornell.edu/frequently-asked-questions-about-international-financial-aid",
+   "note": null
+  },
+  {
+   "id": "css-profile-international",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://cssprofile.collegeboard.org/international-students",
+   "note": null
+  },
+  {
+   "id": "css-profile-outage-2026",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://cssprofile.collegeboard.org/",
+   "note": null
+  },
+  {
+   "id": "daad-portal-offline-dec-2026",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.daad-interim.de/",
+   "note": null
+  },
+  {
+   "id": "gks-u-2026-uzbekistan-quota",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://marine.inu.ac.kr/sites/isc/files/%ED%95%99%EB%B6%80%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-2027-graduation-deadline",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://cdn.studyinkorea.go.kr/public/v3/download/gks_undergraduate_user_guide.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-2027-ps-study-plan-limits",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://cdn.studyinkorea.go.kr/public/v3/download/gks_undergraduate_user_guide.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-documents-list",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://marine.inu.ac.kr/sites/isc/files/%ED%95%99%EB%B6%80%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-evaluation-interview",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://marine.inu.ac.kr/sites/isc/files/%ED%95%99%EB%B6%80%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-grades-requirement",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://marine.inu.ac.kr/sites/isc/files/%ED%95%99%EB%B6%80%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "gks-u-recommendation-letter",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://marine.inu.ac.kr/sites/isc/files/%ED%95%99%EB%B6%80%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "harvard-interview-international",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+   "note": null
+  },
+  {
+   "id": "harvard-translation-policy",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://college.harvard.edu/admissions/apply/international-applicants",
+   "note": null
+  },
+  {
+   "id": "isfaa-form",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.bates.edu/financial-services/files/2022/10/2023-24-International-Student-Financial-Aid-Application-ISFAA.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "jhu-activities-specific-action-words",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.jhu.edu/hopkins-insider/how-to-build-a-strong-activities-list-for-your-college-application/",
+   "note": null
+  },
+  {
+   "id": "jhu-essays-that-worked-principle",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.jhu.edu/application-process/essays-that-worked/",
+   "note": null
+  },
+  {
+   "id": "jhu-supplement-process-not-outcome",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.jhu.edu/hopkins-insider/advice-for-crafting-your-supplemental-essay/",
+   "note": null
+  },
+  {
+   "id": "mext-ug-2027-documents",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "mext-ug-2027-eligibility",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "mext-ug-2027-written-exams",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "mit-aid-documents-international",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/afford/cost-aid-basics/how-to-apply-for-aid/",
+   "note": null
+  },
+  {
+   "id": "mit-essays-2026-27",
+   "file": "essays.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/firstyear/essays-activities-academics/",
+   "note": "browser"
+  },
+  {
+   "id": "mit-interview-educational-counselor",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/apply/firstyear/interview/",
+   "note": null
+  },
+  {
+   "id": "mit-intl-context-no-quotas",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/apply/firstyear/international/",
+   "note": null
+  },
+  {
+   "id": "mit-match-what-we-look-for",
+   "file": "essays.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/process/what-we-look-for/",
+   "note": "browser"
+  },
+  {
+   "id": "mit-need-blind-full-need",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/afford/cost-aid-basics/access-affordability/",
+   "note": null
+  },
+  {
+   "id": "mit-quality-over-quantity",
+   "file": "essays.json",
+   "status": "missing",
+   "url": "https://mitadmissions.org/apply/process/what-we-look-for/",
+   "note": "browser"
+  },
+  {
+   "id": "mit-recommendations",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://mitadmissions.org/apply/firstyear/letters-of-recommendation/",
+   "note": null
+  },
+  {
+   "id": "nacac-factors-fall-2023",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.nacacnet.org/factors-in-the-admission-decision/",
+   "note": null
+  },
+  {
+   "id": "need-blind-vs-need-aware-definition",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://finaid.brown.edu/basics/financial-need-eligibility/need-blind",
+   "note": null
+  },
+  {
+   "id": "princeton-checklist-school-forms",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/application-checklist",
+   "note": null
+  },
+  {
+   "id": "princeton-graded-paper-english-original",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/graded-written-paper",
+   "note": null
+  },
+  {
+   "id": "princeton-interview-optional",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/application-checklist",
+   "note": null
+  },
+  {
+   "id": "princeton-intl-school-report-official",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/international-students",
+   "note": null
+  },
+  {
+   "id": "princeton-need-blind-international",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admission.princeton.edu/apply/international-students",
+   "note": null
+  },
+  {
+   "id": "stipendium-hungaricum-deadline-2027-28",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/",
+   "note": null
+  },
+  {
+   "id": "stipendium-hungaricum-medical-certificate",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/24-documents-bamaotm-applicants",
+   "note": "pdf"
+  },
+  {
+   "id": "stipendium-hungaricum-motivation-letter",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/24-documents-bamaotm-applicants",
+   "note": "pdf"
+  },
+  {
+   "id": "stipendium-hungaricum-selection",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+   "note": "pdf"
+  },
+  {
+   "id": "turkiye-burslari-calendar",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.turkiyeburslari.gov.tr/calendar",
+   "note": null
+  },
+  {
+   "id": "turkiye-burslari-criteria",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+   "note": null
+  },
+  {
+   "id": "turkiye-burslari-evaluation",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+   "note": null
+  },
+  {
+   "id": "ucas-2027-entry-deadlines",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+   "note": null
+  },
+  {
+   "id": "ucas-ai-similarity-checks",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-university/writing-your-personal-statement/guide-using-ai-and-chatgpt-your-personal-statement",
+   "note": null
+  },
+  {
+   "id": "ucas-personal-statement-dos-donts",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement",
+   "note": null
+  },
+  {
+   "id": "ucas-personal-statement-limits",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement",
+   "note": null
+  },
+  {
+   "id": "ucas-personal-statement-three-questions",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/personal-statement-tips-for-international-students",
+   "note": null
+  },
+  {
+   "id": "ucas-reference-three-sections",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://www.ucas.com/advisers/help-and-training/guides-resources-and-training/writing-references/ucas-registered-centre-linked-applications-undergraduate-references",
+   "note": null
+  },
+  {
+   "id": "yale-ai-policy",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/ai-policy",
+   "note": null
+  },
+  {
+   "id": "yale-certified-translation",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/international",
+   "note": null
+  },
+  {
+   "id": "yale-choose-recommenders",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/recommendation-letters",
+   "note": null
+  },
+  {
+   "id": "yale-effective-recommendation",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/ai-policy",
+   "note": null
+  },
+  {
+   "id": "yale-essays-own-voice",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/essays",
+   "note": null
+  },
+  {
+   "id": "yale-interviews-invitation-only",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/interviews",
+   "note": null
+  },
+  {
+   "id": "yale-need-blind-international",
+   "file": "essays.json",
+   "status": "partial",
+   "url": "https://admissions.yale.edu/international",
+   "note": null
+  },
+  {
+   "id": "yale-what-yale-looks-for",
+   "file": "essays.json",
+   "status": "ok",
+   "url": "https://admissions.yale.edu/what-yale-looks-for",
+   "note": null
+  },
+  {
+   "id": "adb-jsp-uzbekistan",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+   "note": null
+  },
+  {
+   "id": "amherst-need-blind",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.amherst.edu/admission/financial_aid",
+   "note": null
+  },
+  {
+   "id": "bocconi4access-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/100-full-tuition-waivers-ay-2027-28",
+   "note": null
+  },
+  {
+   "id": "bowdoin-need-blind",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+   "note": null
+  },
+  {
+   "id": "brown-need-blind-international",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admission.brown.edu/international/financial-aid",
+   "note": null
+  },
+  {
+   "id": "ceu-financial-aid",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.ceu.edu/admissions/financial-aid",
+   "note": "browser"
+  },
+  {
+   "id": "columbia-need-aware-full-need",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://cc-seas.financialaid.columbia.edu/how/aid/works",
+   "note": null
+  },
+  {
+   "id": "constructor-merit",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://constructor.university/admission-aid/financing-undergraduate",
+   "note": null
+  },
+  {
+   "id": "deutschlandstipendium",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+   "note": null
+  },
+  {
+   "id": "dku-full-scholarship",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-bachelor-requirements",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-no-exam-quotas",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-no-stacking",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-sat-exemption",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-who-and-what",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "el-yurt-umidi-work-obligation",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "eth-esop",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+   "note": null
+  },
+  {
+   "id": "global-ugrad-2027-uzbekistan",
+   "file": "scholarships.json",
+   "status": "missing",
+   "url": "https://t.me/USAUzbekistan/5246",
+   "note": "browser"
+  },
+  {
+   "id": "isdb-msp-uzbekistan",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.isdb.org/scholarships",
+   "note": null
+  },
+  {
+   "id": "jds-uzbekistan-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+   "note": null
+  },
+  {
+   "id": "kaist-regular-deadline-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+   "note": null
+  },
+  {
+   "id": "kaist-scholarship-auto",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+   "note": null
+  },
+  {
+   "id": "knb-indonesia-uzbekistan",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://kemlu.go.id/files/repositori/82500/175626235368ae6fd129035_Indonesia___Uzbekistan.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "latvia-state-scholarships",
+   "file": "scholarships.json",
+   "status": "missing",
+   "url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+   "note": "browser"
+  },
+  {
+   "id": "lithuania-short-term",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+   "note": null
+  },
+  {
+   "id": "nu-abay-kunanbayev",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+   "note": null
+  },
+  {
+   "id": "osce-academy-ma-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+   "note": null
+  },
+  {
+   "id": "padova-excellence-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+   "note": null
+  },
+  {
+   "id": "penn-need-aware-full-need",
+   "file": "scholarships.json",
+   "status": "missing",
+   "url": "https://srfs.upenn.edu/financial-aid/international",
+   "note": "browser"
+  },
+  {
+   "id": "polimi-merit-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "russia-quota-2027-status",
+   "file": "scholarships.json",
+   "status": "missing",
+   "url": "https://t.me/Educationin_Russia/1151",
+   "note": "browser"
+  },
+  {
+   "id": "schwarzman-2028",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.schwarzmanscholars.org/frequently-asked-questions/",
+   "note": null
+  },
+  {
+   "id": "sciences-po-boutmy",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+   "note": null
+  },
+  {
+   "id": "stanford-need-aware",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admission.stanford.edu/apply/international/index.html",
+   "note": "browser"
+  },
+  {
+   "id": "study-in-kazakhstan-550",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+   "note": null
+  },
+  {
+   "id": "unist-fall-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+   "note": null
+  },
+  {
+   "id": "us-caef-auca",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://uzbekistan.americancouncils.org/us-caef-en",
+   "note": null
+  },
+  {
+   "id": "yenching-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+   "note": null
+  },
+  {
+   "id": "yygs-2027",
+   "file": "scholarships.json",
+   "status": "ok",
+   "url": "https://globalscholars.yale.edu/financial-aid",
+   "note": null
+  },
+  {
+   "id": "det-format-length",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "det-ielts-toefl-concordance",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20%282026%29.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "det-no-penalty-answer-all",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "det-question-types",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "det-results-validity-retakes",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "det-scale-subscores",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-academic-overview",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+   "note": null
+  },
+  {
+   "id": "ielts-band-scale",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-cefr",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr",
+   "note": "browser"
+  },
+  {
+   "id": "ielts-cefr-c1-threshold",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr",
+   "note": "browser"
+  },
+  {
+   "id": "ielts-concordance-caution",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr",
+   "note": "browser"
+  },
+  {
+   "id": "ielts-enquiry-on-results",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/booking-your-test/cancellations-refunds-remarks-transfers",
+   "note": null
+  },
+  {
+   "id": "ielts-listening-format",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+   "note": null
+  },
+  {
+   "id": "ielts-listening-order-all-types",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-listening-raw-to-band",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-matching-headings",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-matching-info-features",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-one-answer-only",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-one-skill-retake",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+   "note": "browser"
+  },
+  {
+   "id": "ielts-overall-rounding",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-paper-discontinued",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/news-and-insights/updates-to-ielts-test-delivery",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-answer-order",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-format",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-question-types",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-raw-to-band",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-tfng",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-reading-time-per-text",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-reading-ynng",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-results-time",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/fast-test-results-and-sharing",
+   "note": null
+  },
+  {
+   "id": "ielts-speaking-criteria",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-speaking-descriptors-6-7",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-speaking-format",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking",
+   "note": null
+  },
+  {
+   "id": "ielts-speaking-tips",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-spelling",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-uzbekistan-idp-centres",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.idp.com/uzbekistan/test-dates/",
+   "note": null
+  },
+  {
+   "id": "ielts-uzbekistan-idp-fee",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.idp.com/uzbekistan/test-centre/edu-action",
+   "note": null
+  },
+  {
+   "id": "ielts-validity-two-years",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-word-limit",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+   "note": null
+  },
+  {
+   "id": "ielts-writing-band1-20words",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-writing-criteria",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+   "note": null
+  },
+  {
+   "id": "ielts-writing-descriptors-tr-6-8",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-writing-format",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+   "note": null
+  },
+  {
+   "id": "ielts-writing-intro-conclusion",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-writing-penalties",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+   "note": null
+  },
+  {
+   "id": "ielts-writing-task1-academic",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "ielts-writing-task2-weight",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+   "note": null
+  },
+  {
+   "id": "ielts-writing-underlength",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-adaptive-modules",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+   "note": null
+  },
+  {
+   "id": "sat-archived-scores",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/scores/sending-sat-scores/archived",
+   "note": null
+  },
+  {
+   "id": "sat-avg-time-per-question",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-benchmarks",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+   "note": null
+  },
+  {
+   "id": "sat-bluebook-tools",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-calculator-policy-cas",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/what-to-bring-do/calculator-policy",
+   "note": null
+  },
+  {
+   "id": "sat-dates-2026-27",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+   "note": "browser"
+  },
+  {
+   "id": "sat-dates-2027-28-anticipated",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+   "note": null
+  },
+  {
+   "id": "sat-desmos",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-digital-paper-comparable",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+   "note": null
+  },
+  {
+   "id": "sat-free-score-reports",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/registration/international-testing/fees",
+   "note": null
+  },
+  {
+   "id": "sat-guess-better-than-blank",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+   "note": null
+  },
+  {
+   "id": "sat-international-fees",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/registration/international-testing/fees",
+   "note": null
+  },
+  {
+   "id": "sat-irt-scoring",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+   "note": null
+  },
+  {
+   "id": "sat-math-directions-notes",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-math-domains",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-math-formats",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced",
+   "note": null
+  },
+  {
+   "id": "sat-math-in-context",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring",
+   "note": null
+  },
+  {
+   "id": "sat-math-order",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-navigation-within-module",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-no-guessing-penalty",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-official-practice-bluebook",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/practice/practice-tests",
+   "note": null
+  },
+  {
+   "id": "sat-operational-pretest",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-percentiles-total",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://research.collegeboard.org/reports/sat-suite/understanding-scores/sat",
+   "note": "browser"
+  },
+  {
+   "id": "sat-pretest-indistinguishable",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-reference-sheet",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-rw-domains",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-rw-order",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-rw-passages",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing",
+   "note": null
+  },
+  {
+   "id": "sat-science-score-2027",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://satsuite.collegeboard.org/scores/what-scores-mean",
+   "note": null
+  },
+  {
+   "id": "sat-score-choice",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/scores/sending-sat-scores/weekend",
+   "note": null
+  },
+  {
+   "id": "sat-score-release-2027",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/scores/score-release-dates",
+   "note": null
+  },
+  {
+   "id": "sat-score-report-domains",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/scores/what-scores-mean",
+   "note": null
+  },
+  {
+   "id": "sat-score-scale",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring",
+   "note": null
+  },
+  {
+   "id": "sat-section-score-both-modules",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+   "note": null
+  },
+  {
+   "id": "sat-spr-entry-rules",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "sat-spr-more-than-one-answer",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced",
+   "note": null
+  },
+  {
+   "id": "sat-structure-timing",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+   "note": null
+  },
+  {
+   "id": "toefl-2026-format",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://www.ets.org/toefl/test-takers/ibt/about/content.html",
+   "note": "browser"
+  },
+  {
+   "id": "toefl-adaptive",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "toefl-cefr",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+   "note": null
+  },
+  {
+   "id": "toefl-fee-uzbekistan",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://www.ets.org/toefl/test-takers/ibt/register/fees.html",
+   "note": "browser"
+  },
+  {
+   "id": "toefl-ielts-comparison",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+   "note": "browser"
+  },
+  {
+   "id": "toefl-old-new-conversion",
+   "file": "tests.json",
+   "status": "missing",
+   "url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+   "note": "browser"
+  },
+  {
+   "id": "toefl-results-validity",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html",
+   "note": null
+  },
+  {
+   "id": "toefl-scale-1-6",
+   "file": "tests.json",
+   "status": "partial",
+   "url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+   "note": null
+  },
+  {
+   "id": "toefl-skip-section-no-score",
+   "file": "tests.json",
+   "status": "ok",
+   "url": "https://www.ets.org/toefl/test-takers/ibt/about/content.html",
+   "note": null
+  },
+  {
+   "id": "uz-academic-lyceum",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5013007",
+   "note": null
+  },
+  {
+   "id": "uz-admission-foreign-language-cert",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7726569",
+   "note": null
+  },
+  {
+   "id": "uz-admission-registration-june",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7726569",
+   "note": null
+  },
+  {
+   "id": "uz-admission-tests-july-august",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7726569",
+   "note": null
+  },
+  {
+   "id": "uz-alevel-ib-contract",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7726569",
+   "note": null
+  },
+  {
+   "id": "uz-apostille-education-authorities",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5757463",
+   "note": null
+  },
+  {
+   "id": "uz-apostille-fee-time",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5757463",
+   "note": null
+  },
+  {
+   "id": "uz-campusfrance-2022-destinations",
+   "file": "uzbekistan.json",
+   "status": "missing",
+   "url": "https://ressources.campusfrance.org/publications/mobilite_pays/fr/ouzbekistan_fr.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "uz-cert-list-ielts-cefr",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-6943986",
+   "note": null
+  },
+  {
+   "id": "uz-cert-validity-3-years",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-6943986",
+   "note": null
+  },
+  {
+   "id": "uz-de-blocked-account-992",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/2447024-2447024",
+   "note": null
+  },
+  {
+   "id": "uz-de-minor-applicants",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://taschkent.diplo.de/uz-uz/service/05-visaeinreise/1590826-1590826",
+   "note": null
+  },
+  {
+   "id": "uz-de-student-visa-tls",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/2447024-2447024",
+   "note": null
+  },
+  {
+   "id": "uz-decree395-ielts-55",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-4332249",
+   "note": null
+  },
+  {
+   "id": "uz-educationusa-four-centers",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/new-educationusa-center-tashkent/",
+   "note": null
+  },
+  {
+   "id": "uz-educationusa-thursday-sessions",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/educationusa-advising-center/",
+   "note": null
+  },
+  {
+   "id": "uz-eyuf-coverage-foundation",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": "browser"
+  },
+  {
+   "id": "uz-eyuf-eligibility-bachelor",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "uz-eyuf-not-with-full-funding",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "uz-eyuf-top-ranking-auto",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": null
+  },
+  {
+   "id": "uz-eyuf-work-obligation",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7520218",
+   "note": "browser"
+  },
+  {
+   "id": "uz-foreign-branches-list",
+   "file": "uzbekistan.json",
+   "status": "missing",
+   "url": "https://stat.edu.uz/api/public/universityNameAndTin",
+   "note": "browser"
+  },
+  {
+   "id": "uz-germany-no-legalisation",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://taschkent.diplo.de/uz-de/service/1443968-1443968",
+   "note": null
+  },
+  {
+   "id": "uz-hcch-apostille-2012",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+   "note": null
+  },
+  {
+   "id": "uz-hcch-objections-de-at",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1113&disp=type",
+   "note": null
+  },
+  {
+   "id": "uz-hemis-234-heis",
+   "file": "uzbekistan.json",
+   "status": "missing",
+   "url": "https://stat.edu.uz/api/public/universityNameAndTin",
+   "note": "browser"
+  },
+  {
+   "id": "uz-higher-ed-entry-qualifications",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5013007",
+   "note": null
+  },
+  {
+   "id": "uz-law-prep-year-compulsory",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5013007",
+   "note": null
+  },
+  {
+   "id": "uz-ministry-education-science-2026",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-8547582",
+   "note": null
+  },
+  {
+   "id": "uz-national-cert-agency-multilevel",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-8362485",
+   "note": null
+  },
+  {
+   "id": "uz-national-cert-general-subjects",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-6943986",
+   "note": null
+  },
+  {
+   "id": "uz-opendoors-2024-25",
+   "file": "uzbekistan.json",
+   "status": "missing",
+   "url": "https://opendoorsdata.org/wp-content/uploads/2026/01/OD_Uzbekistan_Fact-Sheet-2025.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "uz-outbound-uis-total",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=OE.5T8.40510&geoUnit=UZB&indicatorMetadata=false&footnotes=true",
+   "note": null
+  },
+  {
+   "id": "uz-pf19-prep-year-12-years",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-8037353",
+   "note": null
+  },
+  {
+   "id": "uz-pf265-unified-state-exam",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-8662934",
+   "note": null
+  },
+  {
+   "id": "uz-presidential-grads-admission",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5520855",
+   "note": null
+  },
+  {
+   "id": "uz-presidential-schools-alevel",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5520855",
+   "note": null
+  },
+  {
+   "id": "uz-recognition-apostille-translation",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-4441142",
+   "note": null
+  },
+  {
+   "id": "uz-recognition-direct-top1000",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-4441142",
+   "note": null
+  },
+  {
+   "id": "uz-recognition-procedure",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-4441142",
+   "note": null
+  },
+  {
+   "id": "uz-recognition-timeline",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-4441142",
+   "note": null
+  },
+  {
+   "id": "uz-sat-1200-state-grant",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-7726569",
+   "note": null
+  },
+  {
+   "id": "uz-school-11-grades",
+   "file": "uzbekistan.json",
+   "status": "partial",
+   "url": "https://lex.uz/docs/-5013007",
+   "note": null
+  },
+  {
+   "id": "uz-specialized-schools-admission",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://lex.uz/docs/-5520855",
+   "note": null
+  },
+  {
+   "id": "uz-stat-departures-study",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://siat.stat.uz/data/4110/",
+   "note": null
+  },
+  {
+   "id": "uz-stat-jan-feb-2026",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://stat.uz/uz/matbuot-markazi/qo-mita-yangiliklar/67720-2-ojda-4-mingga-ya-in-zbekistonliklar-ish-ma-sadida-khorizhga-safar-ilgan-2",
+   "note": null
+  },
+  {
+   "id": "uz-tr-student-residence",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Brosurler/2023/11OgrenciIkametIzniSureci.pdf",
+   "note": "pdf"
+  },
+  {
+   "id": "uz-tr-visa-free-90",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "note": null
+  },
+  {
+   "id": "uz-uis-central-asia",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+   "note": null
+  },
+  {
+   "id": "uz-uis-europe-japan",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+   "note": null
+  },
+  {
+   "id": "uz-uis-korea",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+   "note": null
+  },
+  {
+   "id": "uz-uis-russia",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+   "note": null
+  },
+  {
+   "id": "uz-uis-turkey",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+   "note": null
+  },
+  {
+   "id": "uz-uk-apply-timing-graduate",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/student-visa/apply",
+   "note": null
+  },
+  {
+   "id": "uz-uk-funds",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/student-visa/money",
+   "note": null
+  },
+  {
+   "id": "uz-uk-tb-test",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-uzbekistan/tuberculosis-testing-in-uzbekistan",
+   "note": null
+  },
+  {
+   "id": "uz-uk-vac-tashkent",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.gov.uk/find-a-visa-application-centre",
+   "note": null
+  },
+  {
+   "id": "uz-us-i20-timing",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+   "note": null
+  },
+  {
+   "id": "uz-us-sevis-fee-350",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://www.ice.gov/sevis/i901",
+   "note": null
+  },
+  {
+   "id": "uz-us-social-media-public",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/visas/",
+   "note": null
+  },
+  {
+   "id": "uz-us-uz-partnerships-2026",
+   "file": "uzbekistan.json",
+   "status": "ok",
+   "url": "https://uz.usembassy.gov/embassy-celebrates-unprecedented-expansion-of-us-uzbekistan-higher-education-partnership-in-2026/",
+   "note": null
+  }
+ ]
+}

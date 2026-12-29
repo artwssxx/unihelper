@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import KnowledgeFreshness from "@/components/admin/KnowledgeFreshness";
+import YuniEval from "@/components/admin/YuniEval";
 
 // Какие ИИ подключены и работают ли они. Ключи задаются переменными окружения в Vercel (Settings → Environment Variables).
 const ALL = [
@@ -66,6 +68,8 @@ export default function AdminAi() {
           );
         })}
       </div>
+      <YuniEval />
+      <KnowledgeFreshness />
     </div>
   );
 }

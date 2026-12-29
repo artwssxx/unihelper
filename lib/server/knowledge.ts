@@ -1,5 +1,5 @@
 import "server-only";
-import { buildIndex, formatKnowledge, searchKnowledge, type KnowledgeIndex } from "@/lib/knowledge";
+import { buildIndex, formatKnowledge, searchFollowUp, searchKnowledge, type KnowledgeIndex } from "@/lib/knowledge";
 import { allKnowledge } from "@/lib/knowledgeAll";
 import { uniFactsLine, uniMentions } from "@/lib/uniMentions";
 import { countryName } from "@/lib/countries";
@@ -17,6 +17,12 @@ function index(): KnowledgeIndex {
 /** Факты под вопрос: блок для промпта или "" (по теме ничего нет). */
 export function knowledgeBlock(query: string, profileCountries: string[] = [], limit = 6, askedCountries: string[] = []): string {
   const facts = searchKnowledge(index(), query, { profileCountries, limit, askedCountries, strictCountries: askedCountries.length > 0 });
+  return facts.length ? formatKnowledge(facts) : "";
+}
+
+/** Факты под уточняющий вопрос («а в Корее?»): тема — из предыдущего вопроса, страна — из уточнения. */
+export function followUpBlock(prev: string, last: string, profileCountries: string[] = [], askedCountries: string[] = [], limit = 6): string {
+  const facts = searchFollowUp(index(), prev, last, { profileCountries, limit, askedCountries });
   return facts.length ? formatKnowledge(facts) : "";
 }
 

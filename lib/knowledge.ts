@@ -1,5 +1,6 @@
 // База проверенных знаний Юни: факты с официальных страниц (URL + дословная цитата) и поиск под вопрос ученика.
 // Чистая логика без сервера и сети — индекс строится из переданных фактов, поиск работает по-русски, по-узбекски и по-английски.
+import { outdatedNote } from "./knowledgeFreshness";
 
 export type KnowledgeTopic = "tests" | "admissions" | "scholarships" | "uzbekistan" | "essays" | "country";
 
@@ -14,6 +15,10 @@ export interface KnowledgeFact {
   excerpt?: string;
   as_of: string;
   kind?: "official" | "statistics";
+  /** Сроки стипендии из каталога: по ним видно, что все сроки набора прошли (lib/knowledgeFreshness). */
+  deadlines?: { closes?: string | null; status?: string | null; cycle?: string | null }[];
+  /** Когда факт последний раз сверяли с источником (ISO-дата; у фактов исследования — из отчёта verify-report.json). */
+  checked?: string | null;
 }
 
 // ── Страны: как их называют в вопросах (начало слова, без окончаний) ──
@@ -98,6 +103,8 @@ const CONCEPTS: [string, string[]][] = [
   ["#speaking", ["speaking", "говорени", "gapirish"]],
   ["#math", ["math", "математ", "matematika", "алгебр", "геометр"]],
   ["#score", ["балл", "score", "band", "шкал", "ball", "результат"]],
+  // Итоговый балл из секций: «какой будет overall», «общий балл», «как округляется».
+  ["#overall", ["overall", "общий балл", "итоговый балл", "общий band", "итоговый band", "umumiy ball", "округл", "rounding", "rounded", "yaxlitla"]],
   ["#format", ["формат", "структур", "сколько вопрос", "сколько времени", "format", "structure", "how many", "tuzilish"]],
   ["#stats", ["статистик", "сколько студент", "statistic", "how many students", "статистика"]],
 ];
@@ -181,13 +188,25 @@ export interface SearchOptions {
   askedCountries?: string[];
   /** Вопрос точно про эти страны (назван их вуз): факты других стран не берём совсем. */
   strictCountries?: boolean;
+  /** Только эти страны, страны из текста запроса не в счёт (уточнение «а в Италии?» к вопросу про Великобританию). */
+  onlyCountries?: string[];
+}
+
+// Секции экзамена. Ученик часто перечисляет баллы всех секций («Listening 7, Reading 7, Writing 5,5, Speaking 5,5 —
+// какой overall?»): такой перечень — не тема вопроса, иначе наверх выходят факты про устройство секций.
+const SECTION_CONCEPTS = new Set(["#listening", "#reading", "#writing", "#speaking"]);
+const SECTION_STEMS = new Set(["listen", "readin", "writin", "speaki", "аудиро", "чтение", "чтения", "письмо", "говоре", "tingla", "o'qish", "yozish", "gapiri"]);
+function withoutSectionList(q: string[]): string[] {
+  if (q.filter((t) => SECTION_CONCEPTS.has(t)).length < 3) return q;
+  return q.filter((t) => !SECTION_CONCEPTS.has(t) && !SECTION_STEMS.has(t));
 }
 
 /** Лучшие факты под вопрос. Пустой массив — в базе ничего по теме. */
 export function searchKnowledge(index: KnowledgeIndex, query: string, o: SearchOptions = {}): KnowledgeFact[] {
-  const q = [...new Set(tokens(query))];
+  const q = withoutSectionList([...new Set(tokens(query))]);
   if (!q.length) return [];
-  const asked = [...new Set([...q.filter((t) => t.startsWith("@")).map((t) => t.slice(1)), ...(o.askedCountries ?? [])])];
+  const only = o.onlyCountries?.length ? o.onlyCountries : null;
+  const asked = only ?? [...new Set([...q.filter((t) => t.startsWith("@")).map((t) => t.slice(1)), ...(o.askedCountries ?? [])])];
   const n = index.facts.length;
   const idf = (tok: string) => Math.log(1 + (n - (index.df.get(tok) ?? 0) + 0.5) / ((index.df.get(tok) ?? 0) + 0.5));
   const scored: { f: KnowledgeFact; s: number }[] = [];
@@ -222,12 +241,36 @@ export function searchKnowledge(index: KnowledgeIndex, query: string, o: SearchO
   // Спросили про конкретные страны — факты других стран не показываем, если есть свои.
   if (asked.length) {
     const own = ok.filter((x) => !x.f.countries?.length || x.f.countries.some((c) => asked.includes(c)));
-    if (own.length || o.strictCountries) ok = own;
+    if (own.length || o.strictCountries || only) ok = own;
   }
   return ok
     .sort((a, b) => b.s - a.s)
     .slice(0, o.limit ?? 6)
     .map((x) => x.f);
+}
+
+// Начало уточняющего вопроса: «а в Корее?», «а если на магистратуру?», «what about Japan?», «Koreyada-chi?».
+const FOLLOW_START = /^(?:а|и|ну а|а если|а как|а что|а для|а про|а с|а у|а на|what about|how about|and|and what about|what if|va|yana|endi)(?:\s|$)/u;
+
+/** Короткий уточняющий вопрос: тема — в предыдущем вопросе ученика, здесь только страна или поправка. */
+export function isFollowUp(text: string): boolean {
+  const t = norm(text).replace(/[?!.…]+\s*$/u, "").trim();
+  if (!t || t.length > 60) return false;
+  if (FOLLOW_START.test(t)) return true;
+  // Узбекское «-chi?»: «Koreyada-chi?», «magistraturachi?»
+  if (/chi$/u.test(t)) return true;
+  // Одна страна и почти ничего больше: «Корея?», «в Японии», «Germany?»
+  const words = t.split(/[^\p{L}\p{N}']+/u).filter((w) => w && !STOP.has(w));
+  return mentionedCountries(t).length > 0 && words.length <= 2;
+}
+
+/**
+ * Поиск для уточняющего вопроса: тема — из предыдущего вопроса, страны — только из уточнения
+ * («нужен ли foundation в Великобритании?» → «а в Италии?» = foundation + Италия, без фактов Великобритании).
+ */
+export function searchFollowUp(index: KnowledgeIndex, prev: string, last: string, o: SearchOptions = {}): KnowledgeFact[] {
+  const own = mentionedCountries(last);
+  return searchKnowledge(index, `${prev}\n${last}`, { ...o, ...(own.length ? { onlyCountries: [...new Set([...own, ...(o.askedCountries ?? [])])] } : {}) });
 }
 
 const host = (u: string) => {
@@ -238,12 +281,16 @@ const host = (u: string) => {
   }
 };
 
-/** Блок для промпта: факт, источник и дата проверки. */
-export function formatKnowledge(facts: KnowledgeFact[], maxChars = 520): string {
+/**
+ * Блок для промпта: факт, источник и дата проверки. Факт прошлого цикла (или стипендия, у которой прошли все сроки)
+ * помечается сразу после заголовка: «(прошлый цикл — новые даты не опубликованы или уточнить)».
+ */
+export function formatKnowledge(facts: KnowledgeFact[], maxChars = 520, now: Date = new Date()): string {
   return facts
     .map((f, i) => {
       const text = f.text.length > maxChars ? `${f.text.slice(0, maxChars).replace(/\s+\S*$/, "")}…` : f.text;
-      return `${i + 1}. ${f.title}. ${text} [источник: ${host(f.source_url)}; ${f.as_of}]`;
+      const note = outdatedNote(f, now);
+      return `${i + 1}. ${f.title}${note ? ` ${note}` : ""}. ${text} [источник: ${host(f.source_url)}; ${f.as_of}]`;
     })
     .join("\n");
 }
