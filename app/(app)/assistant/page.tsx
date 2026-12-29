@@ -205,7 +205,7 @@ export default function Assistant() {
         </div>
       )}
 
-      <form className="sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 lg:bottom-3" onSubmit={(e) => { e.preventDefault(); send(input); }}>
+      <form className="tg-above-bar sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-10 lg:bottom-3" onSubmit={(e) => { e.preventDefault(); send(input); }}>
         <div className="flex items-end gap-2 rounded-[24px] border border-line bg-surface-solid p-1.5 shadow-lg">
           <label htmlFor="ask" className="sr-only">Вопрос</label>
           <textarea

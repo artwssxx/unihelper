@@ -204,3 +204,15 @@ export const Collapse = ({ size = 18, className, color }: P) => (
 export const Backspace = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M21 5H9l-6 7 6 7h12V5z" /><path d="m12 9 6 6M18 9l-6 6" /></svg>
 );
+/** Шапочка выпускника — вкладка «Вузы» в мини-приложении (как в приложении для телефона). */
+export const Grad = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /></svg>
+);
+/** Три точки — «Ещё». */
+export const More = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="5" cy="12" r="1.4" /><circle cx="12" cy="12" r="1.4" /><circle cx="19" cy="12" r="1.4" /></svg>
+);
+/** Обновить / повторить — «Повторение ошибок». */
+export const Refresh = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+);

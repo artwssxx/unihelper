@@ -148,7 +148,7 @@ export default function ProfilePage() {
         <div
           className={
             draft
-              ? "sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 -mx-2 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface-solid px-4 py-3 shadow-lg lg:bottom-4"
+              ? "tg-above-bar sticky bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 -mx-2 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface-solid px-4 py-3 shadow-lg lg:bottom-4"
               : "flex flex-wrap items-center gap-3"
           }
           role={draft ? "region" : undefined}
