@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { api } from "~/lib/data";
+import { noticesSeen } from "~/lib/noticeTask";
 import { supabase } from "~/lib/supabase";
 
 // Уведомления аккаунта — как lib/useNotifications.ts сайта: общий снимок для колокольчика и экрана.
@@ -35,7 +36,10 @@ export function refreshNotifications(): Promise<void> {
     if (snap.user && snap.user !== user) emit({ items: [], unread: 0, loaded: false, failed: false, user, recent: [] });
     const r = await api("/api/notifications", { headers: { "cache-control": "no-store" } }).catch(() => null);
     const j = r?.ok ? ((await r.json().catch(() => null)) as { items?: Notice[]; unread?: number } | null) : null;
-    if (j) emit({ ...snap, items: j.items ?? [], unread: j.unread ?? 0, loaded: true, failed: false, user });
+    if (j) {
+      emit({ ...snap, items: j.items ?? [], unread: j.unread ?? 0, loaded: true, failed: false, user });
+      void noticesSeen(j.items ?? []);
+    }
     else emit({ ...snap, failed: true, user });
   })().finally(() => { inflight = null; });
   return inflight;

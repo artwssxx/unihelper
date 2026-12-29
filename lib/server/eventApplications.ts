@@ -3,9 +3,10 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { after } from "next/server";
 import type { EventItem } from "@/lib/content/events";
 import {
-  applicationCard, applicationsOpen, canEdit, canWithdraw, cleanAnswers, FILE_TYPES, MAX_FILE, parseOwner, reviewKeyboard, sniffType, STATUS_LABEL,
+  applicationCard, applicationsOpen, canEdit, canWithdraw, cleanAnswers, FILE_TYPES, MAX_FILE, parseOwner, reviewKeyboard, sniffType,
   validateApplication, visibleFieldIds, type AppStatus, type Answers, type ApplicationCfg, type FileMeta, type HistoryItem,
 } from "@/lib/eventForms";
+import { replyLine, replyTitle, SENT_BODY, sentTitle, STATUS_HINT, statusTitle } from "@/lib/noticeText";
 import { SITE_URL } from "@/lib/site";
 import { appUrl, escapeHtml } from "@/lib/telegram/bot";
 import { getContent } from "./contentStore";
@@ -143,7 +144,7 @@ export async function submitApplication(userId: string, eventId: string, input: 
   const updated = Boolean(old && old.status !== "cancelled");
   later(async () => {
     await deliverToOwner(app, ev, updated);
-    await addNotification(userId, { kind: "event_application", title: `Заявка на «${ev.title}» ${updated ? "обновлена" : "отправлена"}`, body: "Ответ организатора придёт сюда и в Telegram-бот, если он подключён.", link: `/events#${ev.id}` });
+    await addNotification(userId, { kind: "event_application", title: sentTitle(ev.title, updated), body: SENT_BODY, link: `/events#${ev.id}` });
   });
   return { ok: true, app };
 }
@@ -262,15 +263,9 @@ export async function reviewApplication(appId: string, change: { status?: AppSta
   return data as AppRow;
 }
 
-const HINT: Partial<Record<AppStatus, string>> = {
-  accepted: "Билет с QR-кодом — в разделе «Ивенты».",
-  needs_info: "Организатор просит уточнить заявку: открой её в разделе «Ивенты» и исправь.",
-  waitlist: "Если освободится место, статус изменится.",
-};
-
 async function notifyApplicant(app: AppRow, title: string, statusChanged: boolean, replied: boolean) {
-  const head = statusChanged ? `Заявка на «${title}»: ${STATUS_LABEL[app.status].toLowerCase()}` : `Ответ по заявке на «${title}»`;
-  const body = [replied && app.reply ? `Ответ организатора: ${app.reply}` : null, statusChanged ? HINT[app.status] : null].filter(Boolean).join("\n") || null;
+  const head = statusChanged ? statusTitle(title, app.status) : replyTitle(title);
+  const body = [replied && app.reply ? replyLine(app.reply) : null, statusChanged ? STATUS_HINT[app.status] : null].filter(Boolean).join("\n") || null;
   await addNotification(app.user_id, { kind: "event_application", title: head, body, link: `/events#${app.event_id}` });
   const { data: st } = await db().from("user_state").select("telegram_id,tg_notify").eq("user_id", app.user_id).maybeSingle();
   if (st?.telegram_id && st.tg_notify) {

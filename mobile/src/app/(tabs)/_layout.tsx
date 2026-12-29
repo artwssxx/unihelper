@@ -6,6 +6,7 @@ import { View } from "react-native";
 import { dailyCheckin } from "~/features/coins/api";
 import { isParentAccount } from "@/lib/familyForm";
 import { refreshCoins, useCoins } from "~/lib/coins";
+import { syncNoticeTask } from "~/lib/noticeTask";
 import { syncReminders, useReminderTaps } from "~/lib/reminders";
 import { resumePractice } from "~/features/flashcards/practice";
 import { useData } from "~/lib/data";
@@ -24,7 +25,7 @@ export default function TabsLayout() {
   const uid = me?.user.id;
   useEffect(() => { if (uid) resumePractice(uid); }, [uid]);
   // Напоминания пересчитываем, когда пришли свежие данные (записи на ивенты, план, серия).
-  useEffect(() => { const id = setTimeout(() => { syncReminders(); }, 1500); return () => clearTimeout(id); }, [me, coins?.checkedInToday]);
+  useEffect(() => { const id = setTimeout(() => { syncReminders(); void syncNoticeTask(true); }, 1500); return () => clearTimeout(id); }, [me, coins?.checkedInToday]);
   useEffect(() => { dailyCheckin().catch(() => {}).finally(() => refreshCoins()); }, []);
   useEffect(() => {
     if (me && !me.data.profile && !askedQuiz) {

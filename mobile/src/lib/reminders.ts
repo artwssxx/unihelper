@@ -40,7 +40,7 @@ export async function reminderPermission(): Promise<Perm> {
 export async function askReminderPermission(): Promise<boolean> {
   if (Platform.OS === "web") return false;
   // На Android 13+ окно разрешения появляется только после создания канала.
-  await Notifications.setNotificationChannelAsync(CHANNEL, { name: "Напоминания", importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" }).catch(() => {});
+  await Notifications.setNotificationChannelAsync(CHANNEL, { name: tr("Напоминания"), importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" }).catch(() => {});
   const p = await Notifications.requestPermissionsAsync().catch(() => null);
   if (p?.granted) syncReminders().catch(() => {});
   return Boolean(p?.granted);
@@ -69,7 +69,7 @@ export function syncReminders(): Promise<void> {
         events: ((content?.events ?? []) as EventItem[]).map((e) => ({ id: e.id, title: e.title, startsAt: e.startsAt, noTime: e.noTime, location: e.location })),
         checkedInToday: Boolean(coins?.checkedInToday), streak: coins?.streak ?? 0,
       });
-      await Notifications.setNotificationChannelAsync(CHANNEL, { name: "Напоминания", importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" });
+      await Notifications.setNotificationChannelAsync(CHANNEL, { name: tr("Напоминания"), importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" });
       await Notifications.cancelAllScheduledNotificationsAsync();
       for (const r of plan) {
         await Notifications.scheduleNotificationAsync({

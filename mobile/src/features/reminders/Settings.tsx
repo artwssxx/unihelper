@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Linking, StyleSheet, Switch, View } from "react-native";
 import type { ReminderSettings } from "@/lib/appReminders";
+import { syncNoticeTask } from "~/lib/noticeTask";
 import { getReminderSettings, setReminderSettings, useReminderPermission } from "~/lib/reminders";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Card } from "~/ui/Card";
@@ -16,14 +17,19 @@ export function ReminderSettingsCard() {
   const [s, setS] = useState<ReminderSettings | null>(null);
   useEffect(() => { getReminderSettings().then(setS); }, []);
   if (!s) return null;
-  const set = (p: Partial<ReminderSettings>) => { const n = { ...s, ...p }; setS(n); setReminderSettings(n); };
+  const set = (p: Partial<ReminderSettings>) => {
+    const n = { ...s, ...p };
+    setS(n);
+    setReminderSettings(n).then(() => syncNoticeTask(true));
+  };
   return (
     <Card style={{ paddingVertical: 6, paddingHorizontal: 14, gap: 2 }}>
       {perm !== "granted" && (
-        <Press onPress={perm === "denied" ? () => Linking.openSettings() : ask} haptic="medium" style={[styles.allow, { backgroundColor: t.infoBg }]}>
+        <Press onPress={perm === "denied" ? () => Linking.openSettings() : () => ask().then(() => syncNoticeTask(true))} haptic="medium" style={[styles.allow, { backgroundColor: t.infoBg }]}>
           <Txt v="small" style={{ color: t.accent, flex: 1 }}>{perm === "denied" ? "Уведомления выключены в настройках телефона — открыть настройки" : "Разрешить уведомления, чтобы напоминания приходили"}</Txt>
         </Press>
       )}
+      <Row on={s.notices} onChange={(v) => set({ notices: v })} title="Ответы организаторов" sub="Решения по заявкам и новые сообщения — даже когда приложение закрыто" />
       <Row on={s.events} onChange={(v) => set({ events: v })} title="Ивенты" sub="Вечером накануне и за час до начала" />
       <Row on={s.streak} onChange={(v) => set({ streak: v })} title="Серия UniCoins" sub="Если сегодня ещё не заходил" />
       <Row on={s.plan} onChange={(v) => set({ plan: v })} title="План на неделю" sub="По понедельникам, когда скоро сроки" />

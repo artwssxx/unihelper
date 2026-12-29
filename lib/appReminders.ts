@@ -2,8 +2,9 @@
 // Чистая функция с тестами (lib/appReminders.test.ts); приложение пересчитывает план при каждом открытии.
 // Время — по Ташкенту (UTC+5, без перехода на летнее время).
 
-export type ReminderSettings = { events: boolean; streak: boolean; plan: boolean; hour: number };
-export const DEFAULT_REMINDERS: ReminderSettings = { events: true, streak: true, plan: true, hour: 19 };
+/** notices — ответы организаторов и другие уведомления аккаунта в шторке (фоновая проверка, mobile/src/lib/noticeTask.ts). */
+export type ReminderSettings = { events: boolean; streak: boolean; plan: boolean; notices: boolean; hour: number };
+export const DEFAULT_REMINDERS: ReminderSettings = { events: true, streak: true, plan: true, notices: true, hour: 19 };
 export type Reminder = { id: string; at: number; title: string; body: string; url: string };
 
 type Ev = { id: string; title: string; startsAt: string; noTime?: boolean; location?: string };

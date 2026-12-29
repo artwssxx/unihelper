@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, LinearTransition } from "react-native-reanimated";
 import { appRouteFor } from "@/lib/appRoutes";
+import { localizeNotice } from "@/lib/noticeText";
 import { AIcon, type AIconName } from "~/features/applications/icons";
 import { OrgText } from "~/features/applications/kit";
 import { MyApplicationsList, useMyApplications } from "~/features/applications/MyApplications";
@@ -157,6 +158,9 @@ function Item({ n, fresh, i }: { n: Notice; fresh: boolean; i: number }) {
   const accepted = /принята/i.test(n.title);
   const ask = /уточнить/i.test(n.title) || /уточнить/i.test(n.body ?? "");
   const tint = accepted ? { fg: t.good, bg: t.goodBg } : ask ? { fg: t.warn, bg: t.warnBg } : { fg: t.accent, bg: t.infoBg };
+  // Шаблон сервера — на языке приложения, название ивента и ответ организатора — как написаны.
+  const title = localizeNotice(n.title, tr);
+  const text = n.body ? localizeNotice(n.body, tr) : null;
   const body = (
     <>
       <View style={[styles.icon, { backgroundColor: tint.bg }]}>
@@ -165,10 +169,10 @@ function Item({ n, fresh, i }: { n: Notice; fresh: boolean; i: number }) {
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-          <OrgText v="title" selectable={false} style={{ flex: 1, fontSize: 15, lineHeight: 20 }}>{n.title}</OrgText>
+          <OrgText v="title" selectable={false} style={{ flex: 1, fontSize: 15, lineHeight: 20 }}>{title}</OrgText>
           <Txt v="tiny" color="faint" noTranslate style={{ paddingTop: 2 }}>{timeOf(n.created_at)}</Txt>
         </View>
-        {n.body ? <OrgText v="small" color="muted" selectable={!target}>{n.body}</OrgText> : null}
+        {text ? <OrgText v="small" color="muted" selectable={!target}>{text}</OrgText> : null}
         {fresh ? (
           <View style={[styles.pill, { backgroundColor: t.infoBg }]}><Txt v="tiny" color="accent">новое</Txt></View>
         ) : null}
@@ -180,7 +184,7 @@ function Item({ n, fresh, i }: { n: Notice; fresh: boolean; i: number }) {
   return (
     <Animated.View entering={FadeInDown.delay(Math.min(i, 10) * 40).duration(340)} layout={LinearTransition}>
       {target ? (
-        <Press onPress={() => router.push(target as Href)} haptic="select" scale={0.98} accessibilityRole="button" accessibilityLabel={`${n.title}. ${tr("Открыть")}`} style={style}>
+        <Press onPress={() => router.push(target as Href)} haptic="select" scale={0.98} accessibilityRole="button" accessibilityLabel={`${title}. ${tr("Открыть")}`} style={style}>
           {body}
         </Press>
       ) : (

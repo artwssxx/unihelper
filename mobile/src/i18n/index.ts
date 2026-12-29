@@ -31,7 +31,8 @@ const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 
 // Выбор ученика хранится на телефоне (переживает выход из аккаунта); пока не выбирал — язык телефона.
-AsyncStorage.getItem(KEY)
+/** Выбор ученика прочитан с телефона — фоновые задачи (уведомления в шторке) ждут его перед переводом. */
+export const langReady: Promise<void> = AsyncStorage.getItem(KEY)
   .then((v) => { if (isLang(v) && v !== lang) { lang = v; emit(); } })
   .catch(() => {});
 

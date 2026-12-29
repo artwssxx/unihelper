@@ -9,6 +9,7 @@ import { Pressable, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AuthProvider, useAuth } from "~/lib/auth";
 import { clearData, loadCache, refresh } from "~/lib/data";
+import { syncNoticeTask } from "~/lib/noticeTask"; // объявляет фоновую задачу уведомлений при загрузке
 import { installReporting, report, setReportScreen } from "~/lib/report";
 import { setAnalyticsContext, trackScreen } from "~/lib/analytics";
 import { getLang, tr } from "~/i18n";
@@ -30,6 +31,7 @@ function Root() {
     if (!ready) return;
     if (session) loadCache().then(refresh);
     else clearData();
+    void syncNoticeTask(Boolean(session));
   }, [ready, session]);
   useEffect(() => { if (fonts && ready) SplashScreen.hideAsync().catch(() => {}); }, [fonts, ready]);
   if (!fonts || !ready) return null;

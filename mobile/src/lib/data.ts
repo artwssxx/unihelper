@@ -70,7 +70,7 @@ export function refresh(): Promise<void> {
 }
 
 // Данные ученика на телефоне — при выходе удаляем всё, чтобы следующий аккаунт на этом телефоне их не увидел (тема остаётся).
-const PERSONAL = /^uh-(cache|checkin|mock-|quiz-draft|yuni|apply-draft|reminder-prompt|pending-link)/;
+const PERSONAL = /^uh-(cache|checkin|mock-|quiz-draft|yuni|apply-draft|reminder-prompt|pending-link|notice-alerts)/;
 
 export async function clearData() {
   set({ me: null, content: null, error: null, at: 0 });
