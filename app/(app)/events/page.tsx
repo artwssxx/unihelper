@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { useLang } from "@/lib/i18n/lang";
 import { useContent } from "@/lib/useContent";
 import { apiFetch, useAuth } from "@/lib/auth";
+import { track } from "@/lib/analytics";
 import { checkinLink } from "@/lib/telegram/checkin";
 import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou";
 import EventText from "@/components/events/EventText";
@@ -420,6 +421,7 @@ const BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
 
 /** Билет — на сервер: по нему организатор отметит присутствие (в демо и без входа просто не уйдёт). */
 function syncTicket(eventId: string, ticket: string, status: "registered" | "waitlist" | "cancelled") {
+  if (status !== "cancelled") track("event_join", { kind: status });
   void apiFetch("/api/events/ticket", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ eventId, ticket, status }) }).catch(() => {});
 }
 

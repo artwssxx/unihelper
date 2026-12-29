@@ -1,10 +1,9 @@
 "use client";
 
-import { GA_ID, openConsent } from "@/lib/analytics";
+import { openConsent } from "@/lib/analytics";
 
-/** «Настройки аналитики» — снова показать плашку согласия. */
+/** «Настройки аналитики» — снова показать плашку согласия (своя аналитика работает и без GA). */
 export default function ConsentLink({ className = "" }: { className?: string }) {
-  if (!GA_ID) return null;
   return (
     <button type="button" className={className} onClick={openConsent}>
       Настройки аналитики

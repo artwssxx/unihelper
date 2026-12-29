@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { BackLink } from "@/components/ui/PageHeader";
+import { track } from "@/lib/analytics";
 import { apiFetch, useAuth } from "@/lib/auth";
 import { PRO_PRICE_LABEL } from "@/lib/plans";
 
@@ -56,6 +57,7 @@ export default function BuyProPage() {
         return;
       }
       setCheckout((previous) => previous && { ...previous, payment: { status: "pending", access_until: null } });
+      track("pro_payment");
     } catch {
       setError("Не удалось отправить чек. Попробуй ещё раз.");
     } finally {

@@ -196,6 +196,7 @@ export default function ProgramsPage() {
     const group = idsOf(id, aliasOf);
     // Вуз из общей базы сохраняем копией: он нужен дорожной карте, главной и родителю, даже если база обновится.
     const fromPool = pooled.find((p) => p.id === id);
+    if (!on) track("program_add", { source: fromPool ? "pool" : id.startsWith("custom-") ? "custom" : "catalog" });
     update((s) => {
       const list = s.myPrograms ?? [];
       const rest = (s.customUnis ?? []).filter((x) => !(x.pooled && group.includes(x.id)));
