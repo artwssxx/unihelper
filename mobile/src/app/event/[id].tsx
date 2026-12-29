@@ -5,9 +5,10 @@ import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { Alert, Modal, Pressable, Share, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Alert, Linking, Modal, Pressable, Share, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, { Easing, Extrapolation, FadeIn, FadeInDown, interpolate, runOnJS, useAnimatedReaction, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { calendarUrl } from "@/lib/calendarLink";
 import { FORMAT_LABEL, eventDescription, eventFormat, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
 import { STATUS_LABEL, applicationsOpen, canEdit, canWithdraw, type ApplicationCfg } from "@/lib/eventForms";
 import { eventShareUrl } from "@/lib/eventLinks";
@@ -113,6 +114,10 @@ export default function EventScreen() {
 
   const openApplication = () => openApply(e.id);
   const share = () => Share.share({ message: `${e.title}\n${eventShareUrl(SITE, e.id)}`, title: e.title }).catch(() => {});
+  // В календарь телефона — ссылкой-шаблоном Google Календаря: без разрешения на календарь, ученик сам сохраняет.
+  const desc = eventDescription(e, lang).trim();
+  const calUrl = ph.phase === "past" || isExample(e) ? null : calendarUrl(e, [desc.length > 600 ? `${desc.slice(0, 600)}…` : desc, eventShareUrl(SITE, e.id)].filter(Boolean).join("\n\n"));
+  const addToCalendar = () => { if (calUrl) Linking.openURL(calUrl).catch(() => Alert.alert(tr("Не получилось"), tr("Не нашли приложение календаря на телефоне."))); };
 
   const cancel = () =>
     Alert.alert(tr("Отменить запись?"), tr("Билет перестанет действовать. Записаться снова можно, пока есть места."), [
@@ -243,7 +248,16 @@ export default function EventScreen() {
 
         {isExample(e) && <Txt v="tiny" color="faint">Это демонстрационный ивент-пример, а не реальное мероприятие.</Txt>}
 
-        <Animated.View entering={FadeIn.delay(320).duration(480)}>
+        <Animated.View entering={FadeIn.delay(320).duration(480)} style={{ gap: 10 }}>
+          {calUrl && (
+            <Press onPress={addToCalendar} haptic="select" scale={0.98} accessibilityRole="button" style={[styles.share, { borderColor: t.line2, backgroundColor: t.fill }]}>
+              <Icon name="calendar" size={18} color={t.accent} />
+              <View style={{ flex: 1 }}>
+                <Txt v="title" color="accent">Добавить в календарь</Txt>
+                <Txt v="tiny" color="faint">Откроется календарь телефона — проверь и сохрани</Txt>
+              </View>
+            </Press>
+          )}
           <Press onPress={share} haptic="select" scale={0.98} style={[styles.share, { borderColor: t.line2, backgroundColor: t.fill }]}>
             <XIcon name="share" size={18} color={t.accent} />
             <View style={{ flex: 1 }}>
