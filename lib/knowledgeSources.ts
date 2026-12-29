@@ -7,7 +7,7 @@ export interface ScholarshipRecord {
   id: string;
   provider?: string | null;
   name: string;
-  host_country: string;
+  host_country: string | null;
   degree_levels?: string[];
   official_url: string;
   summary?: string | null;
@@ -20,7 +20,8 @@ export interface ScholarshipRecord {
   requirements?: string | null;
   application_process?: string | null;
   deadlines?: { cycle?: string | null; closes_at?: string | null; opens_at?: string | null; status?: string | null; note?: string | null; applicant_category?: string | null }[];
-  evidence?: { quote?: string }[];
+  evidence?: { quote?: string; excerpt?: string }[];
+  verification_status?: string | null;
 }
 
 export interface CountryFactRecord {
@@ -36,7 +37,13 @@ export interface CountryFactRecord {
 
 const LEVEL: Record<string, string> = { bachelor: "бакалавриат", master: "магистратура", phd: "PhD", exchange: "обмен", short: "короткая программа", associate: "associate degree", research: "исследовательская программа" };
 const COVER: Record<string, string> = { full: "полностью", partial: "частично", none: "нет", unknown: "нет данных" };
-const UZ: Record<string, string> = { yes: "открыта гражданам Узбекистана", no: "гражданам Узбекистана НЕ открыта", unclear: "открыта ли гражданам Узбекистана — уточнить на официальном сайте" };
+const UZ: Record<string, string> = {
+  yes: "открыта гражданам Узбекистана",
+  no: "гражданам Узбекистана НЕ открыта",
+  unknown: "открыта ли гражданам Узбекистана — уточнить на официальном сайте",
+  unclear: "открыта ли гражданам Узбекистана — уточнить на официальном сайте",
+};
+const STATUS: Record<string, string> = { past: ", срок прошёл", historical: ", прошлый цикл — новые даты уточнить", estimated: ", ориентировочно", expected: ", ожидается" };
 
 export function scholarshipFact(s: ScholarshipRecord): KnowledgeFact {
   const levels = (s.degree_levels ?? []).map((l) => LEVEL[l] ?? l);
@@ -44,10 +51,11 @@ export function scholarshipFact(s: ScholarshipRecord): KnowledgeFact {
   const dl = (s.deadlines ?? [])
     .filter((d) => d.closes_at || d.note)
     .slice(0, 2)
-    .map((d) => `${d.applicant_category ? `${d.applicant_category}: ` : ""}${d.closes_at ? `подача до ${d.closes_at}` : ""}${d.cycle ? ` (цикл ${d.cycle}${d.status === "past" ? ", срок прошёл" : d.status === "expected" ? ", ожидается" : ""})` : ""}`.trim())
+    .map((d) => `${d.applicant_category ? `${d.applicant_category}: ` : ""}${d.closes_at ? `подача до ${d.closes_at}` : ""}${d.cycle ? ` (цикл ${d.cycle}${STATUS[d.status ?? ""] ?? ""})` : ""}`.trim())
     .filter(Boolean)
     .join("; ");
   const text = [
+    s.verification_status === "unverified" ? "(Не подтверждено официальным сайтом программы — сверить.)" : null,
     s.summary,
     s.uz_eligible ? `Статус: ${UZ[s.uz_eligible] ?? s.uz_eligible}.` : null,
     levels.length ? `Уровни: ${levels.join(", ")}.` : null,
@@ -62,12 +70,12 @@ export function scholarshipFact(s: ScholarshipRecord): KnowledgeFact {
   return {
     id: `sch-${s.id.replace(/_/g, "-")}`,
     topic: "scholarships",
-    title: `Стипендия ${s.name} (${countryName(s.host_country)})`,
+    title: `${/^стипенди/i.test(s.name) ? s.name : `Стипендия ${s.name}`}${s.host_country ? ` (${countryName(s.host_country)})` : ""}`,
     text,
-    tags: ["стипендия", "грант", "scholarship", "funding", countryName(s.host_country), s.provider ?? "", ...levels].filter(Boolean),
-    countries: [s.host_country],
+    tags: ["стипендия", "грант", "scholarship", "funding", s.host_country ? countryName(s.host_country) : "", s.provider ?? "", ...levels].filter(Boolean),
+    ...(s.host_country ? { countries: [s.host_country] } : {}),
     source_url: s.official_url,
-    excerpt: s.evidence?.find((e) => e.quote)?.quote,
+    excerpt: s.evidence?.map((e) => e.quote ?? e.excerpt).find(Boolean),
     as_of: cycle ? `цикл ${cycle}` : "2026",
     kind: "official",
   };

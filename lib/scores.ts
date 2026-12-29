@@ -166,7 +166,8 @@ export interface CertCheck {
 
 /**
  * Проверка сертификата IELTS/SAT по распознанному результату: официальный ли отчёт, есть ли дата и не просрочен ли
- * (IELTS — 2 года, SAT — 5 лет: так считает большинство вузов), сходятся ли секции с итогом. Балл берём только итоговый.
+ * (IELTS — 2 года; у SAT официального срока нет, но отчёты старше 5 лет College Board сам называет менее надёжными),
+ * сходятся ли секции с итогом. Балл берём только итоговый.
  */
 export function certificateCheck(r: { exam: ScoreExam; kind: "official" | "self"; date: string | null; ielts?: IeltsScores; sat?: SatScores }, now = new Date()): CertCheck {
   const notes: string[] = [];
@@ -188,7 +189,14 @@ export function certificateCheck(r: { exam: ScoreExam; kind: "official" | "self"
   else {
     const years = (now.getTime() - Date.parse(r.date)) / (365.25 * 86400_000);
     const limit = r.exam === "ielts" ? 2 : 5;
-    if (years > limit) { notes.push(`Экзамену больше ${limit} лет — большинство вузов такой результат не примут.`); bad = true; }
+    if (years > limit) {
+      notes.push(
+        r.exam === "ielts"
+          ? "Экзамену больше 2 лет — IELTS рекомендует вузам принимать результаты не старше 2 лет."
+          : "Экзамену больше 5 лет. Срока действия у SAT нет, но такие результаты College Board сам называет менее надёжными, и многие вузы их не принимают — проверь правила вуза.",
+      );
+      bad = true;
+    }
     if (years < -0.05) { notes.push("Дата экзамена в будущем — проверь отчёт."); bad = true; }
   }
   return { status: bad ? "warn" : "verified", score, notes };

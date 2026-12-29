@@ -219,13 +219,43 @@ export function buildReadingTest(rand: Rand = Math.random): string[] {
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").replace(/^(the|a|an) /, "");
 
+/** Число из ввода SAT Math: «3/4», «-7/2», «.75», «0,75»; null — не число. */
+export function parseSpr(raw: string): number | null {
+  const s = raw.trim().replace(/−/g, "-").replace(",", ".").replace(/\s+/g, "");
+  const frac = s.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (frac) {
+    const d = Number(frac[3]);
+    return d === 0 ? null : (frac[1] ? -1 : 1) * (Number(frac[2]) / d);
+  }
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return Number(s);
+}
+
+/**
+ * Проверка вписанного ответа по правилам College Board: любая равная запись (дробь или десятичная);
+ * десятичная, которая не помещается, — обрезанная или округлённая так, чтобы заполнить всё поле
+ * (5 символов, с минусом — 6): для 2/3 верны .6666, .6667, 0.666, 0.667.
+ */
+export function sprCorrect(answer: string, given: string): boolean {
+  const target = parseSpr(answer);
+  const raw = given.trim().replace(/−/g, "-").replace(",", ".");
+  const v = parseSpr(raw);
+  if (target == null || v == null) return false;
+  if (Math.abs(v - target) < 1e-9) return true;
+  if (!raw.includes(".") || raw.includes("/")) return false;
+  const max = raw.startsWith("-") ? 6 : 5;
+  if (raw.length !== max) return false; // короче — значит, не дописал знаки
+  const digits = raw.length - raw.indexOf(".") - 1;
+  const k = 10 ** digits;
+  const trunc = Math.trunc(target * k) / k;
+  const round = Math.round(target * k) / k;
+  return Math.abs(v - trunc) < 1e-9 || Math.abs(v - round) < 1e-9;
+}
+
 export function isCorrect(q: Question, given: string | null | undefined): boolean {
   if (given == null || given === "") return false;
   if (q.answerType === "mcq") return given.trim().toUpperCase() === q.answer;
-  if (q.answerType === "spr") {
-    const v = Number(given.replace(",", ".").replace("−", "-").trim());
-    return Number.isFinite(v) && Math.abs(v - Number(q.answer)) < 1e-9;
-  }
+  if (q.answerType === "spr") return sprCorrect(q.answer, given);
   const ok = [q.answer, ...(q.accept ?? [])].map(norm);
   return ok.includes(norm(given));
 }

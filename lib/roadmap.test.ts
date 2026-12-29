@@ -46,7 +46,28 @@ describe("buildRoadmap", () => {
   it("расчётные шаги не попадают в прошлое; прошедший набор переносится на следующий", () => {
     const r = buildRoadmap({ ...p, targetCountries: ["KR"] }, [], now);
     expect(r.every((i) => i.due >= "2026-11-01")).toBe(true);
-    expect(r.find((i) => i.id === "apply-KR")!.title).toContain("следующий набор");
+    // Срок, который уже прошёл (Германия, июль), переносится на следующий набор.
+    const grad = buildRoadmap({ ...p, grade: 12, targetCountries: ["DE"] }, [], new Date("2027-08-15"));
+    expect(grad.find((i) => i.id === "apply-DE")!.title).toContain("следующий набор");
+  });
+
+  it("GKS-U — в сентябре после окончания школы (официальное правило цикла)", () => {
+    const r = buildRoadmap({ ...p, grade: 11, targetCountries: ["KR"] }, [], new Date("2026-11-15"));
+    expect(r.find((i) => i.id === "apply-KR")!.due).toBe("2027-09-01");
+  });
+
+  it("путь из Узбекистана: Германия — Studienkolleg/1 курс и без апостиля, США — виза и финпомощь", () => {
+    const de = buildRoadmap({ ...p, grade: 11, targetCountries: ["DE"] }, [], new Date("2026-11-15"));
+    expect(de.some((i) => i.id === "route-de-path")).toBe(true);
+    expect(de.some((i) => i.id === "no-apostille")).toBe(true);
+    expect(de.some((i) => i.id === "apostille")).toBe(false);
+    expect(de.some((i) => i.id === "visa-de")).toBe(true);
+    const student = buildRoadmap({ ...p, grade: 12, targetCountries: ["DE"] }, [], new Date("2026-11-15"));
+    expect(student.some((i) => i.id === "route-de-path")).toBe(false);
+    const us = buildRoadmap({ ...p, targetCountries: ["US"] }, [], new Date("2026-11-15"));
+    expect(us.some((i) => i.id === "apostille")).toBe(true);
+    expect(us.some((i) => i.id === "aid-us")).toBe(true);
+    expect(us.some((i) => i.id === "visa-us")).toBe(true);
   });
 
   it("в списке только программы на местном языке — экзамен этого языка вместо IELTS", () => {

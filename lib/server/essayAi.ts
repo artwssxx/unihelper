@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { Lang } from "@/lib/i18n/translate";
 import {
-  checkFrom, GOALS, practiceFrom, readFrom, themeByKey, uniFrom, wordCount,
+  checkFrom, GOALS, practiceFrom, readFrom, templateFor, themeByKey, uniFrom, wordCount,
   type EssayCheck, type DeepRead, type GoalFamily, type PracticeEval, type UniEssayReview,
 } from "@/lib/essayKit";
 import { ai } from "./ai";
@@ -97,13 +97,21 @@ const PracticeSchema = z.object({
 const BODY_MAX = 12000;
 const wrap = (s: string) => `<student_text>\n${s.slice(0, BODY_MAX)}\n</student_text>`;
 
+/** Требования формы из официального шаблона (символы UCAS/GKS, подсказка) — строкой для промпта. */
+function formRules(prompt: string, text: string): string {
+  const t = templateFor(prompt);
+  if (!t) return "";
+  const chars = t.charLimit != null ? `\nCharacter count (with spaces): ${text.length}; limit ${t.charLimit}${t.charMin ? `, minimum ${t.charMin}` : ""}` : "";
+  return `${chars}${t.note ? `\nOfficial form rule: ${t.note}` : ""}`;
+}
+
 export interface EssayInput { prompt: string; text: string; wordLimit: number | null }
 
 export async function runCheck(e: EssayInput, lang: Lang): Promise<EssayCheck> {
   const count = wordCount(e.text);
   const raw = await ai().json({
     tier: "smart", maxTokens: 3000, schema: CheckSchema, system: CHECK,
-    user: `Language: ${LANGUAGE[lang]}\nWord count: ${count}\nWord limit: ${e.wordLimit ?? "none"}\nPrompt: ${wrap(e.prompt || "(no prompt given)")}\nEssay: ${wrap(e.text)}`,
+    user: `Language: ${LANGUAGE[lang]}\nWord count: ${count}\nWord limit: ${e.wordLimit ?? "none"}${formRules(e.prompt, e.text)}\nPrompt: ${wrap(e.prompt || "(no prompt given)")}\nEssay: ${wrap(e.text)}`,
   });
   return checkFrom(raw as Record<string, unknown>, e.text, e.wordLimit, Boolean(e.prompt.trim()));
 }

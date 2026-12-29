@@ -87,12 +87,12 @@ export default function EssaysPage() {
                 <h2 className="m-0 text-xl font-extrabold">Новое эссе</h2>
                 {creating && docs.length > 0 && <button type="button" className="inline-flex min-h-9 items-center px-1 text-sm font-bold text-muted hover:text-ink" onClick={() => setCreating(false)}>Отмена</button>}
               </div>
-              <p className="text-sm text-body">Выбери тему — лимит слов подставится из требований, если он есть. Тему можно поменять в редакторе.</p>
+              <p className="text-sm text-body">Выбери тему — темы Common App и вопросы UCAS взяты дословно с официальных сайтов, лимиты слов и символов подставятся сами. Тему можно поменять в редакторе.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {ESSAY_TEMPLATES.map((t) => (
                   <button key={t.id} type="button" className="chip text-left" onClick={() => create(t.id)}>
                     <b className="block text-[15px]">{t.title}</b>
-                    <span className="block text-xs font-normal text-muted">{t.prompt || "Вставишь свою тему"}{t.wordLimit ? ` · до ${t.wordLimit} слов` : ""}</span>
+                    <span className="block text-xs font-normal text-muted">{t.prompt ? (t.prompt.length > 110 ? `${t.prompt.slice(0, 110).replace(/\s+\S*$/, "")}…` : t.prompt) : "Вставишь свою тему"}{t.wordLimit ? ` · до ${t.wordLimit} слов` : t.charLimit ? ` · до ${t.charLimit} символов` : ""}</span>
                   </button>
                 ))}
               </div>

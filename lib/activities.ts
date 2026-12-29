@@ -7,10 +7,15 @@ export type ItemKind = "activity" | "honor";
 export type Letter = "A" | "B" | "C" | "D" | "E";
 export type Level = "school" | "city" | "region" | "national" | "international";
 
+// Лимиты формы Common App (commonapp.org, Approaching Activities): должность — 50 символов, организация — 100,
+// описание — 150. Храним чуть больше (черновик), предупреждаем и при экспорте отмечаем превышение.
 export const TITLE_MAX = 60;
 export const TITLE_WARN = 50;
+export const ORG_WARN = 100;
 export const DESC_MAX = 600;
 export const DESC_WARN = 150;
+/** Уровни признания наград в форме Common App: School, State/Regional, National, International. */
+export const COMMON_APP_LEVEL: Record<Level, string> = { school: "School", city: "State/Regional", region: "State/Regional", national: "National", international: "International" };
 export const MAX_ITEMS: Record<ItemKind, number> = { activity: 10, honor: 5 };
 export const LETTERS: Letter[] = ["A", "B", "C", "D", "E"];
 
@@ -116,11 +121,18 @@ export function commonAppText(items: ActivityItem[]): string {
   const out: string[] = [];
   if (acts.length) {
     out.push("ACTIVITIES");
-    acts.forEach((i, n) => out.push(`${n + 1}. ${i.title}${i.organization ? ` — ${i.organization}` : ""} (${cat(i)})`, `   ${i.description}`, `   Классы: ${i.grades.join(", ") || "—"} · ${i.hoursPerWeek ?? "—"} ч/нед · ${i.weeksPerYear ?? "—"} нед/год`));
+    const over = (t: string, max: number) => (t.length > max ? ` [${t.length}/${max} — сократи для Common App]` : "");
+    acts.forEach((i, n) =>
+      out.push(
+        `${n + 1}. ${i.title}${over(i.title, TITLE_WARN)}${i.organization ? ` — ${i.organization}${over(i.organization, ORG_WARN)}` : ""} (${cat(i)})`,
+        `   ${i.description}${over(i.description, DESC_WARN)}`,
+        `   Классы: ${i.grades.join(", ") || "—"} · ${i.hoursPerWeek ?? "—"} ч/нед · ${i.weeksPerYear ?? "—"} нед/год`,
+      ),
+    );
   }
   if (honors.length) {
     out.push("", "HONORS");
-    honors.forEach((i, n) => out.push(`${n + 1}. ${i.title}${i.level ? ` — ${LEVELS.find(([k]) => k === i.level)?.[1]}` : ""} · классы: ${i.grades.join(", ") || "—"}`));
+    honors.forEach((i, n) => out.push(`${n + 1}. ${i.title}${i.level ? ` — ${COMMON_APP_LEVEL[i.level]}` : ""} · классы: ${i.grades.join(", ") || "—"}`));
   }
   return out.join("\n");
 }

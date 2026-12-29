@@ -1,0 +1,2429 @@
+[
+  {
+    "apply_url": null,
+    "amount_text": null,
+    "renewal": "Сроки: бакалавриат до 3–4 лет, магистратура до 1–2 лет, докторантура до 3–4 лет; по решению Правления возможен подготовительный год (foundation) в развитых странах, если вместе с бакалавриатом не больше 4 лет. Стипендию могут отменить, если за 6 месяцев (бакалавриат, магистратура) не представлено безусловное зачисление или учёба не начата в течение года после решения. Успеваемость ниже утверждённого минимума — основание расторгнуть договор.",
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "uz_el_yurt_umidi",
+    "provider": "Фонд «Эл-юрт умиди» по подготовке перспективных кадров при Президенте Республики Узбекистан",
+    "name": "Стипендия Президента Республики Узбекистан «El-yurt umidi» (открытый стипендиальный конкурс)",
+    "host_country": null,
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://lex.uz/docs/-7520218",
+    "summary": "Государственная стипендия Узбекистана на учёбу за рубежом: бакалавриат (до 3–4 лет), магистратура (до 1–2 лет), докторантура (до 3–4 лет) в вузах из топ-300 рейтингов QS/THE или в отраслевых вузах из ежегодно утверждаемого списка. Покрывает обучение, визу, медстраховку, проезд раз в учебный год, проживание и учебную литературу (предельную сумму устанавливает Правление фонда). После учёбы — обязательная отработка в Узбекистане: бакалавриат 5 лет, магистратура 3 года, докторантура 5 лет. Конкурс — не реже двух раз в год; сроки цикла 2027 на официальной странице не опубликованы (сайт фонда при проверке не работал).",
+    "eligible_nationalities": "Только граждане Республики Узбекистан — независимо от места работы или учёбы.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Заявка онлайн на платформе фонда (документы загружают до одного месяца после объявления). Шесть этапов: 1) проверка документов; 2) без экзаменов — зачисленные на грант с полной оплатой обучения в топ-100 (бакалавриат — QS, магистратура и докторантура — THE); 3) без экзаменов — зачисленные на такой грант в топ-300 (стипендия тогда только на международный проезд и жильё); 4) без экзаменов — выпускники Президентских, творческих и специализированных школ, принятые в топ-20 QS на бакалавриат с грантом не меньше 50% платы за обучение; 5) тест (интеллектуальные, аналитические, творческие способности, психологическая устойчивость), проходной — 61 из 100; SAT 1300+ или A-Level не ниже A освобождают от теста с высшим баллом; 6) собеседование на государственном языке (проходной 61 из 100), учитывается мотивационное эссе. Итоговый список — не позднее месяца после конкурса; затем четырёхсторонний договор: стипендиат, фонд, работодатель и финансовые поручители.",
+    "requirements": "Бакалавриат: не старше 30 лет; ранее не учился за рубежом на бакалавриате по схожей специальности; аттестат или диплом колледжа; IELTS Academic не ниже 6.0 (или эквивалент) — не нужен при безусловном зачислении; письмо о зачислении (в т. ч. условном) с указанной специальностью в вуз из рейтинга QS/THE; мотивационное эссе. Магистратура: 22–40 лет, стаж не меньше 1 года, IELTS 7.0. Докторантура: 25–45 лет, стаж не меньше 2 лет, IELTS 7.0. Не допускаются: полностью финансируемые другими грантами (Chevening, Fulbright, Erasmus Mundus, DAAD, KOICA, JICE и т. п.), заочное и онлайн-обучение. Для бакалавров без места работы работодателем по договору выступает Агентство по эффективности управления. При расторжении договора без уважительной причины стипендиат и поручители возмещают расходы в двойном размере.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "граждане Узбекистана",
+        "excerpt": "Ochiq stipendiya tanlovida Oʻzbekiston Respublikasi fuqarolari, ularning ish yoki oʻqish joyidan qatʼiy nazar, ushbu Nizomda belgilangan qoida va shartlar asosida ishtirok etishlari mumkin.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "full",
+        "excerpt": "xorijiy taʼlim, ilmiy va boshqa muassasalarda Stipendiatlarning bakalavriat, magistratura va doktoranturada taʼlim olish dasturlarida oʻquv toʻlovlari (tuition fees) boʻyicha;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "full",
+        "excerpt": "yashash uchun (shu jumladan, turarjoy ijarasi boʻyicha) va kunlik xarajatlar (jamgʻarma, stipendiat, ish beruvchi va kafillar oʻrtasida imzolanadigan toʻrt tomonlama shartnomada koʻrsatilgan muddatlarda);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "full (раз в учебный год)",
+        "excerpt": "Stipendiatlarning barcha turdagi transport vositalarida taʼlim olish joyiga yetib borishi va qaytib kelishi bilan bogʻliq yoʻlkira xarajatlari (bir oʻquv yilida bir marta);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "возраст бакалавриат",
+        "excerpt": "a) bakalavriat taʼlim dasturi boʻyicha 30 yoshdan katta boʻlgan, shuningdek, avval oʻxshash mutaxassislik boʻyicha xorijda bakalavriatda taʼlim olganlar;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "IELTS",
+        "excerpt": "International English Language Testing System (IELTS) Academic xalqaro sertifikati boʻyicha bakalavriat bosqichi uchun kamida 6 ball, magistratura va doktorantura bosqichlari uchun kamida 7 ball",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "исключение полностью финансируемых",
+        "excerpt": "shu jumladan, Chevening, Fullbright, Erasmus Mundus, DAAD, KOICA, JICE va shunga oʻxshash boshqa dasturlar asosida ajratiladigan grantlar yoki stipendiyalar orqali toʻliq moliyalashtiriladiganlar;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "топ-100 без экзаменов",
+        "excerpt": "bakalavriat boʻyicha QS (Quacquarelli Symonds) hamda magistratura va doktorantura boʻyicha THE (The Times Higher Education) xalqaro reyting tashkilotlari global reytingining eng yuqori 100 talik xorijiy oliy taʼlim va ilmiy-tadqiqot muassasalariga oʻqish xarajatlari (tuition fee) toʻliq qoplanadigan grant asosida qabul qilingan nomzodlar uchun imtihonlarsiz kvotalar;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "топ-300: только проезд и жильё",
+        "excerpt": "Jamgʻarma stipendiyalari gʻolibi (faqatgina xalqaro transport va turarjoy xarajatlari uchun) deb topiladi.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "SAT 1300 освобождает от теста",
+        "excerpt": "Scholastic Assessment Test (SAT) (1300 ball va undan yuqori boʻlganda);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "проходной балл теста",
+        "excerpt": "Beshinchi bosqichda test uchun belgilangan eng yuqori 100 balldan kamida 61 ball olgan nomzodlar keyingi bosqichdagi suhbatga oʻtkaziladi.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "не реже двух раз в год",
+        "excerpt": "2. Ochiq stipendiya tanlovi kalendar yil davomida davriy ravishda, qoida tariqasida, bir yilda kamida ikki marotaba oʻtkaziladi.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "срок бакалавриата",
+        "excerpt": "bakalavriatda — 3-4 yilga qadar;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "отработка бакалавриат 5 лет",
+        "excerpt": "(ii) bakalavriat uchun — 5 yil;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "отработка магистратура 3 года",
+        "excerpt": "(iii) magistratura uchun — 3 yil;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://lex.uz/docs/-7520218",
+        "value": "двойной возврат",
+        "excerpt": "Bunda Stipendiatlarga nisbatan Jamgʻarma tomonidan amalda sarflangan barcha mablagʻlarning ikki barobari miqdorida undiriladi.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": null,
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "ru_government_quota",
+    "provider": "Правительство Российской Федерации; отбор за рубежом — Россотрудничество",
+    "name": "Квота Правительства Российской Федерации на образование иностранных граждан",
+    "host_country": "RU",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://education-in-russia.com/",
+    "summary": "Обучение в российских вузах за счёт бюджета РФ в пределах квоты (постановление Правительства РФ № 2150 от 18.12.2020). Отбор в два этапа: в стране кандидата (оператор — Россотрудничество), затем российские вузы. С 01.12.2026 сайт education-in-russia.com закрыт из-за перехода на новую платформу; по сообщению официального канала от 9 декабря 2026 года квотная кампания ещё не началась — сроки цикла 2027/28 не опубликованы. Что покрывается сверх обучения (стипендия, общежитие), официальные страницы не уточняют.",
+    "eligible_nationalities": "Иностранные граждане и лица без гражданства. В списке представительств на официальном сайте есть Узбекистан (Ташкент).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Первый этап — в стране кандидата (отбирает Россотрудничество), второй — российские вузы. Заявка будет подаваться на новой платформе вместо education-in-russia.com; даты, адрес платформы и порядок обещают опубликовать в официальном Telegram-канале @Educationin_Russia и мобильном приложении. Часть мест по квоте вузы дают победителям своих олимпиад для иностранцев.",
+    "requirements": "Иностранный гражданин или лицо без гражданства; не учиться уже по квоте на том же уровне. Подробные требования — в порядке отбора (приказ Минобрнауки России № 844 от 28.07.2014).",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://kpfu.ru/admission-for-state-funded-training-by-quota.html",
+        "value": "иностранные граждане",
+        "excerpt": "Foreign citizens and stateless persons have the right to receive higher education",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://education-in-russia.com/",
+        "value": "Узбекистан в списке представительств",
+        "excerpt": "Узбекистан Ташкент uzbekistan@rs.gov.ru",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://kpfu.ru/admission-for-state-funded-training-by-quota.html",
+        "value": "за счёт бюджета",
+        "excerpt": "have the right to receive higher education at the expense of budget allocations",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://international.rudn.ru/undergraduate/kvota-pravitelstva-rossiyskoy-federatsii/",
+        "value": "два этапа отбора",
+        "excerpt": "Conducted in the applicant’s home country, where foreign candidates are selected for admission.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://education-in-russia.com/",
+        "value": "сайт закрыт",
+        "excerpt": "С 01.12.2026 Информационная система education-in-russia.com прекратила работу в связи с переходом на новую платформу.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://t.me/Educationin_Russia/1151",
+        "value": "кампания 2027/28 не началась",
+        "excerpt": "Обращаем ваше внимание, что квотная кампания еще не началась.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://t.me/Educationin_Russia/1151",
+        "value": "новая платформа",
+        "excerpt": "Заявку необходимо будет подавать на новой платформе.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+    "amount_text": "This scholarship covers the tuition fee, medical insurance, and a monthly stipend.",
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kz_nu_abay_kunanbayev",
+    "provider": "Назарбаев Университет (Астана, Казахстан)",
+    "name": "Abay Kunanbayev Scholarship (Nazarbayev University)",
+    "host_country": "KZ",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+    "summary": "Стипендия Назарбаев Университета по заслугам для лучших иностранных кандидатов: оплата обучения, медстраховка и ежемесячная стипендия. Отдельной заявки нет — все иностранные абитуриенты рассматриваются автоматически, кандидатов рекомендуют приёмные комиссии школ. Обучение на бакалавриате — $15 000 в год; общежитие для иностранцев гарантировано (около $55 в месяц). Сроки цикла 2027 на странице не опубликованы (TBA); уровни программ, на которые даётся стипендия, страница не разделяет.",
+    "eligible_nationalities": "Иностранные граждане (international applicants), в т. ч. граждане Узбекистана; государственный грант Казахстана — только для граждан РК.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Обычная заявка на поступление; все иностранные кандидаты рассматриваются на стипендию автоматически, лучших рекомендуют приёмные комиссии школ (факультетов).",
+    "requirements": "Отбор по заслугам среди иностранных кандидатов; сертификат IELTS или TOEFL (экзамен — очно); минимальные баллы на странице не указаны.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "value": "все иностранные кандидаты",
+        "excerpt": "All international applicants are considered automatically.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "value": "обучение, страховка, стипендия",
+        "excerpt": "Abay Kunanbayev scholarship covers tuition, medical insurance and a monthly stipend for top international candidates.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "value": "ежемесячная стипендия и страховка",
+        "excerpt": "This scholarship covers the tuition fee, medical insurance, and a monthly stipend.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "value": "покрытие",
+        "excerpt": "This scholarship covers the tuition fee, medical insurance, and a monthly stipend.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "value": "рекомендация приёмной комиссии",
+        "excerpt": "Top candidates are recommended for the scholarship by the admissions committee of each school.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": null,
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kz_study_in_kazakhstan",
+    "provider": "Министерство науки и высшего образования Республики Казахстан; оператор — АО «Центр международных программ»",
+    "name": "Стипендиальная программа «Study in Kazakhstan» для обучения в вузах Казахстана",
+    "host_country": "KZ",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=ru",
+    "summary": "Государственная программа Казахстана: ежегодно 550 грантовых мест для иностранных граждан и этнических казахов без гражданства РК — 490 на бакалавриат, 50 на магистратуру, 10 на докторантуру. На 2026–2027 учебный год утверждены 550 стипендиатов из 49 стран; граждане Узбекистана — среди самых активных заявителей; участвуют 27 вузов. Что именно покрывает грант, официальная страница не указывает. Сроки цикла 2027 не опубликованы.",
+    "eligible_nationalities": "Иностранные граждане и лица казахской национальности, не являющиеся гражданами Казахстана; граждане Узбекистана участвуют.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Заявление на казахском, русском или английском языке по форме программы; конкурсный отбор, списки утверждает министерство. Оператор — АО «Центр международных программ» (info@bolashak.gov.kz).",
+    "requirements": "Бакалавриат: средний балл документа о среднем образовании не ниже «хорошо». Магистратура и PhD: GPA не ниже 3.0 из 4.0 (или эквивалент); при обучении на английском — TOEFL iBT от 46 или IELTS Academic от 5.5.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=ru",
+        "value": "иностранные граждане",
+        "excerpt": "иностранных граждан и лиц казахской национальности, не являющихся гражданами Казахстана",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+        "value": "Узбекистан среди заявителей",
+        "excerpt": "граждане Палестины, Индонезии, Российской Федерации, Республики Узбекистан и Афганистана",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.gov.kz/memleket/entities/kazaid/activities/30352?lang=ru",
+        "value": "средний балл бакалавриат",
+        "excerpt": "с оценкой не менее чем \"хорошо\"",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+        "value": "550 стипендиатов 2026-2027",
+        "excerpt": "По итогам конкурса утвержден основной список из 550 стипендиатов на 2026-2027 учебный год.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+        "value": "490 на бакалавриат",
+        "excerpt": "490 грантов – для обучения по программам бакалавриата;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://uscaef.org/apply/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kg_us_caef_auca",
+    "provider": "U.S.-Central Asia Education Foundation (финансирование — Госдепартамент США; в Узбекистане — American Councils)",
+    "name": "U.S.-Central Asia Education Foundation Enterprise Fellowship Program (U.S.-CAEF) — стипендия в AUCA",
+    "host_country": "KG",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://uzbekistan.americancouncils.org/us-caef-en",
+    "summary": "Четырёхлетняя полная стипендия на бакалавриат в Американском университете Центральной Азии (AUCA, Бишкек) для граждан Казахстана, Кыргызстана, Таджикистана и Узбекистана по направлениям Business Administration, Economics, Software Engineering, Applied Mathematics and Informatics. Кроме обучения — жильё, ежемесячная стипендия и пособие на проезд. Отбор — по финансовой нужде, академическим успехам и готовности работать на развитие Центральной Азии. На сайте программы — «Application 2025-26 is closed»; сроки цикла 2027 не опубликованы.",
+    "eligible_nationalities": "Граждане Казахстана, Кыргызстана, Таджикистана и Узбекистана.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "partial",
+    "application_process": "Сначала заявка на стипендию U.S.-CAEF, затем отдельная заявка на поступление в AUCA; финалистами становятся только принятые в AUCA. В Узбекистане программу ведёт офис American Councils (uscaef.uz@americancouncils.org).",
+    "requirements": "На момент подачи — не студент AUCA; интерес к одной из четырёх специальностей; финансовая нужда и высокие академические результаты.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://uzbekistan.americancouncils.org/us-caef-en",
+        "value": "ЦА включая Узбекистан",
+        "excerpt": "citizens of Kazakhstan, Kyrgyzstan, Tajikistan or Uzbekistan",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://uzbekistan.americancouncils.org/us-caef-en",
+        "value": "обучение, жильё, проезд, стипендия",
+        "excerpt": "In addition to tuition, U.S.-CAEF provides accommodation, travel stipends, a monthly living stipend",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://uzbekistan.americancouncils.org/us-caef-en",
+        "value": "отдельная заявка в AUCA",
+        "excerpt": "After applying for the scholarship all candidates must apply for admission to AUCA.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://uscaef.org/",
+        "value": "основания отбора",
+        "excerpt": "Scholarships are awarded on the basis of financial need, outstanding academic achievement",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://uscaef.org/",
+        "value": "приём 2025-26 закрыт",
+        "excerpt": "Application 2025-26 is closed!",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://osce.embark.com/apply/politicsandsecurity2027",
+    "amount_text": "Monthly stipend of 450 EUR",
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "2027-2029",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-01-31",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все",
+        "note": "Срок — 31 января 2027, 23:00 по времени Бишкека.",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kg_osce_academy_ma",
+    "provider": "Академия ОБСЕ в Бишкеке",
+    "name": "Master of Arts in Politics and Security (Central Asia) Programme 2027-2029",
+    "host_country": "KG",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+    "summary": "Магистратура (18 месяцев, с 1 сентября 2027 года, перед ней летняя школа 2–27 августа 2027) для граждан Центральной Азии, Афганистана, Монголии и других государств ОБСЕ. Обучение бесплатное, стипендия 450 евро в месяц, проезд до Бишкека и обратно эконом-классом, базовая медстраховка; лучшим — оплачиваемые стажировки в Европе на конкурсной основе. Приём до 31 января 2027 года.",
+    "eligible_nationalities": "Граждане Афганистана, Казахстана, Кыргызстана, Монголии, Таджикистана, Туркменистана, Узбекистана или любого другого государства — участника ОБСЕ.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "full",
+    "application_process": "Онлайн-заявка на платформе Embark; до 30 студентов в год.",
+    "requirements": "Законченное высшее образование (бакалавриат не менее 240 ECTS, диплом специалиста или последний курс бакалавриата) в международных отношениях, политологии, социальных или гуманитарных науках или близких областях; IELTS не ниже 6.5 или TOEFL не ниже 90.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "Узбекистан в списке",
+        "excerpt": "Citizenship of one of the following countries: Afghanistan, Kazakhstan, Kyrgyzstan, Mongolia, Tajikistan, Turkmenistan, Uzbekistan, or of any other OSCE participating State ;",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "full",
+        "excerpt": "Tuition-free studies",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "450 EUR в месяц",
+        "excerpt": "Monthly stipend of 450 EUR",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "450 EUR",
+        "excerpt": "Monthly stipend of 450 EUR",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "full",
+        "excerpt": "Round trip travel to/from Bishkek, Kyrgyzstan (economy class) **",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "английский",
+        "excerpt": "Advanced level of English (at least 6.5 on the IELTS or at least 90 on the TOEFL).",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://osce-academy.net/admission-2/apply-to-ma-in-politics-and-security/",
+        "value": "2027-01-31",
+        "excerpt": "Application deadline – 31 January 2027, 11.00 p.m. (Bishkek time)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://knb.kemdiktisaintek.go.id/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "unverified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "id_knb_scholarship",
+    "provider": "Министерство высшего образования, науки и технологий Индонезии (MoHEST)",
+    "name": "KNB Scholarship (Beasiswa Kemitraan Negara Berkembang — Developing Countries Partnership Scholarship)",
+    "host_country": "ID",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://knb.kemdiktisaintek.go.id/",
+    "summary": "Государственная стипендия Индонезии для граждан развивающихся стран и стран, имеющих дипотношения с Индонезией; МИД Индонезии называет её среди стипендий, которые предлагаются молодёжи Узбекистана. Покрывает обучение, ежемесячные расходы на жизнь, подъёмные, книги и исследования, публикацию, проезд туда и обратно, медстраховку. До года — курс индонезийского языка (BIPA), затем обучение на индонезийском в обычных группах. Сроки цикла 2027 не опубликованы (официальный сайт при проверке был недоступен; правила взяты из FAQ 2026, размещённого вузом-партнёром).",
+    "eligible_nationalities": "Иностранцы из развивающихся стран или стран с дипломатическими отношениями с Индонезией; список стран определяется по рекомендации МИД Индонезии. Узбекистан упомянут МИД Индонезии; беженцы и лица без гражданства не допускаются.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Скачать письмо-предложение на сайте KNB, подать документы в посольство Индонезии в своей стране (только посольство или генконсульство, не почётный консул), пройти проверку и собеседование, получить рекомендательное письмо посольства, затем зарегистрироваться онлайн на сайте KNB. Документы проверяют посольство, министерство и университет; результаты — на сайте KNB и по почте.",
+    "requirements": "Минимальный средний балл: 2.75 для бакалавриата, 3.00 для магистратуры и докторантуры; паспорт со сроком не менее 2 лет; сертификат английского (TOEFL, IELTS, TOEIC, Duolingo или эквивалент) для неанглоязычных стран; рекомендации, легализованные документы об образовании, медсправка. Нельзя подавать на уровень, по которому уже есть степень. После выпуска — вернуться домой в течение 60 дней.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://kemlu.go.id/files/repositori/82500/175626235368ae6fd129035_Indonesia___Uzbekistan.pdf",
+        "value": "МИД Индонезии: стипендии для молодёжи Узбекистана",
+        "excerpt": "Pemerintah Indonesia aktif menawarkan dan memberikan beasiswa bagi pemuda Uzbekistan, antara lain melalui program Darmasiswa, Beasiswa Seni dan Bidaya, dan Beasiswa Kemitraan Negara Berkembang.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://utp.ac.pa/sites/default/files/knb_scholarship_guidelines_2026_-_faq.pdf",
+        "value": "что покрывает",
+        "excerpt": "The scholarship includes tuition fees, monthly living expenses, arrival allowance, book and research allowance, publication assistance, transportation for arrival and return (upon graduation), and monthly health insurance, according to the scholarship's terms and conditions.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://utp.ac.pa/sites/default/files/knb_scholarship_guidelines_2026_-_faq.pdf",
+        "value": "минимальный GPA",
+        "excerpt": "Yes, the minimum GPA requirement is 2.75 for bachelor's level and 3.00 for master's and doctoral levels.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://utp.ac.pa/sites/default/files/knb_scholarship_guidelines_2026_-_faq.pdf",
+        "value": "язык обучения",
+        "excerpt": "KNB awardees will take Indonesian Language classes (BIPA) for up to 1 year, which is a requirement to pass before starting their academic studies in Bahasa.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://utp.ac.pa/sites/default/files/knb_scholarship_guidelines_2026_-_faq.pdf",
+        "value": "рекомендация посольства обязательна",
+        "excerpt": "applicants cannot register without a recommendation letter from the Indonesian Representative in the relevant country",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://admission.kaist.ac.kr/intl-undergraduate/",
+    "amount_text": "Full tuition fee: tuition exemption for 8 semesters; Living expenses: 350,000 KRW per month",
+    "renewal": "После первого курса — GPA выше 2.7 из 4.3.",
+    "deadlines": [
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "application",
+        "opens_at": "2026-09-22",
+        "closes_at": "2026-10-22",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Early Admissions (весна и осень 2027)",
+        "note": "Срок прошёл; результаты Early — 7 января 2027.",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"
+      },
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "application",
+        "opens_at": "2026-11-10",
+        "closes_at": "2027-01-14",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Regular Admissions (только осень 2027)",
+        "note": "Подача до 14 января 2027, 18:00 по Корее; рекомендации — до 21 января 2027; собеседование — 3 марта 2027; результаты — 25 марта 2027.",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kr_kaist_international_undergrad",
+    "provider": "KAIST (Korea Advanced Institute of Science and Technology)",
+    "name": "KAIST Scholarship — International Undergraduate Admission 2027",
+    "host_country": "KR",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+    "summary": "Все принятые по международному приёму на бакалавриат KAIST автоматически получают стипендию: полное освобождение от платы за 8 семестров, 350 000 вон в месяц на проживание и медстраховку. После первого курса нужно держать GPA выше 2.7 из 4.3. На осень 2027 года идёт Regular Admissions: подача с 10 ноября 2026 по 14 января 2027 (18:00 по Корее), рекомендации — до 21 января 2027, результаты — 25 марта 2027.",
+    "eligible_nationalities": "Иностранные граждане; ни один из родителей не гражданин Кореи (или вся школа пройдена вне Кореи). Двойное гражданство с Кореей не допускается.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Онлайн-заявка KAIST International Undergraduate Admission (Early — на весну и осень, Regular — только на осень); при необходимости онлайн-собеседование. Стипендия назначается автоматически вместе с зачислением.",
+    "requirements": "Окончить школу до 31 августа 2027 года (для осеннего набора); гражданство не Кореи, родители не граждане Кореи.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/before/sub02",
+        "value": "иностранные граждане",
+        "excerpt": "Applicants who hold Korean Citizenship(dual citizenship) are not eligible to apply as foreign students",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "value": "full",
+        "excerpt": "Full tuition fee: tuition exemption for 8 semesters",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "value": "350 000 KRW/мес",
+        "excerpt": "Living expenses: 350,000 KRW per month",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "value": "350 000 KRW",
+        "excerpt": "Living expenses: 350,000 KRW per month",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "value": "автоматически",
+        "excerpt": "Upon being selected for admission, you will automatically be entitled to the KAIST Scholarship.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "value": "GPA 2.7",
+        "excerpt": "Students must maintain GPA over 2.7 out of 4.3 at KAIST after their freshman year",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+        "value": "Early",
+        "excerpt": "September 22 ~ October 22, 2026, 6:00 PM (KST)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+        "value": "Regular",
+        "excerpt": "November 10, 2026 ~ January 14, 2027, 6:00 PM (KST)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://studyinkorea.go.kr/",
+    "amount_text": "630,000KRW a month with meals (Gold); 330,000KRW a month with meals (Silver); 130,000KRW a month with meals (Global Dream)",
+    "renewal": "Каждый семестр: 12 кредитов и GPA не ниже 2.7 (полное освобождение и Uni-Star) или 2.0 (половина платы, Global Dream).",
+    "deadlines": [
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "application",
+        "opens_at": "2026-12-02",
+        "closes_at": "2027-01-22",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все иностранные кандидаты",
+        "note": "Подача онлайн до 22 января 2027, 16:00 по Корее; результаты ожидаются 7 мая 2027.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "kr_unist_international_undergrad",
+    "provider": "UNIST (Ulsan National Institute of Science and Technology)",
+    "name": "UNIST Fall 2027 International Undergraduate Admission — Global Uni-Star / Global Dream Scholarships",
+    "host_country": "KR",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+    "summary": "Международный приём на бакалавриат UNIST (около 50 мест на стипендиальном треке, сверх квоты возможен приём без стипендии). Освобождение от платы — полное при GPA 2.7+ (половина — при 2.0+) за прошлый семестр; стипендия на жизнь Global Uni-Star Gold 630 000 вон/мес, Silver 330 000 вон/мес или Global Dream 130 000 вон/мес, всем — питание 2 раза в день в семестр. Вид стипендии UNIST определяет по итогам отбора. Подача на осень 2027: 2 декабря 2026 — 22 января 2027.",
+    "eligible_nationalities": "Иностранные граждане, у которых ни один из родителей не гражданин Кореи (или вся школа пройдена вне Кореи).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Онлайн-заявка через studyinkorea.go.kr, документы загружаются онлайн; оценка 8 марта — 9 апреля 2027, возможное собеседование 29 марта — 9 апреля 2027; результаты ожидаются 7 мая 2027.",
+    "requirements": "Окончить школу до начала осеннего семестра 2027; сертификаты английского (TOEFL, IELTS, TEPS, TOEIC) — не старше двух лет на дату окончания подачи.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "value": "иностранные граждане",
+        "excerpt": "For applicants with Foreign Citizenship: Neither of the applicant’s parents is a Korean citizen.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "value": "полное освобождение при GPA 2.7",
+        "excerpt": "Fully waived",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "value": "Gold",
+        "excerpt": "630,000KRW a month with meals",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "value": "Gold 630 000 KRW",
+        "excerpt": "630,000KRW a month with meals",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "value": "вид стипендии по итогам отбора",
+        "excerpt": "The type of Living scholarship is determined by UNIST based on the evaluation results upon acceptance.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "value": "квота",
+        "excerpt": "Approximately 50 students",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "value": "открытие 2026-12-02",
+        "excerpt": "Online application Dec. 2, 2026 (Wed) 9:00 -",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "value": "закрытие 2027-01-22",
+        "excerpt": "Jan. 22, 2027 (Fri) 16:00 (KST)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.schwarzmanscholars.org/admissions/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "Class of 2028-2029",
+        "deadline_type": "application",
+        "opens_at": "2027-04-01",
+        "closes_at": "2027-09-30",
+        "date_precision": "month",
+        "status": "confirmed",
+        "applicant_category": "U.S. / Global applicants",
+        "note": "На странице: Application Period: Apr 2027 - Sep 2027 (точные дни не указаны).",
+        "source_url": "https://www.schwarzmanscholars.org/admissions/"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "cn_schwarzman_scholars",
+    "provider": "Schwarzman Scholars (Schwarzman College, Университет Цинхуа)",
+    "name": "Schwarzman Scholars",
+    "host_country": "CN",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www.schwarzmanscholars.org/admissions/",
+    "summary": "Полностью оплачиваемая годичная магистратура в Университете Цинхуа (Пекин) для будущих лидеров: обучение, сборы, жильё и питание, проезд в Пекин и обратно, учебные поездки, книги, ноутбук, медстраховка и личная стипендия. Класс: 40% — США, 20% — Китай, 40% — остальной мир. Приём на класс 2028–2029 для глобальных кандидатов — апрель–сентябрь 2027, отбор октябрь–ноябрь 2027, начало — август 2028.",
+    "eligible_nationalities": "Граждане любых стран (40% класса — «остальной мир»); отдельный график для граждан Китая, Гонконга, Макао и Тайваня.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Онлайн-заявка в период приёма; студентам последнего курса — согласовать с контактным лицом своего вуза (бывают внутренние сроки).",
+    "requirements": "Степень бакалавра к 1 августа года зачисления; возраст от 18 до 28 лет на 1 августа 2028 (для класса 2028–2029); английский: TOEFL от 100 или IELTS от 7 (не нужен, если обучение не менее двух лет шло на английском).",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.schwarzmanscholars.org/frequently-asked-questions/",
+        "value": "40% остальной мир",
+        "excerpt": "40% of the class will come from the United States, 20% from China, and 40% from the rest of the world",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.schwarzmanscholars.org/frequently-asked-questions/",
+        "value": "всё покрыто",
+        "excerpt": "Expenses for Schwarzman Scholars are also fully covered by the program, including the following: tuition, fees, room and board, travel to and from Beijing at the beginning and end of the academic year, in-country study tours, required course books and supplies, a Lenovo laptop, health insurance, and a personal stipend.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.schwarzmanscholars.org/admissions/",
+        "value": "возраст",
+        "excerpt": "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year (for the Class of 2028-2029, as of August 1, 2028).",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.schwarzmanscholars.org/frequently-asked-questions/",
+        "value": "IELTS 7",
+        "excerpt": "International English Language Testing System (IELTS). Minimum score 7.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.schwarzmanscholars.org/admissions/",
+        "value": "Apr–Sep 2027",
+        "excerpt": "The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "2027 cohort",
+        "deadline_type": "application",
+        "opens_at": "2026-09-01",
+        "closes_at": "2026-11-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "International Candidates",
+        "note": "Срок прошёл (30 ноября 2026, 9:00 по Пекину); следующий цикл не объявлен.",
+        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "cn_yenching_academy",
+    "provider": "Yenching Academy, Пекинский университет",
+    "name": "Yenching Academy of Peking University — Master's in China Studies (Yenching Scholars)",
+    "host_country": "CN",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+    "summary": "Двухлетняя магистратура по China Studies в Пекинском университете; всем стипендиатам — стипендия: обучение, проживание, ежемесячная стипендия, один перелёт туда и обратно и расходы на полевые исследования. Приём иностранных кандидатов в когорту 2027 шёл с 1 сентября до 30 ноября 2026 (9:00 по Пекину) — срок прошёл.",
+    "eligible_nationalities": "Иностранные кандидаты (отдельный график — для Гонконга, Макао и Тайваня).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Онлайн-заявка в Yenching Academy; студенты и выпускники вузов-партнёров сначала проходят внутренний отбор своего вуза.",
+    "requirements": "Подробные требования — в объявлении о приёме на сайте академии.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+        "value": "иностранные кандидаты",
+        "excerpt": "for the 2027 cohort of Yenching Scholars starting September 1, 2026.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+        "value": "стипендия всем",
+        "excerpt": "The Yenching Academy provides a generous fellowship to all scholars, including: Tuition fees Accommodation Monthly stipend One round-trip travel fare Field study costs",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
+        "value": "2026-11-30",
+        "excerpt": "Application deadline: November 30, 2026 ( 9:00 am Beijing time) .",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.commonapp.org/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-01-04",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Regular Decision — Common App",
+        "note": "На странице без года: «January 4 for RD»; относится к набору осени 2027 (Class of 2031).",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/"
+      },
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "financial_aid",
+        "opens_at": null,
+        "closes_at": "2027-01-15",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Regular Decision — CSS Profile",
+        "note": "Срок финансовой заявки RD — 15 января.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/"
+      },
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "scholarship_form",
+        "opens_at": null,
+        "closes_at": "2027-02-01",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Regular Decision — анкета на полную стипендию",
+        "note": "Анкета появляется в портале DKU после отправки Common App.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "cn_dku_global_leaders_full",
+    "provider": "Duke Kunshan University (Куньшань, Китай)",
+    "name": "DKU Global Leaders Full Scholarship Award (Class of 2031) и финансовая помощь иностранцам",
+    "host_country": "CN",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+    "summary": "DKU даёт иностранным студентам стипендии по заслугам и помощь по нужде на оплату обучения; для студентов из малообеспеченных семей — до 3 полных стипендий в классе 2031 (вход осенью 2027): обучение и большая часть остальных расходов — книги, перелёт, жильё, питание, местная страховка. Кандидаты, отвечающие критериям нужды, но не получившие полную стипендию, не зачисляются. Regular Decision: Common App до 4 января, CSS Profile до 15 января, анкета на полную стипендию до 1 февраля.",
+    "eligible_nationalities": "Иностранные абитуриенты первого курса на осень 2027 года.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Common App (ответ «Yes» на вопрос о финансовой помощи), CSS Profile с документами, отдельная анкета на полную стипендию с эссе 250–500 слов в портале DKU, собеседование по приглашению (для RD — февраль–март).",
+    "requirements": "Низкий доход и значительные финансовые трудности; лидерские достижения; отличная учёба; место в верхних 10% пула заявок.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "иностранные первокурсники",
+        "excerpt": "First year international student applicant for the Fall 2027 entry term",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "полная стипендия",
+        "excerpt": "These awards cover the full cost of tuition and the majority of non-tuition costs associated with enrollment including books, airfare, housing, food, and local health insurance.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "до 3 стипендий",
+        "excerpt": "Duke Kunshan University will offer up to 3 full scholarships to international students in the Class of 2031 .",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "сроки",
+        "excerpt": "Submit a completed Common Application and required documents by deadline ( November 2 for ED, January 4 for RD )",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "CSS",
+        "excerpt": "Submit the CSS PROFILE and supporting documents by financial aid application deadline ( November 5 for ED, January 15 for RD )",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[2]",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/duke-kunshan-university-full-scholarship/",
+        "value": "анкета",
+        "excerpt": "Submit and complete a Full Scholarship Application form* in the student portal by the deadline ( November 15 for ED, February 1 for RD ).",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "2027-2029",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-12-20",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "все программы",
+        "note": "Основной срок подачи прошёл.",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html"
+      },
+      {
+        "cycle": "2027-2029",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-01-03",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "продлённый срок для части программ",
+        "note": "Продлено до 24:00 3 января 2027 для: International Public Policy (IUJ, ICU), Industrial Development (Ritsumeikan, IUJ MBA).",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "jp_jds_uzbekistan",
+    "provider": "Правительство Японии (безвозмездная помощь); администратор — JICE",
+    "name": "The Project for Human Resource Development Scholarship (JDS) — Uzbekistan, 2027-2029",
+    "host_country": "JP",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+    "summary": "Двухлетняя магистратура на английском в японских вузах для госслужащих Узбекистана из целевых организаций; 18 стипендиатов в год. Полная оплата обучения, перелёт туда и обратно, подъёмные, пособие на жильё, ежемесячная стипендия, пособия на книги и поездки, страховка. Основной срок подачи — 20 декабря 2026; для части программ продлён до 3 января 2027 (24:00). Для школьников не подходит — нужен диплом бакалавра и стаж.",
+    "eligible_nationalities": "Только граждане Узбекистана, работающие в целевых организациях (сотрудники региональных госорганов не допускаются).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Онлайн-заявка JDS; затем IELTS и экзамен по математике в Ташкенте (середина января 2027), собеседования с вузами; все расходы на отбор оплачивает проект.",
+    "requirements": "Возраст 25–40 лет на 1 апреля 2027; диплом бакалавра вуза, признанного правительством Узбекистана; не менее 2 лет полной занятости в целевой организации; IELTS не ниже 5.0 (тест организует офис JDS).",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "граждане Узбекистана",
+        "excerpt": "Citizens of Uzbekistan",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "возраст",
+        "excerpt": "Between 25 and 40 years old as of 1st April 2027",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "стаж",
+        "excerpt": "Have at least 2 (two) years of full-time work experience in the Target Organization at the time of application.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "IELTS",
+        "excerpt": "(Minimum IELTS 5.0 is required.)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://jds-scholarship.org/studentlife/jds-support.html",
+        "value": "льготы",
+        "excerpt": "Full tuition fees One round-trip air fare Arrival allowance Accommodation allowance Monthly scholarship",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "2026-12-20",
+        "excerpt": "Deadline for Application : December 20 (Sunday), 2026",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://jds-scholarship.org/country/uzbekistan/index.html",
+        "value": "2027-01-03",
+        "excerpt": "Extended Deadline：24:00 on January 3rd (Sunday),2027",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "adb_japan_scholarship_program",
+    "provider": "Азиатский банк развития (ADB) при финансировании Правительства Японии",
+    "name": "ADB-Japan Scholarship Program (ADB-JSP)",
+    "host_country": null,
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+    "summary": "Около 130 стипендий в год на магистратуру в 27 вузах Азиатско-Тихоокеанского региона (17 — в Японии) по экономике, бизнесу, технологиям и другим областям развития. Покрывает полную плату за обучение, ежемесячное пособие (включая жильё), книги, медстраховку и проезд. После учёбы — вернуться и работать в своей стране не менее 2 лет. Для школьников не подходит: нужны диплом бакалавра и 2 года стажа. Сроки цикла 2027 зависят от вуза и на этой странице не указаны.",
+    "eligible_nationalities": "Граждане заёмщиков ADB, имеющих право на японские стипендии ODA, — в списке есть Узбекистан.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Сначала поступить на одобренную магистерскую программу в вуз-участник (Designated Institution); вуз номинирует кандидатов на стипендию.",
+    "requirements": "Диплом бакалавра с отличной успеваемостью; не менее 2 лет полной занятости после вуза; хороший английский; не старше 35 лет на момент заявки; жить и работать в своей стране; не учиться уже в магистратуре; обязательство вернуться и работать дома не менее 2 лет.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "value": "Узбекистан в списке",
+        "excerpt": "The ADB-Japan Scholarship Program is available if you are a citizen of these countries and areas:",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "value": "общее условие",
+        "excerpt": "Be a national of an ADB borrowing member country and Japanese ODA scholarship-eligible country.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "value": "что покрывает",
+        "excerpt": "The ADB-Japan Scholarship Program provides: Full tuition fees Monthly subsistence allowance (including housing) Books and instructional materials Medical insurance Travel expenses",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "value": "возраст",
+        "excerpt": "Not be more than 35 years old at the time of application, unless waived in exceptional cases with the expressed endorsement of the Government of Japan.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+        "value": "возврат",
+        "excerpt": "Agree to return and work in your home country for at least two (2) years after completion of studies under the Program in order to contribute to its development.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.isdb.org/scholarships",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "isdb_merit_scholarship_msp",
+    "provider": "Исламский банк развития (IsDB)",
+    "name": "Merit Scholarship Program for High Technology (MSP) for IsDB Member Countries, 2027-2028",
+    "host_country": null,
+    "degree_levels": [
+      "phd"
+    ],
+    "official_url": "https://www.isdb.org/scholarships",
+    "summary": "Стипендия IsDB на PhD (и постдок) в области науки и высоких технологий для граждан стран-членов, включая Узбекистан; учёба — в своей стране или другой стране — члене IsDB. Покрывает обучение, ежемесячную стипендию, медстраховку, подготовку диссертации, конференции, перелёт и подъёмные. Номинирует организация, где работает кандидат. Приём на 2027–2028 открыт; срок на странице не указан. Программы бакалавриата IsDB (ICF) — только для наименее развитых стран-членов, Узбекистан к ним не относится.",
+    "eligible_nationalities": "Граждане стран — членов IsDB (Узбекистан в списке), работающие в образовательных, научных и технологических организациях своей страны.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "full",
+    "application_process": "Кандидата выдвигает и номинирует его организация; заявки принимает IsDB через онлайн-форму программы 2027–2028.",
+    "requirements": "Возраст до 35 лет для PhD (до 40 — постдок); магистерская степень в науке/технологиях с очень хорошими оценками; приглашение или зачисление в вуз — обязательно; владение языком обучения; опыт работы или исследований.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+        "value": "Узбекистан в списке членов",
+        "excerpt": "56. Uzbekistan",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+        "value": "обучение и стипендия",
+        "excerpt": "Monthly stipend commensurate with the cost of living in the country of study, on a single-status basis",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+        "value": "возраст",
+        "excerpt": "Be up to the age of: (a) 35 years for Ph.D. study; or (b) 40 years for post-doctoral research.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.isdb.org/sites/default/files/media/documents/2026-11/Booklet-%20MSP-PhD.pdf",
+        "value": "обучение",
+        "excerpt": "The cost of tuition fees is charged by the universities and payable to the universities directly.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.isdb.org/scholarships",
+        "value": "приём 2027-2028",
+        "excerpt": "The Islamic Development Bank (IsDB) is pleased to announce the opening of applications for its Scholarship Programs for the Academic Year 2027-2028.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.worldlearning.org/program/global-undergraduate-exchange-program/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "2027-2028",
+        "deadline_type": "application",
+        "opens_at": "2026-12-01",
+        "closes_at": "2027-01-11",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "студенты бакалавриата в Узбекистане",
+        "note": "Срок — 11 января 2027, 23:59 EST.",
+        "source_url": "https://www.worldlearning.org/program/global-undergraduate-exchange-program/"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_global_ugrad",
+    "provider": "Государственный департамент США; администратор — World Learning",
+    "name": "Global Undergraduate Exchange Program (Global UGRAD) 2027-2028",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://www.worldlearning.org/program/global-undergraduate-exchange-program/",
+    "summary": "Обмен на один семестр без получения степени в колледже или университете США для студентов бакалавриата (важно для студентов 1–2 курса). В Узбекистане приём на 2027–2028 открыт посольством США с 1 декабря 2026 после перерыва; приоритетные направления — бизнес, STEM, ИИ, кибербезопасность, сельское хозяйство, экономика. Срок подачи — 11 января 2027, 23:59 по восточному времени США. Программа государственная; по условиям финансирования в её расходы входят перелёт, ежемесячная стипендия, страховка и книги.",
+    "eligible_nationalities": "Студенты очной формы бакалавриата в Узбекистане (и других странах-участницах, более 50).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "full",
+    "application_process": "Онлайн-заявка World Learning; финалисты сдают TOEFL; вуз в США назначает программа, семестр (осень 2027 или весна 2028) не гарантируется. Вопросы — Tashkent-Program@state.gov.",
+    "requirements": "Очная форма бакалавриата в Узбекистане; направление из приоритетных; хороший письменный и устный английский; оставаться студентом после обмена.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://t.me/USAUzbekistan/5246",
+        "value": "студенты в Узбекистане",
+        "excerpt": "Open to full-time undergraduate students in Uzbekistan studying business, STEM, AI, cybersecurity, agriculture, economics, or other priority fields.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.worldlearning.org/program/global-undergraduate-exchange-program/",
+        "value": "один семестр без степени",
+        "excerpt": "a one-semester, non-degree exchange at U.S. higher education institutions",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.worldlearning.org/program/global-undergraduate-exchange-program/",
+        "value": "2027-01-11",
+        "excerpt": "The application for the 2027-2028 academic year is now open and will close on January 11, 2027, at 11:59 PM EST.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://files.simpler.grants.gov/opportunities/d37a8561-841b-4b3f-95fd-398169126696/attachments/d58e7855-e073-4771-969d-f6ff3394cff7/FY26_Global_UGRAD_-_NOFO.pdf",
+        "value": "перелёт в расходах программы",
+        "excerpt": "Round-trip international travel (via an American carrier in accordance with Fly America regulations);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://files.simpler.grants.gov/opportunities/d37a8561-841b-4b3f-95fd-398169126696/attachments/d58e7855-e073-4771-969d-f6ff3394cff7/FY26_Global_UGRAD_-_NOFO.pdf",
+        "value": "стипендия в расходах программы",
+        "excerpt": "Monthly stipend (please develop an average based on monthly maintenance rates);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.amherst.edu/admission/apply",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_amherst_need_blind_aid",
+    "provider": "Amherst College (Массачусетс, США)",
+    "name": "Amherst College Need-Based Financial Aid (need-blind для иностранцев)",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://www.amherst.edu/admission/financial_aid",
+    "summary": "Amherst принимает всех абитуриентов, включая иностранцев, без учёта платёжеспособности семьи (need-blind) и полностью покрывает рассчитанную потребность в помощи; в пакете нет студенческих кредитов (no-loan), стипендий за заслуги нет — только по нужде. Помощь получают 59% студентов, средний пакет — около $76 тыс. в год. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Все абитуриенты, в т. ч. иностранные.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Заявка на поступление (Early Decision или Regular Decision) и заявка на помощь (CSS Profile).",
+    "requirements": "Помощь — только по финансовой нужде; на решение о приёме не влияет.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.amherst.edu/admission/financial_aid",
+        "value": "need-blind для всех",
+        "excerpt": "Our financial aid policies are among the most generous in the nation and support our need-blind admission policy for all students, domestic and international.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.amherst.edu/admission/financial_aid",
+        "value": "полная потребность",
+        "excerpt": "We never want cost to be a prohibiting factor of attendance, so we’re fully committed to meeting your entire calculated need.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.amherst.edu/admission/financial_aid",
+        "value": "только по нужде",
+        "excerpt": "There are no merit scholarships awarded at Amherst; our aid offers are based solely on the calculated need of a student.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+    "amount_text": "$72,883 the average annual aid package awarded to incoming students",
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "Fall 2027",
+        "deadline_type": "application",
+        "opens_at": "2026-08-01",
+        "closes_at": "2027-01-05",
+        "date_precision": "day",
+        "status": "estimated",
+        "applicant_category": "Early Decision 2 и Regular Decision",
+        "note": "На странице без года: «Early Decision 2 and Regular Decision applications are due January 5»; для набора 2027 это 5 января 2027.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_bowdoin_need_blind_aid",
+    "provider": "Bowdoin College (Мэн, США)",
+    "name": "Bowdoin College Financial Aid (need-blind для иностранцев)",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+    "summary": "Bowdoin — need-blind для иностранных абитуриентов и покрывает полную рассчитанную потребность всех принятых без кредитов (по словам колледжа, таких вузов в США одиннадцать). Средний годовой пакет помощи первокурсникам — $72 883. Подача открывается 1 августа; Early Decision 1 — 15 ноября, Early Decision 2 и Regular Decision — 5 января.",
+    "eligible_nationalities": "Иностранные абитуриенты (все, кому для учёбы нужна виза США).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Заявка на поступление; документы на финансовую помощь иностранцы подают после получения решения о приёме (инструкции — на сайте Student Aid).",
+    "requirements": "Помощь по нужде, без кредитов; приём не зависит от платёжеспособности.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "value": "need-blind для иностранцев",
+        "excerpt": "Bowdoin College is need blind for international students .",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "value": "полная потребность без кредитов",
+        "excerpt": "Bowdoin meets the full calculated need of all admitted students without loans, and admission is need blind.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "value": "$72,883",
+        "excerpt": "$72,883 the average annual aid package awarded to incoming students",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "value": "January 5",
+        "excerpt": "Applications open on August 1. The Early Decision 1 deadline is November 15; Early Decision 2 and Regular Decision applications are due January 5.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://admission.brown.edu/international/financial-aid",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_brown_need_blind_international",
+    "provider": "Brown University (Род-Айленд, США)",
+    "name": "Brown University Need-Based Financial Aid for International Students",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://admission.brown.edu/international/financial-aid",
+    "summary": "С класса 2029 (поступившие осенью 2025) Brown принимает иностранцев need-blind и покрывает полную доказанную потребность, если помощь запрошена вместе с заявкой на поступление; стипендий за заслуги нет. В декабре 2026 Brown собрал $220 млн и объявил, что сохранит need-blind для иностранцев надолго. Для переводящихся иностранцев — по-прежнему need-aware. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Иностранные абитуриенты первого курса.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "partial",
+    "application_process": "Запросить помощь одновременно с заявкой на поступление (позже — нельзя); формы и сроки — на сайте финансовой помощи Brown.",
+    "requirements": "Помощь только по нужде; merit-стипендий нет.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://admission.brown.edu/international/financial-aid",
+        "value": "иностранцы",
+        "excerpt": "International students are eligible to apply for University financial aid.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://admission.brown.edu/international/financial-aid",
+        "value": "полная потребность",
+        "excerpt": "We meet full demonstrated need for students who are admitted provided they apply for financial aid at the time they apply for admission.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://admission.brown.edu/international/financial-aid",
+        "value": "need-blind с класса 2029",
+        "excerpt": "Brown will be need-blind for international students beginning with the Class of 2029.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.brown.edu/news/2026-12-21/international-financial-aid-need-blind",
+        "value": "закрепили надолго",
+        "excerpt": "With fundraising goal achieved, Brown will sustain need-blind policy for international undergraduates for the long-term",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://admission.brown.edu/international/financial-aid",
+        "value": "помощь на проезд",
+        "excerpt": "The financial aid award will help with the cost of travel,",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://admission.stanford.edu/apply/international/index.html",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_stanford_need_aware_aid",
+    "provider": "Stanford University (Калифорния, США)",
+    "name": "Stanford Need-Based Financial Aid for International Students (need-aware)",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://admission.stanford.edu/apply/international/index.html",
+    "summary": "Для иностранцев Stanford — need-aware: запрос помощи учитывается при приёме и делает конкурс жёстче, но всем принятым Stanford покрывает полную доказанную потребность независимо от гражданства. Кто не запросил помощь при поступлении, не сможет получить её все годы бакалавриата. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Иностранные граждане (need-aware); need-blind — только для граждан и постоянных жителей США и некоторых категорий.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Отметить запрос помощи в заявке на поступление; позже запросить нельзя.",
+    "requirements": "Помощь по доказанной нужде; ограниченный бюджет для иностранцев.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://admission.stanford.edu/apply/international/index.html",
+        "value": "need-aware для иностранцев",
+        "excerpt": "For international citizens who indicate on their application that they will be applying for financial aid, that request will be a factor in our admission evaluation, making the process more selective.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://admission.stanford.edu/apply/international/index.html",
+        "value": "полная потребность",
+        "excerpt": "Financial aid at Stanford is based on the family’s demonstrated financial need and we will meet the full need of all admitted students regardless of citizenship.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://financialaid.stanford.edu/undergrad/how/international.html",
+        "value": "запрос только при поступлении",
+        "excerpt": "International students who do not request consideration for financial aid at the time they apply for admission will not be eligible to apply for aid at Stanford throughout their undergraduate years.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://cc-seas.financialaid.columbia.edu/how/aid/works",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_columbia_international_aid",
+    "provider": "Columbia University (Columbia College и Columbia Engineering, Нью-Йорк, США)",
+    "name": "Columbia Undergraduate Financial Aid for International Students (need-aware)",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://cc-seas.financialaid.columbia.edu/how/aid/works",
+    "summary": "Для иностранцев Columbia — need-aware, но принимает много иностранцев с существенной помощью и покрывает 100% доказанной потребности иностранных студентов, принятых с помощью. Нужду нужно заявить при поступлении. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Иностранные абитуриенты (need-aware).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Подать заявку на помощь одновременно с поступлением.",
+    "requirements": "Помощь по доказанной нужде.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://cc-seas.financialaid.columbia.edu/how/aid/works",
+        "value": "need-aware",
+        "excerpt": "While Columbia is need-aware for international students, we admit a large number of international students who apply for and receive a substantial amount of financial aid.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://cc-seas.financialaid.columbia.edu/how/aid/works",
+        "value": "100% нужды",
+        "excerpt": "Columbia meets 100% of the demonstrated financial need for international students. International applicants must apply for and demonstrate financial need at the time of admission.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://srfs.upenn.edu/financial-aid/international",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_penn_international_aid",
+    "provider": "University of Pennsylvania (Филадельфия, США)",
+    "name": "Penn International Student Financial Aid (need-aware)",
+    "host_country": "US",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://srfs.upenn.edu/financial-aid/international",
+    "summary": "Помощь иностранцам (не гражданам и не постоянным жителям США, Канады, Мексики) ограничена, приём need-aware — платёжеспособность учитывается. Принятым Penn покрывает 100% доказанной потребности грантами и подработкой (work-study), без кредитов в обязательстве; заявку на помощь подают одновременно с поступлением. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Иностранцы — не граждане и не постоянные жители США, Канады и Мексики.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Заявка на институциональную помощь — одновременно с заявкой на поступление.",
+    "requirements": "Помощь только по нужде.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://srfs.upenn.edu/financial-aid/international",
+        "value": "кто считается иностранцем",
+        "excerpt": "not citizens or permanent residents of the U.S., Canada, or Mexico",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://srfs.upenn.edu/financial-aid/international",
+        "value": "need-aware",
+        "excerpt": "Penn practices need-aware admissions",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://srfs.upenn.edu/financial-aid/international",
+        "value": "100% грантами и work-study",
+        "excerpt": "Penn commits to meet 100% of their demonstrated need with grant funds and work-study.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://srfs.upenn.edu/financial-aid/international",
+        "value": "одновременно",
+        "excerpt": "must do so at the same time they apply for admission to Penn.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://globalscholars.yale.edu/",
+    "amount_text": "the full program tuition for one, 2-week session is $7,500 USD",
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "2027",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2026-10-15",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Early Action",
+        "note": "Срок прошёл; решения — до 11 декабря 2026.",
+        "source_url": "https://globalscholars.yale.edu/node/1455"
+      },
+      {
+        "cycle": "2027",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-01-06",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Regular Decision",
+        "note": "До 23:59 по восточному времени США; решения и помощь — до 10 марта 2027.",
+        "source_url": "https://globalscholars.yale.edu/node/1455"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "us_yale_young_global_scholars",
+    "provider": "Yale University (Yale Young Global Scholars)",
+    "name": "Yale Young Global Scholars (YYGS) 2027 — Need-Based Financial Aid",
+    "host_country": "US",
+    "degree_levels": [],
+    "official_url": "https://globalscholars.yale.edu/financial-aid",
+    "summary": "Двухнедельная летняя академическая программа в Йеле для школьников 16–18 лет (10–11 класс или эквивалент) из любой страны; сессии 2027: 20 июня — 2 июля, 4–16 июля, 18–30 июля. Стоимость сессии — $7 500 (жильё, питание, материалы); помощь по нужде — скидка до 100% стоимости, одинаково для иностранцев; перелёт не оплачивается. Regular Decision — до 6 января 2027.",
+    "eligible_nationalities": "Школьники из всех стран.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "none",
+    "application_process": "Онлайн-заявка YYGS с разделом о финансовой помощи (запросить помощь после решения о приёме нельзя).",
+    "requirements": "Текущий ученик предпоследнего или последнего года старшей школы по американской системе (sophomore или junior) или эквивалент; возраст 16–18 лет на 18 июля 2027; английский на уровне академической программы.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://globalscholars.yale.edu/eligibility",
+        "value": "все страны",
+        "excerpt": "YYGS accepts applications from ALL countries, and offers the opportunity for students to apply for need-based financial aid to students from all countries.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://globalscholars.yale.edu/financial-aid",
+        "value": "до 100% стоимости",
+        "excerpt": "offered as a tuition discount (up to 100% of tuition)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "travel_coverage",
+        "source_url": "https://globalscholars.yale.edu/tuition",
+        "value": "перелёт не оплачивается",
+        "excerpt": "travel is not covered due to our program size",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://globalscholars.yale.edu/tuition",
+        "value": "$7,500",
+        "excerpt": "the full program tuition for one, 2-week session is $7,500 USD",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://globalscholars.yale.edu/eligibility",
+        "value": "возраст",
+        "excerpt": "Be between the ages of 16-18 years old by July 18, 2027 (first day of Session III).",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://globalscholars.yale.edu/node/1455",
+        "value": "2027-01-06",
+        "excerpt": "11:59pm ET on January 6, 2027",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://globalscholars.yale.edu/node/1455",
+        "value": "2026-10-15",
+        "excerpt": "11:59pm ET on October 15, 2026",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28",
+    "amount_text": null,
+    "renewal": "Продлевается каждый год на нормативный срок обучения при выполнении требований по успеваемости; первый взнос платится и возвращается к концу декабря.",
+    "deadlines": [
+      {
+        "cycle": "2027-28",
+        "deadline_type": "application",
+        "opens_at": "2026-11-12",
+        "closes_at": "2026-11-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Early Session и HEC 1st round",
+        "note": "Срок прошёл; результаты — до 25 февраля 2027.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28"
+      },
+      {
+        "cycle": "2027-28",
+        "deadline_type": "application",
+        "opens_at": null,
+        "closes_at": "2027-04-05",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "Winter Session и HEC 2nd round",
+        "note": "С момента решения о зачислении до 5 апреля 2027; результаты — до 27 мая 2027.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "it_bocconi4access",
+    "provider": "Università Bocconi (Милан, Италия)",
+    "name": "Bocconi4Access to Education a.y. 2027-28 (100% Full tuition waivers и частичные скидки)",
+    "host_country": "IT",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/100-full-tuition-waivers-ay-2027-28",
+    "summary": "Схема помощи Bocconi для первокурсников бакалавриата и Law 2027–28: для иностранных студентов — полное освобождение от платы за обучение (100%), а если ресурсов не хватает — меньшие скидки (80/60/40/20%) и стипендии Boost Your Future. Решают по экономическому положению семьи, пока не закончатся средства, приоритет — самым нуждающимся. Ежегодно продлевается при выполнении требований успеваемости. Подача — только после зачисления: Winter Session — до 5 апреля 2027.",
+    "eligible_nationalities": "Иностранные кандидаты, зачисленные на первый курс бакалавриата или Law в 2027–28.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Единая заявка «Bocconi4Access to Education a.y. 2027-28» в портале My Application после зачисления (вход — примерно через 2 часа после зачисления); документы о доходах и имуществе семьи; результаты — примерно через 10 недель после срока.",
+    "requirements": "Зачисление на первый курс бакалавриата/Law 2027–28; полный пакет документов об экономическом положении семьи.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/100-full-tuition-waivers-ay-2027-28",
+        "value": "иностранные кандидаты",
+        "excerpt": "International candidates enrolled in the first year of a Bachelor’s degree programs or Law programs during a.y. 2027-28",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/100-full-tuition-waivers-ay-2027-28",
+        "value": "100%",
+        "excerpt": "the 100% Full tuition waivers are full exemptions from the payment of academic tuition and fees for International students, enrolled in Bachelor's degree programs and in Law programs (first year).",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28",
+        "value": "пока есть средства",
+        "excerpt": "Tuition waivers will be granted until the allocated economic resources are exhausted",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28",
+        "value": "Early",
+        "excerpt": "Early Session and HEC 1st round November 12 - November 30, 2026",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/deadlines-and-procedure-ay-2027-28",
+        "value": "Winter",
+        "excerpt": "Starting from admission result - April 5th, 2027",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships",
+    "amount_text": "The amount of the Platinum Scholarships is € 10,000 gross. The amount of the Gold Scholarships is € 8,000 gross.",
+    "renewal": "Может продлеваться на следующий год при выполнении требований по кредитам к 10 августа 2028.",
+    "deadlines": [
+      {
+        "cycle": "2027-2028",
+        "deadline_type": "application",
+        "opens_at": "2026-10-01",
+        "closes_at": "2026-12-15",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "иностранные студенты магистратуры",
+        "note": "Срок прошёл: до 12:00 (Италия) 15 декабря 2026.",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "it_polimi_merit_international",
+    "provider": "Politecnico di Milano (Италия)",
+    "name": "Merit Based International Scholarships a.y. 2027-2028 (Platinum, Gold, Silver, Bronze)",
+    "host_country": "IT",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+    "summary": "Стипендии по заслугам для иностранных студентов англоязычной магистратуры Политехнического университета Милана: 10 Platinum (10 000 евро брутто) и 18 Gold (8 000 евро) в Милане, 16 Gold (5 000 евро) и 10 Bronze (2 500 евро) в Пьяченце, 10 Silver (только освобождение от платы) в региональных кампусах; все включают освобождение от платы за обучение на год. Подача на 2027–28 шла с 1 октября до 15 декабря 2026 — срок прошёл.",
+    "eligible_nationalities": "Все иностранные студенты, подающие на первый курс англоязычной магистратуры.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Сначала заявка на поступление в магистратуру с оплатой сбора между 1 октября и 1 декабря 2026, затем отдельная заявка на стипендию через Online Services.",
+    "requirements": "Иностранный студент; заявка на первый курс англоязычной магистратуры 2027–28.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+        "value": "все иностранные студенты",
+        "excerpt": "All international students who apply to the first year of Master of Science programs taught in English at the Milano Leonardo or Milano Bovisa Campuses for the academic year 2027-2028 are eligible to apply for these scholarships.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+        "value": "освобождение от платы",
+        "excerpt": "All Merit Based International Scholarships include a tuition fee waiver for the academic year for which they are assigned.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+        "value": "Platinum",
+        "excerpt": "The amount of the Platinum Scholarships is € 10,000 gross.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+        "value": "Gold",
+        "excerpt": "The amount of the Gold Scholarships is € 8,000 gross.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/borse-di-studio/Merit_Based_Call_For_Applications_a.y._2027-2028.pdf",
+        "value": "2026-12-15",
+        "excerpt": "from October 1st 2026 and until 12:00 noon (Italian time) on December 15th 2026",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+    "amount_text": "Scholarship amount : €8.000,00 (gross) + exemption from student fees for each academic year.",
+    "renewal": "Выплата двумя частями по 4 000 евро при выполнении требований по кредитам ECTS (например, 12 ECTS к концу марта 2028); стипендию отзывают при менее 20 ECTS к 30 ноября 2028.",
+    "deadlines": [
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-09-15",
+        "closes_at": "2026-11-15",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "программы без ограничения приёма — 1-й период",
+        "note": "Срок прошёл; результаты по стипендиям — с 21 декабря 2026.",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
+      },
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2026-12-01",
+        "closes_at": "2027-03-01",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "программы без ограничения приёма — 2-й период",
+        "note": "Стипендии во 2-м периоде — только если в 1-м их не присудили; результаты — с 7 апреля 2027.",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
+      },
+      {
+        "cycle": "2027/28",
+        "deadline_type": "application",
+        "opens_at": "2027-01-07",
+        "closes_at": "2027-03-07",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "программы с ограниченным приёмом — 1-й период",
+        "note": "Результаты — с 16 апреля 2027.",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "it_padua_international_excellence",
+    "provider": "Università degli Studi di Padova (Италия)",
+    "name": "Padua International Excellence Scholarship Programme A.Y. 2027/28",
+    "host_country": "IT",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+    "summary": "До 73 стипендий лучшим иностранным абитуриентам англоязычных бакалавриата и магистратуры: 8 000 евро брутто в год + освобождение от платы (платят только региональный налог и гербовый сбор); до 3 лет на бакалавриате, до 2 лет в магистратуре. Отдельной заявки нет — кандидат рассматривается автоматически при поступлении. Стипендии в основном дают в первом периоде приёма.",
+    "eligible_nationalities": "Не граждане Италии (кроме двойного гражданства), с иностранным аттестатом или дипломом, не проживающие в Италии.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "full",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Подать заявку на англоязычную программу в сроки приёма; стипендия рассматривается автоматически, отдельных документов не нужно.",
+    "requirements": "Иностранный аттестат (бакалавриат) или диплом (магистратура); не гражданин и не резидент Италии.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "value": "не граждане Италии",
+        "excerpt": "not hold Italian citizenship (unless they have dual citizenship);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "value": "8000 + освобождение",
+        "excerpt": "Scholarship amount : €8.000,00 (gross) + exemption from student fees for each academic year.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "value": "8000 + освобождение",
+        "excerpt": "Scholarship amount : €8.000,00 (gross) + exemption from student fees for each academic year.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "value": "до 73 стипендий",
+        "excerpt": "The University of Padua offers up to 73 scholarships for outstanding international students wishing to enrol in an Bachelor's Degree Programme or Master's Degree Programme taught in English .",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "value": "автоматически",
+        "excerpt": "Applying for the Degree Programme of interest automatically entails the possibility of being considered for the scholarship for those who meet the requirements listed above.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf",
+        "value": "1-й период",
+        "excerpt": "(1 application period: 15st",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[1]",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf",
+        "value": "2-й период",
+        "excerpt": "(2 application period: 1 December 2026 – 1 March 2027);",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[2]",
+        "source_url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf",
+        "value": "ограниченный приём",
+        "excerpt": "from 16 April 2027 in the case of limited access degree programmes (1 application period: 7 January – 7",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://constructor.university/admission-aid/financing-undergraduate",
+    "amount_text": "This can be up to € 10,000.",
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "de_constructor_university_scholarships",
+    "provider": "Constructor University (бывший Jacobs University, Бремен, Германия)",
+    "name": "Constructor University Academic Achievement Scholarship и Tuition Deferral (бакалавриат)",
+    "host_country": "DE",
+    "degree_levels": [
+      "bachelor"
+    ],
+    "official_url": "https://constructor.university/admission-aid/financing-undergraduate",
+    "summary": "Частный англоязычный университет в Бремене: обучение на бакалавриате в 2027/2028 — 11 925 евро за семестр. Все абитуриенты автоматически рассматриваются на стипендию за успеваемость по школьному GPA — до 10 000 евро; сумму сообщают сразу после зачисления. Часть платы можно отсрочить (Tuition Deferral) и вернуть после выхода на работу; есть отдельная помощь по нужде. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Все абитуриенты, в т. ч. иностранные.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Без отдельной заявки: стипендия по GPA определяется при зачислении; отсрочка рассчитывается автоматически; помощь по нужде — отдельной заявкой.",
+    "requirements": "Школьный средний балл (GPA).",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "value": "все студенты",
+        "excerpt": "All students are considered for an academic achievement scholarship based on their school grade point average (GPA). This can be up to € 10,000.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "value": "до 10 000 евро",
+        "excerpt": "This can be up to € 10,000.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "value": "частично",
+        "excerpt": "They consist of one or more types of financial support in the form of scholarships and tuition deferrals.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "value": "стоимость",
+        "excerpt": "€11,925 Tuition per semester",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+    "amount_text": "The Deutschlandstipendium provides 300 EUR per month.",
+    "renewal": "Не меньше двух семестров и не дольше нормативного срока обучения; точный срок задаёт вуз.",
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "de_deutschlandstipendium",
+    "provider": "Федеральное министерство образования Германии и частные спонсоры (выдают вузы)",
+    "name": "Deutschlandstipendium",
+    "host_country": "DE",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+    "summary": "Стипендия 300 евро в месяц (150 — от частных спонсоров, 150 — от федерального правительства) для сильных студентов немецких вузов любого гражданства и любой специальности; не зависит от дохода семьи. Выдаёт и отбирает сам вуз; срок — от двух семестров до конца нормативного срока обучения. Плату за обучение и проживание целиком не покрывает. Сроки — у каждого вуза.",
+    "eligible_nationalities": "Студенты всех национальностей, зачисленные или поступающие в государственный или государственно признанный вуз Германии.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Узнать в своём вузе (или вузе, куда поступаешь), участвует ли он и как подавать заявку; решение принимает отборочная комиссия вуза.",
+    "requirements": "Высокая успеваемость и другие критерии вуза; доход не учитывается.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+        "value": "все национальности",
+        "excerpt": "Students of all nationalities and all subject areas",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+        "value": "300 EUR",
+        "excerpt": "The Deutschlandstipendium provides 300 EUR per month.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+        "value": "300 EUR",
+        "excerpt": "The Deutschlandstipendium provides 300 EUR per month.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+        "value": "без учёта дохода",
+        "excerpt": "The scholarship is awarded without consideration of personal or parent income.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "application_process",
+        "source_url": "https://www.deutschlandstipendium.de/deutschlandstipendium/en/home/home_node.html",
+        "value": "решает вуз",
+        "excerpt": "The selection committee at the relevant higher education institution decides who receives a scholarship.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.ceu.edu/admissions/financial-aid",
+    "amount_text": "A small number of Partial Tuition Awards is available for outstanding applicants to our undergraduate programs. This is a merit-based award, which may cover up to 50% of the tuition fee (up to €4,000 per academic year) .",
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "at_ceu_financial_aid",
+    "provider": "Central European University (Вена, Австрия)",
+    "name": "CEU Financial Aid (Partial Tuition Awards, Master's Tuition and Stipend Awards)",
+    "host_country": "AT",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.ceu.edu/admissions/financial-aid",
+    "summary": "Помощь CEU по заслугам, открыта кандидатам из любой страны. Бакалавриат: немного частичных грантов — до 50% платы (до 4 000 евро в год). Магистратура: скидка 50–80% (полная — в исключительных случаях) и стипендия 300–750 евро в месяц. Докторантура: полное обучение и 2 002 евро брутто в месяц на 48 месяцев. Помощь нужно запросить в заявке на поступление (раздел Funding). Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Кандидаты из любой страны.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Отметить интерес к финансовой помощи в разделе Funding заявки CEU до срока подачи на помощь.",
+    "requirements": "Отбор только по академическим заслугам; только очные программы.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.ceu.edu/admissions/financial-aid",
+        "value": "любая страна",
+        "excerpt": "Candidates from any country can apply for CEU financial aid.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.ceu.edu/admissions/financial-aid",
+        "value": "бакалавриат",
+        "excerpt": "This is a merit-based award, which may cover up to 50% of the tuition fee (up to €4,000 per academic year) .",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.ceu.edu/admissions/financial-aid",
+        "value": "магистратура",
+        "excerpt": "Master’s Tuition Award (may cover 50% - up to 80% of the tuition fee)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "living_coverage",
+        "source_url": "https://www.ceu.edu/admissions/financial-aid",
+        "value": "стипендия магистров",
+        "excerpt": "Master’s Stipend Award (300 EUR/month up to 750 EUR/month)",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.ceu.edu/admissions/financial-aid",
+        "value": "PhD",
+        "excerpt": "The Doctoral Stipend is 2,002 EUR/gross/month , and it is awarded for a period of 48 months in total.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+    "amount_text": "The Émile Boutmy scholarship entitles students to either a total exemption or an exemption of €9,500 from tuition fees.",
+    "renewal": "Сохраняется на весь срок при успешном завершении каждого учебного года.",
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "fr_sciences_po_emile_boutmy",
+    "provider": "Sciences Po (Париж, Франция)",
+    "name": "Émile Boutmy Scholarship",
+    "host_country": "FR",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+    "summary": "Стипендия Sciences Po по заслугам для лучших студентов из стран вне ЕС: на бакалавриате — полное освобождение от платы или скидка 9 500 евро; в магистратуре — скидка 18 500 евро в каждый из двух годов. Решение принимается в ходе рассмотрения заявки на поступление; можно совмещать с внешними стипендиями (Eiffel, французского правительства и др.). Пропадает, если не закрыт учебный год. Сроки подачи на 2027 год в этом исследовании не проверялись — смотреть на сайте вуза.",
+    "eligible_nationalities": "Впервые поступающие в Sciences Po граждане стран вне ЕС, чьё домохозяйство не платит налоги в ЕС (без гражданства ЕС, в т. ч. двойного).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Только вместе с заявкой на бакалавриат или магистратуру через онлайн-платформу Sciences Po; отдельно на стипендию подать нельзя.",
+    "requirements": "Отбор по заслугам и профилю программы; не для обменных студентов, PhD и годичных магистратур.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+        "value": "вне ЕС",
+        "excerpt": "To be eligible for the scholarship, students must be: first time applicants to Sciences Po , from a non-European Union state , whose household does not file taxes within the European Union , and who have been admitted to the Undergraduate or Master's programme.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+        "value": "бакалавриат",
+        "excerpt": "The Émile Boutmy scholarship entitles students to either a total exemption or an exemption of €9,500 from tuition fees.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "tuition_coverage",
+        "source_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+        "value": "магистратура",
+        "excerpt": "The Émile Boutmy scholarship entitles the recipient to a €18,500 exemption from tuition fees for each of the two years of the Master's programme.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+    "amount_text": "CHF 12'000 per semester, from HS27 onwards 13'500 CHF",
+    "renewal": null,
+    "deadlines": [
+      {
+        "cycle": "HS27 (осень 2027)",
+        "deadline_type": "application",
+        "opens_at": "2026-11-01",
+        "closes_at": "2026-11-30",
+        "date_precision": "day",
+        "status": "confirmed",
+        "applicant_category": "кандидаты в магистратуру",
+        "note": "Срок прошёл (30 ноября 2026, 11:59 по центральноевропейскому времени).",
+        "source_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "ch_eth_esop",
+    "provider": "ETH Zürich (Швейцария)",
+    "name": "Excellence Scholarship & Opportunity Programme (ESOP)",
+    "host_country": "CH",
+    "degree_levels": [
+      "master"
+    ],
+    "official_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+    "summary": "Около 60 стипендий ETH Zürich на магистратуру в 2027/28: 12 000 швейцарских франков за семестр (с осени 2027 — 13 500) на жизнь и учёбу плюс освобождение от платы за обучение на весь нормативный срок (3–4 семестра). Нужен уровень лучших 10% выпуска бакалавриата, предложение темы магистерской работы и два профессора-рекомендателя. Подача на осень 2027 шла 1–30 ноября 2026 — срок прошёл.",
+    "eligible_nationalities": "На странице ограничений по гражданству нет; не допускаются уже обучающиеся в магистратуре или имеющие степень магистра.",
+    "uz_eligible": "unknown",
+    "tuition_coverage": "full",
+    "living_coverage": "full",
+    "travel_coverage": "unknown",
+    "application_process": "Онлайн через eApply вместе с заявкой в магистратуру; возможное интервью в феврале; решение ректора — к концу марта.",
+    "requirements": "Отличный результат бакалавриата (лучшие 10% курса, оценка A); предварительное предложение магистерской работы; два полных профессора в качестве рекомендателей.",
+    "evidence": [
+      {
+        "field": "coverage",
+        "source_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "value": "полностью",
+        "excerpt": "The scholarship covers the full study and living costs during the Master’s degree course.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "amount_text",
+        "source_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "value": "CHF",
+        "excerpt": "CHF 12'000 per semester, from HS27 onwards 13'500 CHF",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "value": "ноябрь 2026",
+        "excerpt": "Nov, 1 - Nov, 30 2026, 11.59h, MEZ",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+        "value": "уже магистры не допускаются",
+        "excerpt": "If you are already enrolled in a Master's degree programme, or hold a Master degree, you are not eligible for ESOP.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://www.viaa.gov.lv/en/studies",
+    "amount_text": null,
+    "renewal": "Бакалавриат и магистратура — до 10 месяцев, PhD — до 11 месяцев.",
+    "deadlines": [
+      {
+        "cycle": "2026/2027",
+        "deadline_type": "application",
+        "opens_at": "2026-02-01",
+        "closes_at": "2026-04-01",
+        "date_precision": "day",
+        "status": "historical",
+        "applicant_category": "все",
+        "note": "Прошлый цикл; даты 2027/2028 на странице пока не указаны.",
+        "source_url": "https://www.viaa.gov.lv/en/studies"
+      }
+    ],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "lv_state_scholarships",
+    "provider": "Государственное агентство развития образования Латвии (VIAA)",
+    "name": "Latvian State Scholarships 2027/2028 (scholarships for studies)",
+    "host_country": "LV",
+    "degree_levels": [
+      "bachelor",
+      "master",
+      "phd"
+    ],
+    "official_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+    "summary": "Стипендии Латвии для иностранцев из стран с соглашением о сотрудничестве в образовании (Узбекистан — в группе I) на учёбу в латвийском вузе до 10 месяцев (бакалавриат, магистратура) или до 11 месяцев (PhD). Подходит студентам: на бакалавриате нужно закончить хотя бы один курс у себя. Стипендию можно тратить на плату за обучение или жильё и питание; англоязычные программы платные. Объявление 2027/2028 опубликовано, но сроки на странице не указаны (в 2026 году приём шёл 1 февраля — 1 апреля).",
+    "eligible_nationalities": "Граждане стран, подписавших с Латвией соглашение о сотрудничестве в образовании и науке (группа I, включая Узбекистан), и 12 стран группы II.",
+    "uz_eligible": "yes",
+    "tuition_coverage": "partial",
+    "living_coverage": "partial",
+    "travel_coverage": "unknown",
+    "application_process": "Регистрация в онлайн-системе VIAA, анкета с документами и письмо-подтверждение от контактного лица принимающего латвийского вуза (по единому шаблону).",
+    "requirements": "Бакалавриат: успешно окончен как минимум один учебный год; гражданство страны из списка.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+        "value": "Узбекистан в группе I",
+        "excerpt": "27. Uzbekistan",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "uz_eligible",
+        "source_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+        "value": "группа I",
+        "excerpt": "I. Citizens from countries that have signed an Agreement on co-operation in education and science",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://www.viaa.gov.lv/en/studies",
+        "value": "один год учёбы",
+        "excerpt": "successfully completed at least one academic year of studies",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "coverage",
+        "source_url": "https://www.viaa.gov.lv/en/studies",
+        "value": "плата за обучение или жильё",
+        "excerpt": "The Latvian scholarship holder can use the scholarship for covering of the tuition fee or for accommodation and meals.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "renewal",
+        "source_url": "https://www.viaa.gov.lv/en/studies",
+        "value": "до 10 месяцев",
+        "excerpt": "a time period up to 10 months",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "deadlines[0]",
+        "source_url": "https://www.viaa.gov.lv/en/studies",
+        "value": "2026",
+        "excerpt": "open call 1 st February 2026, deadline 1 st April 2026",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+        "value": "объявление 2027/2028",
+        "excerpt": "Call for applications for the Latvian state scholarships 2027/2028",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "apply_url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+    "amount_text": null,
+    "renewal": null,
+    "deadlines": [],
+    "verification_status": "verified",
+    "review_status": "pending",
+    "verified_at": "2026-12-29T12:00:00Z",
+    "id": "lt_state_scholarships_short_term",
+    "provider": "Фонд поддержки образовательных обменов Литвы (Study in Lithuania)",
+    "name": "Lithuanian State Scholarships for Short-Term Studies",
+    "host_country": "LT",
+    "degree_levels": [
+      "bachelor",
+      "master"
+    ],
+    "official_url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+    "summary": "Государственные стипендии Литвы на семестр (до 6 месяцев) учёбы в литовском вузе для студентов из списка стран, включая Узбекистан; до 35 стипендий, не больше 5 на страну. Подходит студентам 1–2 курса для семестра в ЕС. Приём на 2026–2027 закрыт; объявление на 2027–2028 пока не опубликовано. Размер выплат на странице не указан.",
+    "eligible_nationalities": "Граждане Армении, Австралии, Азербайджана, Канады, Китая, Индии, Индонезии, Израиля, Японии, Казахстана, Молдовы, Новой Зеландии, Филиппин, Южной Кореи, Украины, Великобритании, Узбекистана, США, Вьетнама и иностранцы литовского происхождения (кроме студентов российских и белорусских вузов).",
+    "uz_eligible": "yes",
+    "tuition_coverage": "unknown",
+    "living_coverage": "unknown",
+    "travel_coverage": "unknown",
+    "application_process": "Учёбу согласуют с литовским вузом (список — studyin.lt/universities); заявка — в период объявления.",
+    "requirements": "Гражданство страны из списка; студент вуза.",
+    "evidence": [
+      {
+        "field": "uz_eligible",
+        "source_url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+        "value": "Узбекистан в списке",
+        "excerpt": "Ukraine, United Kingdom, Uzbekistan, the United States of America, Vietnam",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "summary",
+        "source_url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+        "value": "семестр, до 35",
+        "excerpt": "Type of scholarship: short-term (1 semester, max. 6 months) studies in the 2026-2027 academic year.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      },
+      {
+        "field": "requirements",
+        "source_url": "https://studyin.lt/scholarship/scholarships-for-short-term-studies/",
+        "value": "не более 5 на страну",
+        "excerpt": "No more than 5 grants are allocated to citizens from the countries mentioned above.",
+        "retrieved_at": "2026-12-29T12:00:00Z"
+      }
+    ]
+  }
+]

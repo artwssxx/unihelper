@@ -1,0 +1,1753 @@
+[
+ {
+  "id": "us-common-app-colleges",
+  "topic": "admissions",
+  "title": "Common App: более 1 200 вузов-участников",
+  "text": "Через Common App подают заявки в 1 200+ вузов (государственные и частные). Многие вузы вообще не берут сбор за заявку, а части абитуриентов сбор отменяют (fee waiver).",
+  "tags": [
+   "Common App",
+   "Коммон апп",
+   "заявка в вузы США",
+   "application platform",
+   "сколько вузов",
+   "fee waiver"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/",
+  "excerpt": "from 1,200+ Common App colleges … Many colleges never charge an application fee, and many students qualify for fee waivers at those that do.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-common-app-international-fees",
+  "topic": "admissions",
+  "title": "Common App для иностранцев: сбор за заявку и fee waiver",
+  "text": "Каждый десятый пользователь Common App — иностранный абитуриент, ежегодно подают из более чем 200 стран. Более 650 вузов не берут сбор за заявку с иностранцев. Иностранец может получить fee waiver Common App по нужде, если конкретный вуз его принимает; у некоторых вузов есть и свой fee waiver.",
+  "tags": [
+   "Common App",
+   "international students",
+   "иностранцы",
+   "сбор за заявку",
+   "application fee",
+   "fee waiver",
+   "бесплатная подача"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+  "excerpt": "1 in 10 students using Common App are just like you. … colleges have no application fee for international students. … International students may be eligible for a need-based Common App fee waiver, if the college accepts it.",
+  "as_of": "2026-09 (ресурс Common App, ред. 15.10.2026)",
+  "kind": "official"
+ },
+ {
+  "id": "us-common-app-fee-waiver-policies",
+  "topic": "admissions",
+  "title": "Fee waiver Common App: вуз решает, принимать ли его от иностранцев",
+  "text": "Чтобы запросить fee waiver, нужно ответить «Yes» на вопрос в разделе Profile и подписать запрос; школьного консультанта попросят подтвердить право. Политика у вузов разная: одни принимают fee waiver от всех, другие — только от абитуриентов из США; это указано в Requirements Grid и на странице вуза.",
+  "tags": [
+   "fee waiver",
+   "Common App",
+   "отмена сбора",
+   "counselor",
+   "консультант",
+   "requirements grid"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/653ded5d8d0d5d685e10ae814a7b2c85/Understanding-App-Fees-and-Waivers.pdf",
+  "excerpt": "Colleges may accept fee waivers from all students or U.S. students only. … Your counselor will also be asked to confirm that you are eligible for this waiver.",
+  "as_of": "2026-09 (ресурс Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-common-app-deadline-local-time",
+  "topic": "admissions",
+  "title": "Дедлайн Common App — 23:59 по местному времени абитуриента",
+  "text": "Чтобы успеть к сроку вуза, материалы нужно отправить до 23:59 по своему местному времени, а не по времени вуза. Каждый вуз сам выбирает планы подачи (early action, early decision, regular decision, rolling) и даты.",
+  "tags": [
+   "дедлайн",
+   "deadline",
+   "Common App",
+   "часовой пояс",
+   "time zone",
+   "muddat"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+  "excerpt": "you must submit your application materials by 11:59 pm in your local time zone, not the college’s time zone or any other time zone.",
+  "as_of": "2026-09 (ресурс Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-common-app-counselor-documents",
+  "topic": "admissions",
+  "title": "Школьные документы в Common App отправляет консультант или другой сотрудник школы",
+  "text": "Транскрипт (табель) и школьные формы отправляет школьный консультант (counselor). Если консультанта в школе нет, можно пригласить любого сотрудника школы с доступом к оценкам — лучше того, кто может рассказать об учёбе. Требования к рекомендациям у каждого вуза свои.",
+  "tags": [
+   "counselor",
+   "консультант",
+   "транскрипт",
+   "transcript",
+   "school report",
+   "рекомендации",
+   "Common App",
+   "табель"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/67884e7e31b6083ad9952a7f8a913ec0/Common-App-for-International_0.pdf",
+  "excerpt": "Your counselor will submit transcripts and other school forms on your behalf. If you don’t have a counselor, you can invite any school official who has access to your academic records.",
+  "as_of": "2026-09 (ресурс Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-early-decision-vs-early-action",
+  "topic": "admissions",
+  "title": "Early Decision (обязывающий) и Early Action (необязывающий)",
+  "text": "Early Decision (ED) — обязывающая ранняя подача: ED можно подать только в один вуз, и при зачислении нужно отозвать остальные заявки. Early Action (EA) — ранняя подача без обязательств: решение приходит раньше, а подтвердить выбор можно до 1 мая.",
+  "tags": [
+   "Early Decision",
+   "Early Action",
+   "ED",
+   "EA",
+   "ранняя подача",
+   "binding",
+   "обязывающий",
+   "erta topshirish"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+  "excerpt": "Unlike early decision (ED), EA is “non-binding.” You have no obligation to enroll and will have until May 1 to consider the offer and confirm your enrollment. … You can apply to other colleges, but only apply ED to 1 college. If admitted, you must withdraw your other applications.",
+  "as_of": "2026-09 (словарь Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-rea-regular-rolling",
+  "topic": "admissions",
+  "title": "Restrictive Early Action, Regular Decision и rolling admission",
+  "text": "Restrictive Early Action (REA, single-choice) — ранняя подача, при которой вуз ограничивает ранние заявки в другие вузы. Regular Decision — обычная подача к сроку с решением в объявленный период. Rolling admission — заявки принимают и рассматривают в течение всего года по мере поступления.",
+  "tags": [
+   "REA",
+   "SCEA",
+   "single-choice early action",
+   "Regular Decision",
+   "RD",
+   "rolling admission",
+   "сроки подачи"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+  "excerpt": "Additionally colleges place certain restrictions on your applications to other early application processes. … A decision plan that lets students submit an application at any time throughout the year.",
+  "as_of": "2026-09 (словарь Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-school-report-recommendations",
+  "topic": "admissions",
+  "title": "School Report, рекомендация консультанта и учителей",
+  "text": "School Report — форма, которую школьный консультант отправляет со сведениями об успеваемости. Counselor recommendation — общая характеристика от консультанта (учёба, внеурочная деятельность, личные качества). Teacher — рекомендатель, который преподавал предмет и может рассказать об успехах в своём классе.",
+  "tags": [
+   "school report",
+   "counselor recommendation",
+   "teacher recommendation",
+   "рекомендательное письмо",
+   "tavsiyanoma",
+   "Common App"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+  "excerpt": "A form submitted by your high school counselor to provide basic information about your academic performance. … A broad-based assessment written by your school counselor to address things like your academic, extracurricular, and personal characteristics.",
+  "as_of": "2026-09 (словарь Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-common-app-essay-prompts",
+  "topic": "essays",
+  "title": "Эссе Common App: 7 тем на выбор",
+  "text": "В основном эссе Common App 7 тем (prompts) на выбор; эссе рассказывает о том, что не видно по оценкам и баллам. Каждый вуз решает, обязательно ли эссе.",
+  "tags": [
+   "personal essay",
+   "Common App essay",
+   "эссе",
+   "prompts",
+   "темы эссе",
+   "insho"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/42daa63548ea40d8cb5f17c9efca75fc/How-to-Approach-the-Essay.pdf",
+  "excerpt": "You have 7 prompts but endless possibilities to tell your story.",
+  "as_of": "2026-09 (ресурс Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-css-profile-what",
+  "topic": "admissions",
+  "title": "CSS Profile — заявка на институциональную финпомощь",
+  "text": "CSS Profile требуют многие частные вузы, чтобы определить право на помощь не от государства: гранты, займы и стипендии самого вуза. Для иностранцев это обычно основная форма заявки на помощь.",
+  "tags": [
+   "CSS Profile",
+   "финансовая помощь",
+   "financial aid",
+   "College Board",
+   "грант вуза",
+   "moliyaviy yordam"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.commonapp.org/static/eb936e0080b0c7535a04c720aabf4b75/Application-Dictionary_0.pdf",
+  "excerpt": "The CSS Profile is required by many private colleges and universities to determine your eligibility for non-government financial aid, which includes grants, loans, and scholarships from a college.",
+  "as_of": "2026-09 (словарь Common App)",
+  "kind": "official"
+ },
+ {
+  "id": "us-css-profile-outage-2027",
+  "topic": "admissions",
+  "title": "CSS Profile временно недоступен: возобновление ожидается к 15 января 2027",
+  "text": "После несанкционированного доступа College Board отключил CSS Profile и ожидает открыть его на новой платформе к 15 января 2027. Кто не отправил заявку до 22 ноября 2026, заполнит новую. С перезапуска и до конца текущего цикла финпомощи College Board отменяет все сборы для студентов.",
+  "tags": [
+   "CSS Profile",
+   "сбой",
+   "outage",
+   "College Board",
+   "финпомощь 2027",
+   "fee waived"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://cssprofile.collegeboard.org/",
+  "excerpt": "January 15, 2027: We expect to reopen CSS Profile to students on a new platform. … did not submit a CSS Profile application on or before November 22, 2026, will need to complete a new application. … College Board will waive all student fees, including CSS Profile application and college submission fees.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-aid-deadline-extended",
+  "topic": "admissions",
+  "title": "MIT продлевает срок финпомощи из-за сбоя College Board",
+  "text": "Из-за продолжающегося сбоя систем College Board MIT продлевает срок подачи документов на финансовую помощь для всех пострадавших; на размер помощи это не влияет. Обычные сроки заявки на помощь в MIT — 30 ноября для EA и 15 февраля для RA.",
+  "tags": [
+   "MIT",
+   "CSS Profile",
+   "сбой",
+   "financial aid deadline",
+   "срок финпомощи"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+  "excerpt": "Due to ongoing College Board system outages, the MIT financial aid deadline is being extended for anyone affected until the situation is resolved. This will not impact your financial aid offer.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-need-blind",
+  "topic": "scholarships",
+  "title": "MIT: need-blind и полная помощь, одинаково для иностранцев",
+  "text": "MIT — один из немногих вузов США, которые одновременно need-blind (способность платить не учитывается при приёме) и full-need (покрывают 100% доказанной потребности). На странице для иностранцев MIT пишет, что статус иностранца не влияет ни на порядок подачи, ни на финансовую помощь.",
+  "tags": [
+   "MIT",
+   "need-blind",
+   "full need",
+   "финпомощь иностранцам",
+   "100% потребности",
+   "grant"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/afford/cost-aid-basics/access-affordability/",
+  "excerpt": "very few institutions in the United States that are need-blind and full-need, … Need-blind means that we don’t consider your ability to pay for college in the admissions process; full-need means we are committed to meeting 100% of demonstrated financial need with our aid.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-international-same",
+  "topic": "admissions",
+  "title": "MIT: иностранцы подают так же, как американцы, без квот по странам",
+  "text": "Иностранцем MIT считает любого без гражданства или грин-карты США. Статус иностранца не меняет ни порядок подачи, ни финпомощь. Оценки не пересчитывают в американскую систему, квот по странам нет.",
+  "tags": [
+   "MIT",
+   "international applicant",
+   "иностранец",
+   "квоты",
+   "оценки",
+   "аттестат"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/international/",
+  "excerpt": "Whether you are a domestic applicant or an international applicant does not impact when or how you apply, or the financial aid you are offered. … We do not try to convert your grades to the American system, or to find other sorts of equivalence. … we do not have caps or quotas for countries.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-harvard-need-blind-international",
+  "topic": "scholarships",
+  "title": "Harvard: решение о приёме не зависит от запроса финпомощи, и для иностранцев",
+  "text": "Политика приёма и финпомощи Harvard одинакова для всех независимо от гражданства. Решение о зачислении принимают без учёта того, просил ли абитуриент помощь, даже если он иностранец; Harvard покрывает доказанную потребность каждого студента.",
+  "tags": [
+   "Harvard",
+   "need-blind",
+   "финпомощь иностранцам",
+   "international students",
+   "grant"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+  "excerpt": "admissions decisions are made without regard to whether an applicant has applied for financial aid, even if the applicant is a foreign citizen. … Harvard meets each student’s demonstrated need.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-yale-need-blind-international",
+  "topic": "scholarships",
+  "title": "Yale: need-blind для всех и та же помощь иностранцам",
+  "text": "Yale рассматривает всех абитуриентов без учёта способности платить и покрывает 100% доказанной потребности. Иностранцы получают ту же помощь по потребности, с учётом разницы экономик США и своей страны; в помощь входят жильё, питание и дорога дважды в год.",
+  "tags": [
+   "Yale",
+   "need-blind",
+   "финпомощь иностранцам",
+   "100% потребности",
+   "international"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admissions.yale.edu/international",
+  "excerpt": "Yale is one of only a handful of American universities that considers all applicants for admission without regard to their ability to pay and meets 100% of every family’s demonstrated financial need. … International students are eligible for the same need-based financial aid as domestic applicants.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-princeton-need-blind-international",
+  "topic": "scholarships",
+  "title": "Princeton: need-blind, полная потребность иностранцев покрывается как у американцев",
+  "text": "Приём в Princeton need-blind: запрос помощи не мешает зачислению. Полная потребность зачисленных иностранцев покрывается так же, как у студентов из США, помощь — грантом, а не займом. Стипендий за академические или спортивные успехи (merit) нет.",
+  "tags": [
+   "Princeton",
+   "need-blind",
+   "грант",
+   "финпомощь иностранцам",
+   "no loans"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.princeton.edu/apply/international-students",
+  "excerpt": "The full need of all admitted international students is met the same as it is for students from the United States. Princeton admission is need-blind — there is no disadvantage in the admission process for financial aid applicants.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-amherst-need-blind-international",
+  "topic": "scholarships",
+  "title": "Amherst: need-blind для иностранцев и 100% рассчитанной потребности",
+  "text": "Amherst College принимает и американцев, и иностранцев по политике need-blind — без учёта потребности в помощи — и покрывает 100% рассчитанной потребности зачисленных иностранцев, подавших на помощь.",
+  "tags": [
+   "Amherst",
+   "need-blind",
+   "liberal arts college",
+   "финпомощь иностранцам"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.amherst.edu/admission/apply/international",
+  "excerpt": "Amherst College follows a need-blind admission policy for all students—domestic and international. … Amherst meets 100% of calculated financial need for all international students who are admitted to the college and apply for need-based financial aid.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-dartmouth-need-blind-international",
+  "topic": "scholarships",
+  "title": "Dartmouth: need-blind для иностранцев с Class of 2026",
+  "text": "Dartmouth распространил need-blind приём на всех иностранцев начиная с Class of 2026 и покрывает доказанную потребность всех зачисленных, включая студентов из других стран. В помощь иностранцам входит и дорога в США.",
+  "tags": [
+   "Dartmouth",
+   "need-blind",
+   "финпомощь иностранцам",
+   "international"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://financialaid.dartmouth.edu/apply-aid/international-students",
+  "excerpt": "Dartmouth College meets the demonstrated need of all admitted undergraduates, including those from other countries. … Dartmouth has expanded its longstanding need-blind admissions policy to include all international citizens, beginning with the Class of 2026.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-bowdoin-need-blind-international",
+  "topic": "scholarships",
+  "title": "Bowdoin: need-blind для иностранцев",
+  "text": "Bowdoin College принимает иностранцев без учёта способности семьи платить и покрывает полную рассчитанную потребность каждого зачисленного студента, включая иностранцев. Bowdoin называет себя одним из 11 вузов США с такой политикой.",
+  "tags": [
+   "Bowdoin",
+   "need-blind",
+   "liberal arts",
+   "финпомощь иностранцам"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+  "excerpt": "Bowdoin is one of only eleven colleges and universities in the U.S. that are need-blind (your ability to pay is never a factor or barrier to admission) and meets the full calculated need of every student we admit, including international students.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-stanford-need-aware-international",
+  "topic": "scholarships",
+  "title": "Stanford: для иностранцев запрос помощи учитывается при приёме (need-aware)",
+  "text": "Stanford need-blind только для граждан и резидентов США и некоторых других категорий. У иностранцев запрос финпомощи учитывается при решении о приёме, и отбор становится строже. Иностранец, который при подаче отказался от помощи, не сможет запросить её все четыре года.",
+  "tags": [
+   "Stanford",
+   "need-aware",
+   "финпомощь иностранцам",
+   "international",
+   "не need-blind"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.stanford.edu/apply/international/index.html",
+  "excerpt": "For international citizens who indicate on their application that they will be applying for financial aid, that request will be a factor in our admission evaluation, making the process more selective. … are not eligible to apply for financial aid at any time during their four years at Stanford.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-testing-english",
+  "topic": "tests",
+  "title": "MIT: SAT или ACT обязательны, английский тест — настоятельно рекомендован",
+  "text": "MIT требует SAT или ACT от поступающих на первый курс (принимает и бумажный, и цифровой SAT; эссе SAT не нужно). Минимальных баллов SAT/ACT нет. Тем, кто пользуется английским меньше 5 лет или не говорит на нём дома или в школе, MIT настоятельно рекомендует сдать тест по английскому (TOEFL, IELTS, Duolingo, PTE, Cambridge).",
+  "tags": [
+   "MIT",
+   "SAT",
+   "ACT",
+   "test-required",
+   "TOEFL",
+   "IELTS",
+   "Duolingo",
+   "test policy 2027"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/tests-scores/",
+  "excerpt": "We do not have cutoff or recommended scores for the ACT or SAT as scores are evaluated within an applicant’s context. … we strongly recommend providing the results of an English proficiency exam if you have been using English for fewer than five years or do not speak English at home or in school",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-harvard-testing-required",
+  "topic": "tests",
+  "title": "Harvard: SAT или ACT обязательны; иностранцам обычно не дают fee waiver на SAT",
+  "text": "Harvard требует SAT или ACT. В исключительных случаях, если тест недоступен, можно подать AP, IB, A-level или результаты национальных выпускных экзаменов. Иностранцы, обучающиеся в школах вне США, обычно не могут получить fee waiver на SAT/ACT. Тест по английскому не обязателен, а TOEFL/IELTS/Duolingo не заменяют SAT/ACT.",
+  "tags": [
+   "Harvard",
+   "SAT",
+   "ACT",
+   "test-required",
+   "fee waiver SAT",
+   "TOEFL"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+  "excerpt": "Harvard requires the SAT or ACT to meet its standardized testing requirement. … Students who are non-US citizens attending secondary schools outside the US are not typically eligible for SAT or ACT fee waivers.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-yale-testing-required",
+  "topic": "tests",
+  "title": "Yale: SAT или ACT обязательны и для иностранцев",
+  "text": "Иностранцы выполняют те же требования к тестам, что и американцы: на первый курс нужно подать SAT или ACT. Национальные выпускные экзамены и тесты по английскому требование Yale не заменяют.",
+  "tags": [
+   "Yale",
+   "SAT",
+   "ACT",
+   "test-required",
+   "standardized testing"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admissions.yale.edu/international",
+  "excerpt": "First-year and transfer applicants must submit scores from the SAT or ACT. Scores from other exams, including international leaving exams or English proficiency exams will not fulfill Yale’s testing requirement.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-brown-testing-required",
+  "topic": "tests",
+  "title": "Brown: SAT или ACT обязательны с цикла 2024-25",
+  "text": "Brown вернул обязательные SAT или ACT для поступающих на первый курс с цикла 2024-25; баллы суперскорят, эссе SAT и ACT Writing необязательны, минимальных баллов нет. При Early Decision тесты нужно сдать до последней октябрьской даты, при Regular Decision — до последней декабрьской.",
+  "tags": [
+   "Brown",
+   "SAT",
+   "ACT",
+   "test-required",
+   "superscore",
+   "Early Decision"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.brown.edu/first-year/standardized-tests",
+  "excerpt": "Brown University has returned to a policy requiring standardized test scores (either SAT or ACT scores) for first-year applicants beginning with the 2024-25 admission cycle.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-stanford-testing-required",
+  "topic": "tests",
+  "title": "Stanford: SAT или ACT обязательны; тест по английскому не требуется",
+  "text": "Stanford требует SAT или ACT, предпочтения между ними нет и минимальных баллов нет. Тесты по английскому не заменяют SAT/ACT; сами по себе они не обязательны, но свободный английский — условие приёма.",
+  "tags": [
+   "Stanford",
+   "SAT",
+   "ACT",
+   "test-required",
+   "TOEFL"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.stanford.edu/apply/first-year/testing.html",
+  "excerpt": "ACT or SAT scores are required. … There are no minimum test scores required to be admitted to Stanford, and there is no score that guarantees admission.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-princeton-test-optional-2027",
+  "topic": "tests",
+  "title": "Princeton: на осень 2027 — test-optional, с осени 2028 SAT/ACT обязательны",
+  "text": "Для поступающих на осень 2027 (цикл 2026-27) Princeton остаётся test-optional, и подача без SAT/ACT не ставит в невыгодное положение. С цикла 2027-28 (поступление осенью 2028) SAT или ACT снова обязательны.",
+  "tags": [
+   "Princeton",
+   "test-optional",
+   "SAT",
+   "ACT",
+   "2027",
+   "2028"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.princeton.edu/apply/standardized-testing",
+  "excerpt": "For first-year and transfer applicants seeking to enroll in fall 2027, Princeton remains test optional. … First-year and transfer applicants seeking to enroll in fall 2028 will need to submit either SAT or ACT scores.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-deadlines-2027",
+  "topic": "admissions",
+  "title": "MIT: Early Action до 1 ноября, Regular Action до 4 января, сбор $75",
+  "text": "В MIT два цикла: Early Action (заявка до 1 ноября, решение в середине декабря) и Regular Action (до 4 января, решение в середине марта); сбор за заявку $75 или fee waiver. Подать можно только один раз за год. EA в MIT не обязывающий и не single-choice, но правила других вузов (ED, REA) нужно соблюдать.",
+  "tags": [
+   "MIT",
+   "Early Action",
+   "Regular Action",
+   "дедлайн",
+   "deadline",
+   "application fee"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+  "excerpt": "Early Action (EA) applications are due November 1 and admission decisions are released in mid-December. … Regular Action (RA) applications are due January 4 and admission decisions are released in mid-March. … Application fee of $75",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-required-documents",
+  "topic": "admissions",
+  "title": "MIT: какие документы нужны",
+  "text": "Для MIT нужны: анкета MIT (своя система, не Common App), Secondary School Report с транскриптом, письмо школьного консультанта, две рекомендации учителей (лучше одна — от учителя математики или естественных наук, другая — гуманитарных наук или языка), SAT или ACT.",
+  "tags": [
+   "MIT",
+   "рекомендации",
+   "teacher recommendation",
+   "Secondary School Report",
+   "документы",
+   "hujjatlar"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
+  "excerpt": "We require two letters of recommendation from teachers, which you can request through the application. We recommend one letter from a math or science teacher, and one from a humanities, social science, or language teacher.",
+  "as_of": "2026-12, приём 2027",
+  "kind": "official"
+ },
+ {
+  "id": "us-mit-transcript-predicted",
+  "topic": "admissions",
+  "title": "MIT: какие оценки и экзамены входят в транскрипт иностранца",
+  "text": "Транскрипт должен включать оценки за три года и результаты внешних экзаменов, которые нужны для поступления в вузы своей страны. Если итоговых оценок ещё нет, присылают прогнозные; финальные оценки нужны только от зачисленных. Подают обычно в начале последнего года школы, большинству абитуриентов 17–19 лет.",
+  "tags": [
+   "MIT",
+   "транскрипт",
+   "transcript",
+   "прогнозные оценки",
+   "predicted grades",
+   "последний класс"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://mitadmissions.org/apply/firstyear/international/",
+  "excerpt": "Your high school transcript should include three years of grades and the results of any external examinations … Most U.S. students apply to MIT at the beginning of their final year of high/secondary school, and international applicants should do the same.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-harvard-translations",
+  "topic": "admissions",
+  "title": "Harvard: переводы документов — не самому, можно учителю английского",
+  "text": "Переводить оценки и рекомендации самому нельзя, но профессиональный переводчик не обязателен — подойдёт, например, учитель английского. В переводе указывают имя переводчика, его отношение к абитуриенту и контакты; при использовании ИИ-переводчика нужна пометка, какой инструмент использован, и подтверждение проверки. К переводу всегда прикладывают копию оригинала.",
+  "tags": [
+   "перевод документов",
+   "translation",
+   "Harvard",
+   "рекомендации",
+   "tarjima"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+  "excerpt": "you should not translate the documents yourself. You do not need, however, to hire a professional translator. … A copy of the original (untranslated) document should always accompany the translated version.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-stanford-translations",
+  "topic": "admissions",
+  "title": "Stanford: транскрипт и рекомендации — с переводом, тест по английскому не нужен",
+  "text": "Транскрипты и рекомендации учителей нужно перевести на английский и приложить оригиналы; переводить самому нельзя, лучше попросить учителя английского или сотрудника школы. Тесты по английскому Stanford не требует.",
+  "tags": [
+   "Stanford",
+   "перевод",
+   "translation",
+   "English test",
+   "рекомендации"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.stanford.edu/apply/international/index.html",
+  "excerpt": "Yes, transcripts and teacher recommendations must be translated into English. Original copies must also be submitted when applicable. Applicants cannot translate the documents themselves. … No, we do not require any English proficiency exams.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-princeton-english-test",
+  "topic": "tests",
+  "title": "Princeton: тест по английскому обязателен, если английский не родной и школа не англоязычная",
+  "text": "Если английский не родной и обучение в школе не на английском, Princeton требует TOEFL, IELTS Academic, Duolingo или PTE Academic. Не нужно, если английский родной или не менее трёх лет учёбы в школе на английском. Формы учителей и консультанта можно заполнить на другом языке, но перевести официально (платный перевод не обязателен).",
+  "tags": [
+   "Princeton",
+   "TOEFL",
+   "IELTS",
+   "Duolingo",
+   "PTE",
+   "английский"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://admission.princeton.edu/apply/international-students",
+  "excerpt": "If English is not your native language and you are attending a school where English is not the language of instruction, you must take the Test of English as a Foreign Language … Translations can be provided by an official in your school, or a third party, but paid translations are not required.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-amherst-english-required",
+  "topic": "tests",
+  "title": "Amherst: SAT/ACT необязательны, тест по английскому обязателен",
+  "text": "В Amherst SAT и ACT необязательны, а иностранцы с неродным английским обязаны подать TOEFL iBT, IELTS Academic или Duolingo — если последние два года школы не проходили на английском. Условного зачисления и курсов английского нет.",
+  "tags": [
+   "Amherst",
+   "test-optional",
+   "TOEFL",
+   "IELTS",
+   "Duolingo",
+   "английский"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.amherst.edu/admission/apply/international",
+  "excerpt": "Optional testing: SAT or ACT … Amherst does not offer provisional admission for applicants, nor do we provide English-as-a-Second-Language instruction.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-i20-sevis",
+  "topic": "admissions",
+  "title": "I-20 и сбор SEVIS: шаги к визе F-1",
+  "text": "После зачисления в вуз, сертифицированный SEVP, студент получает форму I-20; её подписывают студент и сотрудник вуза (DSO), до 18 лет — родители. По данным из I-20 оплачивают сбор I-901 SEVIS — до выдачи визы. Тип визы должен совпадать с типом I-20 (F-1 для учёбы на степень).",
+  "tags": [
+   "I-20",
+   "F-1",
+   "SEVIS",
+   "SEVP",
+   "студенческая виза США",
+   "viza"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+  "excerpt": "You and your DSO must both sign the Form I-20. If you are under age 18, your parents must sign the Form I-20 for you. … Your type of student visa must match the type of Form I-20 you have (e.g., F-1 or M-1).",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-f1-entry-30-days",
+  "topic": "admissions",
+  "title": "Виза F-1: выдают до 365 дней до начала учёбы, въезд — не раньше 30 дней",
+  "text": "Студенческую визу можно получить до 365 дней до даты начала программы, а въехать в США — не раньше чем за 30 дней до даты в I-20. Оригинал I-20 нужен на собеседовании и при въезде (не в багаже).",
+  "tags": [
+   "F-1",
+   "I-20",
+   "въезд",
+   "visa interview",
+   "сроки визы"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+  "excerpt": "can be issued up to 365 days in advance of your course of study start date. … You may arrive up to 30 days before the start date listed on your Form I-20",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "us-f1-on-campus-work",
+  "topic": "admissions",
+  "title": "F-1: работа на кампусе — до 20 часов в неделю во время учёбы",
+  "text": "Студенты F-1 могут работать на кампусе (например, в книжном магазине или кафе вуза) не больше 20 часов в неделю во время семестра; разрешение оформляют через DSO вуза.",
+  "tags": [
+   "F-1",
+   "работа",
+   "on-campus employment",
+   "20 часов",
+   "ish"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://studyinthestates.dhs.gov/students/work/working-in-the-united-states",
+  "excerpt": "If you participate in on-campus employment, you may not work more than 20 hours per week when school is in session.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-educationusa-tashkent",
+  "topic": "uzbekistan",
+  "title": "EducationUSA в Ташкенте: бесплатные консультации по поступлению в США",
+  "text": "Консультационный центр EducationUSA при посольстве США в Ташкенте каждый четверг проводит бесплатные групповые встречи (обычно на английском). Индивидуальная консультация — по записи и только после групповой сессии «Five Steps to U.S. Study»; такие сессии проводят и на узбекском и русском.",
+  "tags": [
+   "EducationUSA",
+   "Ташкент",
+   "посольство США",
+   "бесплатная консультация",
+   "AQSh elchixonasi",
+   "Five Steps"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/educationusa-advising-center/",
+  "excerpt": "Every Thursday, the EducationUSA Advising Center organizes free group advising sessions. … Please note that students must attend a group session entitled “Five Steps to U.S. Study” prior to meeting with an adviser.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-educationusa-el-yurt-umidi",
+  "topic": "uzbekistan",
+  "title": "Новый центр EducationUSA при фонде «Эл-юрт умиди» (30.11.2026)",
+  "text": "30 ноября 2026 посольство США и фонд «Эл-юрт умиди» открыли новый центр EducationUSA в Ташкенте; с центрами в Ташкенте, Карши и Намангане в Узбекистане их стало четыре. Новый центр делает упор на STEM-направления.",
+  "tags": [
+   "EducationUSA",
+   "El-Yurt Umidi",
+   "Эл-юрт умиди",
+   "Карши",
+   "Наманган",
+   "консультации"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/new-educationusa-center-tashkent/",
+  "excerpt": "With existing advising centers in Tashkent, Qarshi, and Namangan, today’s event brings the size of the network in Uzbekistan to four centers.",
+  "as_of": "2026-11-30",
+  "kind": "official"
+ },
+ {
+  "id": "gb-ucas-2027-deadlines",
+  "topic": "admissions",
+  "title": "UCAS 2027: 15 октября 2026 (Оксбридж, медицина) и 13 января 2027",
+  "text": "Для курсов с началом в 2027: заявки в Oxford и Cambridge и на большинство программ медицины, стоматологии и ветеринарии — до 15 октября 2026, 18:00 по Великобритании; на большинство остальных программ — до 13 января 2027, 18:00 (гарантированное равное рассмотрение). Отправить заявку можно с 1 сентября 2026, и только с готовой рекомендацией.",
+  "tags": [
+   "UCAS",
+   "дедлайн",
+   "15 October",
+   "13 January",
+   "Oxford",
+   "Cambridge",
+   "медицина",
+   "equal consideration"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+  "excerpt": "Equal consideration date for applications to the universities of Oxford and Cambridge, and for most courses in medicine, dentistry, and veterinary medicine/science … Submit your UCAS application by 13 January to guarantee equal consideration by universities and colleges.",
+  "as_of": "2027 entry",
+  "kind": "official"
+ },
+ {
+  "id": "gb-ucas-2027-late-dates",
+  "topic": "admissions",
+  "title": "UCAS 2027: после 30 июня — Clearing, последний срок 23 сентября 2027",
+  "text": "Заявки, полученные до 30 июня 2027 (18:00), уходят в вузы, позже — автоматически в Clearing. Clearing открывается 2 июля 2027, последний срок заявок на 2027 — 23 сентября 2027. Многие вузы принимают заявки иностранцев и позже 13 января, ближе к началу курса.",
+  "tags": [
+   "UCAS",
+   "Clearing",
+   "поздняя подача",
+   "international",
+   "30 June",
+   "23 September"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+  "excerpt": "Applications received by this deadline will be sent to universities and colleges … Many universities and colleges will continue to accept applications from international students until later in the year, nearer the beginning of the course.",
+  "as_of": "2027 entry",
+  "kind": "official"
+ },
+ {
+  "id": "gb-ucas-choices-fee-2027",
+  "topic": "admissions",
+  "title": "UCAS: до 5 вариантов, сбор £34,50, Оксбридж — только один",
+  "text": "В заявке UCAS можно указать до пяти вариантов (курсы одного или разных вузов). Для 2027 entry сбор — £34,50 за до пяти вариантов. На медицину, стоматологию и ветеринарию — не больше четырёх вариантов; обычно можно подать только на один курс либо в Oxford, либо в Cambridge.",
+  "tags": [
+   "UCAS",
+   "5 choices",
+   "пять вариантов",
+   "сбор",
+   "application fee",
+   "Oxford",
+   "Cambridge",
+   "medicine"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
+  "excerpt": "For 2027 entry, the application fee is £34.50 for up to five choices. … For these subjects you can only apply to a maximum of four courses in any one of medicine, dentistry, veterinary medicine or veterinary science. … Usually you can only apply to one course at either the University of Oxford or the University of Cambridge.",
+  "as_of": "2027 entry",
+  "kind": "official"
+ },
+ {
+  "id": "gb-ucas-personal-statement-format",
+  "topic": "essays",
+  "title": "Personal statement UCAS: три вопроса, 4 000 символов",
+  "text": "Personal statement UCAS теперь — три отдельных вопроса вместо одного текста: 1) почему этот курс; 2) как учёба подготовила к нему; 3) что ещё сделано вне учёбы и чем это полезно. Общий лимит — 4 000 символов с пробелами, минимум 350 символов на каждый ответ.",
+  "tags": [
+   "personal statement",
+   "UCAS",
+   "мотивационное письмо",
+   "4000 characters",
+   "три вопроса",
+   "insho"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement",
+  "excerpt": "Each answer will have a minimum character count of 350 characters, which is clearly labelled on the question boxes, along with an overall character counter, so you can keep track. The 4,000 overall character limit (including spaces) remains the same … Question 1: Why do you want to study this course or subject?",
+  "as_of": "2026-12, 2027 entry",
+  "kind": "official"
+ },
+ {
+  "id": "gb-edinburgh-uzbekistan",
+  "topic": "admissions",
+  "title": "Edinburgh: с аттестатом Узбекистана — сначала foundation year",
+  "text": "Абитуриентам из Узбекистана с аттестатом о среднем образовании Эдинбургский университет обычно требует foundation year перед бакалавриатом: аттестат со средним 70% и выше плюс признанная программа foundation. Для прямого поступления этот аттестат не принимают; путь — International Foundation Programme вуза.",
+  "tags": [
+   "Edinburgh",
+   "Uzbekistan",
+   "foundation year",
+   "аттестат",
+   "шаходатнома",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.ed.ac.uk/studying/international/country/asia/central-west-asia/uzbekistan",
+  "excerpt": "Applicants from Uzbekistan with a Certificate of Secondary Education would normally be required to complete a foundation year before beginning an undergraduate programme at Edinburgh. … The University of Edinburgh does not currently accept the above national qualification for direct entry to undergraduate study.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-birmingham-uzbekistan",
+  "topic": "admissions",
+  "title": "Birmingham: аттестат 11 класса + foundation или 2 года вуза",
+  "text": "Бирмингемский университет рассматривает на бакалавриат обладателей аттестата 11 класса вместе с подходящей программой foundation или после двух лет учёбы в признанном вузе. A-level и IB принимают напрямую.",
+  "tags": [
+   "Birmingham",
+   "Uzbekistan",
+   "foundation",
+   "Attestat",
+   "11 класс",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.birmingham.ac.uk/study/international/country/uzbekistan",
+  "excerpt": "Holders of the Certificate of Secondary Education (Attestat o srednem obrazovanii) at grade 11 and a suitable foundation programme (or 2 years study at a recognised higher education institution) will be considered for entry to our Bachelor degree programmes.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-nottingham-uzbekistan",
+  "topic": "admissions",
+  "title": "Nottingham: с шаходатномой — foundation, после 1–2 курсов вуза — сразу на 1 курс",
+  "text": "Ноттингемский университет обычно требует от выпускников с шаходатномой (O'rta Ma'lumot To'g'risida Shahodatnoma) пройти foundation. После одного-двух лет учёбы в признанном вузе можно претендовать на первый курс: средний балл 4 («хорошо») для социальных наук и 3 для естественных и инженерных.",
+  "tags": [
+   "Nottingham",
+   "Uzbekistan",
+   "foundation",
+   "shahodatnoma",
+   "1 курс вуза",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/country-info/countryinformation/uzbekistan.aspx",
+  "excerpt": "are typically required to complete a foundation course … However, if you have completed one or two years of study at a recognised institution, you may be eligible for year one entry.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-lse-uzbekistan",
+  "topic": "admissions",
+  "title": "LSE не принимает аттестат Узбекистана для поступления",
+  "text": "Лондонская школа экономики (LSE) не считает аттестат о полном среднем образовании Узбекистана достаточным для поступления; публикует требования для A-level и IB и рассматривает другие международные квалификации.",
+  "tags": [
+   "LSE",
+   "Uzbekistan",
+   "аттестат",
+   "A-level",
+   "IB",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.lse.ac.uk/study-at-lse/international-students/uzbekistan",
+  "excerpt": "The Certificate of Completed Secondary Education isn't acceptable as an entry qualification for LSE.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-manchester-socsci-uzbekistan",
+  "topic": "admissions",
+  "title": "Manchester (социальные науки): аттестат — не для прямого поступления",
+  "text": "Школа социальных наук Манчестерского университета требует от абитуриентов из Узбекистана A-level, IB или признанную британскую программу foundation, а также английский на уровне IELTS 6.5 (не ниже 6 по каждой части). Аттестат для прямого поступления не принимают.",
+  "tags": [
+   "Manchester",
+   "Uzbekistan",
+   "foundation",
+   "IELTS 6.5",
+   "UK",
+   "социальные науки"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.socialsciences.manchester.ac.uk/study/international-students/country-specific-information/asia/",
+  "excerpt": "You will also need a suitable English Language qualification equivalent to IELTS 6.5 overall with no lower than 6 in any component. … We do not accept the Certificate of Secondary Education for direct entry to our undergraduate courses.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-manchester-foundation-13-years",
+  "topic": "admissions",
+  "title": "Manchester: при школе короче 13 лет без A-level/IB обычно нужен foundation",
+  "text": "Манчестерский университет поясняет: тем, кто учился в стране, где школа длится меньше 13 лет, и не сдавал A-level или IB, может понадобиться foundation-курс перед бакалавриатом в Великобритании.",
+  "tags": [
+   "foundation year",
+   "13 лет школы",
+   "UK",
+   "Manchester",
+   "A-level",
+   "IB"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.manchester.ac.uk/study/international/admissions/foundation-courses/",
+  "excerpt": "Students who have studied in a country with fewer than 13 years of school, and have not taken A-levels or the International Baccalaureate Diploma, may need to complete a foundation course before they enrol for a UK university degree.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-exeter-uzbekistan",
+  "topic": "admissions",
+  "title": "Exeter: шаходатнома — через foundation, после 1 курса вуза — International Year One",
+  "text": "Эксетерский университет требует от выпускников с шаходатномой пройти foundation. Окончившие первый курс бакалавриата по профильному направлению в аккредитованном вузе Узбекистана рассматриваются на программы International Year One.",
+  "tags": [
+   "Exeter",
+   "Uzbekistan",
+   "foundation",
+   "International Year One",
+   "shahodatnoma",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.exeter.ac.uk/international-students/uzbekistan/",
+  "excerpt": "Students holding the high school qualification O'rta Ma'lumot To'g'risida Shahodatnoma (Certificate of Completed Secondary Education) will be required to undertake a foundation course … Students who have completed the first year of an undergraduate degree, in a relevant subject, from an accredited Uzbek university, will be considered for entry to one of our",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-qmul-uzbekistan",
+  "topic": "admissions",
+  "title": "Queen Mary: аттестат — на Foundation, напрямую — с A-level или IB",
+  "text": "Queen Mary University of London принимает аттестат об общем среднем образовании Узбекистана на свои Foundation-курсы. На бакалавриат напрямую рассматривают с A-level или IB, иногда — с признанными foundation-квалификациями.",
+  "tags": [
+   "Queen Mary",
+   "QMUL",
+   "Uzbekistan",
+   "foundation",
+   "attestat",
+   "A-level"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.qmul.ac.uk/international-students/regions/turkiye-caucasus-and-central-asia/entry-requirements/uzbekistan/",
+  "excerpt": "The following qualifications from Uzbekistan will be considered for entry onto a Queen Mary Foundation course: … Students who have successfully completed A-Levels or the International Baccalaureate will be considered for direct entry onto our undergraduate degrees.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-liverpool-uzbekistan",
+  "topic": "admissions",
+  "title": "Liverpool: с аттестатом — Foundation Certificate; с SAT, A-level или IB — сразу на 1 курс",
+  "text": "Ливерпульский университет советует выпускникам с аттестатом Узбекистана пройти Foundation Certificate в University of Liverpool International College. С A-level, дипломом IB (не меньше 28 баллов) или SAT можно подавать сразу на первый курс.",
+  "tags": [
+   "Liverpool",
+   "Uzbekistan",
+   "SAT",
+   "foundation",
+   "прямое поступление",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.liverpool.ac.uk/international/countries/uzbekistan.php",
+  "excerpt": "Students offering A levels, the International Baccalaureate Diploma with a minimum of 28 points or SATs can apply for direct entry to year one of undergraduate courses.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-student-visa-basics",
+  "topic": "admissions",
+  "title": "Student visa (UK): условия, сроки подачи, сбор £558",
+  "text": "Student visa — с 16 лет при наличии места на курсе у лицензированного спонсора, денег на жизнь и обучение и знания английского (в 16–17 лет — согласие родителей). Подать из-за рубежа можно не раньше чем за 6 месяцев до начала курса, решение обычно за 3 недели. Сбор — £558, отдельно оплачивается медицинский сбор (healthcare surcharge). На бакалавриате с 18 лет можно оставаться до 5 лет.",
+  "tags": [
+   "Student visa",
+   "виза в Великобританию",
+   "CAS",
+   "£558",
+   "UKVI",
+   "talaba vizasi"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/student-visa",
+  "excerpt": "The earliest you can apply for a visa is 6 months before you start your course. … £558 to apply for a Student visa from outside the UK",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-immigration-health-surcharge",
+  "topic": "admissions",
+  "title": "Медицинский сбор для студентов UK — £776 в год",
+  "text": "Студенты (и их иждивенцы) платят immigration health surcharge £776 за каждый год визы — например, £1 552 за визу на 2 года.",
+  "tags": [
+   "IHS",
+   "healthcare surcharge",
+   "медицинский сбор",
+   "Student visa",
+   "UK"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay",
+  "excerpt": "£776 per year for students, their dependants, and those on a Youth Mobility Scheme visa, for example £1,552 for a 2-year visa",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-student-visa-funds",
+  "topic": "admissions",
+  "title": "Student visa: деньги на жизнь — £1 570 (Лондон) или £1 203 в месяц",
+  "text": "Кроме платы за первый учебный год, нужно подтвердить деньги на жизнь: £1 570 в месяц в Лондоне или £1 203 в месяц вне Лондона, максимум за 9 месяцев. Деньги должны лежать на счёте не меньше 28 дней подряд, и конец этого периода — не раньше чем за 31 день до подачи.",
+  "tags": [
+   "Student visa",
+   "подтверждение средств",
+   "maintenance",
+   "London",
+   "28 days",
+   "bank statement"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/student-visa/money",
+  "excerpt": "£1,570 per month (for up to 9 months) for courses in London … £1,203 per month (for up to 9 months) for courses outside London … You must have this money for at least 28 days in a row.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-student-visa-english-b2",
+  "topic": "tests",
+  "title": "Student visa: английский уровня B2 для бакалавриата",
+  "text": "Для учёбы на уровне степени и выше нужен английский, эквивалентный CEFR B2 (ниже уровня степени — B1). Для программ степени уровень английского оценивает сам вуз-спонсор.",
+  "tags": [
+   "B2",
+   "CEFR",
+   "Student visa",
+   "английский",
+   "IELTS",
+   "UKVI"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/student-visa/knowledge-of-english",
+  "excerpt": "Degree level or above … level B2",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-tb-test-uzbekistan",
+  "topic": "admissions",
+  "title": "Для визы в UK гражданам Узбекистана нужен тест на туберкулёз",
+  "text": "Узбекистан — в списке стран, жителям которых для въезда в Великобританию больше чем на 6 месяцев нужен тест на туберкулёз в одобренной клинике.",
+  "tags": [
+   "TB test",
+   "туберкулёз",
+   "Student visa",
+   "Uzbekistan",
+   "UK"
+  ],
+  "countries": [
+   "GB",
+   "UZ"
+  ],
+  "source_url": "https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk",
+  "excerpt": "Ukraine Uzbekistan Vanuatu",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "gb-graduate-route",
+  "topic": "admissions",
+  "title": "Graduate visa: 18 месяцев при подаче с 1 января 2027",
+  "text": "После успешного окончания курса в UK можно получить Graduate visa: 2 года при подаче до 31 декабря 2026, 18 месяцев — при подаче с 1 января 2027 (после PhD — 3 года). Подают из Великобритании до окончания студенческой визы; сбор £937 и медицинский сбор, обычно £1 035 за год.",
+  "tags": [
+   "Graduate Route",
+   "Graduate visa",
+   "работа после учёбы",
+   "post-study work",
+   "18 months"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/graduate-visa",
+  "excerpt": "2 years if you apply on or before 31 December 2026 … 18 months if you apply on or after 1 January 2027 … pay the £937 application fee",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-study-permit-funds",
+  "topic": "admissions",
+  "title": "Канада: для study permit — 23 448 CAD в год сверх платы за учёбу",
+  "text": "Для study permit нужно показать средства на первый год учёбы. При подаче с 1 сентября 2026 сумма на одного человека — 23 448 CAD в год без учёта платы за обучение и дороги (для Квебека — свои суммы для CAQ).",
+  "tags": [
+   "study permit",
+   "Канада",
+   "proof of funds",
+   "23,448",
+   "CAQ",
+   "IRCC"
+  ],
+  "countries": [
+   "CA"
+  ],
+  "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+  "excerpt": "If you apply on or after September 1, 2026 … Amount required per year (excluding tuition and transportation costs) (in CAN$) … you must show you have enough financial resources for the first year of your studies.",
+  "as_of": "2026-09 (заявления с 01.09.2026)",
+  "kind": "official"
+ },
+ {
+  "id": "ca-pal-tal",
+  "topic": "admissions",
+  "title": "Канада: для study permit обычно нужно письмо провинции (PAL/TAL)",
+  "text": "Для study permit обычно нужно письмо-подтверждение провинции или территории (PAL/TAL). Письмо действует только в своём «годе лимита»: для 2027 — до 31 декабря 2027; письмо прошлого года не подходит.",
+  "tags": [
+   "PAL",
+   "TAL",
+   "study permit",
+   "Канада",
+   "cap",
+   "лимит виз"
+  ],
+  "countries": [
+   "CA"
+  ],
+  "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/provincial-attestation-letter.html",
+  "excerpt": "usually required to apply for a study permit. … until December 31, 2027, for the 2027 study permit cap year … You can't apply with a PAL/TAL that was issued during a previous study permit cap year.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-off-campus-work",
+  "topic": "admissions",
+  "title": "Канада: работа вне кампуса — до 24 часов в неделю",
+  "text": "Во время учебных семестров студенты с правом на работу могут работать вне кампуса до 24 часов в неделю, на плановых каникулах — без ограничения часов.",
+  "tags": [
+   "Канада",
+   "работа",
+   "24 hours",
+   "off-campus",
+   "study permit"
+  ],
+  "countries": [
+   "CA"
+  ],
+  "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+  "excerpt": "You can work up to 24 hours per week. … work unlimited hours off campus",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-waterloo-uzbekistan",
+  "topic": "admissions",
+  "title": "Waterloo (Computer Science): аттестат Узбекистана — общее требование",
+  "text": "Для программы Computer Science университета Ватерлоо общее требование для выпускников школ Узбекистана — аттестат о полном среднем образовании; по программе — математика старших классов (алгебра и анализ), английский и ещё один предмет. Тест по английскому нужен, если последние 4 года учёбы были не на английском.",
+  "tags": [
+   "Waterloo",
+   "Canada",
+   "Uzbekistan",
+   "аттестат",
+   "Computer Science",
+   "прямое поступление"
+  ],
+  "countries": [
+   "CA",
+   "UZ"
+  ],
+  "source_url": "https://uwaterloo.ca/future-students/admissions/admission-requirements/computer-science/high-school/international/uzbekistan",
+  "excerpt": "Senior-level Mathematics including algebra (pre-calculus) and calculus, senior-level English, and one other senior-level course … Certificate of Complete Secondary Education.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-queens-uzbekistan",
+  "topic": "admissions",
+  "title": "Queen's University: общее требование — диплом академического лицея",
+  "text": "Университет Queen's (Канада) для выпускников из Узбекистана указывает общим требованием диплом академического лицея (Akademik Litsey Diplomi); по программам добавляются профильные предметы старших классов.",
+  "tags": [
+   "Queen's University",
+   "Canada",
+   "академический лицей",
+   "Akademik Litsey Diplomi",
+   "litsey"
+  ],
+  "countries": [
+   "CA",
+   "UZ"
+  ],
+  "source_url": "https://www.queensu.ca/admission/applying/admission-requirements/uzbekistan",
+  "excerpt": "General Requirements Akademik Litsey Diplomi (Diploma of Academic Lyceum)",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-memorial-uzbekistan",
+  "topic": "admissions",
+  "title": "Memorial University: диплом лицея или аттестат об общем среднем образовании",
+  "text": "Memorial University of Newfoundland принимает от выпускников из Узбекистана диплом академического лицея или аттестат об общем среднем образовании.",
+  "tags": [
+   "Memorial University",
+   "Canada",
+   "лицей",
+   "аттестат",
+   "Uzbekistan"
+  ],
+  "countries": [
+   "CA",
+   "UZ"
+  ],
+  "source_url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/uzbekistan/",
+  "excerpt": "Diploma of Academic Lyceum or Certificate of General Secondary Education",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ca-ontario-ouac",
+  "topic": "admissions",
+  "title": "Онтарио: заявки на очное обучение — через OUAC",
+  "text": "В университеты Онтарио (например, Waterloo) на очное обучение подают через Ontario Universities' Application Centre (OUAC); он пересылает заявку в каждый выбранный университет провинции.",
+  "tags": [
+   "OUAC",
+   "Ontario",
+   "Waterloo",
+   "Toronto",
+   "Canada",
+   "заявка"
+  ],
+  "countries": [
+   "CA"
+  ],
+  "source_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
+  "excerpt": "If you plan to be a full-time student, you'll apply to Waterloo through the Ontario Universities' Application Centre (OUAC). … The OUAC will send your application information to each Ontario university you apply to.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "hk-hkust-uzbekistan",
+  "topic": "admissions",
+  "title": "HKUST: аттестат или диплом лицея Узбекистана — напрямую, ориентир 4,5 из 5",
+  "text": "HKUST принимает напрямую аттестат об общем среднем образовании или диплом академического лицея Узбекистана; для оценки конкурентности — средний балл 4,5 и выше по 5-балльной шкале. Нужно приложить и свидетельство о базовом среднем образовании (9 классов). Набор 2027: подача с 2 октября 2026, приоритетный раунд до 25 ноября 2026, дальше по мере поступления до 30 июня 2027.",
+  "tags": [
+   "HKUST",
+   "Hong Kong",
+   "Гонконг",
+   "Uzbekistan",
+   "attestat",
+   "лицей",
+   "4.5"
+  ],
+  "countries": [
+   "HK",
+   "UZ"
+  ],
+  "source_url": "https://join.hkust.edu.hk/admissions/international-qualifications?general_requirement=46761",
+  "excerpt": "Certificate of General Secondary Education: overall average of 4.5 or above (5-point scale) … Diploma of Academic Lyceum: overall average of 4.5 or above (5-point scale) … Application on rolling basis from Nov. 26, 2026 onwards",
+  "as_of": "2027 intake",
+  "kind": "official"
+ },
+ {
+  "id": "hk-cuhk-not-listed",
+  "topic": "admissions",
+  "title": "CUHK: Узбекистана нет в списке — рассмотрение индивидуально",
+  "text": "В списке CUHK для иностранцев есть аттестаты Казахстана и Кыргызстана (оценка 4 по каждому предмету плюс 80% ЕНТ/ОРТ), а Узбекистана нет; не указанные страны рассматривают индивидуально. Другой путь — хотя бы один год бакалавриата в признанном вузе.",
+  "tags": [
+   "CUHK",
+   "Hong Kong",
+   "Гонконг",
+   "case-by-case",
+   "attestat",
+   "1 курс вуза"
+  ],
+  "countries": [
+   "HK",
+   "UZ"
+  ],
+  "source_url": "https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/requirements/",
+  "excerpt": "If your country / qualification is not listed here, your application will be considered on a case-by-case basis. … Completed at least one year of undergraduate study at a recognised university",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "hk-hku-routes",
+  "topic": "admissions",
+  "title": "HKU: подают по международным (IB, A-level, SAT/ACT/AP) или национальным экзаменам",
+  "text": "В HKU иностранцы подают на основе международного экзамена (IB Diploma, GCE A Level, SAT/ACT/AP и др.) или национального экзамена; также нужно подтвердить английский.",
+  "tags": [
+   "HKU",
+   "Hong Kong",
+   "SAT",
+   "AP",
+   "IB",
+   "A-level",
+   "Гонконг"
+  ],
+  "countries": [
+   "HK"
+  ],
+  "source_url": "https://admissions.hku.hk/node/141",
+  "excerpt": "(IB Diploma, GCE A Level, SAT / ACT / AP, etc) … You will also need to provide proof of proficiency in English language.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "hk-student-visa-sponsor",
+  "topic": "admissions",
+  "title": "Гонконг: студенческая виза через местного спонсора (обычно вуз)",
+  "text": "Для въезда на учёбу нужен местный спонсор — вуз, который зачислил, или частное лицо. Студент должен оплачивать учёбу, жильё и жизнь, не работая и без государственной помощи. Виза выдаётся электронно (e-Visa); срок пребывания — по длительности программы, до 6 лет.",
+  "tags": [
+   "Hong Kong",
+   "student visa",
+   "sponsor",
+   "e-Visa",
+   "Immigration Department",
+   "Гонконг"
+  ],
+  "countries": [
+   "HK"
+  ],
+  "source_url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+  "excerpt": "To apply for entry for study, the applicant should nominate a local sponsor. A local sponsor can either be the educational institution granting the acceptance or an individual.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "hk-student-work",
+  "topic": "admissions",
+  "title": "Гонконг: студентам — до 20 часов на кампусе и работа летом",
+  "text": "Иностранные студенты очного бакалавриата (от одного года) могут работать на кампусе до 20 часов в неделю круглый год и без ограничений летом (1 июня — 31 августа), а также проходить учебную стажировку. На странице указано и временное освобождение таких студентов от этих ограничений.",
+  "tags": [
+   "Hong Kong",
+   "работа",
+   "part-time",
+   "20 hours",
+   "internship",
+   "Гонконг"
+  ],
+  "countries": [
+   "HK"
+  ],
+  "source_url": "https://www.immd.gov.hk/eng/services/visas/study.html",
+  "excerpt": "for not more than 20 hours per week … employment during the summer months from 1 June to 31 August (both dates inclusive) without any limit in relation to work hours and location.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sg-ntu-uzbekistan",
+  "topic": "admissions",
+  "title": "NTU: аттестат Узбекистана — только с дополнительной квалификацией (3 AP или A-level)",
+  "text": "NTU не принимает аттестат Узбекистана для прямого поступления: нужны оценки 4 и 5 по всем предметам (чем больше пятёрок, тем лучше) и дополнительная квалификация — не меньше трёх экзаменов AP College Board с оценками 4–5 (для инженерии и большинства наук — AP Calculus BC) или три A-level. Окно подачи для «других международных» квалификаций на 2027 — 15 октября 2026 — 20 января 2027. Медалистов международных олимпиад рассматривают благоприятнее.",
+  "tags": [
+   "NTU",
+   "Singapore",
+   "Сингапур",
+   "Uzbekistan",
+   "AP",
+   "Advanced Placement",
+   "олимпиада"
+  ],
+  "countries": [
+   "SG",
+   "UZ"
+  ],
+  "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+  "excerpt": "High School Certificate (Uzbekistan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education. … combination of grades 4 and 5 in at least 3 Advanced Placement (AP) Tests administered by the College Board",
+  "as_of": "2027 intake",
+  "kind": "official"
+ },
+ {
+  "id": "sg-ntu-2027-window",
+  "topic": "admissions",
+  "title": "NTU: подача для «других» квалификаций — 15.10.2026–20.01.2027",
+  "text": "Для всех международных квалификаций, не указанных отдельно (в том числе немецкий Abitur, турецкий аттестат и др.), окно подачи в NTU на 2027 — с 15 октября 2026 по 20 января 2027.",
+  "tags": [
+   "NTU",
+   "Singapore",
+   "дедлайн",
+   "application window",
+   "2027"
+  ],
+  "countries": [
+   "SG"
+  ],
+  "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admission-guide/international-qualifications",
+  "excerpt": "All other international qualifications not listed below … 15 Oct 2026 - 20 Jan 2027",
+  "as_of": "2027 intake",
+  "kind": "official"
+ },
+ {
+  "id": "sg-nus-other-high-school",
+  "topic": "admissions",
+  "title": "NUS: «другие» школьные аттестаты — только с SAT и AP",
+  "text": "В проспекте NUS для иностранцев на 2027/2028 для «других» школьных квалификаций указано: оконченная школа плюс результаты SAT и AP. Комбинации — SAT (или ACT with Writing) и не меньше трёх курсов AP либо не меньше пяти курсов AP.",
+  "tags": [
+   "NUS",
+   "Singapore",
+   "Сингапур",
+   "SAT",
+   "AP",
+   "Other High School Qualifications"
+  ],
+  "countries": [
+   "SG"
+  ],
+  "source_url": "https://nus.edu.sg/oam/docs/default-source/nus-publications/intlprospectus.pdf",
+  "excerpt": "Other High School Qualifications* … Completed High School qualification supported by SAT and AP scores.",
+  "as_of": "AY2027/2028",
+  "kind": "official"
+ },
+ {
+  "id": "sg-nus-test-minimums",
+  "topic": "tests",
+  "title": "NUS: SAT от 1450 (700/700), AP — от 4, AP Calculus BC обязателен",
+  "text": "Требования NUS к тестам (декабрь 2026): одна из комбинаций — 3 AP + SAT или ACT with Writing, либо 5 AP. SAT — не меньше 1450, по 700 в каждом разделе, за одну попытку; ACT — 33 и Writing 8; AP — не ниже 4 по каждому курсу; AP Calculus BC нужен на все программы, кроме права. Баллы отправляют через College Board (код 3720).",
+  "tags": [
+   "NUS",
+   "SAT 1450",
+   "AP Calculus BC",
+   "ACT",
+   "Singapore",
+   "минимальные баллы"
+  ],
+  "countries": [
+   "SG"
+  ],
+  "source_url": "https://nus.edu.sg/oam/docs/default-source/default-document-library/standardised_test.pdf",
+  "excerpt": "Applicants must meet ONE of the following combinations to be considered for admission: … Required for all programmes except Law. … ACT with Writing may be submitted instead of SAT. The minimum scores are 33 for ACT Composite and 8 for ACT Writing.",
+  "as_of": "2026-12, AY2027/2028",
+  "kind": "official"
+ },
+ {
+  "id": "sg-students-pass",
+  "topic": "admissions",
+  "title": "Сингапур: для очной учёбы нужен Student's Pass (ICA)",
+  "text": "Иностранцу для очной учёбы в Сингапуре нужен Student's Pass. Условие — зачисление на одобренный очный курс; на заочные, вечерние и курсы выходного дня пропуск не выдают. Порядок зависит от типа учебного заведения.",
+  "tags": [
+   "Student's Pass",
+   "Singapore",
+   "ICA",
+   "виза",
+   "Сингапур"
+  ],
+  "countries": [
+   "SG"
+  ],
+  "source_url": "https://www.ica.gov.sg/reside/STP/apply",
+  "excerpt": "If you are a foreigner, you must apply for or renew a Student's Pass to pursue full-time studies in Singapore. … You must be accepted into an approved full-time course.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "cn-cgs-age-csca",
+  "topic": "scholarships",
+  "title": "Стипендия правительства Китая (CGS): до 25 лет и экзамен CSCA для бакалавриата",
+  "text": "По условиям CGS на 2027/2028 на бакалавриат подают выпускники школы младше 25 лет (магистратура — до 35, докторантура — до 40). С 2026/2027 кандидаты на бакалавриат обязаны сдать China Scholastic Competency Assessment (CSCA) с датой теста после 1 марта 2025; нужные предметы уточняют в вузе.",
+  "tags": [
+   "CGS",
+   "CSC",
+   "Chinese Government Scholarship",
+   "CSCA",
+   "Китай",
+   "возраст",
+   "Xitoy granti"
+  ],
+  "countries": [
+   "CN"
+  ],
+  "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+  "excerpt": "be a high school graduate under the age of 25 when applying for undergraduate programs; … Applicants for bachelor’s degree programs must hold a valid score report of the CSCA at the time of application, with a test date after March 1st, 2025.",
+  "as_of": "2027/2028 (уведомление посольства КНР в Индонезии)",
+  "kind": "official"
+ },
+ {
+  "id": "cn-cgs-language",
+  "topic": "tests",
+  "title": "CGS: HSK 4 для магистратуры на китайском, на других языках — IELTS/TOEFL по требованию вуза",
+  "text": "Для магистратуры и докторантуры на китайском по CGS нужен HSK 4, для программ общего и старшего стажёра на китайском — HSK 3. Для программ на других языках — сертификаты по требованиям вуза, например IELTS или TOEFL.",
+  "tags": [
+   "HSK",
+   "CGS",
+   "Китай",
+   "IELTS",
+   "TOEFL",
+   "китайский язык"
+  ],
+  "countries": [
+   "CN"
+  ],
+  "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+  "excerpt": "have acquired the Chinese proficiency of HSK Level 4 when applying for Chinese-taught master’s or doctoral programs; … Applicants for programs taught in other languages are required to provide relevant language proficiency certificates, such as IELTS or TOEFL score reports, in accordance with the requirements of each university.",
+  "as_of": "2027/2028",
+  "kind": "official"
+ },
+ {
+  "id": "cn-cgs-documents",
+  "topic": "scholarships",
+  "title": "CGS: документы — предварительное согласие вуза, учебный план, медосмотр, справка о несудимости",
+  "text": "Заявка CGS подаётся онлайн на campuschina.org. Нужны: нотариально заверенный диплом и транскрипт с переводом на китайский или английский, документ о предварительном зачислении от вуза (обязательно хотя бы один), учебный план (для бакалавриата — от 200 слов), форма медосмотра иностранца (действует 6 месяцев) и справка о несудимости.",
+  "tags": [
+   "CGS",
+   "campuschina",
+   "pre-admission",
+   "study plan",
+   "медосмотр",
+   "справка о несудимости"
+  ],
+  "countries": [
+   "CN"
+  ],
+  "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+  "excerpt": "All applicants must provide a pre-admission document issued by the universities applying. … A minimum of 200 words for undergraduates, 500 words for non-degree students, and 800 words for postgraduates.",
+  "as_of": "2027/2028",
+  "kind": "official"
+ },
+ {
+  "id": "cn-cgs-2027-timeline",
+  "topic": "scholarships",
+  "title": "CGS 2027/2028: сроки задаёт канал подачи (пример — посольство в Индонезии)",
+  "text": "Через посольство КНР в Индонезии заявки CGS 2027/2028 принимают в системе до 14 февраля 2027, результаты — в июле–августе 2027. В других странах (в том числе Узбекистане) сроки свои — их публикует канал подачи (посольство или вуз).",
+  "tags": [
+   "CGS",
+   "дедлайн",
+   "2027",
+   "посольство Китая",
+   "campuschina"
+  ],
+  "countries": [
+   "CN"
+  ],
+  "source_url": "https://id.china-embassy.gov.cn/eng/whjy/lxxx/202610/t20261027_12047772.htm",
+  "excerpt": "Online application (www.campuschina.org) and the corresponding application documents should be submitted in the system before February 14, 2027.",
+  "as_of": "2027/2028",
+  "kind": "official"
+ },
+ {
+  "id": "jp-mext-2027-undergrad-background",
+  "topic": "scholarships",
+  "title": "MEXT (бакалавриат 2027): 11 лет школы допускаются, но с подготовительным годом",
+  "text": "Кандидат на стипендию MEXT для бакалавриата 2027 должен выполнить одно из условий: 12 лет школы за рубежом; окончание школы, равной японской старшей; экзамен, равный 12 годам школы; или право поступать в японский вуз. Для прямого зачисления в вуз без подготовки нужны условия ①, ③ или ④. Возраст — рождённые 2 апреля 2002 и позже. Как правило, первый год стипендиат учится на подготовительном курсе (японский и предметы).",
+  "tags": [
+   "MEXT",
+   "Monbukagakusho",
+   "Япония",
+   "11 лет школы",
+   "подготовительный год",
+   "Yaponiya granti"
+  ],
+  "countries": [
+   "JP",
+   "UZ"
+  ],
+  "source_url": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+  "excerpt": "Applicants who have completed their studies at a school equivalent to a Japanese upper secondary school in countries other than Japan. … However, applicants desiring direct placement must satisfy condition ①, or condition ③, or condition ④.",
+  "as_of": "2027 (MEXT, Embassy Recommendation)",
+  "kind": "official"
+ },
+ {
+  "id": "kr-gist-2027-eligibility",
+  "topic": "admissions",
+  "title": "GIST (Корея, осень 2027): нужен аттестат и одно из двух условий иностранца",
+  "text": "Для бакалавриата GIST на осень 2027 нужно окончить школу до 31 июля 2027. Иностранец должен выполнить одно из двух условий: оба родителя — не граждане Кореи, или (для абитуриентов корейского происхождения) вся школа окончена за пределами Кореи.",
+  "tags": [
+   "GIST",
+   "Korea",
+   "Корея",
+   "12 лет",
+   "иностранец",
+   "admission 2027"
+  ],
+  "countries": [
+   "KR"
+  ],
+  "source_url": "https://ewww.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline.pdf",
+  "excerpt": "Applicants who have graduated from high school by July 31st, 2027. … International applicants must additionally satisfy one of the following two requirements.",
+  "as_of": "2027 fall",
+  "kind": "official"
+ },
+ {
+  "id": "my-twelve-years",
+  "topic": "admissions",
+  "title": "Малайзия: для диплома или бакалавриата нужно 12 лет обучения",
+  "text": "Иностранцу для поступления на программы диплома или степени в Малайзии нужно не меньше 12 лет обучения и национальный или международный экзамен, признанный Министерством образования. Выпускникам 11-летней школы обычно нужна подготовительная ступень (foundation) или другой путь — уточнять у вуза.",
+  "tags": [
+   "Malaysia",
+   "Малайзия",
+   "12 years",
+   "foundation",
+   "EMGS",
+   "11 лет школы"
+  ],
+  "countries": [
+   "MY"
+  ],
+  "source_url": "https://educationmalaysia.gov.my/get-in-touch/faq",
+  "excerpt": "International students must have at least twelve (12) years of education and have undergone a national/international examination recognized by the Ministry of Education for the purpose of admission to diploma or degree programmes.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "my-emgs-process",
+  "topic": "admissions",
+  "title": "Малайзия: сначала offer letter вуза, затем заявка в EMGS и eVAL",
+  "text": "Заявку на студенческий пропуск подают онлайн через EMGS (сайт, приложение EMGS HUB или вуз через систему STARS) после принятия предложения вуза. Порядок: offer letter, заявка в EMGS, академическая проверка, электронное одобрение визы (eVAL), въезд, медосмотр, отметка в паспорте.",
+  "tags": [
+   "EMGS",
+   "Malaysia",
+   "eVAL",
+   "student pass",
+   "STARS",
+   "Малайзия"
+  ],
+  "countries": [
+   "MY"
+  ],
+  "source_url": "https://educationmalaysia.gov.my/get-in-touch/faq",
+  "excerpt": "Applications must be submitted online via the EMGS website, the EMGS mobile application (EMGS HUB), or through the education institution via the STARS system (Student Application Registration System) after the student has accepted the offer of admission from the respective institution.",
+  "as_of": "2026-12",
+  "kind": "official"
+ }
+]

@@ -32,12 +32,21 @@ function clean(p: UniProfile): UniProfile {
     tuitionUsd: n(p.tuitionUsd, 0, 150000),
     livingUsd: n(p.livingUsd, 0, 60000),
     applicationFeeUsd: n(p.applicationFeeUsd, 0, 500),
-    requirements: { ...p.requirements, minIelts: n(p.requirements.minIelts, 4, 9), minToefl: n(p.requirements.minToefl, 30, 120), minGpa100: n(p.requirements.minGpa100, 40, 100) },
+    requirements: { ...p.requirements, minIelts: n(p.requirements.minIelts, 4, 9), minToefl: toeflReq(p.requirements.minToefl), minGpa100: n(p.requirements.minGpa100, 40, 100) },
     typical: { ielts: n(p.typical.ielts, 4, 9), sat: n(p.typical.sat, 400, 1600), gpa100: n(p.typical.gpa100, 40, 100) },
     links: p.links.filter((l) => safeLink(l.url)).slice(0, 6),
     scholarships: p.scholarships.slice(0, 8),
     deadlines: p.deadlines.slice(0, 6),
   };
+}
+
+/** TOEFL iBT: с 21.01.2026 шкала 1–6 (шаг 0,5), раньше 0–120 (ets.org). Принимаем обе, остальное — null. */
+function toeflReq(v: unknown): number | null {
+  const x = typeof v === "number" ? v : Number(v);
+  if (!Number.isFinite(x)) return null;
+  if (x >= 1 && x <= 6) return Math.round(x * 2) / 2;
+  if (x >= 30 && x <= 120) return Math.round(x);
+  return null;
 }
 
 export async function getUniProfile(ref: UniRef, lang: Lang, canGenerate: boolean): Promise<UniProfileResponse | { error: "login_required" | "ai_unavailable" | "unknown" }> {

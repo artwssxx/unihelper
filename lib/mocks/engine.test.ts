@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rng } from "./bank/satMath";
 import {
   bank, baseOf, buildReadingTest, buildResult, buildSatModule1, buildSatModule2, getQuestion, gradeIds, ieltsReadingBand,
-  isCorrect, module2Path, satPool, satSectionScore, sectionQuestions, toPublic,
+  isCorrect, parseSpr, sprCorrect, module2Path, satPool, satSectionScore, sectionQuestions, toPublic,
 } from "./engine";
 
 const LETTERS = "ABCDEFGH";
@@ -208,5 +208,49 @@ describe("генерация IELTS Writing", async () => {
     const ids = pickWritingIds(rng(1), seen);
     expect(ids[1]).toBe("w2-9");
     expect(writingTasks(ids).task2.prompt).toContain("Write at least 250 words");
+  });
+});
+
+describe("ввод ответа SAT Math (правила College Board)", () => {
+  it("дробь и десятичная равны", () => {
+    expect(sprCorrect("0.75", "3/4")).toBe(true);
+    expect(sprCorrect("3/4", ".75")).toBe(true);
+    expect(sprCorrect("-3.5", "-7/2")).toBe(true);
+    expect(sprCorrect("7", "7")).toBe(true);
+    expect(sprCorrect("0.75", "0,75")).toBe(true);
+  });
+  it("длинная десятичная: обрезанная или округлённая на всё поле", () => {
+    expect(sprCorrect(String(2 / 3), ".6666")).toBe(true);
+    expect(sprCorrect(String(2 / 3), ".6667")).toBe(true);
+    expect(sprCorrect(String(2 / 3), "0.666")).toBe(true);
+    expect(sprCorrect(String(2 / 3), "0.667")).toBe(true);
+    expect(sprCorrect(String(2 / 3), ".67")).toBe(false);
+    expect(sprCorrect(String(-2 / 3), "-.6666")).toBe(true);
+    expect(sprCorrect(String(2 / 3), "2/3")).toBe(true);
+  });
+  it("мусор и деление на ноль — неверно", () => {
+    expect(parseSpr("3/0")).toBeNull();
+    expect(parseSpr("abc")).toBeNull();
+    expect(sprCorrect("5", "5%")).toBe(false);
+  });
+});
+
+describe("ответы с вводом помещаются в поле Bluebook", () => {
+  it("каждый ответ SPR можно ввести в 5 символов (с минусом — 6)", async () => {
+    const { buildMathBank, makeMath, MATH_KEYS } = await import("./bank/satMath");
+    const qs = [...buildMathBank(), ...MATH_KEYS.flatMap((k) => Array.from({ length: 30 }, (_, s) => makeMath(k, s + 1)))].filter(
+      (q): q is NonNullable<typeof q> => Boolean(q) && q!.answerType === "spr",
+    );
+    const fits = (a: string) => {
+      const n = Number(a);
+      const max = n < 0 ? 6 : 5;
+      if (a.length <= max) return true;
+      // Длинная десятичная — вводится обрезанной на всё поле (это тоже верный ответ).
+      const s = (n < 0 ? "-" : "") + String(Math.abs(n)).replace(/^0(?=\.)/, "");
+      return s.includes(".") && sprCorrect(a, s.slice(0, max)) && s.indexOf(".") < max - 1;
+    };
+    const bad = qs.filter((q) => !fits(q.answer)).map((q) => `${q.id}=${q.answer}`);
+    expect(qs.length).toBeGreaterThan(200);
+    expect(bad).toEqual([]);
   });
 });

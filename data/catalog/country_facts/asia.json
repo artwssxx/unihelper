@@ -3,12 +3,12 @@
     "country": "KR",
     "field": "school_certificate",
     "source_id": "study_in_korea",
-    "value": "Особый приём иностранцев: оба родителя — не граждане Кореи, и вся школа (12 лет: начальная, средняя, старшая) пройдена вне Кореи",
+    "value": "Особый приём иностранцев: на портале перечислены два отдельных условия — оба родителя не граждане Кореи; вся школа (12 лет) пройдена вне Кореи. По положению GIST на 2027 достаточно одного из них (второе — для абитуриентов корейского происхождения); окончательно — по правилам конкретного вуза",
     "unit": null,
     "as_of": "2026",
     "source_url": "https://www.studyinkorea.go.kr/en/plan/schoolType.do",
     "excerpt": "International students whose parents are both non-Korean citizens. International students who have completed their entire 12-year elementary, middle, and high school education outside Korea.",
-    "note": "На странице указано 12 лет школы; в Узбекистане школа — 11 лет, поэтому принимает ли вуз аттестат 11 классов, нужно уточнять в самом вузе. Портал Study in Korea (NIIED).",
+    "note": "Исправлено по исследованию UniHelper (декабрь 2026): на studyinkorea.go.kr это два пункта без союза «и»; положение GIST 2027 прямо говорит «одно из двух». Принимает ли вуз аттестат за 11 классов — уточнять в вузе.",
     "retrieved_at": "2026-12-03"
   },
   {
@@ -27,7 +27,10 @@
     "country": "KR",
     "field": "tuition_public_bachelor",
     "source_id": "study_in_korea",
-    "value": { "min": 4265842, "max": 4265842 },
+    "value": {
+      "min": 4265842,
+      "max": 4265842
+    },
     "unit": "KRW",
     "as_of": "2026",
     "source_url": "https://www.studyinkorea.go.kr/en/plan/schoolType.do",
@@ -39,7 +42,10 @@
     "country": "KR",
     "field": "living_cost_month",
     "source_id": "study_in_korea",
-    "value": { "min": 750000, "max": 1000000 },
+    "value": {
+      "min": 750000,
+      "max": 1000000
+    },
     "unit": "KRW",
     "as_of": "2026",
     "source_url": "https://www.studyinkorea.go.kr/en/life/livingExpense.do",
@@ -147,7 +153,10 @@
     "country": "JP",
     "field": "tuition_public_bachelor",
     "source_id": "study_in_japan",
-    "value": { "min": 820000, "max": 820000 },
+    "value": {
+      "min": 820000,
+      "max": 820000
+    },
     "unit": "JPY",
     "as_of": "2026",
     "source_url": "https://www.studyinjapan.go.jp/en/planning/academic-fees/",
@@ -159,7 +168,10 @@
     "country": "JP",
     "field": "tuition_public_master",
     "source_id": "study_in_japan",
-    "value": { "min": 820000, "max": 820000 },
+    "value": {
+      "min": 820000,
+      "max": 820000
+    },
     "unit": "JPY",
     "as_of": "2026",
     "source_url": "https://www.studyinjapan.go.jp/en/planning/academic-fees/",

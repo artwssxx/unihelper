@@ -1,6 +1,7 @@
 import { IDENTITY_RULE, identityFilter, scrubIdentity } from "@/lib/aiIdentity";
-import { knowledgeBlock, uniBlock } from "./knowledge";
+import { countriesBrief, knowledgeBlock, uniBlock } from "./knowledge";
 import { timelineLine } from "@/lib/advisorContext";
+import { routeLines } from "@/lib/entryRoutes";
 import "server-only";
 import { hasEnglishTrack, programLangsLabel, skillLabel } from "@/lib/languages";
 import { freshDeadline } from "@/lib/deadlines";
@@ -94,7 +95,7 @@ export async function buildContext(profile: Profile): Promise<string> {
 ЯЗЫКИ: английский — IELTS ${profile.ielts ?? "не сдан"}${profile.languages?.length ? `; другие: ${profile.languages.map(skillLabel).join("; ")}` : "; других языков не указано"} (программы на языке страны открываются по уровню — это уже учтено в метках подборки)
 PROFILE STRENGTH: итог — ${strength.score}/100, уровень «${LEVEL_NAMES[strength.overall]}» (это сила профиля, а не шанс поступления)
 ${axes}
-ПОДБОРКА ЗА РУБЕЖОМ:
+${((r) => (r.length ? `ПУТЬ ИЗ УЗБЕКИСТАНА В СТРАНЫ УЧЕНИКА (официальные правила; что даёт аттестат за 11 классов):\n${r.join("\n")}\n` : ""))(routeLines(profile.targetCountries ?? []))}ПОДБОРКА ЗА РУБЕЖОМ:
 ${fmt(abroad) || "- нет программ под фильтр"}
 ПОДБОРКА В УЗБЕКИСТАНЕ:
 ${fmt(local) || "- нет программ под фильтр"}`;
@@ -112,7 +113,7 @@ export async function generateAdvice(profile: Profile): Promise<Advice> {
     tier: "smart",
     schema: AdviceSchema,
     system: SYSTEM_RULES,
-    user: `${await buildContext(profile)}
+    user: `${await buildContext(profile)}${((b) => (b ? `\n\nПРОВЕРЕННЫЕ ЗНАНИЯ О СТРАНАХ УЧЕНИКА (официальные источники):\n${b}` : ""))(countriesBrief(profile.targetCountries ?? []))}
 
 Дай ровно 3 конкретных совета «что улучшить за 3 месяца», начиная с самой слабой оси профиля. Каждый совет — короткий заголовок (до 6 слов) и одно действие, которое можно начать на этой неделе. Пиши по-русски. Не называй дат и сумм.`,
   });

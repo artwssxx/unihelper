@@ -1,0 +1,1707 @@
+[
+ {
+  "id": "sat-structure-timing",
+  "topic": "tests",
+  "title": "Digital SAT: секции, время, число вопросов",
+  "text": "SAT состоит из двух секций: Reading and Writing (64 минуты, два модуля по 32 минуты, 54 вопроса) и Math (70 минут, два модуля по 35 минут, 44 вопроса). Всего 98 вопросов и 2 часа 14 минут (134 минуты); между секциями перерыв 10 минут.",
+  "tags": [
+   "SAT",
+   "digital SAT",
+   "структура",
+   "время",
+   "модули",
+   "format",
+   "timing",
+   "SAT tuzilishi"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+  "excerpt": "You have 64 minutes to complete the Reading and Writing section and 70 minutes to complete the Math section, for a total of 2 hours and 14 minutes. Each section is divided into two equal-length modules, and there is a 10-minute break between the Reading and Writing section and the Math section.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-adaptive-modules",
+  "topic": "tests",
+  "title": "SAT адаптивный по модулям: второй модуль сложнее или легче",
+  "text": "Первый модуль каждой секции — смесь лёгких, средних и трудных вопросов. По результату первого модуля второй модуль будет либо сложнее, либо легче.",
+  "tags": [
+   "SAT",
+   "адаптивность",
+   "модуль 1",
+   "модуль 2",
+   "adaptive",
+   "multistage",
+   "routing"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
+  "excerpt": "The first module of each section contains a broad mix of easy, medium, and hard questions. Based on how you perform on the first module, the second module of questions will either be more difficult or less difficult.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-navigation-within-module",
+  "topic": "tests",
+  "title": "SAT: навигация только внутри модуля",
+  "text": "В Bluebook можно свободно переходить между вопросами внутри модуля (смотреть следующие, отмечать и возвращаться), но после перехода ко второму модулю вернуться к вопросам первого модуля нельзя, как и к секции Reading and Writing после перехода к Math.",
+  "tags": [
+   "SAT",
+   "навигация",
+   "возврат к вопросам",
+   "navigation",
+   "mark for review"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "students may navigate freely within each module, they may not return to the first module’s questions once having transitioned to the second module’s nor return to the first section (Reading and Writing) after moving to the second (Math).",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-operational-pretest",
+  "topic": "tests",
+  "title": "SAT: в каждом модуле 2 нерасчётных (pretest) вопроса",
+  "text": "Модуль Reading and Writing — 27 вопросов: 25 засчитываемых (operational) и 2 пробных (pretest). Модуль Math — 22 вопроса: 20 засчитываемых и 2 пробных. Итого RW 54 (50 + 4), Math 44 (40 + 4). Ответы на pretest-вопросы не влияют на балл.",
+  "tags": [
+   "SAT",
+   "pretest",
+   "нерасчётные вопросы",
+   "operational",
+   "число вопросов",
+   "unscored"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Each Reading and Writing module consists of twenty-seven questions. Of the questions in each module, twenty-five are operational, the answers to which contribute to students’ scores; an additional two questions per module are pretest questions, performance on which does not affect students’ scores",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-pretest-indistinguishable",
+  "topic": "tests",
+  "title": "SAT: пробные вопросы не отличить от засчитываемых",
+  "text": "Пробные (pretest) вопросы внешне ничем не отличаются от засчитываемых, поэтому ученик не может понять, какой вопрос не идёт в балл. College Board: ответы на них не влияют на балл; в модуле их два, и они стоят в разных местах.",
+  "tags": [
+   "SAT",
+   "pretest",
+   "нерасчётные вопросы",
+   "стратегия",
+   "unscored questions"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "a small number of pretest (unscored) questions are included, or embedded, among the operational (scored) questions. Although they are not administered for a score, these pretest questions are otherwise indistinguishable to students from the operational questions on which their scores are based.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-section-score-both-modules",
+  "topic": "tests",
+  "title": "SAT: балл секции — по всем вопросам обоих модулей",
+  "text": "Балл секции считается по ответам на все засчитываемые вопросы обоих модулей. Любой диапазон баллов возможен при любом втором модуле: сам факт попадания в более трудный модуль не даёт преимущества, а в лёгкий — не наказывает. College Board советует стараться на каждом вопросе.",
+  "tags": [
+   "SAT",
+   "балл секции",
+   "второй модуль",
+   "section score",
+   "adaptive scoring"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+  "excerpt": "A range of section scores is possible no matter which second module a student sees. Students won't be advantaged just for seeing a higher difficulty set of questions in the second module, or disadvantaged just for seeing a lower difficulty set of questions in the second module.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-irt-scoring",
+  "topic": "tests",
+  "title": "SAT считается по IRT: одинаковое число верных ≠ одинаковый балл",
+  "text": "Балл зависит от того, на какие вопросы ответ верный или неверный, от характеристик вопросов (в том числе сложности) и от того, похож ли рисунок ответов на угадывание. Поэтому два ученика с одинаковым числом верных ответов в секции могут получить разные баллы.",
+  "tags": [
+   "SAT",
+   "IRT",
+   "подсчёт баллов",
+   "raw score",
+   "scoring",
+   "сырые баллы"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+  "excerpt": "One important implication of this method is that two students who answer the same number of questions correctly in a test section may earn differing section scores based on the characteristics, including difficulty level, of the particular questions they answered correctly.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-guess-better-than-blank",
+  "topic": "tests",
+  "title": "SAT: лучше угадать, чем оставить пустым",
+  "text": "College Board: для большинства учеников лучше дать ответ наугад, чем оставить вопрос пустым, особенно если перед этим удалось исключить один-два варианта.",
+  "tags": [
+   "SAT",
+   "угадывание",
+   "пустой ответ",
+   "стратегия",
+   "guessing",
+   "answer every question",
+   "javobsiz qoldirmang"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+  "excerpt": "For most students who are trying their best on every question, it's better to guess than leave a question blank, especially if a student can eliminate one or two answer options before guessing.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-no-guessing-penalty",
+  "topic": "tests",
+  "title": "SAT: штрафа за неверный ответ нет, но случайное угадывание не помогает",
+  "text": "Модель оценивает, похожи ли ответы на угадывание, но это не «штраф за угадывание», который действовал до 2015–2016 учебного года. College Board советует отвечать на каждый вопрос, при сомнении исключать один-два варианта; случайный выбор или один и тот же вариант на всё вряд ли поднимет балл.",
+  "tags": [
+   "SAT",
+   "штраф",
+   "guessing penalty",
+   "исключение вариантов",
+   "стратегия",
+   "elimination"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "College Board advises test takers to answer each digital SAT Suite test question to the best of their ability. If they encounter multiple-choice questions to which they are unsure of the answers, they should try to eliminate one or two answer options to improve their odds of making the proper selection.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-score-scale",
+  "topic": "tests",
+  "title": "Шкала SAT: 400–1600, секции 200–800",
+  "text": "Итоговый балл SAT — от 400 до 1600, балл каждой секции (Reading and Writing, Math) — от 200 до 800. Итог — сумма двух баллов секций.",
+  "tags": [
+   "SAT",
+   "шкала",
+   "400-1600",
+   "200-800",
+   "total score",
+   "section score"
+  ],
+  "source_url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring",
+  "excerpt": "Ranges for Total SAT Scores: 400–1600 Ranges for SAT Section Scores (Reading and Writing, Math): 200−800",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-math-in-context",
+  "topic": "tests",
+  "title": "SAT Math: около 30% вопросов — текстовые задачи в контексте",
+  "text": "Около 30% вопросов Math — в контексте: задача из естественных наук, обществознания или реальной жизни, где нужно применить математику и понять ситуацию.",
+  "tags": [
+   "SAT",
+   "Math",
+   "word problems",
+   "in context",
+   "текстовые задачи"
+  ],
+  "source_url": "https://international.collegeboard.org/toolkit/sat-policy/understanding-sat/format-digital-content-scoring",
+  "excerpt": "Approximately 30% of the math questions are set in context. These in-context (\"word\") questions require students to consider a science, social studies, or real-world scenario and apply math skills and knowledge, along with an understanding of the context, to determine the answer to each.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-digital-paper-comparable",
+  "topic": "tests",
+  "title": "Цифровой SAT сопоставим с бумажным",
+  "text": "До запуска цифрового SAT в марте 2023 года два исследования соответствия показали, что баллы цифрового SAT сопоставимы с баллами бумажного: например, 1050 на цифровом означает то же, что 1050 на бумажном.",
+  "tags": [
+   "SAT",
+   "digital",
+   "paper",
+   "сопоставимость",
+   "concordance"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+  "excerpt": "For example, a score of 1050 on the digital SAT would correspond to and carry the same meaning as a score of 1050 on the paper and pencil SAT.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-benchmarks",
+  "topic": "tests",
+  "title": "Пороги готовности SAT: 480 RW и 530 Math",
+  "text": "Пороги College and Career Readiness на SAT: 480 по Reading and Writing и 530 по Math (те же, что и до перехода на цифровой формат).",
+  "tags": [
+   "SAT",
+   "benchmark",
+   "пороги готовности",
+   "480",
+   "530",
+   "college readiness"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated",
+  "excerpt": "Additionally, the SAT College and Career Readiness benchmarks of 480 for the Reading and Writing section and 530 for the Math section are the same with the shift to digital testing.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-rw-passages",
+  "topic": "tests",
+  "title": "SAT Reading and Writing: короткий текст — один вопрос",
+  "text": "В Reading and Writing даются короткие тексты (или пары текстов) объёмом от 25 до 150 слов, к каждому — один вопрос с выбором ответа. Темы: литература, история/обществознание, гуманитарные науки, естественные науки. Похожие вопросы сгруппированы и идут от лёгких к трудным.",
+  "tags": [
+   "SAT",
+   "Reading and Writing",
+   "длина текста",
+   "25-150 слов",
+   "passage",
+   "RW"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing",
+  "excerpt": "The Reading and Writing section presents short reading passages (or passage pairs) followed by a single multiple-choice question.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-rw-domains",
+  "topic": "tests",
+  "title": "SAT Reading and Writing: 4 домена и их доля",
+  "text": "Засчитываемые вопросы RW: Information and Ideas ≈26% (12–14 вопросов), Craft and Structure ≈28% (13–15), Expression of Ideas ≈20% (8–12), Standard English Conventions ≈26% (11–15). Навыки: Information and Ideas — Central Ideas and Details, Command of Evidence (Textual, Quantitative), Inferences; Craft and Structure — Words in Context, Text Structure and Purpose, Cross-Text Connections; Expression of Ideas — Rhetorical Synthesis, Transitions; Standard English Conventions — Boundaries; Form, Structure, and Sense.",
+  "tags": [
+   "SAT",
+   "Reading and Writing",
+   "домены",
+   "Information and Ideas",
+   "Craft and Structure",
+   "Expression of Ideas",
+   "Standard English Conventions",
+   "test specifications"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Information and Ideas (≈26%), Craft and Structure (≈28%), Expression of Ideas (≈20%), Standard English Conventions (≈26%) ... Note: Digital-suite percentages are for operational questions only.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-rw-order",
+  "topic": "tests",
+  "title": "SAT RW: порядок доменов в модуле и сложность",
+  "text": "В каждом модуле RW вопросы идут блоками: Craft and Structure → Information and Ideas → Standard English Conventions → Expression of Ideas. Внутри домена (кроме Standard English Conventions) — сначала по навыку, затем от лёгкого к трудному; Standard English Conventions — от лёгкого к трудному независимо от навыка.",
+  "tags": [
+   "SAT",
+   "Reading and Writing",
+   "порядок вопросов",
+   "сложность",
+   "question order"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Within each content domain except Standard English Conventions, questions are ordered first by skill/knowledge element and then by question difficulty from easiest to hardest. Standard English Conventions questions are ordered from easiest to hardest irrespective of skill/knowledge element tested.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-math-domains",
+  "topic": "tests",
+  "title": "SAT Math: 4 домена и их доля",
+  "text": "Засчитываемые вопросы Math: Algebra ≈35% (13–15 вопросов), Advanced Math ≈35% (13–15), Problem-Solving and Data Analysis ≈15% (5–7), Geometry and Trigonometry ≈15% (5–7). Темы: Algebra — линейные уравнения, функции, системы, неравенства; Advanced Math — равносильные выражения, нелинейные уравнения и функции; Problem-Solving and Data Analysis — отношения и проценты, распределения, модели и диаграммы рассеяния, вероятность, выборка и погрешность, оценка статистических утверждений; Geometry and Trigonometry — площадь и объём, прямые, углы и треугольники, прямоугольные треугольники и тригонометрия, окружности.",
+  "tags": [
+   "SAT",
+   "Math",
+   "домены",
+   "Algebra",
+   "Advanced Math",
+   "Problem-Solving and Data Analysis",
+   "Geometry and Trigonometry"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Algebra (≈35%), Advanced Math (≈35%), Problem-Solving and Data Analysis (≈15%), Geometry and Trigonometry (≈15%)",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-math-order",
+  "topic": "tests",
+  "title": "SAT Math: вопросы от лёгких к трудным",
+  "text": "В каждом модуле Math есть вопросы всех четырёх доменов, и они идут от самых лёгких к самым трудным; пробные вопросы стоят в разных местах последовательности.",
+  "tags": [
+   "SAT",
+   "Math",
+   "порядок вопросов",
+   "сложность",
+   "question order"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Questions from all four content domains appear in each test module. Across each module, questions are arranged from easiest to hardest, allowing each test taker the best opportunity to demonstrate what they know and can do. Embedded pretest questions appear in differing locations throughout the sequence.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-math-formats",
+  "topic": "tests",
+  "title": "SAT Math: ~75% с выбором ответа, ~25% — вписать ответ",
+  "text": "Около 75% вопросов Math — с четырьмя вариантами ответа, остальные — student-produced response (SPR), где ответ вписывают сами.",
+  "tags": [
+   "SAT",
+   "Math",
+   "SPR",
+   "grid-in",
+   "student-produced response",
+   "multiple choice",
+   "word problems"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced",
+  "excerpt": "Approximately 75% of questions in the Math section use the same 4-option multiple-choice format, while the remainder use the student-produced response (SPR) format.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-spr-entry-rules",
+  "topic": "tests",
+  "title": "SAT Math: правила ввода ответа (SPR)",
+  "text": "Положительный ответ — до 5 символов, отрицательный — до 6 (со знаком минус). Слишком длинную дробь вводят десятичной; слишком длинную десятичную — обрезают или округляют на четвёртой цифре; смешанное число (3½) — как неправильную дробь (7/2) или десятичную (3.5). Знаки %, запятые и $ не вводят.",
+  "tags": [
+   "SAT",
+   "Math",
+   "SPR",
+   "ввод ответа",
+   "grid-in rules",
+   "дробь",
+   "десятичная",
+   "5 символов"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+  "excerpt": "Your answer can be up to 5 characters for a positive answer and up to 6 characters (including the negative sign) for a negative answer, but no more. If your answer is a fraction that is too long (over 5 characters for positive, 6 characters for negative), write the decimal equivalent.",
+  "as_of": "Official practice test 4 PDF (2024)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-spr-more-than-one-answer",
+  "topic": "tests",
+  "title": "SAT Math: у SPR может быть несколько верных ответов",
+  "text": "У вопроса с вписываемым ответом может быть больше одного верного ответа, но ввести нужно только один. Bluebook проверяет ввод (лишние цифры, недопустимые символы — допустимы только минус и дробная черта) и показывает предпросмотр.",
+  "tags": [
+   "SAT",
+   "Math",
+   "SPR",
+   "несколько ответов",
+   "Bluebook",
+   "preview"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced",
+  "excerpt": "SPR questions may have more than one correct response, although you'll supply only one answer.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-desmos",
+  "topic": "tests",
+  "title": "SAT Math: встроенный Desmos на всю секцию",
+  "text": "В Bluebook встроен калькулятор Desmos, доступный на всей секции Math; можно переключаться между научным и графическим режимами.",
+  "tags": [
+   "SAT",
+   "Desmos",
+   "калькулятор",
+   "Bluebook",
+   "calculator",
+   "graphing"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "A built-in Desmos® calculator is available for the entire Math section. Students can toggle between scientific and graphing options.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-calculator-policy-cas",
+  "topic": "tests",
+  "title": "SAT: калькуляторы с CAS запрещены, в RW калькулятор нельзя",
+  "text": "Калькуляторы с системой компьютерной алгебры (CAS) на тестах SAT Suite запрещены (например, TI-Nspire CAS, TI-89/92, HP Prime, Casio ClassPad). Графические, научные и простые калькуляторы без CAS разрешены; в секции Reading and Writing калькулятором пользоваться нельзя.",
+  "tags": [
+   "SAT",
+   "калькулятор",
+   "CAS",
+   "calculator policy",
+   "TI-Nspire",
+   "запрещено"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/what-to-bring-do/calculator-policy",
+  "excerpt": "Calculators with computer algebra system (CAS) functionality are not allowed for tests within the SAT Suite of Assessments.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-reference-sheet",
+  "topic": "tests",
+  "title": "SAT Math: справочный лист формул",
+  "text": "В секции Math доступен список основных формул (площадь круга и длина окружности, площади прямоугольника и треугольника, теорема Пифагора, особые прямоугольные треугольники, объёмы фигур). Там же: в окружности 360 градусов дуги и 2π радиан, сумма углов треугольника — 180 градусов.",
+  "tags": [
+   "SAT",
+   "Math",
+   "reference sheet",
+   "формулы",
+   "справочный лист"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+  "excerpt": "The number of degrees of arc in a circle is 360. ... The sum of the measures in degrees of the angles of a triangle is 180.",
+  "as_of": "Official practice test 4 PDF (2024)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-math-directions-notes",
+  "topic": "tests",
+  "title": "SAT Math: общие допущения в условиях",
+  "text": "Если не указано иное: все переменные и выражения — действительные числа; рисунки выполнены в масштабе; все фигуры лежат в плоскости; область определения функции f — все действительные x, при которых f(x) — действительное число.",
+  "tags": [
+   "SAT",
+   "Math",
+   "directions",
+   "условия",
+   "масштаб рисунка"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/sat-practice-test-4-digital.pdf",
+  "excerpt": "All variables and expressions represent real numbers. • Figures provided are drawn to scale. • All figures lie in a plane.",
+  "as_of": "Official practice test 4 PDF (2024)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-bluebook-tools",
+  "topic": "tests",
+  "title": "SAT в Bluebook: инструменты экзамена",
+  "text": "В Bluebook есть: отметка «вернуться позже» (Mark for review), таймер, который можно скрыть до последних 5 минут модуля, Desmos, справочный лист, выделение и заметки (только в Reading and Writing), line reader, зачёркивание вариантов (option eliminator), меню вопросов с пропущенными и отмеченными.",
+  "tags": [
+   "SAT",
+   "Bluebook",
+   "таймер",
+   "mark for review",
+   "option eliminator",
+   "инструменты"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Students can hide the timer until five minutes remain in the module. When there are only five minutes remaining, the timer can no longer be hidden.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-avg-time-per-question",
+  "topic": "tests",
+  "title": "SAT: в среднем 1,19 мин на вопрос RW и 1,59 мин на вопрос Math",
+  "text": "В среднем на один вопрос Reading and Writing приходится 1,19 минуты, на один вопрос Math — 1,59 минуты.",
+  "tags": [
+   "SAT",
+   "тайминг",
+   "время на вопрос",
+   "pacing",
+   "average time"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf",
+  "excerpt": "Students have, on average, 1.19 minutes to answer each Reading and Writing question and 1.59 minutes to answer each Math question.",
+  "as_of": "Assessment Framework v4 (Sept 2026)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-official-practice-bluebook",
+  "topic": "tests",
+  "title": "Официальные полные пробники SAT — в Bluebook",
+  "text": "Полные официальные практические тесты SAT доступны в приложении Bluebook; бумажные (неадаптивные) PDF рекомендуются тем, кто будет сдавать с бумажными accommodations.",
+  "tags": [
+   "SAT",
+   "Bluebook",
+   "practice test",
+   "пробный тест",
+   "подготовка"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/practice/practice-tests",
+  "excerpt": "Find a test preview and official full-length practice tests on the Bluebook app.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-score-report-domains",
+  "topic": "tests",
+  "title": "Отчёт SAT: результаты по 8 доменам, диапазон и процентили",
+  "text": "В отчёте — итог и баллы секций, диапазон балла (насколько он мог бы отличаться при другой сдаче) и процентили, а в разделе Knowledge and Skills — результат по каждому из 8 доменов (4 в RW и 4 в Math).",
+  "tags": [
+   "SAT",
+   "score report",
+   "процентиль",
+   "домены",
+   "Knowledge and Skills"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/scores/what-scores-mean",
+  "excerpt": "In the \"Knowledge and Skills\" section of the score report PDF, you'll see a graphic that represents your performance on each of the eight content domains measured on the test. There are four content domains in Reading and Writing and four in Math.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-science-score-2027",
+  "topic": "tests",
+  "title": "С весны 2027: новый балл Science Practices and Foundations",
+  "text": "С весны 2027 года ученики получат дополнительный балл Science Practices and Foundations по шкале 65–95, рассчитанный по уже существующим вопросам SAT. Он не входит в итоговый балл и не отправляется в вузы; новых вопросов или секции не добавляется.",
+  "tags": [
+   "SAT",
+   "Science Practices and Foundations",
+   "2027",
+   "новый балл",
+   "65-95"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/scores/what-scores-mean",
+  "excerpt": "Starting in spring 2027, students will receive a Science Practices and Foundations score—a new score based on the science-related skills students already show on the SAT. It is not part of the total score and will not be sent to colleges.",
+  "as_of": "spring 2027",
+  "kind": "official"
+ },
+ {
+  "id": "sat-dates-2026-27",
+  "topic": "tests",
+  "title": "Даты SAT 2026–27 (для всех, в т. ч. международных)",
+  "text": "Даты SAT Weekend: 3 октября, 7 ноября, 5 декабря 2026; 6 марта 2027 (регистрация до 19 февраля, поздняя — до 23 февраля), 1 мая 2027 (до 16 апреля / 20 апреля), 5 июня 2027 (до 21 мая / 25 мая). Даты и сроки действуют для всех учеников — в США и за рубежом; дедлайны истекают в 23:59 по восточному времени США.",
+  "tags": [
+   "SAT",
+   "даты",
+   "2027",
+   "registration deadline",
+   "test dates",
+   "SAT sanalari"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+  "excerpt": "These test dates and deadlines apply to all students—U.S. and international—taking the SAT:",
+  "as_of": "2026-27",
+  "kind": "official"
+ },
+ {
+  "id": "sat-dates-2027-28-anticipated",
+  "topic": "tests",
+  "title": "Ожидаемые даты SAT 2027–28",
+  "text": "College Board публикует ожидаемые (anticipated) даты SAT Weekend на 2027–28: осень 2027 — 28 августа, 18 сентября, 9 октября, 6 ноября, 4 декабря; весна 2028 — 4 марта, 6 мая, 3 июня. Даты предварительные.",
+  "tags": [
+   "SAT",
+   "даты",
+   "2027",
+   "2028",
+   "anticipated dates",
+   "поступление 2028"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/dates-deadlines",
+  "excerpt": "Anticipated SAT Weekend 2027-28 Test Dates Fall 2027 August 28, 2027 September 18, 2027 October 9, 2027 November 6, 2027 December 4, 2027 Spring 2028 March 4, 2028 May 6, 2028 June 3, 2028",
+  "as_of": "2027-28 (anticipated)",
+  "kind": "official"
+ },
+ {
+  "id": "sat-score-release-2027",
+  "topic": "tests",
+  "title": "SAT: когда приходят баллы (весна 2027)",
+  "text": "Большинство баллов SAT Weekend выходит через 2–4 недели после экзамена. График на весну 2027: экзамен 6 марта — баллы 19 марта; 1 мая — 14 мая; 5 июня — 21 июня 2027.",
+  "tags": [
+   "SAT",
+   "результаты",
+   "score release",
+   "сроки результатов",
+   "2027"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/scores/score-release-dates",
+  "excerpt": "Most scores from weekend tests are released 2–4 weeks after test day.",
+  "as_of": "2026-27",
+  "kind": "official"
+ },
+ {
+  "id": "sat-international-fees",
+  "topic": "tests",
+  "title": "Стоимость SAT за пределами США",
+  "text": "Регистрационный сбор SAT — $68 плюс международный сбор $43 (итого $111). Дополнительно (тарифы до июня 2027): поздняя регистрация $38, смена центра $34, отмена до дедлайна $34, поздняя отмена $44, сбор отдельных центров $24.",
+  "tags": [
+   "SAT",
+   "стоимость",
+   "fee",
+   "international fee",
+   "$68",
+   "$43",
+   "Uzbekistan",
+   "narxi"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/registration/international-testing/fees",
+  "excerpt": "The SAT registration fee is $68, plus a $43 international fee.",
+  "as_of": "fees through June 2027",
+  "kind": "official"
+ },
+ {
+  "id": "sat-free-score-reports",
+  "topic": "tests",
+  "title": "SAT: 4 бесплатные отправки баллов в течение 9 дней",
+  "text": "При регистрации на SAT Weekend можно бесплатно отправить баллы в 4 организации; выбрать или изменить получателей можно до 9 дней после экзамена. Позже и сверх четырёх — $15 за отчёт.",
+  "tags": [
+   "SAT",
+   "отправка баллов",
+   "score reports",
+   "бесплатно",
+   "9 дней",
+   "$15"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/sat/registration/international-testing/fees",
+  "excerpt": "Your first 4 score reports are free if you order them by 9 days after the test date. Additional reports or reports ordered after that time incur this fee.",
+  "as_of": "fees through June 2027",
+  "kind": "official"
+ },
+ {
+  "id": "sat-score-choice",
+  "topic": "tests",
+  "title": "SAT: какие попытки отправить, выбирает ученик (по датам)",
+  "text": "Если SAT сдавался несколько раз, можно отправить только лучшую попытку, но вуз может требовать все баллы. Отправляется попытка целиком (нельзя совместить Math одной даты и RW другой); некоторые вузы делают superscore — берут лучшие баллы секций с разных дат. Обычная отправка занимает 5–10 рабочих дней после заказа. Вузы, как правило, принимают баллы только напрямую от College Board, а не распечатки и копии.",
+  "tags": [
+   "SAT",
+   "Score Choice",
+   "superscore",
+   "отправка баллов",
+   "все попытки"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/scores/sending-sat-scores/weekend",
+  "excerpt": "If you've taken the SAT more than once, you may choose to send only your best score. However, the institution you're sending scores to might have a policy that they want to see all of your scores.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-archived-scores",
+  "topic": "tests",
+  "title": "SAT: срок действия формально не ограничен, но старые баллы архивируются",
+  "text": "Баллы архивируются, когда ученик окончил школу и год не сдавал тест; их можно запросить (за отдельную плату). Отчёты, отправленные через 5 и более лет после экзамена, по словам College Board, могут хуже предсказывать успеваемость. Баллы старше 2005 года недоступны.",
+  "tags": [
+   "SAT",
+   "срок действия",
+   "validity",
+   "archived scores",
+   "5 лет"
+  ],
+  "source_url": "https://satsuite.collegeboard.org/scores/sending-sat-scores/archived",
+  "excerpt": "Official score reports sent to colleges five or more years after a test date may be less valid predictors of college academic performance than more recent scores.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "sat-percentiles-total",
+  "topic": "tests",
+  "title": "SAT: процентили итогового балла (User Group)",
+  "text": "User Group процентили (реальные сдававшие, выпуски последних трёх лет): 1000 — 47, 1100 — 62, 1200 — 75, 1300 — 85, 1400 — 93, 1500 — 97. Nationally representative (все ученики 11–12 классов США): 1000 — 48, 1200 — 81, 1400 — 97. Процентиль — доля учеников с баллом не выше. Секции (User Group): Reading and Writing 700 — 92, 600 — 72, 500 — 43; Math 700 — 91, 600 — 75, 500 — 50.",
+  "tags": [
+   "SAT",
+   "процентиль",
+   "percentile",
+   "User Group",
+   "1400",
+   "1500"
+  ],
+  "source_url": "https://research.collegeboard.org/reports/sat-suite/understanding-scores/sat",
+  "excerpt": "Total Score | Nationally Representative Percentiles | User Group Percentiles ... 1500 | 99 | 97 ... 1400 | 97 | 93 ... 1300 | 91 | 85 ... 1200 | 81 | 75 ... 1100 | 67 | 62 ... 1000 | 48 | 47",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-academic-overview",
+  "topic": "tests",
+  "title": "IELTS Academic: 4 секции, 2 часа 45 минут",
+  "text": "В IELTS четыре секции: Listening, Reading, Writing, Speaking. Общее время — 2 часа 45 минут, формат одинаков везде. Listening и Speaking одинаковы в Academic и General Training, Reading и Writing — разные. Для бакалавриата и магистратуры выбирают IELTS Academic.",
+  "tags": [
+   "IELTS",
+   "IELTS Academic",
+   "формат",
+   "2 часа 45 минут",
+   "format",
+   "General Training"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+  "excerpt": "You can take the IELTS Academic at a test centre or remotely online. The test time is 2 hours and 45 minutes, and the format is the same wherever it is taken.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-listening-format",
+  "topic": "tests",
+  "title": "IELTS Listening: 4 части по 10 вопросов, ~30 минут, звучит один раз",
+  "text": "Listening — 4 части по 10 вопросов (всего 40), около 30 минут. Части 1–2 — бытовые ситуации (Part 1 — диалог, Part 2 — монолог), части 3–4 — учебные (Part 3 — разговор, обычно студентов, Part 4 — лекция одного спикера). Запись звучит один раз; акценты британские, австралийские, новозеландские, североамериканские. За каждый верный ответ — 1 балл. Типы заданий: Multiple choice; Matching; Plan/map/diagram labelling; Form/note/table/flow chart completion; Sentence completion; Short-answer questions (в multiple choice иногда нужно выбрать несколько ответов — число указано в задании).",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "формат",
+   "40 вопросов",
+   "4 части",
+   "один раз",
+   "eshitish"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+  "excerpt": "The paper has four parts, with 10 questions in each part. The questions are in the same order as the information in the recording, so the answer to the first question will be before the answer to the second question, and so on.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-listening-order-all-types",
+  "topic": "tests",
+  "title": "IELTS Listening: порядок вопросов совпадает с записью для всех типов",
+  "text": "Вопросы Listening идут в том же порядке, что и информация в записи, — это верно для всех типов вопросов. Перед каждой частью есть время прочитать вопросы, в середине частей 1–3 — пауза; в Part 4 вопросы читают заранее, в начале части. Официальные советы: записывать ответы по ходу (повтора не будет), отвечать на все вопросы даже без уверенности, не перефразировать услышанное, а записывать слова из записи; пропустил вопрос — переходить к следующему.",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "порядок ответов",
+   "стратегия",
+   "question order"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "Are the questions in the same order as the information in the recording? Yes. This is true for all question types in IELTS Listening.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-word-limit",
+  "topic": "tests",
+  "title": "IELTS: превышение лимита слов = ответ неверный",
+  "text": "В заданиях на заполнение пропусков дан лимит, например «NO MORE THAN TWO WORDS AND/OR A NUMBER». Ответ длиннее лимита не засчитывается. Сокращения вроде «they're» не проверяются, слова через дефис (check-in) считаются одним словом.",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "Reading",
+   "лимит слов",
+   "word limit",
+   "NO MORE THAN TWO WORDS",
+   "дефис"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "A word limit is given, for example, ‘NO MORE THAN TWO WORDS AND/OR A NUMBER’. You will lose the mark for writing more than the word limit. Contracted words such as ‘they’re’ will not be tested. Hyphenated words such as ‘check-in’ count as single words.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-spelling",
+  "topic": "tests",
+  "title": "IELTS Listening и Reading: орфография важна, UK и US написание принимаются",
+  "text": "В Listening ответы должны быть написаны правильно: за ошибки в орфографии и грамматике балл теряется; британское и американское написание принимаются. В Reading слова нужно копировать из текста точно — орфографическая ошибка лишает балла за вопрос.",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "Reading",
+   "орфография",
+   "spelling",
+   "British spelling",
+   "American spelling"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "Do answers in IELTS Listening have to be correctly spelled? Yes. You will lose marks for incorrect spelling and grammar. However, words which you have to write will usually be common words. Both UK and US spellings are accepted.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-one-answer-only",
+  "topic": "tests",
+  "title": "IELTS: два ответа вместо одного — ноль баллов",
+  "text": "Если требуется один ответ, а написано несколько, балл не ставится, даже если один из них верный. Ответ сверх лимита слов тоже считается неверным.",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "Reading",
+   "один ответ",
+   "word limit",
+   "стратегия"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "Don’t write more than one answer when only one is required. Even if one of your answers is correct, you will not receive a mark.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-format",
+  "topic": "tests",
+  "title": "IELTS Academic Reading: 3 текста, 40 вопросов, 60 минут",
+  "text": "Reading — 3 раздела общим объёмом 2150–2750 слов, 40 вопросов, 60 минут (включая перенос ответов). Тексты из книг, журналов, газет и онлайн-источников для неспециалистов; хотя бы один содержит развёрнутую логическую аргументацию; специальные термины поясняются глоссарием. Оценка — band 1–9 с шагом 0,5.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "формат",
+   "40 вопросов",
+   "60 минут",
+   "2150-2750 слов",
+   "o'qish"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "Number of sections: 3; the total text length is 2150–2750 words",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-question-types",
+  "topic": "tests",
+  "title": "IELTS Reading: 11 типов заданий",
+  "text": "Официальные типы: Multiple choice; Identifying information (True/False/Not given); Identifying writer’s views/claims (Yes/No/Not given); Matching information; Matching headings; Matching features; Matching sentence endings; Sentence completion; Summary/note/table/flow chart completion; Diagram label completion; Short-answer questions.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "типы вопросов",
+   "question types",
+   "matching headings",
+   "TFNG"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "Question type 2 – Identifying information (True/False/Not given)",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-tfng",
+  "topic": "tests",
+  "title": "True/False/Not given: «False» противоречит тексту, «Not given» — ни да, ни нет",
+  "text": "В заданиях True/False/Not given спрашивают, согласуется ли утверждение с информацией в тексте. False — утверждение противоречит тексту; Not given — текст ни подтверждает, ни опровергает его. Нельзя опираться на собственные знания о теме.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "True False Not Given",
+   "TFNG",
+   "стратегия"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "‘False’ means that the statement contradicts the information in the text. ‘Not given’ means that the statement neither agrees with nor contradicts the information in the text. You must be careful not to use any information you already know about the topic of the text when choosing your answer.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-ynng",
+  "topic": "tests",
+  "title": "Yes/No/Not given — про мнение и утверждения автора",
+  "text": "В Yes/No/Not given спрашивают, согласуется ли утверждение со взглядами или утверждениями автора: No — противоречит мнению автора, Not given — ни согласуется, ни противоречит. Задание проверяет умение распознавать мнения и идеи (а True/False/Not given — конкретную информацию в тексте). Свои знания о теме не использовать.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "Yes No Not Given",
+   "YNNG",
+   "мнение автора",
+   "writer's views"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "‘No’ means that the statement contradicts the writer’s view or claim. ‘Not given’ means that the statement neither agrees with nor contradicts the writer’s view or claim.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-answer-order",
+  "topic": "tests",
+  "title": "IELTS Reading: где ответы идут по порядку текста, а где нет",
+  "text": "По порядку текста идут ответы в Multiple choice, Sentence completion, Matching sentence endings (начала предложений) и Short-answer questions. В Summary/note/table/flow chart completion и Diagram label completion порядок может не совпадать, но ответы обычно из одной части текста. В Short-answer числа можно писать цифрами или словами. В заданиях на заполнение пропусков думай, какое слово подходит (существительное, глагол и т. п.).",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "порядок ответов",
+   "стратегия",
+   "question order",
+   "summary completion"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "The answers may not come in the same order as in the text. However, they will usually come from one part of the text rather than the whole text.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-matching-headings",
+  "topic": "tests",
+  "title": "Matching headings: заголовков больше, чем абзацев, повторять нельзя",
+  "text": "Заголовок отражает главную мысль абзаца или раздела. Заголовков всегда больше, чем абзацев, часть не используется; некоторые абзацы могут не входить в задание; один абзац может быть дан как пример. Один заголовок нельзя использовать дважды. Задание проверяет умение отличить главную мысль от второстепенной.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "Matching headings",
+   "заголовки",
+   "main idea"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "There will always be more headings than paragraphs or sections, so some headings will not be used. It is also possible that some paragraphs or sections may not be included in the task. One or more paragraphs or sections may already be matched with a heading as an example on the question paper. No heading may be used more than once.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-matching-info-features",
+  "topic": "tests",
+  "title": "Matching information / features: варианты можно использовать повторно",
+  "text": "Matching information — найти абзац с конкретной деталью (не главной мыслью); не каждый абзац используется, а некоторые — несколько раз, если в инструкции сказано «You may choose any paragraph more than once». В Matching features часть вариантов может не использоваться, другие — повторяться, что также указано в инструкции.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "Matching information",
+   "Matching features",
+   "повтор вариантов"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "excerpt": "Not every paragraph (or section) may be used and some paragraphs (or sections) may be used more than once. When the paragraphs (or sections) may be used more than once, the instructions will say: ‘You may choose any paragraph (or section) more than once’.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-time-per-text",
+  "topic": "tests",
+  "title": "IELTS Reading: около 20 минут на текст, без доп. времени на перенос",
+  "text": "Официальный совет: на каждый из трёх текстов — около 20 минут; не застревать на трудных вопросах, отвечать на как можно больше. Не нужно перечитывать весь текст для каждой группы вопросов; если ответы идут по порядку, не возвращаться к началу. На бумажном тесте отдельного времени на перенос ответов не дают.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "тайминг",
+   "20 минут",
+   "стратегия",
+   "time management"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "You have 60 minutes to read three texts and answer 40 questions. You should spend about 20 minutes on each text.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-format",
+  "topic": "tests",
+  "title": "IELTS Academic Writing: 2 задания, 60 минут, 150 и 250 слов",
+  "text": "Writing — 60 минут, оба задания обязательны. Task 1: описать визуальные данные (график, таблицу, диаграмму, схему процесса) не менее чем в 150 словах примерно за 20 минут. Task 2: обсудить точку зрения, аргумент или проблему не менее чем в 250 словах примерно за 40 минут. Писать полными предложениями, без списков; заметки экзаменатор не видит.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "Task 1",
+   "Task 2",
+   "150 слов",
+   "250 слов",
+   "формат",
+   "yozish"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+  "excerpt": "In Task 1, you have to describe some visual information in your own words (a graph, table, chart or diagram). You need to write at least 150 words in about 20 minutes. In Task 2, you are given a point of view, argument or problem which you need to discuss. You need to write at least 250 words in about 40 minutes.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-task2-weight",
+  "topic": "tests",
+  "title": "IELTS Writing: Task 2 весит вдвое больше Task 1",
+  "text": "Task 2 даёт в балл Writing вдвое больше, чем Task 1. Официальный совет — около 20 минут на Task 1 и около 40 минут на Task 2; длинный Task 1 отнимает время у более весомого Task 2.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "Task 2",
+   "вес",
+   "weighting",
+   "тайминг"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+  "excerpt": "Marking: Task 2 contributes twice as much as Task 1 to the Writing score.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-criteria",
+  "topic": "tests",
+  "title": "IELTS Writing: 4 критерия с равным весом",
+  "text": "Каждое задание оценивается отдельно по четырём критериям равного веса: Task Achievement (Task 1) / Task Response (Task 2), Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy. Балл за задание — среднее по критериям.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "критерии",
+   "Task Achievement",
+   "Task Response",
+   "Coherence and Cohesion",
+   "Lexical Resource",
+   "Grammatical Range and Accuracy"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "Each task is assessed independently. The criteria are weighted equally and the score on the task is the average. The assessment of Task 2 carries more weight in marking than Task 1.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-penalties",
+  "topic": "tests",
+  "title": "IELTS Writing: за что снижают балл",
+  "text": "Балл снижают, если текст не по теме и если он написан не связным текстом (заметки, списки, тезисы); за плагиат (списывание из другого источника) — сурово. Относится к обоим заданиям Writing.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "штраф",
+   "bullet points",
+   "плагиат",
+   "off-topic"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+  "excerpt": "You should remember that you will be penalised if what you write does not relate to the topic. You will also be penalised if your answer is not written as a whole piece of connected text (i.e. you must not use notes or bullet points). You will be severely penalised if your writing is plagiarised (i.e. copied from another source).",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-underlength",
+  "topic": "tests",
+  "title": "IELTS Writing: мало слов — прямого штрафа нет, но балл страдает",
+  "text": "Официальный FAQ: прямого штрафа за меньше чем 150/250 слов нет, но короткий текст ограничивает объём идей и аргументов и может снизить балл. На странице формата: если ответ слишком короткий, может не хватить свидетельств языковых навыков для высоких баллов; за превышение минимума не штрафуют.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "минимум слов",
+   "underlength",
+   "150",
+   "250"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "There is no direct penalty for writing fewer than 150 words for the Task 1 question and 250 words for the Task 2 question. However, writing fewer words may impact on the range of ideas and evidence produced and may therefore affect your score.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-band1-20words",
+  "topic": "tests",
+  "title": "IELTS Writing: 20 слов и меньше — Band 1; скопированное задание не считается",
+  "text": "По публичным дескрипторам (обновлены в мае 2023): ответы из 20 слов и меньше оцениваются Band 1 по всем критериям; скопированный текст задания (rubric) не засчитывается. В Academic Task 1 для Band 7 по Task Achievement нужен ясный обзор (overview): данные сгруппированы, главные тренды или различия выделены. Band 0 ставят, если кандидат не пришёл/не пытался ответить, писал не на английском или доказано, что ответ полностью заучен. Общее правило дескрипторов: работа должна полностью соответствовать положительным признакам уровня; признаки, выделенные жирным, ограничивают оценку.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "band descriptors",
+   "Band 1",
+   "заученный текст",
+   "rubric"
+  ],
+  "source_url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+  "excerpt": "Responses of 20 words or fewer are rated at Band 1.",
+  "as_of": "descriptors updated May 2023",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-task1-academic",
+  "topic": "tests",
+  "title": "IELTS Academic Task 1: ключевые черты и обзор, без догадок о причинах",
+  "text": "Task 1 — задание на перенос информации: оценивается умение выбрать ключевые черты, проиллюстрировать их деталями, точно передать цифры и тренды, сравнить данные, а не механически перечислять. Не нужно объяснять причины (это вне данных).",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "Task 1",
+   "overview",
+   "key features",
+   "Academic"
+  ],
+  "source_url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-key-assessment-criteria.pdf",
+  "excerpt": "It is basically an information-transfer task, which relates narrowly to the factual content of a diagram, graph, table, chart, map or other visual input, not to speculative explanations that lie outside the given data.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-intro-conclusion",
+  "topic": "tests",
+  "title": "IELTS Task 2: введение и заключение отдельно не оцениваются, но без них — минус",
+  "text": "Отдельной оценки за введение и заключение в Task 2 нет, но если их нет, балл может снизиться по Task Response и/или Coherence and Cohesion. В Task 1 нужно короткое введение, а завершить хорошо кратким обзором главных трендов.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "Task 2",
+   "введение",
+   "заключение",
+   "structure"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "There is no separate assessment for introductions and conclusions. However, if you do not write an introduction and conclusion, you may be penalised under ‘Task response’ and/or ‘Coherence and cohesion’.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-writing-descriptors-tr-6-8",
+  "topic": "tests",
+  "title": "IELTS Task 2, Task Response: чем отличаются 6, 7 и 8",
+  "text": "Band 8: задание раскрыто полно и достаточно, ясная и хорошо развитая позиция, идеи релевантны, хорошо развиты и подкреплены. Band 7: раскрыты основные части задания, ясная и развитая позиция, главные идеи развиты, но возможны обобщения и нехватка точности. Band 6: основные части раскрыты (некоторые полнее других), позиция релевантна, но выводы могут быть неясными или повторяться, часть идей недоразвита.",
+  "tags": [
+   "IELTS",
+   "Writing",
+   "band descriptors",
+   "Task Response",
+   "Band 7",
+   "Band 6",
+   "Band 8"
+  ],
+  "source_url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf",
+  "excerpt": "A clear and developed position is presented.",
+  "as_of": "descriptors updated May 2023",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-speaking-format",
+  "topic": "tests",
+  "title": "IELTS Speaking: 3 части, 11–14 минут, с экзаменатором",
+  "text": "Speaking — интервью с экзаменатором лицом к лицу, записывается. Part 1 (4–5 минут): вопросы на знакомые темы. Part 2 (3–4 минуты с подготовкой): карточка, 1 минута на подготовку с бумагой и карандашом, говорить до 2 минут, затем 1–2 вопроса. Part 3 (4–5 минут): обсуждение темы Part 2 более общо и абстрактно.",
+  "tags": [
+   "IELTS",
+   "Speaking",
+   "формат",
+   "Part 2",
+   "cue card",
+   "11-14 минут",
+   "gapirish"
+  ],
+  "source_url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking",
+  "excerpt": "You have one minute to prepare your talk, and the examiner will give you a pencil and paper to make notes.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-speaking-criteria",
+  "topic": "tests",
+  "title": "IELTS Speaking: 4 критерия с равным весом",
+  "text": "Speaking оценивают по четырём критериям: Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation. Вес у всех одинаковый, итог Speaking — их среднее.",
+  "tags": [
+   "IELTS",
+   "Speaking",
+   "критерии",
+   "Fluency and Coherence",
+   "Pronunciation",
+   "Lexical Resource"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "Each of the criteria carry equal weighting and the overall average gives the IELTS score for Speaking.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-speaking-descriptors-6-7",
+  "topic": "tests",
+  "title": "IELTS Speaking, беглость: Band 6 и Band 7",
+  "text": "Fluency and coherence: Band 7 — может говорить развёрнуто без заметных усилий; бывают паузы, повторы, самоисправления, но связность не страдает. Band 6 — готов говорить развёрнуто, но связность иногда теряется из-за пауз, повторов, самоисправлений.",
+  "tags": [
+   "IELTS",
+   "Speaking",
+   "band descriptors",
+   "fluency",
+   "Band 7",
+   "Band 6"
+  ],
+  "source_url": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf",
+  "excerpt": "Able to keep going and readily produce long turns without noticeable effort.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-speaking-tips",
+  "topic": "tests",
+  "title": "IELTS Speaking: официальные советы",
+  "text": "Не заучивать ответы; отвечать развёрнуто; в Part 2 стараться говорить все 2 минуты — если экзаменатор остановил, значит, 2 минуты прошли; можно поправить себя; в Part 1 и Part 3 можно попросить повторить вопрос, в Part 3 — переформулировать; экзаменатор не даёт обратной связи.",
+  "tags": [
+   "IELTS",
+   "Speaking",
+   "стратегия",
+   "tips",
+   "Part 2"
+  ],
+  "source_url": "https://www.cambridgeenglish.org/Images/269898-ielts-academic-faqs.pdf",
+  "excerpt": "Don’t worry if the examiner stops you in the Part 2 long turn. It means you have spoken for 2 minutes.",
+  "as_of": "FAQ (2023)",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-band-scale",
+  "topic": "tests",
+  "title": "Шкала IELTS: что значат band 5–9",
+  "text": "9 — Expert, 8 — Very good, 7 — Good, 6 — Competent («эффективное владение несмотря на неточности»), 5 — Modest, 4 — Limited. Band 7: operational command с отдельными неточностями; хорошо справляется со сложным языком.",
+  "tags": [
+   "IELTS",
+   "band",
+   "шкала",
+   "Competent",
+   "Good",
+   "Expert"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "IELTS Band Score: 7 — Skill Level: Good The test taker has operational command of the language, though with occasional inaccuracies, inappropriate usage and misunderstandings in some situations.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-overall-rounding",
+  "topic": "tests",
+  "title": "IELTS Overall: среднее, округлённое до 0,5 (.25 → .5, .75 → целое)",
+  "text": "Overall — среднее четырёх секций, округлённое до ближайшей половины. Если среднее оканчивается на .25 — округляют вверх до .5, на .75 — вверх до следующего целого. Примеры: 6,5/6,5/5,0/7,0 → 6,25 → 6,5; 4,0/3,5/4,0/4,0 → 3,875 → 4,0; 6,5/6,5/5,5/6,0 → 6,125 → 6,0.",
+  "tags": [
+   "IELTS",
+   "Overall",
+   "округление",
+   "rounding",
+   "band score"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "If the average of the four sections ends in .25, the overall band score is rounded up to the next half band, and if it ends in .75, the overall band score is rounded up to the next whole band.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-listening-raw-to-band",
+  "topic": "tests",
+  "title": "IELTS Listening: сколько верных из 40 обычно даёт band",
+  "text": "Ориентир IELTS (средние значения, точная граница слегка меняется от версии к версии): 16 из 40 — band 5, 23 — band 6, 30 — band 7, 35 — band 8.",
+  "tags": [
+   "IELTS",
+   "Listening",
+   "raw score",
+   "конвертация",
+   "band",
+   "перевод баллов"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "The precise number of marks needed to achieve these band scores will vary slightly from test version to test version. Marks out of 40 Band Score 5: Listening 16 Band Score 6: Listening 23 Band Score 7: Listening 30 Band Score 8: Listening 35",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-reading-raw-to-band",
+  "topic": "tests",
+  "title": "IELTS Academic Reading: сколько верных из 40 обычно даёт band",
+  "text": "Ориентир IELTS для Academic Reading: 15 из 40 — band 5, 23 — band 6, 30 — band 7, 35 — band 8 (точная граница зависит от версии теста). В General Training для того же band нужно больше верных ответов.",
+  "tags": [
+   "IELTS",
+   "Reading",
+   "raw score",
+   "конвертация",
+   "band",
+   "Academic"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "Academic Band Score 5: Reading 15 Band Score 6: Reading 23 Band Score 7: Reading 30 Band Score 8: Reading 35",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-validity-two-years",
+  "topic": "tests",
+  "title": "IELTS: результат рекомендуется считать действительным 2 года",
+  "text": "IELTS рекомендует считать результаты действительными два года после сдачи (на основе исследований потери второго языка). Организации могут принимать результаты и дольше — это нужно уточнять у них.",
+  "tags": [
+   "IELTS",
+   "срок действия",
+   "2 года",
+   "validity",
+   "TRF"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+  "excerpt": "We recommend that IELTS test results are considered valid for two years after a test has been taken. This is based on research into second-language loss. Organisations that accept IELTS can choose to accept results for a longer period, so you should check with them directly.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-results-time",
+  "topic": "tests",
+  "title": "IELTS: когда приходят результаты",
+  "text": "IELTS на компьютере: результаты обычно через 1–2 дня; по данным IELTS, большинство результатов на компьютере выдаётся в течение 2 дней (в мире — 80%, данные за май–июнь 2024). IELTS Online — обычно 6–8 дней.",
+  "tags": [
+   "IELTS",
+   "результаты",
+   "сроки",
+   "results",
+   "computer-delivered"
+  ],
+  "source_url": "https://ielts.org/take-a-test/your-results/fast-test-results-and-sharing",
+  "excerpt": "IELTS on computer: results usually within 1-2 days IELTS Online: results usually within 6-8 days",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-paper-discontinued",
+  "topic": "tests",
+  "title": "IELTS на бумаге отменён с середины 2026 года",
+  "text": "С середины 2026 года IELTS не проводится на бумаге — все тесты на компьютере (сроки по странам разные). В части стран есть вариант Writing on Paper: Writing пишут ручкой, остальное — на компьютере. Ранее полученные бумажные результаты действуют до конца рекомендуемых двух лет. One Skill Retake доступна и для Writing on Paper, но в том же формате, что и исходный тест.",
+  "tags": [
+   "IELTS",
+   "paper-based",
+   "computer",
+   "Writing on Paper",
+   "2026",
+   "изменения"
+  ],
+  "source_url": "https://ielts.org/news-and-insights/updates-to-ielts-test-delivery",
+  "excerpt": "Therefore, after careful review, from mid-2026, we will no longer offer IELTS as a paper-based test. All IELTS tests will be delivered on computer. Exact timelines will vary by market.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-one-skill-retake",
+  "topic": "tests",
+  "title": "IELTS One Skill Retake: пересдать одну секцию за 60 дней",
+  "text": "После IELTS на компьютере можно пересдать одну любую секцию (Listening, Reading, Writing или Speaking) в течение 60 дней — один раз на исходный тест. Выдаётся новый TRF; можно выбрать, какой использовать. Результаты — за 3–5 дней. Цену назначает центр; принимает ли OSR вуз — нужно уточнять у вуза.",
+  "tags": [
+   "IELTS",
+   "One Skill Retake",
+   "OSR",
+   "пересдача",
+   "60 дней",
+   "qayta topshirish"
+  ],
+  "source_url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake",
+  "excerpt": "you have completed a full test at a centre that offers IELTS One Skill Retake your full test was an IELTS on computer test you sit your IELTS One Skill Retake within 60 days of your full IELTS test.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-enquiry-on-results",
+  "topic": "tests",
+  "title": "IELTS: перепроверка результата (Enquiry on Results)",
+  "text": "Если результат не устраивает, можно подать Enquiry on Results: работу перепроверяют старшие экзаменаторы. Сбор возвращается полностью, если band изменился.",
+  "tags": [
+   "IELTS",
+   "EOR",
+   "Enquiry on Results",
+   "перепроверка",
+   "remark"
+  ],
+  "source_url": "https://ielts.org/take-a-test/booking-your-test/cancellations-refunds-remarks-transfers",
+  "excerpt": "You will need to pay an Enquiry on Results fee, which is fully refunded if your band score changes.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-cefr",
+  "topic": "tests",
+  "title": "IELTS и CEFR: 5,5–6,5 = B2, 7–8 = C1, 8,5+ = C2",
+  "text": "По IELTS: overall 5,5–6,5 соответствует B2, 7–8 — C1 (самый распространённый уровень для поступления в вузы англоязычных стран); C2 примерно соответствует band 9. Многие правительства ставят B1 целью для выпускников школ.",
+  "tags": [
+   "IELTS",
+   "CEFR",
+   "B2",
+   "C1",
+   "C2",
+   "уровень",
+   "сопоставление"
+  ],
+  "source_url": "https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr",
+  "excerpt": "If your organisation requires an IELTS score of 5.5–6.5, this is equivalent to CEFR level B2. IELTS 7–8 correspond to CEFR level C1, which is the most widely accepted level for admission to universities in English-speaking countries.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-cefr-c1-threshold",
+  "topic": "tests",
+  "title": "IELTS: граница C1 — между 6,5 и 7; C2 — от 8,5",
+  "text": "IELTS: порог C1 находится между band 6,5 и 7; учреждения, которым нужна высокая уверенность в C1, могут требовать 7, а не 6,5. Band 8,5 и выше признаются C2, band 8 — пограничный.",
+  "tags": [
+   "IELTS",
+   "CEFR",
+   "C1",
+   "C2",
+   "порог"
+  ],
+  "source_url": "https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr",
+  "excerpt": "However, our research shows that a C1 minimum threshold would fall between the 6.5 and 7 bands on the IELTS scale. Therefore, whilst many 6.5 test takers would be at C1, a number will be marginally below.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-concordance-caution",
+  "topic": "tests",
+  "title": "IELTS призывает осторожно относиться к таблицам «эквивалентов» других тестов",
+  "text": "IELTS рекомендует с осторожностью относиться к заявлениям других тестов об эквивалентности их баллов IELTS (concordance tables): такие тесты могут охватывать лишь часть навыков, особенно Writing и Speaking.",
+  "tags": [
+   "IELTS",
+   "concordance",
+   "сопоставление тестов",
+   "DET",
+   "TOEFL"
+  ],
+  "source_url": "https://ielts.org/news-and-insights/everything-you-need-to-know-about-ielts-and-the-cefr",
+  "excerpt": "We strongly recommend that these claims should be treated with caution, as these tests may only cover a few of the skills that are included in the IELTS test.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-uzbekistan-idp-centres",
+  "topic": "tests",
+  "title": "IELTS в Узбекистане (IDP): 4 центра, все на компьютере, с One Skill Retake",
+  "text": "На сайте IDP Uzbekistan указаны 4 центра: Edu Action (Ташкент, пр. Бунёдкор 3A, здание CIU), Edu Action CD Termez, Edu Action CD Urgench и Millennium Educational Centre / Edu Action CD Bukhara; у всех доступна One Skill Retake. IDP предлагает IELTS Academic в Узбекистане на компьютере.",
+  "tags": [
+   "IELTS",
+   "Узбекистан",
+   "Uzbekistan",
+   "IDP",
+   "Ташкент",
+   "Термез",
+   "Ургенч",
+   "Бухара",
+   "test centre",
+   "imtihon markazi"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://ielts.idp.com/uzbekistan/test-dates/",
+  "excerpt": "Showing 4 test centres in Uzbekistan ... 3A Bunyodkor Avenue, CIU building 4th Floor, Tashkent, Uzbekistan, 100043 ... One Skill Retake available",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "ielts-uzbekistan-idp-fee",
+  "topic": "tests",
+  "title": "IELTS Academic в Ташкенте (IDP): 2 800 000 сумов",
+  "text": "На странице центра IDP Edu Action (Ташкент) сессии IELTS Academic на компьютере (январь 2027) стоят UZS 2 800 000; результаты — через 1–5 дней; One Skill Retake доступна. Цена — по данным IDP на дату сбора; у British Council цена может отличаться.",
+  "tags": [
+   "IELTS",
+   "стоимость",
+   "UZS",
+   "сум",
+   "Ташкент",
+   "IDP",
+   "narxi",
+   "Uzbekistan"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://ielts.idp.com/uzbekistan/test-centre/edu-action",
+  "excerpt": "IELTS Academic Edu Action Tashkent 09:30 AM Seats available Results in 1 to 5 days IELTS on computer Writing on computer UZS 2800000 One Skill Retake available",
+  "as_of": "2026-12 (сессии январь 2027)",
+  "kind": "official"
+ },
+ {
+  "id": "det-format-length",
+  "topic": "tests",
+  "title": "Duolingo English Test: около 1 часа, онлайн, адаптивный",
+  "text": "DET сдают онлайн на своём компьютере в любое время. Нужно около 1 часа: вводная часть и настройка ~5 минут, адаптивный тест ~45 минут, Writing Sample и Speaking Sample ~10 минут (говорить 1–3 минуты, писать 3–5 минут). Число вопросов меняется: тест даёт больше или меньше вопросов в зависимости от уверенности системы в балле.",
+  "tags": [
+   "Duolingo English Test",
+   "DET",
+   "формат",
+   "1 час",
+   "онлайн",
+   "adaptive"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+  "excerpt": "The number of test questions varies. The test will administer more or fewer questions according to the grading engine’s confidence in your score.",
+  "as_of": "Official Guide 2026",
+  "kind": "official"
+ },
+ {
+  "id": "det-question-types",
+  "topic": "tests",
+  "title": "DET: типы заданий и сколько их бывает",
+  "text": "Ориентировочная частота: Read and Select 15–18, Fill in the Blanks 6–9, Read and Complete 3–6, Listen and Type 6–9, Interactive Reading — 2 набора по 6 вопросов, Interactive Listening — 2 набора по 8–10, Write About the Photo — 3, Interactive Writing — 1 набор из 2 вопросов, Speak About the Photo, Read Then Speak, Interactive Speaking, Writing Sample, Speaking Sample — по 1.",
+  "tags": [
+   "DET",
+   "Duolingo",
+   "типы заданий",
+   "question types",
+   "Read and Select",
+   "Interactive Reading"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+  "excerpt": "Read and Select 15-18 Fill in the Blanks 6-9 Read and Complete 3-6 Listen and Type 6-9 Interactive Reading 2 sets of 6 questions Interactive Listening 2 sets of 8-10 questions",
+  "as_of": "Official Guide 2026",
+  "kind": "official"
+ },
+ {
+  "id": "det-no-penalty-answer-all",
+  "topic": "tests",
+  "title": "DET: неверный ответ не хуже пропуска — отвечай всегда",
+  "text": "Duolingo: за неверный ответ не штрафуют сильнее, чем за пропуск, за частично верный дают частичный балл (в Read and Complete пустой и неверный ответ оцениваются одинаково). В Listen and Type пропущенное слово штрафуется сильнее, чем слово с опечаткой. Поэтому лучше всегда пытаться ответить.",
+  "tags": [
+   "DET",
+   "Duolingo",
+   "стратегия",
+   "штраф",
+   "partial credit",
+   "Listen and Type"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+  "excerpt": "The good news: You won’t be penalized more for entering an incorrect response rather than skipping the question. If your answer isn’t entirely correct, you will receive partial credit.",
+  "as_of": "Official Guide 2026",
+  "kind": "official"
+ },
+ {
+  "id": "det-scale-subscores",
+  "topic": "tests",
+  "title": "DET: шкала 10–160 с шагом 5 и подбаллы",
+  "text": "Балл DET — от 10 до 160 с шагом 5, шкала согласована с CEFR. Есть 4 индивидуальных подбалла (Speaking, Writing, Reading, Listening) и 4 интегрированных (Production, Literacy, Comprehension, Conversation). Общий балл — среднее индивидуальных подбаллов, округлённое до ближайших 5; интегрированный — среднее двух соответствующих.",
+  "tags": [
+   "DET",
+   "Duolingo",
+   "шкала",
+   "10-160",
+   "subscores",
+   "подбаллы"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+  "excerpt": "Your proficiency is reported as a holistic score on a scale from 10 to 160 in 5-point increments.",
+  "as_of": "Official Guide 2026",
+  "kind": "official"
+ },
+ {
+  "id": "det-results-validity-retakes",
+  "topic": "tests",
+  "title": "DET: результат за 2 дня, действует 2 года, отправка бесплатно",
+  "text": "Результаты DET приходят через 2 дня (или через 12 часов с платным ускорением). Сертифицированные баллы действительны 2 года. Можно купить не больше трёх тестов за 30 дней. Результаты (вместе с Writing и Speaking Sample) можно отправить в неограниченное число вузов бесплатно.",
+  "tags": [
+   "DET",
+   "Duolingo",
+   "срок действия",
+   "2 года",
+   "результаты",
+   "пересдача",
+   "отправка"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/test-taker-guide/DET%20Guide%20EN.pdf",
+  "excerpt": "Certified scores are valid for two years.",
+  "as_of": "Official Guide 2026",
+  "kind": "official"
+ },
+ {
+  "id": "det-ielts-toefl-concordance",
+  "topic": "tests",
+  "title": "DET ↔ IELTS ↔ TOEFL (старая шкала) ↔ CEFR — таблица Duolingo",
+  "text": "Таблица Duolingo (2026). CEFR: C2 — DET 155–160, C1 — 130–150, B2 — 100–125, B1 — 60–95, A1–A2 — 10–55. IELTS: 160 ≈ 8,5–9; 155 и 150 ≈ 8; 145 и 140 ≈ 7,5; 135 и 130 ≈ 7; 125 и 120 ≈ 6,5; 115–105 ≈ 6; 100 и 95 ≈ 5,5; 90–80 ≈ 5; 75–65 ≈ 4,5; 60 ≈ 4; 10–55 ≈ 0–4. TOEFL в таблице — по старой шкале 0–120 (например, DET 120 ≈ 87–92).",
+  "tags": [
+   "DET",
+   "Duolingo",
+   "IELTS",
+   "TOEFL",
+   "CEFR",
+   "concordance",
+   "сопоставление",
+   "эквивалент"
+  ],
+  "source_url": "https://englishtest-static.duolingo.com/media/resources/DET_Scoring%20Guide%20for%20Teachers%20%282026%29.pdf",
+  "excerpt": "Below is a comparison between DET scores and scores on other high-stakes English tests, as well as the CEFR.",
+  "as_of": "Scoring Guide for Teachers 2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-2026-format",
+  "topic": "tests",
+  "title": "TOEFL iBT с 21 января 2026: новый формат, ~2 часа",
+  "text": "Новый TOEFL iBT: Reading — 50 заданий (~30 мин; Complete the Words, Read in Daily Life, Read an Academic Passage), Listening — 47 (~29 мин), Writing — 12 (~23 мин; Build a Sentence, Write an Email, Write for an Academic Discussion), Speaking — 11 (~8 мин; Listen and Repeat, Take an Interview). Время без инструкций; на тест закладывать около 2 часов; по мере адаптации время и число заданий меняются. Плановых перерывов нет.",
+  "tags": [
+   "TOEFL",
+   "TOEFL iBT",
+   "2026",
+   "формат",
+   "format",
+   "Home Edition"
+  ],
+  "source_url": "https://www.ets.org/toefl/test-takers/ibt/about/content.html",
+  "excerpt": "Reading | Complete the Words Read in Daily Life Read an Academic Passage | 50 | 30 Listening | Listen and Choose a Response Listen to a Conversation Listen to an Announcement Listen to an Academic Talk | 47 | 29 Writing | Build a Sentence Write an Email Write for an Academic Discussion | 12 | 23 Speaking | Listen and Repeat Take an Interview | 11 | 8",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-adaptive",
+  "topic": "tests",
+  "title": "TOEFL iBT: Reading и Listening — двухэтапные адаптивные",
+  "text": "В новом TOEFL iBT секции Reading и Listening построены как двухэтапные адаптивные тесты (роутер + верхний или нижний модуль), Writing и Speaking — линейные.",
+  "tags": [
+   "TOEFL",
+   "адаптивность",
+   "adaptive",
+   "multistage",
+   "Reading",
+   "Listening"
+  ],
+  "source_url": "https://www.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-test-specifications-2026.pdf",
+  "excerpt": "To measure language proficiency efficiently, both the Reading and Listening sections are designed as two-stage adaptive tests. The TOEFL Writing and Speaking sections are linear",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-skip-section-no-score",
+  "topic": "tests",
+  "title": "TOEFL iBT: пропуск секции — нет баллов вообще",
+  "text": "Если не ответить хотя бы на один вопрос Reading, один Listening, одно задание Speaking и одно Writing, тест не оценивается: пропуск любой секции означает, что не будет баллов ни по одной.",
+  "tags": [
+   "TOEFL",
+   "правила",
+   "пропуск секции",
+   "no score"
+  ],
+  "source_url": "https://www.ets.org/toefl/test-takers/ibt/about/content.html",
+  "excerpt": "If you don't complete at least one Reading question, one Listening question, one Speaking task and one Writing task, your test will not be scored. In other words, skipping any section means no sections will be scored.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-scale-1-6",
+  "topic": "tests",
+  "title": "TOEFL iBT: шкала 1–6 с шагом 0,5 с 21 января 2026",
+  "text": "С 21 января 2026 года отчёты TOEFL iBT используют шкалу 1–6 с шагом 0,5, согласованную с CEFR: четыре балла секций и общий. Общий — среднее секций, округлённое до ближайшей половины (5,25 → 5,5; 5,125 → 5). Два года после января 2026 в отчёте также дают сопоставимый общий балл по старой шкале 0–120.",
+  "tags": [
+   "TOEFL",
+   "шкала 1-6",
+   "новая шкала",
+   "2026",
+   "score scale",
+   "CEFR"
+  ],
+  "source_url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+  "excerpt": "Nearest half band calculation. To give two examples: If the average of a student’s four individual section scores is 5.125, their overall score will be a 5. If the average of the four sections is a 5.25, that student will receive a 5.5.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-old-new-conversion",
+  "topic": "tests",
+  "title": "TOEFL: перевод старой шкалы 0–120 в новую 1–6",
+  "text": "Таблица ETS: 6 ≈ 114+, 5,5 ≈ 107+, 5 ≈ 95+, 4,5 ≈ 86+, 4 ≈ 72+, 3,5 ≈ 58+, 3 ≈ 44+. ETS рекомендует вузам: требование 100 → 5, 90 → 4,5, 80 → 4, 70 → 3,5. Баллы TOEFL действуют два года, поэтому результаты по старой шкале вузы могут видеть до конца 2027 года.",
+  "tags": [
+   "TOEFL",
+   "конвертация",
+   "0-120",
+   "1-6",
+   "перевод баллов",
+   "100",
+   "90",
+   "80"
+  ],
+  "source_url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+  "excerpt": "Current TOEFL Score Requirement (0-120) | Recommended TOEFL Score Requirement (1-6) 100 | 5 90 | 4.5 80 | 4 70 | 3.5",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-cefr",
+  "topic": "tests",
+  "title": "TOEFL 1–6 и CEFR: 6 = C2, 5–5,5 = C1, 4–4,5 = B2, 3–3,5 = B1",
+  "text": "По ETS балл 6 соответствует C2, 5–5,5 — C1, 4–4,5 — B2, 3–3,5 — B1, 2–2,5 — A2, 1–1,5 — A1, одинаково для общего балла и каждой секции. ETS советует вузам сначала выбрать уровень CEFR, затем порог 1–6.",
+  "tags": [
+   "TOEFL",
+   "CEFR",
+   "B2",
+   "C1",
+   "уровень"
+  ],
+  "source_url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+  "excerpt": "under the 1 – 6 scale – to use one common example – a score of 5 on any section aligns with C1 proficiency for that particular section.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-ielts-comparison",
+  "topic": "tests",
+  "title": "TOEFL 1–6 ↔ IELTS — таблица ETS",
+  "text": "Таблица ETS (для тестов с 21.01.2026), общий балл: IELTS 8–9 ≈ TOEFL 6; 7,5 ≈ 5,5; 7 ≈ 5; 6,5 ≈ 4,5; 6 ≈ 4; 5,5 ≈ 3,5; 5 ≈ 2,5; 4,5 ≈ 2; 4 ≈ 1,5. По секциям соответствия различаются.",
+  "tags": [
+   "TOEFL",
+   "IELTS",
+   "сопоставление",
+   "concordance",
+   "эквивалент"
+  ],
+  "source_url": "https://www.ets.org/toefl/institutions/ibt/score-scale-update.html",
+  "excerpt": "IELTS (1-9) | TOEFL Reading (1-6) | TOEFL Listening (1-6) | TOEFL Writing (1-6) | TOEFL Speaking (1-6) | TOEFL Total (1-6) ... 7 | 4.5 | 5 | 5 | 4.5 | 5 6.5 | 4 | 4.5 | 4.5 | 4 | 4.5 6 | 3.5 | 3.5 | 4 | 3.5 | 4",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-results-validity",
+  "topic": "tests",
+  "title": "TOEFL iBT: баллы через 3 дня, действуют 2 года, 4 отправки бесплатно",
+  "text": "Официальные баллы появляются в аккаунте ETS через 3 дня после теста (неофициальные Reading и Listening видны сразу в конце). Баллы действительны 2 года, после этого ETS их не отправляет. В стоимость входят до 4 бесплатных отчётов, получателей можно добавить до 22:00 в день теста. Speaking/Writing можно оспорить в течение 30 дней за плату.",
+  "tags": [
+   "TOEFL",
+   "результаты",
+   "срок действия",
+   "2 года",
+   "отправка баллов",
+   "score reports"
+  ],
+  "source_url": "https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html",
+  "excerpt": "Your scores will be available in your ETS account 3 days after your test date.",
+  "as_of": "2026",
+  "kind": "official"
+ },
+ {
+  "id": "toefl-fee-uzbekistan",
+  "topic": "tests",
+  "title": "TOEFL iBT в Узбекистане: $200",
+  "text": "По таблице сборов ETS регистрация на TOEFL iBT в Узбекистане стоит $200 (без НДС и других налогов). Дополнительно: экспресс-регистрация (в последние 7 дней) $49, перенос $69, дополнительный отчёт $29 за вуз, Express Scoring $129.",
+  "tags": [
+   "TOEFL",
+   "стоимость",
+   "Uzbekistan",
+   "Узбекистан",
+   "fee",
+   "$200",
+   "narxi"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://www.ets.org/toefl/test-takers/ibt/register/fees.html",
+  "excerpt": "{\"country\": \"Uzbekistan\", \"fee\": \"$200\"}",
+  "as_of": "2026-12",
+  "kind": "official"
+ }
+]

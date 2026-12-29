@@ -1,3 +1,4 @@
+import { routeCap } from "../entryRoutes";
 import type { Confidence, FitLabel, FitResult, FundingLabel, Profile, Program } from "../types";
 import { profileMajors } from "../profileConst";
 import { FIT_RULES, MAJOR_KEYWORDS } from "./config";
@@ -184,6 +185,20 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   if (langRisky && (label === "realistic" || label === "high")) {
     label = "ambitious";
     reasons.push("уровня языка может не хватить — максимум «Амбициозно»");
+  }
+  // Путь из Узбекистана (lib/entryRoutes): после 11 классов в часть стран нужен foundation, Studienkolleg или год вуза.
+  const route = program.isLocal ? null : routeCap(String(program.country), profile.grade);
+  if (route?.cap === "not_eligible") {
+    return { label: "not_eligible", reasons: [route.reason], unknown: [], confidence: "high" };
+  }
+  if (route && (label === "realistic" || label === "high")) {
+    label = "ambitious";
+    reasons.push(`${route.reason} — максимум «Амбициозно»`);
+  }
+  // Вузы Узбекистана: официальные зачёты сертификатов на вступительных (lex.uz).
+  if (program.isLocal && String(program.country).toUpperCase() === "UZ") {
+    if (profile.ielts != null && profile.ielts >= 5.5) reasons.push("IELTS Academic 5.5+ (B2) засчитывается как максимальный балл по иностранному языку без экзамена");
+    else if (profile.ielts != null && profile.ielts >= 4) reasons.push("IELTS Academic 4.0–5.0 (B1) даёт 75% балла по иностранному языку");
   }
 
   return { label, reasons, unknown: [...new Set(unknown)], confidence: confidence(profile, program, academic) };

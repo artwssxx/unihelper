@@ -27,6 +27,8 @@ import { hasEnglishTrack, LANG_NAME, programLangs, programLangsLabel, type Study
 import CompareTable from "@/components/compare/CompareTable";
 import { CostDetails, CostSummary } from "@/components/programs/CostRows";
 import LanguageBlock from "@/components/programs/LanguageBlock";
+import RouteBlock from "@/components/programs/RouteBlock";
+import { entryRoute } from "@/lib/entryRoutes";
 import { useUniPool } from "@/lib/useUniPool";
 import { diffMatch, snapChanged, snapOf } from "@/lib/matchDiff";
 import { useProfile } from "@/lib/useProfile";
@@ -609,6 +611,13 @@ function Detail(props: {
           />
         )}
         {fit.admission.unknown.length > 0 && <p className="mt-2 text-sm text-muted">{`Не хватает данных: ${fit.admission.unknown.join(", ")}.`}</p>}
+
+        {!p.isLocal && entryRoute(String(p.country)) && (
+          <>
+            <h3 className="mt-6 font-extrabold">Путь из Узбекистана</h3>
+            <div className="mt-2"><RouteBlock program={p} grade={props.profile.grade} /></div>
+          </>
+        )}
 
         <h3 className="mt-6 font-extrabold">Язык обучения</h3>
         <div className="mt-2"><LanguageBlock program={p} profile={props.profile} /></div>

@@ -6,7 +6,7 @@ import { CoinUnlockButton } from "@/components/ProLock";
 import { apiFetch } from "@/lib/auth";
 import { track } from "@/lib/analytics";
 import { update } from "@/lib/clientStore";
-import { essayAssessment, paragraphs, textHash, withVersion, wordCount, type DeepRead, type EssayCheck, type EssayDoc, type UniEssayReview } from "@/lib/essayKit";
+import { essayAssessment, paragraphs, templateFor, textHash, withVersion, wordCount, type DeepRead, type EssayCheck, type EssayDoc, type UniEssayReview } from "@/lib/essayKit";
 import CheckPanel from "./CheckPanel";
 import ReadPanel from "./ReadPanel";
 import UniPanel, { type ProgramLite } from "./UniPanel";
@@ -41,6 +41,8 @@ export default function EssayEditor({ doc, programs, onBack }: { doc: EssayDoc; 
 
   const words = wordCount(text);
   const wordLimit = Number(limit) > 0 ? Math.round(Number(limit)) : null;
+  // Требования формы по шаблону темы: лимит в символах (UCAS, GKS) и короткая подсказка.
+  const tpl = templateFor(prompt);
   const hash = textHash(text);
   const tooShort = text.trim().length < 50;
 
@@ -106,7 +108,13 @@ export default function EssayEditor({ doc, programs, onBack }: { doc: EssayDoc; 
           <textarea className="input min-h-[380px] leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} placeholder="Вставь или пиши черновик. Абзацы разделяй пустой строкой." aria-label="Текст эссе" translate="no" />
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span className={wordLimit && words > wordLimit ? "font-bold text-red" : "text-muted"}>{`${wordLimit ? `${words} из ${wordLimit} слов` : `${words} слов`} · абзацев: ${paragraphs(text).length}`}</span>
+            {tpl?.charLimit != null && (
+              <span className={text.length > tpl.charLimit || (tpl.charMin != null && text.trim().length > 0 && text.length < tpl.charMin) ? "font-bold text-red" : "text-muted"}>
+                {`${text.length} из ${tpl.charLimit} символов с пробелами${tpl.charMin ? ` · минимум ${tpl.charMin}` : ""}`}
+              </span>
+            )}
           </div>
+          {tpl?.note && <p className="text-[13px] text-muted">{tpl.note}</p>}
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary" disabled={!!busy || tooShort} onClick={() => run("check")}>{busy === "check" ? "Проверяем… до 30 с" : "Проверить"}</button>
             <button className="btn-secondary" disabled={!!busy || tooShort} onClick={() => run("read")}>{busy === "read" ? "Читаем по абзацам…" : "Глубокое чтение"}</button>

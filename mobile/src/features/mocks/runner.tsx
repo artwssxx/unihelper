@@ -164,7 +164,7 @@ export function GridIn({ value, onChange, locked, check }: { value: string; onCh
     if (k === "del") return onChange(value.slice(0, -1));
     if (k === "-" && value.length) return;
     if ((k === "." || k === "/") && /[./]/.test(value)) return;
-    if (value.length >= 12) return;
+    if (value.length >= (value.startsWith("-") ? 6 : 5)) return; // как в Bluebook: 5 символов, с минусом — 6
     onChange(value + k);
   };
   const border = check ? (check.correct ? t.good : t.bad) : value ? t.blue : t.line2;
@@ -178,7 +178,7 @@ export function GridIn({ value, onChange, locked, check }: { value: string; onCh
         <Txt v="small" style={{ color: check.correct ? t.good : t.bad }}>{check.correct ? "Верно" : `Правильный ответ: ${check.answer}${check.accept?.length ? ` (или ${check.accept.join(", ")})` : ""}`}</Txt>
       ) : (
         <>
-          <Txt v="tiny" color="faint">Дробь — через «/», десятичная — через точку. Минус — первым знаком.</Txt>
+          <Txt v="tiny" color="faint">Дробь — через «/», десятичная — через точку, до 5 символов (с минусом — 6). Длинную десятичную обрежь или округли на все символы: 2/3 → .6666.</Txt>
           <View style={styles.pad}>
             {KEYS.map((k) => <Key key={k} label={k === "-" ? "−" : k} onPress={() => put(k)} />)}
             <Key label="0" wide onPress={() => put("0")} />

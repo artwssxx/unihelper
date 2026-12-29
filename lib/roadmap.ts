@@ -3,6 +3,7 @@ import { PROGRAMS } from "@/data/programs";
 import { DEFAULT_LOCAL_MIN, hasEnglishTrack, LANG_NAME, langCertificates, langExamNeed } from "./languages";
 import { scoreProfile } from "./scoring/strength";
 import type { CountryCode, Profile } from "./types";
+import { NO_APOSTILLE, routeSteps } from "./entryRoutes";
 
 // Дорожная карта: шаблоны от эксперта (не фантазия ИИ), даты от класса ученика и целевых стран.
 // Проверенных дедлайнов в базе пока нет, поэтому все сроки заявок — «ориентировочно, по прошлому году».
@@ -30,13 +31,19 @@ export interface RoadmapItem {
 const DEADLINE_OFFSET: Partial<Record<CountryCode, { offset: number; label: string }>> = {
   US: { offset: 4, label: "вузы США (Regular Decision)" },
   AE: { offset: 4, label: "NYU Abu Dhabi" },
-  HU: { offset: 4, label: "Stipendium Hungaricum" },
-  TR: { offset: 5, label: "Türkiye Bursları" },
-  KR: { offset: 1, label: "GKS / вузы Кореи" },
+  // Официальные окна цикла 2027 (исследование UniHelper, декабрь 2026; факты с источниками — data/knowledge).
+  GB: { offset: 4, label: "UCAS — до 13 января, 18:00 по UK (Оксфорд, Кембридж, медицина — до 15 октября)" },
+  HU: { offset: 5, label: "Stipendium Hungaricum (на 2027/28 — до 1 февраля)" },
+  TR: { offset: 5, label: "Türkiye Bursları (10 января – 20 февраля)" },
+  // GKS-U: школу нужно окончить до 31 декабря года подачи — подают в сентябре после выпуска.
+  KR: { offset: 12, label: "GKS-U (подача в сентябре после окончания школы)" },
   JP: { offset: 8, label: "MEXT (через посольство)" },
   IT: { offset: 6, label: "вузы Италии и стипендия DSU" },
   DE: { offset: 10, label: "вузы Германии" },
-  UZ: { offset: 10, label: "частные вузы Узбекистана" },
+  FR: { offset: 4, label: "Études en France / DAP (на 2027 — до 15 января)" },
+  FI: { offset: 4, label: "совместный приём Финляндии (на 2027 — 7–21 января)" },
+  NL: { offset: 8, label: "Studielink — до 1 мая (numerus fixus — до 15 января)" },
+  UZ: { offset: 9, label: "вузы Узбекистана (регистрация 5–25 июня, тесты в июле–августе)" },
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -86,9 +93,27 @@ export function buildRoadmap(profile: Profile, myPrograms: string[] = [], now = 
     add(`apply-${c}`, `Подать заявку: ${d.label}${next ? " (следующий набор)" : ""}`, "applications", at(off), true, "/programs");
     add(`docs-${c}`, `Собрать документы: ${d.label}`, "documents", at(off - 1), true, "/programs");
   }
-  add("recs", "Попросить рекомендации у учителей", "documents", at(earliest - 2), true, "/essays");
+  // Путь поступления из Узбекистана по странам (foundation, Studienkolleg, NAWA, UCAS…) и документы для визы.
+  for (const { c, d } of deadlines) {
+    const off = at(d.offset) < nowIso ? d.offset + 12 : d.offset;
+    for (const st of routeSteps(c, profile.grade)) add(st.id, st.title, st.monthsBefore < 0 ? "documents" : "applications", at(off - st.monthsBefore), true, "/programs");
+  }
+  const abroad = [...countries].filter((c) => c !== "UZ");
+  if (abroad.some((c) => !NO_APOSTILLE.has(c))) add("apostille", "Апостиль на аттестат: my.gov.uz или центр госуслуг, до 10 рабочих дней", "documents", at(earliest - 2), true);
+  if (abroad.some((c) => NO_APOSTILLE.has(c)))
+    add("no-apostille", "Германия/Австрия: апостиль Узбекистана там не действует — заверенные копии и переводы по требованиям вуза и uni-assist", "documents", at(earliest - 3), true);
+  const visa = (c: CountryCode, id: string, title: string, after: number) => {
+    const d = deadlines.find((x) => x.c === c);
+    if (d) add(id, title, "documents", at((at(d.d.offset) < nowIso ? d.d.offset + 12 : d.d.offset) + after), true);
+  };
+  visa("DE", "visa-de", "Германия, виза: блокированный счёт 11 904 € (992 € в месяц), запись в TLScontact", 1);
+  visa("GB", "visa-gb", "Великобритания, виза: деньги на счёте 28 дней подряд (£1 203–1 570 в месяц × 9) и тест на туберкулёз", 4);
+  visa("US", "visa-us", "США, виза: I-20 → сбор SEVIS $350 → DS-160 → собеседование в Ташкенте", 3);
+  visa("TR", "visa-tr", "Турция: въезд без визы, в первые 90 дней — вид на жительство студента (e-ikamet)", 7);
+  if (countries.has("US")) add("aid-us", "США: подать на финансовую помощь вместе с заявкой (позже у need-aware вузов нельзя)", "applications", at(deadlines.find((x) => x.c === "US")!.d.offset), true, "/programs");
+  add("recs", "Попросить рекомендации у учителей (минимум за 3 недели до срока)", "documents", at(earliest - 2), true, "/essays");
   add("essay-draft", "Черновик личного эссе", "documents", at(earliest - 3), true, "/essays");
-  add("transcript", "Перевести и заверить табель / транскрипт", "documents", at(earliest - 2), true);
+  add("transcript", "Перевести и заверить табель / транскрипт (не своими силами — переводчик или учитель английского, по правилам вуза)", "documents", at(earliest - 2), true);
   add("passport", "Проверить загранпаспорт (срок действия)", "documents", at(earliest - 4), true);
 
   // Тесты. IELTS — если в списке ученика есть программа на английском (или список пуст);

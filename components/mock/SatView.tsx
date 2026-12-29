@@ -148,9 +148,9 @@ export default function SatView(props: {
                 autoComplete="off"
                 value={given}
                 disabled={Boolean(check)}
-                onChange={(e) => props.setAnswer(q.id, e.target.value.replace(/[^0-9.,\-−/]/g, "").slice(0, 12))}
+                onChange={(e) => { const v = e.target.value.replace(/[^0-9.,\-−/]/g, ""); props.setAnswer(q.id, v.slice(0, /^[-−]/.test(v) ? 6 : 5)); }}
               />
-              <p className="mt-2 text-[13px] text-muted">Можно дробью (3/4) или десятичной (0.75). Отрицательное — с минусом.</p>
+              <p className="mt-2 text-[13px] text-muted">Дробью (3/4) или десятичной (0.75), до 5 символов, с минусом — до 6. Длинную десятичную обрежь или округли так, чтобы заполнить все символы (2/3 → .6666 или .6667).</p>
               {check && (
                 <p className={`mt-2 text-sm font-bold ${check.correct ? "text-green" : "text-red"}`}>
                   {check.correct ? "Верно" : `Правильный ответ: ${check.answer}`}

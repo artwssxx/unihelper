@@ -78,10 +78,10 @@ describe("formatKnowledge", () => {
 
 describe("источники каталога", () => {
   it("стипендия превращается в факт с покрытием и статусом для Узбекистана", () => {
-    const f = scholarshipFact({ id: "kr_gks", name: "GKS", host_country: "KR", official_url: "https://www.studyinkorea.go.kr/x", summary: "Стипендия Кореи.", uz_eligible: "yes", tuition_coverage: "full", living_coverage: "full", travel_coverage: "full", degree_levels: ["bachelor"], deadlines: [{ cycle: "2027", closes_at: "2026-09-30", status: "past" }] });
+    const f = scholarshipFact({ id: "kr_gks", name: "GKS", host_country: "KR", official_url: "https://www.studyinkorea.go.kr/x", summary: "Стипендия Кореи.", uz_eligible: "yes", tuition_coverage: "full", living_coverage: "full", travel_coverage: "full", degree_levels: ["bachelor"], deadlines: [{ cycle: "2027", closes_at: "2026-09-30", status: "historical" }] });
     expect(factProblems(f)).toEqual([]);
     expect(f.text).toContain("открыта гражданам Узбекистана");
-    expect(f.text).toContain("подача до 2026-09-30 (цикл 2027, срок прошёл)");
+    expect(f.text).toContain("подача до 2026-09-30 (цикл 2027, прошлый цикл — новые даты уточнить)");
     expect(f.countries).toEqual(["KR"]);
   });
   it("факт страны получает понятный заголовок", () => {

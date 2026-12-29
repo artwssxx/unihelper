@@ -54,6 +54,16 @@ async function page(url, fresh = false) {
       clearTimeout(t);
       if (!r.ok) return { err: `HTTP ${r.status}` };
       const type = r.headers.get("content-type") ?? "";
+      // PDF (положения, руководства) — текст через pdftotext, если он установлен.
+      if (/pdf/.test(type) || /\.pdf($|\?)/i.test(url)) {
+        const buf = Buffer.from(await r.arrayBuffer());
+        const { execFileSync } = await import("node:child_process");
+        try {
+          return { text: norm(execFileSync("pdftotext", ["-q", "-", "-"], { input: buf, maxBuffer: 64 * 1024 * 1024 }).toString("utf8")), via: "pdf" };
+        } catch {
+          return { err: "тип application/pdf" };
+        }
+      }
       if (!/text|html|json|xml/.test(type)) return { err: `тип ${type.split(";")[0]}` };
       return { text: textOf(await r.text()) };
     } catch (e) {
@@ -113,7 +123,10 @@ function match(text, excerpt) {
   return hit >= 0.6 ? "partial" : "missing";
 }
 
-const facts = files.flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")).map((x) => ({ ...x, _file: f })));
+const only = opt.only ? new Set(fs.existsSync(opt.only) ? JSON.parse(fs.readFileSync(opt.only, "utf8")) : opt.only.split(",")) : null;
+const facts = files
+  .flatMap((f) => JSON.parse(fs.readFileSync(f, "utf8")).map((x) => ({ ...x, _file: f })))
+  .filter((x) => !only || only.has(x.id ?? `${x.country ?? ""}:${x.field ?? ""}`));
 const out = [];
 let i = 0;
 async function worker() {

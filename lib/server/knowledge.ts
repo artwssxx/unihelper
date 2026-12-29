@@ -1,24 +1,13 @@
 import "server-only";
-import { buildIndex, formatKnowledge, searchKnowledge, type KnowledgeFact, type KnowledgeIndex } from "@/lib/knowledge";
-import { countryFact, scholarshipFact, type CountryFactRecord, type ScholarshipRecord } from "@/lib/knowledgeSources";
+import { buildIndex, formatKnowledge, searchKnowledge, type KnowledgeIndex } from "@/lib/knowledge";
+import { allKnowledge } from "@/lib/knowledgeAll";
 import { uniFactsLine, uniMentions } from "@/lib/uniMentions";
-import { KNOWLEDGE_FILES } from "@/data/knowledge";
-import schEurope from "@/data/catalog/scholarships/europe.json";
-import schWorld from "@/data/catalog/scholarships/world.json";
-import cfAmericas from "@/data/catalog/country_facts/americas.json";
-import cfAsia from "@/data/catalog/country_facts/asia.json";
-import cfEurope from "@/data/catalog/country_facts/europe.json";
+import { countryName } from "@/lib/countries";
 import { searchUniversities } from "./uniDirectory";
 import { uniFacts } from "./uniFacts";
 
 // База знаний Юни: исследование (data/knowledge) + стипендии и факты стран каталога. Индекс строится один раз на инстанс.
 let IDX: KnowledgeIndex | null = null;
-
-export function allKnowledge(): KnowledgeFact[] {
-  const sch = [...schEurope, ...schWorld] as unknown as ScholarshipRecord[];
-  const cf = [...cfAmericas, ...cfAsia, ...cfEurope] as unknown as CountryFactRecord[];
-  return [...Object.values(KNOWLEDGE_FILES).flat(), ...sch.map(scholarshipFact), ...cf.map(countryFact)];
-}
 
 function index(): KnowledgeIndex {
   IDX ??= buildIndex(allKnowledge());
@@ -43,4 +32,15 @@ export async function uniBlock(query: string): Promise<string> {
   return hits
     .map((h, i) => uniFactsLine(h.name, h.country, facts[i]) ?? `- ${h.name} (${h.country}): официальных цифр в каталоге нет — сверяй на сайте вуза${h.web ? ` (${h.web})` : ""}.`)
     .join("\n");
+}
+
+/** Ключевое о странах ученика (аттестат, подготовительный год, гранты) — для советов без вопроса. */
+export function countriesBrief(countries: string[], perCountry = 2): string {
+  const seen = new Set<string>();
+  const facts = countries
+    .filter((c) => c !== "UZ")
+    .slice(0, 3)
+    .flatMap((c) => searchKnowledge(index(), `аттестат 11 лет подготовительный год foundation стипендия грант бакалавриат ${countryName(c)}`, { profileCountries: [c], limit: perCountry + 2 }).filter((f) => f.countries?.includes(c)).slice(0, perCountry))
+    .filter((f) => (seen.has(f.id) ? false : (seen.add(f.id), true)));
+  return facts.length ? formatKnowledge(facts, 360) : "";
 }

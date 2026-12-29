@@ -119,7 +119,7 @@ export default function UniDetails({ uni, compact = false }: { uni: UniRef; comp
         {english ? (
           <>
             {row("IELTS", p.requirements.minIelts ? `от ${p.requirements.minIelts}` : "нет данных")}
-            {p.requirements.minToefl && row("TOEFL iBT", `от ${p.requirements.minToefl}`)}
+            {p.requirements.minToefl && row("TOEFL iBT", p.requirements.minToefl <= 6 ? `от ${String(p.requirements.minToefl).replace(".", ",")} (новая шкала 1–6)` : `от ${p.requirements.minToefl} (шкала 0–120)`)}
           </>
         ) : (
           // Обучения на английском нет: вместо IELTS — язык обучения и экзамены этого языка.

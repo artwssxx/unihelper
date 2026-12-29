@@ -358,7 +358,7 @@ export const GOALS: Record<GoalFamily, { label: string; goals: Goal[] }> = {
       { key: "study_plan", goal: "Учебный план: что и зачем будешь изучать, как это связано со специальностью" },
       { key: "background", goal: "Прошлый опыт и подготовка, которые ведут к этой специальности" },
       { key: "future", goal: "Планы после учёбы и вклад — в Узбекистан и в связи с Кореей" },
-      { key: "adaptation", goal: "Готовность к жизни и учёбе в Корее: язык, культура, самостоятельность" },
+      { key: "adaptation", goal: "План изучения корейского языка и готовность к жизни и учёбе в Корее" },
     ],
   },
   hungaricum: {
@@ -373,11 +373,10 @@ export const GOALS: Record<GoalFamily, { label: string; goals: Goal[] }> = {
   turkiye: {
     label: "Türkiye Bursları: мотивационное письмо",
     goals: [
-      { key: "why_turkey", goal: "Почему Турция и выбранная программа" },
-      { key: "academic", goal: "Академические цели и успехи, связанные со специальностью" },
-      { key: "career", goal: "Карьерный план после учёбы" },
-      { key: "social", goal: "Общественная активность, лидерство и участие в жизни сообщества" },
-      { key: "bridge", goal: "Вклад в связи между странами и культурами" },
+      { key: "why_turkey", goal: "Почему Турция и выбранные программы — согласованность выбора" },
+      { key: "academic", goal: "Академические успехи и интересы, связанные со специальностью" },
+      { key: "career", goal: "Карьерные цели после учёбы" },
+      { key: "social", goal: "Социальная активность и участие в жизни сообщества" },
     ],
   },
   germany: {
@@ -400,12 +399,12 @@ export const GOALS: Record<GoalFamily, { label: string; goals: Goal[] }> = {
     ],
   },
   uk: {
-    label: "Великобритания: personal statement (UCAS)",
+    label: "Великобритания: personal statement (UCAS, 3 вопроса)",
     goals: [
-      { key: "subject_interest", goal: "Интерес к предмету и откуда он взялся" },
-      { key: "supercurricular", goal: "Чтение, проекты и курсы сверх школьной программы по предмету" },
-      { key: "skills", goal: "Навыки, нужные для этого курса, на примерах" },
-      { key: "why_course", goal: "Почему именно этот курс и что дальше" },
+      { key: "subject_interest", goal: "Вопрос 1 UCAS: почему ты хочешь изучать этот курс или предмет" },
+      { key: "studies", goal: "Вопрос 2 UCAS: как учёба и квалификации подготовили тебя к курсу (не пересказ оценок — их вуз видит отдельно)" },
+      { key: "outside", goal: "Вопрос 3 UCAS: что ещё ты сделал(а) вне учёбы и чем этот опыт полезен для курса" },
+      { key: "why_uk", goal: "Почему Великобритания (UCAS советует иностранцам сказать это в ответе на вопрос 3)" },
     ],
   },
   asia: {
@@ -630,15 +629,48 @@ export function migrateEssays(old: { id: string; prompt: string; text: string; a
 }
 
 /** Готовые темы: название, текст темы и лимит слов (из официальных требований). */
-export const ESSAY_TEMPLATES: { id: string; title: string; prompt: string; wordLimit: number | null }[] = [
+/**
+ * Шаблоны тем. Темы Common App 2026–27 и вопросы UCAS — дословно с официальных страниц (commonapp.org, ucas.com);
+ * лимиты — оттуда же (Common App: эссе до 650 слов, Additional information — 300, Challenges — 250; UCAS: 3 ответа,
+ * минимум 350 символов каждый, всего 4000 с пробелами; GKS-U: до 17 000 символов по-английски; SH: от 1 страницы).
+ */
+export interface EssayTemplate {
+  id: string;
+  title: string;
+  prompt: string;
+  wordLimit: number | null;
+  /** Лимит в символах с пробелами (UCAS, GKS) — считаем отдельно от слов. */
+  charLimit?: number;
+  /** Минимум символов (UCAS: 350 на каждый ответ). */
+  charMin?: number;
+  /** Требование формы одной строкой — показываем под счётчиком. */
+  note?: string;
+}
+
+export const ESSAY_TEMPLATES: EssayTemplate[] = [
   { id: "common", title: "Личное эссе (Common App)", prompt: "Личное эссе (Common App): расскажите историю, без которой ваша заявка была бы неполной.", wordLimit: 650 },
-  { id: "gks", title: "GKS: Personal Statement", prompt: "GKS: мотивационное письмо — почему Корея, эта специальность и ваш план после учёбы.", wordLimit: null },
-  { id: "gks_plan", title: "GKS: Study Plan", prompt: "GKS: учебный план — что и как вы будете изучать в Корее и как это связано с вашими целями.", wordLimit: null },
-  { id: "sh", title: "Stipendium Hungaricum", prompt: "Stipendium Hungaricum: мотивационное письмо — почему эта программа, ваша подготовка и цели после учёбы.", wordLimit: null },
-  { id: "tb", title: "Türkiye Bursları", prompt: "Türkiye Bursları: почему вы хотите учиться в Турции и как это связано с вашими целями.", wordLimit: null },
-  { id: "ucas", title: "UCAS personal statement", prompt: "UCAS: почему вы хотите изучать этот предмет и что вы для этого уже сделали.", wordLimit: null },
+  { id: "ca1", title: "Common App, тема 1: история о себе", prompt: "Common App 2026–27, тема 1: Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it. If this sounds like you, then please share your story.", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca2", title: "Common App, тема 2: трудность или неудача", prompt: "Common App 2026–27, тема 2: The lessons we take from obstacles we encounter can be fundamental to later success. Recount a time when you faced a challenge, setback, or failure. How did it affect you, and what did you learn from the experience?", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca3", title: "Common App, тема 3: усомнился в убеждении", prompt: "Common App 2026–27, тема 3: Reflect on a time when you questioned or challenged a belief or idea. What prompted your thinking? What was the outcome?", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca4", title: "Common App, тема 4: благодарность", prompt: "Common App 2026–27, тема 4: Reflect on something that someone has done for you that has made you happy or thankful in a surprising way. How has this gratitude affected or motivated you?", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca5", title: "Common App, тема 5: личный рост", prompt: "Common App 2026–27, тема 5: Discuss an accomplishment, event, or realization that sparked a period of personal growth and a new understanding of yourself or others.", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca6", title: "Common App, тема 6: то, что увлекает", prompt: "Common App 2026–27, тема 6: Describe a topic, idea, or concept you find so engaging that it makes you lose all track of time. Why does it captivate you? What or who do you turn to when you want to learn more?", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca7", title: "Common App, тема 7: своя тема", prompt: "Common App 2026–27, тема 7: Share an essay on any topic of your choice. It can be one you've already written, one that responds to a different prompt, or one of your own design.", wordLimit: 650, note: "650 слов — предел, а не цель (Common App)." },
+  { id: "ca_add", title: "Common App: Additional information", prompt: "Common App 2026–27, Additional information: any additional details or qualifications not reflected in the application.", wordLimit: 300, note: "С 2026–27 — до 300 слов (раньше было 650)." },
+  { id: "ca_chal", title: "Common App: Challenges and circumstances", prompt: "Common App 2026–27, Challenges and circumstances (optional): anything about your circumstances — for example access to a quiet place to study or the internet, family difficulties, caregiving responsibilities, war or conflict — that colleges should know.", wordLimit: 250, note: "По желанию, до 250 слов; вузы могут использовать это, чтобы предложить поддержку." },
+  { id: "ucas1", title: "UCAS, вопрос 1: почему этот предмет", prompt: "UCAS personal statement, вопрос 1: Why do you want to study this course or subject?", wordLimit: null, charMin: 350, charLimit: 4000, note: "Три ответа вместе — до 4000 символов с пробелами, каждый — от 350 (UCAS)." },
+  { id: "ucas2", title: "UCAS, вопрос 2: как учёба подготовила", prompt: "UCAS personal statement, вопрос 2: How have your qualifications and studies helped you to prepare for this course or subject?", wordLimit: null, charMin: 350, charLimit: 4000, note: "Три ответа вместе — до 4000 символов с пробелами, каждый — от 350 (UCAS). Оценки вузы видят отдельно — пересказывать не нужно." },
+  { id: "ucas3", title: "UCAS, вопрос 3: что ещё делал", prompt: "UCAS personal statement, вопрос 3: What else have you done to prepare outside of education, and why are these experiences useful?", wordLimit: null, charMin: 350, charLimit: 4000, note: "Три ответа вместе — до 4000 символов с пробелами, каждый — от 350 (UCAS). Хорошее место объяснить, почему Великобритания." },
+  { id: "gks", title: "GKS: Personal Statement", prompt: "GKS: мотивационное письмо — почему Корея, эта специальность и ваш план после учёбы.", wordLimit: null, charLimit: 17000, note: "GKS-U: до 17 000 символов по-английски (6000 по-корейски), пишется прямо в системе." },
+  { id: "gks_plan", title: "GKS: Study Plan", prompt: "GKS: учебный план — что и как вы будете изучать в Корее и как это связано с вашими целями.", wordLimit: null, charLimit: 17000, note: "GKS-U: до 17 000 символов по-английски; план изучения языка, учёбы и цели после неё." },
+  { id: "sh", title: "Stipendium Hungaricum", prompt: "Stipendium Hungaricum: мотивационное письмо — почему эта программа, ваша подготовка и цели после учёбы.", wordLimit: null, note: "Минимум 1 страница (Times New Roman 12), на языке программы или по-венгерски." },
+  { id: "tb", title: "Türkiye Bursları", prompt: "Türkiye Bursları: почему вы хотите учиться в Турции и как это связано с вашими целями.", wordLimit: null, note: "Комиссия смотрит цели, согласованность выбора программ и социальную активность." },
+  { id: "ucas", title: "UCAS personal statement (старый формат)", prompt: "UCAS: почему вы хотите изучать этот предмет и что вы для этого уже сделали.", wordLimit: null, charLimit: 4000, note: "С 2026 entry UCAS просит три отдельных ответа — используй шаблоны «UCAS, вопрос 1–3»." },
   { id: "own", title: "Своя тема", prompt: "", wordLimit: null },
 ];
+
+/** Шаблон по тексту темы (у эссе хранится prompt). */
+export const templateFor = (prompt: string): EssayTemplate | null => ESSAY_TEMPLATES.find((t) => t.prompt === prompt && t.id !== "own") ?? null;
 function titleFor(prompt: string) {
   return ESSAY_TEMPLATES.find((t) => t.prompt === prompt)?.title ?? (prompt.split(/[:—.]/)[0].trim().slice(0, 60) || "Эссе");
 }

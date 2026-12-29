@@ -1,0 +1,1278 @@
+[
+ {
+  "id": "uz-outbound-uis-total",
+  "topic": "uzbekistan",
+  "title": "UNESCO UIS: студенты из Узбекистана за рубежом",
+  "text": "По оценке UNESCO UIS (индикатор OE.5T8.40510 «Total outbound internationally mobile tertiary students studying abroad»), за рубежом учились 116 576 студентов из Узбекистана (данные за 2024 год, оценка UIS). Пик ряда — 141 017 (2022), в 2020 — 96 871, в 2023 — 122 069.",
+  "tags": [
+   "статистика",
+   "выезд на учёбу",
+   "outbound mobility",
+   "UNESCO UIS",
+   "xorijda tahsil"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=OE.5T8.40510&geoUnit=UZB&indicatorMetadata=false&footnotes=true",
+  "excerpt": "{\"indicatorId\":\"OE.5T8.40510\",\"geoUnit\":\"UZB\",\"year\":2024,\"value\":116576,\"magnitude\":null,\"qualifier\":\"UIS_EST\",\"footnotes\":[]}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2024)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-uis-russia",
+  "topic": "uzbekistan",
+  "title": "Россия — крупнейшая страна учёбы узбекистанцев (UIS)",
+  "text": "По данным стран-получателей в UNESCO UIS (индикатор 26567 «Students from Uzbekistan»), в России учились 38 965 студентов из Узбекистана (2025; в 2020 — 38 111). Это самое большое значение среди стран в ряду UIS.",
+  "tags": [
+   "статистика",
+   "Россия",
+   "Russia",
+   "направления",
+   "UNESCO UIS"
+  ],
+  "countries": [
+   "UZ",
+   "RU"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+  "excerpt": "{\"indicatorId\":\"26567\",\"geoUnit\":\"RUS\",\"year\":2025,\"value\":38965,\"magnitude\":null,\"qualifier\":null}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2025)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-uis-korea",
+  "topic": "uzbekistan",
+  "title": "Южная Корея: около 10,6 тыс. студентов из Узбекистана (UIS)",
+  "text": "В Республике Корея учились 10 639 студентов из Узбекистана (UNESCO UIS, 2024); в 2020 — 7 426. Корея — самая крупная по числу узбекистанских студентов страна за пределами СНГ в ряду UIS.",
+  "tags": [
+   "статистика",
+   "Корея",
+   "South Korea",
+   "направления",
+   "UNESCO UIS",
+   "Koreya"
+  ],
+  "countries": [
+   "UZ",
+   "KR"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+  "excerpt": "{\"indicatorId\":\"26567\",\"geoUnit\":\"KOR\",\"year\":2020,\"value\":7426,\"magnitude\":null,\"qualifier\":null} … {\"indicatorId\":\"26567\",\"geoUnit\":\"KOR\",\"year\":2024,\"value\":10639,\"magnitude\":null,\"qualifier\":null}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2024)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-uis-turkey",
+  "topic": "uzbekistan",
+  "title": "Турция: рост числа студентов из Узбекистана почти в 4 раза за 2020–2024 (UIS)",
+  "text": "В Турции учились 6 248 студентов из Узбекистана (UNESCO UIS, 2024) против 1 598 в 2020.",
+  "tags": [
+   "статистика",
+   "Турция",
+   "Türkiye",
+   "Turkey",
+   "направления",
+   "UNESCO UIS"
+  ],
+  "countries": [
+   "UZ",
+   "TR"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+  "excerpt": "{\"indicatorId\":\"26567\",\"geoUnit\":\"TUR\",\"year\":2020,\"value\":1598,\"magnitude\":null,\"qualifier\":null} … {\"indicatorId\":\"26567\",\"geoUnit\":\"TUR\",\"year\":2024,\"value\":6248,\"magnitude\":null,\"qualifier\":null}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2024)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-uis-central-asia",
+  "topic": "uzbekistan",
+  "title": "Кыргызстан и Казахстан в данных UIS",
+  "text": "По данным UNESCO UIS, в Кыргызстане учились 24 526 студентов из Узбекистана (2024; пик ряда — 51 605 в 2022), в Казахстане — 7 255 (2024; в 2020 — 26 130).",
+  "tags": [
+   "статистика",
+   "Кыргызстан",
+   "Казахстан",
+   "Kyrgyzstan",
+   "Kazakhstan",
+   "UNESCO UIS"
+  ],
+  "countries": [
+   "UZ",
+   "KG",
+   "KZ"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+  "excerpt": "{\"indicatorId\":\"26567\",\"geoUnit\":\"KGZ\",\"year\":2024,\"value\":24526,\"magnitude\":null,\"qualifier\":null} … {\"indicatorId\":\"26567\",\"geoUnit\":\"KAZ\",\"year\":2024,\"value\":7255,\"magnitude\":null,\"qualifier\":null}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2024)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-uis-europe-japan",
+  "topic": "uzbekistan",
+  "title": "Европа и Япония: сотни–1,7 тыс. студентов из Узбекистана (UIS, 2024)",
+  "text": "По данным UNESCO UIS за 2024 год: Польша — 1 699, Великобритания — 1 218, Латвия — 1 211, Германия — 1 107, Япония — 1 004, Италия — 815 студентов из Узбекистана. В 2020 в Германии было 777, в Великобритании — 510, в Италии — 248.",
+  "tags": [
+   "статистика",
+   "Германия",
+   "Великобритания",
+   "Польша",
+   "Италия",
+   "Япония",
+   "Germany",
+   "UK",
+   "UNESCO UIS"
+  ],
+  "countries": [
+   "UZ",
+   "DE",
+   "GB",
+   "PL",
+   "IT",
+   "JP",
+   "LV"
+  ],
+  "source_url": "https://api.uis.unesco.org/api/public/data/indicators?indicator=26567&indicatorMetadata=false&footnotes=false&start=2020",
+  "excerpt": "{\"indicatorId\":\"26567\",\"geoUnit\":\"GBR\",\"year\":2024,\"value\":1218,\"magnitude\":null,\"qualifier\":null} … {\"indicatorId\":\"26567\",\"geoUnit\":\"DEU\",\"year\":2024,\"value\":1107,\"magnitude\":null,\"qualifier\":null}",
+  "as_of": "UIS, релиз ноябрь 2026 (данные 2024)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-campusfrance-2022-destinations",
+  "topic": "uzbekistan",
+  "title": "Campus France: 150 488 мобильных студентов из Узбекистана в 2022",
+  "text": "Справка Campus France (октябрь 2024, по данным UNESCO UIS на сентябрь 2024): в 2022 году за рубежом учились 150 488 студентов из Узбекистана (в 2019 — 52 820); топ-направления: Кыргызстан 51 605 (34%), Россия 48 430 (32%), Казахстан 26 130 (17%), Южная Корея 8 222, Турция 3 325; во Франции — 111. Цифры UIS с тех пор пересматривались (см. uz-outbound-uis-total).",
+  "tags": [
+   "статистика",
+   "Campus France",
+   "Франция",
+   "France",
+   "направления"
+  ],
+  "countries": [
+   "UZ",
+   "FR"
+  ],
+  "source_url": "https://ressources.campusfrance.org/publications/mobilite_pays/fr/ouzbekistan_fr.pdf",
+  "excerpt": "1 Kirghizstan 2 063 51 605 34% +2401% … 2 Russie 27 397 48 430 32% +77% … TOTAL 52 820 150 488 100% +185%",
+  "as_of": "октябрь 2024 (данные 2022)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-opendoors-2024-25",
+  "topic": "uzbekistan",
+  "title": "Open Doors: 1 310 студентов из Узбекистана в США (2024/25)",
+  "text": "По данным Open Doors (IIE), в 2024/25 учебном году в США учились 1 310 студентов из Узбекистана (2023/24 — 1 219, 2017/18 — 570). Undergraduate — 787, graduate — 312, non-degree — 22, OPT — 189. Узбекистан — 77-е место среди стран происхождения.",
+  "tags": [
+   "статистика",
+   "США",
+   "USA",
+   "Open Doors",
+   "IIE",
+   "AQSh"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://opendoorsdata.org/wp-content/uploads/2026/01/OD_Uzbekistan_Fact-Sheet-2025.pdf",
+  "excerpt": "77 International Student Place of Origin Ranking, 2024/25 … Undergraduate 703 787 60.1% Graduate 350 312 23.8% Non-Degree 32 22 1.7% OPT 134 189 14.4% … 2024/25 1,310 Null 2023/24 1,219",
+  "as_of": "Open Doors 2025 (2024/25)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-stat-departures-study",
+  "topic": "uzbekistan",
+  "title": "Нацстатистика: выезды «с целью учёбы» упали с 189 тыс. (2021) до 29 тыс. (2025)",
+  "text": "Национальный комитет по статистике Узбекистана (SIAT, показатель 2.04.11.0092) считает граждан, выехавших за рубеж с целью учёбы: 2021 — 189,1 тыс., 2022 — 143,7 тыс., 2023 — 36,6 тыс., 2024 — 35,9 тыс., 2025 — 29,0 тыс. Это учёт выездов, а не число обучающихся, поэтому с данными UIS напрямую не сравнивается.",
+  "tags": [
+   "статистика",
+   "stat.uz",
+   "выезд на учёбу",
+   "o‘qish maqsadida",
+   "Milliy statistika qo‘mitasi"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://siat.stat.uz/data/4110/",
+  "excerpt": "Kesim 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 O‘zbekiston Respublikasi 33,1 34,7 34,2 36,4 40,4 39,2 50,6 104,4 107,6 189,1 143,7 36,6 35,9 29,0",
+  "as_of": "обновлено 2026-08-25 (данные 2025)",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-stat-jan-feb-2026",
+  "topic": "uzbekistan",
+  "title": "Январь–февраль 2026: 3 964 выезда на учёбу, −23,6%",
+  "text": "По данным Нацкомстата, в январе–феврале 2026 года с целью учёбы за рубеж выехали 3 964 гражданина Узбекистана — на 1,2 тыс. (23,6%) меньше, чем за тот же период 2025 года.",
+  "tags": [
+   "статистика",
+   "stat.uz",
+   "выезд на учёбу",
+   "2026"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://stat.uz/uz/matbuot-markazi/qo-mita-yangiliklar/67720-2-ojda-4-mingga-ya-in-zbekistonliklar-ish-ma-sadida-khorizhga-safar-ilgan-2",
+  "excerpt": "Milliy statistika qo‘mitasi ma’lumotlariga ko‘ra, 2026-yilning yanvar-fevral oylarida 3 964 nafar O‘zbekiston fuqarolari o‘qish maqsadida chet elga safar qilgan. Bu ko‘rsatkich 2025-yilning mos davriga nisbatan 1,2 ming nafarga yoki 23,6 foizga kamaygan.",
+  "as_of": "2026-03",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-school-11-grades",
+  "topic": "uzbekistan",
+  "title": "Школа в Узбекистане — 11 классов (I–XI)",
+  "text": "По Закону «Об образовании» (ЗРУ-637 от 23.09.2020) общее среднее образование — I–XI классы: начальное (I–IV), базовое среднее (V–IX) и среднее (X–XI). Оно непрерывное и обязательное, 11 лет; в 1-й класс принимают в год, когда ребёнку исполняется 7 лет.",
+  "tags": [
+   "система образования",
+   "11 лет",
+   "школа",
+   "attestat",
+   "umumiy o‘rta ta’lim",
+   "secondary school"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5013007",
+  "excerpt": "Umumiy oʻrta taʼlim (I — XI sinflar) bosqichlari quyidagilardan iborat: boshlangʻich taʼlim (I — IV sinflar); tayanch oʻrta taʼlim (V — IX sinflar); … oʻrta taʼlim (X — XI sinflar). … Umumiy oʻrta taʼlim umumiy oʻrta taʼlim tashkilotlarida uzluksiz tarzda, majburiy boʻlgan oʻn bir yil davomida amalga oshiriladi.",
+  "as_of": "редакция на 2026-11-03",
+  "kind": "official"
+ },
+ {
+  "id": "uz-academic-lyceum",
+  "topic": "uzbekistan",
+  "title": "Академический лицей — 2 года после 9 класса",
+  "text": "Среднее специальное образование даётся в академических лицеях два года на базе девятилетнего базового среднего образования. Профессиональное образование: профшколы (2 года после IX класса), колледжи и техникумы.",
+  "tags": [
+   "система образования",
+   "академический лицей",
+   "akademik litsey",
+   "техникум",
+   "колледж"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5013007",
+  "excerpt": "Oʻrta maxsus taʼlim akademik litseylarda toʻqqiz yillik tayanch oʻrta taʼlim asosida ikki yil mobaynida amalga oshiriladi",
+  "as_of": "редакция на 2026-11-03",
+  "kind": "official"
+ },
+ {
+  "id": "uz-higher-ed-entry-qualifications",
+  "topic": "uzbekistan",
+  "title": "Какие документы дают право на высшее образование в Узбекистане",
+  "text": "Право на высшее образование имеют выпускники общего среднего (11 лет), среднего специального (9 + 2 года лицея) и начального профессионального образования (9 + 2 года), а также получившие до вступления закона в силу среднее специальное/профессиональное (9 + 3 года).",
+  "tags": [
+   "система образования",
+   "поступление",
+   "oliy ta’lim",
+   "eligibility"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5013007",
+  "excerpt": "Umumiy oʻrta (oʻn bir yillik taʼlim), oʻrta maxsus (toʻqqiz yillik tayanch oʻrta va ikki yillik oʻrta maxsus taʼlim), boshlangʻich professional taʼlim (toʻqqiz yillik tayanch oʻrta va ikki yillik boshlangʻich professional taʼlim)",
+  "as_of": "редакция на 2026-11-03",
+  "kind": "official"
+ },
+ {
+  "id": "uz-law-prep-year-compulsory",
+  "topic": "uzbekistan",
+  "title": "Обязателен год подготовки к школе с 6 до 7 лет",
+  "text": "Среди основных принципов Закона «Об образовании» — обязательность одиннадцатилетнего образования и одного года подготовки детей 6–7 лет к общему среднему образованию.",
+  "tags": [
+   "система образования",
+   "12 лет",
+   "подготовительный класс",
+   "tayyorlov",
+   "zero grade"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5013007",
+  "excerpt": "oʻn bir yillik taʼlimning hamda olti yoshdan yetti yoshgacha boʻlgan bolalarni bir yil davomida umumiy oʻrta taʼlimga tayyorlashning majburiyligi;",
+  "as_of": "редакция на 2026-11-03",
+  "kind": "official"
+ },
+ {
+  "id": "uz-pf19-prep-year-12-years",
+  "topic": "uzbekistan",
+  "title": "«12-летнее образование»: подготовительный год стал первой ступенью школы",
+  "text": "Указ Президента ПФ-19 от 05.02.2026: программа годичных подготовительных групп вводится как начальная ступень обязательного общего среднего образования. С 2027/2028 учебного года детям выдаётся электронный сертификат о прохождении подготовки, сведения вносятся в свидетельство об общем среднем образовании. Это добавляет год в начале, а не 12-й класс в конце.",
+  "tags": [
+   "система образования",
+   "12 лет",
+   "12 yillik ta’lim",
+   "ПФ-19",
+   "подготовительный класс"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-8037353",
+  "excerpt": "(a) bir yillik maktabga tayyorlov guruhlarining taʼlim dasturini majburiy umumiy oʻrta taʼlimning dastlabki bosqichi sifatida kiritish; … (ii) maktabga tayyorlov guruhlarida taʼlim-tarbiya olgan bolalarga bir yillik maktabga tayyorlovdan oʻtganlik toʻgʻrisida davlat namunasidagi elektron sertifikat beriladi hamda ushbu maʼlumotlar umumiy oʻrta taʼlim toʻgʻrisidagi shahodatnomada qayd etiladi.",
+  "as_of": "2026-02 (ПФ-19)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-pf265-unified-state-exam",
+  "topic": "uzbekistan",
+  "title": "Единый госэкзамен после 11 класса — пилот в конце 2027/2028",
+  "text": "Указ ПФ-265 от 10.12.2026 вводит единую систему оценивания и экзаменов: основной госэкзамен после 9 класса (рекомендация — школа, лицей или техникум) и единый госэкзамен после 11 лет обучения, результаты которого учитываются при окончании школы и при приёме в профессиональные и высшие учебные заведения. Пилот — в конце 2027/2028 учебного года в Навоийской и Ташкентской областях; при пилоте результаты учитываются при приёме по желанию выпускника. Вводит Агентство по оценке знаний и навыков.",
+  "tags": [
+   "ЕГЭ",
+   "yagona davlat imtihoni",
+   "ПФ-265",
+   "поступление",
+   "unified state exam"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-8662934",
+  "excerpt": "(b) yagona baholash hamda imtihonlar tizimi 2027/2028 oʻquv yili yakunida Navoiy va Toshkent viloyatlarida tajriba-sinov tariqasida joriy etiladi. Bunda tajriba-sinov doirasida 11 yillik taʼlim bitiruvchilari uchun yagona davlat imtihoni natijalari bitiruvchining xohishiga koʻra kasbiy va oliy taʼlim tashkilotlariga qabul jarayonida hisobga olinadi;",
+  "as_of": "2026-12 (ПФ-265)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-ministry-education-science-2026",
+  "topic": "uzbekistan",
+  "title": "С октября 2026 — единое Министерство образования и науки",
+  "text": "Указом ПФ-213 от 03.10.2026 создано Министерство образования и науки (Taʼlim va ilm-fan vazirligi) — уполномоченный орган по образованию и науке на всех ступенях; постановлением ПК-380 от 19.10.2026 при нём образуется Агентство по оценке знаний и навыков. В старых нормативных актах ещё фигурируют прежние министерства (дошкольного и школьного образования; высшего образования, науки и инноваций).",
+  "tags": [
+   "министерство",
+   "Taʼlim va ilm-fan vazirligi",
+   "реорганизация",
+   "Агентство оценки знаний"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-8547582",
+  "excerpt": "Taʼlim va ilm-fan vazirligi (keyingi oʻrinlarda — Vazirlik) taʼlim, ilm-fan va ilmiy faoliyat sohasidagi vakolatli respublika ijro etuvchi hokimiyat organi hisoblanadi. … Taʼlim va ilm-fan vazirligi huzurida Bilim va malakalarni baholash agentligi tashkil qilinmoqda.",
+  "as_of": "2026-10 (ПК-380)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-presidential-schools-alevel",
+  "topic": "uzbekistan",
+  "title": "Президентские школы: A-level и школьные консультанты",
+  "text": "Постановление ПК-5188 от 19.07.2021 предусматривает в системе Агентства специализированных учебных заведений оценку по программам International Advanced Levels с выдачей сертификатов AS и A-level, а в Президентских школах — программу «School Counsellor» для помощи в выборе вуза.",
+  "tags": [
+   "Президентские школы",
+   "Prezident maktablari",
+   "A-level",
+   "school counsellor"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5520855",
+  "excerpt": "xalqaro (International Advanced Levels) dasturlar talablariga muvofiq oʻquvchi va pedagog kadrlarning STEAM fanlari boʻyicha bilim va koʻnikmalarni baholash hamda ularga xalqaro darajadagi AS va A-LEVEL sertifikatlarini berish amaliyotini yoʻlga qoʻyish;",
+  "as_of": "редакция на 2026-09",
+  "kind": "official"
+ },
+ {
+  "id": "uz-presidential-grads-admission",
+  "topic": "uzbekistan",
+  "title": "Выпускники Президентских школ с A-level: приём без тестов (до 2030)",
+  "text": "До 1 января 2030 года выпускники Президентских школ с сертификатами A-level уровней A*, A и B по профильным предметам поступают в государственные вузы на бакалавриат без тестов: в 2027/2028 — 50% из них на дополнительный госгрант (по рейтингу баллов), с 2028/2029 — 15%, остальные — на базовый контракт сверх общих параметров приёма (редакция ПФ-191 от 10.09.2026).",
+  "tags": [
+   "Президентские школы",
+   "A-level",
+   "поступление без экзаменов",
+   "госгрант",
+   "davlat granti"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5520855",
+  "excerpt": "2030-yil 1-yanvarga qadar Prezident maktablari bitiruvchilariga davlat oliy taʼlim tashkilotlarining bakalavriat taʼlim yoʻnalishlariga xalqaro A-Level imtihonlaridan tanlov fanlaridagi yoʻnalishi boʻyicha A*, A va B darajadagi sertifikatlarni … 2027/2028 oʻquv yilida ularning 50 foizi, 2028/2029 oʻquv yilidan boshlab 15 foizi",
+  "as_of": "редакция ПФ-191 от 10.09.2026",
+  "kind": "official"
+ },
+ {
+  "id": "uz-specialized-schools-admission",
+  "topic": "uzbekistan",
+  "title": "Школы им. Ибн Сино, Улугбека и аль-Хорезми: приём без тестов на контракт",
+  "text": "Выпускники специализированных школ им. Абу Али ибн Сино, Мирзо Улугбека и Мухаммада аль-Хорезми поступают без тестов на бакалавриат государственных вузов по химии, биологии, физике и ИТ (по профилю школы) на базовый контракт сверх общих параметров приёма.",
+  "tags": [
+   "специализированные школы",
+   "аль-Хорезми",
+   "al-Xorazmiy",
+   "Mirzo Ulug‘bek",
+   "поступление без экзаменов"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5520855",
+  "excerpt": "b) quyidagilarga test sinovlarisiz va qoʻshimcha imtihonlarsiz oʻqishga kirish huquqi beriladi: … Abu Ali ibn Sino, Mirzo Ulugʻbek hamda Muhammad al-Xorazmiy nomidagi ixtisoslashtirilgan maktablarning bitiruvchilariga ixtisoslik yoʻnalishidan kelib chiqib davlat oliy taʼlim tashkilotlarining kimyo, biologiya, fizika va axborot texnologiyalari",
+  "as_of": "редакция на 2026-09",
+  "kind": "official"
+ },
+ {
+  "id": "uz-admission-registration-june",
+  "topic": "uzbekistan",
+  "title": "Регистрация абитуриентов: 5–25 июня, затем выбор вузов за 15 дней",
+  "text": "Регистрация в вузы Узбекистана — онлайн через Единый портал госуслуг и сайт Агентства по оценке знаний и навыков, в два этапа: с 5 по 25 июня (включительно) выбирают набор предметов, язык и регион теста; в течение 15 дней после окончания тестирования — вуз, направление, форму обучения и приоритет. Можно выбрать до пяти направлений с одинаковым набором предметов.",
+  "tags": [
+   "поступление в Узбекистане",
+   "DTM",
+   "тестирование",
+   "qabul",
+   "my.gov.uz",
+   "сроки"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7726569",
+  "excerpt": "birinchi bosqichda har yili 5-iyundan 25-iyunga qadar (25-iyun kuni ham) test sinovi topshiriladigan fanlar majmuasi, taʼlim tili va test topshirish hududini … ikkinchi bosqichda test sinovi toʻliq yakunlangandan soʻng 15 kun davomida oliy taʼlim tashkiloti, bakalavriat taʼlim yoʻnalishi, taʼlim shakli va tanlov ustuvorligini tanlaydi.",
+  "as_of": "Положение ПКМ-578 в редакции 2026 (цикл 2027)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-admission-tests-july-august",
+  "topic": "uzbekistan",
+  "title": "Вступительные тесты — в июле–августе",
+  "text": "Тестирование проводит Агентство по оценке знаний и навыков ежегодно в июле–августе, как правило в две смены в день. Набор предметов, число заданий и критерии оценки утверждает министерство и публикует не позднее чем за шесть месяцев до тестов.",
+  "tags": [
+   "поступление в Узбекистане",
+   "тестирование",
+   "test sinovlari",
+   "BMBA",
+   "сроки"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7726569",
+  "excerpt": "36. Test sinovlari Agentlik tomonidan mavjud taʼlim shakllari uchun har yili iyul-avgust oylarida, qoida tariqasida, kuniga ikki smenada oʻtkaziladi. … test sinovlari boshlanishidan kamida olti oy oldin rasmiy veb-sayti orqali eʼlon qilinadi.",
+  "as_of": "Положение ПКМ-578 в редакции 2026 (цикл 2027)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-admission-foreign-language-cert",
+  "topic": "uzbekistan",
+  "title": "Сертификат по языку при поступлении в вузы Узбекистана: B1 — 75%, B2+ — максимум",
+  "text": "На направления, где иностранный язык — первый предмет, приём идёт на основе сертификата не ниже B1 (национального или признанного международного). Если иностранный язык есть в наборе предметов: сертификат B1 даёт 75% максимального балла по этому предмету, B2 и выше — максимальный балл (редакция ПКМ-32 от 28.01.2026).",
+  "tags": [
+   "IELTS",
+   "национальный сертификат",
+   "milliy sertifikat",
+   "освобождение от экзамена",
+   "chet tili",
+   "CEFR"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7726569",
+  "excerpt": "12. Fanlar majmuasida chet tili birinchi fan sifatida belgilangan taʼlim yoʻnalishlariga qabul xorijiy tilni bilish boʻyicha kamida B1 … Fanlar majmuasida chet tili fani mavjud boʻlgan taʼlim yoʻnalishlariga qabulda: B1 … ushbu fandan belgilangan maksimal ballning 75 foizi miqdorida ball beriladi; … B2 va undan yuqori darajadagi milliy … ushbu fandan belgilangan maksimal ball beriladi.",
+  "as_of": "редакция ПКМ-32 от 28.01.2026",
+  "kind": "official"
+ },
+ {
+  "id": "uz-decree395-ielts-55",
+  "topic": "uzbekistan",
+  "title": "IELTS Academic 5.5 / TOEFL iBT 72 = максимальный балл по иностранному языку",
+  "text": "Постановление КМ № 395 (в редакции ПКМ-578 от 13.09.2025): с 2025/2026 учебного года абитуриентам на все направления бакалавриата с иностранным языком в наборе предметов при сертификате уровня B2 и выше ставится максимальный балл без экзамена. Для английского: национальный сертификат или academic IELTS 5.5, TOEFL iBT 72, Cambridge B2 First / C1 Advanced / C2 Proficiency.",
+  "tags": [
+   "IELTS",
+   "TOEFL",
+   "Cambridge",
+   "освобождение от экзамена",
+   "ingliz tili",
+   "B2"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-4332249",
+  "excerpt": "ingliz tili uchun — milliy sertifikat yoki International English Language Testing System (academic IELTS 5,5), Test of English as a Foreign Language (TOEFL IBT 72), Cambridge English Qualifications (B2 First, C1 Advanced, C2 Proficiency) xalqaro imtihon tizimlari boʻyicha tilni bilish darajalari B2 va undan yuqori;",
+  "as_of": "редакция 2025–2026",
+  "kind": "official"
+ },
+ {
+  "id": "uz-cert-list-ielts-cefr",
+  "topic": "uzbekistan",
+  "title": "Официальная шкала: IELTS 4.0–5.0 = B1, 5.5–6.5 = B2, 7.0–8.0 = C1",
+  "text": "Перечень признанных сертификатов (рег. № 3515, ред. 3515-2 от 02.06.2026) для поступления на бакалавриат: национальный сертификат (B1, B2, C1); IELTS Academic 4.0–5.0 — B1, 5.5–6.5 — B2, 7.0–8.0 — C1, 8.5–9.0 — C2; TOEFL iBT 42–71 — B1, 72–94 — B2, 95–113 — C1, 114–120 — C2; Cambridge B1 Preliminary (140–159) … C2 Proficiency (200–230); также Linguaskill и iTEP.",
+  "tags": [
+   "IELTS",
+   "TOEFL",
+   "CEFR",
+   "перечень сертификатов",
+   "Linguaskill",
+   "iTEP",
+   "B1",
+   "B2"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-6943986",
+  "excerpt": "Bakalavriat taʼlim yoʻnalishi uchun INGLIZ TILI 29. Chet tilini bilish darajasini aniqlash boʻyicha milliy sertifikat B1 B2 C1 … 30. Test of English as a Foreign Language — TOEFL iBT 3 — 3.5/42 — 71 4 — 4.5/72 — 94 5 — 5.5/95 — 113 6/114 — 120 … 32. International English Language Testing System — IELTS (Academic) 4.0 — 5.0 5.5-6.5 7.0 — 8.0 8.5 — 9.0",
+  "as_of": "редакция 3515-2 от 02.06.2026",
+  "kind": "official"
+ },
+ {
+  "id": "uz-cert-validity-3-years",
+  "topic": "uzbekistan",
+  "title": "Бессрочные сертификаты засчитываются не дольше 3 лет",
+  "text": "Сертификаты без установленного срока действия при поступлении, приёме на работу и надбавках действуют не более трёх лет с даты получения. Срок действия сертификата при поступлении проверяют на дату регистрации абитуриента.",
+  "tags": [
+   "срок действия сертификата",
+   "IELTS",
+   "milliy sertifikat",
+   "validity"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-6943986",
+  "excerpt": "2) umumiy oʻrta, oʻrta maxsus, kasbiy, oliy va oliy taʼlimdan keyingi taʼlimga kirishda, ishga qabul qilishda hamda ustamalar belgilashda amal qilish muddati cheklanmagan (belgilanmagan) sertifikatlar ushbu sertifikat olingan kundan boshlab uch yildan koʻp boʻlmagan muddatga amal qiladi;",
+  "as_of": "редакция 3515-2 от 02.06.2026",
+  "kind": "official"
+ },
+ {
+  "id": "uz-national-cert-general-subjects",
+  "topic": "uzbekistan",
+  "title": "Национальный сертификат по предметам: A+/A — максимальный балл",
+  "text": "Глава 5 перечня: национальный сертификат по общеобразовательному предмету (математика, физика, химия, история, биология, география, родной язык) уровней A+, A (86 баллов и выше) даёт максимальный балл, B+, B, C+, C (60–85,9) — пропорциональный. A-level (Mathematics, Physics, Chemistry, Biology) уровней B, A, A* — максимальный балл.",
+  "tags": [
+   "национальный сертификат",
+   "milliy sertifikat",
+   "математика",
+   "A-level",
+   "поступление в Узбекистане"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-6943986",
+  "excerpt": "MATEMATIKA 1. Umumtaʼlim fanini bilish darajasi toʻgʻrisidagi milliy sertifikat Maksimal ball: A+, A (86 va undan yuqori ball**), Proporsional ball: B+, B, C+, C (60 — 85,9 ball**), Majburiy fan boʻyicha belgilangan eng yuqori ball A-Level (Mathematics) Maksimal ball: B, A, A * Majburiy fan boʻyicha ham belgilangan eng yuqori ball",
+  "as_of": "редакция 3515-1 от 06.10.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-sat-1200-state-grant",
+  "topic": "uzbekistan",
+  "title": "SAT 1200+ даёт дополнительный госгрант в вузах Узбекистана",
+  "text": "Абитуриенты с сертификатом SAT (College Board) с результатом 1200 и выше (75% максимума) принимаются на дополнительный государственный грант на направления бакалавриата, где предмет сертификата входит во вступительные экзамены. Сертификат нужно отправить в Агентство электронно через DI-код College Board.",
+  "tags": [
+   "SAT",
+   "College Board",
+   "госгрант",
+   "davlat granti",
+   "DI code",
+   "1200"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7726569",
+  "excerpt": "“Scholastic Aptitude Test — SAT” xalqaro imtihonida toʻplash mumkin boʻlgan eng yuqori ballning 75 foizi — 1200 ball va undan yuqori natijadagi sertifikatga ega abituriyentlar … qoʻshimcha davlat granti asosida oʻqishga qabul qilinadi. … sertifikatlari Agentlikka elektron tarzda (DI kod orqali) yuborilishi lozim.",
+  "as_of": "Положение ПКМ-578 в редакции 2026 (цикл 2027)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-alevel-ib-contract",
+  "topic": "uzbekistan",
+  "title": "A-level (B и выше) и IB 32+ — приём сверх плана на базовый контракт",
+  "text": "Абитуриенты с сертификатами A-level уровня B и выше и International Baccalaureate с 32 баллами и выше принимаются дополнительно на базовый контракт на направления, где предмет сертификата входит во вступительные экзамены. Сертификаты IB отправляются в Агентство через IB Secure Website.",
+  "tags": [
+   "A-level",
+   "IB",
+   "International Baccalaureate",
+   "контракт",
+   "поступление в Узбекистане"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7726569",
+  "excerpt": "42. “B” va undan yuqori darajadagi “A level” hamda 32 va undan yuqori ballga teng “International Baccalaureate” sertifikatlariga ega boʻlgan abituriyentlar … oliy taʼlim tashkilotlariga bazaviy toʻlov-kontrakt miqdori asosida qoʻshimcha ravishda oʻqishga qabul qilinadi. … sertifikatlari Agentlikka elektron tarzda (IB Secure Website orqali) yuborilishi lozim.",
+  "as_of": "Положение ПКМ-578 в редакции 2026 (цикл 2027)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-national-cert-agency-multilevel",
+  "topic": "uzbekistan",
+  "title": "Национальные сертификаты выдаёт Агентство; новые языки Multi-level",
+  "text": "Постановление КМ № 411 от 29.07.2026: Агентство по оценке знаний и навыков вводит многоуровневую (Multi-level) систему тестов по китайскому, корейскому, японскому, испанскому, итальянскому, персидскому, дари, пушту, урду, хинди и уйгурскому языкам и даёт возможность проверить сертификат онлайн по номеру.",
+  "tags": [
+   "национальный сертификат",
+   "milliy sertifikat",
+   "Multi-level",
+   "корейский",
+   "японский",
+   "китайский"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-8362485",
+  "excerpt": "xitoy, koreys, yapon, ispan, italyan, fors, dari, pushtu, urdu, hindiy va uygʻur tillaridan chet tilini bilishning koʻp darajali (Multi-level) test tizimini hamda huquqshunoslik fani boʻyicha talabgorlarning bilim darajasini baholashni yoʻlga qoʻysin;",
+  "as_of": "2026-07 (ПКМ-411)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-hemis-234-heis",
+  "topic": "uzbekistan",
+  "title": "В Узбекистане 234 вуза, из них 32 зарубежных (HEMIS)",
+  "text": "Открытая статистика Минвуза (stat.edu.uz, HEMIS) на декабрь 2026 перечисляет 234 вуза: 109 государственных («Davlat»), 93 негосударственных («Nodavlat») и 32 зарубежных («Xorijiy») — филиалы и совместные вузы.",
+  "tags": [
+   "вузы Узбекистана",
+   "HEMIS",
+   "stat.edu.uz",
+   "филиалы",
+   "xorijiy OTM"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://stat.edu.uz/api/public/universityNameAndTin",
+  "excerpt": "\"code\": \"421\", \"name\": \"Toshkent Xalqaro Vestminster Universiteti\", \"tin\":",
+  "as_of": "2026-12-29",
+  "kind": "statistics"
+ },
+ {
+  "id": "uz-foreign-branches-list",
+  "topic": "uzbekistan",
+  "title": "Зарубежные вузы в Ташкенте: WIUT, Turin, MDIS, Inha, Webster, Amity и др.",
+  "text": "В списке HEMIS с типом «Xorijiy» — Международный Вестминстерский университет в Ташкенте, Туринский политехнический университет, Сингапурский институт развития менеджмента (MDIS), университеты Инха, Пучхон (Bucheon), Аджу (Ajou), Амити, центр программ Webster, Pisa University in Tashkent, Узбекско-французский университет, Sharda, филиалы МГУ, СПбГУ, МГИМО, МИФИ, МЭИ, Губкина, Плеханова, Баумана и др. AKFA и Yeoju в этом списке под такими названиями не найдены.",
+  "tags": [
+   "филиалы зарубежных вузов",
+   "WIUT",
+   "Westminster",
+   "Inha",
+   "Turin",
+   "Webster",
+   "Amity",
+   "MDIS",
+   "xorijiy OTM filiali"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://stat.edu.uz/api/public/universityNameAndTin",
+  "excerpt": "\"name\": \"Toshkent shahridagi Inha Universiteti\" … \"name\": \"Toshkent shahridagi Vebster universitetining taʼlim dasturlarini amalga oshirish markazi\" … \"ownership\": \"Xorijiy\"",
+  "as_of": "2026-12-29",
+  "kind": "official"
+ },
+ {
+  "id": "uz-hcch-apostille-2012",
+  "topic": "uzbekistan",
+  "title": "Узбекистан в Апостильной конвенции с 15.04.2012",
+  "text": "Узбекистан присоединился к Гаагской конвенции 1961 года об отмене легализации (апостиль) 25.07.2011; для Узбекистана она вступила в силу 15.04.2012 (тип «A**» — есть возражения отдельных государств).",
+  "tags": [
+   "апостиль",
+   "apostille",
+   "HCCH",
+   "Гаагская конвенция",
+   "apostil"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+  "excerpt": "Uzbekistan 25-VII-2011 A** 15-IV-2012",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-hcch-objections-de-at",
+  "topic": "uzbekistan",
+  "title": "Германия и Австрия не признают апостиль Узбекистана",
+  "text": "Возражения против присоединения Узбекистана к Апостильной конвенции заявили Бельгия (13.01.2012), Германия (01.02.2012), Австрия (03.02.2012) и Греция (08.02.2012); с этими государствами конвенция не действует. Бельгия отозвала возражение (в силе с 11.06.2025), Греция — тоже (в силе с 30.10.2026). Для Германии и Австрии отзыва нет.",
+  "tags": [
+   "апостиль",
+   "Германия",
+   "Австрия",
+   "Germany",
+   "Austria",
+   "HCCH",
+   "легализация"
+  ],
+  "countries": [
+   "UZ",
+   "DE",
+   "AT",
+   "BE",
+   "GR"
+  ],
+  "source_url": "https://www.hcch.net/en/instruments/conventions/status-table/notifications/?csid=1113&disp=type",
+  "excerpt": "1 February 2012, Germany 3 February 2012: Austria 8 February 2012: Greece … Therefore, the Convention entered into force between the Hellenic Republic and the Republic of Uzbekistan on 30 October 2026. … As a result, the 1961 Convention will not enter into force between Uzbekistan and the above-mentioned States.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-germany-no-legalisation",
+  "topic": "uzbekistan",
+  "title": "Германия: легализация узбекских документов прекращена с 2002",
+  "text": "Посольство Германии в Ташкенте: легализация узбекских публичных документов прекращена в июне 2002 года; немецкие органы сами решают, считать ли иностранный документ подлинным (§ 438 ZPO). Частное лицо не может само заказать проверку документа посольством — запрос подаёт немецкое ведомство.",
+  "tags": [
+   "Германия",
+   "легализация",
+   "Legalisation",
+   "документы",
+   "апостиль"
+  ],
+  "countries": [
+   "UZ",
+   "DE"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-de/service/1443968-1443968",
+  "excerpt": "Die Legalisation öffentlicher Urkunden in Usbekistan wurde mit Billigung des Auswärtigen Amtes im Juni 2002 eingestellt … Von Privatpersonen kann eine Urkundenüberprüfung nicht veranlasst werden.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-apostille-education-authorities",
+  "topic": "uzbekistan",
+  "title": "Апостиль на аттестат и диплом: электронно, через ЦГУ или my.gov.uz",
+  "text": "С 1 марта 2022 года апостиль на официальные документы Узбекистана ставится электронно через центры госуслуг и/или Единый портал интерактивных госуслуг (my.gov.uz). Уполномоченный орган для документов школ — Министерство дошкольного и школьного образования; для документов колледжей, техникумов, вузов — Агентство по оценке знаний и навыков (ПКМ-732 от 03.12.2021; после реорганизации 2026 года названия органов могут меняться).",
+  "tags": [
+   "апостиль",
+   "apostil",
+   "аттестат",
+   "диплом",
+   "my.gov.uz",
+   "документы"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5757463",
+  "excerpt": "1. 2022-yil 1-martdan boshlab … rasmiy hujjatlarga elektron tarzda “Apostille” maxsus shtampini (keyingi oʻrinlarda — apostil) qoʻyish … davlat xizmatlari markazlari va (yoki) Yagona interaktiv davlat xizmatlari portali … maktabgacha, umumiy oʻrta va maktabdan tashqari taʼlim tashkilotlaridan chiqadigan rasmiy hujjatlar boʻyicha — Maktabgacha va maktab taʼlimi vazirligiga;",
+  "as_of": "редакция на 2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-apostille-fee-time",
+  "topic": "uzbekistan",
+  "title": "Апостиль на документ об образовании: 20% БРВ, 2 рабочих дня",
+  "text": "Сбор за апостиль на документы организаций образования и науки — 20% базовой расчётной величины; запрос рассматривается за два рабочих дня, при необходимости проверки подписи или печати — не дольше десяти рабочих дней.",
+  "tags": [
+   "апостиль",
+   "стоимость",
+   "сроки",
+   "apostil narxi"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-5757463",
+  "excerpt": "taʼlim va fan sohasi tashkilotlaridan chiqadigan rasmiy hujjatlar boʻyicha — bazaviy hisoblash miqdorining 20 foizi miqdorida; … 13. Soʻrovnoma rasmiy hujjatlar taqdim etilgan kundan boshlab vakolatli organ tomonidan ikki ish kuni ichida koʻrib chiqiladi.",
+  "as_of": "редакция на 2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-de-student-visa-tls",
+  "topic": "uzbekistan",
+  "title": "Германия: студенческая виза из Ташкента — через TLScontact",
+  "text": "С 01.07.2025 посольство Германии в Ташкенте принимает заявления на национальную визу для учёбы, подготовки к учёбе и поступления через визовый центр TLScontact; сервисный сбор TLS — 29,54 евро (оплачивается в сумах). Стипендиаты государственных фондов могут подавать в посольство. Документы на иностранном языке — с заверенным переводом на немецкий, аттестаты и дипломы — в оригинале.",
+  "tags": [
+   "Германия",
+   "виза",
+   "студенческая виза",
+   "TLScontact",
+   "Studienvisum",
+   "Germaniya vizasi"
+  ],
+  "countries": [
+   "UZ",
+   "DE"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/2447024-2447024",
+  "excerpt": "Плата за услуги визового центра составляет 29,54 евро (оплачивается в сумах). … Студенты, получающие стипендию из государственных фондов, могут подать заявление в посольство.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-de-blocked-account-992",
+  "topic": "uzbekistan",
+  "title": "Германия: подтверждение финансов — 992 €/мес (11 904 € в год)",
+  "text": "Для студенческой визы нужно подтвердить финансирование 992 евро нетто в месяц, то есть 11 904 евро на первый год учёбы (стипендия, обязательство Verpflichtungserklärung или блокированный счёт). Абитуриенты (виза для поступления) могут находиться в Германии 9 месяцев и подтверждают 1 091 евро в месяц, всего 9 819 евро. Нужна частная немецкая медстраховка на 6 месяцев.",
+  "tags": [
+   "Германия",
+   "блокированный счёт",
+   "Sperrkonto",
+   "blocked account",
+   "финансы",
+   "992"
+  ],
+  "countries": [
+   "UZ",
+   "DE"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-ru/service/05-visaeinreise/2447024-2447024",
+  "excerpt": "в размере 992 евро/нетто в месяц и соответственно 11.904 евро в год на весь первый год обучения. … могут пребывать в Германии только 9 месяцев и должны предоставить финансирование на данный срок в размере 1.091 евро в месяц или общую сумму 9.819 евро.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-de-minor-applicants",
+  "topic": "uzbekistan",
+  "title": "Германия: несовершеннолетним — нотариальное согласие всех опекунов",
+  "text": "Заявители младше 18 лет дополнительно подают нотариальное согласие всех законных представителей на долгосрочный переезд (не старше 3 месяцев на момент подачи) с нотариальным переводом на немецкий и указывают лицо в Германии, которое может выполнять опеку (§ 80 AufenthG).",
+  "tags": [
+   "Германия",
+   "несовершеннолетние",
+   "согласие родителей",
+   "minor",
+   "виза"
+  ],
+  "countries": [
+   "UZ",
+   "DE"
+  ],
+  "source_url": "https://taschkent.diplo.de/uz-uz/service/05-visaeinreise/1590826-1590826",
+  "excerpt": "TEGISHLI maqsad bilan Germaniyaga uzoq muddatga ko'chib borish va yashash uchun barcha vasiylarning roziligi to'g'risidagi notarial ariza (murojaat paytida muddati 3 oydan oshmagan bo'lishi kerak)",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-us-social-media-public",
+  "topic": "uzbekistan",
+  "title": "США: заявителям на F/J/M — открыть соцсети",
+  "text": "Посольство США в Ташкенте: все заявители на визы F, M, J (и ряд других) должны сделать все аккаунты в соцсетях публичными («public»/«open») для проверки. Собеседование назначается в посольстве или консульстве страны проживания или гражданства.",
+  "tags": [
+   "США",
+   "F-1",
+   "виза",
+   "соцсети",
+   "social media",
+   "AQSh vizasi"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/visas/",
+  "excerpt": "F, I, J, M, K-1, K-2, K-3, Q, R-1, R-2, S, T, TN, TD, or U nonimmigrant visa are instructed to adjust the privacy setting on all social media accounts to “public” or “open”",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-us-sevis-fee-350",
+  "topic": "uzbekistan",
+  "title": "США: сбор SEVIS I-901 для F-1 — $350",
+  "text": "Сбор I-901 SEVIS для заявителей на визы F и M — 350 долларов, для J — 220 долларов (U.S. Immigration and Customs Enforcement).",
+  "tags": [
+   "США",
+   "SEVIS",
+   "I-901",
+   "F-1",
+   "сборы"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://www.ice.gov/sevis/i901",
+  "excerpt": "I-901 SEVIS Fee F or M visa applicants (full payment) $350",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-us-i20-timing",
+  "topic": "uzbekistan",
+  "title": "США: I-20 и виза — до 365 дней, въезд — за 30 дней до начала",
+  "text": "Студенческая виза может быть выдана до 365 дней до даты начала обучения; на собеседование нужен оригинал формы I-20. Въехать в США можно не раньше чем за 30 дней до даты начала, указанной в I-20 (Study in the States, DHS).",
+  "tags": [
+   "США",
+   "I-20",
+   "F-1",
+   "сроки",
+   "виза"
+  ],
+  "countries": [
+   "US"
+  ],
+  "source_url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+  "excerpt": "can be issued up to 365 days in advance of your course of study start date. … You may arrive up to 30 days before the start date listed on your Form I-20",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-uk-vac-tashkent",
+  "topic": "uzbekistan",
+  "title": "Великобритания: визовый центр в Узбекистане (VFS)",
+  "text": "На GOV.UK у Узбекистана указан собственный визовый центр (ссылка ведёт на VFS Global); сначала подают заявление онлайн, потом записываются в центр. Большинство центров дают бесплатную запись в пределах 5 рабочих дней.",
+  "tags": [
+   "Великобритания",
+   "UK",
+   "Student visa",
+   "визовый центр",
+   "VFS",
+   "Buyuk Britaniya"
+  ],
+  "countries": [
+   "UZ",
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/find-a-visa-application-centre",
+  "excerpt": "You must apply for your visa before you can make an appointment at a visa application centre. … Most visa application centres offer free appointments within 5 working days.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-uk-tb-test",
+  "topic": "uzbekistan",
+  "title": "Великобритания: тест на туберкулёз для заявителей из Узбекистана",
+  "text": "Узбекистан в списке стран, откуда для визы в Великобританию на 6 месяцев и дольше нужен тест на туберкулёз в одобренной клинике. В сезон студенческих виз (июнь–сентябрь) запись в клинику может занять до 10 дней.",
+  "tags": [
+   "Великобритания",
+   "UK",
+   "туберкулёз",
+   "TB test",
+   "Student visa"
+  ],
+  "countries": [
+   "UZ",
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-uzbekistan/tuberculosis-testing-in-uzbekistan",
+  "excerpt": "At busy times you may have to wait 10 days for an appointment, especially during the UK student visa peak season between June and September.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-uk-funds",
+  "topic": "uzbekistan",
+  "title": "Великобритания: £1 570/мес в Лондоне, £1 203/мес вне Лондона, 28 дней на счёте",
+  "text": "Для Student visa нужно показать оплату курса за 1 учебный год и средства на жизнь: 1 570 фунтов в месяц (до 9 месяцев) для Лондона или 1 203 фунта в месяц вне Лондона; деньги должны быть на счёте не менее 28 дней подряд. Узбекистана нет в списке стран «differential evidence», которым разрешено не подтверждать средства.",
+  "tags": [
+   "Великобритания",
+   "UK",
+   "Student visa",
+   "финансы",
+   "maintenance"
+  ],
+  "countries": [
+   "UZ",
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/student-visa/money",
+  "excerpt": "£1,570 per month (for up to 9 months) for courses in London £1,203 per month (for up to 9 months) for courses outside London … You must have this money for at least 28 days in a row.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-uk-apply-timing-graduate",
+  "topic": "uzbekistan",
+  "title": "Великобритания: подача за 6 месяцев, решение ~3 недели; Graduate visa сокращается",
+  "text": "Из-за рубежа подать на Student visa можно не раньше чем за 6 месяцев до начала курса; решение обычно за 3 недели. Graduate visa после учёбы: 2 года при подаче до 31.12.2026 включительно, 18 месяцев — при подаче с 01.01.2027.",
+  "tags": [
+   "Великобритания",
+   "UK",
+   "Student visa",
+   "Graduate visa",
+   "сроки"
+  ],
+  "countries": [
+   "GB"
+  ],
+  "source_url": "https://www.gov.uk/student-visa/apply",
+  "excerpt": "The earliest you can apply for a visa is 6 months before you start your course. … 2 years if you apply on or before 31 December 2026 18 months if you apply on or after 1 January 2027",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-tr-visa-free-90",
+  "topic": "uzbekistan",
+  "title": "Турция: безвизовый режим для граждан Узбекистана — 90 дней в 180",
+  "text": "МИД Турции: владельцы дипломатических и обычных паспортов Узбекистана освобождены от визы на срок до 90 дней в любом 180-дневном периоде. Электронная виза Турции действует только для туризма и коммерции.",
+  "tags": [
+   "Турция",
+   "Türkiye",
+   "безвиз",
+   "visa-free",
+   "виза"
+  ],
+  "countries": [
+   "UZ",
+   "TR"
+  ],
+  "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+  "excerpt": "Uzbekistan: Diplomatic and ordinary passport holders are exempted from visa up to 90 days within any 180 day period. … Please note that e-visa is only valid when the purpose of travel is tourism or commerce.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-tr-student-residence",
+  "topic": "uzbekistan",
+  "title": "Турция: вид на жительство студента — подать в период безвиза",
+  "text": "Первую заявку на вид на жительство студента (e-ikamet.goc.gov.tr) подают в период действия визы или безвизового режима, иначе её не примут. Студенты бакалавриата могут работать после первого года. Студент, подавший заявление в общую медстраховку в течение 3 месяцев после зачисления, освобождается от требования частной страховки.",
+  "tags": [
+   "Турция",
+   "ikamet",
+   "вид на жительство",
+   "residence permit",
+   "студент"
+  ],
+  "countries": [
+   "TR"
+  ],
+  "source_url": "https://www.goc.gov.tr/kurumlar/goc.gov.tr/Yayinlar/Brosurler/2023/11OgrenciIkametIzniSureci.pdf",
+  "excerpt": "If you are applying for a residence permit for the first time, you have to make your residence permit application during the visa or visa exemption period. Otherwise, your application will not be accepted. … This right starts after the first year if you are an associate or undergraduate student",
+  "as_of": "брошюра 2023 (проверено 2026-12)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-recognition-procedure",
+  "topic": "uzbekistan",
+  "title": "Признание зарубежного диплома в Узбекистане: через ЦГУ/my.gov.uz, сбор 3 БРВ",
+  "text": "Признание иностранных документов о высшем и профессиональном образовании проводит Агентство по оценке знаний и навыков (ПКМ-620 от 24.07.2019, ред. ПКМ-840 от 30.12.2025). Заявление — через центры госуслуг или Единый портал; сбор за признание диплома о высшем образовании — три базовые расчётные величины; признание школьных документов бесплатно.",
+  "tags": [
+   "нострификация",
+   "признание диплома",
+   "tan olish",
+   "nostrifikatsiya",
+   "возвращение"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-4441142",
+  "excerpt": "Bilim va malakalarni baholash agentligi (keyingi oʻrinlarda — Agentlik) tomonidan tan olinadi. … oliy taʼlim, kadrlarni qayta tayyorlash va malaka oshirish taʼlimi haqidagi hujjatlarni tan olish boʻyicha elektron ariza yuborishda — bazaviy hisoblash miqdorining uch baravari;",
+  "as_of": "редакция ПКМ-840 от 30.12.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-recognition-direct-top1000",
+  "topic": "uzbekistan",
+  "title": "Без экзаменов признаются дипломы вузов топ-1000 и аккредитованных вузов 12 стран",
+  "text": "Напрямую (без испытаний) признаются: дипломы вузов из первой 1000 рейтингов QS, THE или ARWU (если весь срок учёбы прошёл в таком вузе); вузов, аккредитованных уполномоченными органами США, Австралии, Израиля, Канады, Сингапура, Южной Кореи, Китая, Японии, Великобритании, Германии, Франции, Италии; вузов, аккредитованных полноправными членами ENQA; филиалов и совместных программ иностранных вузов в Узбекистане.",
+  "tags": [
+   "нострификация",
+   "признание диплома",
+   "топ-1000",
+   "QS",
+   "THE",
+   "ARWU",
+   "ENQA"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-4441142",
+  "excerpt": "quyidagi hollarda toʻgʻridan-toʻgʻri (sinovlarsiz) tan olinadi: … reytingida oliy taʼlim tashkilotlari orasida birinchi 1 000 oʻrinni egallagan xorijiy oliy taʼlim tashkilotlarida … Amerika Qoʻshma Shtatlari, Avstraliya Ittifoqi, Isroil Davlati, Kanada, Singapur Respublikasi, Janubiy Koreya, Xitoy, Yaponiya, Buyuk Britaniya, Germaniya, Fransiya, Italiya",
+  "as_of": "редакция ПКМ-840 от 30.12.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-recognition-apostille-translation",
+  "topic": "uzbekistan",
+  "title": "Для признания: апостиль страны выдачи и нотариальный перевод на узбекский",
+  "text": "Иностранные документы об образовании, полученные после 1 января 2022 года, при подаче на признание должны иметь апостиль компетентного органа выдавшей страны; к заявлению прикладывают скан документа и нотариально заверенный перевод на государственный язык.",
+  "tags": [
+   "нострификация",
+   "апостиль",
+   "перевод",
+   "tarjima",
+   "документы"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-4441142",
+  "excerpt": "Bunda 2022-yil 1-yanvardan keyin olingan xorijiy davlatlarda taʼlim olganlik toʻgʻrisidagi hujjatlar tan olish uchun topshirilganda, hujjatni bergan davlatning vakolatli organi tomonidan apostil qoʻyilgan boʻlishi talab etiladi. … Oʻzbekiston Respublikasi davlat tiliga tarjima qilingan notarial tasdiqlangan hamda skaner",
+  "as_of": "редакция ПКМ-840 от 30.12.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-recognition-timeline",
+  "topic": "uzbekistan",
+  "title": "Экспертиза диплома для признания — 10 рабочих дней",
+  "text": "После проверки комплектности (один рабочий день) эксперты в течение десяти рабочих дней сравнивают зарубежную программу с узбекскими стандартами и дают заключение о признании или отказе.",
+  "tags": [
+   "нострификация",
+   "сроки",
+   "признание диплома"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-4441142",
+  "excerpt": "25. Ekspert guruhlari aʼzolari oʻn ish kuni ichida talabgorlarning hujjatlarini … taqdim etilgan hujjatni tan olishga qoʻyilgan talabga muvofiq yoki muvofiq emasligi haqida ekspert xulosasini tayyorlaydi.",
+  "as_of": "редакция ПКМ-840 от 30.12.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-eyuf-work-obligation",
+  "topic": "uzbekistan",
+  "title": "«Эл-юрт умиди»: после бакалавриата — 5 лет отработки",
+  "text": "Стипендиаты фонда «Эл-юрт умиди» обязаны непрерывно отработать на полной ставке: после стажировки — 2 года, бакалавриата — 5 лет, магистратуры — 3 года, докторантуры — 5 лет. При невыполнении договора стипендиат и поручители возмещают все расходы в двойном размере (Указ ПФ-77 от 05.05.2025).",
+  "tags": [
+   "Эл-юрт умиди",
+   "El-yurt umidi",
+   "EYUF",
+   "отработка",
+   "обязательства",
+   "стипендия"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7520218",
+  "excerpt": "(i) maqsadli stajirovka uchun — 2 yil; (ii) bakalavriat uchun — 5 yil; (iii) magistratura uchun — 3 yil; (iv) doktorantura uchun — 5 yil; … (v) shartnoma shartlari bajarilmagan taqdirda, sarflangan barcha xarajatlarning ikki barobari miqdorida maqsadli stajirovka oʻtagan mutaxassisning yoki stipendiatning oʻzi va moliyaviy (qoʻshimcha) kafillari tomonidan qoplanadi.",
+  "as_of": "2025-05 (ПФ-77), ред. ПФ-197 от 29.10.2025",
+  "kind": "official"
+ },
+ {
+  "id": "uz-eyuf-top-ranking-auto",
+  "topic": "uzbekistan",
+  "title": "«Эл-юрт умиди»: стипендия без конкурса при гранте в вузе топ-100/топ-300",
+  "text": "Для бакалавриата учитывается рейтинг QS, для магистратуры и докторантуры — THE. Принятым на грант с полной оплатой обучения в вуз из первой сотни стипендия фонда даётся без конкурса; в вуз из первых 300 — без конкурса на международный транспорт и жильё. Выпускникам Президентских, творческих и специализированных школ, принятым на бакалавриат вуза из первых 20 с грантом не меньше 50% оплаты, стипендия даётся без конкурса.",
+  "tags": [
+   "Эл-юрт умиди",
+   "El-yurt umidi",
+   "QS",
+   "THE",
+   "топ-100",
+   "стипендия",
+   "Президентские школы"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7520218",
+  "excerpt": "(e) bakalavriat boʻyicha QS (Quacquarelli Symonds) … (i) birinchi 100 talikka kiritilgan xorijiy oliy taʼlim va ilmiy-tadqiqot muassasalari … oʻqish xarajatlari (tuition fee) toʻliq qoplanadigan grant asosida qabul qilingan nomzodlarga “El-yurt umidi” jamgʻarmasi stipendiyalari tanlovlarsiz ajratiladi;",
+  "as_of": "2025-05 (ПФ-77)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-eyuf-eligibility-bachelor",
+  "topic": "uzbekistan",
+  "title": "«Эл-юрт умиди» на бакалавриат: до 30 лет, IELTS Academic 6+, письмо о зачислении",
+  "text": "В конкурсе на бакалавриат не участвуют лица старше 30 лет и уже учившиеся за рубежом на бакалавриате по сходной специальности. Нужен IELTS Academic не ниже 6 (для магистратуры и докторантуры — 7) или эквивалент; при безусловном зачислении сертификат не требуется. Нужно письмо о зачислении или условном зачислении в вуз из рейтинга THE или QS.",
+  "tags": [
+   "Эл-юрт умиди",
+   "El-yurt umidi",
+   "IELTS 6",
+   "требования",
+   "бакалавриат"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7520218",
+  "excerpt": "a) bakalavriat taʼlim dasturi boʻyicha 30 yoshdan katta boʻlgan … International English Language Testing System (IELTS) Academic xalqaro sertifikati boʻyicha bakalavriat bosqichi uchun kamida 6 ball, magistratura va doktorantura bosqichlari uchun kamida 7 ball",
+  "as_of": "2025-05 (ПФ-77)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-eyuf-coverage-foundation",
+  "topic": "uzbekistan",
+  "title": "«Эл-юрт умиди» покрывает обучение, визу, страховку, дорогу, жизнь; foundation — до 1 года",
+  "text": "Стипендия покрывает плату за обучение, визу, медстраховку, дорогу (раз в учебный год), проживание и суточные, учебную литературу. Бакалавриат финансируется до 3–4 лет; решением правления — подготовительный курс (Foundation) до года, если вместе с бакалавриатом не больше 4 лет. Предельную сумму на стипендиата устанавливает правление.",
+  "tags": [
+   "Эл-юрт умиди",
+   "El-yurt umidi",
+   "foundation year",
+   "стипендия",
+   "покрытие"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7520218",
+  "excerpt": "ayrim rivojlangan davlatlar taʼlim muassasalarida bir yilgacha bakalavriatga tayyorlov kurslari (Foundation year/course) xarajatlari tayyorlov kursi va bakalavriatda oʻqishning umumiy muddati 4 yildan oshmasligi sharti bilan Jamgʻarma tomonidan moliyalashtirilishi; … oʻquv toʻlovlari (tuition fees) boʻyicha; viza olish boʻyicha;",
+  "as_of": "2025-05 (ПФ-77)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-eyuf-not-with-full-funding",
+  "topic": "uzbekistan",
+  "title": "«Эл-юрт умиди» не дают тем, кто полностью финансирован другой стипендией",
+  "text": "В конкурсе не участвуют те, чьё обучение полностью оплачивают международные или зарубежные организации и вузы, в том числе Chevening, Fulbright, Erasmus Mundus, DAAD, KOICA, JICE и подобные программы, а также обучающиеся заочно или онлайн.",
+  "tags": [
+   "Эл-юрт умиди",
+   "El-yurt umidi",
+   "Chevening",
+   "Fulbright",
+   "DAAD",
+   "двойное финансирование"
+  ],
+  "countries": [
+   "UZ"
+  ],
+  "source_url": "https://lex.uz/docs/-7520218",
+  "excerpt": "e) xorijiy mamlakatlarda taʼlim olishi bilan bogʻliq xarajatlari xalqaro yoki xorijiy tashkilotlar, xorijiy oliy taʼlim va ilmiy muassasalar tomonidan, shu jumladan, Chevening, Fullbright, Erasmus Mundus, DAAD, KOICA, JICE va shunga oʻxshash boshqa dasturlar asosida ajratiladigan grantlar yoki stipendiyalar orqali toʻliq moliyalashtiriladiganlar;",
+  "as_of": "2025-05 (ПФ-77)",
+  "kind": "official"
+ },
+ {
+  "id": "uz-educationusa-four-centers",
+  "topic": "uzbekistan",
+  "title": "EducationUSA в Узбекистане: 4 центра (Ташкент, Карши, Наманган, «Эл-юрт умиди»)",
+  "text": "30 ноября 2026 года посольство США и фонд «Эл-юрт умиди» открыли новый центр EducationUSA в Ташкенте; вместе с центрами в Ташкенте, Карши и Намангане в Узбекистане их стало четыре. Новый центр делает акцент на STEM.",
+  "tags": [
+   "EducationUSA",
+   "США",
+   "бесплатные консультации",
+   "El-yurt umidi",
+   "Qarshi",
+   "Namangan"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/new-educationusa-center-tashkent/",
+  "excerpt": "With existing advising centers in Tashkent, Qarshi, and Namangan, today’s event brings the size of the network in Uzbekistan to four centers.",
+  "as_of": "2026-11-30",
+  "kind": "official"
+ },
+ {
+  "id": "uz-educationusa-thursday-sessions",
+  "topic": "uzbekistan",
+  "title": "EducationUSA при посольстве США: бесплатные групповые консультации по четвергам",
+  "text": "Центр EducationUSA при посольстве США в Ташкенте каждый четверг проводит бесплатные групповые консультации (обычно на английском): процесс подачи, встречи с представителями вузов, подготовка к стандартизированным тестам, опыт выпускников.",
+  "tags": [
+   "EducationUSA",
+   "бесплатно",
+   "консультации",
+   "США",
+   "SAT"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/educationusa-advising-center/",
+  "excerpt": "Every Thursday, the EducationUSA Advising Center organizes free group advising sessions.",
+  "as_of": "2026-12",
+  "kind": "official"
+ },
+ {
+  "id": "uz-us-uz-partnerships-2026",
+  "topic": "uzbekistan",
+  "title": "Партнёрства 2026: «Эл-юрт умиди» + Fulbright, Агентство спецшкол + UPenn",
+  "text": "Посольство США отмечает в 2026 году: совместную программу фонда «Эл-юрт умиди» и Fulbright по софинансированию магистратуры в США и соглашение Агентства специализированных учебных заведений с University of Pennsylvania о подготовке узбекских школьников к поступлению в ведущие вузы США.",
+  "tags": [
+   "США",
+   "Fulbright",
+   "El-yurt umidi",
+   "UPenn",
+   "специализированные школы"
+  ],
+  "countries": [
+   "UZ",
+   "US"
+  ],
+  "source_url": "https://uz.usembassy.gov/embassy-celebrates-unprecedented-expansion-of-us-uzbekistan-higher-education-partnership-in-2026/",
+  "excerpt": "Launch of the El Yurt Umidi Foundation’s joint scholarship program under the U.S. Fulbright Program to co-sponsor master’s study in the United States. … An agreement between the Agency for Specialized Educational Institutions and the University of Pennsylvania for a professional development and university preparation to help Uzbek students attend top U.S. universities.",
+  "as_of": "2026-12",
+  "kind": "official"
+ }
+]

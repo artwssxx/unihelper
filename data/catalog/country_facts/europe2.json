@@ -1,0 +1,833 @@
+[
+  {
+    "country": "FR",
+    "field": "application_platform",
+    "source_id": "campus_france",
+    "value": "На 1-й курс бакалавриата государственного университета — предварительный запрос DAP («белое досье»); из Узбекистана — через Campus France Узбекистан с обязательным собеседованием",
+    "unit": null,
+    "as_of": "2027-2028",
+    "source_url": "https://www.ouzbekistan.campusfrance.org/dossier-d-admission-prealable-dap",
+    "excerpt": "Demande d'Admission Préalable (DAP) - это обязательная процедура регистрации для всех иностранных студентов за пределами Европейского Союза, имеющих диплом иностранной средней школы",
+    "note": "Не больше 3 программ; DAP не нужен на селективные программы (CPGE, BUT, BTS) — туда подают напрямую. Страница Campus France Узбекистан обновлена 17.12.2026.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "intake_months",
+    "source_id": "campus_france",
+    "value": "DAP на 2027–2028: подача с 1 октября 2026 до 15 января 2027 (23:59), ответы вузов — до 30 апреля 2027, окончательный выбор — до 31 мая 2027",
+    "unit": null,
+    "as_of": "2027-2028",
+    "source_url": "https://www.ouzbekistan.campusfrance.org/dossier-d-admission-prealable-dap",
+    "excerpt": "Ожидайте ответа от учебных заведений до 30 апреля 2027 года … Если вы были приняты на несколько учебных программ, сделайте окончательный выбор до 31 мая 2027 года .",
+    "note": "Сроки для живущих в Узбекистане; документы отправляют ZIP-архивом на почту Campus France Узбекистан после записи на собеседование.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "language_requirement",
+    "source_id": "campus_france",
+    "value": "Для DAP — сертификат французского и/или английского не ниже B2",
+    "unit": null,
+    "as_of": "2027-2028",
+    "source_url": "https://www.ouzbekistan.campusfrance.org/dossier-d-admission-prealable-dap",
+    "excerpt": "сертификат, подтверждающий знание французского и/или английского языка на уровне не ниже B2 .",
+    "note": "Для архитектурных школ («жёлтое досье») — только французский: TCF DAP, TCF SO с письменной частью, DELF B2, DALF C1/C2 или TEF.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "tuition_public_bachelor",
+    "source_id": "campus_france",
+    "value": {
+      "min": 2902,
+      "max": 2902
+    },
+    "unit": "EUR",
+    "as_of": "2026-2027",
+    "source_url": "https://www.campusfrance.org/en/tuition-fees-France",
+    "excerpt": "For the 2026–2027 academic year, tuition fees are: €2,902 per year for a Bachelor's degree program; €3,950 per year for a Master's degree program;",
+    "note": "«Дифференцированная» плата для граждан стран вне ЕС/ЕЭЗ/Швейцарии в государственных вузах под Министерством высшего образования; граждане ЕС платят 178 евро.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "tuition_public_master",
+    "source_id": "campus_france",
+    "value": {
+      "min": 3950,
+      "max": 3950
+    },
+    "unit": "EUR",
+    "as_of": "2026-2027",
+    "source_url": "https://www.campusfrance.org/en/tuition-fees-France",
+    "excerpt": "For the 2026–2027 academic year, tuition fees are: €2,902 per year for a Bachelor's degree program; €3,950 per year for a Master's degree program;",
+    "note": "Для граждан стран вне ЕС/ЕЭЗ/Швейцарии; граждане ЕС платят 255 евро. Освобождения вузами регулирует декрет № 2026-385 от 19.05.2026.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "tuition_note",
+    "source_id": "campus_france",
+    "value": "Частные вузы и бизнес-школы обычно берут примерно 6 000–18 000 евро в год и больше; стипендиаты правительства Франции освобождены от платы",
+    "unit": null,
+    "as_of": "2026-2027",
+    "source_url": "https://www.campusfrance.org/en/tuition-fees-France",
+    "excerpt": "In most cases, annual tuition fees range from approximately €6,000 to €18,000 or more.",
+    "note": "Часть школ берёт сбор за заявку и вступительный экзамен; точную плату смотреть на сайте вуза.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "work_rights",
+    "source_id": "campus_france",
+    "value": "До 964 часов в год (60% максимального рабочего времени) без отдельного разрешения",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.campusfrance.org/en/working-student",
+    "excerpt": "French law allows foreign students to work up to 964 hours per year, or the equivalent of 60% of the maximum working hours permitted .",
+    "note": "Стажировки в рамках программы в лимит не входят.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FR",
+    "field": "visa_note",
+    "source_id": "campus_france",
+    "value": "Долгосрочная учебная виза: подтвердить средства — минимум 7 380 евро на год (615 евро в месяц от поручителя); визовый сбор 99 евро",
+    "unit": null,
+    "as_of": "страница без даты, проверено 2026-12",
+    "source_url": "https://www.ouzbekistan.campusfrance.org/dolgosrochnaya-viza-dlya-poezdki-na-uchyobu",
+    "excerpt": "студент должен доказать, что он обладает суммой в размере минимально €650 в месяц или минимально €7 380 для длительного пребывания (один год)",
+    "note": "На странице Campus France Узбекистан расхождение: «650 евро в месяц» и 7 380 евро в год (= 615 × 12), для поручителя — 615 евро в месяц. Сбор оплачивается в долларах США.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "application_platform",
+    "source_id": "studyinnl",
+    "value": "Обычно через Studielink; часть вузов принимает иностранцев своим способом",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinnl.org/plan-your-stay/how-to-apply",
+    "excerpt": "Studielink is the official registration and application portal for programmes at Dutch higher education institutions.",
+    "note": "Перед подачей нужно уточнить у вуза, требуется ли регистрация в Studielink.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "intake_months",
+    "source_id": "studyinnl",
+    "value": "Сроки подачи: 15 января — программы с ограниченным набором (numerus fixus), 1 мая — остальные",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinnl.org/plan-your-stay/how-to-apply",
+    "excerpt": "Please note the following application deadlines: 15 January for a numerus fixus programme 1 May for all other study programmes.",
+    "note": "Это общие сроки — у вуза и программы они могут отличаться. Numerus fixus — не больше двух программ в год, рейтинг 15 апреля.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "tuition_public_bachelor",
+    "source_id": "studyinnl",
+    "value": {
+      "min": 9000,
+      "max": 20000
+    },
+    "unit": "EUR",
+    "as_of": "2026-2027",
+    "source_url": "https://www.studyinnl.org/finances/tuition-fees",
+    "excerpt": "For students with other nationalities the average tuition fee for bachelor’s programmes is between € 9,000 and € 20,000, and for a master’s programme between € 12,000 and € 30,000.",
+    "note": "Средний диапазон для граждан стран вне ЕС/ЕЭЗ; граждане ЕС платят установленный взнос 2 694 евро (2026–2027).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "tuition_public_master",
+    "source_id": "studyinnl",
+    "value": {
+      "min": 12000,
+      "max": 30000
+    },
+    "unit": "EUR",
+    "as_of": "2026-2027",
+    "source_url": "https://www.studyinnl.org/finances/tuition-fees",
+    "excerpt": "For students with other nationalities the average tuition fee for bachelor’s programmes is between € 9,000 and € 20,000, and for a master’s programme between € 12,000 and € 30,000.",
+    "note": "Средний диапазон для граждан стран вне ЕС/ЕЭЗ.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "application_fee",
+    "source_id": "studyinnl",
+    "value": 100,
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinnl.org/finances/tuition-fees",
+    "excerpt": "At some Dutch institutions, non-EEA students or students with no prior Dutch education, have to pay an application fee or handling fee when applying for a study programme. These fees range from € 75 to € 100.",
+    "note": "Верхняя граница диапазона 75–100 евро; сбор берут не все вузы.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "living_cost_month",
+    "source_id": "studyinnl",
+    "value": {
+      "min": 1000,
+      "max": 1500
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinnl.org/finances/daily-student-expenses-and-cost-of-living-in-the-netherlands",
+    "excerpt": "Students spend an average of € 1000 - € 1,500 a month.",
+    "note": "Средние траты студента; комната — примерно 450–1 000 евро в месяц.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "visa_note",
+    "source_id": "official_pages",
+    "value": "Для вида на жительство для учёбы (IND) студент вуза должен располагать 1 130,77 евро в месяц (норма 2026 года)",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+    "excerpt": "Study amounts 2026 … Higher professional education (hbo) or university €1.130,77",
+    "note": "Суммы IND пересматриваются; сверять перед подачей.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NL",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Аттестат Узбекистана (11 классов) в Университете Твенте не даёт прямого поступления: не равен нидерландскому VWO",
+    "unit": null,
+    "as_of": "2027-2028",
+    "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+    "excerpt": "from this country cannot be admitted directly because the level is not equivalent to Dutch pre-university education",
+    "note": "Решение принимает каждый вуз; у Nuffic нет модуля по Узбекистану. В Маастрихте Узбекистан не в списке (оценка индивидуально), foundation не принимают.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "HU",
+    "field": "application_platform",
+    "source_id": "stipendium_hungaricum",
+    "value": "Stipendium Hungaricum — онлайн-система apply.stipendiumhungaricum.hu; направляющая сторона от Узбекистана — Министерство высшего образования, науки и инноваций",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
+    "excerpt": "The application deadline for the 2027/2028 academic year has been extended to 1 February 2027, 2 p.m. ( CET ), giving you more time to prepare and submit your application.",
+    "note": "Срок подачи на 2027/28 продлён до 1 февраля 2027, 14:00 CET. Сайт studyinhungary.hu на момент проверки недоступен.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "HU",
+    "field": "tuition_note",
+    "source_id": "stipendium_hungaricum",
+    "value": "Стипендиатам Stipendium Hungaricum обучение бесплатно, плюс 43 700 форинтов в месяц, общежитие или 40 000 форинтов в месяц на жильё и страховка",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+    "excerpt": "monthly amount of HUF 43,700 … contribution to the living expenses in Hungary for 12 months a year until the completion of studies",
+    "note": "Только для стипендиатов SH; к 31.08.2027 кандидату должно быть 18 лет (родившиеся после 31.08.2009 не допускаются).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "HU",
+    "field": "language_requirement",
+    "source_id": "stipendium_hungaricum",
+    "value": "Уровень языка программы задаёт вуз; для учёбы на венгерском без нужного уровня — обязательный годичный курс венгерского",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+    "excerpt": "Students shall have a level of proficiency in the language of education as required by the Host Institution.",
+    "note": "После венгерского подготовительного года продолжить учёбу можно только на венгерском (правила SH).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "HU",
+    "field": "foundation_required",
+    "source_id": "stipendium_hungaricum",
+    "value": "Foundation-семестр/год перед англоязычной программой — только в инженерии, музыке и танце, информатике и ИТ, по решению вуза",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+    "excerpt": "ONLY in the case of English language full degree study programmes and ONLY in the fields of Engineering, Music and Dance or Computer Science and Information Technology",
+    "note": "Подать на foundation напрямую нельзя: решение принимает вуз на вступительных испытаниях (правила SH).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Через национальный портал Studyinfo.fi; одной заявкой совместного приёма — до шести программ",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinfinland.fi/admissions",
+    "excerpt": "You apply online through Studyinfo.fi , Finland’s official national application portal.",
+    "note": "У части программ отдельный приём в другие сроки.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "intake_months",
+    "source_id": "official_pages",
+    "value": "Совместный приём на англоязычные программы со стартом в августе–сентябре 2027 — 7–21 января 2027",
+    "unit": null,
+    "as_of": "осень 2027",
+    "source_url": "https://www.studyinfinland.fi/news-events/joint-application-autumn-2026",
+    "excerpt": "The joint application period to the English-taught bachelor's and master's studies starting in August/September 2027 will be arranged 7–21 January 2027 at Studyinfo.fi.",
+    "note": "У Университета Хельсинки для абитуриентов без IB/Abitur — 5–19 января 2027, отбор по SAT/ACT.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "application_fee",
+    "source_id": "official_pages",
+    "value": 100,
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+    "excerpt": "Applicants from outside the EU/EEA or Switzerland also need to pay the €100 application fee .",
+    "note": "Сбор платят заявители не из ЕС/ЕЭЗ и Швейцарии.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 9000,
+      "max": 20000
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+    "excerpt": "Tuition fees typically range from €9,000 to €20,000 per year, depending on the university and programme.",
+    "note": "Для граждан стран вне ЕС/ЕЭЗ и Швейцарии на англоязычных программах; программы на финском и шведском бесплатны. Многие вузы дают стипендии.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "living_cost_month",
+    "source_id": "official_pages",
+    "value": {
+      "min": 800,
+      "max": 1200
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+    "excerpt": "the official minimum requirement set by Finnish Immigration Service Migri is €800 per month (€9,600 per year), we recommend you reserve a bit more money for your living expenses, approximately €900–€1,200 per month",
+    "note": "800 евро в месяц — официальный минимум Migri для вида на жительство; рекомендация — 900–1 200 евро.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "FI",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Программы на финском и шведском языках бесплатны; докторантура бесплатна для всех",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+    "excerpt": "Degree programmes taught in Finnish or Swedish do not charge tuition fees. Doctoral programmes are also tuition-free regardless of nationality.",
+    "note": "Платят студенты вне ЕС/ЕЭЗ на англоязычных бакалавриате и магистратуре.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "ES",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Из стран вне ЕС — нужно, чтобы аттестат можно было омологировать как испанский Bachillerato; затем аккредитация UNEDasiss",
+    "unit": null,
+    "as_of": "2027",
+    "source_url": "https://unedasiss.uned.es/publico_destino",
+    "excerpt": "Pueden acceder por esta vía las personas de sistemas educativos internacionales que cumplan con los requisitos para obtener la homologación de sus estudios al bachillerato español.",
+    "note": "Отдельной таблицы соответствия для Узбекистана у Министерства образования Испании не нашлось; в таблице для России 11-й класс соответствует омологации Bachiller.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "ES",
+    "field": "entrance_exam",
+    "source_id": "official_pages",
+    "value": "Для государственных вузов — экзамены PCE (UNEDasiss), рекомендуется не меньше 4 предметов",
+    "unit": null,
+    "as_of": "2027",
+    "source_url": "https://unedasiss.uned.es/publico_destino",
+    "excerpt": "Para acceder a una universidad pública en España necesitarás la Acreditación UNEDasiss con la Calificación de Acceso y examinarte de PCE (se recomienda presentar al menos 4 materias)",
+    "note": "Майско-июньская сессия PCE 2027 в Испании — 24–28 мая. Частные вузы применяют свои правила.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "ES",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Аккредитация UNEDasiss (заявка онлайн с 4 февраля по 30 ноября), затем предварительная запись в каждый вуз",
+    "unit": null,
+    "as_of": "2027",
+    "source_url": "https://unedasiss.uned.es/fechas_clave",
+    "excerpt": "El plazo para solicitar la acreditación de UNEDasiss on line, se abre el 4 de febrero y se cierra el 30 de noviembre de cada año.",
+    "note": "Государственные вузы обычно закрывают запись в начале июля (для 2026/27 — 7 июля 2026).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "ES",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 700,
+      "max": 1700
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/spain",
+    "excerpt": "Bachelor’s degrees usually cost between €700 and €1,700 per academic year, while Master’s programmes range from €1,000 to €3,500.",
+    "note": "Данные портала Еврокомиссии Study in Europe; плату устанавливают регионы, для студентов вне ЕС она может отличаться.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "ES",
+    "field": "work_rights",
+    "source_id": "official_pages",
+    "value": "Студенты вне ЕС/ЕЭЗ обычно могут работать до 30 часов в неделю",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/spain",
+    "excerpt": "For non-EU/EEA students, you can usually work part-time (up to 30 hours per week) alongside your studies.",
+    "note": "По данным портала Еврокомиссии Study in Europe.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "EE",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Онлайн через estonia.dreamapply.com — одной заявкой в несколько вузов и программ",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinestonia.ee/how-apply",
+    "excerpt": "Submit your application via the online admission system at the following website: www.estonia.dreamapply.com .",
+    "note": "После подачи часто нужно прислать заверенные копии документов в вуз первого выбора.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "EE",
+    "field": "application_fee",
+    "source_id": "official_pages",
+    "value": 120,
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinestonia.ee/how-apply",
+    "excerpt": "Most Estonian universities have also established an application fee, the amount of which can range from 0-120 euros.",
+    "note": "Верхняя граница диапазона 0–120 евро; внутри одного вуза сбор платится один раз, не возвращается.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "EE",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 1500,
+      "max": 15000
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinestonia.ee/tuition-fees",
+    "excerpt": "Generally, tuition fees vary from 1500 EUR to 15000 EUR per year for Bachelor and Master programmes (with a few more expensive exceptions).",
+    "note": "Есть программы без платы; часть вузов берёт с граждан вне ЕС больше.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "EE",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Нужен документ о среднем образовании, дающий право поступать в вуз в своей стране",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinestonia.ee/general-requirements",
+    "excerpt": "All applicants to Estonian universities' degree programmes are required to have a qualification giving access to university studies in their home country.",
+    "note": "Вуз может назначить дополнительные вступительные испытания.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "EE",
+    "field": "language_requirement",
+    "source_id": "official_pages",
+    "value": "Сертификат английского; обычно минимум IELTS 6 или TOEFL iBT 72",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinestonia.ee/general-requirements",
+    "excerpt": "Usually, the required minimum test result for BA and MA is 6 in IELTS and 72 in TOEFL (IBT).",
+    "note": "Требования у вузов могут отличаться.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "LV",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Аттестат должен соответствовать латвийскому стандарту — не меньше 12 лет обучения; документы оценивает AIC (около месяца)",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinlatvia.lv/admission/entrance-requirements/attested-certificate-or-qualification",
+    "excerpt": "Applicant’s secondary education certificate must correspond to the Latvian standard - it should be at least 12 years at secondary level education institution.",
+    "note": "Для 11-летнего аттестата Узбекистана AIC может указать дополнительные требования; решение о зачислении принимает вуз.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "LV",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 1600,
+      "max": 15000
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinlatvia.lv/admission/fees-costs/tuition-fees",
+    "excerpt": "The range is from less than €1,600 per year in certain bachelor’s degree programmes (3-4 years of studies) to €15,000 per year for a degree in Dentistry (5 years)",
+    "note": "Нижняя граница — «меньше 1 600 евро»; верхняя — стоматология. Данные Study in Latvia (все вузы, не только государственные).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "LV",
+    "field": "application_fee",
+    "source_id": "official_pages",
+    "value": 150,
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://www.studyinlatvia.lv/admission/fees-costs/application-fees",
+    "excerpt": "There is a non-refundable application fee, which is around €150 or $200, but it may vary depending on the chosen university.",
+    "note": "Около 150 евро; некоторые вузы сбор не берут.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "LT",
+    "field": "intake_months",
+    "source_id": "official_pages",
+    "value": "Подача на осенний семестр в большинстве вузов — до июня; признание документов может занять месяц и больше",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://studyin.lt/how-to-apply/application-procedure/",
+    "excerpt": "The deadlines to apply for the autumn semester at most universities are in June, however, international students are strongly advised to apply as early as possible .",
+    "note": "Каждый вуз принимает по своим правилам и срокам.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "LT",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 1300,
+      "max": null
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://studyin.lt/how-to-apply/tuition-fees/",
+    "excerpt": "from 1.300 EUR per year for Bachelor studies;",
+    "note": "Нижняя граница по данным Study in Lithuania; на бюджет претендуют граждане ЕС.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "SK",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Обучение на словацком на очной форме обычно бесплатное; программы на иностранных языках — примерно 750–11 000 евро в год",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia",
+    "excerpt": "Tuition fees apply mainly to programmes taught in foreign languages, while studies in Slovak are usually free for full-time students.",
+    "note": "По данным портала Еврокомиссии Study in Europe; поступают напрямую в вуз или факультет.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "SK",
+    "field": "living_cost_month",
+    "source_id": "official_pages",
+    "value": {
+      "min": 350,
+      "max": 700
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia",
+    "excerpt": "minimum: around €350 per month",
+    "note": "Минимум около 350 евро, комфортно — 500–700 евро в месяц (Study in Europe).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "SK",
+    "field": "visa_note",
+    "source_id": "official_pages",
+    "value": "Студентам вне ЕС нужна виза или временный вид на жительство; оформление может занять 2–4 месяца",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/slovakia",
+    "excerpt": "application process may take 2–4 months and usually requires: proof of admission",
+    "note": "Нужны подтверждение зачисления, средств и медицинская страховка.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RO",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Досье подают напрямую в вуз; после одобрения вузом Министерство образования выдаёт письмо о зачислении (около 30 рабочих дней)",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinromania.gov.ro/procedures",
+    "excerpt": "Upon a positive evaluation of the candidate's file by the university, the application is forwarded to the Romanian Ministry of Education and Research for review, a process that typically takes 30 working days.",
+    "note": "Письмо о зачислении действует только для этого вуза и учебного года.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RO",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Признание школьного документа для студентов вне ЕС проводит Министерство образования при выдаче письма о зачислении; документы — с заверенным переводом и апостилем",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinromania.gov.ro/recognition",
+    "excerpt": "For students from outside the EU, the recognition of previous studies for the purpose of continuing studies in Romania is carried out by the Ministry of Education and Research as part of the procedure for issuing the Letter of Acceptance",
+    "note": "Отдельное досье в CNRED не нужно.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RO",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 2000,
+      "max": 5000
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+    "excerpt": "Non-EU/EEA students pay between €2,000 and €5,000 per year on average",
+    "note": "Средний диапазон для студентов вне ЕС/ЕЭЗ (Study in Europe).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RO",
+    "field": "living_cost_month",
+    "source_id": "official_pages",
+    "value": {
+      "min": 600,
+      "max": 900
+    },
+    "unit": "EUR",
+    "as_of": "2026",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/romania",
+    "excerpt": "Students typically need €600 - €900 per month, covering accommodation, food, and daily expenses.",
+    "note": "По данным портала Еврокомиссии Study in Europe.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RO",
+    "field": "language_requirement",
+    "source_id": "official_pages",
+    "value": "Для программ на румынском — сертификат румынского языка (или подготовительный год румынского)",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.studyinromania.gov.ro/procedures",
+    "excerpt": "When applying for an educational program in the Romanian language, the foreign citizens have the obligation to present a Romanian language certificate.",
+    "note": "Есть программы на английском, французском, немецком и венгерском.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "BE",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Франкоязычные вузы: иностранный аттестат проходит процедуру эквивалентности в Службе эквивалентностей Федерации Валлония — Брюссель; заявка — до 15 июля",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://www.ulb.be/fr/informations-pour-les-etudiants-etrangers/equivalence",
+    "excerpt": "La demande d'équivalence doit être introduite avant le 15 juillet.",
+    "note": "В ULB можно подать на поступление до получения эквивалентности, но предоставить её нужно до 1 декабря. Для нидерландскоязычных вузов (Фландрия) правила другие.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "IE",
+    "field": "tuition_public_bachelor",
+    "source_id": "official_pages",
+    "value": {
+      "min": 9850,
+      "max": 25500
+    },
+    "unit": "EUR",
+    "as_of": "2025-11",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/ireland",
+    "excerpt": "programmes in business, engineering or science commonly ranging from about €9,850–€25,500 per year",
+    "note": "Для студентов вне ЕС/ЕЭЗ; медицина — до 39 500–55 000 евро (Study in Europe).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "IE",
+    "field": "work_rights",
+    "source_id": "official_pages",
+    "value": "Stamp 2: до 20 часов в неделю в учебное время и до 40 — в июне–сентябре и с 15 декабря по 15 января",
+    "unit": null,
+    "as_of": "2025-11",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/ireland",
+    "excerpt": "Non-EU students enrolled full-time on recognised courses of at least one year (Stamp 2 holders) may work 20 hours per week during term and 40 hours per week in June, July, August, September, and from 15 December to 15 January.",
+    "note": "Для очных студентов признанных программ от года.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "IE",
+    "field": "living_cost_month",
+    "source_id": "official_pages",
+    "value": {
+      "min": 950,
+      "max": 1500
+    },
+    "unit": "EUR",
+    "as_of": "2025-11",
+    "source_url": "https://education.ec.europa.eu/study-in-europe/country-profiles/ireland",
+    "excerpt": "monthly expenses (including accommodation, food, transport, leisure) may be about €950–€1,500 or more.",
+    "note": "Для крупных городов, например Дублина (Study in Europe).",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RU",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Граждане Узбекистана учатся бесплатно по общему конкурсу только с видом на жительство в РФ; иначе — платно, по квоте Правительства РФ или по олимпиадам",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://studyinrussia.ru/education",
+    "excerpt": "Обратите внимание. В остальных случаях иностранные граждане могут поступить на платную основу либо претендовать на бесплатное обучение — по квоте Правительства РФ или результатам олимпиады .",
+    "note": "Наравне с россиянами по паспорту поступают граждане Беларуси, Казахстана, Киргизии и Таджикистана.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RU",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Квота Правительства РФ: портал education-in-russia.com закрыт с 01.12.2026, приём заявок объявит Россотрудничество; платное обучение — по правилам приёма вуза",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://studyinrussia.ru/education",
+    "excerpt": "Портал education-in-russia.com отключен. О начале приема заявок следите на информационных ресурсах Россотрудничества.",
+    "note": "Представительство Россотрудничества в Узбекистане — Ташкент.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RU",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Документ об образовании признаётся автоматически, если подпадает под соглашение о взаимном признании; иначе — процедура в Росаккредагентстве или в вузе",
+    "unit": null,
+    "as_of": "2027/28",
+    "source_url": "https://studyinrussia.ru/education",
+    "excerpt": "Документ об образовании признается автоматически, если он подпадает под действие соглашения о взаимном признании.",
+    "note": "Перечень стран с соглашениями ведёт Росаккредагентство (nic.gov.ru); на момент проверки сайт был недоступен.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "RU",
+    "field": "visa_note",
+    "source_id": "official_pages",
+    "value": "С 1 сентября 2026: медосвидетельствование — в течение 30 дней после въезда, дактилоскопия — в течение 90 дней",
+    "unit": null,
+    "as_of": "с 01.09.2026",
+    "source_url": "https://studyinrussia.ru/education",
+    "excerpt": "С 1 сентября 2026 года медицинское освидетельствование нужно пройти в течение 30 календарных дней со дня въезда.",
+    "note": "При нарушении сокращается срок временного пребывания.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "KZ",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Государственная стипендиальная программа для иностранцев: на 2026 год — 490 грантов на бакалавриат, 50 на магистратуру, 10 на докторантуру",
+    "unit": null,
+    "as_of": "2026/27",
+    "source_url": "https://www.gov.kz/memleket/entities/sci/press/news/details/1266541?lang=ru",
+    "excerpt": "В рамках программы на 2026 год предусмотрено: ✔ 490 грантов – для обучения по программам бакалавриата;",
+    "note": "Конкурс МНВО Казахстана; в 2026 году — 16 098 претендентов из 71 страны.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "KG",
+    "field": "application_platform",
+    "source_id": "official_pages",
+    "value": "Иностранцы (кроме граждан Казахстана, Таджикистана, России и Беларуси) обязательно регистрируются на портале Министерства высшего образования edugate.ilim.gov.kg",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://auca.kg/en/apply_international/",
+    "excerpt": "Mandatory registration of all international applicants (outside of Kazakhstan, Tajikistan, Russia and Belarus) in the Ministry of Higher Education portal",
+    "note": "Требование указано на странице АУЦА для иностранных абитуриентов.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "KG",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Нужен документ, равный кыргызскому аттестату о среднем образовании (11 лет школы); эквивалентность подтверждает Министерство образования КР",
+    "unit": null,
+    "as_of": "2026",
+    "source_url": "https://auca.kg/en/apply_international/",
+    "excerpt": "equivalent of the Kyrgyz Republic’s state diploma of secondary education, equivalent to 11 years of school.",
+    "note": "По данным АУЦА: документ и нотариальный перевод на русский подают в министерство после зачисления.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NO",
+    "field": "school_certificate",
+    "source_id": "official_pages",
+    "value": "Из Узбекистана: аттестат, диплом академического лицея или профессионального колледжа — только вместе с 1 годом учёбы в университете",
+    "unit": null,
+    "as_of": "список GSU от 21.12.2026",
+    "source_url": "https://hkdir.no/en/foreign-education/lists-and-databases/higher-education-entrance-qualification-gsu",
+    "excerpt": "Academia litsey diploma + 1 year university education. … Umumiy O'rta Ta'lim To'g'risida Attestat + 1 year university education.",
+    "note": "Список GSU (HK-dir) обязателен для приёма на бакалавриат; дополнительно нужны английский и для норвежских программ — норвежский.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NO",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Студенты вне ЕС/ЕЭЗ и Швейцарии обычно платят за обучение и в государственных вузах; размер зависит от вуза и программы",
+    "unit": null,
+    "as_of": "2026-2027",
+    "source_url": "https://studyinnorway.no/cost-and-requirements",
+    "excerpt": "Degree seeking students from outside of EU/EEA and Switzerland must normally pay tuition fees when studying in Norway.",
+    "note": "Освобождены граждане ЕС/ЕЭЗ, студенты по обмену и по программам вроде Erasmus Mundus.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NO",
+    "field": "living_cost_month",
+    "source_id": "official_pages",
+    "value": {
+      "min": 15488,
+      "max": 15488
+    },
+    "unit": "NOK",
+    "as_of": "2026-2027",
+    "source_url": "https://studyinnorway.no/cost-and-requirements",
+    "excerpt": "The estimated living cost for a student is stipulated to NOK 15 488 per month or NOK 170 368 per year (2026-2027).",
+    "note": "Оценка Study in Norway (HK-dir); то есть 170 368 крон в год.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "NO",
+    "field": "work_rights",
+    "source_id": "official_pages",
+    "value": "Студенты вне ЕС/ЕЭЗ/Швейцарии — до 20 часов в неделю во время учёбы и полный день в каникулы",
+    "unit": null,
+    "as_of": "2026-2027",
+    "source_url": "https://studyinnorway.no/cost-and-requirements",
+    "excerpt": "If you are a citizen from a country outside the EU/EEA/Switzerland you can only work up to 20 hours a week while you are studying, and full-time during holidays.",
+    "note": "Нужен вид на жительство для учёбы.",
+    "retrieved_at": "2026-12-29"
+  },
+  {
+    "country": "IT",
+    "field": "tuition_note",
+    "source_id": "official_pages",
+    "value": "Плату и скидки устанавливает каждый вуз по доходу семьи (ISEE parificato); Узбекистана нет в списке «особо бедных стран» на 2026/27",
+    "unit": null,
+    "as_of": "2026/27",
+    "source_url": "https://www.mur.gov.it/sites/default/files/2026-03/Decreto%20Ministeriale%20n.%20176%20del%2024-2-2026.pdf",
+    "excerpt": "Per l’anno accademico 2026/2027, sono da intendere particolarmente poveri, ai sensi dell’articolo 13, comma 5, del decreto del Presidente del Consiglio dei ministri 9 aprile 2001",
+    "note": "Декрет MUR № 176 от 24.02.2026. Пример: в Пизе максимум 2 900 евро в год, при доходах за рубежом — ставка по категории страны Всемирного банка.",
+    "retrieved_at": "2026-12-29"
+  }
+]

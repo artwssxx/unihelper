@@ -10,7 +10,7 @@ const q = (o: Partial<Parameters<typeof strategyFor>[0]>) => ({ exam: "sat", sec
 
 describe("strategyFor", () => {
   it("IELTS: TFNG и YNNG различаются", () => {
-    expect(strategyFor(q({ exam: "ielts", section: "reading", skill: "True/False/Not Given" }))).toMatch(/NOT GIVEN — в тексте/);
+    expect(strategyFor(q({ exam: "ielts", section: "reading", skill: "True/False/Not Given" }))).toMatch(/NOT GIVEN — текст его ни подтверждает/);
     expect(strategyFor(q({ exam: "ielts", section: "reading", skill: "Yes/No/Not Given" }))).toMatch(/мнение автора/);
   });
   it("IELTS: по инструкции группы, если навык не назван", () => {
