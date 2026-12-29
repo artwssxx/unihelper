@@ -146,6 +146,7 @@ export default function Calculator({ mode = "panel", onClose }: { mode?: "panel"
   }
   return (
     <aside
+      data-calc
       aria-label="Калькулятор"
       className={`fixed z-40 flex flex-col overflow-hidden border border-line bg-surface-solid shadow-2xl inset-x-0 bottom-0 max-h-[88vh] rounded-t-[22px] ${
         wide ? "sm:inset-4 sm:max-h-none sm:rounded-[22px]" : "sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:max-h-[calc(100vh-6rem)] sm:w-[440px] sm:rounded-[22px]"
