@@ -11,7 +11,6 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { FONT } from "~/theme/tokens";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
-import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
@@ -19,6 +18,7 @@ import { Txt } from "~/ui/Txt";
 import { Glyph } from "./glyphs";
 import { saveNote, useLessons } from "./model";
 import { tr } from "~/i18n";
+import { BackButton } from "~/ui/BackButton";
 
 // «Мои заметки»: заметки к урокам, отмеченные пункты конспектов и сохранённые уроки — с поиском и фильтрами
 // (noteEntries/filterNotes у сайта). Видны только ученику.
@@ -60,9 +60,7 @@ export function NotesScreen() {
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={async () => { setPulling(true); await refresh(); setPulling(false); }} tintColor={t.accent} colors={[t.blue]} progressBackgroundColor={t.surface} />}
       >
         <View style={styles.topRow}>
-          <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/lessons" as Href))} haptic="select" style={styles.back} accessibilityLabel="Назад">
-            <Icon name="back" size={20} color={t.accent} /><Txt v="small" color="accent">Уроки</Txt>
-          </Press>
+          <BackButton fallback={"/lessons" as Href} label="К урокам" />
           {list.length > 0 ? (
             <Press onPress={() => void copy("all", list.map((e) => noteExport(e)).join("\n\n———\n\n"))} haptic={false} style={[styles.pill, { backgroundColor: t.fill, borderColor: t.line2 }]}>
               <Glyph name="copy" size={16} color={t.ink} />

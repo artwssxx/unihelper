@@ -14,13 +14,13 @@ import { S, go } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
-import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Floating, Sky } from "~/ui/Sky";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { Glyph, type LessonGlyph } from "./glyphs";
 import { passed, recommended, topicLook, toneColors, useLessons, type Progress } from "./model";
+import { BackButton } from "~/ui/BackButton";
 
 // Уроки: короткие курсы по слабым темам. Урок засчитан, когда конспект прочитан и тест сдан от 60% (lessonPassed).
 // Сверху — общий прогресс и «Продолжить», ниже — уроки по слабым темам последнего мока и курсы с уроками.
@@ -65,9 +65,7 @@ export function LessonsScreen() {
         contentContainerStyle={{ paddingTop: ins.top + 8, paddingBottom: ins.bottom + 48, paddingHorizontal: 18, gap: 16 }}
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); void onRefresh(); }} tintColor={t.accent} colors={[t.blue]} progressBackgroundColor={t.surface} />}
       >
-        <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/" as Href))} haptic="select" style={styles.back} accessibilityLabel="Назад">
-          <Icon name="back" size={20} color={t.accent} /><Txt v="small" color="accent">Назад</Txt>
-        </Press>
+        <BackButton />
 
         <Animated.View entering={FadeInDown.duration(480)} style={{ gap: 6 }}>
           <Txt v="eyebrow">Уроки</Txt>

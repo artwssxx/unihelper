@@ -13,7 +13,6 @@ import { S, go } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
-import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
@@ -25,6 +24,7 @@ import { ProLock } from "./ProLock";
 import { Quiz } from "./quiz/Quiz";
 import { Summary } from "./Summary";
 import { CalcSheet } from "~/features/calc";
+import { BackButton } from "~/ui/BackButton";
 
 // Урок: конспект для чтения, заметки, карточки урока, мини-тест с проверкой на сервере. Уроки Pro для Free — под замком.
 // SAT Math — калькулятор уровня Desmos (страница сайта внутри приложения).
@@ -235,13 +235,7 @@ export function LessonScreen() {
 }
 
 function BackRow({ label }: { label: string }) {
-  const { t } = useTheme();
-  return (
-    <Press onPress={toLessons} haptic="select" style={styles.back} accessibilityLabel="Назад">
-      <Icon name="back" size={20} color={t.accent} />
-      <Txt v="small" color="accent">{label}</Txt>
-    </Press>
-  );
+  return <BackButton onPress={toLessons} label={label} />;
 }
 
 function Chip({ text, icon, tone }: { text: string; icon?: "clock" | "lock" | "star" | "check"; tone?: "good" | "warn" }) {

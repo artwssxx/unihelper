@@ -112,7 +112,7 @@ export default function MocksHub() {
             <Txt v="h1">
               Тренируйся{"\n"}как на <Txt v="h1" serif style={{ color: t.acc, fontSize: 42, lineHeight: 42 }}>экзамене</Txt>
             </Txt>
-            <Txt color="muted" style={{ maxWidth: 330 }}>Мягкий таймер, пауза, подсказка и разбор сразу после ответа. Балл — примерная оценка, не официальный результат.</Txt>
+            <Txt color="muted" style={{ maxWidth: 330 }}>Лёгкий режим — с паузой и подсказками. Хард — как на экзамене: жёсткий таймер и без выхода из приложения. Балл — примерная оценка, не официальный результат.</Txt>
           </Animated.View>
           <View style={[styles.plane, { top: 50 }]} pointerEvents="none">
             <Floating source={PLANE} w={104} h={68} amp={8} />

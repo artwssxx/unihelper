@@ -14,7 +14,6 @@ import { openSchoolConnect } from "~/features/school/ConnectSheet";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
-import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
@@ -26,6 +25,7 @@ import { GpaHero, type Tile } from "./GpaHero";
 import { useDiaryAuto, useDiaryData, type AutoState } from "./model";
 import { Schedule } from "./Schedule";
 import { Absences, Homework, Insights, Subjects } from "./Sections";
+import { BackButton } from "~/ui/BackButton";
 
 // Дневник: GPA с оценкой, расписание на любой день, домашка, разбор «как это влияет на поступление»,
 // оценки по предметам и пропуски — из снимка eMaktab/EMIS в аккаунте. Подключение и повторный вход — на сайте.
@@ -65,9 +65,7 @@ export function DiaryScreen() {
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); void onRefresh(); }} tintColor={t.accent} colors={[t.blue]} progressBackgroundColor={t.surface} />}
       >
         <View style={styles.topRow}>
-          <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/" as Href))} haptic="select" style={styles.back} accessibilityLabel="Назад">
-            <Icon name="back" size={20} color={t.accent} /><Txt v="small" color="accent">Назад</Txt>
-          </Press>
+          <BackButton />
           {diary ? <SyncButton state={auto.state} enabled={Boolean(diary.auto)} onPress={() => void auto.refreshNow()} /> : null}
         </View>
 

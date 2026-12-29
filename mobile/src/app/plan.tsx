@@ -22,6 +22,7 @@ import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
 import { monthLabel } from "~/i18n/dates";
+import { BackButton } from "~/ui/BackButton";
 
 // План до поступления: шаги по месяцам (шаблоны эксперта + свои), статус меняется нажатием на кружок —
 // не начато → в работе → готово. Сроки заявок ориентировочные (по прошлому году), так и подписаны.
@@ -85,9 +86,7 @@ export default function Plan() {
         refreshControl={<RefreshControl refreshing={pulling} onRefresh={onRefresh} tintColor={t.accent} colors={[t.blue]} progressBackgroundColor={t.surface} />}
       >
         <View style={styles.topRow}>
-          <Press onPress={() => router.back()} haptic="select" style={styles.back} accessibilityLabel="Назад">
-            <Icon name="back" size={20} color={t.accent} /><Txt v="small" color="accent">Назад</Txt>
-          </Press>
+          <BackButton />
           {hasProfile && (
             <Press onPress={() => setAdding(true)} haptic="select" style={[styles.add, { backgroundColor: t.fill, borderColor: t.line2 }]} accessibilityLabel="Добавить свой шаг">
               <Icon name="plus" size={18} color={t.ink} />

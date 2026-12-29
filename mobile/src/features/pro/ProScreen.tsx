@@ -185,8 +185,8 @@ function PlanCard({ status, now, payable, pending, onBuy }: { status: Status; no
           <Txt style={styles.priceNum}>{PRO_PRICE_LABEL}</Txt>
           <Txt v="title" style={{ color: "rgba(255,255,255,0.65)" }}>/ мес</Txt>
         </View>
-        <Txt v="small" style={{ color: "rgba(255,255,255,0.78)" }}>
-          {status.kind === "trial" ? `Месяц всех функций Pro. После пробного — ${PRO_PRICE_LABEL} в месяц.` : "Месяц всех функций Pro. Оплата переводом на карту, чек проверяет команда."}
+        <Txt v="small" style={{ color: "rgba(255,255,255,0.78)" }} noTranslate>
+          {status.kind === "trial" ? trf("Месяц всех функций Pro. После пробного — # в месяц.", tr(PRO_PRICE_LABEL)) : tr("Месяц всех функций Pro. Оплата переводом на карту, чек проверяет команда.")}
         </Txt>
       </View>
       {pending ? (

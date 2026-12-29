@@ -7,6 +7,7 @@ import { Floating } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
 import type { Step } from "./roadmapStore";
 import { monthLabel } from "~/i18n/dates";
+import { tr, trf } from "~/i18n";
 
 /** Сводка плана: «готово X из Y» набирается, полоска заполняется (готово — зелёным, в работе — оранжевым). */
 export function ProgressHero({ steps }: { steps: Step[] }) {
@@ -37,8 +38,8 @@ export function ProgressHero({ steps }: { steps: Step[] }) {
             <Txt v="num" color="white" style={{ fontSize: 52, lineHeight: 56 }}>{shown}</Txt>
             <Txt v="title" style={{ color: "rgba(255,255,255,0.7)" }}>{`из ${total}`}</Txt>
           </View>
-          <Txt v="small" style={{ color: "rgba(255,255,255,0.8)" }}>
-            {all ? "Все шаги закрыты — сверяй сроки и жди писем от вузов." : next ? `Следующий срок — ${monthLabel(next.due)}` : "Шагов пока нет."}
+          <Txt v="small" style={{ color: "rgba(255,255,255,0.8)" }} noTranslate>
+            {all ? tr("Все шаги закрыты — сверяй сроки и жди писем от вузов.") : next ? trf("Следующий срок — #", monthLabel(next.due)) : tr("Шагов пока нет.")}
           </Txt>
         </View>
         <View style={{ marginTop: -6, marginRight: -4 }}>

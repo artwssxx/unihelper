@@ -1,6 +1,6 @@
 import * as WebBrowser from "expo-web-browser";
 import { LinearGradient } from "expo-linear-gradient";
-import { router, type Href } from "expo-router";
+import { type Href } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
@@ -12,6 +12,7 @@ import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { Glyph, type UniGlyph } from "./glyphs";
+import { BackButton } from "~/ui/BackButton";
 
 // Общие кусочки раздела «Вузы»: шапка с «Назад», плашки, строки «ключ — значение», заметки, чипы, поиск, пустое состояние, лист снизу.
 
@@ -21,13 +22,9 @@ export const openLink = (url: string | null | undefined) => {
 
 /** Строка «Назад» для экранов поверх вкладок. */
 export function TopBar({ right }: { right?: ReactNode }) {
-  const { t } = useTheme();
   return (
     <View style={styles.topRow}>
-      <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/programs" as Href))} haptic="select" style={styles.back} accessibilityLabel="Назад">
-        <Icon name="back" size={20} color={t.accent} />
-        <Txt v="small" color="accent">Назад</Txt>
-      </Press>
+      <BackButton fallback={"/programs" as Href} />
       {right}
     </View>
   );

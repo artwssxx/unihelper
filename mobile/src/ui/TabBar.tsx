@@ -35,7 +35,9 @@ export function TabBar() {
   useEffect(() => { if (cell) x.value = withSpring(cur.slot * cell, { damping: 18, stiffness: 190, mass: 0.8 }); }, [cur.slot, cell, x]);
   useEffect(() => { rot.value = withSpring(open ? 1 : 0, { damping: 14, stiffness: 200 }); }, [open, rot]);
   const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
-  const plus = useAnimatedStyle(() => ({ transform: [{ rotate: `${rot.value * 135}deg` }] }));
+  // Закрыто — книга («учиться»), открыто — крестик («закрыть»): плюс читался как «добавить», шапочка уже у вкладки «Вузы».
+  const cap = useAnimatedStyle(() => ({ opacity: 1 - rot.value, transform: [{ scale: 1 - rot.value * 0.4 }, { rotate: `${-rot.value * 30}deg` }] }));
+  const cross = useAnimatedStyle(() => ({ opacity: rot.value, transform: [{ rotate: `${45 + (1 - rot.value) * 90}deg` }, { scale: 0.6 + rot.value * 0.4 }] }));
   const fab = useAnimatedStyle(() => ({ transform: [{ scale: 1 + rot.value * 0.04 }] }));
   return (
     <>
@@ -68,7 +70,8 @@ export function TabBar() {
           >
             <LinearGradient colors={t.cta} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.fab}>
               <View style={styles.fabShine} />
-              <Animated.View style={plus}><Icon name="plus" size={28} color={t.onCta} width={2.6} /></Animated.View>
+              <Animated.View style={cap}><Icon name="book" size={28} color={t.onCta} width={2.4} /></Animated.View>
+              <Animated.View style={[StyleSheet.absoluteFill, styles.center, cross]}><Icon name="plus" size={28} color={t.onCta} width={2.6} /></Animated.View>
             </LinearGradient>
           </Pressable>
         </Animated.View>
@@ -99,6 +102,7 @@ function Item({ tab, on, ...rest }: { tab: (typeof TABS)[number]; on: boolean; o
 }
 
 const styles = StyleSheet.create({
+  center: { alignItems: "center", justifyContent: "center" },
   wrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 12 },
   bar: { flexDirection: "row", borderRadius: 26, borderWidth: 1, padding: 6, shadowColor: "#050a24", shadowOpacity: 0.35, shadowRadius: 20, shadowOffset: { width: 0, height: 8 }, elevation: 12 },
   pill: { position: "absolute", left: 6, top: 6, bottom: 6, borderRadius: 20, alignItems: "center", justifyContent: "flex-end", paddingBottom: 3 },

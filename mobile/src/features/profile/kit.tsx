@@ -10,6 +10,7 @@ import { Press } from "~/ui/Press";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
 import { Glyph, type PGlyph } from "./glyphs";
+import { BackButton } from "~/ui/BackButton";
 
 // Детали профиля, входа в eMaktab/EMIS и кабинета родителя: экран с небом и клавиатурой, шапка «Назад»,
 // карточки-разделы, галочки, пояснения — всё крупное (от 44 пунктов), с пружинкой и вибрацией (Press).
@@ -38,13 +39,9 @@ export function Page({ children, onRefresh, refreshing = false, bottom = 48 }: {
 
 /** Шапка экрана: «Назад» и что-то справа. */
 export function TopBar({ right, onBack, label = "Назад" }: { right?: ReactNode; onBack?: () => void; label?: string }) {
-  const { t } = useTheme();
   return (
     <View style={styles.top}>
-      <Press onPress={onBack ?? (() => back())} haptic="select" style={styles.back} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}>
-        <Glyph name="back" size={20} color={t.accent} />
-        <Txt v="small" color="accent">{label}</Txt>
-      </Press>
+      <BackButton onPress={onBack ?? (() => back())} label={label} />
       {right}
     </View>
   );
