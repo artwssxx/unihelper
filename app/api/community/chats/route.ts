@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   const orgIds = (chats ?? []).map((x) => x.org_id).filter(Boolean) as string[];
   const { data: orgs } = orgIds.length ? await c.db.from("community_orgs").select("id,name").in("id", orgIds) : { data: [] };
   const peers = (members ?? []).filter((m) => m.user_id !== c.user.id);
-  const people = await profilesFor(c.db, peers.map((p) => p.user_id));
+  const [people, blocked] = await Promise.all([profilesFor(c.db, peers.map((p) => p.user_id)), blockedSet(c.db, c.user.id)]);
   const items: ChatSummary[] = (chats ?? [])
     .map((ch) => {
       const readAt = mine!.find((m) => m.chat_id === ch.id)?.last_read_at ?? "1970-01-01";
@@ -33,6 +33,8 @@ export async function GET(req: Request) {
         unread: own.filter((m) => m.user_id !== c.user.id && m.created_at > readAt).length,
       } satisfies ChatSummary;
     })
+    // Блокировка в любую сторону прячет личный чат из списка (переписка и так закрыта сервером сообщений).
+    .filter((x) => !(x.kind === "direct" && x.peerId && blocked.has(x.peerId)))
     .sort((a, b) => (a.lastMessageAt < b.lastMessageAt ? 1 : -1));
   return NextResponse.json({ items });
 }

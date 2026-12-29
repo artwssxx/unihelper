@@ -34,6 +34,7 @@ export const C = {
   me: () => call<MeRes>("/api/community/me"),
   saveCard: (body: CardBody) => call<{ ok: true }>("/api/community/me", "PUT", body),
   people: (q: string, major: string) => call<{ items: Person[] }>(`/api/community/people?q=${enc(q)}&major=${enc(major)}`),
+  person: (id: string) => call<{ item: Person }>(`/api/community/people?id=${enc(id)}`),
   posts: (kind?: PostKind) => call<{ items: Post[] }>(`/api/community/posts${kind ? `?kind=${kind}` : ""}`),
   createPost: (body: { kind: PostKind; title: string; body: string; roles: string[] }) => call<{ ok: true; id: string }>("/api/community/posts", "POST", body),
   setPostStatus: (id: string, status: "open" | "closed") => call<{ ok: true }>(`/api/community/posts/${enc(id)}`, "PATCH", { status }),

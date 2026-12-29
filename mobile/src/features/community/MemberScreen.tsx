@@ -32,16 +32,22 @@ export function MemberScreen() {
   const p = isMe ? c.me?.profile ?? null : c.profiles[id] ?? null;
   const blocked = c.blocked.includes(id);
 
-  // Открыли по ссылке (нет в памяти) — ищем среди видимых в поиске.
+  // Открыли по ссылке (нет в памяти) — берём одну карточку; старый сервер без ?id= — ищем среди видимых в поиске.
   useEffect(() => {
     if (!getCommunity().me) void loadMe();
     if (getCommunity().profiles[id]) return;
     let off = false;
-    C.people("", "").then((r) => {
+    (async () => {
+      const one = await C.person(id);
       if (off) return;
-      if (r.ok) rememberProfiles(r.data.items);
+      if (one.ok && one.data.item) rememberProfiles([one.data.item]);
+      else {
+        const r = await C.people("", "");
+        if (off) return;
+        if (r.ok) rememberProfiles(r.data.items);
+      }
       if (!getCommunity().profiles[id] && getCommunity().me?.profile?.userId !== id) setMissing(true);
-    });
+    })();
     return () => { off = true; };
   }, [id]);
 
@@ -58,7 +64,7 @@ export function MemberScreen() {
     return (
       <Shell>
         {missing ? (
-          <EmptyState glyph="user" title="Карточка недоступна" text="Участник скрыл карточку из поиска, или её скрыл модератор." action={<Btn title="К комьюнити" kind="ghost" onPress={goBack} />} />
+          <EmptyState glyph="user" title="Карточка недоступна" text="Участник удалил карточку, её скрыл модератор, или кто-то из вас заблокировал другого." action={<Btn title="К комьюнити" kind="ghost" onPress={goBack} />} />
         ) : (
           <Card enamel="navy" style={{ alignItems: "center", gap: 12 }}>
             <Skeleton w={84} h={84} r={42} /><Skeleton w="50%" h={22} /><Skeleton w="35%" h={12} />
