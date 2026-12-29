@@ -8,8 +8,6 @@ import { WebView } from "react-native-webview";
 import type { AndroidWebViewProps, WebViewNavigation, WebViewProgressEvent } from "react-native-webview/lib/WebViewTypes";
 import type { ComponentType, Ref } from "react";
 
-// Типы react-native-webview (класс с параметром типа) не сходятся с React 19 — даём компоненту явный тип свойств.
-const WebViewC = WebView as unknown as ComponentType<AndroidWebViewProps & { ref?: Ref<WebView> }>;
 import { SITE } from "~/lib/config";
 import { api, refresh } from "~/lib/data";
 import { refreshCoins } from "~/lib/coins";
@@ -17,6 +15,10 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
+import { getLang } from "~/i18n";
+
+// Типы react-native-webview (класс с параметром типа) не сходятся с React 19 — даём компоненту явный тип свойств.
+const WebViewC = WebView as unknown as ComponentType<AndroidWebViewProps & { ref?: Ref<WebView> }>;
 
 // Разделы сайта, которые пока не переписаны нативно, — внутри приложения: своя шапка, сайт без шапки и панели (?uh_app=1).
 // Первый раз за запуск встроенный браузер получает СВОЮ сессию через одноразовый ключ (/app-embed), дальше она уже есть.
@@ -50,7 +52,7 @@ export default function Web() {
   }, [target]);
 
   // Тема и язык приложения — до загрузки страницы; согласие на аналитику не спрашиваем внутри приложения.
-  const inject = `try{localStorage.setItem('uh-theme','${t.dark ? "dark" : "light"}');localStorage.setItem('uh-lang','ru');if(!localStorage.getItem('uh-consent'))localStorage.setItem('uh-consent','denied');sessionStorage.setItem('uh-app','1');document.documentElement.dataset.app='1';}catch(e){}true;`;
+  const inject = `try{localStorage.setItem('uh-theme','${t.dark ? "dark" : "light"}');localStorage.setItem('uh-lang','${getLang()}');if(!localStorage.getItem('uh-consent'))localStorage.setItem('uh-consent','denied');sessionStorage.setItem('uh-app','1');document.documentElement.dataset.app='1';}catch(e){}true;`;
 
   const leaving = (req: WebViewNavigation) => {
     try {

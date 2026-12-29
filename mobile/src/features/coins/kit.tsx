@@ -14,6 +14,7 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { Glyph, SparkShape } from "./glyphs";
+import { tr } from "~/i18n";
 
 // Общие детали экранов UniCoins и Pro: шапка, лист снизу, всплывашка, свечение, искорки, счётчик.
 
@@ -80,7 +81,7 @@ export function Sheet({ open, onClose, children }: { open: boolean; onClose: () 
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
       {open && (
         <Animated.View entering={FadeIn.duration(200)} exiting={FadeOut.duration(180)} style={[StyleSheet.absoluteFill, { backgroundColor: alpha(t.navy[1], 0.62) }]}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Закрыть" />
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
         </Animated.View>
       )}
       {/* Клавиатура (форма отзыва): KeyboardAvoidingView сам считает, насколько она закрывает лист. */}

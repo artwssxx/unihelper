@@ -13,6 +13,7 @@ import { EventCover } from "./Cover";
 import { XIcon } from "./icons";
 import type { Regs } from "./regs";
 import { dateBadge, eventPhase, isExample } from "./when";
+import { getLang, tr, trf } from "~/i18n";
 
 export const openEvent = (id: string) => router.push({ pathname: "/event/[id]", params: { id } } as unknown as Href);
 
@@ -25,7 +26,7 @@ export function eventBadges(e: EventItem, regs: Regs, forYou: boolean): Badge[] 
   const reg = regs.regs[e.id], app = regs.apps[e.id];
   if (regs.attended.has(e.id)) out.push({ text: "участие подтверждено", tone: "good" });
   else if (reg && reg.status !== "cancelled") out.push({ text: reg.status === "waitlist" ? "в листе ожидания" : "ты записан(а)", tone: "good" });
-  if (app && app.status !== "cancelled") out.push({ text: `заявка: ${STATUS_LABEL[app.status].toLowerCase()}`, tone: app.status === "accepted" ? "good" : app.status === "rejected" ? "plain" : "info" });
+  if (app && app.status !== "cancelled") out.push({ text: trf("заявка: #", tr(STATUS_LABEL[app.status]).toLowerCase()), tone: app.status === "accepted" ? "good" : app.status === "rejected" ? "plain" : "info" });
   if (forYou) out.push({ text: "по твоему направлению", tone: "accent" });
   if (e.isPromoted) out.push({ text: "реклама", tone: "warn" });
   const pay = e.registrationMode === "application" ? e.application?.payment : null;
@@ -127,11 +128,11 @@ export function EventCard({ e, regs, forYou, scrollY, viewH, index = 0 }: { e: E
               <Txt v="eyebrow" numberOfLines={1} style={{ fontSize: 11, flexShrink: 1 }}>{typeName(e)}</Txt>
               <PhasePill e={e} />
             </View>
-            <Txt v="h3" numberOfLines={2}>{e.title}</Txt>
+            <Txt v="h3" numberOfLines={2} noTranslate>{e.title}</Txt>
             <View style={{ gap: 6, marginTop: 4 }}>
-              <Row icon={<Icon name="calendar" size={16} color={t.faint} />}><Txt v="small" color="muted">{whenText(e)}</Txt></Row>
+              <Row icon={<Icon name="calendar" size={16} color={t.faint} />}><Txt v="small" color="muted">{whenText(e, getLang())}</Txt></Row>
               <Row icon={fmt === "online" ? <XIcon name="users" size={16} color={t.faint} /> : <Icon name="pin" size={16} color={t.faint} />}>
-                <Txt v="small" color="muted" numberOfLines={1}>{fmt === "online" ? e.organizer : `${e.location} · ${e.organizer}`}</Txt>
+                <Txt v="small" color="muted" numberOfLines={1} noTranslate>{fmt === "online" ? e.organizer : `${e.location} · ${e.organizer}`}</Txt>
               </Row>
             </View>
             {badges.length > 0 && <View style={styles.badges}>{badges.map((b) => <BadgeChip key={b.text} b={b} />)}</View>}

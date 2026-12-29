@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import type { EventItem } from "@/lib/content/events";
 import { useTheme } from "~/theme/ThemeProvider";
@@ -10,6 +10,7 @@ import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { register, type EventRegistration } from "./regs";
 import { Sheet } from "./Sheet";
+import { tr, trf } from "~/i18n";
 
 // Запись на ивент UniHelper — как RegisterModal сайта: вопросы организатора, что передать, согласие.
 
@@ -29,7 +30,12 @@ export function RegisterSheet({ e, open, onClose, onDone, hasContact }: { e: Eve
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { if (open) { setError(null); setBusy(false); } }, [open]);
+  // Лист открыли заново — сбрасываем ошибку и «занято» (во время рендера, без лишнего прохода эффекта).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) { setError(null); setBusy(false); }
+  }
 
   async function submit() {
     setBusy(true);
@@ -46,16 +52,16 @@ export function RegisterSheet({ e, open, onClose, onDone, hasContact }: { e: Eve
 
   return (
     <Sheet open={open} onClose={onClose} title={full ? "Лист ожидания" : "Запись на ивент"}>
-      <Txt v="title">{e.title}</Txt>
+      <Txt v="title" noTranslate>{e.title}</Txt>
       {full && <Txt v="small" color="muted">Мест нет. Если кто-то отменит запись, ты автоматически перейдёшь в список участников.</Txt>}
       {questions.map((q, i) => (
         <View key={q} style={{ gap: 8 }}>
-          <Txt v="small">{q}</Txt>
+          <Txt v="small" noTranslate>{q}</Txt>
           <TextInput
             value={answers[i]}
             onChangeText={(v) => setAnswers(answers.map((a, j) => (j === i ? v : a)))}
             placeholderTextColor={t.faint}
-            placeholder="Ответ"
+            placeholder={tr("Ответ")}
             style={[styles.input, { color: t.ink, borderColor: t.line2, backgroundColor: t.fill }]}
           />
         </View>
@@ -86,7 +92,7 @@ export function RegisterSheet({ e, open, onClose, onDone, hasContact }: { e: Eve
         <View style={[styles.box, { borderColor: consent ? t.blue : t.line2, backgroundColor: consent ? t.blue : "transparent" }]}>
           {consent && <Icon name="check" size={15} color="#ffffff" width={3} />}
         </View>
-        <Txt v="small" color="muted" style={{ flex: 1 }}>Согласен(на) передать выбранные данные организатору «{e.organizer}».</Txt>
+        <Txt v="small" color="muted" style={{ flex: 1 }} noTranslate>{trf("Согласен(на) передать выбранные данные организатору «#».", e.organizer)}</Txt>
       </Press>
       {error && <Txt v="small" style={{ color: t.bad }}>{error}</Txt>}
       <Button title={full ? "Встать в очередь" : "Записаться"} onPress={submit} loading={busy} disabled={!consent} />

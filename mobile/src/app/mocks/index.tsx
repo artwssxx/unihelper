@@ -18,17 +18,19 @@ import { Txt } from "~/ui/Txt";
 import { flushPending, loadActive, pendingItems, storedResultIds } from "~/features/mocks/api";
 import {
   SECTION_TITLE, SECTIONS, fmtTime, fullMockLock, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
-  shortDate, sitePath, speakingOf, toneFor, type SectionKey,
+  shortDate, speakingOf, toneFor, type SectionKey,
 } from "~/features/mocks/catalog";
 import { Glyph } from "~/features/mocks/glyphs";
 import { nav } from "~/features/mocks/nav";
 import { PartSheet, Ticket } from "~/features/mocks/hub";
 import { GlyphBadge, RoundButton, SectionHead, goBack } from "~/features/mocks/ui";
 import type { Active, MockHistoryItem, MockScope } from "~/features/mocks/types";
+import { goReport, goSpeaking, goWriting, goWritingResult } from "~/features/writing/nav";
+import { writingParams } from "~/features/writing/api";
+import { openCalculator } from "~/features/calc";
 
 const PLANE = require("../../../assets/renders/plane.webp");
 
-const openWeb = nav.web;
 
 export default function MocksHub() {
   const { t } = useTheme();
@@ -72,19 +74,19 @@ export default function MocksHub() {
   };
 
   const openSection = (k: SectionKey) => {
-    if (k === "speaking") return openWeb("/mocks/speaking", "IELTS Speaking");
+    if (k === "speaking") return goSpeaking();
     setSheet((s) => ({ key: k, n: (s?.n ?? 0) + 1, open: true }));
   };
   const closeSheet = () => setSheet((s) => (s ? { ...s, open: false } : s));
   const start = (scope: MockScope) => {
     if (!def) return;
     closeSheet();
-    if (def.key === "writing") return openWeb(sitePath("ielts", "writing", scope), "IELTS Writing");
+    if (def.key === "writing") return goWriting(writingParams(scope));
     nav.run(runParams(def.exam, def.key as "math" | "rw" | "reading", scope));
   };
   const openResult = (h: MockHistoryItem) => {
     if (stored.has(h.attemptId)) nav.result(h.attemptId);
-    else if (h.section === "writing") openWeb(`/mocks/result/${h.attemptId}`, "IELTS Writing");
+    else if (h.section === "writing") goWritingResult(h.attemptId);
   };
 
   const month = new Date().toISOString().slice(0, 7);
@@ -155,8 +157,8 @@ export default function MocksHub() {
         <View style={[styles.pad, { gap: 10 }]}>
           <SectionHead title="Ещё" />
           <Card style={{ padding: 0, overflow: "hidden" }}>
-            <LinkRow glyph="calc" title="Графический калькулятор" sub="Как Desmos на SAT — потренируйся заранее" onPress={() => openWeb("/mocks/calculator", "Калькулятор")} />
-            <LinkRow glyph="doc" title="Разобрать мой результат" sub="Отчёт IELTS или SAT — по секциям и с планом" onPress={() => openWeb("/mocks/report", "Мой результат")} />
+            <LinkRow glyph="calc" title="Графический калькулятор" sub="Как Desmos на SAT — потренируйся заранее" onPress={openCalculator} />
+            <LinkRow glyph="doc" title="Разобрать мой результат" sub="Отчёт IELTS или SAT — по секциям и с планом" onPress={goReport} />
             <LinkRow glyph="spark" title="Официальный пробник SAT" sub="Bluebook от College Board" external onPress={() => WebBrowser.openBrowserAsync("https://bluebook.collegeboard.org").catch(() => {})} />
             <LinkRow glyph="spark" title="Официальный сайт IELTS" sub="Форматы и примеры заданий" external last onPress={() => WebBrowser.openBrowserAsync("https://ielts.org").catch(() => {})} />
           </Card>
@@ -192,7 +194,7 @@ export default function MocksHub() {
           lock={lock}
           writingNote={def?.key === "writing" && !writingOk ? "Тренировка бесплатна: таймер, подсчёт слов и разбор по правилам. Band по 4 критериям от ИИ — в Pro или за UniCoins." : null}
           onStart={start}
-          onCalculator={def?.key === "math" ? () => { closeSheet(); openWeb("/mocks/calculator", "Калькулятор"); } : undefined}
+          onCalculator={def?.key === "math" ? () => { closeSheet(); openCalculator(); } : undefined}
           onPro={() => { closeSheet(); router.push("/pro"); }}
         />
       ) : null}

@@ -9,8 +9,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { rankEvents, typeName, upcoming, whenText, type EventItem } from "@/lib/content/events";
-import { buildRoadmap, effectiveStatus, monthLabel } from "@/lib/roadmap";
-import { evaluateProgram } from "@/lib/scoring/fit";
+import { buildRoadmap, effectiveStatus } from "@/lib/roadmap";
 import { LEVEL_NAMES, scoreProfile } from "@/lib/scoring/strength";
 import { refreshCoins, useCoins } from "~/lib/coins";
 import { SITE } from "~/lib/config";
@@ -21,11 +20,18 @@ import { Card } from "~/ui/Card";
 import { CountUp } from "~/ui/CountUp";
 import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
-import { ProgramRow } from "~/ui/ProgramRow";
+import { ProgramCard } from "~/features/unis/ProgramCard";
+import { alertListLimit, toggleList, useUnis } from "~/features/unis/model";
+import { rowsOf } from "@/lib/uniList";
 import { Ring } from "~/ui/Ring";
 import { Clouds, Floating, Sky } from "~/ui/Sky";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
+import { UpdateCard } from "~/ui/UpdateCard";
+import { NotificationBell } from "~/features/notifications/Bell";
+import { ReminderPrompt } from "~/ui/ReminderPrompt";
+import { getLang, trf, useLang } from "~/i18n";
+import { fmtDate, monthLabel } from "~/i18n/dates";
 
 const AXIS: Record<string, string> = { academics: "Учёба", tests: "Тесты", activities: "Активности", leadership: "Лидерство", essays: "Эссе" };
 const MOCK_NAME: Record<string, string> = { "sat:math": "SAT Math", "sat:rw": "SAT Reading and Writing", "ielts:reading": "IELTS Reading", "ielts:writing": "IELTS Writing" };
@@ -51,7 +57,7 @@ function greeting(d = new Date()) {
   const h = Number(new Intl.DateTimeFormat("ru-RU", { hour: "numeric", hour12: false, timeZone: tz }).format(d));
   return h < 5 ? "Доброй ночи" : h < 12 ? "Доброе утро" : h < 18 ? "Добрый день" : "Добрый вечер";
 }
-const today = () => new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(new Date());
+const today = () => fmtDate(new Date(), { weekday: "long", day: "numeric", month: "long", timeZone: tz });
 const initials = (s: string) => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
 const coverUrl = (c?: string) => (!c ? undefined : /^https?:/.test(c) ? c : `${SITE}${c.startsWith("/") ? "" : "/"}${c}`);
 
@@ -62,6 +68,7 @@ export default function Home() {
   const { width } = useWindowDimensions();
   const { me, content, loading } = useData();
   const coins = useCoins();
+  useLang(); // перерисовать даты и подписи при смене языка
   const profile = me?.data.profile;
   const strength = useMemo(() => (profile ? scoreProfile(profile) : null), [profile]);
   const fullName = me?.data.contact?.fullName || me?.user.name || "";
@@ -81,11 +88,14 @@ export default function Home() {
     if (!content) return null;
     return (upcoming(rankEvents(content.events, profile?.major as string | undefined, profile?.city)) as EventItem[])[0] ?? null;
   }, [content, profile]);
-  const mine = useMemo(() => {
-    if (!profile || !content) return [];
-    const ids = new Set(me?.data.myPrograms ?? []);
-    return content.programs.filter((p) => ids.has(p.id)).slice(0, 3).map((p) => ({ program: p, fit: evaluateProgram(profile, p) }));
-  }, [profile, content, me]);
+  // «Мои программы» — как во вкладке «Вузы»: каталог, свои и добавленные из общей базы (общие правила lib/uniList).
+  const unis = useUnis();
+  const mine = useMemo(() => (unis.lists ? rowsOf(unis.lists, "mine").slice(0, 3) : []), [unis.lists]);
+  const toggleMine = async (id: string) => {
+    if (!unis.lists) return;
+    const r = await toggleList(unis.lists, id, unis.limits);
+    if (r === "limit") alertListLimit(unis.limits);
+  };
   const lastMock = useMemo(() => [...(me?.data.mocks ?? [])].filter((m) => m.status === "completed").sort((a, b) => b.finishedAt.localeCompare(a.finishedAt))[0] ?? null, [me]);
 
   // Параллакс: небо и лис уходят медленнее листа, лис уменьшается, шапка проявляется.
@@ -128,7 +138,7 @@ export default function Home() {
           <Animated.View entering={FadeInDown.duration(500)}>
             <Txt v="eyebrow">{today()}</Txt>
             <Txt v="h1" style={{ marginTop: 6, maxWidth: width * 0.6 }}>{greeting()}{name ? "," : ""}</Txt>
-            {name ? <Txt v="h1" serif style={{ color: t.acc, fontSize: 44, lineHeight: 48 }}>{name}</Txt> : null}
+            {name ? <Txt v="h1" serif noTranslate style={{ color: t.acc, fontSize: 44, lineHeight: 48 }}>{name}</Txt> : null}
           </Animated.View>
           <Animated.View entering={FadeInDown.delay(120).duration(550)} style={styles.heroRow}>
             {!me ? (
@@ -155,7 +165,9 @@ export default function Home() {
         </View>
 
         <View style={[styles.sheet, { backgroundColor: t.bg }]}>
-          <Section title="Сегодня для тебя" delay={60}>
+          <UpdateCard />
+          <ReminderPrompt />
+          <Block title="Сегодня для тебя" delay={60}>
             <Carousel width={width}>
               {[
                 <TodayCard key="coins" colors={t.cardOrange} img={R.coin} onPress={() => router.push("/coins")}
@@ -176,9 +188,9 @@ export default function Home() {
                 ) : null,
               ].filter(Boolean) as React.ReactElement[]}
             </Carousel>
-          </Section>
+          </Block>
 
-          <Section title="Быстрый доступ" delay={120}>
+          <Block title="Быстрый доступ" delay={120}>
             <View style={styles.quick}>
               {QUICK.map((s, i) => (
                 <Animated.View key={s.key} entering={FadeInDown.delay(160 + i * 40).springify().damping(16)} style={styles.quickCell}>
@@ -191,10 +203,10 @@ export default function Home() {
                 </Animated.View>
               ))}
             </View>
-          </Section>
+          </Block>
 
           {strength && (
-            <Section title="Из чего складывается сила" delay={180}>
+            <Block title="Из чего складывается сила" delay={180}>
               <Card style={{ gap: 12 }}>
                 {strength.axes.map((a, i) => <Axis key={a.axis} label={AXIS[a.axis] ?? a.axis} points={a.points} delay={250 + i * 90} />)}
                 {strength.tips[0] ? (
@@ -204,12 +216,14 @@ export default function Home() {
                   </View>
                 ) : null}
               </Card>
-            </Section>
+            </Block>
           )}
 
           {profile && (
-            <Section title="Мои программы" delay={220} action={{ label: "Все", onPress: () => router.push("/programs") }}>
-              {mine.length ? mine.map((m) => <ProgramRow key={m.program.id} program={m.program} fit={m.fit} />) : (
+            <Block title="Мои программы" delay={220} action={{ label: "Все", onPress: () => router.push("/programs") }}>
+              {mine.length ? mine.map((m) => (
+                <ProgramCard key={m.program.id} row={m} inList onToggle={() => void toggleMine(m.program.id)} onOpen={() => router.push({ pathname: "/program/[id]", params: { id: m.program.id } })} />
+              )) : (
                 <Press onPress={() => router.push("/programs")} scale={0.98}>
                   <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
                     <Image source={R.letter} style={{ width: 64, height: 56 }} contentFit="contain" />
@@ -220,11 +234,11 @@ export default function Home() {
                   </Card>
                 </Press>
               )}
-            </Section>
+            </Block>
           )}
 
           {lastMock && (
-            <Section title="Последний мок" delay={260}>
+            <Block title="Последний мок" delay={260}>
               <Press onPress={() => router.push("/mocks")} scale={0.98}>
                 <Card style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
                   <View style={[styles.mockBadge, { backgroundColor: t.infoBg }]}><Icon name="timer" size={22} color={t.accent} /></View>
@@ -235,7 +249,7 @@ export default function Home() {
                   <Icon name="chevron" size={18} color={t.faint} />
                 </Card>
               </Press>
-            </Section>
+            </Block>
           )}
         </View>
       </Animated.ScrollView>
@@ -247,8 +261,10 @@ export default function Home() {
           <LinearGradient colors={["#ffb38a", "#ee7f4f"]} style={styles.avaIn}><Txt v="small" style={{ color: "#14214d" }}>{initials(fullName || me?.user.email || "U")}</Txt></LinearGradient>
         </Press>
         <Animated.View style={[{ flex: 1, paddingHorizontal: 10 }, barName]}>
-          <Txt v="title" numberOfLines={1}>{name ? `Привет, ${name}` : "UniHelper"}</Txt>
+          <Txt v="title" numberOfLines={1} noTranslate>{name ? trf("Привет, #", name) : "UniHelper"}</Txt>
         </Animated.View>
+        <NotificationBell />
+        <View style={{ width: 8 }} />
         <CoinPill />
       </View>
     </View>
@@ -266,7 +282,7 @@ function CoinPill() {
   );
 }
 
-function Section({ title, delay, action, children }: { title: string; delay: number; action?: { label: string; onPress: () => void }; children: React.ReactNode }) {
+function Block({ title, delay, action, children }: { title: string; delay: number; action?: { label: string; onPress: () => void }; children: React.ReactNode }) {
   return (
     <Animated.View entering={FadeInDown.delay(delay).duration(500)} style={{ gap: 12 }}>
       <View style={styles.secHead}>
@@ -337,8 +353,8 @@ function EventCard({ e }: { e: EventItem }) {
         <LinearGradient colors={["rgba(6,10,32,0.05)", "rgba(6,10,32,0.85)"]} style={[StyleSheet.absoluteFill, { padding: 18 }]}>
           <View style={[styles.evTag, { backgroundColor: "rgba(255,255,255,0.18)" }]}><Txt v="tiny" color="white">Ивент · {typeName(e)}</Txt></View>
           <View style={{ flex: 1 }} />
-          <Txt v="h3" color="white" numberOfLines={2}>{e.title}</Txt>
-          <Txt v="small" style={{ color: "rgba(255,255,255,0.82)", marginTop: 4 }} numberOfLines={1}>{whenText(e)}</Txt>
+          <Txt v="h3" color="white" numberOfLines={2} noTranslate>{e.title}</Txt>
+          <Txt v="small" style={{ color: "rgba(255,255,255,0.82)", marginTop: 4 }} numberOfLines={1}>{whenText(e, getLang())}</Txt>
         </LinearGradient>
       </View>
     </Press>

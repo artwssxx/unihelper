@@ -6,6 +6,7 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { XIcon } from "./icons";
+import { tr } from "~/i18n";
 
 /**
  * Лист снизу: выезжает пружиной поверх затемнения, закрывается кнопкой, тапом по фону и «Назад».
@@ -18,9 +19,9 @@ export function Sheet({ open, onClose, title, children, scroll = true }: { open:
   const [shown, setShown] = useState(open);
   const y = useSharedValue(height);
   const dim = useSharedValue(0);
+  if (open && !shown) setShown(true);
   useEffect(() => {
     if (open) {
-      setShown(true);
       y.value = withSpring(0, { damping: 20, stiffness: 190, mass: 0.9 });
       dim.value = withTiming(1, { duration: 220 });
       return;
@@ -41,7 +42,7 @@ export function Sheet({ open, onClose, title, children, scroll = true }: { open:
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
       <Animated.View style={[StyleSheet.absoluteFill, styles.dim, back]}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Закрыть" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
       </Animated.View>
       <KeyboardAvoidingView behavior="padding" style={styles.bottom} pointerEvents="box-none">
         <Animated.View style={[styles.sheet, { backgroundColor: t.surface, borderColor: t.line, maxHeight: height - ins.top - 24 }, sheet]}>

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Animated, { Easing, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
-import { monthLabel } from "@/lib/roadmap";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Card } from "~/ui/Card";
 import { Floating } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
 import type { Step } from "./roadmapStore";
+import { monthLabel } from "~/i18n/dates";
 
 /** Сводка плана: «готово X из Y» набирается, полоска заполняется (готово — зелёным, в работе — оранжевым). */
 export function ProgressHero({ steps }: { steps: Step[] }) {

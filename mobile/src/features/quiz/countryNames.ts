@@ -1,4 +1,5 @@
 import { countryName } from "@/lib/countries";
+import { tr } from "~/i18n";
 
 // Названия стран по-русски — те же, что показывает сайт (словарь сайта + Intl.DisplayNames браузера).
 // В Hermes на телефоне Intl.DisplayNames может не быть, поэтому список зашит здесь.
@@ -30,7 +31,8 @@ export const RU: Record<string, string> = {
   UZ: "Узбекистан", VU: "Вануату", VA: "Ватикан", VE: "Венесуэла", VN: "Вьетнам", YE: "Йемен", ZM: "Замбия", ZW: "Зимбабве",
 };
 
-export const cname = (code: string): string => RU[code] ?? countryName(code);
+/** Название на языке приложения (поиск в анкете — тоже на нём). */
+export const cname = (code: string): string => tr(RU[code] ?? countryName(code));
 
 /** Для поиска: нижний регистр, ё = е. */
-export const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").trim();
+export const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").replace(/[‘’ʻʼ`]/g, "'").trim();

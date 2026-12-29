@@ -45,12 +45,16 @@ const ART: Record<EventItem["type"], Art> = {
 };
 export const typeArt = (e: Pick<EventItem, "type">) => ART[e.type] ?? ART.other;
 
+/** Повторяемые «случайные» числа 0…1 от зерна (Park–Miller). */
+function prng(seed: number) {
+  let s = seed || 1;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
 /** Звёзды и созвездие — узор по id ивента (у каждого ивента свой, но всегда одинаковый). */
 function useStars(seed: string, n = 26) {
   return useMemo(() => {
-    let s = 7;
-    for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) % 2147483647;
-    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const rnd = prng([...seed].reduce((s, ch) => (s * 31 + ch.charCodeAt(0)) % 2147483647, 7));
     const stars = Array.from({ length: n }, () => ({ x: rnd() * 160, y: rnd() * 90, r: rnd() ** 2.4 * 1.1 + 0.25, o: 0.25 + rnd() * 0.6 }));
     const line = Array.from({ length: 5 }, (_, i) => ({ x: 18 + i * 22 + rnd() * 12, y: 18 + rnd() * 40 }));
     return { stars, line };

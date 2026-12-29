@@ -18,29 +18,34 @@ import { Press } from "~/ui/Press";
 import { Screen } from "~/ui/Screen";
 import { Segmented } from "~/ui/Segmented";
 import { Txt } from "~/ui/Txt";
+import { ReminderSettingsCard } from "~/features/reminders/Settings";
+import { ConsentRow } from "~/features/analytics/ConsentRow";
+import { LANG_OPTIONS, setLang, tr, trf, useLang, type Lang } from "~/i18n";
+import { fmtDate as fmtLang } from "~/i18n/dates";
 
 const initials = (s: string) => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
-const fmtDate = (iso: string) => new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }).format(new Date(iso));
+const fmtDate = (iso: string) => fmtLang(iso, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 
 const GROUPS: { title: string; items: Section[] }[] = [
-  { title: "Поступление", items: [S.plan, S.programs, S.essays, S.activities, S.appReview, S.portfolio] },
+  { title: "Поступление", items: [S.plan, S.programs, S.unis, S.compare, S.essays, S.activities, S.appReview, S.portfolio] },
   { title: "Учёба", items: [S.mocks, S.lessons, S.flash, S.review, S.notes, S.speaking, S.report] },
-  { title: "Школа и сообщество", items: [S.diary, S.events, S.community, S.notifications] },
-  { title: "Аккаунт", items: [S.quiz, S.profile, S.coins] },
+  { title: "Школа и сообщество", items: [S.diary, S.events, S.applications, S.community, S.notifications] },
+  { title: "Аккаунт", items: [S.quiz, S.profile, S.coins, S.parent] },
 ];
 
 /** «Ещё»: кто я (профиль, монеты, тариф) и все разделы — нативные и сайта внутри приложения. */
 export default function More() {
-  const { t, mode, setMode } = useTheme();
+  const { mode, setMode } = useTheme();
+  const lang = useLang();
   const { signOut } = useAuth();
   const { me, loading } = useData();
   const coins = useCoins();
-  const name = me?.data.contact?.fullName || me?.user.name || me?.user.email || "Ученик";
+  const name = me?.data.contact?.fullName || me?.user.name || me?.user.email || tr("Ученик");
   const pro = me?.plan === "pro";
   const score = useMemo(() => (me?.data.profile ? scoreProfile(me.data.profile).score : null), [me]);
-  const out = () => Alert.alert("Выйти из аккаунта?", "Данные останутся в аккаунте — войдёшь снова, и всё будет на месте.", [
-    { text: "Отмена", style: "cancel" },
-    { text: "Выйти", style: "destructive", onPress: async () => { await signOut(); await clearData(); } },
+  const out = () => Alert.alert(tr("Выйти из аккаунта?"), tr("Данные останутся в аккаунте — войдёшь снова, и всё будет на месте."), [
+    { text: tr("Отмена"), style: "cancel" },
+    { text: tr("Выйти"), style: "destructive", onPress: async () => { await signOut(); await clearData(); } },
   ]);
   return (
     <Screen onRefresh={refresh} refreshing={loading && !!me}>
@@ -49,7 +54,7 @@ export default function More() {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
             <LinearGradient colors={["#ffb38a", "#ee7f4f"]} style={styles.ava}><Txt v="h3" style={{ color: "#14214d" }}>{initials(name)}</Txt></LinearGradient>
             <View style={{ flex: 1 }}>
-              <Txt v="h3" color="white" numberOfLines={1}>{name}</Txt>
+              <Txt v="h3" color="white" numberOfLines={1} noTranslate>{name}</Txt>
               <Txt v="tiny" style={{ color: "rgba(255,255,255,0.65)" }} numberOfLines={1}>{me?.user.email ?? ""}</Txt>
             </View>
             <Press onPress={() => router.push("/quiz")} haptic="select" style={styles.edit} accessibilityLabel="Изменить анкету">
@@ -71,7 +76,7 @@ export default function More() {
             <View style={{ flex: 1, gap: 2 }}>
               <Txt v="h3" style={{ color: pro ? "#f6c45f" : "#2a1a00" }}>{pro ? "У тебя Pro" : "UniHelper Pro"}</Txt>
               <Txt v="small" style={{ color: pro ? "rgba(246,196,95,0.8)" : "rgba(42,26,0,0.75)" }}>
-                {pro ? (me?.planExpiresAt ? `действует до ${fmtDate(me.planExpiresAt)}` : "действует") : "Все функции без ограничений"}
+                {pro ? (me?.planExpiresAt ? trf("действует до #", fmtDate(me.planExpiresAt)) : "действует") : "Все функции без ограничений"}
               </Txt>
             </View>
             <Icon name="chevron" size={20} color={pro ? "#f6c45f" : "#2a1a00"} />
@@ -89,8 +94,23 @@ export default function More() {
       ))}
 
       <Animated.View entering={FadeInDown.delay(380).duration(450)} style={{ gap: 8 }}>
-        <Txt v="eyebrow" style={{ marginLeft: 4 }}>Тема</Txt>
+        <Txt v="eyebrow" style={{ marginLeft: 4 }}>Оформление</Txt>
         <Segmented<Mode> items={[{ key: "system", label: "Как в системе" }, { key: "light", label: "Утро" }, { key: "dark", label: "Ночь" }]} value={mode} onChange={setMode} />
+      </Animated.View>
+
+      <Animated.View entering={FadeInDown.delay(400).duration(450)} style={{ gap: 8 }}>
+        <Txt v="eyebrow" style={{ marginLeft: 4 }}>Язык</Txt>
+        <Segmented<Lang> items={LANG_OPTIONS} value={lang} onChange={setLang} noTranslate />
+      </Animated.View>
+
+      <Animated.View entering={FadeInDown.delay(410).duration(450)} style={{ gap: 8 }}>
+        <Txt v="eyebrow" style={{ marginLeft: 4 }}>Напоминания</Txt>
+        <ReminderSettingsCard />
+      </Animated.View>
+
+      <Animated.View entering={FadeInDown.delay(415).duration(450)} style={{ gap: 8 }}>
+        <Txt v="eyebrow" style={{ marginLeft: 4 }}>Приватность</Txt>
+        <ConsentRow />
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(420).duration(450)}>

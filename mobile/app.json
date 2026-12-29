@@ -20,6 +20,38 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.RECORD_AUDIO"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "unihelper.net",
+              "pathPrefix": "/e/"
+            },
+            {
+              "scheme": "https",
+              "host": "unihelper-eight.vercel.app",
+              "pathPrefix": "/e/"
+            },
+            {
+              "scheme": "https",
+              "host": "unihelper.net",
+              "pathPrefix": "/join/"
+            },
+            {
+              "scheme": "https",
+              "host": "unihelper-eight.vercel.app",
+              "pathPrefix": "/join/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
       ]
     },
     "web": {
@@ -43,6 +75,15 @@
           "photosPermission": "UniHelper открывает фото, чтобы ты мог прикрепить чек об оплате.",
           "cameraPermission": false,
           "microphonePermission": "UniHelper использует микрофон для ответов в IELTS Speaking."
+        }
+      ],
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#ee7f4f",
+          "enableBackgroundRemoteNotifications": false
         }
       ]
     ],

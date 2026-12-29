@@ -13,11 +13,12 @@ import {
   BUDGET_MAX, BUDGET_PRESETS, BUDGET_STEP, CITIES, IELTS_QUICK, LEVELS, MAX_ACTIVITIES, SAT_QUICK, budgetText, comma, fmtPhone, gradeLabel,
   type Contact,
 } from "./model";
+import { tr } from "~/i18n";
 
 export type StepCtx = {
   /** Следующий шаг (как «Далее»). */
   next: () => void;
-  /** Профиль на сайте внутри приложения: eMaktab/EMIS, сертификаты. */
+  /** Профиль: eMaktab/EMIS, сертификаты. */
   openProfile: () => void;
   /** Не прокручивать экран, пока тянут ползунок. */
   lockScroll: (on: boolean) => void;
@@ -65,12 +66,12 @@ export function CityStep({ p, set, showError, ctx }: StepProps) {
           big
           value={p.city}
           onChangeText={(v) => set({ city: v })}
-          placeholder="Например, Ташкент"
+          placeholder={tr("Например, Ташкент")}
           maxLength={60}
           autoCapitalize="words"
           returnKeyType="next"
           onSubmitEditing={ctx.next}
-          accessibilityLabel="Город"
+          accessibilityLabel={tr("Город")}
           invalid={showError && !city}
         />
       </Rise>
@@ -116,8 +117,8 @@ export function GpaStep({ p, set, showError, ctx }: StepProps) {
       <Rise i={5}>
         <Note
           title="Не помнишь средний балл?"
-          text="После анкеты оценки, класс и GPA можно подтянуть из eMaktab или EMIS — в профиле на сайте. Пароль не сохраняется."
-          action="Открыть профиль на сайте"
+          text="После анкеты оценки, класс и GPA можно подтянуть из eMaktab или EMIS — в профиле. Пароль не сохраняется."
+          action="Открыть профиль"
           onAction={ctx.openProfile}
         />
       </Rise>
@@ -156,15 +157,15 @@ function TestStep({ exam, p, set, ctx, notTaken, setNotTaken, proofKept, proofLo
             {(ielts ? IELTS_QUICK : SAT_QUICK).map((v) => <Pill key={v} small on={value === v} label={ielts && Number.isInteger(v) ? `${v},0` : comma(v)} onPress={() => put(v)} />)}
           </View>
           {proofKept && <Chip text="Подтверждено сертификатом" fg={t.good} bg={t.goodBg} />}
-          {proofLost && <Txt v="small" color="muted">Балл изменён — отметка «подтверждено сертификатом» снимется. Новый сертификат можно загрузить в профиле на сайте.</Txt>}
+          {proofLost && <Txt v="small" color="muted">Балл изменён — отметка «подтверждено сертификатом» снимется. Новый сертификат можно загрузить в профиле.</Txt>}
         </Animated.View>
       )}
       <Rise i={5}>
         <Note
           icon="check"
           title="Есть сертификат?"
-          text={`Загрузить сертификат ${ielts ? "IELTS" : "SAT"} можно после анкеты в профиле на сайте: файл проверится автоматически, а балл отметится как подтверждённый.`}
-          action="Открыть профиль на сайте"
+          text={`Загрузить сертификат ${ielts ? "IELTS" : "SAT"} можно после анкеты в профиле: файл проверится автоматически, а балл отметится как подтверждённый.`}
+          action="Открыть профиль"
           onAction={ctx.openProfile}
         />
       </Rise>
@@ -184,9 +185,9 @@ export function AchievementsStep({ p, set }: StepProps) {
           multiline
           value={p.achievementsText}
           onChangeText={(v) => set({ achievementsText: v })}
-          placeholder="Например: 2 место на областной олимпиаде по информатике, сделал сайт для школы, волонтёр в фонде…"
+          placeholder={tr("Например: 2 место на областной олимпиаде по информатике, сделал сайт для школы, волонтёр в фонде…")}
           maxLength={2000}
-          accessibilityLabel="Достижения и активности"
+          accessibilityLabel={tr("Достижения и активности")}
           style={styles.area}
         />
         <Txt v="tiny" color="faint" style={{ textAlign: "right" }}>{`${p.achievementsText.length} / 2000`}</Txt>
@@ -267,7 +268,7 @@ export function ContactStep({ p, c, setC, consent, setConsent, showError, ctx }:
           label="Имя и фамилия"
           value={c.fullName}
           onChangeText={(v) => setC({ fullName: v })}
-          placeholder="Например, Азиза Каримова"
+          placeholder={tr("Например, Азиза Каримова")}
           maxLength={80}
           autoCapitalize="words"
           autoComplete="name"

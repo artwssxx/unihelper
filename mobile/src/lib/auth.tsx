@@ -14,7 +14,10 @@ const done = new Map<string, Promise<boolean>>();
 /** Подтверждает одноразовый ключ. Повторный вызов с тем же ключом ждёт первый (ссылку могут поймать и окно входа, и роутер). */
 export function completeLogin(tokenHash: string): Promise<boolean> {
   if (!done.has(tokenHash)) {
-    done.set(tokenHash, supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" }).then(({ error }) => !error));
+    done.set(tokenHash, supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" }).then(({ error }) => {
+      if (!error) void import("./analytics").then((a) => a.track("login", { method: "app" }));
+      return !error;
+    }));
   }
   return done.get(tokenHash)!;
 }

@@ -6,6 +6,7 @@ import { LIMITS } from "@/lib/plans";
 import type { Me } from "~/lib/data";
 import type { GlyphName } from "./glyphs";
 import type { Exam, MockHistoryItem, NativeSection, Section, SpeakingRow } from "./types";
+import { fmtDate } from "~/i18n/dates";
 
 // Что можно пройти и сколько это длится — из того же конфига, что у сайта (config/mocks.json, lib/mocks/scope.ts).
 
@@ -51,12 +52,12 @@ export const SECTIONS: SectionDef[] = [
     facts: ["3 текста", questionsWord(RD.questions)], minutes: RD.minutes,
   },
   {
-    key: "writing", exam: "ielts", family: "IELTS", title: "Writing", glyph: "pen", tone: "orange", native: false,
+    key: "writing", exam: "ielts", family: "IELTS", title: "Writing", glyph: "pen", tone: "orange", native: true,
     text: "Task 1 по диаграмме и эссе Task 2. Band по 4 критериям с цитатами из текста.",
     facts: ["2 задания", `от ${WR.task1MinWords} и ${WR.task2MinWords} слов`], minutes: WR.minutes,
   },
   {
-    key: "speaking", exam: "ielts", family: "IELTS", title: "Speaking", glyph: "mic", tone: "orange", native: false,
+    key: "speaking", exam: "ielts", family: "IELTS", title: "Speaking", glyph: "mic", tone: "orange", native: true,
     text: "Экзаменатор задаёт вопросы вслух, ты отвечаешь в микрофон. Оценка по 4 критериям IELTS.",
     facts: ["3 части", "голосом"], minutes: 12, minutesLabel: "≈12",
   },
@@ -246,7 +247,7 @@ export function scoreText(h: MockHistoryItem): { main: string; sub?: string; bad
 export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : "mic");
 export const toneFor = (s: Section | "speaking"): Tone => (s === "math" || s === "rw" ? "blue" : "orange");
 
-export const shortDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });
+export const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });
 
 export const fmtTime = (sec: number) => {
   const s = Math.max(0, Math.floor(sec));

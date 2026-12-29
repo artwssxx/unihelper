@@ -6,6 +6,7 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { Glyph, type GlyphName } from "./glyphs";
+import { tr } from "~/i18n";
 
 /** Системная «Назад» сначала закрывает верхнее окно (обработчики вызываются с последнего). */
 function useBackClose(open: boolean, onClose: () => void) {
@@ -23,9 +24,9 @@ function useBackClose(open: boolean, onClose: () => void) {
 function usePresence(open: boolean) {
   const [mounted, setMounted] = useState(open);
   const p = useSharedValue(0);
+  if (open && !mounted) setMounted(true);
   useEffect(() => {
     if (open) {
-      setMounted(true);
       p.value = withSpring(1, { damping: 22, stiffness: 210, mass: 0.9 });
       return;
     }
@@ -49,7 +50,7 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 50 }]} pointerEvents={open ? "auto" : "none"}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(6,10,30,0.55)" }, back]}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Закрыть" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
       </Animated.View>
       <Animated.View style={[styles.panel, { backgroundColor: t.surface, borderColor: t.line, maxHeight: height * 0.88, paddingBottom: Math.max(ins.bottom, 12) + 8 }, panel]}>
         <View style={[styles.handle, { backgroundColor: t.line2 }]} />
@@ -83,7 +84,7 @@ export function Dialog({ open, onClose, title, text, actions, tone = "info", ico
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 60, alignItems: "center", justifyContent: "center", padding: 24 }]} pointerEvents={open ? "auto" : "none"}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(6,10,30,0.6)" }, back]}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Закрыть" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
       </Animated.View>
       <Animated.View style={[styles.dialog, { backgroundColor: t.surface, borderColor: t.line }, card]} accessibilityRole="alert">
         <View style={[styles.badge, { backgroundColor: tone === "warn" ? t.warnBg : t.infoBg }]}>

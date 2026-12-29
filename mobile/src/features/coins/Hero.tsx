@@ -11,6 +11,7 @@ import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { Glyph } from "./glyphs";
 import { Bar, Glow, Hover, Twinkle, alpha, fmtInt, plural, useCountUp } from "./kit";
+import { tr, trf } from "~/i18n";
 
 const COIN = require("../../../assets/renders/coin.webp");
 const MILESTONES = Object.keys(REPEAT.streakBonus).map(Number).sort((a, b) => a - b);
@@ -33,7 +34,7 @@ export function BalanceHero({ balance }: { balance: number }) {
         <Twinkle x={stage * 0.08} y={164} size={10} delay={1900} color={t.dark ? t.star : t.acc} />
       </View>
       <Txt v="eyebrow" style={{ marginTop: 2 }}>Баланс</Txt>
-      <View style={styles.amount} accessible accessibilityLabel={`Баланс: ${balance} UniCoins`}>
+      <View style={styles.amount} accessible accessibilityLabel={tr(`Баланс: ${balance} UniCoins`)}>
         <Txt style={[styles.big, { color: t.ink }]}>{fmtInt(shown)}</Txt>
         <Txt v="h3" serif style={{ color: t.dark ? t.gold : t.eyebrow, fontSize: 24, lineHeight: 30 }}>UniCoins</Txt>
       </View>
@@ -60,7 +61,7 @@ export function StreakCard({ s, onCheckin, busy }: { s: CoinState; onCheckin: (a
           </Txt>
         </View>
       </View>
-      <View style={styles.week} accessible accessibilityLabel={`Последние 7 дней серии: ${lit} из 7`}>
+      <View style={styles.week} accessible accessibilityLabel={tr(`Последние 7 дней серии: ${lit} из 7`)}>
         {Array.from({ length: 7 }, (_, i) => <Day key={i} on={i < lit} today={!s.checkedInToday && i === lit} />)}
       </View>
       <View style={styles.miles}>
@@ -162,7 +163,7 @@ export function LevelCard({ s }: { s: CoinState }) {
         {next && l.to != null ? (
           <View style={{ gap: 2 }}>
             <Txt v="small" color="muted">{`Опыт: ${fmtInt(l.xp)} из ${fmtInt(l.to)}`}</Txt>
-            <Txt v="tiny" color="faint">{`Дальше — «${next.title}», +${levelBonus(next.level)} монет за новый уровень`}</Txt>
+            <Txt v="tiny" color="faint">{trf("Дальше — «#», +# монет за новый уровень", tr(next.title), levelBonus(next.level))}</Txt>
           </View>
         ) : (
           <Txt v="small" color="muted">{`Опыт: ${fmtInt(l.xp)} — максимальный уровень`}</Txt>

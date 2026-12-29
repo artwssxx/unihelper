@@ -1,10 +1,9 @@
 import { eventEndMs, eventWhen, hasDate, type EventItem } from "@/lib/content/events";
 import { tashToday } from "@/lib/eventWhen";
+import { monthShort, weekdayShort } from "~/i18n/dates";
 
 // Подписи дат для карточек приложения (всё по Ташкенту, как на сайте).
 
-const MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
-const WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
 type WhenFields = Pick<EventItem, "startsAt" | "noTime" | "endDate" | "endTime">;
 
 /** Бейдж даты: «12» + «дек», многодневный — «12–13»; без даты — null. */
@@ -12,12 +11,12 @@ export function dateBadge(e: WhenFields): { day: string; mon: string; wd: string
   const w = eventWhen(e);
   if (!w.date) return null;
   const [, m, d] = w.date.split("-").map(Number);
-  const wd = WD[new Date(`${w.date}T12:00:00Z`).getUTCDay()];
+  const wd = weekdayShort(new Date(`${w.date}T12:00:00Z`).getUTCDay());
   if (w.endDate) {
     const [, m2, d2] = w.endDate.split("-").map(Number);
-    return m2 === m ? { day: `${d}–${d2}`, mon: MON[m - 1], wd } : { day: `${d}.${m}–${d2}.${m2}`, mon: "", wd };
+    return m2 === m ? { day: `${d}–${d2}`, mon: monthShort(m - 1), wd } : { day: `${d}.${m}–${d2}.${m2}`, mon: "", wd };
   }
-  return { day: String(d), mon: MON[m - 1], wd };
+  return { day: String(d), mon: monthShort(m - 1), wd };
 }
 
 export const plural = (n: number, one: string, few: string, many: string) => {

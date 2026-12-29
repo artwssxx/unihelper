@@ -21,7 +21,7 @@ export const LETTERS = "ABCDEFGH";
 const answered = (a: Active) => a.att.questions.filter((q) => (a.answers[q.id] ?? "") !== "").length;
 
 /** Шапка: закрыть, название и модуль, таймер; под ней — полоска «сколько отвечено». */
-export function TopBar(props: { a: Active; title: string; sub?: string; running: boolean; paused: boolean; onClose: () => void; onTimer: () => void; onTick: (rem: number) => void; onExpire: () => void }) {
+export function TopBar(props: { a: Active; title: string; sub?: string; running: boolean; paused: boolean; onClose: () => void; onTimer: () => void; onTick: (rem: number) => void; onExpire: () => void; onCalc?: () => void }) {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { a } = props;
@@ -40,6 +40,7 @@ export function TopBar(props: { a: Active; title: string; sub?: string; running:
           <Txt v="title" numberOfLines={1}>{props.title}</Txt>
           {props.sub ? <Txt v="tiny" color="faint" numberOfLines={1}>{props.sub}</Txt> : null}
         </View>
+        {props.onCalc ? <Press onPress={props.onCalc} haptic="select" accessibilityLabel="Калькулятор" style={[styles.round, { backgroundColor: t.fill }]}><Glyph name="calc" size={19} color={t.ink} /></Press> : null}
         <TimerChip key={`${a.att.attemptId}-${a.att.module}`} initial={a.remaining} running={props.running} paused={props.paused} onPress={props.onTimer} onTick={props.onTick} onExpire={props.onExpire} />
       </View>
       <View style={[styles.track, { backgroundColor: t.line }]}>

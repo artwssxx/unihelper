@@ -1,8 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSyncExternalStore } from "react";
 import type { EventItem } from "@/lib/content/events";
-import { LIMITS } from "@/lib/plans";
 import type { Profile, Program } from "@/lib/types";
+import { getLang } from "~/i18n";
 import { SITE } from "./config";
 import { supabase } from "./supabase";
 
@@ -37,7 +37,7 @@ export async function api(path: string, init: RequestInit = {}): Promise<Respons
   const { data } = await supabase.auth.getSession();
   const headers = new Headers(init.headers);
   if (data.session) headers.set("authorization", `Bearer ${data.session.access_token}`);
-  headers.set("x-uh-lang", "ru");
+  headers.set("x-uh-lang", getLang()); // Юни и проверки ИИ отвечают на языке приложения
   return fetch(SITE + path, { ...init, headers });
 }
 
@@ -70,7 +70,7 @@ export function refresh(): Promise<void> {
 }
 
 // Данные ученика на телефоне — при выходе удаляем всё, чтобы следующий аккаунт на этом телефоне их не увидел (тема остаётся).
-const PERSONAL = /^uh-(cache|checkin|mock-|quiz-draft|yuni)/;
+const PERSONAL = /^uh-(cache|checkin|mock-|quiz-draft|yuni|apply-draft|reminder-prompt|pending-link)/;
 
 export async function clearData() {
   set({ me: null, content: null, error: null, at: 0 });
@@ -104,17 +104,6 @@ export function patchMe(fn: (d: UserData) => UserData) {
   if (state.me) set({ me: { ...state.me, data: fn(state.me.data) } });
 }
 
-/** «Мой список»: добавить или убрать программу (сразу на экране, затем на сервере). Лимит Free — как на сайте (LIMITS). */
-export async function toggleMine(id: string): Promise<"added" | "removed" | "limit" | "error"> {
-  const cur = state.me?.data.myPrograms ?? [];
-  const has = cur.includes(id);
-  const limit = LIMITS[state.me?.plan === "pro" ? "pro" : "free"].myPrograms;
-  if (!has && cur.length >= limit) return "limit";
-  patchMe((d) => ({ ...d, myPrograms: has ? (d.myPrograms ?? []).filter((x) => x !== id) : [...(d.myPrograms ?? []), id] }));
-  const ok = await saveData((d) => {
-    const list = Array.isArray(d.myPrograms) ? (d.myPrograms as string[]) : [];
-    return { ...d, myPrograms: has ? list.filter((x) => x !== id) : list.includes(id) ? list : [...list, id] };
-  });
-  if (!ok) { refresh(); return "error"; }
-  return has ? "removed" : "added";
-}
+
+/** Текущее состояние без подписки (для фоновых задач: напоминания и т. п.). */
+export const getDataState = () => state;

@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { TRACKS, type Track } from "@/lib/roadmap";
 import { Sheet } from "~/features/events/Sheet";
@@ -9,6 +9,8 @@ import { Button } from "~/ui/Button";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { addCustomStep } from "./roadmapStore";
+import { getLang, tr } from "~/i18n";
+import { monthShort } from "~/i18n/dates";
 
 // «Добавить свой шаг» — как на сайте: название, дорожка и месяц (ближайшие полтора года).
 
@@ -20,7 +22,7 @@ export function AddStepSheet({ open, onClose, onAdded }: { open: boolean; onClos
     const now = new Date();
     return Array.from({ length: 18 }, (_, i) => {
       const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-      return { key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, mon: MON[d.getMonth()], year: d.getFullYear() };
+      return { key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, mon: getLang() === "ru" ? MON[d.getMonth()] : monthShort(d.getMonth()), year: d.getFullYear() };
     });
   }, []);
   const [title, setTitle] = useState("");
@@ -28,7 +30,12 @@ export function AddStepSheet({ open, onClose, onAdded }: { open: boolean; onClos
   const [month, setMonth] = useState(months[0].key);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { if (open) { setError(null); setBusy(false); } }, [open]);
+  // Лист открыли заново — сбрасываем ошибку и «занято» (во время рендера, без лишнего прохода эффекта).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) { setError(null); setBusy(false); }
+  }
 
   async function submit() {
     if (!title.trim()) return;
@@ -50,7 +57,7 @@ export function AddStepSheet({ open, onClose, onAdded }: { open: boolean; onClos
         value={title}
         onChangeText={setTitle}
         maxLength={120}
-        placeholder="Например: подготовить проект к конкурсу"
+        placeholder={tr("Например: подготовить проект к конкурсу")}
         placeholderTextColor={t.faint}
         style={[styles.input, { color: t.ink, borderColor: t.line2, backgroundColor: t.fill }]}
         returnKeyType="done"
@@ -67,7 +74,7 @@ export function AddStepSheet({ open, onClose, onAdded }: { open: boolean; onClos
           {months.map((m, i) => (
             <Press key={m.key} onPress={() => setMonth(m.key)} haptic="select" scale={0.94} style={[styles.month, month === m.key ? { backgroundColor: t.ink, borderColor: t.ink } : { borderColor: t.line2, backgroundColor: t.fill }]}>
               <Txt v="title" style={{ color: month === m.key ? t.bg : t.ink }}>{m.mon}</Txt>
-              <Txt v="tiny" style={{ color: month === m.key ? t.bg : t.faint }}>{i === 0 || m.mon === "янв" ? String(m.year) : " "}</Txt>
+              <Txt v="tiny" style={{ color: month === m.key ? t.bg : t.faint }}>{i === 0 || m.key.endsWith("-01") ? String(m.year) : " "}</Txt>
             </Press>
           ))}
         </ScrollView>

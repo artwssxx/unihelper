@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMemo, useSyncExternalStore } from "react";
 import type { EventItem } from "@/lib/content/events";
-import type { AppStatus } from "@/lib/eventForms";
+import type { Answers, AppStatus, HistoryItem } from "@/lib/eventForms";
 import { api, saveData, useData } from "~/lib/data";
 
 // Записи на ивенты — как на сайте (app/(app)/events/page.tsx): запись хранится в данных ученика (`events`)
@@ -9,7 +9,11 @@ import { api, saveData, useData } from "~/lib/data";
 
 export type RegStatus = "registered" | "waitlist" | "cancelled";
 export type EventRegistration = { status: RegStatus; ticket: string; sharedFields: string[]; at: string };
-export type MyApplication = { id: string; event_id: string; status: AppStatus; reply: string | null; created_at: string; updated_at: string };
+/** Заявка ученика с сервера (GET /api/events/apply) — без путей к файлам. */
+export type MyApplication = {
+  id: string; event_id: string; status: AppStatus; reply: string | null; created_at: string; updated_at: string;
+  answers: Answers; files: { field: string; name: string; size: number }[]; history: HistoryItem[];
+};
 type TicketRow = { event_id: string; status: RegStatus | "attended"; ticket: string };
 
 type Server = {
@@ -43,7 +47,7 @@ export function loadRegs(): Promise<void> {
       attended: t ? new Set(ts.filter((x) => x.status === "attended").map((x) => x.event_id)) : server.attended,
       tickets: t ? Object.fromEntries(ts.filter((x) => x.status !== "cancelled").map((x) => [x.event_id, x.ticket])) : server.tickets,
       regs: t ? Object.fromEntries(ts.filter((x) => x.status !== "attended").map((x) => [x.event_id, { ticket: x.ticket, status: x.status as RegStatus }])) : server.regs,
-      apps: a ? Object.fromEntries((a.applications ?? []).map((x) => [x.event_id, x])) : server.apps,
+      apps: a ? Object.fromEntries((a.applications ?? []).map((x) => [x.event_id, { ...x, answers: x.answers ?? {}, files: x.files ?? [], history: x.history ?? [] }])) : server.apps,
     };
     emit();
     void botUsername(); // заранее: билет с QR откроется и без сети

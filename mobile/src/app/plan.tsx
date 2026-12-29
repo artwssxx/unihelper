@@ -1,17 +1,17 @@
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { router, type Href } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, FadeOutDown, LinearTransition } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { TRACKS, monthLabel, type Track } from "@/lib/roadmap";
+import { TRACKS, type Track } from "@/lib/roadmap";
 import { AddStepSheet } from "~/features/plan/AddStepSheet";
 import { openStepLink } from "~/features/plan/links";
 import { ProgressHero } from "~/features/plan/ProgressHero";
 import { setStepStatus, useRoadmap, type Step, type Stored } from "~/features/plan/roadmapStore";
 import { StepCard } from "~/features/plan/StepCard";
-import { refreshCoins, useCoins } from "~/lib/coins";
+import { getCoins, refreshCoins } from "~/lib/coins";
 import { refresh } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
@@ -21,37 +21,32 @@ import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { monthLabel } from "~/i18n/dates";
 
 // План до поступления: шаги по месяцам (шаблоны эксперта + свои), статус меняется нажатием на кружок —
 // не начато → в работе → готово. Сроки заявок ориентировочные (по прошлому году), так и подписаны.
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Номер всплывашки: новая с тем же текстом перезапускает таймер. */
+let toastSeq = 0;
+
 export default function Plan() {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { steps, hasProfile } = useRoadmap();
-  const coins = useCoins();
   const [track, setTrack] = useState<"all" | Track>("all");
   const [hideDone, setHideDone] = useState(false);
   const [adding, setAdding] = useState(false);
   const [pulling, setPulling] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string; coin: boolean } | null>(null);
-  const awaitingCoins = useRef(false);
 
-  const show = (text: string, coin = false) => setToast({ id: Date.now(), text, coin });
+  const show = (text: string, coin = false) => setToast({ id: ++toastSeq, text, coin });
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(id);
   }, [toast]);
-  // Шаг из шаблона закрыт — сервер начисляет монеты при запросе кошелька; показываем, сколько пришло.
-  useEffect(() => {
-    if (!awaitingCoins.current || !coins) return;
-    awaitingCoins.current = false;
-    const got = coins.fresh.filter((f) => f.reason === "step").reduce((s, f) => s + f.delta, 0);
-    if (got > 0) show(`+${got} UniCoins за шаг плана`, true);
-  }, [coins]);
 
   async function cycle(s: Step) {
     const next: Stored = s.status === "done" ? "todo" : s.status === "doing" ? "done" : "doing";
@@ -62,8 +57,11 @@ export default function Plan() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       show("Не сохранилось — проверь интернет и попробуй ещё раз");
     } else if (next === "done" && !s.id.startsWith("c-")) {
-      awaitingCoins.current = true;
-      void refreshCoins();
+      // Шаг из шаблона закрыт — сервер начисляет монеты при запросе кошелька; показываем, сколько пришло.
+      void refreshCoins().then(() => {
+        const got = (getCoins()?.fresh ?? []).filter((f) => f.reason === "step").reduce((sum, f) => sum + f.delta, 0);
+        if (got > 0) show(`+${got} UniCoins за шаг плана`, true);
+      });
     }
   }
 

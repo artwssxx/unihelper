@@ -1,6 +1,9 @@
+import { appRouteFor } from "@/lib/appRoutes";
 import { ACHIEVEMENTS, REASON_RU, SHOP, TASKS, type CoinState, type ShopItemId, type TaskId } from "@/lib/coins";
 import { SOCIAL } from "~/lib/config";
 import type { GlyphName } from "./glyphs";
+import { fmtDate } from "~/i18n/dates";
+import { tr, trf } from "~/i18n";
 
 // Подписи и привязки для экрана UniCoins — те же правила, что у сайта (app/(app)/coins/page.tsx).
 
@@ -24,7 +27,7 @@ export function historyLabel(reason: string, count = 1) {
   if (reason.startsWith("spend:")) return `Покупка: ${SHOP.find((s) => s.id === reason.slice(6))?.title ?? reason.slice(6)}`;
   if (reason.startsWith("ach:")) {
     const a = ACHIEVEMENTS.find((x) => x.id === reason.slice(4));
-    return a ? `Достижение «${a.title}»` : REASON_RU.ach;
+    return a ? trf("Достижение «#»", tr(a.title)) : REASON_RU.ach;
   }
   if (reason === "ach" && count > 1) return `Достижения: ${count}`;
   const base = REASON_RU[reason] ?? reason;
@@ -39,7 +42,7 @@ export function historyGlyph(reason: string): GlyphName {
 }
 
 /** «12 дек.» по Ташкенту. */
-export const shortDate = (iso: string) => new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Tashkent" }).format(new Date(iso));
+export const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });
 
 /** Куда ведёт задание в приложении: свой экран, раздел сайта внутри приложения или внешняя ссылка (подписка). */
 export type TaskLink = { kind: "app"; path: string } | { kind: "web"; path: string; title: string } | { kind: "follow"; url: string };
@@ -51,7 +54,8 @@ export function taskLink(id: TaskId, href?: string): TaskLink | null {
   if (url) return { kind: "follow", url };
   if (id === "tiktok" || id === "youtube") return { kind: "web", path: "/coins", title: "UniCoins" };
   if (!href) return null;
-  if (href === "/quiz" || href === "/mocks") return { kind: "app", path: href };
+  const native = appRouteFor(href);
+  if (native) return { kind: "app", path: native };
   const titles: Record<string, string> = { "/profile": "Профиль", "/community": "Комьюнити", "/portfolio": "Портфолио" };
   return { kind: "web", path: href, title: titles[href] ?? "UniHelper" };
 }

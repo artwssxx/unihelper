@@ -12,6 +12,7 @@ import { Txt } from "~/ui/Txt";
 import { groupHistory, historyGlyph, historyLabel, shortDate } from "./format";
 import { Glyph } from "./glyphs";
 import { SectionHead, alpha, fmtInt } from "./kit";
+import { tr } from "~/i18n";
 
 const SHARE_TEXT = "Подбор вузов за рубежом с честной оценкой, моки SAT и IELTS и план поступления — UniHelper";
 
@@ -28,7 +29,7 @@ export function Referral({ s, toast }: { s: CoinState; toast: (text: string, ok?
       toast("Не получилось скопировать.", false);
     }
   };
-  const share = () => Share.share({ message: `${SHARE_TEXT}\n${link}` }).catch(() => {});
+  const share = () => Share.share({ message: `${tr(SHARE_TEXT)}\n${link}` }).catch(() => {});
   return (
     <Card enamel="orange" style={{ gap: 14 }}>
       <View style={styles.row}>

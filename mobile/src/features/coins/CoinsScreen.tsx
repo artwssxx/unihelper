@@ -26,6 +26,7 @@ import { BalanceHero, LevelCard, StreakCard } from "./Hero";
 import { Pill, SectionHead, TopBar, alpha, fmtInt, plural, useToast } from "./kit";
 import { BuySheet, Shop } from "./Shop";
 import { History, Referral } from "./Social";
+import { tr, trf } from "~/i18n";
 
 type At = { x: number; y: number };
 type Spot = "earn" | "shop" | "ach";
@@ -83,7 +84,7 @@ export function CoinsScreen() {
     if (at == null) return;
     scheduleOnUI((to: number) => { "worklet"; scrollTo(scroll, 0, to, true); }, Math.max(0, at - ins.top - 64));
   };
-  const mark = (spot: Spot) => (e: { nativeEvent: { layout: { y: number } } }) => {
+  const mark = (spot: Spot, e: { nativeEvent: { layout: { y: number } } }) => {
     spots.current[spot] = e.nativeEvent.layout.y;
     if (spot === "shop" && section === "shop" && !jumped.current) {
       jumped.current = true;
@@ -138,7 +139,7 @@ export function CoinsScreen() {
     }
     setPick(null);
     fire(0, at, r.pro ? "Pro включён" : "Открыто");
-    show(r.pro ? `${it.title} включён.` : `Открыто: ${it.title}.`);
+    show(r.pro ? trf("# включён.", tr(it.title)) : `Открыто: ${it.title}.`);
     refreshCoins();
     if (r.pro) refresh();
   };
@@ -182,7 +183,7 @@ export function CoinsScreen() {
             <Animated.View entering={FadeInDown.delay(200).duration(500)}>
               <LevelCard s={s} />
             </Animated.View>
-            <Animated.View entering={FadeInDown.delay(260).duration(500)} onLayout={mark("earn")} style={{ gap: 12 }}>
+            <Animated.View entering={FadeInDown.delay(260).duration(500)} onLayout={(e) => mark("earn", e)} style={{ gap: 12 }}>
               <SectionHead eyebrow="Заработать" title="Задания" />
               <QuestsCard s={s} />
               <TasksList s={s} busy={busy} onClaim={claim} onFeedback={() => setFeedback(true)} />
@@ -191,10 +192,10 @@ export function CoinsScreen() {
             <Animated.View entering={FadeInDown.delay(300).duration(500)}>
               <Referral s={s} toast={show} />
             </Animated.View>
-            <Animated.View entering={FadeInDown.delay(340).duration(500)} onLayout={mark("shop")}>
+            <Animated.View entering={FadeInDown.delay(340).duration(500)} onLayout={(e) => mark("shop", e)}>
               <Shop s={s} onPick={(it) => { setBuyErr(null); setPick(it); }} />
             </Animated.View>
-            <Animated.View entering={FadeInDown.delay(380).duration(500)} onLayout={mark("ach")}>
+            <Animated.View entering={FadeInDown.delay(380).duration(500)} onLayout={(e) => mark("ach", e)}>
               <Achievements s={s} />
             </Animated.View>
             <Animated.View entering={FadeInDown.delay(420).duration(500)}>
@@ -232,7 +233,7 @@ function Jump({ glyph, text, onPress }: { glyph: GlyphName; text: string; onPres
 
 function Loading() {
   return (
-    <View style={{ gap: 18 }} accessibilityLabel="Загружаем кошелёк">
+    <View style={{ gap: 18 }} accessibilityLabel={tr("Загружаем кошелёк")}>
       <View style={{ alignItems: "center", gap: 12, paddingTop: 30 }}>
         <Skeleton w={150} h={166} r={80} />
         <Skeleton w={90} h={12} />

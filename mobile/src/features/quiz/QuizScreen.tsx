@@ -10,7 +10,6 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Profile } from "@/lib/types";
 import { api, saveData, useData, type Me } from "~/lib/data";
-import { openSite } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Icon } from "~/ui/Icon";
@@ -25,6 +24,7 @@ import { EMPTY, STEPS, fromProfile, mergeAnswers, profileError, stepError, type 
 import {
   AchievementsStep, ActivitiesStep, BudgetStep, CityStep, ContactStep, GpaStep, GradeStep, IeltsStep, SatStep, type StepCtx, type StepProps,
 } from "./steps";
+import { tr } from "~/i18n";
 
 // Анкета в приложении: по вопросу на экран, шаги переезжают вбок, прогресс тянется пружиной,
 // «Далее» всегда над клавиатурой. Новая анкета копится черновиком на телефоне; правка — поверх профиля из аккаунта.
@@ -126,13 +126,13 @@ export default function QuizScreen() {
   }, []);
 
   const progress = useSharedValue(1 / (TOTAL + 1));
-  useEffect(() => { progress.value = withSpring((Math.min(i, TOTAL) + 1) / (TOTAL + 1), { damping: 20, stiffness: 140 }); }, [i, progress]);
+  useEffect(() => { progress.set(withSpring((Math.min(i, TOTAL) + 1) / (TOTAL + 1), { damping: 20, stiffness: 140 })); }, [i, progress]);
   const bar = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
 
   const sx = useSharedValue(0);
   const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: sx.value }] }));
   const shake = () => {
-    sx.value = withSequence(withTiming(-10, { duration: 45 }), withTiming(9, { duration: 70 }), withTiming(-6, { duration: 65 }), withTiming(3, { duration: 55 }), withTiming(0, { duration: 45 }));
+    sx.set(withSequence(withTiming(-10, { duration: 45 }), withTiming(9, { duration: 70 }), withTiming(-6, { duration: 65 }), withTiming(3, { duration: 55 }), withTiming(0, { duration: 45 })));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
   };
 
@@ -163,9 +163,9 @@ export default function QuizScreen() {
   const exit = () => (router.canGoBack() ? router.back() : router.replace("/"));
   const close = () => {
     if (editing && dirty.current) {
-      Alert.alert("Выйти без сохранения?", "Изменения в анкете не сохранятся.", [
-        { text: "Остаться", style: "cancel" },
-        { text: "Выйти", style: "destructive", onPress: exit },
+      Alert.alert(tr("Выйти без сохранения?"), tr("Изменения в анкете не сохранятся."), [
+        { text: tr("Остаться"), style: "cancel" },
+        { text: tr("Выйти"), style: "destructive", onPress: exit },
       ]);
       return;
     }
@@ -181,7 +181,7 @@ export default function QuizScreen() {
     return true;
   };
   const backRef = useRef(back);
-  backRef.current = back;
+  useEffect(() => { backRef.current = back; });
   // Системная «Назад» листает шаги, а не закрывает анкету. Только пока экран в фокусе (профиль на сайте — поверх).
   useFocusEffect(useCallback(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => backRef.current());
@@ -231,7 +231,7 @@ export default function QuizScreen() {
     }
   }
 
-  const ctx: StepCtx = { next, openProfile: () => openSite("/profile", "Профиль"), lockScroll: setLocked };
+  const ctx: StepCtx = { next, openProfile: () => router.push("/profile"), lockScroll: setLocked };
   const sp: StepProps = { p, set, showError: tried, ctx };
   const proof = (exam: "ielts" | "sat") => {
     const had = Boolean(initial?.testProof?.[exam]);
@@ -288,7 +288,7 @@ export default function QuizScreen() {
               style={[styles.track, { backgroundColor: t.fill, borderColor: t.line }]}
               accessible
               accessibilityRole="progressbar"
-              accessibilityLabel="Прогресс анкеты"
+              accessibilityLabel={tr("Прогресс анкеты")}
               accessibilityValue={{ min: 0, max: TOTAL, now: Math.min(i + 1, TOTAL) }}
             >
               <Animated.View style={[styles.fill, bar]}>

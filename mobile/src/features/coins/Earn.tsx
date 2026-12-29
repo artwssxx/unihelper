@@ -13,6 +13,7 @@ import { Txt } from "~/ui/Txt";
 import { CoinGlyph, Glyph, type GlyphName } from "./glyphs";
 import { QUEST_GLYPH, TASK_GLYPH, taskLink } from "./format";
 import { Pill, Sheet, alpha, go, goWeb, plural } from "./kit";
+import { tr } from "~/i18n";
 
 type At = { x: number; y: number };
 type Task = CoinState["tasks"][number];
@@ -207,7 +208,7 @@ export function FeedbackSheet({ open, reward, onClose, onSend }: { open: boolean
         <Txt v="h3">Отзыв о UniHelper</Txt>
         <View style={styles.reward}><CoinGlyph size={16} color={t.gold} rim={t.navy[1]} /><Txt v="title" style={{ color: t.dark ? t.gold : t.eyebrow }}>+{reward}</Txt></View>
       </View>
-      <View style={{ flexDirection: "row", gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel="Оценка">
+      <View style={{ flexDirection: "row", gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={tr("Оценка")}>
         {[1, 2, 3, 4, 5].map((n) => (
           <Press key={n} haptic="select" onPress={() => setRating(n)} style={[styles.star, { backgroundColor: rating >= n ? alpha(t.gold, 0.18) : t.fill, borderColor: rating >= n ? alpha(t.gold, 0.6) : t.line }]} accessibilityRole="radio" accessibilityState={{ checked: rating === n }} accessibilityLabel={`${n}`}>
             <Glyph name="star" size={22} color={rating >= n ? t.gold : t.faint} fill={rating >= n ? t.gold : "none"} />
@@ -219,10 +220,10 @@ export function FeedbackSheet({ open, reward, onClose, onSend }: { open: boolean
         onChangeText={setText}
         maxLength={2000}
         multiline
-        placeholder="Что нравится, что неудобно, чего не хватает"
+        placeholder={tr("Что нравится, что неудобно, чего не хватает")}
         placeholderTextColor={t.faint}
         style={[styles.input, { color: t.ink, backgroundColor: t.fill, borderColor: t.line2, fontFamily: FONT.regular }]}
-        accessibilityLabel="Текст отзыва"
+        accessibilityLabel={tr("Текст отзыва")}
       />
       {err ? <Txt v="small" style={{ color: t.bad }}>{err}</Txt> : null}
       <Button title={left > 0 ? `Ещё ${left} ${plural(left, "символ", "символа", "символов")}` : "Отправить"} disabled={busy || left > 0} loading={busy} onPress={send} />

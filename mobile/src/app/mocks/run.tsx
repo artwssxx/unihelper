@@ -16,6 +16,7 @@ import { Between, Busy, Closed, Intro, Loading, PauseCover, Toast } from "~/feat
 import { nav } from "~/features/mocks/nav";
 import { Dialog, Sheet } from "~/features/mocks/Sheet";
 import type { Active, Exam, MockHistoryItem, NativeSection, PublicQuestion } from "~/features/mocks/types";
+import { CalcSheet } from "~/features/calc";
 
 // Прохождение мока в приложении — только лёгкий режим (хард — в браузере на компьютере, как на сайте).
 // Порядок как у сайта (components/mock/MockRunner.tsx): /api/mocks/start → ответы на телефоне → /api/mocks/submit
@@ -43,6 +44,7 @@ export default function Run() {
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [grid, setGrid] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
   const [ask, setAsk] = useState<"finish" | "exit" | null>(null);
   const [dir, setDir] = useState(1);
   const [busy, setBusy] = useState<string | null>(null);
@@ -50,7 +52,8 @@ export default function Run() {
   const [jump, setJump] = useState<{ qid: string; n: number } | null>(null);
   const [pending, setPending] = useState<MockHistoryItem[]>([]);
   const remRef = useRef(0);
-  const qStart = useRef(Date.now());
+  const qStart = useRef(0);
+  useEffect(() => { qStart.current = Date.now(); }, []);
   const latest = useRef<Active | null>(null);
 
   // Незаконченная попытка этого же мока — продолжаем с паузы; другая — предупредим, что заменится.
@@ -326,7 +329,7 @@ export default function Run() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <TopBar a={a} title={title} sub={sub} running={running} paused={paused} onClose={() => setAsk("exit")} onTimer={togglePause} onTick={onTick} onExpire={submit} />
+      <TopBar a={a} title={title} sub={sub} running={running} paused={paused} onClose={() => setAsk("exit")} onTimer={togglePause} onTick={onTick} onExpire={submit} onCalc={section === "math" ? () => setCalcOpen(true) : undefined} />
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         {isReading ? (
           <ReadingPane a={a} view={view} jump={jump} focusQ={focusQ} goPassage={goPassage} setAnswer={setAnswer} toggleFlag={toggleFlag} onFinish={() => setAsk("finish")} />
@@ -388,6 +391,7 @@ export default function Run() {
           { label: "Бросить попытку", kind: "danger", onPress: abandon },
         ]}
       />
+      <CalcSheet open={calcOpen} onClose={() => setCalcOpen(false)} />
       {toast ? <Toast text={toast} top={ins.top + 64} /> : null}
       {phase === "submitting" ? <Busy text={moreModules ? "Собираем модуль 2…" : "Считаем результат…"} /> : null}
     </View>

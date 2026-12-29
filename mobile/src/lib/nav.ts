@@ -1,8 +1,16 @@
 import { router, type Href } from "expo-router";
+import { appRouteFor } from "@/lib/appRoutes";
 import type { IconName } from "~/ui/Icon";
 
 /** Раздел сайта внутри приложения (экран web со своей шапкой). */
 export const openSite = (path: string, title: string) => router.push({ pathname: "/web", params: { path, title } });
+
+/** Ссылка сайта (из уведомлений, плана, ответов Юни) → нативный экран; что ещё не переписано — сайт внутри приложения. */
+export function openPath(link: string, title = "UniHelper") {
+  const native = appRouteFor(link);
+  if (native) return router.push(native as Href);
+  openSite(link.replace(/^https?:\/\/[^/]+/, "") || "/", title);
+}
 
 export type Section = { key: string; title: string; sub: string; icon: IconName; href?: Href; web?: string };
 
@@ -16,20 +24,24 @@ export const S = {
   coins: { key: "coins", title: "UniCoins", sub: "Задания, награды, магазин", icon: "coin", href: "/coins" },
   pro: { key: "pro", title: "Pro", sub: "30 000 сум в месяц", icon: "star", href: "/pro" },
   quiz: { key: "quiz", title: "Анкета", sub: "Оценки, тесты, цели", icon: "user", href: "/quiz" },
+  unis: { key: "unis", title: "Все вузы мира", sub: "Справочник: добавить и оценить", icon: "globe", href: "/unis" },
+  compare: { key: "compare", title: "Сравнить программы", sub: "2–4 из «Моего списка»", icon: "list", href: "/compare" },
   programs: { key: "programs", title: "Вузы", sub: "Подбор и мой список", icon: "grad", href: "/programs" },
   events: { key: "events", title: "Ивенты", sub: "Олимпиады, MUN, хакатоны", icon: "calendar", href: "/events" },
-  lessons: { key: "lessons", title: "Уроки", sub: "Курсы SAT и IELTS", icon: "book", web: "/lessons" },
-  flash: { key: "flash", title: "Флеш-карточки", sub: "Слова и формулы каждый день", icon: "cards", web: "/flashcards" },
-  review: { key: "review", title: "Повторение ошибок", sub: "Карточки из твоих ошибок", icon: "refresh", web: "/lessons/review" },
-  notes: { key: "notes", title: "Заметки", sub: "Конспекты уроков", icon: "pen", web: "/lessons/notes" },
-  speaking: { key: "speaking", title: "IELTS Speaking", sub: "Ответы голосом с оценкой", icon: "mic", web: "/mocks/speaking" },
-  report: { key: "report", title: "Мой результат", sub: "Разбор баллов IELTS и SAT", icon: "check", web: "/mocks/report" },
-  essays: { key: "essays", title: "Эссе", sub: "Проверка по 6 критериям", icon: "pen", web: "/essays" },
-  activities: { key: "activities", title: "Активности", sub: "Как в Common App, с оценкой", icon: "flame", web: "/activities" },
-  appReview: { key: "appReview", title: "Разбор заявки", sub: "Глазами приёмной комиссии", icon: "shield", web: "/review" },
-  portfolio: { key: "portfolio", title: "Портфолио", sub: "Свой сайт-портфолио", icon: "globe", web: "/portfolio" },
-  diary: { key: "diary", title: "Дневник", sub: "Оценки, расписание, домашка", icon: "book", web: "/diary" },
-  community: { key: "community", title: "Комьюнити", sub: "Команды и проекты", icon: "people", web: "/community" },
-  notifications: { key: "notifications", title: "Уведомления", sub: "Ответы, заявки, билеты", icon: "bell", web: "/notifications" },
-  profile: { key: "profile", title: "Профиль и оценки", sub: "eMaktab, EMIS, сертификаты, родители", icon: "user", web: "/profile" },
+  lessons: { key: "lessons", title: "Уроки", sub: "Курсы SAT и IELTS", icon: "book", href: "/lessons" },
+  flash: { key: "flash", title: "Флеш-карточки", sub: "Слова и формулы каждый день", icon: "cards", href: "/flashcards" },
+  review: { key: "review", title: "Повторение ошибок", sub: "Карточки из твоих ошибок", icon: "refresh", href: "/review" },
+  notes: { key: "notes", title: "Заметки", sub: "Конспекты уроков", icon: "pen", href: "/lessons/notes" },
+  speaking: { key: "speaking", title: "IELTS Speaking", sub: "Ответы голосом с оценкой", icon: "mic", href: "/mocks/speaking" },
+  report: { key: "report", title: "Мой результат", sub: "Разбор баллов IELTS и SAT", icon: "check", href: "/mocks/report" },
+  essays: { key: "essays", title: "Эссе", sub: "Проверка по 6 критериям", icon: "pen", href: "/essays" },
+  activities: { key: "activities", title: "Активности", sub: "Как в Common App, с оценкой", icon: "flame", href: "/activities" },
+  appReview: { key: "appReview", title: "Разбор заявки", sub: "Глазами приёмной комиссии", icon: "shield", href: "/app-review" },
+  portfolio: { key: "portfolio", title: "Портфолио", sub: "Свой сайт-портфолио", icon: "globe", href: "/portfolio" },
+  diary: { key: "diary", title: "Дневник", sub: "Оценки, расписание, домашка", icon: "book", href: "/diary" },
+  community: { key: "community", title: "Комьюнити", sub: "Команды и проекты", icon: "people", href: "/community" },
+  notifications: { key: "notifications", title: "Уведомления", sub: "Ответы, заявки, билеты", icon: "bell", href: "/notifications" },
+  applications: { key: "applications", title: "Мои заявки", sub: "Статусы и ответы организаторов", icon: "send", href: "/notifications?tab=apps" },
+  parent: { key: "parent", title: "Кабинет родителя", sub: "Прогресс ребёнка с его согласия", icon: "people", href: "/parent" },
+  profile: { key: "profile", title: "Профиль и оценки", sub: "eMaktab, EMIS, сертификаты, родители", icon: "user", href: "/profile" },
 } satisfies Record<string, Section>;

@@ -31,7 +31,6 @@ const COIN = require("../../../assets/renders/coin.webp");
 // Разбор хранится на телефоне, где проходил мок (как у сайта — в браузере); балл есть в истории аккаунта.
 
 export default function ResultScreen() {
-  const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { id = "", fresh } = useLocalSearchParams<{ id?: string; fresh?: string }>();
   const { me } = useData();

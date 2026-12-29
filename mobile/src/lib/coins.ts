@@ -20,3 +20,5 @@ export function refreshCoins(): Promise<void> {
 export function useCoins(): CoinState | null {
   return useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => coins, () => coins);
 }
+
+export const getCoins = () => coins;

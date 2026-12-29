@@ -73,7 +73,7 @@ function Burst({ shot, onDone }: { shot: Shot; onDone: (id: number) => void }) {
   return (
     <View style={[StyleSheet.absoluteFill]} pointerEvents="none">
       <Animated.View style={[styles.ring, { left: x - 40, top: y - 40, borderColor: alpha(t.gold, 0.85) }, ring]} />
-      {!reduce && bits.map((b, i) => <Bit key={i} bit={b} p={p} x={x} y={y} color={t.gold} />)}
+      {!reduce && bits.map((b, i) => <BitView key={i} bit={b} p={p} x={x} y={y} color={t.gold} />)}
       <Animated.View style={[styles.plusWrap, { left: Math.max(8, Math.min(width - 228, x - 110)), top: Math.max(90, y - 30) }, plus]}>
         <View style={[styles.plus, { backgroundColor: t.dark ? t.surface2 : t.surface, borderColor: alpha(t.gold, 0.6), shadowColor: t.gold }]}>
           <Image source={COIN} style={{ width: 26, height: 28 }} contentFit="contain" />
@@ -84,7 +84,7 @@ function Burst({ shot, onDone }: { shot: Shot; onDone: (id: number) => void }) {
   );
 }
 
-function Bit({ bit, p, x, y, color }: { bit: Bit; p: SharedValue<number>; x: number; y: number; color: string }) {
+function BitView({ bit, p, x, y, color }: { bit: Bit; p: SharedValue<number>; x: number; y: number; color: string }) {
   const s = useAnimatedStyle(() => {
     const k = Math.min(1, Math.max(0, (p.value - bit.delay) / (1 - bit.delay)));
     const e = 1 - (1 - k) ** 3;

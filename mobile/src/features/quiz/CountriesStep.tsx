@@ -13,6 +13,7 @@ import { QIcon } from "./icons";
 import { Ask, Field, Mark, PickerRow, Pill, Rise, Sheet } from "./kit";
 import { MAX_COUNTRIES } from "./model";
 import type { StepProps } from "./steps";
+import { tr } from "~/i18n";
 
 // Страны: популярные — чипами сразу, любая страна мира — поиском в листе (как CountryPicker сайта, до 12 стран).
 
@@ -94,7 +95,7 @@ function CountrySheet({ open, onClose, value, toggle, full }: { open: boolean; o
       footer={<Button title={value.length ? `Готово · ${value.length}` : "Готово"} onPress={close} />}
     >
       <View style={{ paddingHorizontal: 18, gap: 8, paddingBottom: 8 }}>
-        <Field value={q} onChangeText={setQ} placeholder="Начни вводить название" accessibilityLabel="Поиск страны" autoCorrect={false} returnKeyType="search" />
+        <Field value={q} onChangeText={setQ} placeholder={tr("Начни вводить название")} accessibilityLabel={tr("Поиск страны")} autoCorrect={false} returnKeyType="search" />
         {full && <Txt v="small" color="muted">{`Можно выбрать до ${MAX_COUNTRIES} стран — убери одну, чтобы добавить другую.`}</Txt>}
       </View>
       <FlatList

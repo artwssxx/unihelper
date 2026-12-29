@@ -1,4 +1,5 @@
 import { Text, type TextProps, type TextStyle } from "react-native";
+import { tr, trNode, useLang } from "~/i18n";
 import { useTheme } from "~/theme/ThemeProvider";
 import { FONT } from "~/theme/tokens";
 
@@ -15,11 +16,24 @@ const STYLE: Record<V, TextStyle> = {
   num: { fontFamily: FONT.heavy, fontSize: 40, lineHeight: 44, letterSpacing: -1.5 },
 };
 
-type Props = TextProps & { v?: V; color?: "ink" | "muted" | "faint" | "eyebrow" | "accent" | "onCta" | "white" | "gold"; serif?: boolean };
+type Props = TextProps & {
+  v?: V;
+  color?: "ink" | "muted" | "faint" | "eyebrow" | "accent" | "onCta" | "white" | "gold";
+  serif?: boolean;
+  /** Текст человека или ИИ (имя, сообщение, ответ Юни, описание от организатора) — не переводить словарём. */
+  noTranslate?: boolean;
+};
 
-/** Текст в стиле UniHelper: Manrope, акцентные слова — Instrument Serif курсивом. */
-export function Txt({ v = "body", color, serif, style, ...rest }: Props) {
+/** Текст в стиле UniHelper: Manrope, акцентные слова — Instrument Serif курсивом.
+ *  На uz/en переводит свой русский текст по словарю приложения (~/i18n); noTranslate — оставить как есть. */
+export function Txt({ v = "body", color, serif, style, noTranslate, children, accessibilityLabel, ...rest }: Props) {
   const { t } = useTheme();
+  const lang = useLang();
   const c = color === "white" ? "#fff" : color ? t[color] : v === "eyebrow" ? t.eyebrow : t.ink;
-  return <Text {...rest} style={[STYLE[v], { color: c }, serif && { fontFamily: FONT.serif, letterSpacing: 0 }, style]} />;
+  const raw = noTranslate || lang === "ru";
+  return (
+    <Text {...rest} accessibilityLabel={raw || !accessibilityLabel ? accessibilityLabel : tr(accessibilityLabel)} style={[STYLE[v], { color: c }, serif && { fontFamily: FONT.serif, letterSpacing: 0 }, style]}>
+      {raw ? children : trNode(children)}
+    </Text>
+  );
 }

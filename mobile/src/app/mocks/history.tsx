@@ -1,4 +1,5 @@
 import { useFocusEffect } from "expo-router";
+import { goSpeaking, goWritingResult } from "~/features/writing/nav";
 import { useCallback, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -22,15 +23,16 @@ import { Glyph } from "~/features/mocks/glyphs";
 import { nav } from "~/features/mocks/nav";
 import { Fact, GlyphBadge, RoundButton, goBack } from "~/features/mocks/ui";
 import type { MockHistoryItem, SpeakingRow } from "~/features/mocks/types";
+import { trf } from "~/i18n";
+import { fmtDate } from "~/i18n/dates";
 
 // История попыток: моки и Speaking одной лентой по месяцам (как «История попыток» на сайте), сверху — динамика SAT.
 
 type Row = { kind: "mock"; at: string; m: MockHistoryItem } | { kind: "speaking"; at: string; s: SpeakingRow };
 type Filter = "all" | "sat" | "ielts";
 
-const openWeb = nav.web;
 const monthName = (iso: string) => {
-  const s = new Date(iso).toLocaleDateString("ru-RU", { month: "long", year: "numeric", timeZone: "Asia/Tashkent" });
+  const s = fmtDate(iso, { month: "long", year: "numeric", timeZone: "Asia/Tashkent" });
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
@@ -69,9 +71,9 @@ export default function History() {
   const satFull = mocks.filter((m) => m.exam === "sat" && !m.part && m.status === "completed" && m.scoreLow && m.scoreHigh).reverse();
 
   const open = (r: Row) => {
-    if (r.kind === "speaking") return openWeb("/mocks/speaking", "IELTS Speaking");
+    if (r.kind === "speaking") return goSpeaking();
     if (stored.has(r.m.attemptId)) return nav.result(r.m.attemptId);
-    if (r.m.section === "writing") return openWeb(`/mocks/result/${r.m.attemptId}`, "IELTS Writing");
+    if (r.m.section === "writing") return goWritingResult(r.m.attemptId);
   };
   const canOpen = (r: Row) => r.kind === "speaking" || stored.has(r.m.attemptId) || r.m.section === "writing";
 
@@ -186,7 +188,7 @@ function SatTrend({ items }: { items: MockHistoryItem[] }) {
             <Txt v="tiny" color="muted">{se.s === "math" ? "Math" : "Reading & Writing"}</Txt>
           </View>
         ))}
-        <Txt v="tiny" color="faint" style={{ marginLeft: "auto" }}>{`шкала ${lo}–${hi} · последний ${shortDate(last.finishedAt)}`}</Txt>
+        <Txt v="tiny" color="faint" style={{ marginLeft: "auto" }}>{trf("шкала #–# · последний #", lo, hi, shortDate(last.finishedAt))}</Txt>
       </View>
     </Card>
   );

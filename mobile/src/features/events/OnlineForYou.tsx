@@ -14,12 +14,13 @@ import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { XIcon } from "./icons";
+import { tr } from "~/i18n";
+import { monthShort } from "~/i18n/dates";
 
 // Онлайн-ивенты со всего мира (Devpost, Codeforces, CodeChef) под направления ученика — как блок сайта
 // components/events/OnlineForYou.tsx. Даты и условия — от организаторов. «В мой план» — свой шаг дорожной карты.
 
 const KIND_NAME: Partial<Record<OnlineEvent["kind"], string>> = { hackathon: "Хакатон", contest: "Соревнование", webinar: "Вебинар" };
-const MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 let cache: { at: number; items: OnlineEvent[] } | null = null;
 type Step = { id: string; title: string; month: string; track: string };
 
@@ -27,7 +28,8 @@ export function OnlineForYou({ profile }: { profile: Profile }) {
   const { t } = useTheme();
   const { width } = useWindowDimensions();
   const { me } = useData();
-  const [items, setItems] = useState<OnlineEvent[] | null>(cache && Date.now() - cache.at < 15 * 60_000 ? cache.items : null);
+  const [items, setItems] = useState<OnlineEvent[] | null>(() => (cache && Date.now() - cache.at < 15 * 60_000 ? cache.items : null));
+  const [now] = useState(() => Date.now());
   const [failed, setFailed] = useState(false);
   const [added, setAdded] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -65,7 +67,7 @@ export function OnlineForYou({ profile }: { profile: Profile }) {
           ? [0, 1].map((i) => <Card key={i} style={{ width: cardW, gap: 10 }}><Skeleton w="40%" h={12} /><Skeleton w="90%" h={18} /><Skeleton w="60%" h={12} /><Skeleton h={40} r={14} /></Card>)
           : list.map((e, i) => {
             const d = new Date(e.startsAt);
-            const started = d.getTime() < Date.now();
+            const started = d.getTime() < now;
             const day = new Date(d.getTime() + 5 * 3600_000);
             const inPlan = planned.has(`ev-${e.id}`);
             const external = !e.url.startsWith("/");
@@ -75,14 +77,14 @@ export function OnlineForYou({ profile }: { profile: Profile }) {
                   <View style={styles.top}>
                     <View style={[styles.date, { backgroundColor: t.dark ? "rgba(238,127,79,0.16)" : t.warnBg }]}>
                       <Txt v="title" style={{ color: t.acc }}>{day.getUTCDate()}</Txt>
-                      <Txt v="tiny" style={{ color: t.acc, marginTop: -3 }}>{MON[day.getUTCMonth()]}</Txt>
+                      <Txt v="tiny" style={{ color: t.acc, marginTop: -3 }}>{monthShort(day.getUTCMonth())}</Txt>
                     </View>
                     <View style={{ flex: 1, gap: 2 }}>
-                      <Txt v="tiny" color="eyebrow">{(KIND_NAME[e.kind] ?? "Онлайн").toUpperCase()} · {SOURCE_LABEL[e.source]}</Txt>
+                      <Txt v="tiny" color="eyebrow">{tr(KIND_NAME[e.kind] ?? "Онлайн").toUpperCase()} · {SOURCE_LABEL[e.source]}</Txt>
                       {started && <Txt v="tiny" style={{ color: t.good }}>идёт сейчас</Txt>}
                     </View>
                   </View>
-                  <Txt v="title" numberOfLines={2}>{e.title}</Txt>
+                  <Txt v="title" numberOfLines={2} noTranslate>{e.title}</Txt>
                   <Txt v="tiny" color="faint" numberOfLines={1}>{e.organizer}{e.note ? ` · ${e.note}` : ""}</Txt>
                   {e.reasons.length > 0 && <Txt v="tiny" color="accent" numberOfLines={2}>{e.reasons.slice(0, 2).join(" · ")}</Txt>}
                   <View style={{ flex: 1 }} />

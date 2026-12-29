@@ -20,6 +20,7 @@ import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Floating, Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { tr, trf, useLang } from "~/i18n";
 
 // Лента ивентов: как на сайте — по датам («Скоро», «Позже», «Дата уточняется», «Уже прошли»), фильтры
 // «для тебя» по направлениям анкеты, онлайн, мои записи и тип. Карточка открывает экран ивента с записью.
@@ -34,6 +35,7 @@ export default function Events() {
   const { height } = useWindowDimensions();
   const { me, content } = useData();
   const regs = useEventRegs();
+  const lang = useLang();
   const [scope, setScope] = useState<Scope>("all");
   const [type, setType] = useState("all");
   const [showPast, setShowPast] = useState(false);
@@ -121,9 +123,9 @@ export default function Events() {
               <Card enamel="navy" style={styles.next}>
                 <View style={[styles.nextIcon, { borderColor: "rgba(246,196,95,0.4)" }]}><XIcon name="ticket" size={22} color={t.gold} /></View>
                 <View style={{ flex: 1, gap: 3 }}>
-                  <Txt v="tiny" style={{ color: t.gold }}>{`ТВОЙ БЛИЖАЙШИЙ ИВЕНТ · ${eventPhase(next).label.toUpperCase()}`}</Txt>
-                  <Txt v="title" color="white" numberOfLines={2}>{next.title}</Txt>
-                  <Txt v="tiny" style={{ color: "rgba(255,255,255,0.7)" }}>{whenText(next)}</Txt>
+                  <Txt v="tiny" style={{ color: t.gold }}>{trf("ТВОЙ БЛИЖАЙШИЙ ИВЕНТ · #", tr(eventPhase(next).label).toUpperCase())}</Txt>
+                  <Txt v="title" color="white" numberOfLines={2} noTranslate>{next.title}</Txt>
+                  <Txt v="tiny" style={{ color: "rgba(255,255,255,0.7)" }}>{whenText(next, lang)}</Txt>
                 </View>
                 <Icon name="chevron" size={20} color="rgba(255,255,255,0.7)" />
               </Card>

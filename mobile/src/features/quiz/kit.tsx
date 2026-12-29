@@ -17,6 +17,7 @@ import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
 import { QIcon, type QIconName } from "./icons";
 import { comma } from "./model";
+import { tr } from "~/i18n";
 
 // Детали анкеты: всё крупное, нажимается пальцем, отвечает пружинкой и вибрацией.
 
@@ -204,10 +205,11 @@ export function NumberField({ value, onChange, decimals = true, placeholder, suf
   const [focus, setFocus] = useState(false);
   const [raw, setRaw] = useState(value == null ? "" : comma(value));
   // Значение поменяли снаружи (быстрый выбор, смена шкалы) — показываем его.
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     if (parseDecimal(raw) !== (value ?? null)) setRaw(value == null ? "" : comma(value));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }
   return (
     <Pressable
       onPress={() => ref.current?.focus()}
@@ -329,11 +331,11 @@ export function Slider({ value, min, max, step, onChange, label, valueText, onAc
   const last = useRef(value);
   const dragging = useRef(false);
   const cb = useRef({ onChange, onActive, min, max, step });
-  cb.current = { onChange, onActive, min, max, step };
+  useEffect(() => { cb.current = { onChange, onActive, min, max, step }; });
   const frac = (Math.min(max, Math.max(min, value)) - min) / (max - min);
   useEffect(() => {
     last.current = value;
-    if (!dragging.current) x.value = withSpring(frac * w, { damping: 20, stiffness: 220 });
+    if (!dragging.current) x.set(withSpring(frac * w, { damping: 20, stiffness: 220 }));
   }, [frac, w, value, x]);
 
   const pan = useMemo(() => {
@@ -342,7 +344,7 @@ export function Slider({ value, min, max, step, onChange, label, valueText, onAc
       if (!W) return;
       const { min: lo, max: hi, step: st } = cb.current;
       const cx = Math.max(0, Math.min(W, px));
-      x.value = cx;
+      x.set(cx);
       const v = Math.min(hi, Math.max(lo, Math.round((lo + (cx / W) * (hi - lo)) / st) * st));
       if (v !== last.current) {
         if (Math.floor(v / 5000) !== Math.floor(last.current / 5000) || v === lo || v === hi) Haptics.selectionAsync().catch(() => {});
@@ -352,11 +354,13 @@ export function Slider({ value, min, max, step, onChange, label, valueText, onAc
     };
     const end = () => {
       dragging.current = false;
-      grow.value = withSpring(1, { damping: 12, stiffness: 260 });
+      grow.set(withSpring(1, { damping: 12, stiffness: 260 }));
       const { min: lo, max: hi } = cb.current;
-      x.value = withSpring(((last.current - lo) / (hi - lo)) * wRef.current, { damping: 20, stiffness: 260 });
+      x.set(withSpring(((last.current - lo) / (hi - lo)) * wRef.current, { damping: 20, stiffness: 260 }));
       cb.current.onActive?.(false);
     };
+    // Ссылки читаются только в обработчиках жеста, не при отрисовке; PanResponder создаётся один раз.
+    // eslint-disable-next-line react-hooks/refs
     return PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
@@ -364,7 +368,7 @@ export function Slider({ value, min, max, step, onChange, label, valueText, onAc
       onPanResponderGrant: (e) => {
         dragging.current = true;
         cb.current.onActive?.(true);
-        grow.value = withSpring(1.18, { damping: 12, stiffness: 300 });
+        grow.set(withSpring(1.18, { damping: 12, stiffness: 300 }));
         start.current = e.nativeEvent.locationX - THUMB / 2;
         to(start.current);
       },
@@ -411,7 +415,7 @@ export function Sheet({ open, onClose, title, children, tall, footer }: { open: 
     <Modal visible={open} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
         <Animated.View entering={FadeIn.duration(220)} style={StyleSheet.absoluteFill}>
-          <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, opacity: 0.78 }]} onPress={onClose} accessibilityRole="button" accessibilityLabel="Закрыть" />
+          <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, opacity: 0.78 }]} onPress={onClose} accessibilityRole="button" accessibilityLabel={tr("Закрыть")} />
         </Animated.View>
         <View style={{ flex: 1, justifyContent: "flex-end", paddingTop: tall ? Math.max(ins.top + 16, height * 0.1) : ins.top + 40 }} pointerEvents="box-none">
           <Animated.View

@@ -10,8 +10,13 @@ import Animated, { Easing, Extrapolation, FadeIn, FadeInDown, interpolate, runOn
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FORMAT_LABEL, eventDescription, eventFormat, tagName, typeName, whenText, type EventItem } from "@/lib/content/events";
 import { STATUS_LABEL, applicationsOpen, canEdit, canWithdraw, type ApplicationCfg } from "@/lib/eventForms";
-import { eventJoinPath, eventShareUrl } from "@/lib/eventLinks";
+import { eventShareUrl } from "@/lib/eventLinks";
 import { profileMajors } from "@/lib/profileConst";
+import { ApplicationSheet } from "~/features/applications/ApplicationSheet";
+import { useHasDraft } from "~/features/applications/draft";
+import { AIcon } from "~/features/applications/icons";
+import { OrgText, STATUS_HINT, statusTone } from "~/features/applications/kit";
+import { openApply } from "~/features/applications/MyApplications";
 import { BadgeChip, eventBadges } from "~/features/events/EventCard";
 import { EventCover, coverUrl } from "~/features/events/Cover";
 import { EventText } from "~/features/events/EventText";
@@ -22,7 +27,6 @@ import { cancelRegistration, loadRegs, useEventRegs, withdrawApplication, type E
 import { eventPhase, isExample } from "~/features/events/when";
 import { SITE } from "~/lib/config";
 import { useData } from "~/lib/data";
-import { openSite } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Card } from "~/ui/Card";
@@ -31,9 +35,11 @@ import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { tr, trf, useLang } from "~/i18n";
+import { fmtDate } from "~/i18n/dates";
 
 // Экран ивента: обложка на весь верх, когда/где/формат/организатор, описание и запись — строго как у ивента:
-// у организатора (браузер), в UniHelper (билет с QR, отмена) или заявка (форма сайта внутри приложения).
+// у организатора (браузер), в UniHelper (билет с QR, отмена) или заявка (нативная форма по шагам, статус, ответ организатора).
 
 type Action = { title: string; onPress: () => void; icon?: ReactNode };
 
@@ -44,10 +50,13 @@ export default function EventScreen() {
   const { width } = useWindowDimensions();
   const { me, content } = useData();
   const regs = useEventRegs();
+  const lang = useLang();
   const e = content?.events.find((x) => x.id === id) ?? null;
   const [sheet, setSheet] = useState<"register" | "ticket" | null>(null);
   const [zoom, setZoom] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [details, setDetails] = useState(false);
+  const hasDraft = useHasDraft(id);
   useFocusEffect(useCallback(() => { void loadRegs(); }, []));
 
   const H = Math.round((width * 9) / 16) + ins.top + 24;
@@ -102,14 +111,14 @@ export default function EventScreen() {
   const shownTags = e.tags.filter((x) => x !== "any");
   const contact = (me?.data as { contact?: object } | undefined)?.contact;
 
-  const openApplication = () => openSite(eventJoinPath(e.id), "Заявка");
+  const openApplication = () => openApply(e.id);
   const share = () => Share.share({ message: `${e.title}\n${eventShareUrl(SITE, e.id)}`, title: e.title }).catch(() => {});
 
   const cancel = () =>
-    Alert.alert("Отменить запись?", "Билет перестанет действовать. Записаться снова можно, пока есть места.", [
-      { text: "Нет", style: "cancel" },
+    Alert.alert(tr("Отменить запись?"), tr("Билет перестанет действовать. Записаться снова можно, пока есть места."), [
+      { text: tr("Нет"), style: "cancel" },
       {
-        text: "Отменить запись",
+        text: tr("Отменить запись"),
         style: "destructive",
         onPress: async () => {
           if (!activeReg) return;
@@ -117,22 +126,22 @@ export default function EventScreen() {
           const ok = await cancelRegistration(e, activeReg);
           setBusy(false);
           Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Warning : Haptics.NotificationFeedbackType.Error).catch(() => {});
-          if (!ok) Alert.alert("Не получилось", "Проверь интернет и попробуй ещё раз.");
+          if (!ok) Alert.alert(tr("Не получилось"), tr("Проверь интернет и попробуй ещё раз."));
         },
       },
     ]);
   const withdraw = () =>
-    Alert.alert("Отозвать заявку?", "Организатор увидит, что ты её отозвал(а).", [
-      { text: "Нет", style: "cancel" },
+    Alert.alert(tr("Отозвать заявку?"), tr("Организатор увидит, что ты её отозвал(а)."), [
+      { text: tr("Нет"), style: "cancel" },
       {
-        text: "Отозвать",
+        text: tr("Отозвать"),
         style: "destructive",
         onPress: async () => {
           if (!liveApp) return;
           setBusy(true);
           const ok = await withdrawApplication(liveApp.id);
           setBusy(false);
-          if (!ok) Alert.alert("Не получилось", "Проверь интернет и попробуй ещё раз.");
+          if (!ok) Alert.alert(tr("Не получилось"), tr("Проверь интернет и попробуй ещё раз."));
         },
       },
     ]);
@@ -152,14 +161,14 @@ export default function EventScreen() {
       if (open) action = { title: liveApp.status === "needs_info" ? "Уточнить заявку" : "Изменить заявку", onPress: openApplication };
       else note = "Приём заявок закрыт — ждём решения организатора.";
     } else if (!liveApp) {
-      if (open) action = { title: app?.status === "cancelled" ? "Подать заявку снова" : "Подать заявку", onPress: openApplication, icon: <XIcon name="doc" size={18} color={t.onCta} /> };
+      if (open) action = { title: hasDraft ? "Продолжить заявку" : app?.status === "cancelled" ? "Подать заявку снова" : "Подать заявку", onPress: openApplication, icon: <XIcon name="doc" size={18} color={t.onCta} /> };
       else note = "Приём заявок закрыт.";
     }
   } else if (activeReg) action = { title: activeReg.status === "waitlist" ? "Моя запись" : "Мой билет", onPress: () => setSheet("ticket"), icon: <XIcon name="ticket" size={18} color={t.onCta} /> };
   else action = { title: e.registered >= e.capacity ? "В лист ожидания" : "Записаться", onPress: () => setSheet("register") };
 
   const until = cfg?.deadline ? new Date(cfg.deadline) : null;
-  const deadlineText = until && !Number.isNaN(until.getTime()) ? until.toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }) : null;
+  const deadlineText = until && !Number.isNaN(until.getTime()) ? fmtDate(until, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }) : null;
   const showCapacity = !cfg && e.registrationMode === "unihelper" && e.capacity > 0 && ph.phase !== "past";
   const hasBottom = Boolean(action);
 
@@ -179,7 +188,7 @@ export default function EventScreen() {
         contentContainerStyle={{ paddingBottom: ins.bottom + (hasBottom ? 120 : 40), paddingHorizontal: 18, gap: 16 }}
       >
         {/* Прозрачная «крышка» над обложкой: нажатие открывает её крупно (сама обложка — под прокруткой). */}
-        <Pressable onPress={() => setZoom(true)} disabled={!coverUrl(e)} accessibilityLabel="Открыть обложку крупно" style={{ height: H - 52, marginHorizontal: -18 }} />
+        <Pressable onPress={() => setZoom(true)} disabled={!coverUrl(e)} accessibilityLabel={tr("Открыть обложку крупно")} style={{ height: H - 52, marginHorizontal: -18 }} />
         <Animated.View entering={FadeInDown.delay(60).duration(480)} style={{ gap: 10 }}>
           <View style={styles.chips}>
             <TypeChip e={e} />
@@ -188,19 +197,19 @@ export default function EventScreen() {
               <Txt v="tiny" color="muted">{FORMAT_LABEL[fmt]}</Txt>
             </View>
           </View>
-          <Txt v={e.title.length > 60 ? "h2" : "h1"}>{e.title}</Txt>
+          <Txt v={e.title.length > 60 ? "h2" : "h1"} noTranslate>{e.title}</Txt>
           {ph.phase !== "tba" && (
-            <Txt v="title" style={{ color: ph.phase === "live" ? t.good : ph.phase === "past" ? t.faint : t.acc }}>{ph.label[0].toUpperCase() + ph.label.slice(1)}</Txt>
+            <Txt v="title" style={{ color: ph.phase === "live" ? t.good : ph.phase === "past" ? t.faint : t.acc }}>{tr(ph.label)[0].toUpperCase() + tr(ph.label).slice(1)}</Txt>
           )}
           {badges.length > 0 && <View style={styles.chips}>{badges.map((b) => <BadgeChip key={b.text} b={b} />)}</View>}
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(130).duration(480)}>
           <Card style={{ gap: 14 }}>
-            <Info icon="calendar" label="Когда" value={whenText(e)} />
+            <Info icon="calendar" label="Когда" value={whenText(e, lang)} />
             <Info xicon={fmt === "online" ? "wifi" : "building"} label="Где" value={fmt === "online" ? "Онлайн" : e.location || "Место уточняется"} />
             <Info icon="globe" label="Формат" value={FORMAT_LABEL[fmt]} />
-            <Info xicon="users" label="Организатор" value={e.organizer} />
+            <Info xicon="users" label="Организатор" value={e.organizer} raw />
           </Card>
         </Animated.View>
 
@@ -208,7 +217,7 @@ export default function EventScreen() {
 
         {(activeReg || attended || liveApp || cfg) && (
           <Animated.View entering={FadeInDown.delay(200).duration(480)}>
-            <StatusCard e={e} regs={regs} cfg={cfg} activeReg={activeReg} past={ph.phase === "past"} busy={busy} onTicket={() => setSheet("ticket")} onCancel={cancel} onWithdraw={withdraw} deadline={deadlineText} />
+            <StatusCard e={e} regs={regs} cfg={cfg} activeReg={activeReg} past={ph.phase === "past"} busy={busy} onTicket={() => setSheet("ticket")} onCancel={cancel} onWithdraw={withdraw} deadline={deadlineText} draft={hasDraft} onDetails={() => setDetails(true)} />
           </Animated.View>
         )}
 
@@ -225,10 +234,10 @@ export default function EventScreen() {
           </Animated.View>
         )}
 
-        {eventDescription(e, "ru").trim() ? (
+        {eventDescription(e, lang).trim() ? (
           <Animated.View entering={FadeInDown.delay(260).duration(480)} style={{ gap: 10 }}>
             <Txt v="eyebrow">Об ивенте</Txt>
-            <EventText text={eventDescription(e, "ru")} />
+            <EventText text={eventDescription(e, lang)} />
           </Animated.View>
         ) : null}
 
@@ -247,7 +256,7 @@ export default function EventScreen() {
       </Animated.ScrollView>
 
       <Animated.View style={[styles.bar, { paddingTop: ins.top, height: ins.top + 56, backgroundColor: t.bg, borderBottomColor: t.line }, bar]} pointerEvents="none">
-        <Txt v="title" numberOfLines={1} style={{ marginHorizontal: 70, textAlign: "center" }}>{e.title}</Txt>
+        <Txt v="title" numberOfLines={1} noTranslate style={{ marginHorizontal: 70, textAlign: "center" }}>{e.title}</Txt>
       </Animated.View>
       <View style={[styles.topButtons, { top: ins.top + 6 }]} pointerEvents="box-none">
         <RoundButton icon="back" label="Назад" onPress={() => router.back()} />
@@ -270,6 +279,7 @@ export default function EventScreen() {
         onDone={() => { setSheet(null); setTimeout(() => setSheet("ticket"), 320); }}
       />
       {ticketReg && <TicketSheet e={e} reg={ticketReg} open={sheet === "ticket"} onClose={() => setSheet(null)} />}
+      {app && <ApplicationSheet e={e} app={app} open={details} onClose={() => setDetails(false)} />}
       <CoverZoom e={e} open={zoom} onClose={() => setZoom(false)} />
     </View>
   );
@@ -284,7 +294,7 @@ function TypeChip({ e }: { e: EventItem }) {
   );
 }
 
-function Info({ icon, xicon, label, value }: { icon?: IconName; xicon?: XIconName; label: string; value: string }) {
+function Info({ icon, xicon, label, value, raw }: { icon?: IconName; xicon?: XIconName; label: string; value: string; raw?: boolean }) {
   const { t } = useTheme();
   return (
     <View style={styles.info}>
@@ -293,7 +303,7 @@ function Info({ icon, xicon, label, value }: { icon?: IconName; xicon?: XIconNam
       </View>
       <View style={{ flex: 1, gap: 1 }}>
         <Txt v="tiny" color="faint">{label}</Txt>
-        <Txt v="title">{value}</Txt>
+        <Txt v="title" noTranslate={raw}>{value}</Txt>
       </View>
     </View>
   );
@@ -322,9 +332,9 @@ function Capacity({ e }: { e: EventItem }) {
 }
 
 /** Состояние записи или заявки: статус, ответ организатора, билет, отмена и отзыв. */
-function StatusCard({ e, regs, cfg, activeReg, past, busy, onTicket, onCancel, onWithdraw, deadline }: {
+function StatusCard({ e, regs, cfg, activeReg, past, busy, onTicket, onCancel, onWithdraw, deadline, draft, onDetails }: {
   e: EventItem; regs: Regs; cfg: ApplicationCfg | null; activeReg: EventRegistration | null; past: boolean; busy: boolean;
-  onTicket: () => void; onCancel: () => void; onWithdraw: () => void; deadline: string | null;
+  onTicket: () => void; onCancel: () => void; onWithdraw: () => void; deadline: string | null; draft: boolean; onDetails: () => void;
 }) {
   const { t } = useTheme();
   const attended = regs.attended.has(e.id);
@@ -341,41 +351,57 @@ function StatusCard({ e, regs, cfg, activeReg, past, busy, onTicket, onCancel, o
       </Card>
     );
   if (cfg) {
-    if (!live)
-      return deadline && applicationsOpen(cfg, e.startsAt) ? (
+    if (!live) {
+      const open = applicationsOpen(cfg, e.startsAt);
+      if (!open || (!deadline && !draft)) return null;
+      return (
         <Card style={styles.status}>
-          <View style={[styles.statusIcon, { backgroundColor: t.infoBg }]}><XIcon name="doc" size={20} color={t.accent} /></View>
+          <View style={[styles.statusIcon, { backgroundColor: draft ? t.goodBg : t.infoBg }]}><AIcon name={draft ? "docCheck" : "doc"} size={20} color={draft ? t.good : t.accent} /></View>
           <View style={{ flex: 1, gap: 2 }}>
-            <Txt v="title">Участие по заявке</Txt>
-            <Txt v="small" color="muted">{`Заявки принимаются до ${deadline}. Организатор рассмотрит её и ответит здесь.`}</Txt>
+            <Txt v="title">{draft ? "Черновик заявки сохранён" : "Участие по заявке"}</Txt>
+            {draft ? (
+              <Txt v="small" color="muted">Ответы сохранены на телефоне — продолжи, когда будешь готов(а), и отправь организатору.</Txt>
+            ) : deadline ? (
+              <Txt v="small" color="muted">{trf("Заявки принимаются до #. Организатор рассмотрит её и ответит здесь.", deadline)}</Txt>
+            ) : null}
           </View>
         </Card>
-      ) : null;
-    const good = live.status === "accepted", bad = live.status === "rejected";
+      );
+    }
+    const good = live.status === "accepted", ask = live.status === "needs_info";
+    const tone = statusTone(t, live.status);
     return (
-      <Card style={{ gap: 12 }}>
+      <Card style={[{ gap: 12 }, ask && { borderColor: t.warn }]}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <View style={[styles.statusIcon, { backgroundColor: good ? t.goodBg : bad ? t.badBg : t.infoBg }]}>
-            {good ? <Icon name="check" size={20} color={t.good} width={2.6} /> : <XIcon name="doc" size={20} color={bad ? t.bad : t.accent} />}
+          <View style={[styles.statusIcon, { backgroundColor: tone.bg }]}>
+            <AIcon name={tone.icon} size={20} color={tone.fg} width={2.4} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
             <Txt v="tiny" color="faint">Твоя заявка</Txt>
-            <Txt v="title" style={{ color: good ? t.good : bad ? t.bad : t.ink }}>{STATUS_LABEL[live.status]}</Txt>
+            <Txt v="title" style={{ color: live.status === "submitted" ? t.ink : tone.fg }}>{STATUS_LABEL[live.status]}</Txt>
           </View>
-          <Txt v="tiny" color="faint">{`обновлена ${new Date(live.updated_at).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Tashkent" })}`}</Txt>
+          <Txt v="tiny" color="faint">{trf("обновлена #", fmtDate(live.updated_at, { day: "numeric", month: "short", timeZone: "Asia/Tashkent" }))}</Txt>
         </View>
+        <Txt v="small" color="muted">{STATUS_HINT[live.status]}</Txt>
         {live.reply ? (
-          <View style={[styles.reply, { backgroundColor: t.fill, borderColor: t.line }]}>
-            <Txt v="tiny" color="faint">Ответ организатора</Txt>
-            <Txt v="small" selectable>{live.reply}</Txt>
+          <View style={[styles.reply, { backgroundColor: ask ? t.warnBg : t.fill, borderColor: t.line }]}>
+            <Txt v="tiny" style={{ color: ask ? t.warn : t.faint }}>{ask ? "Организатор просит уточнить" : "Ответ организатора"}</Txt>
+            <OrgText v="small">{live.reply}</OrgText>
           </View>
         ) : null}
         {good && <Txt v="tiny" color="faint">Покажи билет с QR на входе — организатор отметит присутствие, и участие появится в портфолио.</Txt>}
-        {canWithdraw(live.status) && live.status !== "accepted" && (
-          <Press onPress={onWithdraw} disabled={busy} haptic="select" style={styles.linkBtn}>
-            <Txt v="small" style={{ color: t.bad }}>Отозвать заявку</Txt>
+        <View style={styles.appBtns}>
+          <Press onPress={onDetails} haptic="select" style={[styles.appBtn, { backgroundColor: t.infoBg }]} accessibilityRole="button">
+            <AIcon name="list" size={15} color={t.accent} />
+            <Txt v="small" color="accent">Ответы и история</Txt>
           </Press>
-        )}
+          {canWithdraw(live.status) && live.status !== "accepted" && (
+            <Press onPress={onWithdraw} disabled={busy} haptic="select" style={[styles.appBtn, { borderWidth: 1, borderColor: t.line2 }]} accessibilityRole="button">
+              <AIcon name="undo" size={15} color={t.bad} />
+              <Txt v="small" style={{ color: t.bad }}>Отозвать</Txt>
+            </Press>
+          )}
+        </View>
       </Card>
     );
   }
@@ -422,7 +448,7 @@ function CoverZoom({ e, open, onClose }: { e: EventItem; open: boolean; onClose:
   if (!url) return null;
   return (
     <Modal visible={open} transparent animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={onClose}>
-      <Pressable style={styles.zoom} onPress={onClose} accessibilityLabel="Закрыть">
+      <Pressable style={styles.zoom} onPress={onClose} accessibilityLabel={tr("Закрыть")}>
         <Image source={{ uri: url }} contentFit="contain" style={StyleSheet.absoluteFill} />
       </Pressable>
       <View style={{ position: "absolute", right: 16, top: ins.top + 10 }}>
@@ -447,7 +473,8 @@ const styles = StyleSheet.create({
   status: { flexDirection: "row", alignItems: "center", gap: 12 },
   statusIcon: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   reply: { borderRadius: 14, borderWidth: 1, padding: 12, gap: 4 },
-  linkBtn: { alignSelf: "flex-start", minHeight: 36, justifyContent: "center" },
+  appBtns: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  appBtn: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 40, borderRadius: 12, paddingHorizontal: 12 },
   enamelBtn: { flex: 1, minHeight: 44, borderRadius: 14, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 10 },
   share: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 18, borderWidth: 1, padding: 14 },
   bar: { position: "absolute", left: 0, right: 0, top: 0, justifyContent: "center", borderBottomWidth: StyleSheet.hairlineWidth },

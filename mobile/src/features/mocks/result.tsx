@@ -82,12 +82,18 @@ export function Gauge({ min, max, low, high, children }: { min: number; max: num
   );
 }
 
+/** Повторяемые «случайные» числа 0…1 от зерна (Park–Miller). */
+function prng(seed: number) {
+  let s = seed;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
 const SPARK_COLORS = [NIGHT.gold, NIGHT.acc, "#ffffff", NIGHT.accent];
 
 /** Праздничный «салют» из звёздочек — только сразу после мока. */
 export function Burst({ count = 16 }: { count?: number }) {
   const parts = useMemo(() => {
-    let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    const rnd = prng(7);
     return Array.from({ length: count }, (_, i) => ({ a: Math.PI * (1.1 + rnd() * 0.8) + (i % 2 ? 0 : Math.PI * rnd() * 0.2), d: 80 + rnd() * 90, size: 10 + rnd() * 10, c: SPARK_COLORS[i % SPARK_COLORS.length], delay: 250 + rnd() * 350 }));
   }, [count]);
   return (

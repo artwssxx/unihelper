@@ -2,7 +2,12 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
+import * as Clipboard from "expo-clipboard";
+import * as Haptics from "expo-haptics";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, ToastAndroid, View } from "react-native";
+import { RichText } from "~/features/yuni/RichText";
+import { track } from "~/lib/analytics";
+import { VoiceButton } from "~/features/yuni/VoiceButton";
 import Animated, { FadeInDown, FadeInUp, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { api, useData } from "~/lib/data";
@@ -12,6 +17,7 @@ import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
 import { Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { tr } from "~/i18n";
 
 type Msg = { role: "user" | "assistant"; content: string };
 const KEY = "uh-yuni-v1";
@@ -22,11 +28,11 @@ export default function Yuni() {
   const ins = useSafeAreaInsets();
   const { me } = useData();
   const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [text, setText] = useState("");
   const { q } = useLocalSearchParams<{ q?: string }>();
-  useEffect(() => { if (q) setText(q); }, [q]);
+  const [text, setText] = useState(() => q ?? "");
   const [busy, setBusy] = useState(false);
   const list = useRef<FlatList<Msg>>(null);
+  const abort = useRef<AbortController | null>(null);
   useEffect(() => { AsyncStorage.getItem(KEY).then((v) => v && setMsgs(JSON.parse(v))).catch(() => {}); }, []);
   useEffect(() => { AsyncStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))).catch(() => {}); }, [msgs]);
 
@@ -35,8 +41,10 @@ export default function Yuni() {
     if (!content || busy || !me?.data.profile) return;
     const next: Msg[] = [...msgs, { role: "user", content }];
     setMsgs([...next, { role: "assistant", content: "" }]); setText(""); setBusy(true);
+    void track("ai_question", { source: "app" });
     try {
-      const res = await api("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profile: me.data.profile, messages: next.slice(-16) }) });
+      abort.current = new AbortController();
+      const res = await api("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profile: me.data.profile, messages: next.slice(-16) }), signal: abort.current.signal });
       if (res.status === 429) throw new Error("limit");
       if (!res.ok || !res.body) throw new Error("fail");
       const reader = res.body.getReader(); const dec = new TextDecoder(); let acc = "";
@@ -47,8 +55,10 @@ export default function Yuni() {
         setMsgs([...next, { role: "assistant", content: acc }]);
       }
     } catch (e) {
-      setMsgs([...next, { role: "assistant", content: e instanceof Error && e.message === "limit" ? "На сегодня сообщения закончились. Возвращайся завтра — или открой больше в магазине UniCoins на сайте." : "Не получилось ответить. Проверь интернет и попробуй ещё раз." }]);
-    } finally { setBusy(false); }
+      // «Стоп»: оставляем то, что Юни успел написать.
+      if (abort.current?.signal.aborted) { setMsgs((cur) => (cur[cur.length - 1]?.content ? cur : cur.slice(0, -1))); return; }
+      setMsgs([...next, { role: "assistant", content: tr(e instanceof Error && e.message === "limit" ? "На сегодня сообщения закончились. Возвращайся завтра — или открой больше в магазине UniCoins на сайте." : "Не получилось ответить. Проверь интернет и попробуй ещё раз.") }]);
+    } finally { setBusy(false); abort.current = null; }
   };
 
   return (
@@ -76,10 +86,17 @@ export default function Yuni() {
       />
       <View style={[styles.inputBar, { paddingBottom: ins.bottom + 12, borderTopColor: t.line }]}>
         <View style={[styles.input, { backgroundColor: t.surface, borderColor: t.line2 }]}>
-          <TextInput value={text} onChangeText={setText} placeholder="Спроси Юни…" placeholderTextColor={t.faint} multiline style={{ flex: 1, color: t.ink, fontFamily: FONT.regular, fontSize: 15, maxHeight: 120, paddingVertical: 10 }} />
-          <Press onPress={() => send(text)} haptic="medium" disabled={busy || !text.trim()} style={[styles.send, { backgroundColor: text.trim() ? t.blue : t.fill }]}>
-            <Icon name="send" size={18} color={text.trim() ? "#fff" : t.faint} />
-          </Press>
+          <TextInput value={text} onChangeText={setText} placeholder={tr("Спроси Юни…")} placeholderTextColor={t.faint} multiline style={{ flex: 1, color: t.ink, fontFamily: FONT.regular, fontSize: 15, maxHeight: 120, paddingVertical: 10 }} />
+          {!busy && !text.trim() && <VoiceButton onText={(q) => setText((cur) => (cur.trim() ? `${cur.trim()} ${q}` : q))} />}
+          {busy ? (
+            <Press onPress={() => abort.current?.abort()} haptic="medium" style={[styles.send, { backgroundColor: t.ink }]} accessibilityLabel="Остановить ответ">
+              <View style={{ width: 12, height: 12, borderRadius: 3, backgroundColor: t.bg }} />
+            </Press>
+          ) : (
+            <Press onPress={() => send(text)} haptic="medium" disabled={!text.trim()} style={[styles.send, { backgroundColor: text.trim() ? t.blue : t.fill }]} accessibilityLabel="Отправить">
+              <Icon name="send" size={18} color={text.trim() ? "#fff" : t.faint} />
+            </Press>
+          )}
         </View>
       </View>
     </KeyboardAvoidingView>
@@ -96,7 +113,7 @@ function Empty({ onPick }: { onPick: (q: string) => void }) {
       </Animated.View>
       {SUGGEST.map((s, i) => (
         <Animated.View key={s} entering={FadeInDown.delay(120 + i * 70).duration(420)}>
-          <Press onPress={() => onPick(s)} scale={0.98} style={[styles.sugg, { backgroundColor: t.surface, borderColor: t.line }]}>
+          <Press onPress={() => onPick(tr(s))} scale={0.98} style={[styles.sugg, { backgroundColor: t.surface, borderColor: t.line }]}>
             <Txt v="title" style={{ flex: 1 }}>{s}</Txt><Icon name="chevron" size={18} color={t.faint} />
           </Press>
         </Animated.View>
@@ -110,7 +127,11 @@ function Bubble({ m }: { m: Msg }) {
   const me = m.role === "user";
   return (
     <Animated.View entering={FadeInUp.springify().damping(16)} style={[styles.bubble, me ? { alignSelf: "flex-end", backgroundColor: t.blue, borderBottomRightRadius: 6 } : { alignSelf: "flex-start", backgroundColor: t.surface, borderColor: t.line, borderWidth: 1, borderBottomLeftRadius: 6 }]}>
-      {m.content ? <Txt style={{ color: me ? "#fff" : t.ink }} selectable>{m.content}</Txt> : <Dots />}
+      {!m.content ? <Dots /> : me ? <Txt style={{ color: "#fff" }} selectable noTranslate>{m.content}</Txt> : (
+        <Pressable onLongPress={() => { Clipboard.setStringAsync(m.content).catch(() => {}); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); ToastAndroid?.show?.(tr("Ответ скопирован"), ToastAndroid.SHORT); }} delayLongPress={350}>
+          <RichText text={m.content} />
+        </Pressable>
+      )}
     </Animated.View>
   );
 }

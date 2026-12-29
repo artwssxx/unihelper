@@ -12,6 +12,7 @@ import { QIcon } from "./icons";
 import { Ask, Field, Option, Pill, Problem, Rise } from "./kit";
 import { MAJORS, MAX_MAJORS, profileMajors } from "./model";
 import type { StepProps } from "./steps";
+import { tr } from "~/i18n";
 
 // Направления — как MajorPicker сайта: несколько из списка (первое — основное), своё направление и минор по желанию.
 
@@ -74,14 +75,14 @@ export function MajorsStep({ p, set }: StepProps) {
             <Field
               label="Своё направление (если нет в списке)"
               maxLength={60}
-              placeholder="Например: кибербезопасность"
+              placeholder={tr("Например: кибербезопасность")}
               value={p.majorOther ?? ""}
               onChangeText={(v) => set({ majorOther: v || undefined })}
             />
             <Field
               label="Минор (по желанию)"
               maxLength={60}
-              placeholder="Например: экономика"
+              placeholder={tr("Например: экономика")}
               value={p.minor ?? ""}
               onChangeText={(v) => set({ minor: v || undefined })}
             />

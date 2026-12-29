@@ -16,8 +16,10 @@ import { Txt } from "~/ui/Txt";
 import { Glyph, type GlyphName } from "~/features/coins/glyphs";
 import { Glow, SectionHead, alpha } from "~/features/coins/kit";
 import { fmtSize, pickReceipt, submitReceipt, type Checkout, type Receipt } from "./api";
+import { trf } from "~/i18n";
+import { fmtDate } from "~/i18n/dates";
 
-const until = (iso: string) => new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }).format(new Date(iso));
+const until = (iso: string) => fmtDate(iso, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 
 /** Оплата Pro на месяц: перевод на карту → скриншот чека → проверка командой. Состояния — как на сайте (/pricing/buy). */
 export function PaymentSection({ checkout, failed, onRetry, onSent, toast }: {
@@ -98,7 +100,7 @@ function Flow({ card, active, rejected, onSent, toast }: { card: string; active:
   return (
     <Card style={{ gap: 18 }}>
       <Txt v="small" color="muted">{`${PRO_PRICE_LABEL} — месяц всех функций Pro. Оплата переводом на карту, чек проверяем вручную; после подтверждения Pro включится сам.`}</Txt>
-      {active && <Notice tone="good" glyph="checkCircle" text={`Pro оплачен до ${until(active)}. Можно продлить заранее — месяц добавится к сроку.`} />}
+      {active && <Notice tone="good" glyph="checkCircle" text={trf("Pro оплачен до #. Можно продлить заранее — месяц добавится к сроку.", until(active))} />}
       {rejected && <Notice tone="warn" glyph="alert" text="Чек отклонён. Если перевод уже сделан, приложи корректный скриншот." />}
       <Step n={1} title={`Переведи ${PRO_PRICE_LABEL} на карту`}>
         <BankCard number={card} onCopy={() => copy(card.replace(/\s/g, ""), "Номер карты скопирован.")} />

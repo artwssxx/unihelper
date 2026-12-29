@@ -10,6 +10,7 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Icon, type IconName } from "./Icon";
 import { LearnSheet } from "./LearnSheet";
 import { Txt } from "./Txt";
+import { tr, useLang } from "~/i18n";
 
 export const TABS: { name: string; href: "/" | "/programs" | "/events" | "/more"; label: string; icon: IconName; slot: number }[] = [
   { name: "index", href: "/", label: "Главная", icon: "home", slot: 0 },
@@ -22,6 +23,7 @@ export const TABS: { name: string; href: "/" | "/programs" | "/events" | "/more"
  *  Подсветка переезжает пружиной, иконка подпрыгивает, телефон коротко вибрирует. */
 export function TabBar() {
   const { t } = useTheme();
+  useLang(); // подписи для озвучки — на языке приложения
   const ins = useSafeAreaInsets();
   const path = usePathname();
   const cur = TABS.find((x) => (x.href === "/" ? path === "/" : path.startsWith(x.href))) ?? TABS[0];
@@ -61,7 +63,7 @@ export function TabBar() {
           <Pressable
             onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); setOpen((o) => !o); }}
             accessibilityRole="button"
-            accessibilityLabel={open ? "Закрыть" : "Учиться: моки, Юни, уроки"}
+            accessibilityLabel={tr(open ? "Закрыть" : "Учиться: моки, Юни, уроки")}
             style={{ borderRadius: 32 }}
           >
             <LinearGradient colors={t.cta} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={styles.fab}>
@@ -88,7 +90,7 @@ function Item({ tab, on, ...rest }: { tab: (typeof TABS)[number]; on: boolean; o
       style={styles.item}
       accessibilityRole="tab"
       accessibilityState={{ selected: on }}
-      accessibilityLabel={tab.label}
+      accessibilityLabel={tr(tab.label)}
     >
       <Animated.View style={a}><Icon name={tab.icon} size={22} color={color} width={on ? 2.2 : 1.9} /></Animated.View>
       <Txt v="tiny" style={{ color, marginTop: 3 }}>{tab.label}</Txt>

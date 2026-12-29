@@ -1,13 +1,14 @@
 import * as WebBrowser from "expo-web-browser";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState, type ReactNode } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
-import Animated, { Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
+import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, View } from "react-native";
+import Animated, { Easing, FadeInDown, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import {
   cancelTelegramLogin, googleAvailable, googleLogin, reopenTelegram, sendEmailLink, startTelegramLogin, useTelegramLogin,
 } from "~/features/login/methods";
+import { Intro } from "~/features/login/Intro";
 import { useAuth } from "~/lib/auth";
 import { SITE } from "~/lib/config";
 import { useTheme } from "~/theme/ThemeProvider";
@@ -15,20 +16,19 @@ import { FONT } from "~/theme/tokens";
 import { Button } from "~/ui/Button";
 import { Icon } from "~/ui/Icon";
 import { Press } from "~/ui/Press";
-import { Clouds, Floating, Sky } from "~/ui/Sky";
+import { Clouds, Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { tr } from "~/i18n";
 
 /** Вход: Telegram (через бота), Google (системное окно), почта (ссылка из письма) — всё из приложения. Браузер — запасной путь. */
 export default function Login() {
   const { t } = useTheme();
   const { signIn } = useAuth();
-  const { width } = useWindowDimensions();
   const ins = useSafeAreaInsets();
   const tg = useTelegramLogin();
   const [busy, setBusy] = useState<"google" | "browser" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [mail, setMail] = useState(false);
-  const foxW = Math.min(width * 0.6, 270);
 
   const google = async () => {
     setBusy("google"); setErr(null);
@@ -48,24 +48,16 @@ export default function Login() {
   return (
     <View style={{ flex: 1 }}>
       <Sky />
-      <View style={[styles.hero, { paddingTop: ins.top + 20 }]}>
+      <View style={[styles.hero, { paddingTop: ins.top + 10 }]}>
         <Clouds height={150} style={styles.cloudBack} />
-        <Animated.View entering={FadeIn.duration(900)}>
-          <Floating source={require("../../assets/renders/fox.webp")} w={foxW} h={foxW * 1.16} />
-        </Animated.View>
-        <Clouds front height={110} style={styles.cloudFront} />
+        <Intro />
       </View>
       <View style={[styles.body, { paddingBottom: ins.bottom + 18 }]}>
-        <Animated.View entering={FadeInDown.delay(120).duration(600)}>
-          <Txt v="h1" style={{ textAlign: "center" }}>
-            Поступай по <Txt v="h1" serif style={{ color: t.acc }}>плану</Txt>,{"\n"}а не наугад.
-          </Txt>
-        </Animated.View>
         <Animated.View entering={FadeInDown.delay(240).duration(600)}>
-          <Txt color="muted" style={{ textAlign: "center", marginTop: 10 }}>Войди или создай аккаунт — тот же, что на сайте.</Txt>
+          <Txt v="small" color="faint" style={{ textAlign: "center" }}>Войди или создай аккаунт — тот же, что на сайте.</Txt>
         </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(360).duration(600)} style={{ marginTop: 22, gap: 10 }}>
+        <Animated.View entering={FadeInDown.delay(360).duration(600)} style={{ marginTop: 12, gap: 10 }}>
           <Press onPress={startTelegramLogin} haptic="medium" style={styles.glow} accessibilityLabel="Войти через Telegram">
             <LinearGradient colors={["#37b8f5", "#229ed9"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={styles.btn}>
               <View style={styles.shine} />
@@ -198,7 +190,7 @@ function Sheet({ open, onClose, children }: { open: boolean; onClose: () => void
   return (
     <Modal transparent visible={open} animationType="fade" statusBarTranslucent onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1, justifyContent: "flex-end" }}>
-        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(4,8,28,0.6)" }]} onPress={onClose} accessibilityLabel="Закрыть" />
+        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(4,8,28,0.6)" }]} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
         <Animated.View entering={FadeInDown.springify().damping(18)} style={[styles.sheet, { backgroundColor: t.bg, borderColor: t.line2, paddingBottom: ins.bottom + 18 }]}>
           <View style={[styles.grip, { backgroundColor: t.line2 }]} />
           {children}
@@ -229,8 +221,8 @@ function GoogleMark() {
 }
 
 const styles = StyleSheet.create({
-  hero: { flex: 1, alignItems: "center", justifyContent: "center" },
-  cloudBack: { position: "absolute", left: 0, right: 0, bottom: 34 },
+  hero: { flex: 1 },
+  cloudBack: { position: "absolute", left: 0, right: 0, bottom: 150, opacity: 0.7 },
   cloudFront: { position: "absolute", left: 0, right: 0, bottom: -10 },
   body: { paddingHorizontal: 22 },
   glow: { borderRadius: 16, shadowColor: "#229ed9", shadowOpacity: 0.55, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 8 },

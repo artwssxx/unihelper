@@ -25,9 +25,11 @@ import { loadCheckout, loadPaidUntil, type Checkout } from "./api";
 import { Benefits } from "./Benefits";
 import { KeyHero } from "./Hero";
 import { PaymentSection } from "./Payment";
+import { tr, trf } from "~/i18n";
+import { fmtDate as fmtLang } from "~/i18n/dates";
 
 const COIN = require("../../../assets/renders/coin.webp");
-const fmtDate = (ms: number) => new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" }).format(new Date(ms));
+const fmtDate = (ms: number) => fmtLang(ms, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 
 type Status = { pro: boolean; kind: "paid" | "trial" | "coins" | "admin" | "pro" | "free"; until: number | null };
 const KIND: Record<Status["kind"], { title: string; glyph: GlyphName }> = {
@@ -167,11 +169,11 @@ function PlanCard({ status, now, payable, pending, onBuy }: { status: Status; no
         <View style={{ flex: 1, gap: 2 }}>
           <Txt v="title" color="white">{k.title}</Txt>
           <Txt v="small" style={{ color: "rgba(255,255,255,0.72)" }}>
-            {status.pro ? (status.until ? `до ${fmtDate(status.until)}` : "без срока") : "Главное — бесплатно: сила профиля, подбор программ, план и моки."}
+            {status.pro ? (status.until ? trf("до #", fmtDate(status.until)) : "без срока") : "Главное — бесплатно: сила профиля, подбор программ, план и моки."}
           </Txt>
         </View>
         {status.pro && left != null && (
-          <View style={{ alignItems: "flex-end" }} accessible accessibilityLabel={`Осталось ${left} ${plural(left, "день", "дня", "дней")}`}>
+          <View style={{ alignItems: "flex-end" }} accessible accessibilityLabel={tr(`Осталось ${left} ${plural(left, "день", "дня", "дней")}`)}>
             <Txt style={[styles.days, { color: t.gold }]}>{left}</Txt>
             <Txt v="tiny" style={{ color: "rgba(255,255,255,0.7)" }}>{`${plural(left, "день", "дня", "дней")} осталось`}</Txt>
           </View>

@@ -10,6 +10,7 @@ import { Txt } from "~/ui/Txt";
 import { Glyph } from "./glyphs";
 import { FlagToggle, LETTERS } from "./runner";
 import type { Active, Passage, PublicQuestion } from "./types";
+import { tr } from "~/i18n";
 
 // IELTS Reading на телефоне: текст и вопросы — две страницы, переключатель внизу под большим пальцем.
 // Обе страницы остаются в памяти: переключение не сбрасывает, где ты читал.
@@ -187,14 +188,14 @@ function RQuestion({ q, n, cur, given, flagged, onFocus, onAnswer, onFlag }: { q
           value={given}
           onChangeText={(v) => onAnswer(v.slice(0, 60))}
           onFocus={onFocus}
-          placeholder="Твой ответ"
+          placeholder={tr("Твой ответ")}
           placeholderTextColor={t.faint}
           autoCapitalize="none"
           autoCorrect={false}
           spellCheck={false}
           autoComplete="off"
           returnKeyType="done"
-          accessibilityLabel={`Ответ на вопрос ${n}`}
+          accessibilityLabel={tr(`Ответ на вопрос ${n}`)}
           style={[styles.input, { color: t.ink, borderColor: given ? t.blue : t.line2, backgroundColor: t.surface2 }]}
         />
       )}

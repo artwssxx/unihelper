@@ -12,6 +12,7 @@ import { XIcon } from "./icons";
 import { QrCode } from "./QrCode";
 import { botUsername, syncTicket, type EventRegistration } from "./regs";
 import { Sheet } from "./Sheet";
+import { getLang } from "~/i18n";
 
 // Билет: QR открывает бота, организатор из команды бота сканирует его камерой и отмечает присутствие —
 // участие появляется в портфолио с пометкой «подтверждено». Тот же QR, что на сайте.
@@ -49,9 +50,9 @@ export function TicketSheet({ e, reg, open, onClose }: { e: EventItem; reg: Even
               <XIcon name="ticket" size={18} color={t.gold} />
               <Txt v="eyebrow" style={{ color: t.gold }}>{waitlist ? "Лист ожидания" : "Билет UniHelper"}</Txt>
             </View>
-            <Txt v="h3" color="white" numberOfLines={3}>{e.title}</Txt>
+            <Txt v="h3" color="white" numberOfLines={3} noTranslate>{e.title}</Txt>
             <View style={{ gap: 6 }}>
-              <Line icon={<Icon name="calendar" size={16} color="rgba(255,255,255,0.75)" />} text={whenText(e)} />
+              <Line icon={<Icon name="calendar" size={16} color="rgba(255,255,255,0.75)" />} text={whenText(e, getLang())} />
               <Line
                 icon={eventFormat(e) === "online" ? <XIcon name="wifi" size={16} color="rgba(255,255,255,0.75)" /> : <Icon name="pin" size={16} color="rgba(255,255,255,0.75)" />}
                 text={eventFormat(e) === "online" ? FORMAT_LABEL.online : `${e.location} · ${FORMAT_LABEL[eventFormat(e)]}`}

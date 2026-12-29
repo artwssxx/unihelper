@@ -6,15 +6,19 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTim
 import Svg, { Circle } from "react-native-svg";
 import { useTheme } from "~/theme/ThemeProvider";
 
+/** Статичный узор звёзд (один и тот же при каждом запуске). */
+function makeStars(width: number, h: number) {
+  let s = 11;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  return Array.from({ length: 70 }, () => ({ x: rnd() * width, y: rnd() * h * 0.8, r: rnd() ** 3 * 1.4 + 0.35, o: 0.25 + rnd() * 0.65 }));
+}
+
 /** Фон экранов: ночью — тёмно-синее небо со звёздами, днём — утреннее с тёплым светом. Звёзды — статичный узор (дёшево). */
 export function Sky({ height }: { height?: number }) {
   const { t } = useTheme();
   const { width, height: wh } = useWindowDimensions();
   const h = height ?? wh;
-  const stars = useMemo(() => {
-    let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    return Array.from({ length: 70 }, () => ({ x: rnd() * width, y: rnd() * h * 0.8, r: rnd() ** 3 * 1.4 + 0.35, o: 0.25 + rnd() * 0.65 }));
-  }, [width, h]);
+  const stars = useMemo(() => makeStars(width, h), [width, h]);
   return (
     <View style={[StyleSheet.absoluteFill, { backgroundColor: t.bg }]} pointerEvents="none">
       <LinearGradient colors={[t.bgTop, t.bg]} start={{ x: 0.7, y: 0 }} end={{ x: 0.4, y: 0.75 }} style={StyleSheet.absoluteFill} />

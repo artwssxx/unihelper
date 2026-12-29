@@ -6,7 +6,7 @@ import { Press } from "./Press";
 import { Txt } from "./Txt";
 
 /** Переключатель: подсветка переезжает пружиной. */
-export function Segmented<T extends string>({ items, value, onChange }: { items: { key: T; label: string }[]; value: T; onChange: (k: T) => void }) {
+export function Segmented<T extends string>({ items, value, onChange, noTranslate }: { items: { key: T; label: string }[]; value: T; onChange: (k: T) => void; noTranslate?: boolean }) {
   const { t } = useTheme();
   const [w, setW] = useState(0);
   const cell = w / items.length;
@@ -19,7 +19,7 @@ export function Segmented<T extends string>({ items, value, onChange }: { items:
       {cell > 0 && <Animated.View style={[styles.thumb, { width: cell, backgroundColor: t.dark ? t.surface2 : "#ffffff" }, a]} />}
       {items.map((it) => (
         <Press key={it.key} onPress={() => onChange(it.key)} haptic="select" scale={0.97} style={styles.item}>
-          <Txt v="small" color={it.key === value ? "ink" : "faint"}>{it.label}</Txt>
+          <Txt v="small" color={it.key === value ? "ink" : "faint"} noTranslate={noTranslate}>{it.label}</Txt>
         </Press>
       ))}
     </View>

@@ -9,6 +9,7 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { Icon } from "./Icon";
 import { Press } from "./Press";
 import { Txt } from "./Txt";
+import { tr } from "~/i18n";
 
 const BIG: { s: Section; img: number; tone: "blue" | "navy" }[] = [
   { s: S.mocks, img: require("../../assets/renders/plane.webp"), tone: "blue" },
@@ -26,7 +27,7 @@ export function LearnSheet({ open, onClose }: { open: boolean; onClose: () => vo
   const fade = useSharedValue(0);
   useEffect(() => {
     if (open) {
-      setShown(true);
+      setShown(true); // eslint-disable-line react-hooks/set-state-in-effect -- лист должен смонтироваться до анимации появления
       fade.value = withTiming(1, { duration: 220 });
       y.value = withSpring(0, { damping: 20, stiffness: 190, mass: 0.9 });
     } else if (shown) {
@@ -41,7 +42,7 @@ export function LearnSheet({ open, onClose }: { open: boolean; onClose: () => vo
   return (
     <Modal transparent visible statusBarTranslucent navigationBarTranslucent onRequestClose={onClose} animationType="none">
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(4,8,28,0.62)" }, back]}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Закрыть" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={tr("Закрыть")} />
       </Animated.View>
       <Animated.View style={[styles.sheet, { backgroundColor: t.bg, borderColor: t.line2, paddingBottom: ins.bottom + 96 }, sheet]}>
         <View style={[styles.grip, { backgroundColor: t.line2 }]} />
