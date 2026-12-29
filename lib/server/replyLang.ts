@@ -10,6 +10,6 @@ export function langOf(req: Request): Lang {
 
 export const LANG_RULE: Record<Lang, string> = {
   ru: "Все тексты для ученика пиши по-русски.",
-  uz: "Все тексты для ученика пиши на узбекском языке (латиница, буквы o‘ и g‘), просто и понятно.",
-  en: "Write all texts for the student in simple, clear English.",
+  uz: "Все тексты для ученика пиши на узбекском языке (латиница, буквы o‘ и g‘), просто и понятно. Ни одного слова кириллицей: контекст и знания даны по-русски — переводи их (грант → grant, вуз → OTM, аттестат → attestat).",
+  en: "Write all texts for the student in simple, clear English. No Cyrillic words: the context and knowledge are in Russian — translate them.",
 };
