@@ -1,7 +1,9 @@
-// Простой текст статьи: абзацы через пустую строку, «## » — подзаголовок, строки с «- » — список.
+// Простой текст статьи: абзацы через пустую строку, «## » — подзаголовок, строки с «- » — список, «> » — цитата.
 // Никакого HTML из текста: всё выводится как обычный текст, поэтому вставить разметку или скрипт нельзя.
+// Вид задаёт страница через className (журнал — .prose в components/blog/magazine.module.css: буквица у первого
+// абзаца, отбивки у подзаголовков и цитат). Здесь без стилей: разбор проверяется тестами без сборки CSS.
 
-type Block = { type: "h"; text: string } | { type: "p"; text: string } | { type: "ul"; items: string[] };
+type Block = { type: "h"; text: string } | { type: "p"; text: string } | { type: "ul"; items: string[] } | { type: "q"; text: string };
 
 export function parseBody(body: string): Block[] {
   const blocks: Block[] = [];
@@ -14,6 +16,11 @@ export function parseBody(body: string): Block[] {
     }
     if (lines.every((l) => l.startsWith("- "))) {
       blocks.push({ type: "ul", items: lines.map((l) => l.slice(2).trim()) });
+      continue;
+    }
+    // Цитата: каждая строка блока начинается с «> » — одна цитата (строки склеиваются пробелом).
+    if (lines.every((l) => l.startsWith("> "))) {
+      blocks.push({ type: "q", text: lines.map((l) => l.slice(2).trim()).join(" ") });
       continue;
     }
     for (const l of lines) {
@@ -30,31 +37,23 @@ export function headings(body: string): { id: string; text: string }[] {
     .map((b, i) => ({ id: `s${i + 1}`, text: b.text }));
 }
 
-export default function Prose({ body }: { body: string }) {
+export default function Prose({ body, className }: { body: string; className?: string }) {
   let h = 0;
   return (
-    <div className="space-y-5 text-[17px] leading-[1.75] text-body sm:text-[18px]">
+    <div className={className}>
       {parseBody(body).map((b, i) => {
         if (b.type === "h") {
           h++;
-          return (
-            <h2 key={i} id={`s${h}`} className="scroll-mt-6 pt-4 text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[28px]">
-              {b.text}
-            </h2>
-          );
+          return <h2 key={i} id={`s${h}`}>{b.text}</h2>;
         }
         if (b.type === "ul") {
           return (
-            <ul key={i} className="space-y-2.5">
-              {b.items.map((x, j) => (
-                <li key={j} className="flex gap-3">
-                  <span className="mt-[11px] h-2 w-2 flex-none rounded-full bg-orange sm:mt-[12px]" aria-hidden />
-                  <span>{x}</span>
-                </li>
-              ))}
+            <ul key={i}>
+              {b.items.map((x, j) => <li key={j}>{x}</li>)}
             </ul>
           );
         }
+        if (b.type === "q") return <blockquote key={i}><p>{b.text}</p></blockquote>;
         return <p key={i}>{b.text}</p>;
       })}
     </div>

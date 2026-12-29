@@ -3,21 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useWinter } from "@/lib/useSeason";
+import { RENDER, type Render } from "./renders";
 import s from "./sky.module.css";
 
-// Небо публичных страниц (блог, курсы, команда) — как на главной: ночью звёзды и метеор, утром воздушные шары,
+// Небо публичных страниц (курсы, команда; в блоге — только звёзды шапки журнала) — как на главной: ночью звёзды и метеор, утром воздушные шары,
 // самолётик и блики; объект — рендер Blender из public/landing; облака плывут двумя слоями. Вне экрана — пауза.
 
-export type Render = "fox" | "letter" | "coin" | "key" | "cup" | "plane";
-
-const RENDER: Record<Render, { src: string; winter?: string; w: number; h: number }> = {
-  fox: { src: "/landing/fox.webp", winter: "/landing/fox-winter.webp", w: 1476, h: 1714 },
-  letter: { src: "/landing/letter.webp", winter: "/landing/letter-gift.webp", w: 1245, h: 1095 },
-  coin: { src: "/landing/coin.webp", w: 1242, h: 1370 },
-  key: { src: "/landing/key.webp", w: 1130, h: 1388 },
-  cup: { src: "/landing/cup.webp", w: 793, h: 700 },
-  plane: { src: "/landing/plane.webp", w: 600, h: 390 },
-};
+export type { EditorialRender, LandingRender, Render } from "./renders";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 type V = CSSProperties & Record<`--${string}`, string>;
@@ -45,13 +37,14 @@ export function Spark({ x, y, size, d = 0 }: { x: number; y: number; size: numbe
 export type SkyVariant = "blog" | "courses" | "team" | "post" | "lesson";
 
 // Размер объекта на компьютере (--ow) и телефоне (--owm), высота его основания (--ob), где передние облака на телефоне (--cft).
-const OBJ_STYLE: Record<Render, Record<string, string>> = {
+const OBJ_STYLE: Partial<Record<Render, Record<string, string>>> = {
   fox: { ow: "clamp(240px, 25vw, 340px)", owm: "min(42vw, 168px)", ob: "10%", cft: "150px" },
   letter: { ow: "clamp(250px, 27vw, 370px)", owm: "min(48vw, 196px)", ob: "18%", cft: "120px" },
   coin: { ow: "clamp(220px, 22vw, 310px)", owm: "min(40vw, 160px)", ob: "14%", cft: "130px" },
   key: { ow: "clamp(200px, 21vw, 290px)", owm: "min(38vw, 150px)", ob: "12%", cft: "136px" },
   cup: { ow: "clamp(250px, 26vw, 360px)", owm: "min(46vw, 184px)", ob: "16%", cft: "122px" },
   plane: { ow: "clamp(240px, 26vw, 360px)", owm: "min(46vw, 184px)", ob: "30%", cft: "80px" },
+  puzzle: { ow: "clamp(250px, 27vw, 370px)", owm: "min(48vw, 196px)", ob: "14%", cft: "124px" },
 };
 
 /**
@@ -71,7 +64,7 @@ export function SkyHero({ variant, obj, compact = false, children }: { variant: 
     return () => io.disconnect();
   }, []);
   return (
-    <section ref={ref} className={cx(s.hero, compact && s.compact, !obj && s.noObj)} style={obj ? vars({}, OBJ_STYLE[obj]) : undefined}>
+    <section ref={ref} className={cx(s.hero, compact && s.compact, !obj && s.noObj)} style={obj ? vars({}, OBJ_STYLE[obj] ?? {}) : undefined}>
       <div className={s.stars} aria-hidden="true" />
       <NightBits v={variant} />
       <DayBits v={variant} />

@@ -30,7 +30,7 @@ export default async function TeamPage() {
   return (
     <SkyPage>
       <main>
-        <SkyHero variant="team" obj="fox">
+        <SkyHero variant="team" obj="puzzle">
           <span className={s.kicker}>Команда</span>
           <TeamTitle className={s.h1} accentClassName={s.serif} />
           <p className={s.lead}>
@@ -98,7 +98,7 @@ export default async function TeamPage() {
             eyebrow="Команда"
             title={<span data-i18n-phrase>Хочешь помочь или стать <span className={s.serif}>частью команды?</span>{" "}</span>}
             text="Пишем уроки, проверяем данные о вузах и грантах, проводим ивенты для школьников. Если ты поступил на грант, преподаёшь или работаешь со школами — напиши нам."
-            art="plane"
+            art={null}
             actions={
               <>
                 <Link href="/demo#partners" className={cx(s.btn, s.pri)}>
