@@ -1,0 +1,30 @@
+{
+  "book": {
+    "width": 900,
+    "height": 728
+  },
+  "scroll": {
+    "width": 900,
+    "height": 484
+  },
+  "pencil": {
+    "width": 900,
+    "height": 784
+  },
+  "pen": {
+    "width": 900,
+    "height": 616
+  },
+  "compass": {
+    "width": 827,
+    "height": 887
+  },
+  "paper": {
+    "width": 795,
+    "height": 912
+  },
+  "puzzle": {
+    "width": 841,
+    "height": 769
+  }
+}

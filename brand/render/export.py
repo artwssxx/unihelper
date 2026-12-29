@@ -80,24 +80,25 @@ for layer in ('back', 'front'):
             # облегчённая версия для телефонов (подставляется в globals.css при ширине ≤ 860 px)
             save(im.resize((1600, round(1600 * im.height / im.width)), Image.LANCZOS), f'cloud-{layer}{suffix}-m', q=86)
 
-# Объекты страницы ивентов (brand/render/events.py) → public/landing/events/ + sizes.json для width/height в <Image>.
-EVENTS = ('ticket', 'medal', 'calendar', 'megaphone', 'badge', 'portfolio')
-ev_sizes = {}
-for k in EVENTS:
+# Объекты страницы ивентов (brand/render/events.py) → public/landing/events/, блога и команды (editorial.py) → public/landing/editorial/,
+# у каждой папки sizes.json для width/height в <Image>.
+import json
+for folder, names in (('events', ('ticket', 'medal', 'calendar', 'megaphone', 'badge', 'portfolio')), ('editorial', ('book', 'scroll', 'pencil', 'pen', 'compass', 'paper', 'puzzle'))):
+  ev_sizes = {}
+  for k in names:
     if has(k):
-        os.makedirs(P + 'events', exist_ok=True)
+        os.makedirs(P + folder, exist_ok=True)
         im = load(k); c = im.crop(union([im], round(im.width * 0.03)))
         if c.width > 900:
             c = c.resize((900, round(900 * c.height / c.width)), Image.LANCZOS)
-        c.save(P + 'events/' + k + '.webp', 'WEBP', quality=90, method=6)
+        c.save(P + folder + '/' + k + '.webp', 'WEBP', quality=90, method=6)
         ev_sizes[k] = {'width': c.width, 'height': c.height}
-        sizes['events/' + k] = c.size
-if ev_sizes:
-    import json
+        sizes[folder + '/' + k] = c.size
+  if ev_sizes:
     prev = {}
-    if os.path.exists(P + 'events/sizes.json'):
-        prev = json.load(open(P + 'events/sizes.json'))
-    json.dump({**prev, **ev_sizes}, open(P + 'events/sizes.json', 'w'), indent=2)
+    if os.path.exists(P + folder + '/sizes.json'):
+        prev = json.load(open(P + folder + '/sizes.json'))
+    json.dump({**prev, **ev_sizes}, open(P + folder + '/sizes.json', 'w'), indent=2)
 
 for k, v in sizes.items():
     print(f'{k}: {v[0]}×{v[1]}')
