@@ -1,0 +1,26 @@
+{
+  "ticket": {
+    "width": 900,
+    "height": 442
+  },
+  "medal": {
+    "width": 614,
+    "height": 1233
+  },
+  "calendar": {
+    "width": 744,
+    "height": 787
+  },
+  "megaphone": {
+    "width": 900,
+    "height": 705
+  },
+  "badge": {
+    "width": 443,
+    "height": 1246
+  },
+  "portfolio": {
+    "width": 711,
+    "height": 674
+  }
+}

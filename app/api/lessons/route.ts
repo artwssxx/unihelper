@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import type { Lesson } from "@/lib/content/lessons";
 import { getContent } from "@/lib/server/contentStore";
-import { limitsFor } from "@/lib/server/plan";
+import { limitsForRequest } from "@/lib/server/plan";
+import { getUser } from "@/lib/server/auth";
 import { getQuestion, isCorrect, toPublic } from "@/lib/mocks/engine";
 import { gradeQuestion, publicQuestion } from "@/lib/quiz";
 import { awardLesson } from "@/lib/server/coins";
@@ -14,7 +15,7 @@ export async function GET(req: Request) {
   const id = new URL(req.url).searchParams.get("id");
   const l = ((await getContent("lessons")) as Lesson[]).find((x) => x.id === id);
   if (!l) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (l.isPro && !limitsFor(req).proLessons) return NextResponse.json({ error: "pro_required" }, { status: 402 });
+  if (l.isPro && !(await limitsForRequest(req, req.headers.get("authorization") ? (await getUser(req).catch(() => null))?.id : null)).proLessons) return NextResponse.json({ error: "pro_required" }, { status: 402 });
   const seed = randomInt(1, 2 ** 31 - 1);
   return NextResponse.json({
     questions: l.quiz.map((q) => getQuestion(q)).filter(Boolean).map((q) => toPublic(q!)),
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const l = ((await getContent("lessons")) as Lesson[]).find((x) => x.id === parsed.data.id);
   if (!l) return NextResponse.json({ error: "not_found" }, { status: 404 });
-  if (l.isPro && !limitsFor(req).proLessons) return NextResponse.json({ error: "pro_required" }, { status: 402 });
+  if (l.isPro && !(await limitsForRequest(req, req.headers.get("authorization") ? (await getUser(req).catch(() => null))?.id : null)).proLessons) return NextResponse.json({ error: "pro_required" }, { status: 402 });
   const results = l.quiz.filter((qid) => getQuestion(qid)).map((qid) => {
     const q = getQuestion(qid)!;
     return { id: qid, correct: isCorrect(q, parsed.data.answers[qid]), answer: q.answer, explanation: q.explanation };

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cover, fmtDate, PostMeta } from "@/components/site/Blog";
+import * as I from "@/components/icons";
+import { fmtDate, PostCard, postArt, PostMeta } from "@/components/site/Blog";
 import Prose, { headings } from "@/components/site/Prose";
-import { ProfileCta, ShareTelegram, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import StickyCta from "@/components/site/StickyCta";
-import { BackLink } from "@/components/ui/PageHeader";
+import { ShareTelegram } from "@/components/site/SiteChrome";
+import { SkyHero } from "@/components/site/Sky";
+import { cx, SectionHead, SkyCta, SkyPage } from "@/components/site/SkyParts";
+import s from "@/components/site/sky.module.css";
 import { publishedPosts } from "@/lib/server/blog";
 import { SITE_URL } from "@/lib/site";
 
@@ -44,56 +46,69 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     publisher: { "@type": "Organization", name: "UniHelper" },
     mainEntityOfPage: `${SITE_URL}/blog/${p.id}`,
   };
+  const url = `${SITE_URL}/blog/${p.id}`;
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader active="/blog" />
+    <SkyPage active="/blog" sticky>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <main className="mx-auto max-w-[1180px] px-4 pt-4 sm:px-6 sm:pt-6">
-        <BackLink href="/blog" label="Все статьи" />
-        <div className="mt-4 grid gap-10 lg:grid-cols-[minmax(0,720px)_1fr]">
-          <article className="min-w-0">
-            <PostMeta p={p} />
-            <h1 className="mt-4 text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[46px]">{p.title}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-body sm:text-xl">{p.excerpt}</p>
-            <Cover p={p} slim className="mt-6 hidden sm:block" />
-            <div className="mt-8"><Prose body={p.body} /></div>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-              <p className="text-sm text-muted">{p.author} · {fmtDate(p.publishedAt)}</p>
-              <ShareTelegram url={`${SITE_URL}/blog/${p.id}`} text={p.title} />
-            </div>
-          </article>
-          <aside className="hidden space-y-5 lg:block">
+      <main>
+        <SkyHero variant="post" obj={postArt(p)} compact>
+          <Link href="/blog" className={s.back}>
+            <I.ChevronLeft size={18} />
+            Все статьи
+          </Link>
+          <div className="mt-6"><PostMeta p={p} /></div>
+          <h1 className={s.h1}>{p.title}</h1>
+          <p className={s.lead}>{p.excerpt}</p>
+        </SkyHero>
+
+        <div className={s.wrap}>
+          {/* Содержание — справа, если в статье больше одного подзаголовка; иначе статья — одной колонкой по центру. */}
+          <div className={toc.length > 1 ? "grid gap-8 lg:grid-cols-[minmax(0,780px)_minmax(0,1fr)] xl:gap-12" : "mx-auto max-w-[820px]"}>
+            <article className={cx(s.panel, s.paper, "min-w-0")}>
+              <Prose body={p.body} />
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+                <p className={cx(s.faint, "text-sm font-semibold")}>{p.author} · {fmtDate(p.publishedAt)}</p>
+                <ShareTelegram url={url} text={p.title} />
+              </div>
+            </article>
             {toc.length > 1 && (
-              <nav className="card sticky top-6" aria-label="Содержание статьи">
-                <div className="text-xs font-extrabold tracking-[0.14em] text-muted">СОДЕРЖАНИЕ</div>
-                <ol className="mt-3 space-y-2 text-sm">
-                  {toc.map((h) => (
-                    <li key={h.id}><a href={`#${h.id}`} className="font-semibold text-body hover:text-primary">{h.text}</a></li>
-                  ))}
-                </ol>
-              </nav>
+              <aside className="hidden lg:block">
+                <nav className={cx(s.panel, s.toc)} aria-label="Содержание статьи">
+                  <span className={s.eyebrow}>Содержание</span>
+                  <ol>
+                    {toc.map((h, i) => (
+                      <li key={h.id}>
+                        <a href={`#${h.id}`}>
+                          <span aria-hidden="true">{i + 1}</span>
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </aside>
             )}
-          </aside>
+          </div>
+
+          <SkyCta
+            className={s.sec}
+            eyebrow="Бесплатно"
+            title={<span data-i18n-phrase>Оцени свой <span className={s.serif}>профиль</span>{" "}</span>}
+            text="Узнай, какие программы и гранты тебе подходят и что усилить. Бесплатно: вход через Telegram, Google или почту, потом анкета на 3 минуты."
+            art="key"
+          />
+
+          {more.length > 0 && (
+            <section className={s.sec} aria-labelledby="more">
+              <SectionHead id="more" eyebrow="Блог" title="Ещё почитать" />
+              <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {more.map((x) => <PostCard key={x.id} p={x} as="h3" />)}
+              </div>
+            </section>
+          )}
         </div>
-        <div className="mt-12 max-w-[720px]"><ProfileCta /></div>
-        {more.length > 0 && (
-          <section className="mt-14 space-y-4">
-            <h2 className="text-xl font-extrabold tracking-tight">Ещё почитать</h2>
-            <div className="grid gap-5 md:grid-cols-3">
-              {more.map((x) => (
-                <Link key={x.id} href={`/blog/${x.id}`} className="card group flex flex-col gap-2">
-                  <PostMeta p={x} />
-                  <h3 className="text-lg font-extrabold leading-snug group-hover:text-primary">{x.title}</h3>
-                  <p className="line-clamp-2 text-sm text-body">{x.excerpt}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
-      <SiteFooter />
-      <StickyCta />
-    </div>
+    </SkyPage>
   );
 }

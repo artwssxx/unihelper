@@ -36,6 +36,27 @@ function mergeDays(a: DaysMap, b: DaysMap): DaysMap {
   return Object.fromEntries(Object.keys(out).sort().slice(-120).map((k) => [k, out[k]]));
 }
 
+/** Поля практики: удалённое, карточки ошибок с текстами, колоды флеш-карточек, их прогресс и учёт дней. */
+export type PracticeFields = Pick<Stored, "removed" | "cards" | "cardTexts" | "flashDecks" | "flash" | "flashDays">;
+
+/**
+ * Слияние практики двух копий (браузер и аккаунт, приложение и аккаунт) по тем же правилам, что в mergeStates:
+ * удалённое — объединяем, карточки ошибок и колоды — более свежая запись, прогресс карточки — с более поздним ответом,
+ * учёт дня — максимум (лимиты новых не превышаются). Приложение сливает свои ещё не отправленные ответы так же.
+ */
+export function mergePractice(remote: PracticeFields, local: PracticeFields): PracticeFields {
+  const removed = [...new Set([...(remote.removed ?? []), ...(local.removed ?? [])])].slice(-300);
+  const alive = <T extends { id: string }>(xs: T[] | undefined) => xs?.filter((x) => !removed.includes(x.id));
+  return {
+    removed: removed.length ? removed : undefined,
+    cards: remote.cards || local.cards ? newest(remote.cards, local.cards, (x) => x.id) : undefined,
+    cardTexts: remote.cardTexts || local.cardTexts ? { ...(local.cardTexts ?? {}), ...(remote.cardTexts ?? {}) } : undefined,
+    flashDecks: remote.flashDecks || local.flashDecks ? alive(newest(remote.flashDecks, local.flashDecks, (x) => x.id)) : undefined,
+    flash: remote.flash || local.flash ? mergeFlash(remote.flash ?? {}, local.flash ?? {}) : undefined,
+    flashDays: remote.flashDays || local.flashDays ? mergeDays(remote.flashDays ?? {}, local.flashDays ?? {}) : undefined,
+  };
+}
+
 /**
  * preferLocal — в браузере есть изменения, которые ещё не дошли до аккаунта (сохранили и сразу обновили
  * страницу): тогда профиль, контакты и портфолио берём из браузера, иначе — из аккаунта.
@@ -62,17 +83,13 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     lessonNotes: remote.lessonNotes || l.lessonNotes ? mergeNotes(remote.lessonNotes, l.lessonNotes) : undefined,
     essays: byKey(remote.essays, l.essays, (x) => x.id),
-    removed: removed.length ? removed : undefined,
-    cards: remote.cards || l.cards ? newest(remote.cards, l.cards, (x) => x.id) : undefined,
-    cardTexts: remote.cardTexts || l.cardTexts ? { ...(l.cardTexts ?? {}), ...(remote.cardTexts ?? {}) } : undefined,
+    // Удалённое, карточки ошибок, колоды и прогресс флеш-карточек — общие правила с приложением (mergePractice).
+    ...mergePractice(remote, l),
     activities: remote.activities || l.activities ? alive(newest(remote.activities, l.activities, (x) => x.id)) : undefined,
     essayDocs: remote.essayDocs || l.essayDocs ? alive(newest(remote.essayDocs, l.essayDocs, (x) => x.id)) : undefined,
     practice: remote.practice || l.practice
       ? { entries: newest(remote.practice?.entries, l.practice?.entries, (x) => x.day).sort((x, y) => x.day.localeCompare(y.day)).slice(-60), ideas: [...new Set([...(remote.practice?.ideas ?? []), ...(l.practice?.ideas ?? [])])].slice(-40) }
       : undefined,
-    flashDecks: remote.flashDecks || l.flashDecks ? alive(newest(remote.flashDecks, l.flashDecks, (x) => x.id)) : undefined,
-    flash: remote.flash || l.flash ? mergeFlash(remote.flash ?? {}, l.flash ?? {}) : undefined,
-    flashDays: remote.flashDays || l.flashDays ? mergeDays(remote.flashDays ?? {}, l.flashDays ?? {}) : undefined,
     // Speaking: только баллы; старые записи и записи с другого устройства приводим к одной форме (lib/speakingHistory.ts).
     speaking: remote.speaking || l.speaking ? cleanSpeaking([remote.speaking, l.speaking].flatMap((x) => (Array.isArray(x) ? x : []))) : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),

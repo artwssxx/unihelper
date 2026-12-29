@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { requestPlan } from "@/lib/server/plan";
 import { z } from "zod";
 import { parseCards } from "@/lib/flashcards";
 import { aiEnabled } from "@/lib/server/ai";
 import { generateDeck } from "@/lib/server/flashAi";
-import { clientKey, takeQuota } from "@/lib/server/rateLimit";
+import { takeQuota } from "@/lib/server/rateLimit";
 import { langOf } from "@/lib/server/replyLang";
 
 export const maxDuration = 60;
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
   const pairs = text ? parseCards(text, 200) : [];
   if (pairs.length >= 3) return NextResponse.json({ title: topic?.trim() || "Колода из текста", cards: pairs, source: "parsed" });
   if (!aiEnabled()) return NextResponse.json({ error: "no_ai", cards: [] }, { status: 503 });
-  if (!takeQuota(clientKey(req) + ":flashdeck", 5).ok) return NextResponse.json({ error: "limit", cards: [] }, { status: 429 });
+  if (!takeQuota((await requestPlan(req)).key + ":flashdeck", 5).ok) return NextResponse.json({ error: "limit", cards: [] }, { status: 429 });
   try {
     const deck = await generateDeck({ topic: topic?.trim(), text: text?.trim(), count, lang: langOf(req) });
     if (deck.cards.length < 3) return NextResponse.json({ error: "empty", cards: [] }, { status: 502 });

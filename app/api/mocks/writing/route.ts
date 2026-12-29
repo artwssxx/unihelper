@@ -6,8 +6,8 @@ import { isClosed, markInterrupted } from "@/lib/mocks/attemptStore";
 import { writingTasks } from "@/lib/mocks/bank/ieltsWriting";
 import { verify } from "@/lib/mocks/token";
 import { aiEnabled, evaluateWriting } from "@/lib/server/ai";
-import { clientKey, takeQuota } from "@/lib/server/rateLimit";
-import { limitsFor } from "@/lib/server/plan";
+import { takeQuota } from "@/lib/server/rateLimit";
+import { requestPlan } from "@/lib/server/plan";
 import { consumeUnlock } from "@/lib/server/coins";
 
 export const maxDuration = 60;
@@ -17,6 +17,7 @@ const body = z.object({ token: z.string().max(200_000), task1: z.string().max(80
 const words = (s: string) => (s.trim().match(/\S+/g) ?? []).length;
 
 export async function POST(req: Request) {
+  const who = await requestPlan(req);
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const st = verify(parsed.data.token);
@@ -38,9 +39,9 @@ export async function POST(req: Request) {
     minWords: { task1: TASK1.minWords, task2: TASK2.minWords },
   };
   if (!aiEnabled()) return NextResponse.json({ ...base, ai: false });
-  if (!limitsFor(req).writingAi && !(await consumeUnlock(req, "writing_ai"))) return NextResponse.json({ ...base, ai: false, pro: true });
+  if (!who.limits.writingAi && !(await consumeUnlock(req, "writing_ai"))) return NextResponse.json({ ...base, ai: false, pro: true });
   // Free: до 5 проверок Writing в день на клиента (Pro — больше, когда появится оплата).
-  if (!takeQuota(clientKey(req) + ":writing", 5).ok) return NextResponse.json({ ...base, ai: false, limit: true });
+  if (!takeQuota(who.key + ":writing", 5).ok) return NextResponse.json({ ...base, ai: false, limit: true });
   try {
     const [e1, e2] = await Promise.all([
       task1.trim() ? evaluateWriting(1, TASK1.prompt, task1, langOf(req)) : null,

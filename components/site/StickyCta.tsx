@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
+import sky from "./sky.module.css";
 
 /**
- * Закреплённая снизу кнопка «Оценить профиль» на телефоне (блог, курсы). Появляется после прокрутки первого экрана
+ * Закреплённая снизу кнопка-«таблетка» «Оценить профиль» на телефоне (блог, курсы), как на главной. Появляется после прокрутки первого экрана
  * и прячется, когда виден призыв ProfileCta или подвал (элементы с data-sticky-stop) — не закрывает конец страницы.
  * Вошедшим не нужна (guest-only).
  */
@@ -37,13 +38,10 @@ export default function StickyCta() {
   }, []);
 
   return (
-    <div
-      aria-hidden={!show}
-      className={`guest-only fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 sm:hidden ${show ? "translate-y-0" : "pointer-events-none translate-y-[130%]"}`}
-    >
-      <Link href="/quiz" tabIndex={show ? undefined : -1} className="btn-primary w-full">
+    <div aria-hidden={!show} className={`guest-only ${sky.mcta} ${show ? sky.mctaOn : ""}`}>
+      <Link href="/quiz" tabIndex={show ? undefined : -1} className={`${sky.btn} ${sky.pri}`}>
         Оценить профиль
-        <I.ArrowRight />
+        <I.ArrowRight size={18} />
       </Link>
     </div>
   );

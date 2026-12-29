@@ -393,15 +393,18 @@ export const sttAvailable = () => Boolean(process.env.GROQ_API_KEY || process.en
 // Подсказка для Whisper: с ней он не вычищает «um», «uh» и повторы — они важны для оценки беглости.
 const STT_PROMPT = "Umm, let me think... uh, well, I, I mean, like, it's, hmm, it's quite interesting.";
 
-async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false): Promise<Transcript> {
+/** Распознавание вопроса голосом (Юни): любой язык ученика (ru/uz/en), без подсказки про IELTS. */
+export type SttMode = "ielts" | "free";
+
+async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false, mode: SttMode = "ielts"): Promise<Transcript> {
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(audio.bytes)], { type: audio.mime }), audio.name);
   form.append("model", process.env.GROQ_STT_MODEL || "whisper-large-v3-turbo");
   form.append("response_format", "verbose_json");
-  form.append("language", "en");
+  if (mode === "ielts") form.append("language", "en");
   form.append("temperature", "0");
   // Строгий режим (чтение вслух): без подсказки, чтобы модель меньше «додумывала» правильные слова.
-  if (!strict) form.append("prompt", STT_PROMPT);
+  if (!strict && mode === "ielts") form.append("prompt", STT_PROMPT);
   const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
     method: "POST", headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` }, body: form, signal: AbortSignal.timeout(30_000),
   });
@@ -417,7 +420,7 @@ async function groqWhisper(audio: { bytes: Uint8Array; mime: string; name: strin
 
 const STT_STRICT = "Transcribe exactly what the speaker says, word by word, as it sounds. The speaker is a language learner reading a text: if a word is mispronounced so that it sounds like a different word or a non-word (for example 'tree' instead of 'three', 'wery' instead of 'very'), write what you actually hear. Never correct the speaker and never complete the text from memory. Output only the transcript.";
 
-async function geminiStt(audio: { bytes: Uint8Array; mime: string }, strict = false): Promise<Transcript> {
+async function geminiStt(audio: { bytes: Uint8Array; mime: string }, strict = false, mode: SttMode = "ielts"): Promise<Transcript> {
   // OpenAI-совместимый endpoint Gemini (как у остальных вызовов): аудио — частью сообщения (input_audio).
   const models = list(process.env.GEMINI_STT_MODELS, ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]);
   const format = audio.mime.includes("wav") ? "wav" : audio.mime.includes("mpeg") ? "mp3" : audio.mime.split("/")[1];
@@ -429,7 +432,7 @@ async function geminiStt(audio: { bytes: Uint8Array; mime: string }, strict = fa
       body: JSON.stringify({
         model, temperature: 0,
         messages: [{ role: "user", content: [
-          { type: "text", text: strict ? STT_STRICT : "Transcribe this English speech verbatim. Keep filler words (um, uh, er), repetitions and self-corrections exactly as spoken. Do not correct grammar or add words. Output only the transcript. If there is no speech, output nothing." },
+          { type: "text", text: mode === "free" ? "Transcribe this speech verbatim in the language it is spoken in (usually Russian, Uzbek or English; Uzbek — in Latin script). Output only the transcript. If there is no speech, output nothing." : strict ? STT_STRICT : "Transcribe this English speech verbatim. Keep filler words (um, uh, er), repetitions and self-corrections exactly as spoken. Do not correct grammar or add words. Output only the transcript. If there is no speech, output nothing." },
           { type: "input_audio", input_audio: { data: Buffer.from(audio.bytes).toString("base64"), format } },
         ] }],
       }),
@@ -447,18 +450,18 @@ async function geminiStt(audio: { bytes: Uint8Array; mime: string }, strict = fa
 }
 
 /** Распознать речь: сначала Groq Whisper, при ошибке — Gemini. strict — для чтения вслух (без исправлений). */
-export async function transcribe(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false): Promise<Transcript> {
+export async function transcribe(audio: { bytes: Uint8Array; mime: string; name: string }, strict = false, mode: SttMode = "ielts"): Promise<Transcript> {
   const errors: string[] = [];
   if (process.env.GROQ_API_KEY) {
     try {
-      return await groqWhisper(audio, strict);
+      return await groqWhisper(audio, strict, mode);
     } catch (e) {
       errors.push((e as Error).message);
     }
   }
   if (process.env.GEMINI_API_KEY) {
     try {
-      return await geminiStt(audio, strict);
+      return await geminiStt(audio, strict, mode);
     } catch (e) {
       errors.push((e as Error).message);
     }

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { slugifyOrg, type Org } from "@/lib/community";
 import { communityCtx, hasProfile, isResponse, needProfile } from "@/lib/server/community";
-import { limitsFor } from "@/lib/server/plan";
+import { requestPlan } from "@/lib/server/plan";
 import { takeQuota } from "@/lib/server/rateLimit";
 
 type OrgRow = { id: string; slug: string; name: string; kind: Org["kind"]; city: string | null; description: string; verified: boolean; owner_id: string | null };
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   if (!takeQuota(`id:${c.user.id}:orgs`, 5).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid", message: "Название от 3 символов и описание от 10 символов." }, { status: 400 });
-  const limit = limitsFor(req).communityOrgs;
+  const limit = (await requestPlan(req)).limits.communityOrgs;
   const { count } = await c.db.from("community_orgs").select("id", { count: "exact", head: true }).eq("owner_id", c.user.id);
   if ((count ?? 0) >= limit) return NextResponse.json({ error: "limit", message: `Можно создать до ${limit} организаций на вашем тарифе.` }, { status: 402 });
 

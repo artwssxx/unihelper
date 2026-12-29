@@ -5,8 +5,8 @@ import { ruleCheck as legacyRuleCheck } from "@/lib/essayRules";
 import { goalFamily, ruleCheck, rulePractice, ruleRead, ruleUni, wordCount, PRACTICE_MIN_WORDS } from "@/lib/essayKit";
 import { aiEnabled, checkEssay } from "@/lib/server/ai";
 import { runCheck, runDeepRead, runPractice, runUniReview } from "@/lib/server/essayAi";
-import { clientKey, takeQuota } from "@/lib/server/rateLimit";
-import { limitsFor } from "@/lib/server/plan";
+import { takeQuota } from "@/lib/server/rateLimit";
+import { requestPlan } from "@/lib/server/plan";
 import { consumeUnlock } from "@/lib/server/coins";
 
 export const maxDuration = 60;
@@ -24,6 +24,7 @@ const body = z.object({
 });
 
 export async function POST(req: Request) {
+  const who = await requestPlan(req);
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const { mode, prompt, text, programs, theme } = parsed.data;
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
   // Практика дня: отдельный лимит — 3 оценки в день.
   if (mode === "practice") {
     if (wordCount(text) < PRACTICE_MIN_WORDS) return NextResponse.json({ error: "short" }, { status: 400 });
-    if (!aiEnabled() || !takeQuota(clientKey(req) + ":practice", 3).ok) return NextResponse.json({ eval: rulePractice(text), limited: aiEnabled() });
+    if (!aiEnabled() || !takeQuota(who.key + ":practice", 3).ok) return NextResponse.json({ eval: rulePractice(text), limited: aiEnabled() });
     try {
       return NextResponse.json({ eval: await runPractice(theme ?? "", text, lang) });
     } catch (err) {
@@ -45,8 +46,8 @@ export async function POST(req: Request) {
 
   if (text.trim().length < 50) return NextResponse.json({ error: "short" }, { status: 400 });
   // Лимит ИИ-разборов эссе по тарифу (в памяти сервера); сверх лимита — разовое открытие за UniCoins.
-  const limit = limitsFor(req).essayAiPerMonth;
-  const allowed = aiEnabled() && (takeQuota(clientKey(req) + ":essay:" + limit, limit).ok || (await consumeUnlock(req, "essay_check")));
+  const limit = who.limits.essayAiPerMonth;
+  const allowed = aiEnabled() && (takeQuota(who.key + ":essay:" + limit, limit).ok || (await consumeUnlock(req, "essay_check")));
   const limited = aiEnabled() && !allowed;
 
   if (!mode) {

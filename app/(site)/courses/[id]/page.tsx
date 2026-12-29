@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import * as I from "@/components/icons";
 import LessonCalc from "@/components/lessons/LessonCalc";
 import LessonQuiz from "@/components/lessons/LessonQuiz";
-import { ProfileCta, ShareTelegram, SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import StickyCta from "@/components/site/StickyCta";
-import PageHeader from "@/components/ui/PageHeader";
+import { COURSE_LOOK } from "@/components/site/Courses";
+import { ShareTelegram } from "@/components/site/SiteChrome";
+import { SkyHero } from "@/components/site/Sky";
+import { cx, SkyCta, SkyPage } from "@/components/site/SkyParts";
+import s from "@/components/site/sky.module.css";
 import { COURSES, type Lesson } from "@/lib/content/lessons";
 import { getContent } from "@/lib/server/contentStore";
 import { SITE_URL } from "@/lib/site";
@@ -37,71 +39,124 @@ export default async function PublicLesson({ params }: { params: Promise<{ id: s
   if (!lesson) notFound();
   const course = COURSES.find((c) => c.id === lesson.courseId);
   const siblings = lessons.filter((l) => l.courseId === lesson.courseId);
-  const next = siblings[siblings.findIndex((l) => l.id === lesson.id) + 1];
+  const idx = siblings.findIndex((l) => l.id === lesson.id);
+  const next = siblings[idx + 1];
+  const look = course ? COURSE_LOOK[course.topic] : null;
+  const hasQuiz = lesson.quiz.length + (lesson.questions?.length ?? 0) > 0;
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader active="/courses" />
-      <main className="calc-shift mx-auto max-w-[860px] space-y-6 px-4 pt-4 sm:px-6 sm:pt-6">
-        <PageHeader
-          back={{ href: "/courses", label: course?.title ?? "Курсы" }}
-          eyebrow={<span className="uppercase">{`${course?.topic ?? "Урок"} · ${lesson.minutes} мин`}</span>}
-          title={lesson.title}
-          actions={course?.topic === "SAT Math" && !lesson.isPro ? <LessonCalc /> : undefined}
-        />
-
-        {lesson.isPro ? (
-          <div className="card space-y-3">
-            <span className="pill gap-1 bg-line-3 text-muted"><I.Lock size={12} />Урок Pro</span>
-            <p className="text-body">Этот урок входит в тариф Pro: полный конспект, мини-тест с разбором и рекомендации по твоим ошибкам в моках.</p>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-body">
-              {lesson.summary.slice(0, 1).map((s, i) => <li key={i}>{s}</li>)}
-            </ul>
-            <div className="flex flex-wrap gap-2">
-              <Link href="/pricing" className="btn-primary">Смотреть тарифы</Link>
-              <Link href="/courses" className="btn-secondary">Бесплатные уроки</Link>
-            </div>
-          </div>
-        ) : (
-          <>
-            <section className="card space-y-3" aria-labelledby="summary">
-              <h2 id="summary" className="text-lg font-extrabold">{`Главное за ${lesson.minutes} минут`}</h2>
-              <ol className="space-y-3">
-                {lesson.summary.map((s, i) => (
-                  <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-body">
-                    <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary-soft text-sm font-extrabold text-primary-ink">{i + 1}</span>
-                    <span>{s}</span>
-                  </li>
-                ))}
-              </ol>
-              {!lesson.videoId && <p className="text-xs text-muted">Видео к уроку снимается. Пока — конспект и тест.</p>}
-            </section>
-            {lesson.quiz.length + (lesson.questions?.length ?? 0) > 0 && (
-              <section className="space-y-3" aria-labelledby="quiz">
-                <h2 id="quiz" className="text-xl font-extrabold">Проверь себя</h2>
-                <LessonQuiz lessonId={lesson.id} />
-              </section>
-            )}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-body">Урок пригодится другу? Отправь ссылку — урок открывается без регистрации.</p>
-              <ShareTelegram url={`${SITE_URL}/courses/${lesson.id}`} text={`${lesson.title} — бесплатный урок UniHelper`} />
-            </div>
-          </>
-        )}
-
-        {next && (
-          <Link href={`/courses/${next.id}`} className="card flex items-center justify-between gap-3 hover:border-primary">
-            <span className="min-w-0">
-              <span className="block text-xs font-bold uppercase tracking-[0.1em] text-muted">Следующий урок</span>
-              <span className="mt-0.5 block font-extrabold">{next.title}</span>
-            </span>
-            <I.ChevronRight className="flex-none text-primary" />
+    <SkyPage active="/courses" sticky>
+      <main>
+        <SkyHero variant="lesson" obj={look?.art} compact>
+          <Link href="/courses" className={s.back}>
+            <I.ChevronLeft size={18} />
+            {course?.title ?? "Курсы"}
           </Link>
-        )}
-        <ProfileCta text="Сохраняй прогресс, получай уроки по своим ошибкам в моках и план подготовки по месяцам — бесплатно." />
+          <div className="mt-6"><span className={s.kicker}>{`${course?.topic ?? "Урок"} · ${lesson.minutes} мин`}</span></div>
+          <h1 className={s.h1}>{lesson.title}</h1>
+          {/* Уроки курса: где ты и что дальше (уроки Pro — с замком). На широком экране — списком справа. */}
+          {siblings.length > 1 && (
+            <div className="mt-6 lg:hidden">
+              <nav className={s.steps} aria-label="Уроки курса">
+                <span className={cx(s.faint, "mr-1 text-sm font-bold")}>{`Урок ${idx + 1} из ${siblings.length}`}</span>
+                {siblings.map((l, i) => (
+                  <Link key={l.id} href={`/courses/${l.id}`} className={s.step} aria-current={l.id === lesson.id ? "page" : undefined} aria-label={l.title} title={l.title}>
+                    {i + 1}
+                    {l.isPro && <I.Lock size={12} />}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          )}
+          {course?.topic === "SAT Math" && !lesson.isPro && <div className="mt-5"><LessonCalc /></div>}
+        </SkyHero>
+
+        <div className={s.wrap}>
+          <div className="calc-shift grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-10">
+            <div className="min-w-0 space-y-6">
+              {lesson.isPro ? (
+                <section className={cx(s.panel, "p-6 sm:p-9")} aria-label="Урок Pro">
+                  <span className={s.tagPro}><I.Lock size={12} />Урок Pro</span>
+                  <p className={cx(s.muted, "mt-4 text-[16px] leading-relaxed")}>Этот урок входит в тариф Pro: полный конспект, мини-тест с разбором и рекомендации по твоим ошибкам в моках.</p>
+                  <ol className={s.points}>
+                    {lesson.summary.slice(0, 1).map((t, i) => (
+                      <li key={i}><b aria-hidden="true">{i + 1}</b><span>{t}</span></li>
+                    ))}
+                  </ol>
+                  <div className={s.btns}>
+                    <Link href="/pricing" className={cx(s.btn, s.pri)}>Смотреть тарифы</Link>
+                    <Link href="/courses" className={cx(s.btn, s.ghost)}>Бесплатные уроки</Link>
+                  </div>
+                </section>
+              ) : (
+                <>
+                  <section className={cx(s.panel, "p-6 sm:p-9")} aria-labelledby="summary">
+                    <span className={s.eyebrow}>Конспект</span>
+                    <h2 id="summary" className={cx(s.h3, s.h3l, "mt-2")}>{`Главное за ${lesson.minutes} минут`}</h2>
+                    <ol className={s.points}>
+                      {lesson.summary.map((t, i) => (
+                        <li key={i}><b aria-hidden="true">{i + 1}</b><span>{t}</span></li>
+                      ))}
+                    </ol>
+                    {!lesson.videoId && <p className={cx(s.faint, "mt-6 text-[13px]")}>Видео к уроку снимается. Пока — конспект и тест.</p>}
+                  </section>
+                  {hasQuiz && (
+                    <section className={cx(s.panel, "p-5 sm:p-9")} aria-labelledby="quiz">
+                      <span className={s.eyebrow}>Мини-тест</span>
+                      <h2 id="quiz" className={cx(s.h3, s.h3l, "mb-6 mt-2")}>Проверь себя</h2>
+                      <LessonQuiz lessonId={lesson.id} framed={false} />
+                    </section>
+                  )}
+                  <div className={cx(s.panel, "flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-7")}>
+                    <p className={cx(s.muted, "text-[15px]")}>Урок пригодится другу? Отправь ссылку — урок открывается без регистрации.</p>
+                    <ShareTelegram url={`${SITE_URL}/courses/${lesson.id}`} text={`${lesson.title} — бесплатный урок UniHelper`} />
+                  </div>
+                </>
+              )}
+
+              {next && (
+                <Link href={`/courses/${next.id}`} className={cx(s.nextCard, s.enamel, s.dots, look?.tone ?? s.tNavy)}>
+                  <span className="min-w-0">
+                    <small>Следующий урок</small>
+                    <b>{next.title}</b>
+                  </span>
+                  <span className={s.round}><I.ArrowRight size={20} /></span>
+                </Link>
+              )}
+            </div>
+
+            {course && siblings.length > 1 && (
+              <aside className={cx(s.lessonAside, s.panel, s.aside, "hidden lg:block")} aria-label="Уроки курса">
+                <div className={cx(s.asideHead, s.enamel, s.dots, look?.tone ?? s.tNavy)}>
+                  <small>{course.topic}</small>
+                  <b>{course.title}</b>
+                </div>
+                <ol className={s.lessons}>
+                  {siblings.map((l, i) => (
+                    <li key={l.id}>
+                      <Link href={`/courses/${l.id}`} className={s.lesson} aria-current={l.id === lesson.id ? "page" : undefined}>
+                        <span className={cx(s.num, l.isPro && l.id !== lesson.id && s.numPro)}>{l.isPro && l.id !== lesson.id ? <I.Lock size={14} /> : i + 1}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className={s.lessonTitle}>{l.title}</span>
+                          <span className={s.lessonMeta}>{`${l.minutes} мин`}{l.isPro && <span className={s.tagPro}><I.Lock size={11} />Pro</span>}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+            )}
+          </div>
+
+          <SkyCta
+            className={s.sec}
+            eyebrow="Бесплатно"
+            title={<span data-i18n-phrase>Учись по <span className={s.serif}>своему плану</span>{" "}</span>}
+            text="Сохраняй прогресс, получай уроки по своим ошибкам в моках и план подготовки по месяцам — бесплатно."
+            art={look?.art === "cup" ? "key" : "cup"}
+          />
+        </div>
       </main>
-      <SiteFooter />
-      <StickyCta />
-    </div>
+    </SkyPage>
   );
 }

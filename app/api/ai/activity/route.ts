@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { requestPlan } from "@/lib/server/plan";
 import { z } from "zod";
 import { DESC_MAX, ruleGrade, TITLE_MAX, type ActivityItem } from "@/lib/activities";
 import { aiEnabled } from "@/lib/server/ai";
 import { gradeItem } from "@/lib/server/activityAi";
-import { clientKey, takeQuota } from "@/lib/server/rateLimit";
+import { takeQuota } from "@/lib/server/rateLimit";
 import { langOf } from "@/lib/server/replyLang";
 
 export const maxDuration = 60;
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   const parsed = item.safeParse((await req.json().catch(() => null))?.item);
   if (!parsed.success) return NextResponse.json({ error: "invalid" }, { status: 400 });
   const it = parsed.data as ActivityItem;
-  if (!aiEnabled() || !takeQuota(clientKey(req) + ":activity", 25).ok) return NextResponse.json({ grade: ruleGrade(it), limited: aiEnabled() });
+  if (!aiEnabled() || !takeQuota((await requestPlan(req)).key + ":activity", 25).ok) return NextResponse.json({ grade: ruleGrade(it), limited: aiEnabled() });
   try {
     return NextResponse.json({ grade: await gradeItem(it, langOf(req)) });
   } catch (err) {

@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { requestPlan } from "@/lib/server/plan";
 import { langOf } from "@/lib/server/replyLang";
 import { z } from "zod";
 import { t } from "@/lib/i18n/ru";
 import { profileSchema } from "@/lib/profileSchema";
 import { aiEnabled, draftPortfolio } from "@/lib/server/ai";
-import { clientKey, takeQuota } from "@/lib/server/rateLimit";
+import { takeQuota } from "@/lib/server/rateLimit";
 
 export const maxDuration = 60;
 
@@ -25,7 +26,7 @@ export async function POST(req: Request) {
       .map((s) => ({ title: s.slice(0, 60), text: "" })),
     source: "rules",
   };
-  if (!aiEnabled() || !takeQuota(clientKey(req) + ":portfolio", 10).ok) return NextResponse.json(fallback);
+  if (!aiEnabled() || !takeQuota((await requestPlan(req)).key + ":portfolio", 10).ok) return NextResponse.json(fallback);
   try {
     return NextResponse.json({ ...(await draftPortfolio(p, langOf(req))), source: "ai" });
   } catch (err) {

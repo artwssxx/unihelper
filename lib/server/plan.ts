@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { LIMITS, TRIAL_DAYS, trialEligible, type Plan } from "@/lib/plans";
+import { LIMITS, TRIAL_DAYS, trialEligible, type Plan, type PlanLimits } from "@/lib/plans";
 import { supabaseAdmin } from "./supabase";
 
 // Тариф хранится в подписанной cookie «uh_plan» (её ставит сервер: тестовая активация Pro
@@ -88,4 +88,17 @@ export async function savePlanForUser(userId: string, plan: Plan, expiresAt: num
   const db = supabaseAdmin();
   if (!db) return;
   await db.from("user_state").upsert({ user_id: userId, plan, plan_expires_at: expiresAt ? new Date(expiresAt).toISOString() : null, plan_source: source, updated_at: new Date().toISOString() });
+}
+
+/**
+ * Кто спрашивает и что ему можно: пользователь по токену (сайт и приложение шлют Authorization),
+ * тариф — из cookie или аккаунта, ключ лимитов — по пользователю (без входа — по IP).
+ * Так ученики в одной школьной Wi-Fi не делят дневные лимиты ИИ, а Pro в приложении работает как на сайте.
+ */
+export async function requestPlan(req: Request): Promise<{ userId: string | null; limits: PlanLimits; key: string }> {
+  const { getUser } = await import("./auth");
+  const { clientKey } = await import("./rateLimit");
+  const user = req.headers.get("authorization") ? await getUser(req).catch(() => null) : null;
+  const limits = await limitsForRequest(req, user?.id ?? null);
+  return { userId: user?.id ?? null, limits, key: clientKey(req, user?.id ?? null) };
 }

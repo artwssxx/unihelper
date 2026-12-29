@@ -1,7 +1,8 @@
 # Рендеры (PNG с прозрачностью) → обрезка → WebP в public/landing (качество 90, без заметного сжатия на эмали и золоте).
 # Запуск из корня репозитория: python3 brand/render/export.py <папка с рендерами>
 # Ожидаемые файлы (что есть — то и экспортируется): fox, fox-winter, coin, key, letter, letter-gift, bauble-<цвет>,
-# balloon-<цвет>, plane, cloud-<back|front>-<night|day> (+ версии -m шириной 1600 для телефонов).
+# balloon-<цвет>, plane, cloud-<back|front>-<night|day> (+ версии -m шириной 1600 для телефонов);
+# объекты страницы ивентов: ticket, medal, calendar, megaphone, badge, portfolio → public/landing/events/ (+ sizes.json).
 # Пары «обычный / зимний» (лис, письмо) режутся одним кадром — зимний вариант подменяет обычный без сдвига.
 import os
 import sys
@@ -78,6 +79,25 @@ for layer in ('back', 'front'):
             save(im, f'cloud-{layer}{suffix}', q=86)
             # облегчённая версия для телефонов (подставляется в globals.css при ширине ≤ 860 px)
             save(im.resize((1600, round(1600 * im.height / im.width)), Image.LANCZOS), f'cloud-{layer}{suffix}-m', q=86)
+
+# Объекты страницы ивентов (brand/render/events.py) → public/landing/events/ + sizes.json для width/height в <Image>.
+EVENTS = ('ticket', 'medal', 'calendar', 'megaphone', 'badge', 'portfolio')
+ev_sizes = {}
+for k in EVENTS:
+    if has(k):
+        os.makedirs(P + 'events', exist_ok=True)
+        im = load(k); c = im.crop(union([im], round(im.width * 0.03)))
+        if c.width > 900:
+            c = c.resize((900, round(900 * c.height / c.width)), Image.LANCZOS)
+        c.save(P + 'events/' + k + '.webp', 'WEBP', quality=90, method=6)
+        ev_sizes[k] = {'width': c.width, 'height': c.height}
+        sizes['events/' + k] = c.size
+if ev_sizes:
+    import json
+    prev = {}
+    if os.path.exists(P + 'events/sizes.json'):
+        prev = json.load(open(P + 'events/sizes.json'))
+    json.dump({**prev, **ev_sizes}, open(P + 'events/sizes.json', 'w'), indent=2)
 
 for k, v in sizes.items():
     print(f'{k}: {v[0]}×{v[1]}')

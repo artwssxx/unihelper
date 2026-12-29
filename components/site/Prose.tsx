@@ -33,12 +33,12 @@ export function headings(body: string): { id: string; text: string }[] {
 export default function Prose({ body }: { body: string }) {
   let h = 0;
   return (
-    <div className="space-y-5 text-[17px] leading-[1.75] text-body">
+    <div className="space-y-5 text-[17px] leading-[1.75] text-body sm:text-[18px]">
       {parseBody(body).map((b, i) => {
         if (b.type === "h") {
           h++;
           return (
-            <h2 key={i} id={`s${h}`} className="scroll-mt-6 pt-3 text-[24px] font-extrabold leading-tight tracking-tight text-ink">
+            <h2 key={i} id={`s${h}`} className="scroll-mt-6 pt-4 text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[28px]">
               {b.text}
             </h2>
           );
@@ -48,7 +48,7 @@ export default function Prose({ body }: { body: string }) {
             <ul key={i} className="space-y-2.5">
               {b.items.map((x, j) => (
                 <li key={j} className="flex gap-3">
-                  <span className="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden />
+                  <span className="mt-[11px] h-2 w-2 flex-none rounded-full bg-orange sm:mt-[12px]" aria-hidden />
                   <span>{x}</span>
                 </li>
               ))}

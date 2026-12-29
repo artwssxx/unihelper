@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { cleanList, POST_KINDS, type Post } from "@/lib/community";
 import { blockedSet, communityCtx, hasProfile, isResponse, needProfile, profilesFor } from "@/lib/server/community";
-import { limitsFor } from "@/lib/server/plan";
+import { requestPlan } from "@/lib/server/plan";
 import { takeQuota } from "@/lib/server/rateLimit";
 
 export async function GET(req: Request) {
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   if (!takeQuota(`id:${c.user.id}:posts`, 10).ok) return NextResponse.json({ error: "rate_limited", message: "Слишком много публикаций за день." }, { status: 429 });
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid", message: "Заголовок от 4 символов и текст обязательны." }, { status: 400 });
-  const limit = limitsFor(req).communityOpenPosts;
+  const limit = (await requestPlan(req)).limits.communityOpenPosts;
   const { count } = await c.db.from("community_posts").select("id", { count: "exact", head: true }).eq("user_id", c.user.id).eq("status", "open").eq("hidden", false);
   if ((count ?? 0) >= limit) {
     return NextResponse.json({ error: "limit", message: `Открытых проектов может быть до ${limit}. Закрой старый или перейди на Pro.` }, { status: 402 });
