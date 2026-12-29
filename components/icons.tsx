@@ -1,5 +1,6 @@
 // Штриховые иконки в стиле макетов (stroke 2, round caps).
 import LogoMark from "@/components/brand/LogoMark";
+import CoinMark from "@/components/coins/CoinMark";
 type P = { size?: number; className?: string; color?: string };
 
 const base = (size: number, color: string | undefined, className: string | undefined) => ({
@@ -86,9 +87,8 @@ export const Send = ({ size = 18, className, color }: P) => (
 export const Instagram = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" /></svg>
 );
-export const Coin = ({ size = 18, className, color }: P) => (
-  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5.5" /><path d="M10.5 10v2.6a1.5 1.5 0 0 0 3 0V10" /></svg>
-);
+/** UniCoin — цветная монета (не штрих): та же, что на рендере. Цвет текста не наследует — монета всегда золотая. */
+export const Coin = ({ size = 18, className }: P) => <CoinMark size={size} className={className} />;
 export const Lock = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /><path d="M12 15v2" /></svg>
 );

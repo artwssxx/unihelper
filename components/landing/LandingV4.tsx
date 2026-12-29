@@ -781,7 +781,7 @@ function Coins({ t }: { t: T }) {
         <div className={cx(n.cl, n.clB)} aria-hidden="true" />
         <div className={cx(n.obj, n.item, n.coin)}>
           <div className={n.floaty}>
-            <Image src="/landing/coin.webp" quality={90} width={1242} height={1370} sizes="30vw" alt={c.coinAlt} />
+            <Image src="/landing/coin.webp" quality={90} width={871} height={911} sizes="30vw" alt={c.coinAlt} />
             <Spark x={24} y={13} size={52} /><Spark x={80} y={62} size={34} d={-3} />
           </div>
         </div>
@@ -796,7 +796,7 @@ function Coins({ t }: { t: T }) {
       <div className={cx(n.wrap, n.texts)}>
         <article ref={b1}>
           {/* на телефоне — без липкой сцены и смены по прокрутке: картинка прямо над текстом */}
-          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/coin.webp" quality={90} width={1242} height={1370} sizes="60vw" alt="" /></div>
+          <div className={n.mobObj} aria-hidden="true"><Image src="/landing/coin.webp" quality={90} width={871} height={911} sizes="60vw" alt="" /></div>
           <span className={n.chip}>{c.chip1}</span>
           <h2 className={n.h2}>{c.title1Pre}<span className={n.serif}>{c.title1Accent}</span>.</h2>
           <p>{t.more.coins.text}</p>
@@ -837,7 +837,7 @@ function Pricing({ t }: { t: T }) {
               {p.per && <div className={n.per}>{p.per}</div>}
               {p.promo && <p className={n.promo}>{p.promo}</p>}
               <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
-              {i === 1 && <div className={n.orcoins}><Image src="/landing/coin.webp" quality={90} width={34} height={38} alt="" />{t.pricing.orCoins}</div>}
+              {i === 1 && <div className={n.orcoins}><Image src="/landing/coin.webp" quality={90} width={36} height={38} alt="" />{t.pricing.orCoins}</div>}
               <Link href={PLAN_HREF[i]} className={cx(n.btn, i === 1 ? n.pri : n.ghost)}>{p.cta}</Link>
             </div>
           ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
@@ -72,7 +73,7 @@ export default function CoinsPage() {
           <div>
             <div className="text-[13px] font-extrabold uppercase tracking-[0.14em] opacity-85">Баланс</div>
             <div className="mt-2 flex items-center gap-3">
-              <I.Coin size={44} />
+              <Image src="/landing/coin.webp" alt="" width={64} height={67} quality={90} className="h-[64px] w-auto drop-shadow-[0_8px_18px_rgba(0,0,0,.35)]" priority />
               <span className="text-[56px] font-extrabold leading-none tabular-nums">{state.balance}</span>
             </div>
             <p className="mt-3 max-w-[460px] text-sm opacity-90">Монеты за активность и помощь проекту. Тратятся на Pro и на действия сверх лимита Free.</p>

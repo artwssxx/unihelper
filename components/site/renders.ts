@@ -17,7 +17,7 @@ const ED = (name: EditorialRender, w: number, h: number) => ({ src: `/landing/ed
 export const RENDER: Record<Render, { src: string; winter?: string; w: number; h: number }> = {
   fox: { src: "/landing/fox.webp", winter: "/landing/fox-winter.webp", w: 1476, h: 1714 },
   letter: { src: "/landing/letter.webp", winter: "/landing/letter-gift.webp", w: 1245, h: 1095 },
-  coin: { src: "/landing/coin.webp", w: 1242, h: 1370 },
+  coin: { src: "/landing/coin.webp", w: 871, h: 911 },
   key: { src: "/landing/key.webp", w: 1130, h: 1388 },
   cup: { src: "/landing/cup.webp", w: 793, h: 700 },
   plane: { src: "/landing/plane.webp", w: 600, h: 390 },

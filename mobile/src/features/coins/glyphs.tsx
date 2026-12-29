@@ -1,4 +1,5 @@
-import Svg, { Circle, Path, Rect } from "react-native-svg";
+import Svg, { Circle, ClipPath, Defs, G, LinearGradient, Path, RadialGradient, Rect, Stop } from "react-native-svg";
+import { COIN, COIN_FOX } from "@/lib/coinMark";
 import type { ReactNode } from "react";
 
 // Штриховые иконки экранов UniCoins и Pro (в стиле components/icons.tsx сайта, без эмодзи).
@@ -63,13 +64,43 @@ export function Glyph({ name, size = 22, color = "#fff", width = 2, fill = "none
   );
 }
 
-/** Монетка UniCoin — плоский значок для цен и сумм (круг с ободком и лисьим «V»). */
-export function CoinGlyph({ size = 16, color, rim }: { size?: number; color: string; rim: string }) {
+/** Монетка UniCoin — та же монета, что на рендере и на сайте (lib/coinMark.ts): золотой ободок, синее поле,
+ *  золотой лис в шапочке. color/rim — от старого плоского значка, больше не нужны (монета всегда золотая). */
+export function CoinGlyph({ size = 16 }: { size?: number; color?: string; rim?: string }) {
+  const { colors: c, fox } = COIN;
+  const fine = size >= 26;
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Circle cx={12} cy={12} r={10.5} fill={color} />
-      <Circle cx={12} cy={12} r={7.6} fill="none" stroke={rim} strokeWidth={1.6} opacity={0.7} />
-      <Path d="M9 9.2l3 6 3-6" fill="none" stroke={rim} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    <Svg width={size} height={size} viewBox="0 0 100 100">
+      <Defs>
+        <LinearGradient id="uhc-gold" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+          <Stop offset="0" stopColor={c.gold[0]} />
+          <Stop offset="0.45" stopColor={c.gold[1]} />
+          <Stop offset="1" stopColor={c.gold[2]} />
+        </LinearGradient>
+        <RadialGradient id="uhc-field" cx="0.38" cy="0.32" r="0.8">
+          <Stop offset="0" stopColor={c.field[0]} />
+          <Stop offset="0.6" stopColor={c.field[1]} />
+          <Stop offset="1" stopColor={c.field[2]} />
+        </RadialGradient>
+        <LinearGradient id="uhc-fox" x1="0" y1="0" x2="0.7" y2="1">
+          <Stop offset="0" stopColor={c.foxGold[0]} />
+          <Stop offset="1" stopColor={c.foxGold[1]} />
+        </LinearGradient>
+        <ClipPath id="uhc-clip"><Circle cx={50} cy={50} r={COIN.fieldR} /></ClipPath>
+      </Defs>
+      <Circle cx={50} cy={50} r={COIN.rimR} fill="url(#uhc-gold)" />
+      <Circle cx={50} cy={50} r={COIN.rimR - 1.2} fill="none" stroke={c.rim} strokeWidth={2.4} opacity={0.55} />
+      {fine ? <Circle cx={50} cy={50} r={COIN.beadR} fill="none" stroke={c.bead} strokeWidth={2} strokeLinecap="round" strokeDasharray="0.01 4.6" opacity={0.9} /> : null}
+      <Circle cx={50} cy={50} r={COIN.fieldR + 1.6} fill={c.rim} opacity={0.5} />
+      <Circle cx={50} cy={50} r={COIN.fieldR} fill="url(#uhc-field)" />
+      <G clipPath="url(#uhc-clip)">
+        <G transform={`translate(${fox.x} ${fox.y}) scale(${fox.scale})`}>
+          <Path d={COIN_FOX.fox} fill="url(#uhc-fox)" />
+          {fine ? <Path d={COIN_FOX.fur} fill={c.fur} /> : null}
+          <Path d={COIN_FOX.cap} fill={c.cap} />
+        </G>
+      </G>
+      <Path d="M17 38a35 35 0 0 1 30-27" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.45} />
     </Svg>
   );
 }

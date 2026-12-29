@@ -174,20 +174,40 @@ elif kind == 'plane':
     cam = uh.camera(sc, (0, -3.4, 1.1), (0, 0, 0), 70)
 
 elif kind == 'coin':
-    bpy.ops.mesh.primitive_cylinder_add(vertices=256, radius=.5, depth=.07); c = bpy.context.active_object
-    bevel(c, .018, 8); c.data.materials.append(M['gold']); c.parent = root
-    bpy.ops.mesh.primitive_torus_add(major_radius=.452, minor_radius=.016, major_segments=256, minor_segments=32, location=(0, 0, .036))
-    t = bpy.context.active_object; t.data.materials.append(M['gold']); t.parent = root
-    for p in t.data.polygons: p.use_smooth = True
+    # UniCoin: светлое золото с поднятым ободком, насечкой по ребру и бусинами; поле — синий металл (как анодированный),
+    # в центре — лис из логотипа золотым рельефом. Монета чуть наклонена — видно и лицо, и толщину.
+    R, H, F = .5, .08, .405                       # радиус, толщина, радиус эмалевого поля
+    top, field = H / 2, H / 2 - .014              # верх ободка и уровень поля
+    gold = uh.mat('coin-gold', '#f6c35a', .12, metal=1., coat=0.)
+    brushed = uh.mat('coin-gold-brushed', '#eeb44a', .24, metal=1., coat=0., aniso=.6)
+    enamel = uh.mat('coin-field', '#16309a', .32, metal=1., coat=.35, coat_rough=.12)
+    # Лис — в цветах металла: тело золото, грудка светлое матовое золото, шапочка и нос — тёмно-синий металл.
+    MC = dict(M); MC.update({'orange': gold, 'white': uh.mat('coin-gold-pale', '#fbe3a6', .32, metal=1., coat=0.),
+                             'navy': uh.mat('coin-cap', '#0c1748', .3, metal=1., coat=.3, coat_rough=.15), 'navy2': uh.mat('coin-cap2', '#13215e', .3, metal=1., coat=.3, coat_rough=.15),
+                             'gold': brushed, 'ink': uh.mat('coin-ink', '#080f30', .35, metal=1., coat=.3, coat_rough=.15)})
+    body = spin('coin', [(0, -top), (R - .014, -top), (R, -top + .014), (R, top - .014), (R - .014, top), (F + .03, top),
+                         (F + .022, field + .004), (0, field + .004)], gold, 256)
+    body.parent = root
+    disc = spin('field', [(0, field), (F, field), (F, field + .007), (0, field + .007)], enamel, 256); disc.parent = root
+    # бусины между ободком и полем
+    for i in range(64):
+        a = i / 64 * math.tau
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.0085, segments=16, ring_count=8, location=(math.cos(a) * (F + .013), math.sin(a) * (F + .013), field + .007))
+        b = bpy.context.active_object; b.data.materials.append(gold); b.parent = root
+        for pl in b.data.polygons: pl.use_smooth = True
     # насечка по ребру
-    for i in range(160):
-        a = i / 160 * math.tau
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * .5, math.sin(a) * .5, 0), rotation=(0, 0, a))
-        k = bpy.context.active_object; k.scale = (.006, .004, .026); k.data.materials.append(M['goldsoft']); k.parent = root
-    em = uh.logo(layers, M, scale=.62, body=.03, bev=.012, rim=False, only=[1, 2, 3, 4, 6], body_mat=M['navy'])
-    em.location = (.02, -.02, .036); em.parent = root
-    root.rotation_euler = (math.radians(90), math.radians(-6), math.radians(-28))
-    cam = uh.camera(sc, (0, -3.4, .25), (0, 0, 0), 85)
+    for i in range(180):
+        a = i / 180 * math.tau
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(math.cos(a) * R, math.sin(a) * R, 0), rotation=(0, 0, a))
+        k = bpy.context.active_object; k.scale = (.006, .0042, H - .03); k.data.materials.append(brushed); k.parent = root
+    em = uh.logo(layers, MC, scale=.56, body=.022, bev=.009, rim=False, body_mat=gold)
+    em.location = (.015, -.01, field + .007); em.parent = root
+    root.rotation_euler = (math.radians(78), math.radians(-6), math.radians(-20))
+    cam = uh.camera(sc, (0, -3.4, .32), (0, 0, 0), 85)
+    # Софтбоксы видны только в отражениях: длинные блики делают золото светлым, а не бурым.
+    uh.strip('sbTop', (-.4, -1.2, 2.2), (math.radians(-30), 0, math.radians(10)), (2.6, .5), 6.)
+    uh.strip('sbLeft', (-2.2, -1.4, .4), (math.radians(80), 0, math.radians(-60)), (.5, 2.2), 4.5, (1, .95, .85))
+    uh.strip('sbRight', (2.0, -1.0, .9), (math.radians(80), 0, math.radians(55)), (.4, 1.8), 3., (.75, .82, 1))
 
 elif kind == 'cup':
     prof = [(0, 0), (.36, 0), (.37, .03), (.34, .07), (.24, .09), (.2, .12), (.07, .16), (.055, .3), (.07, .4), (.13, .44),
