@@ -7,15 +7,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import { load } from "@/lib/clientStore";
 import {
-  SECTION_TITLE, deviceInfo, fmtTime, hardModeAvailable, loadActive, pushHistory, saveActive, saveResult, seenQuestions,
+  SECTION_TITLE, deviceInfo, hardModeAvailable, loadActive, pushHistory, saveActive, saveResult, seenQuestions,
   type ActiveAttempt, type AttemptPayload, type WritingResult,
 } from "@/lib/mocks/client";
 import { isPartial, scopeLabel, scopeQuery, type MockScope } from "@/lib/mocks/scope";
 import type { Exam, Mode, MockResult, Section } from "@/lib/mocks/types";
 import { clearMarks } from "./PassageMarker";
+import ExamBar from "./ExamBar";
 import ReadingView from "./ReadingView";
+import ReviewScreen from "./ReviewScreen";
 import SatView from "./SatView";
 import WritingView from "./WritingView";
+import { crossedAlert, moduleStats, wordCount, writingShortfall } from "@/lib/mocks/runnerUi";
 import { apiFetch } from "@/lib/auth";
 import { CoinUnlockButton } from "@/components/ProLock";
 import { BackLink } from "@/components/ui/PageHeader";
@@ -41,7 +44,11 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
   const [coinOffer, setCoinOffer] = useState<"hard_mock" | "writing_ai" | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [canHard, setCanHard] = useState(true);
-  const [ask, setAsk] = useState<string | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [hideTimer, setHideTimer] = useState(false);
+  const [timeAlert, setTimeAlert] = useState<string | null>(null);
+  const [violationAt, setViolationAt] = useState<Date | null>(null);
+  const prevRemaining = useRef<number | null>(null);
   const aRef = useRef<ActiveAttempt | null>(null);
   const phaseRef = useRef<Phase>("rules");
   const qStart = useRef<number>(Date.now());
@@ -118,6 +125,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       fetch("/api/mocks/event", { method: "POST", body: payload, keepalive: true }).catch(() => {});
     }
     setViolation(type);
+    setViolationAt(new Date());
     setPhase("interrupted");
     pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString() });
     if (type !== "unload" && document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -238,7 +246,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         };
         persist(next);
         qStart.current = Date.now();
-        setNotice(`Модуль ${cur.att.module} завершён. Модуль ${json.next.module} — к модулю ${cur.att.module} вернуться нельзя.`);
+        setReviewing(false);
+        setNotice(`Модуль ${cur.att.module} сдан. Модуль ${json.next.module} начался — время пошло.`);
         setTimeout(() => setNotice(null), 6000);
         setPhase("running");
         return;
@@ -270,6 +279,19 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     router.push(`/mocks/result/${id}`);
   }
+
+  // Напоминания о времени: один раз на 5 минутах и на последней минуте (видны, даже если таймер скрыт).
+  useEffect(() => {
+    if (phase !== "running" || !a) { prevRemaining.current = null; return; }
+    const prev = prevRemaining.current;
+    prevRemaining.current = remaining;
+    if (prev == null) return;
+    const hit = crossedAlert(prev, remaining);
+    if (!hit) return;
+    setTimeAlert(hit === 300 ? "Осталось 5 минут" : "Осталась последняя минута");
+    const t = setTimeout(() => setTimeAlert(null), 5000);
+    return () => clearTimeout(t);
+  }, [phase, a, remaining]);
 
   // Время вышло → модуль завершается автоматически.
   useEffect(() => {
@@ -310,11 +332,27 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     const cur = aRef.current;
     if (!cur) return;
     persist({ ...trackTime(cur), cur: Math.max(0, Math.min(cur.att.questions.length - 1, i)) });
+    setReviewing(false);
   };
   const toggleFlag = (qid: string) => {
     const cur = aRef.current;
     if (!cur) return;
     persist({ ...cur, flags: cur.flags.includes(qid) ? cur.flags.filter((f) => f !== qid) : [...cur.flags, qid] });
+  };
+  const setStruck = (qid: string, letters: string[], answer?: string) => {
+    const cur = aRef.current;
+    if (!cur) return;
+    persist({
+      ...cur,
+      struck: { ...(cur.struck ?? {}), [qid]: letters },
+      ...(answer !== undefined ? { answers: { ...cur.answers, [qid]: answer } } : {}),
+    });
+  };
+  const openReview = () => {
+    const cur = aRef.current;
+    if (cur) persist(trackTime(cur));
+    setReviewing(true);
+    window.scrollTo({ top: 0 });
   };
   const setEssay = (task: "task1" | "task2", text: string) => {
     const cur = aRef.current;
@@ -327,78 +365,48 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
   }
 
   if (phase === "interrupted") {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[rgba(14,26,58,.72)] p-6">
-        <div role="alertdialog" aria-labelledby="stopT" className="max-w-[460px] rounded-[28px] bg-surface p-10 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-soft">
-            <I.Close size={30} className="text-orange-ink" />
-          </div>
-          <h2 id="stopT" className="mt-5 text-[28px] font-extrabold">Попытка прервана</h2>
-          <p className="mt-3 text-base leading-relaxed text-body">
-            {violation ? VIOLATION_TEXT[violation] : ""} В хард-режиме это завершает попытку — балл не засчитан. Ответы сохранены для разбора.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-            <button className="btn-primary" onClick={newAttempt}>Новая попытка</button>
-            <button className="btn-secondary" onClick={reviewInterrupted}>Разбор ответов</button>
-          </div>
-        </div>
-      </div>
-    );
+    return <Interrupted a={a} violation={violation} at={violationAt} onNew={newAttempt} onReview={reviewInterrupted} />;
   }
 
   if (!a) return null;
   const isWriting = section === "writing";
-  const total = a.att.questions.length;
-  const answered = a.att.questions.filter((q) => (a.answers[q.id] ?? "") !== "").length;
-  const low = remaining < 300;
+  const qids = a.att.questions.map((q) => q.id);
+  const stats = moduleStats(qids, a.answers, a.flags);
+  const moreModules = exam === "sat" && a.att.module < a.att.totalModules;
+  const counts = { task1: wordCount(a.essays?.task1 ?? ""), task2: wordCount(a.essays?.task2 ?? "") };
+  const onlyTask = a.scope?.kind === "task" ? (a.scope.n === 1 ? "task1" : "task2") : undefined;
+  const short = isWriting && a.att.writing ? writingShortfall(counts, { task1: a.att.writing.task1.minWords, task2: a.att.writing.task2.minWords }, onlyTask) : [];
+  const finishLabel = isWriting ? "Сдать работу" : moreModules ? "Завершить модуль" : "Сдать тест";
 
   return (
     <div className={mode === "hard" ? "no-select min-h-screen bg-bg" : "min-h-screen bg-bg"}>
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-inv px-4 py-3.5 text-white sm:px-7">
-        <div className="flex flex-wrap items-center gap-3.5">
-          <span className="font-extrabold">{SECTION_TITLE[section]}</span>
-          {exam === "sat" && <span className="text-sm text-navy-text">Модуль {a.att.module} из {a.att.totalModules}</span>}
-          <span className={`rounded-lg px-2.5 py-1 text-[13px] font-extrabold ${mode === "hard" ? "bg-orange-strong" : "bg-navy-2"}`}>
-            {mode === "hard" ? "Хард-режим" : "Лёгкий режим"}
-          </span>
-        </div>
-        <div className={`flex items-center gap-2.5 text-[22px] font-extrabold tabular-nums ${low ? "text-peach" : ""}`} aria-live="off">
-          <I.Timer size={20} className="text-peach" />
-          <span>{fmtTime(remaining)}</span>
-          {mode === "light" && (
-            <button
-              onClick={() => setPaused(!paused)}
-              className="ml-2 rounded-lg border border-navy-line px-2.5 py-1 text-[13px] font-bold"
-            >
-              {paused ? "Продолжить" : "Пауза"}
-            </button>
-          )}
-        </div>
-        <button
-          onClick={() => {
-            const unanswered = isWriting ? 0 : total - answered;
-            const msg = isWriting
-              ? "Отправить работу на оценку?"
-              : unanswered > 0
-                ? `Без ответа осталось ${unanswered}. Завершить модуль? ${exam === "sat" && a.att.module < a.att.totalModules ? "К этому модулю вернуться будет нельзя." : ""}`
-                : "Завершить модуль?";
-            setAsk(msg);
-          }}
-          disabled={phase === "submitting"}
-          className="rounded-[10px] border border-navy-line bg-transparent px-3.5 py-2 text-sm font-bold text-white"
-        >
-          {phase === "submitting" ? (isWriting ? "ИИ оценивает… до минуты" : "Отправляем…") : isWriting ? "Сдать работу" : exam === "sat" && a.att.module < a.att.totalModules ? "Завершить модуль" : "Завершить тест"}
-        </button>
-      </header>
+      <ExamBar
+        title={SECTION_TITLE[section]}
+        module={exam === "sat" ? { n: a.att.module, of: a.att.totalModules } : undefined}
+        hard={mode === "hard"}
+        remaining={remaining}
+        hideTimer={hideTimer}
+        onToggleTimer={() => setHideTimer((x) => !x)}
+        paused={paused}
+        onPause={mode === "light" ? () => setPaused(!paused) : undefined}
+        progress={isWriting ? undefined : { done: stats.answered, total: stats.total, label: "Отвечено" }}
+        submitLabel={reviewing ? "К вопросам" : isWriting ? "Сдать работу" : "Проверить и сдать"}
+        submitting={phase === "submitting"}
+        submittingLabel={isWriting ? "ИИ оценивает… до минуты" : "Отправляем…"}
+        onSubmit={() => (reviewing ? setReviewing(false) : openReview())}
+      />
 
-      {mode === "hard" && (
-        <div className="flex flex-wrap items-center gap-2.5 bg-orange-soft px-4 py-2.5 text-sm font-semibold text-orange-ink-2 sm:px-7">
-          <I.Warn />
-          Выход из полноэкранного режима, переход в другую вкладку или закрытие страницы сразу завершит попытку без балла.
+      {notice && (
+        <div role="status" className="border-b border-primary-soft-2 bg-primary-soft">
+          <p className="mx-auto flex max-w-[1400px] items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary-ink sm:px-6"><I.Check size={16} />{notice}</p>
         </div>
       )}
-      {notice && <div className="bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary-ink sm:px-7">{notice}</div>}
       {error && <div className="bg-red-soft px-4 py-2.5 text-sm font-semibold text-red sm:px-7">{error}</div>}
+      {timeAlert && (
+        <div role="status" className="fixed left-1/2 top-[84px] z-50 -translate-x-1/2 rounded-2xl bg-orange-strong px-5 py-3 text-[15px] font-extrabold text-white shadow-2xl">
+          <span className="flex items-center gap-2"><I.Timer size={18} />{timeAlert}</span>
+        </div>
+      )}
 
       {paused ? (
         <div className="mx-auto mt-16 max-w-md p-6 text-center">
@@ -408,48 +416,129 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
             <button className="btn-primary" onClick={() => setPaused(false)}>Продолжить</button>
           </div>
         </div>
-      ) : section === "reading" ? (
-        <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} />
-      ) : isWriting ? (
-        <WritingView a={a} setEssay={setEssay} hard={mode === "hard"} only={a.scope?.kind === "task" ? (a.scope.n === 1 ? "task1" : "task2") : undefined} />
-      ) : (
-        <SatView
-          a={a}
-          setAnswer={setAnswer}
-          goTo={goTo}
-          toggleFlag={toggleFlag}
-          onFinish={() => {
-            const left = total - answered;
-            setAsk(left > 0 ? `Без ответа осталось ${left}. Завершить модуль?` : "Завершить модуль?");
-          }}
+      ) : reviewing && isWriting ? (
+        <WritingReview
+          counts={counts}
+          writing={a.att.writing!}
+          only={onlyTask}
+          short={short}
+          busy={phase === "submitting"}
+          onBack={() => setReviewing(false)}
+          onFinish={submitModule}
         />
-      )}
-
-      {ask && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(14,26,58,.55)] p-6">
-          <div role="alertdialog" aria-labelledby="askT" className="max-w-[420px] rounded-[24px] bg-surface p-8 text-center">
-            <h2 id="askT" className="text-xl font-extrabold">{ask}</h2>
-            <div className="mt-6 flex justify-center gap-2.5">
-              <button className="btn-secondary" onClick={() => setAsk(null)}>Вернуться</button>
-              <button
-                className="btn-primary"
-                onClick={() => {
-                  setAsk(null);
-                  submitModule();
-                }}
-              >
-                Да, завершить
-              </button>
-            </div>
-          </div>
-        </div>
+      ) : reviewing ? (
+        <ReviewScreen
+          title={`${SECTION_TITLE[section]}${exam === "sat" ? ` · модуль ${a.att.module} из ${a.att.totalModules}` : ""}`}
+          list={stats.list}
+          cur={a.cur}
+          unanswered={stats.unanswered}
+          flagged={stats.flagged}
+          firstOpen={stats.firstOpen}
+          groups={section === "reading" ? (a.att.passages ?? []).map((p, i) => ({ label: `Часть ${i + 1}`, from: a.att.questions.findIndex((q) => q.passageId === p.id) })) : undefined}
+          note={moreModules ? "После завершения к этому модулю вернуться нельзя: модуль 2 начнётся сразу, со своим временем." : "После сдачи ответы изменить нельзя — откроется результат и разбор."}
+          finishLabel={finishLabel}
+          busy={phase === "submitting"}
+          onGo={goTo}
+          onBack={() => setReviewing(false)}
+          onFinish={submitModule}
+        />
+      ) : section === "reading" ? (
+        <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} />
+      ) : isWriting ? (
+        <WritingView a={a} setEssay={setEssay} hard={mode === "hard"} only={onlyTask} />
+      ) : (
+        <SatView a={a} setAnswer={setAnswer} setStruck={setStruck} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} />
       )}
     </div>
   );
 }
 
+function WritingReview(props: {
+  counts: { task1: number; task2: number };
+  writing: NonNullable<ActiveAttempt["att"]["writing"]>;
+  only?: "task1" | "task2";
+  short: { task: string; words: number; min: number }[];
+  busy: boolean;
+  onBack: () => void;
+  onFinish: () => void;
+}) {
+  const tasks = props.only ? [props.only] : (["task1", "task2"] as const);
+  return (
+    <main className="mx-auto max-w-[760px] px-4 pb-16 pt-8 sm:px-6">
+      <div className="rounded-[28px] border border-line bg-surface p-6 sm:p-9">
+        <div className="eyebrow">Проверка перед сдачей</div>
+        <h1 className="mt-2 text-[28px] font-extrabold tracking-tight">Сдать работу на оценку?</h1>
+        <ul className="mt-6 space-y-3">
+          {tasks.map((k) => {
+            const ok = props.counts[k] >= props.writing[k].minWords;
+            return (
+              <li key={k} className={`flex items-center justify-between gap-3 rounded-2xl border-[1.5px] px-4 py-3 ${ok ? "border-green/40 bg-green-soft" : "border-orange/50 bg-orange-soft"}`}>
+                <span className="flex items-center gap-2 font-bold">{ok ? <I.Check size={18} className="text-green" /> : <I.Warn size={18} className="text-orange-ink" />}{props.writing[k].title}</span>
+                <span className="text-sm font-semibold tabular-nums">{`${props.counts[k]} слов · минимум ${props.writing[k].minWords}`}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-5 text-sm leading-relaxed text-body">
+          {props.short.length
+            ? "Работа короче минимума — на экзамене за это снижают балл по критерию Task Achievement / Response. Если есть время, лучше дописать."
+            : "Оценка займёт до минуты: ИИ проверит по 4 критериям IELTS и покажет цитаты из твоего текста."}
+        </p>
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <button className="btn-secondary" onClick={props.onBack} disabled={props.busy}><I.ChevronLeft size={18} /> Вернуться к тексту</button>
+          <button className="btn-primary sm:ml-auto" onClick={props.onFinish} disabled={props.busy}>{props.busy ? "ИИ оценивает… до минуты" : "Сдать работу"}</button>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function Interrupted({ a, violation, at, onNew, onReview }: { a: ActiveAttempt | null; violation: Violation | null; at: Date | null; onNew: () => void; onReview: () => void }) {
+  const answered = a ? Object.values(a.answers).filter((v) => (v ?? "").trim() !== "").length : 0;
+  const essay = a?.section === "writing";
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[rgba(14,26,58,.72)] p-6">
+      <div role="alertdialog" aria-labelledby="stopT" className="w-full max-w-[520px] rounded-[28px] bg-surface p-8 sm:p-10">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-soft">
+          <I.Shield size={28} className="text-orange-ink" />
+        </div>
+        <h2 id="stopT" className="mt-5 text-[28px] font-extrabold tracking-tight">Попытка прервана</h2>
+        <p className="mt-2 text-base leading-relaxed text-body">
+          {violation ? VIOLATION_TEXT[violation] : ""}
+          {at ? ` Это случилось в ${at.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}.` : ""} В хард-режиме это завершает попытку — балл не засчитан.
+        </p>
+        <div className="mt-5 rounded-2xl bg-line-3 px-4 py-3 text-sm leading-relaxed text-body">
+          <b className="text-ink">Что сохранилось:</b>{" "}
+          {essay ? "текст работы на этом устройстве — его можно посмотреть в разборе." : answered ? `ответы на ${answered} ${answered % 10 === 1 && answered % 100 !== 11 ? "вопрос" : answered % 10 >= 2 && answered % 10 <= 4 && (answered % 100 < 12 || answered % 100 > 14) ? "вопроса" : "вопросов"} — в разборе видно, где ошибся.` : "ответов не было — разбор покажет вопросы с решениями."}
+        </div>
+        <div className="mt-4 text-sm leading-relaxed text-body">
+          <b className="text-ink">Чтобы в следующий раз дойти до конца:</b>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5">
+            <li>включи «Не беспокоить» — всплывающее уведомление тоже уводит фокус с окна;</li>
+            <li>закрой мессенджеры и лишние вкладки до старта;</li>
+            <li>подключи зарядку и не сворачивай окно до конца модуля.</li>
+          </ul>
+        </div>
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <button className="btn-primary" onClick={onReview}>Разбор ответов</button>
+          <button className="btn-secondary" onClick={onNew}>Новая попытка</button>
+          <Link href="/mocks" className="btn-secondary">К мокам</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const PREP = [
+  "Закрой мессенджеры и лишние вкладки",
+  "Включи «Не беспокоить» на компьютере и телефоне",
+  "Подключи зарядку, положи рядом бумагу и ручку",
+];
+
 function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockScope; canHard: boolean; error: string | null; busy: boolean; onStart: () => void; coinOffer: "hard_mock" | "writing_ai" | null }) {
   const { section, mode, scope } = props;
+  const hard = mode === "hard";
+  const [agree, setAgree] = useState(false);
   const partSpec =
     scope.kind === "module" ? "Только первый модуль: 35 минут на Math, 32 — на Reading & Writing." :
     scope.kind === "topic" ? (section === "reading" ? "Вопросы одного типа из разных текстов, около 20 минут." : "10 вопросов одной темы — от простых к сложным.") :
@@ -460,56 +549,96 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
     section === "rw" ? "2 адаптивных модуля по 27 вопросов, 32 минуты на модуль." :
     section === "reading" ? "3 текста, 40 вопросов, 60 минут." :
     "Task 1 (от 150 слов) и Task 2 (от 250 слов), 60 минут на обе части.";
+  const facts: [string, string][] = scope.kind !== "full" ? [] :
+    section === "math" ? [["2", "модуля"], ["44", "вопроса"], ["70", "минут"]] :
+    section === "rw" ? [["2", "модуля"], ["54", "вопроса"], ["64", "минуты"]] :
+    section === "reading" ? [["3", "текста"], ["40", "вопросов"], ["60", "минут"]] :
+    [["2", "задания"], ["400+", "слов"], ["60", "минут"]];
+  const rules: { icon: React.ReactNode; text: React.ReactNode }[] = hard
+    ? [
+        { icon: <I.Timer size={18} />, text: "Жёсткий таймер на сервере: перезагрузка не сбрасывает время, паузы нет." },
+        { icon: <I.Expand size={18} />, text: "Тест идёт в полном экране." },
+        { icon: <I.Shield size={18} />, text: <b className="text-ink">Выход из полного экрана, другая вкладка, сворачивание или закрытие окна сразу завершают попытку без балла.</b> },
+        { icon: <I.Copy size={18} />, text: "Копирование, вставка и правый клик отключены." },
+        { icon: <I.Chart size={18} />, text: "Разбор — после сдачи. Результат идёт в силу профиля с пометкой «по моку»." },
+      ]
+    : [
+        { icon: <I.Timer size={18} />, text: "Мягкий таймер: можно поставить паузу." },
+        { icon: <I.Spark size={18} />, text: "Подсказка и проверка ответа — прямо во время мока." },
+        { icon: <I.Globe size={18} />, text: "Работает на телефоне и в Telegram." },
+        { icon: <I.Chart size={18} />, text: "Балл тренировочный и в профиль не идёт." },
+      ];
+  const blocked = props.busy || (hard && (!props.canHard || !agree));
   return (
-    <div className="min-h-screen bg-bg px-4 py-10">
-      <div className="mx-auto max-w-[720px] space-y-6">
+    <div className="min-h-screen bg-bg px-4 py-6 sm:py-8">
+      <div className="mx-auto max-w-[920px] space-y-4">
         <BackLink href="/mocks" label="К мокам" />
-        <div className="card space-y-5">
-          <div>
-            <div className="eyebrow">{mode === "hard" ? "ХАРД-РЕЖИМ" : "ЛЁГКИЙ РЕЖИМ"}</div>
-            <h1 className="mt-2 text-[32px] font-extrabold tracking-tight">{SECTION_TITLE[section]}{isPartial(scope) ? ` · ${scopeLabel(scope)}` : ""}</h1>
-            <p className="mt-2 text-body">{spec}</p>
-            {isPartial(scope) && <p className="mt-2 text-sm text-muted">Это часть мока: в результате — уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир, а не балл экзамена; в профиль и графики не идёт.</p>}
+        <div className="rounded-[28px] border border-line bg-surface">
+          <div className={`rounded-t-[27px] px-6 py-6 sm:px-9 ${hard ? "bg-inv text-white" : "bg-primary-soft"}`}>
+            <div className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.1em] ${hard ? "bg-orange-strong text-white" : "bg-surface text-primary-ink"}`}>
+              {hard && <I.Lock size={13} />}{hard ? "Хард-режим" : "Лёгкий режим"}
+            </div>
+            <h1 className="mt-3 text-[28px] font-extrabold tracking-tight sm:text-[34px]">{SECTION_TITLE[section]}{isPartial(scope) ? ` · ${scopeLabel(scope)}` : ""}</h1>
+            <p className={`mt-2 text-[16px] ${hard ? "text-navy-text" : "text-body"}`}>{spec}</p>
+            {facts.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {facts.map(([v, l]) => (
+                  <span key={l} className={`inline-flex items-baseline gap-1.5 rounded-xl px-3.5 py-2 ${hard ? "bg-white/10" : "bg-surface"}`}>
+                    <b className="text-[20px] font-extrabold tabular-nums">{v}</b><span className="text-sm font-semibold opacity-80">{l}</span>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-          {props.exam === "sat" && scope.kind === "full" && (
-            <p className="text-sm text-body">
-              Второй модуль собирается по результату первого: лёгкая или сложная ветка. Внутри модуля можно возвращаться к вопросам и ставить флажок, к прошлому модулю — нельзя.
-            </p>
-          )}
-          {mode === "light" ? (
-            <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-body">
-              <li>Мягкий таймер, можно поставить паузу.</li>
-              <li>Подсказка и разбор сразу после ответа.</li>
-              <li>Работает на телефоне и в Telegram.</li>
-              <li>Балл тренировочный и в профиль не идёт.</li>
-            </ul>
-          ) : (
-            <>
-              <ul className="list-disc space-y-1.5 pl-5 text-[15px] text-body">
-                <li>Жёсткий таймер на сервере: перезагрузка не сбрасывает время.</li>
-                <li>Обязателен полноэкранный режим.</li>
-                <li><b className="text-ink">Выход из полного экрана, переход в другую вкладку, сворачивание или закрытие страницы сразу завершают попытку без балла.</b></li>
-                <li>Копирование, вставка и правый клик запрещены.</li>
-                <li>Разбор — только после завершения. Результат идёт в силу профиля с пометкой «по моку».</li>
-              </ul>
-              <p className="rounded-xl bg-line-3 px-4 py-3 text-sm text-muted">
-                Честно: хард-режим не видит телефон в руках, второе устройство и скриншоты. Это тренировка самодисциплины, а не прокторинг.
-              </p>
-              {!props.canHard && (
-                <p className="rounded-xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">
-                  Хард-режим доступен только в браузере на компьютере. На телефоне и в Telegram пройди мок в лёгком режиме.
-                </p>
+
+          <div className={`grid gap-7 px-6 py-6 sm:px-9 ${hard ? "lg:grid-cols-[1.25fr_1fr]" : ""}`}>
+            <div className="space-y-4">
+              {isPartial(scope) && <p className="rounded-xl bg-line-3 px-4 py-3 text-sm text-body">Это часть мока: в результате — уровень 1–9 по этой части, сколько верно и разбор по темам. Это ориентир, а не балл экзамена; в профиль и графики не идёт.</p>}
+              {props.exam === "sat" && scope.kind === "full" && (
+                <p className="text-[15px] leading-relaxed text-body">Второй модуль собирается по результату первого: лёгкая или сложная ветка. Внутри модуля можно возвращаться к вопросам, ставить флажок и зачёркивать варианты; к прошлому модулю — нельзя.</p>
               )}
-            </>
-          )}
-          <p className="text-sm text-muted">Балл мока — примерная оценка диапазоном, а не официальный результат.</p>
-          {props.error && <p className="rounded-xl bg-red-soft px-4 py-3 text-sm font-semibold text-red">{props.error}</p>}
-          {props.coinOffer && <div className="flex justify-center"><CoinUnlockButton item={props.coinOffer} onUnlocked={props.onStart} /></div>}
-          <div className="flex flex-wrap gap-2.5">
-            <button className="btn-primary" disabled={props.busy || (mode === "hard" && !props.canHard)} onClick={props.onStart}>
-              {props.busy ? "Готовим вопросы…" : mode === "hard" ? "Войти в полный экран и начать" : "Начать мок"}
-            </button>
-            <Link href="/mocks" className="btn-secondary">Отмена</Link>
+              <ul className="space-y-2.5">
+                {rules.map((r, i) => (
+                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-body">
+                    <span className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-line-3 text-ink">{r.icon}</span>
+                    <span className="pt-1">{r.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-muted">Балл мока — примерная оценка диапазоном, а не официальный результат.</p>
+            </div>
+
+            {hard && (
+              <div className="space-y-4 rounded-2xl border border-line bg-line-3/60 p-5">
+                <div className="font-extrabold">Перед стартом</div>
+                <ul className="space-y-2.5">
+                  {PREP.map((t) => (
+                    <li key={t} className="flex gap-2.5 text-sm leading-relaxed text-body"><I.Check size={17} className="mt-0.5 flex-none text-green" />{t}</li>
+                  ))}
+                </ul>
+                <p className="text-[13px] leading-relaxed text-muted">Честно: хард-режим не видит телефон в руках, второе устройство и скриншоты. Это тренировка самодисциплины, а не прокторинг.</p>
+                <label className="flex cursor-pointer items-start gap-3 rounded-xl border-[1.5px] border-line bg-surface p-3.5 text-sm font-semibold">
+                  <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-[var(--primary)]" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                  Понимаю: выход из полного экрана или из окна завершит попытку без балла
+                </label>
+              </div>
+            )}
+          </div>
+
+          {/* Кнопки прилипают к низу окна: «Начать» видно сразу, даже если правила не влезли в экран. */}
+          <div className="sticky bottom-0 z-10 rounded-b-[27px] border-t border-line bg-surface/95 px-6 py-4 sm:px-9">
+            {hard && !props.canHard && (
+              <p className="mb-4 rounded-xl bg-orange-soft px-4 py-3 text-sm font-semibold text-orange-ink-2">Хард-режим доступен только в браузере на компьютере. На телефоне и в Telegram пройди мок в лёгком режиме.</p>
+            )}
+            {props.error && <p className="mb-4 rounded-xl bg-red-soft px-4 py-3 text-sm font-semibold text-red">{props.error}</p>}
+            {props.coinOffer && <div className="mb-4 flex justify-center"><CoinUnlockButton item={props.coinOffer} onUnlocked={props.onStart} /></div>}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button className="btn-primary" disabled={blocked} onClick={props.onStart}>
+                {props.busy ? "Готовим вопросы…" : hard ? <><I.Expand size={18} /> Войти в полный экран и начать</> : "Начать мок"}
+              </button>
+              <Link href="/mocks" className="btn-secondary">Отмена</Link>
+              {hard && !agree && props.canHard && <span className="text-[13px] text-muted">Отметь, что правила понятны</span>}
+            </div>
           </div>
         </div>
       </div>

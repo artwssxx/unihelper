@@ -33,6 +33,8 @@ export interface ActiveAttempt {
   answers: Record<string, string>;
   times: Record<string, number>;
   flags: string[];
+  /** Зачёркнутые варианты по вопросам (только для себя, на сервер не уходят). */
+  struck?: Record<string, string[]>;
   cur: number;
   /** Лёгкий режим: оставшееся время (мягкий таймер, можно паузу). */
   lightRemaining: number;

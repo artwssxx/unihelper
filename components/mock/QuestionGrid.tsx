@@ -1,44 +1,46 @@
 "use client";
 
 import type { ActiveAttempt } from "@/lib/mocks/client";
+import { moduleStats } from "@/lib/mocks/runnerUi";
+import { FlagDot } from "./ReviewScreen";
 
-// Сетка вопросов модуля — как в макете mock-hard.
-export default function QuestionGrid({ a, goTo }: { a: ActiveAttempt; goTo: (i: number) => void }) {
+// Сетка вопросов модуля сбоку: текущий, отвеченные, флажки — и переход к проверке ответов.
+export default function QuestionGrid({ a, goTo, onReview }: { a: ActiveAttempt; goTo: (i: number) => void; onReview: () => void }) {
+  const s = moduleStats(a.att.questions.map((q) => q.id), a.answers, a.flags);
   return (
-    <div className="rounded-3xl border border-line bg-surface p-6">
-      <div className="font-extrabold">Вопросы {a.exam === "sat" ? "модуля" : "теста"}</div>
+    <div className="rounded-3xl border border-line bg-surface p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <div className="font-extrabold">Вопросы {a.exam === "sat" ? "модуля" : "теста"}</div>
+        <div className="text-sm font-bold tabular-nums text-muted">{`${s.answered} из ${s.total}`}</div>
+      </div>
       <div className="mt-4 grid grid-cols-[repeat(auto-fill,40px)] gap-2">
-        {a.att.questions.map((q, i) => {
-          const done = (a.answers[q.id] ?? "") !== "";
-          const cur = i === a.cur;
-          const flag = a.flags.includes(q.id);
+        {s.list.map((q) => {
+          const cur = q.index === a.cur;
           return (
             <button
               key={q.id}
-              onClick={() => goTo(i)}
-              aria-label={`Вопрос ${i + 1}${done ? ", отвечено" : ""}${flag ? ", отмечено" : ""}`}
+              onClick={() => goTo(q.index)}
+              aria-label={`Вопрос ${q.index + 1}${q.answered ? ", отвечено" : ""}${q.flagged ? ", с флажком" : ""}`}
               aria-current={cur ? "step" : undefined}
-              className={`h-10 w-10 rounded-[10px] border text-sm font-bold ${
-                cur ? "border-primary bg-primary text-white" : done ? "border-primary-soft-2 bg-primary-soft text-primary-ink" : "border-line bg-surface text-ink"
+              className={`relative h-10 w-10 rounded-[10px] border-[1.5px] text-sm font-bold transition-colors ${
+                cur ? "border-primary bg-primary text-white" : q.answered ? "border-primary-soft-2 bg-primary-soft text-primary-ink hover:border-primary" : "border-line bg-surface text-ink hover:border-primary-mid"
               }`}
-              style={flag ? { boxShadow: "inset 0 -3px 0 var(--acc)" } : undefined}
             >
-              {i + 1}
+              {q.index + 1}
+              {q.flagged && <FlagDot />}
             </button>
           );
         })}
       </div>
-      <div className="mt-5 flex flex-col gap-2 text-[13px] text-muted">
-        <span className="flex items-center gap-2">
-          <span className="h-3.5 w-3.5 rounded border border-primary-soft-2 bg-primary-soft" />Отвечено
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="h-3.5 w-3.5 rounded border border-line bg-surface" style={{ boxShadow: "inset 0 -3px 0 var(--acc)" }} />
-          Отмечено на проверку
-        </span>
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-muted">
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-primary-soft-2 bg-primary-soft" />Отвечено</span>
+        <span className="flex items-center gap-1.5"><span className="relative mr-1 h-3 w-3 rounded border border-line"><FlagDot small /></span>С флажком</span>
       </div>
+      <button onClick={onReview} className="btn-secondary mt-4 w-full justify-center py-2.5 text-sm">
+        Проверить ответы
+      </button>
       {a.exam === "sat" && (
-        <p className="mt-5 text-[13px] leading-relaxed text-muted">
+        <p className="mt-3 text-[12.5px] leading-relaxed text-muted">
           Внутри модуля можно вернуться к любому вопросу.{a.att.module > 1 ? " К модулю 1 вернуться нельзя." : ""}
         </p>
       )}

@@ -118,7 +118,7 @@ export default function PassageMarker({ attemptId, passageId, text }: { attemptI
     <>
       <div
         ref={box}
-        className="mt-4 whitespace-pre-line text-[16px] leading-[1.75] text-ink"
+        className="mt-4 whitespace-pre-line text-[length:var(--passage-fs,16px)] leading-[1.75] text-ink"
         onMouseUp={(e) => openFromSelection(e)}
         onTouchEnd={(e) => {
           const t = e.changedTouches[0];
