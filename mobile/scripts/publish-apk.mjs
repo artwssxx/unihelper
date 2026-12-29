@@ -13,10 +13,13 @@ const [apkPath, notes = ""] = process.argv.slice(2);
 if (!apkPath) { console.error("usage: node scripts/publish-apk.mjs <apk> [notes]"); process.exit(1); }
 
 const BUCKET = "app-releases";
+// Предел Supabase на файл (на бесплатном тарифе — 50 МБ): лимит корзины выше него не создаётся (413).
+const MAX_BYTES = 50_000_000;
+if (statSync(apkPath).size > MAX_BYTES) { console.error(`APK больше ${MAX_BYTES / 1e6} МБ — Supabase его не примет; соберите только arm64-v8a или уменьшите ресурсы.`); process.exit(1); }
 const db = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const { data: buckets } = await db.storage.listBuckets();
 if (!buckets?.some((b) => b.name === BUCKET)) {
-  const { error } = await db.storage.createBucket(BUCKET, { public: true, fileSizeLimit: 62914560, allowedMimeTypes: ["application/vnd.android.package-archive", "application/json"] });
+  const { error } = await db.storage.createBucket(BUCKET, { public: true, fileSizeLimit: MAX_BYTES, allowedMimeTypes: ["application/vnd.android.package-archive", "application/json"] });
   if (error) throw error;
   console.log("bucket created");
 }
