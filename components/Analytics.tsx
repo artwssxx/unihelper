@@ -3,9 +3,10 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { GA_ID, getConsent, isUntracked, pageView, setConsent, type Consent } from "@/lib/analytics";
+import { GA_ID, getConsent, isUntracked, pageView, setConsent, startCollector, type Consent } from "@/lib/analytics";
 
-// Подключение GA4 и плашка согласия. Без согласия — только обезличенные посещения (без cookies).
+// Своя аналитика (Метрика в админке), GA4 — если задан NEXT_PUBLIC_GA_ID, и плашка согласия.
+// Без согласия — только обезличенные посещения и время на странице (без cookies и без ID посетителя).
 
 function tabId(): string {
   try {
@@ -53,16 +54,16 @@ export default function Analytics() {
   const last = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!GA_ID) return;
     const c = getConsent();
     setC(c);
-    configure(c);
+    if (GA_ID) configure(c);
+    startCollector();
     setReady(true);
     setBanner(c === null);
     const onChange = (e: Event) => {
       const v = (e as CustomEvent).detail as Consent;
       setC(v);
-      configure(v);
+      if (GA_ID) configure(v);
       setBanner(false);
     };
     const onOpen = () => setBanner(true);
@@ -81,12 +82,14 @@ export default function Analytics() {
     pageView(path);
   }, [ready, path, consent]);
 
-  if (!GA_ID) return null;
-  const hideBanner = !banner || isUntracked(path ?? "") || (path ?? "").startsWith("/mocks/run") || (path ?? "").startsWith("/tg");
+  const p = path ?? "";
+  // Не показываем на мок-экзамене, во входе мини-приложения и внутри приложения для телефона (у него своё согласие).
+  const inApp = typeof document !== "undefined" && document.documentElement.dataset.app === "1";
+  const hideBanner = !banner || inApp || isUntracked(p) || p.startsWith("/mocks/run") || p.startsWith("/tg") || p.startsWith("/app-login");
 
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+      {GA_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />}
       {!hideBanner && (
         <div
           role="dialog"

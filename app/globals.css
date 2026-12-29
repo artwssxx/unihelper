@@ -48,6 +48,17 @@
   --green-soft: #e1f3e7;
   --red: #b42318;
   --red-soft: #fdecea;
+  /* Графики Метрики (админка): категориальные цвета проверены на различимость при дальтонизме и контраст к карточке. */
+  --viz-1: #2f62e8;
+  --viz-2: #e0702f;
+  --viz-3: #7d5ce0;
+  --viz-prev: #a0a8bb;
+  --viz-grid: rgba(17, 24, 52, 0.08);
+  /* Подписи внутри цветных полос: белые или почти чёрные — по яркости заливки (контраст не ниже 4,5:1). */
+  --viz-on-1: #ffffff;
+  --viz-on-2: #111834;
+  --viz-on-3: #ffffff;
+  --viz-on-prev: #111834;
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -89,6 +100,15 @@
   --green-soft: rgba(111, 211, 148, 0.13);
   --red: #ff8a7d;
   --red-soft: rgba(255, 138, 125, 0.13);
+  --viz-1: #5a80ff;
+  --viz-2: #e76624;
+  --viz-3: #9887ef;
+  --viz-prev: #6b7698;
+  --viz-grid: rgba(255, 255, 255, 0.08);
+  --viz-on-1: #0b1433;
+  --viz-on-2: #0b1433;
+  --viz-on-3: #0b1433;
+  --viz-on-prev: #eaeef8;
   color-scheme: dark;
 }
 

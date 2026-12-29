@@ -46,6 +46,9 @@ export default function AdminHome() {
         <AudienceCount label="Зарегистрированные пользователи" value={audience?.users} />
         <AudienceCount label="Посетители за последние 30 дней" value={audience?.visitors} />
       </div>
+      <Link href="/admin/analytics" className="block rounded-2xl bg-primary-soft px-5 py-3 text-sm font-semibold text-primary-ink">
+        Посетители, время на сайте, популярные функции, источники, воронка и удержание — в Метрике
+      </Link>
       <div className="grid gap-4 md:grid-cols-3">
         {sections.map((x) => (
           <Link key={x.href} href={x.href} className="card lift block">
