@@ -354,3 +354,6 @@
   .root *, .root *::before, .root *::after { animation: none !important; transition: none !important; }
   .stamp { opacity: 1; transform: rotate(-6deg); }
 }
+
+/* На телефоне переключатель не висит над текстом при прокрутке — стоит на своём месте под первым экраном. */
+@media (max-width: 860px) { .swWrap { position: relative; top: 0; } }
