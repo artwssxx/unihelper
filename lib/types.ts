@@ -54,6 +54,16 @@ export interface Profile {
   grades?: Grades;
   /** Другие языки (кроме английского — он через IELTS): уровень CEFR, по желанию сертификат. */
   languages?: LangSkill[];
+  /** TOEFL iBT: новая шкала 1–6 (с 21.01.2026) или старая 0–120 — пересчёт по таблице ETS (lib/englishTests). */
+  toefl?: number | null;
+  /** Duolingo English Test, 10–160. */
+  det?: number | null;
+  /** Школьный документ: аттестат (11 классов), диплом академического лицея или колледжа/техникума. Нет — аттестат. */
+  schoolDoc?: "attestat" | "lyceum" | "college";
+  /** Законченных курсов вуза (для студентов). Нет поля — считаем по классу (lib/entryRoutes). */
+  uniYearsDone?: number;
+  /** Год рождения — по желанию, только для возрастных условий грантов (SH, Türkiye Bursları, GKS, CGS, «Эл-юрт умиди»). */
+  birthYear?: number | null;
 }
 
 /**

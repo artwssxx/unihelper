@@ -42,7 +42,7 @@ describe("entryRoutes", () => {
     const l = routeLines(["DE", "de", "XX"]);
     expect(l).toHaveLength(1);
     expect(l[0]).toContain("Studienkolleg");
-    expect(l[0]).toContain("[источник: anabin2.kmk.org]");
+    expect(l[0]).toContain("(источники: https://anabin2.kmk.org/");
   });
 });
 
@@ -64,5 +64,21 @@ describe("Admission Fit с путём поступления", () => {
   it("вуз Узбекистана: IELTS 5.5+ — максимальный балл по языку", () => {
     const r = admissionFit({ ...base, ielts: 6 }, prog({ country: "UZ", isLocal: true }));
     expect(r.reasons.join(" ")).toMatch(/максимальный балл по иностранному языку/);
+  });
+});
+
+describe("документ и курсы из анкеты", () => {
+  it("законченные курсы из анкеты важнее класса", () => {
+    expect(uniYearsAtEntry({ grade: 12, uniYearsDone: 2 })).toBe(2);
+    expect(routeCap("DE", { grade: 11, uniYearsDone: 1 })).toBeNull();
+  });
+  it("Германия, диплом колледжа: 0 курсов — нельзя, 1 — Studienkolleg по профилю, 2 — без ограничений", () => {
+    expect(routeCap("DE", { grade: 11, schoolDoc: "college" })?.cap).toBe("not_eligible");
+    expect(routeCap("DE", { grade: 12, schoolDoc: "college" })?.cap).toBe("ambitious");
+    expect(routeCap("DE", { grade: 13, schoolDoc: "college" })).toBeNull();
+  });
+  it("лицей в Германии — как аттестат; колледж в Швеции — без ограничений", () => {
+    expect(routeCap("DE", { grade: 11, schoolDoc: "lyceum" })?.cap).toBe("ambitious");
+    expect(routeCap("SE", { grade: 11, schoolDoc: "college" })).toBeNull();
   });
 });

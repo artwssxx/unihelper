@@ -615,7 +615,7 @@ function Detail(props: {
         {!p.isLocal && entryRoute(String(p.country)) && (
           <>
             <h3 className="mt-6 font-extrabold">Путь из Узбекистана</h3>
-            <div className="mt-2"><RouteBlock program={p} grade={props.profile.grade} /></div>
+            <div className="mt-2"><RouteBlock program={p} applicant={props.profile} /></div>
           </>
         )}
 

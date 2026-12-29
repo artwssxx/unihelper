@@ -64,6 +64,12 @@ export const profileSchema = z.object({
   mockIelts: z.number().min(0).max(9).nullish(),
   grades: gradesSchema.optional(),
   languages: z.array(langSkillSchema).max(8).optional(),
+  // Ввод на лету (поле ещё дописывают) не должен ломать сохранение: границы проверяет код, который число использует.
+  toefl: z.number().min(0).max(1000).nullish(),
+  det: z.number().min(0).max(1000).nullish(),
+  schoolDoc: z.enum(["attestat", "lyceum", "college"]).optional(),
+  uniYearsDone: z.number().int().min(0).max(6).optional(),
+  birthYear: z.number().int().min(0).max(9999).nullish(),
   testProof: z.object({
     ielts: z.object({ official: z.boolean(), date: z.string().max(20).nullable() }).optional(),
     sat: z.object({ official: z.boolean(), date: z.string().max(20).nullable() }).optional(),

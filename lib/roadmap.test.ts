@@ -97,3 +97,23 @@ describe("buildRoadmap", () => {
     expect(effectiveStatus(item, "done", now)).toBe("done");
   });
 });
+
+describe("экзамены и документы по официальным данным", () => {
+  const now2 = new Date("2026-12-29T10:00:00");
+  it("SAT: официальные даты 2027 с регистрацией и бесплатная отправка баллов", () => {
+    const r = buildRoadmap({ ...p, grade: 11, targetCountries: ["US"] }, [], now2);
+    const sat = r.find((i) => i.id === "sat-exam")!;
+    expect(sat.title).toContain("6 марта 2027 (регистрация до 19 февраля)");
+    expect(sat.title).toContain("$111");
+    expect(r.some((i) => i.id === "sat-scores")).toBe(true);
+    expect(r.some((i) => i.id === "commonapp-forms")).toBe(true);
+  });
+  it("IELTS ниже 6.5 — шаг One Skill Retake; GKS — чек-лист; виза до 18 — согласие родителей", () => {
+    const r = buildRoadmap({ ...p, ielts: 6, targetCountries: ["KR", "DE"], birthYear: 2010 }, [], now2);
+    expect(r.some((i) => i.id === "ielts-osr")).toBe(true);
+    expect(r.some((i) => i.id === "gks-docs")).toBe(true);
+    expect(r.some((i) => i.id === "visa-de-minor")).toBe(true);
+    const adult = buildRoadmap({ ...p, targetCountries: ["DE"], birthYear: 2000 }, [], now2);
+    expect(adult.some((i) => i.id === "visa-de-minor")).toBe(false);
+  });
+});

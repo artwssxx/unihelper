@@ -1,3 +1,4 @@
+import { englishLevel } from "../englishTests";
 import type { AssessmentState, AxisResult, Profile, StrengthLevel, StrengthResult } from "../types";
 import { gradesGpa100, gradesSummary, gradeText, SUBJECT_RU } from "../grades";
 import { profileMajors } from "../profileConst";
@@ -86,7 +87,9 @@ function tests(p: Profile): AxisResult {
     pts = Math.max(pts, piecewise(v, curve.x, curve.y));
     parts.push(label);
   };
-  take(p.ielts, STRENGTH_RULES.tests.ielts, SP.ielts, `IELTS ${p.ielts}`);
+  // Без IELTS — TOEFL/Duolingo по официальной таблице владельца теста (lib/englishTests), с подписью.
+  const eng = englishLevel(p);
+  if (eng) take(eng.ielts, STRENGTH_RULES.tests.ielts, SP.ielts, eng.label);
   take(p.sat, STRENGTH_RULES.tests.sat, SP.sat, `SAT ${p.sat}`);
   // Моки учитываются в силе профиля с пометкой, но не заменяют реальный балл.
   if (p.mockSat != null && (p.sat == null || p.mockSat > p.sat)) take(p.mockSat, STRENGTH_RULES.tests.sat, SP.sat, `SAT ≈ ${p.mockSat} по моку`);
@@ -142,7 +145,8 @@ function tipFor(axis: AxisResult["axis"], p: Profile): string {
       return "GPA отличный — сохрани его до выпуска: вузы смотрят оценки за последние годы.";
     }
     case "tests": {
-      const { ielts, sat } = p;
+      const { sat } = p;
+      const ielts = englishLevel(p)?.ielts ?? null;
       if (ielts == null && sat == null) return "Запишись на IELTS с целью 6.5+: без него большинство программ и грантов недоступны.";
       if (ielts != null && ielts < 6.5) return `Пересдай IELTS: сейчас ${ielts}, а для большинства грантов нужно 6.5+.`;
       if (sat != null && sat < 1300) return `SAT ${sat}: для грантов в США цель — 1400+, пересдача обычно даёт +50–100 баллов.`;

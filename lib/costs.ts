@@ -5,7 +5,7 @@
 import type { CostMeta, CostOrigin, Program } from "./types";
 
 /** Примерный курс к доллару для пересчёта официальных сумм в местной валюте. Пересматривать раз в сезон. */
-export const FX_USD = { USD: 1, EUR: 1.16, KRW: 0.00072, JPY: 0.0067, UZS: 0.00008 } as const;
+export const FX_USD = { USD: 1, EUR: 1.16, GBP: 1.33, CAD: 0.72, KRW: 0.00072, JPY: 0.0067, UZS: 0.00008 } as const;
 export type Currency = keyof typeof FX_USD;
 export const isCurrency = (c: string | null | undefined): c is Currency => Boolean(c && c in FX_USD);
 

@@ -4,6 +4,8 @@ import { DEFAULT_LOCAL_MIN, hasEnglishTrack, LANG_NAME, langCertificates, langEx
 import { scoreProfile } from "./scoring/strength";
 import type { CountryCode, Profile } from "./types";
 import { NO_APOSTILLE, routeSteps } from "./entryRoutes";
+import { englishLevel } from "./englishTests";
+import { nextSatDates, SAT_FEE, satDatesText } from "./examDates";
 
 // Дорожная карта: шаблоны от эксперта (не фантазия ИИ), даты от класса ученика и целевых стран.
 // Проверенных дедлайнов в базе пока нет, поэтому все сроки заявок — «ориентировочно, по прошлому году».
@@ -96,7 +98,7 @@ export function buildRoadmap(profile: Profile, myPrograms: string[] = [], now = 
   // Путь поступления из Узбекистана по странам (foundation, Studienkolleg, NAWA, UCAS…) и документы для визы.
   for (const { c, d } of deadlines) {
     const off = at(d.offset) < nowIso ? d.offset + 12 : d.offset;
-    for (const st of routeSteps(c, profile.grade)) add(st.id, st.title, st.monthsBefore < 0 ? "documents" : "applications", at(off - st.monthsBefore), true, "/programs");
+    for (const st of routeSteps(c, profile)) add(st.id, st.title, st.monthsBefore < 0 ? "documents" : "applications", at(off - st.monthsBefore), true, "/programs");
   }
   const abroad = [...countries].filter((c) => c !== "UZ");
   if (abroad.some((c) => !NO_APOSTILLE.has(c))) add("apostille", "Апостиль на аттестат: my.gov.uz или центр госуслуг, до 10 рабочих дней", "documents", at(earliest - 2), true);
@@ -122,7 +124,7 @@ export function buildRoadmap(profile: Profile, myPrograms: string[] = [], now = 
   const nowMonth = monthDate(now.getFullYear(), now.getMonth());
   const chosen = myPrograms.map((id) => programs.find((x) => x.id === id)).filter((x): x is (typeof programs)[number] => Boolean(x));
   const needsEnglish = !chosen.length || chosen.some(hasEnglishTrack);
-  if (needsEnglish && profile.ielts == null) {
+  if (needsEnglish && englishLevel(profile) == null) {
     add("ielts-mock", "IELTS Reading мок в хард-режиме", "tests", nowMonth, false, "/mocks");
     add("ielts-exam", "Сдать IELTS (цель 6.5+)", "tests", at(earliest - 4), true, "/mocks");
   }
@@ -135,8 +137,26 @@ export function buildRoadmap(profile: Profile, myPrograms: string[] = [], now = 
   }
   if (needsSat && profile.sat == null) {
     add("sat-mock", "SAT-мок в хард-режиме", "tests", nowMonth, false, "/mocks");
-    add("sat-exam", "Сдать SAT", "tests", at(earliest - 3), true, "/mocks");
+    // Официальные даты College Board до срока подачи (баллы выходят через 2–4 недели — берём даты не позже чем за месяц).
+    const dates = nextSatDates(now.toISOString().slice(0, 10), at(earliest - 1));
+    add("sat-exam", dates.length ? `Сдать SAT — даты: ${satDatesText(dates)}; ${SAT_FEE}` : "Сдать SAT", "tests", dates.length ? `${dates[0].date.slice(0, 7)}-01` : at(earliest - 3), !dates.length, "/mocks");
+    add("sat-scores", "SAT: выбрать 4 бесплатных получателя баллов — до 9 дней после экзамена (потом $15 за отчёт)", "tests", dates.length ? `${dates[0].date.slice(0, 7)}-01` : at(earliest - 3), !dates.length);
   }
+  // IELTS ниже цели в одной секции — пересдать одну секцию в течение 60 дней (One Skill Retake, если вуз его принимает).
+  if (needsEnglish && profile.ielts != null && profile.ielts < 6.5)
+    add("ielts-osr", "IELTS: пересдать одну слабую секцию (One Skill Retake) в течение 60 дней — проверь, принимает ли вуз OSR", "tests", nowMonth, false, "/mocks");
+  // Чек-листы документов по официальным формам.
+  if (countries.has("US"))
+    add("commonapp-forms", "Common App: школьные формы — School Report и рекомендация консультанта (нет консультанта — любой сотрудник школы с доступом к оценкам), позже Mid-year report", "documents", at(earliest - 2), true);
+  if (countries.has("KR"))
+    add("gks-docs", "GKS-U: формы 1–6 на английском или корейском, аттестат и транскрипт, рекомендация (запечатанное письмо — после первого тура), подготовка к интервью", "documents", at((DEADLINE_OFFSET.KR?.offset ?? 12) - 1), true);
+  // Виза несовершеннолетнему: согласие родителей (Германия — нотариальное, всех опекунов, не старше 3 месяцев, с переводом).
+  const intake = y + 1;
+  const minor = profile.birthYear != null && profile.birthYear >= 1985 ? intake - profile.birthYear < 18 : profile.grade <= 11;
+  if (minor && countries.has("DE"))
+    add("visa-de-minor", "Германия, виза до 18 лет: нотариальное согласие всех законных представителей (не старше 3 месяцев) с нотариальным переводом на немецкий", "documents", at((DEADLINE_OFFSET.DE?.offset ?? 10) + 1), true);
+  if (minor && countries.has("GB"))
+    add("visa-gb-minor", "Великобритания, виза в 16–17 лет: согласие родителей", "documents", at((DEADLINE_OFFSET.GB?.offset ?? 4) + 4), true);
   if (needsEnglish) add("writing-mock", "IELTS Writing: Task 2 с ИИ-оценкой", "tests", monthDate(now.getFullYear(), now.getMonth() + 1), false, "/mocks");
 
   // Активности — по слабым осям Profile Strength.

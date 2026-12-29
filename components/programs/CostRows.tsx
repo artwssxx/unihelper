@@ -1,4 +1,5 @@
 import { missingCost, programCost, usdText, type CostPart } from "@/lib/costs";
+import { visaCosts } from "@/lib/visaCosts";
 import type { CostOrigin, Program } from "@/lib/types";
 
 // Стоимость программы по частям: плата за обучение и расходы на жизнь в стране — отдельными строками,
@@ -56,6 +57,18 @@ export function CostDetails({ program }: { program: Program }) {
       {row("Обучение", perYear(c.tuition) ?? "нет данных — сверь на сайте вуза", c.tuition.usd != null ? c.tuition.source : null)}
       {row("Проживание в стране", perYear(c.living) ?? "нет данных — сверь на сайте вуза", c.living.usd != null ? c.living.source : null)}
       {row("Всего без гранта", c.total != null ? perYear({ usd: c.total, low: c.lowTotal }) : `не посчитать: нет данных — ${missing.join(" и ")}`)}
+      {!program.isLocal &&
+        visaCosts(String(program.country)).map((v) => (
+          <div key={v.label} className="flex justify-between gap-4 border-t border-line-3 py-2 text-sm">
+            <span className="text-muted">{v.kind === "fee" ? `${v.label} (сверх стоимости)` : v.label}</span>
+            <span className="text-right font-semibold">
+              {v.amount}
+              <a href={v.source} target="_blank" rel="noreferrer" className="mt-0.5 block text-xs font-normal text-primary hover:underline" translate="no">
+                {new URL(v.source).hostname.replace(/^www\./, "")}
+              </a>
+            </span>
+          </div>
+        ))}
     </>
   );
 }

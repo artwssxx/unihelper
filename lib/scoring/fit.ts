@@ -1,4 +1,8 @@
 import { routeCap } from "../entryRoutes";
+import { englishLevel } from "../englishTests";
+import { ageVerdict, elYurtNote, usPolicy } from "../officialPolicies";
+import { visaFeesUsd } from "../visaCosts";
+import { cycleStartYear } from "../roadmap";
 import type { Confidence, FitLabel, FitResult, FundingLabel, Profile, Program } from "../types";
 import { profileMajors } from "../profileConst";
 import { FIT_RULES, MAJOR_KEYWORDS } from "./config";
@@ -62,12 +66,14 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   // 1. Формальные требования — не проходит → дальше не считаем.
   // Язык: программа может учить на нескольких языках — хватает любого трека (английский — по IELTS, другие — по уровню CEFR).
   const failed: string[] = [];
+  const eng = englishLevel(profile);
   const tracks: TrackStatus[] = programLangs(program).map((t) => {
     // Узбекские вузы: узбекский и русский — языки школы, отдельный уровень не спрашиваем.
     if (program.isLocal && (t.lang === "uz" || t.lang === "ru")) return { lang: t.lang, ok: true, via: "level", note: null };
     if (t.lang !== "en") return localTrack(profile.languages, t);
-    if (req.minIelts != null && (profile.ielts == null || profile.ielts < req.minIelts))
-      return { lang: "en", ok: false, reason: profile.ielts == null ? `нужен IELTS ≥ ${req.minIelts} (ещё не сдан)` : `IELTS ${profile.ielts} < минимума ${req.minIelts}` };
+    // Английский: IELTS, иначе TOEFL/Duolingo по официальной таблице владельца теста (lib/englishTests).
+    if (req.minIelts != null && (eng == null || eng.ielts < req.minIelts))
+      return { lang: "en", ok: false, reason: eng == null ? `нужен IELTS ≥ ${req.minIelts} (ещё не сдан)` : eng.via === "ielts" ? `IELTS ${eng.ielts} < минимума ${req.minIelts}` : `${eng.label} < минимума IELTS ${req.minIelts}` };
     return { lang: "en", ok: true, via: "english", note: null };
   });
   const passing = tracks.filter((t): t is Extract<TrackStatus, { ok: true }> => t.ok);
@@ -75,12 +81,25 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
   const englishOk = passing.some((t) => t.lang === "en");
   if (req.minGpa100 != null && g100 != null && g100 < req.minGpa100)
     failed.push(`GPA ниже минимального (≈${req.minGpa100} из 100)`);
-  if (req.satRequired && profile.sat == null) failed.push("обязателен SAT (ещё не сдан)");
+  // Официальная политика тестов вуза на 2027 важнее карточки (MIT, Harvard, Yale, Brown, Stanford — обязательны; Princeton — по желанию).
+  const us = usPolicy(program.university, String(program.country));
+  const satRequired = us?.tests ? us.tests.required : req.satRequired;
+  if (satRequired && profile.sat == null) failed.push(us?.tests ? `SAT или ACT обязательны (${us.tests.source})` : "обязателен SAT (ещё не сдан)");
+  // Возраст для грантов (SH, Türkiye Bursları, GKS, MEXT, CGS): грант-программа без нужного возраста — не подходит.
+  const intake = cycleStartYear(profile.grade, new Date()) + 1;
+  const age = program.isFullGrant ? ageVerdict(`${program.name} ${program.university} ${program.funding.note}`, profile.birthYear, intake) : null;
+  if (age?.result === "no") failed.push(age.text);
   if (!program.funding.availableToUz && program.isFullGrant) failed.push("грант недоступен гражданам Узбекистана");
   if (failed.length) {
     return { label: "not_eligible", reasons: failed, unknown: [], confidence: "high" };
   }
   reasons.push("формальные требования выполнены");
+  if (us?.tests && !us.tests.required && req.satRequired) reasons.push(`SAT: ${us.tests.note}`);
+  if (age && age.result !== "ok") unknown.push(age.text);
+  if (englishOk && req.minIelts != null && eng && eng.via !== "ielts") {
+    reasons.push(`английский: ${eng.label} (таблицы соответствия — ориентир)`);
+    unknown.push(`принимает ли вуз ${eng.via === "toefl" ? "TOEFL" : "Duolingo English Test"}`);
+  }
   // Языки кроме английского: что даёт уровень ученика, что уточнить.
   for (const t of passing) {
     if (t.via === "english" || !t.note) continue;
@@ -187,7 +206,7 @@ export function admissionFit(profile: Profile, program: Program): FitResult["adm
     reasons.push("уровня языка может не хватить — максимум «Амбициозно»");
   }
   // Путь из Узбекистана (lib/entryRoutes): после 11 классов в часть стран нужен foundation, Studienkolleg или год вуза.
-  const route = program.isLocal ? null : routeCap(String(program.country), profile.grade);
+  const route = program.isLocal ? null : routeCap(String(program.country), profile);
   if (route?.cap === "not_eligible") {
     return { label: "not_eligible", reasons: [route.reason], unknown: [], confidence: "high" };
   }
@@ -233,7 +252,9 @@ export function fundingFit(profile: Profile, program: Program, admission: FitLab
   const budget = profile.budgetUsd;
   const missing = missingCost(c);
   // Точно выше бюджета: даже известные части (по нижней границе) уже дороже.
-  const over = c.total != null ? c.total > budget : c.lowTotal > budget;
+  // Обязательные визовые сборы первого года (UK: виза и медицинский сбор, US: SEVIS) — часть бюджета.
+  const fees = program.isLocal ? 0 : visaFeesUsd(String(program.country));
+  const over = c.total != null ? c.total + fees > budget : c.lowTotal + fees > budget;
   const costText =
     c.total != null
       ? `стоимость ≈ ${usd(c.total)}/год (${costParts(c)}) выше бюджета семьи`
@@ -241,14 +262,18 @@ export function fundingFit(profile: Profile, program: Program, admission: FitLab
         ? `стоимость — не меньше ${usd(c.lowTotal)}/год (${costParts(c)}) — уже выше бюджета семьи`
         : `нет данных: ${missing.join(" и ")} — сверь на сайте вуза, прежде чем считать бюджет`;
 
-  if (c.total != null && budget >= c.total) {
-    reasons.push(`полная стоимость ≈ ${usd(c.total)}/год (${costParts(c)}) укладывается в бюджет семьи`);
+  if (c.total != null && budget >= c.total + fees) {
+    reasons.push(`полная стоимость ≈ ${usd(c.total)}/год (${costParts(c)})${fees ? ` и визовые сборы ≈ ${usd(fees)} в первый год` : ""} укладываются в бюджет семьи`);
     if (f.type !== "none") reasons.push(`плюс есть ${f.type === "full" ? "полное" : "частичное"} финансирование: ${f.note}`);
     return { label: "self_funded", reasons };
   }
   if (f.type === "none" || !f.availableToUz) {
     reasons.push("программа почти не даёт финансирования иностранцам");
     reasons.push(costText);
+    if (!program.isLocal) {
+      const eyuf = elYurtNote({ ielts: profile.ielts, birthYear: profile.birthYear, intakeYear: cycleStartYear(profile.grade, new Date()) + 1, fullExternalGrant: false });
+      if (eyuf) reasons.push(eyuf);
+    }
     return { label: "none", reasons };
   }
 
@@ -258,10 +283,13 @@ export function fundingFit(profile: Profile, program: Program, admission: FitLab
     label = "low";
     reasons.push("сначала нужно выполнить формальные требования");
   } else if (f.type === "full") {
-    // Полные гранты всегда конкурсные: не выше «Среднее».
-    if (f.basis === "need" && f.needBlindIntl === false) {
+    // Полные гранты всегда конкурсные: не выше «Среднее». Политика финпомощи — официальная, если она известна.
+    const aid = usPolicy(program.university, String(program.country))?.aid;
+    const needAware = aid ? aid.policy === "need-aware" : f.basis === "need" && f.needBlindIntl === false;
+    if (aid?.policy === "need-blind") reasons.push(`need-blind для иностранцев: запрос помощи не влияет на решение о приёме${aid.fullNeed ? ", покрывают 100% рассчитанной потребности" : ""} (${aid.source})`);
+    if (needAware) {
       label = "low";
-      reasons.push("need-aware для иностранцев: просьба о помощи снижает шанс поступления");
+      reasons.push(`need-aware для иностранцев: запрос помощи учитывается при приёме${aid ? ` (${aid.source})` : ""}`);
     } else {
       label = admission === "ambitious" ? "low" : "medium";
     }
@@ -279,6 +307,11 @@ export function fundingFit(profile: Profile, program: Program, admission: FitLab
     } else {
       label = admission === "high" ? "high" : "medium";
     }
+  }
+  // Узбекистанская государственная стипендия — как возможный источник, если программа не даёт полного гранта.
+  if (!program.isLocal && f.type !== "full") {
+    const eyuf = elYurtNote({ ielts: profile.ielts, birthYear: profile.birthYear, intakeYear: cycleStartYear(profile.grade, new Date()) + 1, fullExternalGrant: false });
+    if (eyuf) reasons.push(eyuf);
   }
   return { label, reasons };
 }

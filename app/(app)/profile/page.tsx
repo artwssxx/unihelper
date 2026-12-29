@@ -108,9 +108,36 @@ export default function ProfilePage() {
           <CertificateUpload exam="ielts" onScore={(v, official, date) => set({ ielts: v, testProof: { ...p.testProof, ielts: { official, date } } })} />
           <CertificateUpload exam="sat" onScore={(v, official, date) => set({ sat: v, testProof: { ...p.testProof, sat: { official, date } } })} />
         </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Field label="TOEFL iBT (если сдавал)">
+            <NumberInput aria-label="TOEFL" value={p.toefl ?? null} placeholder="не сдавал" onChange={(v) => set({ toefl: v })} />
+            <span className="mt-1 block text-xs font-normal text-muted">Новая шкала 1–6 или старая 0–120 — пересчитаем по таблице ETS.</span>
+          </Field>
+          <Field label="Duolingo English Test">
+            <NumberInput aria-label="Duolingo English Test" decimals={false} value={p.det ?? null} placeholder="не сдавал" onChange={(v) => set({ det: v })} />
+            <span className="mt-1 block text-xs font-normal text-muted">10–160. Без IELTS сравним с порогом вуза по таблице Duolingo.</span>
+          </Field>
+          <Field label="Школьный документ">
+            <select className="input" value={p.schoolDoc ?? "attestat"} onChange={(e) => set({ schoolDoc: e.target.value as "attestat" | "lyceum" | "college" })}>
+              <option value="attestat">Аттестат (11 классов)</option>
+              <option value="lyceum">Диплом академического лицея</option>
+              <option value="college">Диплом колледжа (техникума)</option>
+            </select>
+            <span className="mt-1 block text-xs font-normal text-muted">От этого зависит путь в Германию и другие страны.</span>
+          </Field>
+          <Field label="Закончено курсов вуза">
+            <select className="input" value={p.uniYearsDone ?? 0} onChange={(e) => set({ uniYearsDone: Number(e.target.value) })}>
+              {[0, 1, 2, 3, 4].map((n) => <option key={n} value={n}>{n === 0 ? "нет" : `${n}`}</option>)}
+            </select>
+          </Field>
+          <Field label="Год рождения (по желанию)">
+            <NumberInput aria-label="Год рождения" decimals={false} value={p.birthYear ?? null} placeholder="не указан" onChange={(v) => set({ birthYear: v })} />
+            <span className="mt-1 block text-xs font-normal text-muted">Только для возрастных условий грантов: Stipendium Hungaricum — с 18 лет, Türkiye Bursları — до 21, GKS, MEXT и Китай — до 25.</span>
+          </Field>
+        </div>
         <fieldset>
           <legend className="text-sm font-semibold">Другие языки</legend>
-          <p className="mt-1 text-xs text-muted">Английский — через IELTS выше. Уровень других языков открывает программы на языке страны и поднимает их в подборе.</p>
+          <p className="mt-1 text-xs text-muted">Английский — через IELTS, TOEFL или Duolingo выше. Уровень других языков открывает программы на языке страны и поднимает их в подборе.</p>
           <div className="mt-2"><LanguageSkills value={p.languages ?? []} onChange={(v) => set({ languages: v })} /></div>
         </fieldset>
         <Field label="Направления">

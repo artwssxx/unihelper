@@ -230,20 +230,13 @@ export function searchKnowledge(index: KnowledgeIndex, query: string, o: SearchO
     .map((x) => x.f);
 }
 
-const host = (u: string) => {
-  try {
-    return new URL(u).hostname.replace(/^www\./, "");
-  } catch {
-    return u;
-  }
-};
-
 /** Блок для промпта: факт, источник и дата проверки. */
 export function formatKnowledge(facts: KnowledgeFact[], maxChars = 520): string {
   return facts
     .map((f, i) => {
       const text = f.text.length > maxChars ? `${f.text.slice(0, maxChars).replace(/\s+\S*$/, "")}…` : f.text;
-      return `${i + 1}. ${f.title}. ${text} [источник: ${host(f.source_url)}; ${f.as_of}]`;
+      // Полная ссылка, чтобы ученик мог проверить факт; дата — когда данные сверены, а не часть факта.
+      return `${i + 1}. ${f.title}. ${text} (источник: ${f.source_url}; данные на: ${f.as_of})`;
     })
     .join("\n");
 }

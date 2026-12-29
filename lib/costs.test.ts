@@ -117,7 +117,7 @@ describe("официальная плата из фактов каталога",
   });
   it("непроверенный факт, неизвестная валюта и ввод ученика — без замены", () => {
     expect(withOfficialFacts(ai, { ...base, keyFacts: [{ field: "tuition_avg", value: 9000000, unit: "KRW", unverified: true }] }).tuitionUsd).toBe(8000);
-    expect(withOfficialFacts(ai, { ...base, keyFacts: [{ field: "tuition_avg", value: 9000, unit: "GBP", unverified: false }] }).tuitionUsd).toBe(8000);
+    expect(withOfficialFacts(ai, { ...base, keyFacts: [{ field: "tuition_avg", value: 9000, unit: "CHF", unverified: false }] }).tuitionUsd).toBe(8000);
     const mine = { ...ai, costMeta: { ...ai.costMeta!, tuition: "user" as const } };
     expect(withOfficialFacts(mine, { ...base, keyFacts: [{ field: "tuition_avg", value: 9000000, unit: "KRW", unverified: false }] }).tuitionUsd).toBe(8000);
   });

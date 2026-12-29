@@ -14,6 +14,13 @@ export interface RouteStep {
   monthsBefore: number;
 }
 
+/** Кто поступает: класс/курс, школьный документ, законченные курсы вуза (из анкеты). */
+export interface Applicant {
+  grade: number;
+  schoolDoc?: "attestat" | "lyceum" | "college";
+  uniYearsDone?: number;
+}
+
 export interface EntryRoute {
   country: string;
   /** Что нужно выпускнику школы (0 лет вуза). */
@@ -27,6 +34,9 @@ export interface EntryRoute {
   uniYearsToLift?: number;
   steps: RouteStep[];
   sources: string[];
+  /** Отдельные правила для диплома колледжа (kasb-hunar): первое подходящее по числу курсов вуза. */
+  college?: { maxYears: number; cap: "ambitious" | "not_eligible"; reason: string }[];
+  collegeStep?: RouteStep;
 }
 
 const R: Record<string, EntryRoute> = {
@@ -43,6 +53,11 @@ const R: Record<string, EntryRoute> = {
       { id: "route-de-notary", title: "Германия: перевод документов у узбекского нотариуса для uni-assist (подать за 8 недель до срока)", monthsBefore: 3 },
     ],
     sources: ["https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html", "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/uz/"],
+    college: [
+      { maxYears: 0, cap: "not_eligible", reason: "с дипломом колледжа в Германию — только после 1 курса вуза (тогда Studienkolleg по профилю колледжа), напрямую — после 2 курсов" },
+      { maxYears: 1, cap: "ambitious", reason: "с дипломом колледжа и 1 курсом вуза — Studienkolleg только по профилю колледжа; напрямую — после 2 курсов" },
+    ],
+    collegeStep: { id: "route-de-college", title: "Германия (диплом колледжа): 1–2 курса вуза в Узбекистане по профилю колледжа — без них немецкий вуз недоступен", monthsBefore: 18 },
   },
   GB: {
     country: "GB",
@@ -249,20 +264,31 @@ const R: Record<string, EntryRoute> = {
 
 export const ROUTE_COUNTRIES = Object.keys(R);
 
-/** Сколько лет вуза будет у ученика к началу учёбы за рубежом: 1 курс (grade 12) успеет закончить год. */
-export function uniYearsAtEntry(grade: number): number {
-  return Math.max(0, grade - 11);
+/**
+ * Сколько лет вуза будет у ученика к началу учёбы за рубежом: из анкеты (законченные курсы) или по классу —
+ * студент 1 курса (grade 12) успеет закончить год.
+ */
+export function uniYearsAtEntry(who: number | Applicant): number {
+  const a = typeof who === "number" ? { grade: who } : who;
+  return Math.max(Math.max(0, a.grade - 11), a.uniYearsDone ?? 0);
 }
 
 export function entryRoute(country: string): EntryRoute | null {
   return R[String(country).toUpperCase()] ?? null;
 }
 
-/** Потолок метки для этого ученика: null — ограничения нет (страна без правила или год вуза уже будет). */
-export function routeCap(country: string, grade: number): { cap: "ambitious" | "not_eligible"; reason: string } | null {
+/** Потолок метки для этого ученика: null — ограничения нет (страна без правила или нужный год вуза уже будет). */
+export function routeCap(country: string, who: number | Applicant): { cap: "ambitious" | "not_eligible"; reason: string } | null {
   const r = entryRoute(country);
-  if (!r?.cap) return null;
-  if (uniYearsAtEntry(grade) >= (r.uniYearsToLift ?? 1)) return null;
+  if (!r) return null;
+  const a = typeof who === "number" ? { grade: who } : who;
+  const years = uniYearsAtEntry(a);
+  if (a.schoolDoc === "college" && r.college) {
+    const rule = r.college.find((x) => years <= x.maxYears);
+    return rule ? { cap: rule.cap, reason: rule.reason } : null;
+  }
+  if (!r.cap) return null;
+  if (years >= (r.uniYearsToLift ?? 1)) return null;
   return { cap: r.cap, reason: r.capReason ?? r.summary };
 }
 
@@ -271,14 +297,16 @@ export function routeLines(countries: string[]): string[] {
   return [...new Set(countries.map((c) => c.toUpperCase()))]
     .map(entryRoute)
     .filter((r): r is EntryRoute => Boolean(r))
-    .map((r) => `- ${r.summary} [источник: ${new URL(r.sources[0]).hostname.replace(/^www\./, "")}]`);
+    .map((r) => `- ${r.summary} (источники: ${r.sources.join(", ")})`);
 }
 
-/** Шаги пути для ученика: «после 11 классов» — только школьникам без нужного года вуза. */
-export function routeSteps(country: string, grade: number): RouteStep[] {
+/** Шаги пути для ученика: «после 11 классов» — только школьникам без нужного года вуза; у колледжа — свой шаг. */
+export function routeSteps(country: string, who: number | Applicant): RouteStep[] {
   const r = entryRoute(country);
   if (!r) return [];
-  const school = uniYearsAtEntry(grade) < (r.uniYearsToLift ?? 1);
+  const a = typeof who === "number" ? { grade: who } : who;
+  const school = uniYearsAtEntry(a) < (r.uniYearsToLift ?? 1);
+  if (a.schoolDoc === "college" && r.collegeStep && routeCap(country, a)) return [r.collegeStep, ...r.steps.filter((s) => !s.forSchool)];
   return r.steps.filter((s) => !s.forSchool || school);
 }
 

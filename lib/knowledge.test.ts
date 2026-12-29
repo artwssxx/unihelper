@@ -75,8 +75,8 @@ describe("formatKnowledge", () => {
   it("с источником и датой, длинный текст обрезан", () => {
     const out = formatKnowledge([F("x", { title: "Заголовок", text: "слово ".repeat(200), source_url: "https://www.daad.de/en/x" })], 100);
     expect(out).toMatch(/^1\. Заголовок\. /);
-    expect(out).toContain("[источник: daad.de; 2027 entry]");
-    expect(out.length).toBeLessThan(200);
+    expect(out).toContain("(источник: https://www.daad.de/en/x; данные на: 2027 entry)");
+    expect(out.length).toBeLessThan(220);
   });
 });
 
