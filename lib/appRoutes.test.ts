@@ -65,6 +65,19 @@ describe("ссылки сайта → экраны приложения", () => 
     expect(appRouteFor("/support#0f8b2c1a-1111-4222-8333-444455556666")).toBe("/support");
     expect(siteEquivalent("/support")).toBe("/support");
   });
+  it("opens mock results, full mocks and the interview simulator natively", () => {
+    expect(appRouteFor("/mocks/result/3f2a1b4c-1d2e-4f5a-8b9c-0d1e2f3a4b5c")).toBe("/mocks/result?id=3f2a1b4c-1d2e-4f5a-8b9c-0d1e2f3a4b5c");
+    expect(appRouteFor("/mocks/result/")).toBe("/mocks");
+    expect(appRouteFor("/mocks/full?id=3f2a1b4c-1d2e-4f5a-8b9c-0d1e2f3a4b5c")).toBe("/mocks/full?id=3f2a1b4c-1d2e-4f5a-8b9c-0d1e2f3a4b5c");
+    expect(appRouteFor("https://unihelper.net/mocks/full?new=ielts")).toBe("/mocks/full?new=ielts");
+    expect(appRouteFor("/mocks/full?new=toefl")).toBe("/mocks");
+    expect(appRouteFor("/mocks/full")).toBe("/mocks");
+    expect(appRouteFor("/interview")).toBe("/interview");
+    expect(appRouteFor("/interview#progress")).toBe("/interview");
+    expect(siteEquivalent("/interview")).toBe("/interview");
+    expect(siteEquivalent("/mocks/full?id=x")).toBe("/mocks/full");
+    expect(siteEquivalent("/mocks/result?id=x")).toBe("/mocks/result");
+  });
   it("opens a program from ?open=", () => {
     expect(appRouteFor("/programs?open=kr-snu-cs")).toBe("/program/kr-snu-cs");
     expect(appRouteFor("/programs")).toBe("/programs");

@@ -48,7 +48,7 @@ export const SECTIONS: SectionDef[] = [
     facts: [`${RW.modules} модуля`, questionsWord(RW.questionsPerModule * RW.modules)], minutes: RW.minutesPerModule * RW.modules,
   },
   {
-    key: "listening", exam: "ielts", family: "IELTS", title: "Listening", glyph: "headphones", tone: "orange", native: false,
+    key: "listening", exam: "ielts", family: "IELTS", title: "Listening", glyph: "headphones", tone: "orange", native: true,
     text: "4 части записи: разговор, монолог с картой, учебное обсуждение и лекция. Разные голоса и акценты.",
     facts: ["4 части", questionsWord(40)], minutes: 32, minutesLabel: "≈32",
   },
@@ -71,34 +71,20 @@ export const SECTIONS: SectionDef[] = [
 
 export const sectionDef = (k: SectionKey) => SECTIONS.find((s) => s.key === k)!;
 
-/** Полный мок одной попыткой (сайт: /mocks/full, lib/mocks/fullMock.ts) — в приложении открывается сайтом. */
-export interface FullDef extends Omit<SectionDef, "key" | "native"> { kind: "sat" | "ielts"; path: string }
+/** Полный мок одной попыткой (lib/mocks/fullMock.ts) — свой экран mocks/full, как /mocks/full у сайта. */
+export interface FullDef extends Omit<SectionDef, "key" | "native"> { kind: "sat" | "ielts" }
 export const FULL_DEFS: FullDef[] = [
   {
-    kind: "sat", path: "/mocks/full?new=sat", exam: "sat", family: "SAT", title: "Полный SAT", glyph: "layers", tone: "blue",
+    kind: "sat", exam: "sat", family: "SAT", title: "Полный SAT", glyph: "layers", tone: "blue",
     text: "Reading and Writing, перерыв 10 минут, Math — подряд, как на экзамене. Итог 400–1600 — примерная оценка.",
     facts: ["2 секции", "перерыв 10 мин"], minutes: 144, minutesLabel: "≈144",
   },
   {
-    kind: "ielts", path: "/mocks/full?new=ielts", exam: "ielts", family: "IELTS", title: "Полный IELTS", glyph: "layers", tone: "orange",
+    kind: "ielts", exam: "ielts", family: "IELTS", title: "Полный IELTS", glyph: "layers", tone: "orange",
     text: "Listening, Reading и Writing подряд, по желанию — Speaking. Overall по правилу IELTS.",
     facts: ["3–4 секции", "Overall"], minutes: 150, minutesLabel: "≈150",
   },
 ];
-
-/** Незаконченный полный мок из аккаунта (store.fullMocks) — для карточки «Продолжить». */
-export function activeFullOf(me: Me | null): { id: string; kind: "sat" | "ielts"; step: number; total: number } | null {
-  const raw = (me?.data as unknown as { fullMocks?: unknown } | undefined)?.fullMocks;
-  if (!Array.isArray(raw)) return null;
-  const now = Date.now();
-  const list = raw.filter((x): x is { id: string; kind: "sat" | "ielts"; startedAt: string; updatedAt: string; finishedAt?: string; steps: { status: string }[] } => {
-    const o = x as Record<string, unknown> | null;
-    return Boolean(o && typeof o.id === "string" && (o.kind === "sat" || o.kind === "ielts") && typeof o.startedAt === "string" && Array.isArray(o.steps));
-  }).filter((f) => !f.finishedAt && now - Date.parse(f.startedAt) < 7 * 86_400_000).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
-  const f = list[0];
-  if (!f) return null;
-  return { id: f.id, kind: f.kind, step: Math.max(0, f.steps.findIndex((s) => s.status === "todo")), total: f.steps.length };
-}
 
 export const SECTION_TITLE: Record<Section, string> = {
   math: "SAT · Math",
@@ -191,12 +177,14 @@ export function partGroups(section: SectionKey): PartGroup[] {
   return [];
 }
 
-/** Параметры адреса экрана мока (как ?part=…&topic=…&n=… у сайта). */
-export function runParams(exam: Exam, section: Section, s: MockScope): Record<string, string> {
+/** Параметры адреса экрана мока (как ?part=…&topic=…&n=… у сайта); full — ID полного мока, mode — его режим. */
+export function runParams(exam: Exam, section: Section, s: MockScope, extra: { full?: string; mode?: "light" | "hard" } = {}): Record<string, string> {
   const p: Record<string, string> = { exam, section };
   if (s.kind === "module") p.part = "module";
   if (s.kind === "topic") { p.part = "topic"; p.topic = s.topic; }
-  if (s.kind === "passage" || s.kind === "task") { p.part = s.kind; p.n = String(s.n); }
+  if (s.kind === "passage" || s.kind === "task" || s.kind === "lpart") { p.part = s.kind; p.n = String(s.n); }
+  if (extra.full) p.full = extra.full;
+  if (extra.mode === "hard") p.mode = "hard";
   return p;
 }
 
@@ -204,11 +192,17 @@ export function scopeFromParams(exam: Exam, section: Section, p: { part?: string
   return parseScope(exam, section, { part: p.part ?? null, topic: p.topic ?? null, n: p.n ?? null });
 }
 
-/** Адрес мока на сайте — для Writing (пока проходится там). */
-export const sitePath = (exam: Exam, section: Section, s: MockScope) => `/mocks/run?exam=${exam}&section=${section}&mode=light${scopeQuery(s)}`;
-
 /** Подробности перед стартом: что внутри и сколько длится. */
 export function specLines(section: NativeSection, s: MockScope, mode: "light" | "hard" = "light"): { glyph: GlyphName; text: string }[] {
+  if (section === "listening") {
+    const lines: { glyph: GlyphName; text: string }[] = s.kind === "lpart"
+      ? [{ glyph: "headphones", text: `Только Part ${s.n}: ${questionsWord(10)}, запись 4–8 минут` }]
+      : [{ glyph: "headphones", text: `4 части записи, ${questionsWord(40)}` }, { glyph: "history", text: "Около 30 минут и 2 минуты на проверку" }];
+    if (mode === "hard") lines.push({ glyph: "lock", text: "Запись звучит один раз, все части подряд — без паузы и перемотки" }, { glyph: "timer", text: "После записи — 2 минуты на проверку, потом работа сдаётся сама" });
+    else lines.push({ glyph: "pause", text: "Запись можно ставить на паузу, перематывать на 10 секунд и переслушивать" });
+    lines.push({ glyph: "text", text: "Вопросы видны во время записи — отвечай сразу" }, { glyph: "flag", text: "Отмечай вопросы и возвращайся к ним через сетку" });
+    return lines;
+  }
   const sat = section === "math" || section === "rw";
   const spec = section === "math" ? M : RW;
   const lines: { glyph: GlyphName; text: string }[] = [];

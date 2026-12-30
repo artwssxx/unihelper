@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { BLUR_GRACE_MS, appGuard, appHardAllowed, hardRemaining } from "./hardApp";
 
 describe("appHardAllowed", () => {
-  it("только полный мок SAT и IELTS Reading", () => {
+  it("только полный мок SAT, IELTS Reading и Listening", () => {
     expect(appHardAllowed("math", { kind: "full" })).toBe(true);
     expect(appHardAllowed("rw", { kind: "full" })).toBe(true);
     expect(appHardAllowed("reading", { kind: "full" })).toBe(true);
+    expect(appHardAllowed("listening", { kind: "full" })).toBe(true);
+    expect(appHardAllowed("listening", { kind: "lpart" })).toBe(false);
     expect(appHardAllowed("math", { kind: "module" })).toBe(false);
     expect(appHardAllowed("reading", { kind: "passage" })).toBe(false);
     expect(appHardAllowed("writing", { kind: "full" })).toBe(false);

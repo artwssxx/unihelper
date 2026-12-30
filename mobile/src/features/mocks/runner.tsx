@@ -352,7 +352,7 @@ export function SatBottom({ a, onPrev, onNext, onGrid, onFinish, finishLabel }: 
 }
 
 /** Сетка вопросов в нижнем листе: отвечено, отмечено, текущий. */
-export function NavGrid({ a, groups, onPick }: { a: Active; groups: { label?: string; idx: number[] }[]; onPick: (i: number) => void }) {
+export function NavGrid({ a, groups, onPick, num = (i) => i + 1 }: { a: Active; groups: { label?: string; idx: number[] }[]; onPick: (i: number) => void; num?: (i: number) => number }) {
   const { t } = useTheme();
   const total = a.att.questions.length;
   const done = answered(a);
@@ -378,10 +378,10 @@ export function NavGrid({ a, groups, onPick }: { a: Active; groups: { label?: st
                     onPress={() => onPick(i)}
                     haptic="select"
                     scale={0.9}
-                    accessibilityLabel={`Вопрос ${i + 1}${isDone ? ", отвечено" : ""}${flag ? ", отмечено" : ""}`}
+                    accessibilityLabel={`Вопрос ${num(i)}${isDone ? ", отвечено" : ""}${flag ? ", отмечено" : ""}`}
                     style={[styles.cell, { backgroundColor: isDone ? t.blue : t.fill, borderColor: cur ? t.acc : isDone ? t.blue : t.line }, cur && { borderWidth: 2.5 }]}
                   >
-                    <Txt v="title" style={{ color: isDone ? "#ffffff" : t.ink }}>{i + 1}</Txt>
+                    <Txt v="title" style={{ color: isDone ? "#ffffff" : t.ink }}>{num(i)}</Txt>
                     {flag ? <View style={[styles.cellFlag, { backgroundColor: t.acc, borderColor: t.surface }]} /> : null}
                   </Press>
                 </Animated.View>

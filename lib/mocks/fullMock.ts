@@ -126,6 +126,59 @@ export function stepHref(f: FullMock, i: number): string {
   return `/mocks/run?exam=${sectionExam(s)}&section=${s}&mode=${f.mode}&full=${f.id}`;
 }
 
+/** Сколько полных моков храним (в браузере, в приложении и в аккаунте). */
+export const FULL_KEEP = 20;
+const SECTIONS: FullSection[] = ["rw", "math", "listening", "reading", "writing", "speaking"];
+const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : undefined);
+
+/**
+ * Полные моки из данных ученика: только записи нужной формы (старые и чужие поля не ломают экран — сайт и приложение
+ * читают одни данные). Неизвестная секция или статус — запись отбрасывается целиком.
+ */
+export function cleanFullMocks(raw: unknown): FullMock[] {
+  if (!Array.isArray(raw)) return [];
+  const out: FullMock[] = [];
+  for (const x of raw) {
+    const o = x as Record<string, unknown> | null;
+    if (!o || typeof o !== "object" || typeof o.id !== "string" || (o.kind !== "sat" && o.kind !== "ielts") || !Array.isArray(o.steps)) continue;
+    if (typeof o.startedAt !== "string" || !Number.isFinite(Date.parse(o.startedAt))) continue;
+    const steps: FullStep[] = [];
+    for (const st of o.steps as Record<string, unknown>[]) {
+      if (!st || !SECTIONS.includes(st.section as FullSection) || !["todo", "done", "interrupted"].includes(st.status as string)) break;
+      steps.push({
+        section: st.section as FullSection,
+        status: st.status as FullStep["status"],
+        ...(typeof st.attemptId === "string" ? { attemptId: st.attemptId } : {}),
+        ...(num(st.low) != null ? { low: num(st.low) } : {}),
+        ...(num(st.high) != null ? { high: num(st.high) } : {}),
+        ...(st.band === null || num(st.band) != null ? { band: (st.band as number | null) } : {}),
+        ...(typeof st.finishedAt === "string" ? { finishedAt: st.finishedAt } : {}),
+      });
+    }
+    if (steps.length !== (o.steps as unknown[]).length || !steps.length) continue;
+    out.push({
+      id: o.id, kind: o.kind, mode: o.mode === "hard" ? "hard" : "light", speaking: o.speaking === true,
+      startedAt: o.startedAt, updatedAt: typeof o.updatedAt === "string" ? o.updatedAt : o.startedAt,
+      ...(typeof o.finishedAt === "string" ? { finishedAt: o.finishedAt } : {}),
+      steps, breakUntil: typeof o.breakUntil === "string" ? o.breakUntil : null,
+    });
+  }
+  return out;
+}
+
+/**
+ * Слияние двух копий (браузер или приложение и аккаунт): по id — более свежая запись целиком (шаги разных версий
+ * не смешиваем), по времени начала, не больше FULL_KEEP последних.
+ */
+export function mergeFullMocks(a: unknown, b: unknown): FullMock[] {
+  const m = new Map<string, FullMock>();
+  for (const f of [...cleanFullMocks(a), ...cleanFullMocks(b)]) {
+    const cur = m.get(f.id);
+    if (!cur || f.updatedAt > cur.updatedAt) m.set(f.id, f);
+  }
+  return [...m.values()].sort((x, y) => x.startedAt.localeCompare(y.startedAt)).slice(-FULL_KEEP);
+}
+
 /** Незаконченный полный мок, начатый не раньше чем неделю назад (для карточки «Продолжить»). */
 export function activeFull(list: FullMock[] | undefined, now: Date = new Date()): FullMock | null {
   return [...(list ?? [])].filter((f) => !f.finishedAt && now.getTime() - Date.parse(f.startedAt) < 7 * 86_400_000).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ?? null;

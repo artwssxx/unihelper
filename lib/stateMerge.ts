@@ -3,6 +3,7 @@ import { mergeCareer } from "./career";
 import { mergeNotes } from "./lessonNotes";
 import { cleanSpeaking } from "./speakingHistory";
 import { cleanInterview } from "./interviewHistory";
+import { mergeFullMocks } from "./mocks/fullMock";
 import { mergeSessions } from "./studyTimer";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
@@ -83,7 +84,7 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     customSteps: byKey(remote.customSteps, l.customSteps, (x) => x.id),
     mocks: byKey(remote.mocks, l.mocks, (x) => x.attemptId),
     // Полные моки — более свежая запись (шаги не смешиваем), не больше 20 последних.
-    fullMocks: remote.fullMocks || l.fullMocks ? newest(remote.fullMocks, l.fullMocks, (x) => x.id).sort((a, b) => a.startedAt.localeCompare(b.startedAt)).slice(-20) : undefined,
+    fullMocks: remote.fullMocks || l.fullMocks ? mergeFullMocks(remote.fullMocks, l.fullMocks) : undefined,
     events: { ...(l.events ?? {}), ...(remote.events ?? {}) },
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     lessonNotes: remote.lessonNotes || l.lessonNotes ? mergeNotes(remote.lessonNotes, l.lessonNotes) : undefined,

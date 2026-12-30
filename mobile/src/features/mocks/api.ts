@@ -18,7 +18,7 @@ async function post(path: string, body: unknown, extra?: Record<string, string>)
   return { status: res.status, json };
 }
 
-export async function startAttempt(p: { exam: Exam; section: NativeSection; scope: MockScope; seen: string[]; profileId: string | null; mode?: "light" | "hard" }): Promise<AttemptPayload> {
+export async function startAttempt(p: { exam: Exam; section: NativeSection; scope: MockScope; seen: string[]; profileId: string | null; mode?: "light" | "hard"; full?: string | null }): Promise<AttemptPayload> {
   const s = p.scope;
   const mode = p.mode ?? "light";
   let r: Awaited<ReturnType<typeof post>>;
@@ -31,7 +31,9 @@ export async function startAttempt(p: { exam: Exam; section: NativeSection; scop
       seen: p.seen,
       device: { telegram: false, coarse: true, app: true },
       profileId: p.profileId,
-      scope: s.kind === "full" ? null : { part: s.kind, topic: s.kind === "topic" ? s.topic : null, n: s.kind === "passage" || s.kind === "task" ? s.n : null },
+      scope: s.kind === "full" ? null : { part: s.kind, topic: s.kind === "topic" ? s.topic : null, n: s.kind === "passage" || s.kind === "task" || s.kind === "lpart" ? s.n : null },
+      // Секция полного мока: сервер пишет ID полного мока в попытку (mock_attempts.parent_id).
+      ...(p.full ? { full: p.full } : {}),
     }, { "x-uh-app": "1" });
   } catch {
     throw new MockError("network", "Нет связи с сервером. Проверь интернет и попробуй ещё раз.");
@@ -39,6 +41,8 @@ export async function startAttempt(p: { exam: Exam; section: NativeSection; scop
   if (r.status === 429) throw new MockError("rate", "Слишком много попыток подряд. Подожди минуту и начни снова.");
   if (r.status === 402) throw new MockError("pro", "Хард-режим — в Pro. Или открой одну попытку за UniCoins.");
   if (r.status === 403) throw new MockError("hard", "Хард-режим сейчас недоступен. Обнови приложение или пройди мок в лёгком режиме.");
+  // Listening в хард-режиме — только тест с записью; процедурный тест читает голос телефона (лёгкий режим).
+  if (r.status === 409 && r.json?.error === "listening_audio_missing") throw new MockError("audio", "Записи для хард-режима Listening ещё готовятся. Пройди тест в лёгком режиме — его прочитает голос телефона.");
   const att = r.json as unknown as AttemptPayload | null;
   if (r.status >= 400 || !att?.token || !Array.isArray(att.questions) || !att.questions.length) throw new MockError("start", "Не удалось собрать мок. Попробуй ещё раз.");
   return att;
@@ -195,13 +199,15 @@ export async function reportViolation(token: string, type: "tab_hidden" | "blur"
   try { await post("/api/mocks/event", { token, type }); } catch {}
 }
 
-/** Разбор прерванной попытки: правильные ответы и решения по тем же вопросам (сервер считает попытку прерванной). */
-export async function fetchReview(token: string, answers: Record<string, string>): Promise<MockResult["review"] | null> {
+/** Разбор прерванной попытки: правильные ответы и решения по тем же вопросам (сервер считает попытку прерванной).
+ *  Listening — и текст записи по частям. */
+export async function fetchReview(token: string, answers: Record<string, string>): Promise<{ review: MockResult["review"]; transcripts?: MockResult["transcripts"] } | null> {
   try {
     const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== "").map(([k, v]) => [k, v.slice(0, 200)]));
     const r = await post("/api/mocks/review", { token, answers: clean });
     const review = r.json?.review;
-    return r.status < 400 && Array.isArray(review) ? (review as MockResult["review"]) : null;
+    const transcripts = r.json?.transcripts;
+    return r.status < 400 && Array.isArray(review) ? { review: review as MockResult["review"], ...(Array.isArray(transcripts) ? { transcripts: transcripts as MockResult["transcripts"] } : {}) } : null;
   } catch {
     return null;
   }

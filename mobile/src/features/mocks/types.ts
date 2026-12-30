@@ -1,10 +1,11 @@
+import type { ListeningPayload, PublicListeningPart } from "@/lib/mocks/listening";
 import type { MockScope } from "@/lib/mocks/scope";
 import type { DomainStat, Exam, MockResult, Passage, PublicQuestion, ReviewItem, Section } from "@/lib/mocks/types";
 
-export type { DomainStat, Exam, MockResult, MockScope, Passage, PublicQuestion, ReviewItem, Section };
+export type { DomainStat, Exam, ListeningPayload, MockResult, MockScope, Passage, PublicListeningPart, PublicQuestion, ReviewItem, Section };
 
-/** Секции, которые приложение проходит само (Writing и Speaking пока открываются сайтом). */
-export type NativeSection = "math" | "rw" | "reading";
+/** Секции экрана мока mocks/run (Writing и Speaking — свои экраны). */
+export type NativeSection = "math" | "rw" | "reading" | "listening";
 
 /** Ответ /api/mocks/start и следующий модуль из /api/mocks/submit — как у сайта (lib/mocks/client.ts). */
 export interface AttemptPayload {
@@ -17,6 +18,18 @@ export interface AttemptPayload {
   serverNow: number;
   questions: PublicQuestion[];
   passages?: Passage[];
+  /** IELTS Listening: части с записью (или репликами для голоса телефона), без текста записи и ответов. */
+  listening?: ListeningPayload;
+}
+
+/** IELTS Listening: какая часть звучит, где остановились (лёгкий режим), когда закончилась запись — как у сайта (lib/mocks/client.ts). */
+export interface ListenState {
+  part: number;
+  pos: Record<string, number>;
+  /** Хард-режим: запись запущена (после проверки звука). */
+  started?: boolean;
+  /** Когда закончилась запись последней части (мс) — с этого момента 2 минуты на проверку. */
+  doneAt?: number | null;
 }
 
 /** Ответ /api/mocks/check (лёгкий режим): верно ли и разбор — только после того, как ученик сам нажал «Проверить». */
@@ -49,6 +62,10 @@ export interface Active {
   remaining: number;
   /** Хард-режим (нет — лёгкий): таймер по сроку сервера, без паузы и подсказок, выход из приложения прерывает. */
   mode?: "light" | "hard";
+  /** IELTS Listening: состояние записи. */
+  listen?: ListenState;
+  /** Секция полного мока (lib/mocks/fullMock.ts): ID полного мока. */
+  full?: string;
 }
 
 /** Строка истории в аккаунте (store.mocks у сайта, lib/clientStore.ts → MockHistoryItem). */

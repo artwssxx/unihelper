@@ -42,7 +42,19 @@ export function appRouteFor(link: string | null | undefined): string | null {
   if (head === "dashboard") return "/";
   if (head === "coins") return "/coins";
   if (head === "pricing" || head === "pro") return "/pro";
-  if (head === "mocks") return parts[1] === "history" ? "/mocks/history" : "/mocks";
+  if (head === "mocks") {
+    if (parts[1] === "history") return "/mocks/history";
+    // Результат мока (в том числе Listening с текстом записи) и полный мок — нативные экраны.
+    if (parts[1] === "result" && parts[2] && ID.test(parts[2])) return `/mocks/result?id=${enc(parts[2])}`;
+    if (parts[1] === "full") {
+      const id = params.get("id");
+      const kind = params.get("new");
+      if (id && ID.test(id)) return `/mocks/full?id=${enc(id)}`;
+      if (kind === "sat" || kind === "ielts") return `/mocks/full?new=${kind}`;
+    }
+    return "/mocks";
+  }
+  if (head === "interview") return "/interview";
   if (head === "plan" || head === "roadmap") return "/plan";
   if (head === "assistant") return "/yuni";
   if (head === "programs") {

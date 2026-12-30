@@ -13,13 +13,16 @@ import { Txt } from "~/ui/Txt";
 import { SECTION_TITLE, fmtTime, glyphFor, isPartial, questionsWord, scopeLabel, specLines, toneFor } from "./catalog";
 import { Glyph, type GlyphName } from "./glyphs";
 import { GlyphBadge, RoundButton } from "./ui";
+import { PartsBreakdown, Transcripts } from "./listenResult";
 import { ReviewList } from "./result";
-import type { Active, Exam, MockScope, NativeSection, ReviewItem } from "./types";
+import type { Active, Exam, MockResult, MockScope, NativeSection, ReviewItem } from "./types";
 
 // Экраны вокруг мока: перед стартом, между модулями, ожидание ответа сервера, пауза, прерывание хард-попытки.
 
-const HARD_RULES: { glyph: GlyphName; text: string; strong?: boolean }[] = [
-  { glyph: "lock", text: "Не выходи из приложения до конца модуля: свернул, открыл другое приложение или ответил на звонок — попытка прервана.", strong: true },
+const hardRules = (section: NativeSection): { glyph: GlyphName; text: string; strong?: boolean }[] => [
+  section === "listening"
+    ? { glyph: "lock", text: "Не выходи из приложения до конца теста: свернул, открыл другое приложение или ответил на звонок — попытка прервана.", strong: true }
+    : { glyph: "lock", text: "Не выходи из приложения до конца модуля: свернул, открыл другое приложение или ответил на звонок — попытка прервана.", strong: true },
   { glyph: "pause", text: "Таймер идёт на сервере: паузы нет, перезапуск приложения не останавливает время." },
   { glyph: "bulb", text: "Подсказок и проверки ответа нет — разбор после сдачи." },
   { glyph: "xCircle", text: "Скриншоты и запись экрана отключены." },
@@ -36,6 +39,8 @@ export function Intro(props: {
   agree: boolean;
   onAgree: (v: boolean) => void;
   coin: { price: number; busy: boolean; onBuy: () => void } | null;
+  /** Секция полного мока: какая по счёту и что дальше. */
+  note?: string | null;
 }) {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
@@ -48,6 +53,12 @@ export function Intro(props: {
       <Sky />
       <ScrollView contentContainerStyle={{ paddingTop: ins.top + 8, paddingHorizontal: 20, paddingBottom: 24, gap: 18 }} showsVerticalScrollIndicator={false}>
         <RoundButton glyph="close" label="Закрыть" onPress={props.onClose} />
+        {props.note ? (
+          <View style={[styles.note, { backgroundColor: t.infoBg }]}>
+            <Glyph name="grid" size={18} color={t.accent} />
+            <Txt v="small" style={{ flex: 1, color: t.ink }}>{props.note}</Txt>
+          </View>
+        ) : null}
         <Animated.View entering={FadeInDown.duration(520)} style={{ gap: 14, marginTop: 6 }}>
           <Breathing><GlyphBadge glyph={glyphFor(section)} tone={toneFor(section)} size={68} /></Breathing>
           <View style={{ gap: 4 }}>
@@ -73,7 +84,7 @@ export function Intro(props: {
         {hard ? (
           <Animated.View entering={FadeInDown.duration(320)} style={[styles.hardBox, { backgroundColor: t.surface, borderColor: t.line }]}>
             <Txt v="title">Правила хард-режима</Txt>
-            {HARD_RULES.map((r) => (
+            {hardRules(section).map((r) => (
               <View key={r.text} style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
                 <Glyph name={r.glyph} size={17} color={r.strong ? t.warn : t.accent} />
                 <Txt v="small" style={{ flex: 1, color: r.strong ? t.ink : t.muted, fontWeight: r.strong ? "700" : undefined }}>{r.text}</Txt>
@@ -92,6 +103,12 @@ export function Intro(props: {
           <Animated.View entering={FadeIn.delay(500)} style={[styles.note, { backgroundColor: t.infoBg }]}>
             <Glyph name="layers" size={18} color={t.accent} />
             <Txt v="small" style={{ flex: 1, color: t.ink }}>Второй модуль собирается по результату первого — лёгкая или сложная ветка. Внутри модуля можно возвращаться к вопросам, к прошлому модулю — нельзя.</Txt>
+          </Animated.View>
+        ) : null}
+        {section === "listening" ? (
+          <Animated.View entering={FadeIn.delay(500)} style={[styles.note, { backgroundColor: t.infoBg }]}>
+            <Glyph name="headphones" size={18} color={t.accent} />
+            <Txt v="small" style={{ flex: 1, color: t.ink }}>{hard ? "Лучше в наушниках и в тихом месте. Записи скачаются до старта — проверь интернет." : "Лучше в наушниках. Если для теста ещё нет записи, его прочитает голос телефона — это звучит проще, чем на экзамене."}</Txt>
           </Animated.View>
         ) : null}
         {isPartial(scope) ? (
@@ -276,6 +293,10 @@ export function Interrupted(props: {
   reason: string;
   answered: number;
   review: ReviewItem[] | null;
+  /** Listening: текст записи по частям (приходит вместе с разбором). */
+  transcripts?: MockResult["transcripts"] | null;
+  /** Секция полного мока: он тоже закончен без итога. */
+  full?: boolean;
   reviewBusy: boolean;
   onReview: () => void;
   onNew: () => void;
@@ -292,6 +313,7 @@ export function Interrupted(props: {
         </Animated.View>
         <Txt v="h2" style={{ textAlign: "center" }}>Попытка прервана</Txt>
         <Txt color="muted" style={{ textAlign: "center" }}>{`${props.reason} В хард-режиме это завершает попытку — балл не засчитан.`}</Txt>
+        {props.full ? <Txt v="small" color="muted" style={{ textAlign: "center" }}>Полный мок закончен без итога. Пройденные секции — в истории попыток.</Txt> : null}
         <View style={[styles.note, { backgroundColor: t.fill }]}>
           <Glyph name="check" size={18} color={t.accent} />
           <Txt v="small" style={{ flex: 1, color: t.ink }}>
@@ -310,13 +332,15 @@ export function Interrupted(props: {
         {props.review ? (
           <Animated.View entering={FadeInDown.duration(360)} style={{ gap: 10, marginTop: 4 }}>
             <ReviewList items={props.review} />
+            <PartsBreakdown review={props.review} />
+            {props.transcripts?.length ? <Transcripts parts={props.transcripts} review={props.review} /> : null}
           </Animated.View>
         ) : null}
       </ScrollView>
       <View style={{ paddingHorizontal: 22, paddingBottom: Math.max(ins.bottom, 12) + 10, paddingTop: 8, gap: 10 }}>
         {!props.review ? <Button title="Разбор ответов" loading={props.reviewBusy} onPress={props.onReview} icon={<Glyph name="checkCircle" size={18} color={t.onCta} />} /> : null}
-        <Button title="Новая попытка" kind={props.review ? "primary" : "ghost"} onPress={props.onNew} />
-        <Button title="К мокам" kind="ghost" onPress={props.onBack} />
+        {!props.full ? <Button title="Новая попытка" kind={props.review ? "primary" : "ghost"} onPress={props.onNew} /> : null}
+        <Button title={props.full ? "К полному моку" : "К мокам"} kind="ghost" onPress={props.onBack} />
       </View>
     </View>
   );

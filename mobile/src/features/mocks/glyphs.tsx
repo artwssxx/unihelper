@@ -31,6 +31,11 @@ const SHAPES = {
   target: <><Circle cx={12} cy={12} r={8.5} /><Circle cx={12} cy={12} r={4.5} /><Circle cx={12} cy={12} r={0.8} /></>,
   layers: <>{P("M12 3 3 8l9 5 9-5z")}{P("M3 13l9 5 9-5")}</>,
   spark: P("M12 3.5c.6 4.3 2.2 5.9 6.5 6.5-4.3.6-5.9 2.2-6.5 6.5-.6-4.3-2.2-5.9-6.5-6.5 4.3-.6 5.9-2.2 6.5-6.5z"),
+  rewind: <>{P("M4.5 12a7.5 7.5 0 1 0 2.2-5.3")}{P("M4.5 4.5v3.8h3.8")}{P("M10 10.2v5.6M13 10.2h2.6v5.6H13z")}</>,
+  forward: <>{P("M19.5 12a7.5 7.5 0 1 1-2.2-5.3")}{P("M19.5 4.5v3.8h-3.8")}{P("M9 10.2v5.6M12 10.2h2.6v5.6H12z")}</>,
+  volume: <>{P("M4 9.5h3.5L12 5.5v13l-4.5-4H4z")}{P("M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11")}</>,
+  timer: <><Circle cx={12} cy={13} r={8} />{P("M12 9v4l2 2M9 2h6")}</>,
+  map: <>{P("M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z")}{P("M9 4v14M15 6v14")}</>,
 } satisfies Record<string, ReactNode>;
 
 export type GlyphName = keyof typeof SHAPES;

@@ -1,12 +1,15 @@
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import * as Haptics from "expo-haptics";
 import { setAudioModeAsync } from "expo-audio";
+import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { buildSpeakingTest, pickReadAloud, type ReadAloud, type SpeakingQuestion, type SpeakingTest } from "@/lib/mocks/bank/ieltsSpeaking";
 import type { SpeakingAnswer, SpeakingResult } from "@/lib/speaking";
 import { compareSpeaking, speakingAttemptFrom, type SpeakingAttempt } from "@/lib/speakingHistory";
+import { FULL_TITLE } from "@/lib/mocks/fullMock";
+import { recordFullStep, useFullMocks } from "~/features/mocks/full";
 import { refreshCoins } from "~/lib/coins";
 import { useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
@@ -29,6 +32,7 @@ import { ReviewStep, type Ans, type ReadAns } from "~/features/speaking/Review";
 // Мок IELTS Speaking голосом — как у сайта (app/(app)/mocks/speaking/page.tsx): экзаменатор читает вопросы
 // (синтез речи телефона), ответ записывается в WAV 16 кГц и сразу уходит на распознавание; запись удаляется,
 // а ответ Part 2 — после оценки произношения. Без микрофона — ответы текстом. В историю — только баллы.
+// ?full=<id> — последняя секция полного IELTS: итог Speaking уходит в полный мок (lib/mocks/fullMock.ts).
 
 type Phase = "intro" | "run" | "read" | "review" | "result";
 
@@ -37,6 +41,9 @@ export default function SpeakingScreen() {
   const ins = useSafeAreaInsets();
   const { me } = useData();
   const rec = useRecorder();
+  const params = useLocalSearchParams<{ full?: string }>();
+  const fullId = typeof params.full === "string" && /^[0-9a-f-]{36}$/i.test(params.full) ? params.full : null;
+  const fullMock = useFullMocks().find((f) => f.id === fullId) ?? null;
   const [phase, setPhase] = useState<Phase>("intro");
   const [test, setTest] = useState<SpeakingTest | null>(null);
   const [step, setStep] = useState(0);
@@ -176,6 +183,7 @@ export default function SpeakingScreen() {
       part2.current = null;
       setAudioModeAsync({ allowsRecording: false }).catch(() => {});
       // В историю — только баллы; монеты за мок начисляет сервер при оценке.
+      if (fullId) void recordFullStep(fullId, "speaking", { status: "done", attemptId: attempt.id, band: attempt.overall });
       setPending((p) => [...p, attempt]);
       saveSpeaking(attempt, steps.map((q) => q.id)).finally(() => {
         refreshCoins();
@@ -203,7 +211,10 @@ export default function SpeakingScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       {phase === "intro" ? (
-        <SpeakingIntro voiceOn={voiceOn} setVoiceOn={setVoiceOn} micError={micError} busy={false} history={history} onStart={start} onBack={nav.hub} />
+        <SpeakingIntro
+          voiceOn={voiceOn} setVoiceOn={setVoiceOn} micError={micError} busy={false} history={history} onStart={start} onBack={nav.hub}
+          note={fullMock ? `${FULL_TITLE[fullMock.kind]}: последняя секция. После оценки — Overall по четырём секциям.` : null}
+        />
       ) : phase === "run" && q ? (
         <QuestionStep
           key={q.id}
@@ -248,7 +259,11 @@ export default function SpeakingScreen() {
               transcripts={Object.fromEntries(steps.map((x) => [x.id, answers[x.id]?.transcript ?? ""]))}
             />
             <View style={{ gap: 10 }}>
-              <Button title="Пройти ещё раз" onPress={() => { setResult(null); setPhase("intro"); }} icon={<Glyph name="retry" size={18} color={t.onCta} />} />
+              {fullId ? (
+                <Button title="Итог полного IELTS" onPress={() => nav.backToFull(fullId)} icon={<Glyph name="layers" size={18} color={t.onCta} />} />
+              ) : (
+                <Button title="Пройти ещё раз" onPress={() => { setResult(null); setPhase("intro"); }} icon={<Glyph name="retry" size={18} color={t.onCta} />} />
+              )}
               <Button title="К мокам" kind="ghost" onPress={nav.hub} />
             </View>
             <SpeakingProgress list={history} />

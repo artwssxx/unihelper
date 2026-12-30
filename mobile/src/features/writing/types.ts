@@ -25,6 +25,8 @@ export interface WritingActive {
   /** Мягкий таймер: сколько секунд осталось. */
   remaining: number;
   tab: TaskKey;
+  /** Секция полного IELTS (lib/mocks/fullMock.ts): ID полного мока. */
+  full?: string;
 }
 
 export interface WritingCriterion { name: string; band: number; quotes: string[]; comment: string }
@@ -59,4 +61,6 @@ export interface StoredWriting {
   token: string;
   taskIds: string[];
   finishedAt: string;
+  /** Секция полного IELTS: ID полного мока (история попытки сохраняет его и после повторной проверки). */
+  full?: string;
 }
