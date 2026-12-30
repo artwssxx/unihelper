@@ -181,8 +181,9 @@ const answerKb = (): Keyboard => ({
  * Ответ Юни в Telegram: делим на 2–4 сообщения по абзацам (лимит 4096), ссылки и жирный — HTML.
  * Не принял HTML или после разметки длиннее лимита — эта часть уходит обычным текстом. Кнопки — у последней части.
  */
-export async function sendLong(chatId: number, text: string, opts: { replyTo?: number; keyboard?: Keyboard; maxParts?: number } = {}): Promise<void> {
+export async function sendLong(chatId: number, text: string, opts: { replyTo?: number; keyboard?: Keyboard; maxParts?: number } = {}): Promise<number[]> {
   const parts = splitMessage(text, { limit: 3500, maxParts: opts.maxParts ?? 4 });
+  const ids: number[] = [];
   for (let i = 0; i < parts.length; i++) {
     const base = {
       chat_id: chatId,
@@ -191,9 +192,11 @@ export async function sendLong(chatId: number, text: string, opts: { replyTo?: n
       ...(i === parts.length - 1 && opts.keyboard ? { reply_markup: opts.keyboard } : {}),
     };
     const html = mdToTgHtml(parts[i]!);
-    const r = html.length <= TG_TEXT_LIMIT ? await tg("sendMessage", { ...base, text: html, parse_mode: "HTML" }) : { ok: false };
-    if (!r.ok) await tg("sendMessage", { ...base, text: parts[i]! });
+    let r = html.length <= TG_TEXT_LIMIT ? await tg<{ message_id: number }>("sendMessage", { ...base, text: html, parse_mode: "HTML" }) : null;
+    if (!r?.ok) r = await tg<{ message_id: number }>("sendMessage", { ...base, text: parts[i]! });
+    if (r?.ok && r.result?.message_id) ids.push(r.result.message_id);
   }
+  return ids;
 }
 
 // ── Обработка обновления ──

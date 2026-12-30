@@ -12,7 +12,10 @@ import {
 } from "@/lib/telegram/groups";
 import { postLink } from "@/lib/telegram/giveaways";
 import { applyWelcome, checkWelcome, welcomeEditor, welcomePreview } from "@/lib/telegram/groupTools";
-import { groupAnswer } from "./ai";
+import { groupReply } from "./ai";
+import { uniReqsIn } from "./uniRequirements";
+import { mentionedCountries } from "@/lib/knowledge";
+import { calledByName, chatMode, CHAT_LIMITS, continuesTalk, isYuniMessage, noteWithoutName, parseTurns, pushTurn, stripAddress, turnsBlock } from "@/lib/telegram/groupChat";
 import { saveDraft } from "./botDrafts";
 import { getContent } from "./contentStore";
 import { takeQuota } from "./rateLimit";
@@ -279,13 +282,18 @@ async function groupMessage(db: Db, m: TgMessage) {
   const cmd = ownCommand(m.text, BOT);
   if (cmd) return groupCommand(db, g, s, m, from, cmd.cmd, cmd.arg);
   const text = m.text ?? m.caption ?? "";
-  // Ответ на приглашение «/ask» — вопрос; ответ на ответ Юни — уточнение (с прошлым ответом как контекстом).
-  // «Спасибо» в ответ на ответ Юни — не вопрос: уточнением считаем текст с «?» или от 4 слов.
-  const kind0 = s.ai && text ? askReplyKind(m, BOT) : null;
-  const replyKind = kind0 === "followup" && !/\?/.test(text) && text.trim().split(/\s+/).length < 4 ? null : kind0;
-  if (replyKind) await ask(g, m, from, text.replace(new RegExp(`@${BOT}\\b`, "ig"), "").trim(), replyKind === "followup" ? m.reply_to_message?.text : undefined);
-  // Упоминание бота с вопросом — ответ Юни (и обычный учёт актива).
-  else if (s.ai && BOT && text && new RegExp(`@${BOT}\\b`, "i").test(text)) await ask(g, m, from, text.replace(new RegExp(`@${BOT}\\b`, "ig"), "").trim());
+  // К Юни обращаются: ответ на приглашение «/ask», ответ на любое сообщение Юни из недавнего разговора,
+  // «Юни, …» в начале, упоминание бота. Остальные сообщения Юни не читает (и не тратит на них ИИ).
+  if (s.ai && text) {
+    const kind = askReplyKind(m, BOT);
+    const repliedToBot = Boolean(m.reply_to_message?.from?.is_bot && m.reply_to_message.from.username?.toLowerCase() === BOT.toLowerCase());
+    const turns = repliedToBot || kind ? parseTurns((await db.from("tg_groups").select("ai_turns").eq("chat_id", g.chat_id).maybeSingle()).data?.ai_turns, Date.now()) : null;
+    const replied = turns ? isYuniMessage(turns, m.reply_to_message?.message_id) : null;
+    if (kind === "prompt") await ask(db, g, s, m, from, stripAddress(text, BOT));
+    else if (replied || kind === "followup") {
+      if (continuesTalk(text)) await ask(db, g, s, m, from, stripAddress(text, BOT), replied?.a ?? m.reply_to_message?.text);
+    } else if (calledByName(text) || (BOT && new RegExp(`@${BOT}\\b`, "i").test(text))) await ask(db, g, s, m, from, stripAddress(text, BOT));
+  }
   await countActivity(db, g, s, m, from, text);
 }
 
@@ -390,21 +398,44 @@ async function linkDecision(db: Db, cq: TgCallback, d: LinkDecision, id: number)
   }
 }
 
-async function ask(g: GroupRow, m: TgMessage, from: TgUserLite, q: string, prevAnswer?: string) {
+// Пауза между ответами одному человеку (в памяти инстанса; дневные лимиты — takeQuota).
+const lastAsk = new Map<string, number>();
+
+async function ask(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage, from: TgUserLite, q: string, prevAnswer?: string) {
   // «/ask» без вопроса (например, из меню команд — Telegram отправляет её сразу): открываем поле ответа с подсказкой.
-  if (q.length < 3) {
+  if (q.length < 2) {
     const p = askPrompt(from.first_name);
     return void (await tg("sendMessage", { chat_id: g.chat_id, text: p.text, parse_mode: "HTML", reply_parameters: { message_id: m.message_id, allow_sending_without_reply: true }, reply_markup: p.reply_markup }));
   }
-  if (!takeQuota(`tg-group:${g.chat_id}:ask`, 40).ok || !takeQuota(`tg-group:${g.chat_id}:${from.id}:ask`, 5).ok) {
-    return void (await reply(g.chat_id, m.message_id, `На сегодня вопросы в этом чате закончились. Задай вопрос Юни в личке${BOT ? ` — @${BOT}` : ""}.`));
+  // О поступлении (или названы страна/вуз) — полный ответ с базой знаний; иначе — короткий разговор.
+  const mode = chatMode(q, mentionedCountries(q).length > 0 || uniReqsIn(q, 1).length > 0);
+  if (mode === "chat" && !s.chat) {
+    return void (await reply(g.chat_id, m.message_id, "В этом чате я отвечаю только на вопросы о поступлении — например: /ask какой IELTS нужен для GKS?"));
   }
+  const key = `${g.chat_id}:${from.id}`;
+  const now = Date.now();
+  if (now - (lastAsk.get(key) ?? 0) < CHAT_LIMITS.cooldownMs) return;
+  if (!takeQuota(`tg-group:${g.chat_id}:ask`, CHAT_LIMITS.perChat).ok || !takeQuota(`tg-group:${key}:ask`, CHAT_LIMITS.perUser).ok) {
+    return void (await reply(g.chat_id, m.message_id, `На сегодня я в этом чате наговорился. Задай вопрос в личке${BOT ? ` — @${BOT}` : ""}.`));
+  }
+  lastAsk.set(key, now);
   await tg("sendChatAction", { chat_id: g.chat_id, action: "typing" });
-  const a = await groupAnswer(q, prevAnswer);
-  const kb: Keyboard | undefined = BOT ? { inline_keyboard: [[{ text: "Личный план поступления", url: `https://t.me/${BOT}?start=group` }]] } : undefined;
-  if (!a) return void (await reply(g.chat_id, m.message_id, `Юни сейчас занят. Спроси в личке${BOT ? ` — @${BOT}` : ""}.`, kb));
+  const [{ data: member }, { data: grp }] = await Promise.all([
+    db.from("tg_group_members").select("ai_note").eq("chat_id", g.chat_id).eq("user_id", from.id).maybeSingle(),
+    db.from("tg_groups").select("ai_turns").eq("chat_id", g.chat_id).maybeSingle(),
+  ]);
+  const turns = parseTurns(grp?.ai_turns, now);
+  const name = (from.first_name?.trim() || (from.username ? `@${from.username}` : "участник")).slice(0, 40);
+  const r = await groupReply({ question: q, mode, name, note: (member?.ai_note as string | null) ?? null, turns: turnsBlock(turns, now), prevAnswer });
+  const kb: Keyboard | undefined = BOT && mode === "admissions" ? { inline_keyboard: [[{ text: "Личный план поступления", url: `https://t.me/${BOT}?start=group` }]] } : undefined;
+  if (!r) return void (await reply(g.chat_id, m.message_id, `Юни сейчас занят. Спроси в личке${BOT ? ` — @${BOT}` : ""}.`));
   // Длинный ответ — 2–3 сообщения подряд (лимит Telegram 4096 знаков); первое — ответом на вопрос, кнопка — у последнего.
-  await sendLong(g.chat_id, a, { replyTo: m.message_id, keyboard: kb, maxParts: 3 });
+  const mids = await sendLong(g.chat_id, r.text, { replyTo: m.message_id, keyboard: kb, maxParts: 3 });
+  // Память: реплика разговора (ответ на любое сообщение Юни продолжит его) и заметка об участнике, если Юни её обновила.
+  await Promise.all([
+    db.from("tg_groups").update({ ai_turns: pushTurn(turns, { u: from.id, n: name, q, a: r.text, mids, t: now }, now) }).eq("chat_id", g.chat_id),
+    r.note ? db.from("tg_group_members").update({ ai_note: noteWithoutName(r.note, name), ai_note_at: new Date(now).toISOString() }).eq("chat_id", g.chat_id).eq("user_id", from.id) : Promise.resolve(),
+  ]);
 }
 
 async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage, from: TgUserLite, cmd: string, arg: string) {
@@ -418,12 +449,12 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
     }
     case "me": {
       const [{ data: row }, week, invited] = await Promise.all([
-        db.from("tg_group_members").select("points,messages,warnings").eq("chat_id", chatId).eq("user_id", from.id).maybeSingle(),
+        db.from("tg_group_members").select("points,messages,warnings,ai_note").eq("chat_id", chatId).eq("user_id", from.id).maybeSingle(),
         ratingRows(db, chatId, "week", "a", 1000),
         invitedCount(db, chatId, from.id),
       ]);
       const i = week.findIndex((r) => r.user_id === from.id);
-      return void (await reply(chatId, m.message_id, meText(personOf(from), { pointsWeek: i >= 0 ? week[i].value : 0, placeWeek: i >= 0 ? i + 1 : null, pointsAll: row?.points ?? 0, messages: row?.messages ?? 0, invited, warnings: row?.warnings ?? 0 })));
+      return void (await reply(chatId, m.message_id, meText(personOf(from), { pointsWeek: i >= 0 ? week[i].value : 0, placeWeek: i >= 0 ? i + 1 : null, pointsAll: row?.points ?? 0, messages: row?.messages ?? 0, invited, warnings: row?.warnings ?? 0, note: (row?.ai_note as string | null) ?? null })));
     }
     case "invite": case "ref": {
       const r = await sendInviteDm(db, chatId, from, title);
@@ -433,7 +464,11 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
     }
     case "ask": case "savol":
       if (!s.ai) return;
-      return ask(g, m, from, arg);
+      return ask(db, g, s, m, from, arg);
+    case "forget": case "unut": {
+      await db.from("tg_group_members").update({ ai_note: null, ai_note_at: null }).eq("chat_id", chatId).eq("user_id", from.id);
+      return void (await reply(chatId, m.message_id, "Готово: Юни забыл всё, что ты ей о себе рассказывал(а) в этом чате."));
+    }
     case "events": {
       const list = upcoming(((await getContent("events")) as EventItem[]).filter((e) => !e.organizer.startsWith("[Пример]"))).slice(0, 5);
       if (!list.length) return void (await reply(chatId, m.message_id, "Ближайших ивентов пока нет."));

@@ -109,6 +109,7 @@ export const GROUP_COMMANDS = [
   { command: "me", description: "Мои очки и место" },
   { command: "invite", description: "Моя ссылка-приглашение" },
   { command: "ask", description: "Вопрос Юни о поступлении" },
+  { command: "forget", description: "Юни забудет, что я о себе рассказал(а)" },
   { command: "events", description: "Ближайшие ивенты" },
   { command: "help", description: "Что умеет бот" },
 ];

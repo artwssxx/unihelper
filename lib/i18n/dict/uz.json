@@ -10043,6 +10043,7 @@
  "Юни — котик UniHelper": "Yuni — UniHelper mushugi",
  "Юни — лис-помощник UniHelper": "Yuni — UniHelper yordamchi tulkisi",
  "Юни — лисёнок UniHelper": "Yuni — UniHelper tulkichasi",
+ "Юни в групповых чатах Telegram читает только сообщения, обращённые к нему (/ask, «Юни, …», упоминание бота, ответ на его сообщение). О каждом участнике он помнит короткую заметку только из того, что человек сам ему рассказал в этом чате (класс, страны, баллы, интересы) — без телефонов, адресов, ссылок и ников, и несколько последних реплик разговора (до 6 часов). Посмотреть заметку — /me в чате, стереть — /forget.": "Yuni Telegram guruh chatlarida faqat o‘ziga qaratilgan xabarlarni o‘qiydi (/ask, «Yuni, …», botni belgilash, uning xabariga javob). Har bir qatnashchi haqida u faqat insonning o‘zi ushbu chatda aytib bergan qisqa eslatmani eslab qoladi (sinf, mamlakatlar, ballar, qiziqishlar) — telefonlar, manzillar, havolalar va niklarsiz, hamda suhbatning so‘nggi bir nechta iborasini (6 soatgacha). Eslatmani ko‘rish — chatda /me, o‘chirish — /forget.",
  "Юни в короне": "Toj kiygan Yuni",
  "Юни в наушниках": " Naushnikdagi Yuni",
  "Юни в очках": " Ko‘zoynakli Yuni",

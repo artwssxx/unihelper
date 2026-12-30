@@ -24,14 +24,17 @@ export interface GroupSettings {
   events: string[] | null;
   /** Юни отвечает на /ask и упоминания бота. */
   ai: boolean;
+  /** Юни поддерживает разговор не только о поступлении («Юни, как дела?»); выключено — только вопросы о поступлении. */
+  chat: boolean;
 }
-export const DEFAULT_SETTINGS: GroupSettings = { rating: true, antispam: true, antilink: true, captcha: false, welcome: null, weeklyTop: true, events: null, ai: true };
+export const DEFAULT_SETTINGS: GroupSettings = { rating: true, antispam: true, antilink: true, captcha: false, welcome: null, weeklyTop: true, events: null, ai: true, chat: true };
 export const settingsOf = (raw: unknown): GroupSettings => ({ ...DEFAULT_SETTINGS, ...((raw && typeof raw === "object" ? raw : {}) as Partial<GroupSettings>) });
 
-export type ToggleKey = "rating" | "antispam" | "antilink" | "captcha" | "weeklyTop" | "ai" | "events" | "welcome";
+export type ToggleKey = "rating" | "antispam" | "antilink" | "captcha" | "weeklyTop" | "ai" | "chat" | "events" | "welcome";
 export const TOGGLES: [ToggleKey, string][] = [
   ["rating", "Рейтинг актива"], ["antispam", "Анти-флуд"], ["antilink", "Ссылки новичков — админам на проверку"], ["captcha", "Капча новичкам"],
   ["welcome", "Приветствие"], ["weeklyTop", "Итоги недели"], ["events", "Лента ивентов"], ["ai", "Юни отвечает на /ask"],
+  ["chat", "Юни болтает не только о поступлении"],
 ];
 const isOn = (s: GroupSettings, k: ToggleKey) => (k === "events" ? Boolean(s.events?.length) : k === "welcome" ? s.welcome !== "" : Boolean(s[k]));
 /** Переключить настройку (лента ивентов включается на все направления, приветствие — стандартное). */
@@ -247,13 +250,14 @@ export function ratingMessage(o: {
 }
 
 /** /me: очки, место, сообщения и приглашённые. */
-export function meText(p: Person, o: { pointsWeek: number; placeWeek: number | null; pointsAll: number; messages: number; invited: number; warnings: number }): string {
+export function meText(p: Person, o: { pointsWeek: number; placeWeek: number | null; pointsAll: number; messages: number; invited: number; warnings: number; note?: string | null }): string {
   return [
     `<b>${nameOf(p)}</b>`,
     `За 7 дней: ${o.pointsWeek} очк.${o.placeWeek ? ` · ${o.placeWeek}-е место` : ""}`,
     `Всего: ${o.pointsAll} очк. · сообщений: ${o.messages}`,
     `Пригласил(а): ${o.invited}`,
     ...(o.warnings ? [`Предупреждений: ${o.warnings} из ${RULES.warnLimit}`] : []),
+    ...(o.note ? ["", `Юни помнит о тебе: ${escapeHtml(o.note)}`, "Стереть — /forget"] : []),
     "",
     "Очки — за содержательные сообщения и ответы другим; флуд, повторы и стикеры не считаются.",
   ].join("\n");
@@ -298,6 +302,8 @@ export const GROUP_HELP = [
   "/me — мои очки и место",
   "/invite — моя ссылка-приглашение в этот чат",
   "/ask — задать вопрос Юни о поступлении (можно сразу: /ask какой IELTS нужен для GKS?)",
+  "Юни, … — поговорить с Юни; ответь на его сообщение — продолжите разговор",
+  "/forget — Юни забудет, что ты ей о себе рассказывал(а) в этом чате",
   "/events — ближайшие ивенты UniHelper",
   "",
   "<b>Админам</b>: /settings — настройки, сообщения по расписанию; /setwelcome текст — своё приветствие ({name}, {chat}; off — выключить); /giveaway; /warn, /unwarn (/unwarn all — снять все), /mute 30, /unmute, /ban — ответом на сообщение участника.",
