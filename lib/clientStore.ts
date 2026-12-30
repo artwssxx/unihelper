@@ -130,6 +130,8 @@ export interface Stored {
   dashSeenAt?: string;
   /** Аккаунт родителя: без своей анкеты, кабинет — /parent. */
   role?: "parent";
+  /** Профориентация: ответы теста интересов RIASEC, код и выбранные по итогам направления (lib/career.ts). */
+  career?: import("./career").CareerState;
 }
 
 const listeners = new Set<() => void>();

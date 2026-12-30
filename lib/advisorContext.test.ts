@@ -32,6 +32,12 @@ describe("контекст ассистента", () => {
     expect(s).not.toContain("СЕКРЕТНЫЙ");
     expect(s).toContain("1 активностей, 1 наград; оценки описаний: B×1");
   });
+  it("профориентация: код и выбранные направления, без ответов теста; незаконченный тест не попадает", () => {
+    const s = studentSnapshot({ career: { answers: { r1: 5 }, updatedAt: "2026-12-05", finishedAt: "2026-12-05", code: "IAS", chosen: ["design"] } }, PROGRAMS, profile);
+    expect(s).toContain("ПРОФОРИЕНТАЦИЯ (тест интересов RIASEC — ориентир, не вердикт): код IAS — исследователь, творец, помогающий; по итогам теста ученик выбрал направления: Дизайн и архитектура.");
+    expect(s).not.toContain("r1");
+    expect(studentSnapshot({ career: { answers: { r1: 5 }, updatedAt: "2026-12-05" } }, PROGRAMS, profile)).not.toContain("ПРОФОРИЕНТАЦИЯ");
+  });
   it("Speaking: последняя попытка, прошлая и лучшая — только баллы", () => {
     const sp = (id: string, finishedAt: string, overall: number) => ({ id, finishedAt, overall, low: overall - 0.5, high: overall + 0.5, criteria: [{ key: "fc" as const, band: overall }], source: "ai" as const, typed: false, topic: "A goal", words: 900 });
     const s = studentSnapshot({ speaking: [sp("a", "2026-10-01T10:00:00Z", 5.5), sp("b", "2026-11-01T10:00:00Z", 6.5), sp("c", "2026-11-20T10:00:00Z", 6)] }, PROGRAMS, profile);

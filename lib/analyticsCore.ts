@@ -33,6 +33,7 @@ export const EVENT_NAMES = [
   "activity_add",
   "activity_grade",
   "app_review",
+  "career_test",
   "review_start",
   "lesson_quiz",
   "flash_deck_create",

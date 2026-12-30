@@ -3,6 +3,7 @@
 import { track } from "@/lib/analytics";
 import ParentsCard from "@/components/family/ParentsCard";
 import GradesCard from "@/components/grades/GradesCard";
+import * as I from "@/components/icons";
 import NumberInput from "@/components/NumberInput";
 import CertificateUpload from "@/components/quiz/CertificateUpload";
 import LanguageSkills from "@/components/LanguageSkills";
@@ -142,6 +143,7 @@ export default function ProfilePage() {
         </fieldset>
         <Field label="Направления">
           <MajorPicker value={p} onChange={(v) => set(v)} />
+          <Link href="/career" className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary"><I.Compass size={16} /> Не уверен(а)? Пройди тест профориентации</Link>
         </Field>
         <Field label="Достижения и активности">
           <textarea className="input min-h-24" value={p.achievementsText} onChange={(e) => set({ achievementsText: e.target.value })} />

@@ -15,7 +15,7 @@ export const TG_TABS: { tab: TgTab; href: string | null; label: string }[] = [
 
 export type TgIcon =
   | "timer" | "spark" | "book" | "cards" | "mic" | "pen" | "refresh" | "note" | "map" | "grad" | "target" | "chart" | "globe"
-  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family";
+  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family" | "compass";
 
 export type TgSection = { key: string; title: string; sub: string; icon: TgIcon; href: string };
 
@@ -32,6 +32,7 @@ export const TG_S = {
   report: { key: "report", title: "Мой результат", sub: "Разбор баллов IELTS и SAT", icon: "check", href: "/mocks/report" },
   plan: { key: "plan", title: "Дорожная карта", sub: "Шаги до подачи по месяцам", icon: "map", href: "/roadmap" },
   programs: { key: "programs", title: "Вузы", sub: "Подбор, мой список, все вузы мира", icon: "grad", href: "/programs" },
+  career: { key: "career", title: "Профориентация", sub: "Тест интересов, направления и профессии", icon: "compass", href: "/career" },
   activities: { key: "activities", title: "Активности", sub: "Как в Common App, с оценкой", icon: "target", href: "/activities" },
   appReview: { key: "appReview", title: "Разбор заявки", sub: "Глазами приёмной комиссии", icon: "chart", href: "/review" },
   portfolio: { key: "portfolio", title: "Сайт-портфолио", sub: "Свой сайт для заявки", icon: "globe", href: "/portfolio" },
@@ -52,7 +53,7 @@ export const TG_LEARN_SMALL: TgSection[] = [TG_S.lessons, TG_S.flash, TG_S.speak
 /** Экран «Ещё» — группы как в приложении (mobile/src/app/(tabs)/more.tsx). «Кабинет родителя» — только родителю. */
 export function tgMoreGroups(parent = false): { title: string; items: TgSection[] }[] {
   return [
-    { title: "Поступление", items: [TG_S.plan, TG_S.programs, TG_S.essays, TG_S.activities, TG_S.appReview, TG_S.portfolio] },
+    { title: "Поступление", items: [TG_S.plan, TG_S.programs, TG_S.career, TG_S.essays, TG_S.activities, TG_S.appReview, TG_S.portfolio] },
     { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.report] },
     { title: "Школа и сообщество", items: [TG_S.diary, TG_S.events, TG_S.community, TG_S.notifications] },
     { title: "Аккаунт", items: parent ? [TG_S.parent, TG_S.profile, TG_S.coins, TG_S.pricing] : [TG_S.profile, TG_S.coins, TG_S.pricing] },

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import FoxMascot from "@/components/brand/FoxMascot";
+import CareerHint from "@/components/career/CareerHint";
 import GpaCard from "@/components/diary/GpaCard";
 import TodayLessons from "@/components/diary/TodayLessons";
 import FitPills from "@/components/FitPills";
@@ -123,6 +124,7 @@ export default function Dashboard() {
       </section>
 
       {changes.length > 0 && <WhatChanged changes={changes} />}
+      <CareerHint profile={profile} career={store?.career} />
 
       <section className="mt-6 grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
         <div className="card min-w-0 xl:col-span-2">

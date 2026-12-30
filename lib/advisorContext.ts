@@ -13,6 +13,7 @@ import { dayLessons, gpaLabel, shiftIso, upcomingHomework, type Diary, type Diar
 import { tashToday } from "./eventWhen";
 import { profileGpa100 } from "./scoring/strength";
 import { cycleStartYear } from "./roadmap";
+import { careerLine } from "./career";
 
 const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
@@ -78,6 +79,10 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
     const by = ["A", "B", "C", "D", "E"].map((g) => [g, grades.filter((x) => x === g).length] as const).filter(([, k]) => k).map(([g, k]) => `${g}×${k}`).join(", ");
     out.push(`АКТИВНОСТИ: ${acts.filter((a) => a.kind === "activity").length} активностей, ${acts.filter((a) => a.kind === "honor").length} наград${by ? `; оценки описаний: ${by}` : ""}.`);
   }
+
+  // Профориентация: только код интересов и выбранные направления, без ответов на утверждения.
+  const career = careerLine(d.career);
+  if (career) out.push(career);
 
   // Дневник из eMaktab/EMIS: оценки, GPA, расписание, домашка, пропуски (без школы, класса, имён и личных данных).
   if (d.diary) out.push(...diaryLines(d.diary as Diary, profile, now));

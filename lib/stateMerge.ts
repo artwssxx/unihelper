@@ -1,4 +1,5 @@
 import type { Stored } from "./clientStore";
+import { mergeCareer } from "./career";
 import { mergeNotes } from "./lessonNotes";
 import { cleanSpeaking } from "./speakingHistory";
 
@@ -96,6 +97,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     portfolio: pick("portfolio"),
     role: pick("role"),
     matchSnap: pick("matchSnap"),
+    // Профориентация — более свежая копия теста.
+    career: mergeCareer(l.career, remote.career),
     // Дневник — более свежий снимок.
     diary: [l.diary, remote.diary].filter(Boolean).sort((a, b) => (b!.fetchedAt).localeCompare(a!.fetchedAt))[0],
     seenQuestions: [...new Set([...(remote.seenQuestions ?? []), ...(l.seenQuestions ?? [])])].slice(-3000),

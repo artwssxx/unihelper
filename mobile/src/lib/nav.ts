@@ -27,6 +27,7 @@ export const S = {
   unis: { key: "unis", title: "Все вузы мира", sub: "Справочник: добавить и оценить", icon: "globe", href: "/unis" },
   compare: { key: "compare", title: "Сравнить программы", sub: "2–4 из «Моего списка»", icon: "list", href: "/compare" },
   programs: { key: "programs", title: "Вузы", sub: "Подбор и мой список", icon: "grad", href: "/programs" },
+  career: { key: "career", title: "Профориентация", sub: "Тест интересов, направления и профессии", icon: "compass", web: "/career" },
   events: { key: "events", title: "Ивенты", sub: "Олимпиады, MUN, хакатоны", icon: "calendar", href: "/events" },
   lessons: { key: "lessons", title: "Уроки", sub: "Курсы SAT и IELTS", icon: "book", href: "/lessons" },
   flash: { key: "flash", title: "Флеш-карточки", sub: "Слова и формулы каждый день", icon: "cards", href: "/flashcards" },

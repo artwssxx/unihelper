@@ -27,6 +27,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/dashboard", label: "Главная", icon: I.Home },
       { href: "/programs", label: "Подбор вузов", icon: I.ListIcon },
+      { href: "/career", label: "Профориентация", icon: I.Compass },
       { href: "/roadmap", label: "Дорожная карта", icon: I.MapIcon },
       { href: "/events", label: "Ивенты", icon: I.Calendar },
     ],
