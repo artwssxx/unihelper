@@ -112,3 +112,33 @@ export async function googleLogin(): Promise<"ok" | "cancel" | "not_configured" 
     return "error";
   }
 }
+
+// ── Apple (только iPhone) ──
+// App Store требует вход через Apple, если в приложении есть вход через Google или другой сервис (правило 4.8).
+// Apple отдаёт identityToken с хешем nonce — Supabase проверяет его и создаёт/открывает аккаунт (провайдер apple,
+// в «Client IDs» провайдера — bundle id приложения net.unihelper.app).
+export const appleAvailable = Platform.OS === "ios";
+
+export async function appleLogin(): Promise<"ok" | "cancel" | "unavailable" | "error"> {
+  if (!appleAvailable) return "unavailable";
+  const Apple = await import("expo-apple-authentication");
+  const Crypto = await import("expo-crypto");
+  if (!(await Apple.isAvailableAsync().catch(() => false))) return "unavailable";
+  const raw = Crypto.randomUUID();
+  const hashed = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, raw);
+  try {
+    const cred = await Apple.signInAsync({
+      requestedScopes: [Apple.AppleAuthenticationScope.FULL_NAME, Apple.AppleAuthenticationScope.EMAIL],
+      nonce: hashed,
+    });
+    if (!cred.identityToken) return "error";
+    const { error } = await supabase.auth.signInWithIdToken({ provider: "apple", token: cred.identityToken, nonce: raw });
+    if (error) return "error";
+    // Имя Apple отдаёт только при первом входе — сохраняем в метаданные аккаунта, чтобы сайт и бот знали, как обращаться.
+    const name = [cred.fullName?.givenName, cred.fullName?.familyName].filter(Boolean).join(" ").trim();
+    if (name) await supabase.auth.updateUser({ data: { full_name: name } }).catch(() => {});
+    return "ok";
+  } catch (e) {
+    return String((e as { code?: unknown })?.code ?? "") === "ERR_REQUEST_CANCELED" ? "cancel" : "error";
+  }
+}

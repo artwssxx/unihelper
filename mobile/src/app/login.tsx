@@ -6,7 +6,7 @@ import Animated, { Easing, FadeInDown, useAnimatedStyle, useSharedValue, withRep
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 import {
-  cancelTelegramLogin, googleAvailable, googleLogin, reopenTelegram, sendEmailLink, startTelegramLogin, useTelegramLogin,
+  appleAvailable, appleLogin, cancelTelegramLogin, googleAvailable, googleLogin, reopenTelegram, sendEmailLink, startTelegramLogin, useTelegramLogin,
 } from "~/features/login/methods";
 import { Intro } from "~/features/login/Intro";
 import { useAuth } from "~/lib/auth";
@@ -26,7 +26,7 @@ export default function Login() {
   const { signIn } = useAuth();
   const ins = useSafeAreaInsets();
   const tg = useTelegramLogin();
-  const [busy, setBusy] = useState<"google" | "browser" | null>(null);
+  const [busy, setBusy] = useState<"google" | "apple" | "browser" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [mail, setMail] = useState(false);
 
@@ -37,6 +37,13 @@ export default function Login() {
     if (r === "not_configured") setErr("Вход через Google ещё настраивается. Войди через Telegram или почту.");
     else if (r === "no_play") setErr("На телефоне нет сервисов Google Play. Войди через Telegram или почту.");
     else if (r === "error") setErr("Не получилось войти через Google. Попробуй ещё раз.");
+  };
+  const apple = async () => {
+    setBusy("apple"); setErr(null);
+    const r = await appleLogin();
+    setBusy(null);
+    if (r === "unavailable") setErr("Вход через Apple недоступен на этом устройстве. Войди через Telegram или почту.");
+    else if (r === "error") setErr("Не получилось войти через Apple. Попробуй ещё раз.");
   };
   const browser = async () => {
     setBusy("browser"); setErr(null);
@@ -65,6 +72,12 @@ export default function Login() {
               <Txt v="title" color="white">Войти через Telegram</Txt>
             </LinearGradient>
           </Press>
+          {appleAvailable && (
+            <Press onPress={apple} disabled={!!busy} style={[styles.btn, { backgroundColor: t.dark ? "#ffffff" : "#000000" }]} accessibilityLabel="Войти через Apple">
+              {busy === "apple" ? <ActivityIndicator color={t.dark ? "#000" : "#fff"} /> : <AppleMark color={t.dark ? "#000000" : "#ffffff"} />}
+              <Txt v="title" style={{ color: t.dark ? "#000000" : "#ffffff" }}>Войти через Apple</Txt>
+            </Press>
+          )}
           {googleAvailable && (
             <Press onPress={google} disabled={!!busy} style={[styles.btn, styles.google]} accessibilityLabel="Войти через Google">
               {busy === "google" ? <ActivityIndicator color="#1f1f1f" /> : <GoogleMark />}
@@ -205,6 +218,15 @@ function TelegramMark({ size = 22 }: { size?: number }) {
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Path d="M21.5 4.2 2.9 11.4c-.9.4-.9 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.9-.7-1.6-1.6-1.2Z" fill="#fff" />
       <Path d="m9.2 14.4 8.6-7.6-10.2 6.3" fill="#cfe9f7" />
+    </Svg>
+  );
+}
+
+/** Логотип Apple (одноцветный, как требует Apple: чёрный на светлом, белый на тёмном). */
+function AppleMark({ color }: { color: string }) {
+  return (
+    <Svg width={18} height={20} viewBox="0 0 814 1000">
+      <Path fill={color} d="M788 341c-6 4-110 63-110 193 0 151 132 204 136 206-1 3-21 73-70 145-44 63-90 126-160 126s-88-41-169-41c-79 0-107 42-171 42s-109-58-160-130C25 798-22 670-22 548c0-195 127-298 252-298 66 0 122 44 163 44 39 0 101-46 177-46 29 0 132 3 200 93zM554 159c31-37 53-88 53-139 0-7-1-14-2-20-50 2-110 34-146 76-28 32-55 83-55 135 0 8 1 16 2 18 3 1 9 1 14 1 45 0 101-30 134-71z" />
     </Svg>
   );
 }

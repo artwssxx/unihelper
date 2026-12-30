@@ -1,8 +1,9 @@
+import { toast } from "~/features/community/format";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
-import { Linking, Share, StyleSheet, ToastAndroid, View } from "react-native";
+import { Linking, Share, StyleSheet, View } from "react-native";
 import type { ChildSummary } from "@/lib/family";
 import { roadmapPct, telegramShareUrl, INVITE_TEXT } from "@/lib/familyForm";
 import { tr, trf } from "~/i18n";
@@ -149,7 +150,7 @@ export function InviteBox({ url }: { url: string }) {
   const copy = async () => {
     await Clipboard.setStringAsync(url).catch(() => {});
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    ToastAndroid?.show?.(tr("Ссылка скопирована"), ToastAndroid.SHORT);
+    toast("Ссылка скопирована");
   };
   return (
     <View style={[styles.invite, { backgroundColor: t.fill, borderColor: t.line2 }]}>

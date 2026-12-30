@@ -1,7 +1,8 @@
+import { toast } from "~/features/community/format";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Share, StyleSheet, ToastAndroid, View } from "react-native";
+import { Alert, Share, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, ZoomIn } from "react-native-reanimated";
 import { tr, trf } from "~/i18n";
 import { fmtDate } from "~/i18n/dates";
@@ -38,7 +39,7 @@ export function ParentsCard({ reloadKey = 0 }: { reloadKey?: number }) {
     if (!code) return;
     await Clipboard.setStringAsync(code).catch(() => {});
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    ToastAndroid?.show?.(tr("Код скопирован"), ToastAndroid.SHORT);
+    toast("Код скопирован");
   };
   const share = () => {
     if (!code) return;

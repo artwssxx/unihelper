@@ -25,6 +25,7 @@ import { loadCheckout, loadPaidUntil, type Checkout } from "./api";
 import { Benefits } from "./Benefits";
 import { KeyHero } from "./Hero";
 import { PaymentSection } from "./Payment";
+import { EXTERNAL_PAY } from "~/lib/platform";
 import { tr, trf } from "~/i18n";
 import { fmtDate as fmtLang } from "~/i18n/dates";
 
@@ -127,7 +128,7 @@ export function ProScreen() {
         <Animated.View entering={FadeInDown.delay(180).duration(550)}>
           <Benefits />
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(240).duration(550)} onLayout={(e) => { payY.current = e.nativeEvent.layout.y; }}>
+        {EXTERNAL_PAY && <Animated.View entering={FadeInDown.delay(240).duration(550)} onLayout={(e) => { payY.current = e.nativeEvent.layout.y; }}>
           <PaymentSection
             checkout={checkout}
             failed={failed}
@@ -138,7 +139,7 @@ export function ProScreen() {
             }}
             toast={show}
           />
-        </Animated.View>
+        </Animated.View>}
         <Animated.View entering={FadeInDown.delay(300).duration(550)}>
           <CoinsOffer balance={coins?.balance ?? null} />
         </Animated.View>
@@ -180,6 +181,9 @@ function PlanCard({ status, now, payable, pending, onBuy }: { status: Status; no
         )}
       </View>
       <View style={[styles.divider]} />
+      {!EXTERNAL_PAY ? (
+        <Txt v="small" style={{ color: "rgba(255,255,255,0.78)" }}>Pro на день или неделю можно открыть за UniCoins — монеты дают за задания, моки и шаги плана.</Txt>
+      ) : <>
       <View style={{ gap: 4 }}>
         <View style={styles.price}>
           <Txt style={styles.priceNum}>{PRO_PRICE_LABEL}</Txt>
@@ -200,6 +204,7 @@ function PlanCard({ status, now, payable, pending, onBuy }: { status: Status; no
         <Txt v="small" style={{ color: "rgba(255,255,255,0.78)" }}>Оплата скоро откроется.</Txt>
       )}
       {paid && payable && !pending && <Txt v="tiny" style={{ color: "rgba(255,255,255,0.65)" }}>Оплатить можно заранее — месяц добавится к сроку.</Txt>}
+      </>}
       {!status.pro && <Txt v="tiny" style={{ color: "rgba(255,255,255,0.6)" }}>{`Новым пользователям — первые ${TRIAL_DAYS} дня Pro бесплатно, сразу после регистрации.`}</Txt>}
     </Card>
   );

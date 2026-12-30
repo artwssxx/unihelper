@@ -1,3 +1,4 @@
+import { EXTERNAL_PAY } from "~/lib/platform";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -47,7 +48,7 @@ export function AccountCard({ me }: { me: Me }) {
         <Txt v="small" color="muted" noTranslate>{`${tr("Тариф")}: ${pro ? `Pro${until ? ` ${trf("до #", until)}` : ""}` : "Free"}`}</Txt>
       </View>
       <View>
-        <ActionRow glyph="star" title={pro ? "Мой Pro" : "UniHelper Pro"} sub={pro ? "Срок и продление" : "30 000 сум в месяц"} onPress={() => router.push("/pro")} />
+        <ActionRow glyph="star" title={pro ? "Мой Pro" : "UniHelper Pro"} sub={pro ? (EXTERNAL_PAY ? "Срок и продление" : "Срок действия") : EXTERNAL_PAY ? "30 000 сум в месяц" : "Хард-режим и без лимитов"} onPress={() => router.push("/pro")} />
         <ActionRow glyph="pen" title="Изменить анкету" sub="Класс, город, GPA, тесты, страны, контакты" onPress={() => router.push("/quiz")} />
         <ActionRow glyph="refresh" title="Очистить копию на телефоне" sub="Аккаунт и прогресс останутся" onPress={clearCopy} />
         <ActionRow glyph="logout" title="Выйти" danger onPress={out} last right={<View />} />

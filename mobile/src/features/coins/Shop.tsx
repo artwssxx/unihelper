@@ -4,6 +4,7 @@ import { StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { SHOP, type CoinState, type ShopItem } from "@/lib/coins";
 import { PRO_PRICE_LABEL } from "@/lib/plans";
+import { EXTERNAL_PAY } from "~/lib/platform";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Press } from "~/ui/Press";
@@ -62,14 +63,14 @@ export function Shop({ s, onPick }: { s: CoinState; onPick: (it: ShopItem) => vo
           </Animated.View>
         ))}
       </View>
-      <Press onPress={() => go("/pro")} haptic="select" scale={0.98} style={[styles.month, { backgroundColor: t.dark ? t.fill : t.surface, borderColor: alpha(t.gold, 0.4) }]} accessibilityRole="button">
+      {EXTERNAL_PAY && <Press onPress={() => go("/pro")} haptic="select" scale={0.98} style={[styles.month, { backgroundColor: t.dark ? t.fill : t.surface, borderColor: alpha(t.gold, 0.4) }]} accessibilityRole="button">
         <Glyph name="crown" size={20} color={t.dark ? t.gold : t.eyebrow} />
         <View style={{ flex: 1 }}>
           <Txt v="small">Pro на месяц</Txt>
           <Txt v="tiny" color="faint">{`${PRO_PRICE_LABEL} — переводом на карту`}</Txt>
         </View>
         <Glyph name="chevron" size={18} color={t.faint} />
-      </Press>
+      </Press>}
       <View style={styles.grid}>
         {rest.map((it, i) => {
           const have = owned(s, it), left = credits(s, it);

@@ -29,6 +29,7 @@ import { Clouds, Floating, Sky } from "~/ui/Sky";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { UpdateCard } from "~/ui/UpdateCard";
+import { EXTERNAL_PAY } from "~/lib/platform";
 import { NotificationBell } from "~/features/notifications/Bell";
 import { DailyCard } from "~/features/daily/DailyCard";
 import { ReminderPrompt } from "~/ui/ReminderPrompt";
@@ -186,7 +187,7 @@ export default function Home() {
                   text="SAT и IELTS, оценка диапазоном" />,
                 me?.plan !== "pro" ? (
                   <TodayCard key="pro" colors={["#f6c45f", "#d98a22"]} dark img={R.key} onPress={() => router.push("/pro")}
-                    eyebrow="UniHelper Pro" title="Все функции без ограничений" text="30 000 сум в месяц" />
+                    eyebrow="UniHelper Pro" title="Все функции без ограничений" text={EXTERNAL_PAY ? "30 000 сум в месяц" : "Хард-режим, без лимитов, больше проверок ИИ"} />
                 ) : null,
               ].filter(Boolean) as React.ReactElement[]}
             </Carousel>

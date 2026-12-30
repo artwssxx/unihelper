@@ -1,5 +1,6 @@
 "use client";
 
+import { useIosApp } from "@/lib/appOs";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { BackLink } from "@/components/ui/PageHeader";
@@ -18,6 +19,7 @@ const errors: Record<string, string> = {
 };
 
 export default function BuyProPage() {
+  const ios = useIosApp();
   const { user, refreshPlan } = useAuth();
   const userId = user?.id;
   const [checkout, setCheckout] = useState<Checkout | null>(null);
@@ -67,6 +69,18 @@ export default function BuyProPage() {
 
   const payment = checkout?.payment;
   const active = payment?.status === "approved" && payment.access_until && Date.parse(payment.access_until) > Date.now();
+  // В приложении на iPhone оплаты картой нет (правило App Store 3.1.1) — только Pro за UniCoins.
+  if (ios)
+    return (
+      <div className="mx-auto max-w-xl space-y-5">
+        <BackLink href="/pricing" label="К тарифам" />
+        <section className="card space-y-3">
+          <h1 className="text-3xl font-extrabold">Pro</h1>
+          <p className="text-body">Pro на день или неделю можно открыть за UniCoins — монеты дают за задания, моки и шаги плана.</p>
+          <Link className="btn-primary inline-flex" href="/coins">В магазин монет</Link>
+        </section>
+      </div>
+    );
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <BackLink href="/pricing" label="К тарифам" />

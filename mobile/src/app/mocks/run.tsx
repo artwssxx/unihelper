@@ -3,6 +3,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, BackHandler, KeyboardAvoidingView, Platform, View } from "react-native";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
+import * as ScreenCapture from "expo-screen-capture";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { APP_VIOLATION_TEXT, appGuard, appHardAllowed, hardRemaining, type AppEvent, type AppViolation, type GuardState } from "@/lib/mocks/hardApp";
 import { buyItem } from "~/features/coins/api";
@@ -533,5 +534,11 @@ function HardGuards() {
 }
 function NoCapture() {
   usePreventScreenCapture("uh-hard-mock");
+  // iOS: в переключателе приложений и при Пункте управления вопрос размыт (на Android это даёт FLAG_SECURE выше).
+  useEffect(() => {
+    if (Platform.OS !== "ios") return;
+    ScreenCapture.enableAppSwitcherProtectionAsync(0.9).catch(() => {});
+    return () => { ScreenCapture.disableAppSwitcherProtectionAsync().catch(() => {}); };
+  }, []);
   return null;
 }

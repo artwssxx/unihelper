@@ -823,3 +823,6 @@ html:not([data-tg="1"]) .tg-only { display: none !important; }
   .tg-pill, .tg-fab-wrap, .tg-fab-book, .tg-fab-x, .tg-scrim, .tg-sheet, .tg-tab, .tg-fab, .tg-press { transition: none !important; }
   .tg-pop, .tg-rise, .tg-in, .tg-sheet[data-open] .tg-rise { animation: none !important; }
 }
+
+/* Сайт внутри приложения на iPhone (lib/appOs.ts): оплата картой и цены скрыты — правило App Store 3.1.1. */
+[data-app-os="ios"] .pay-only { display: none !important; }

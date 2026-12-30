@@ -1,11 +1,11 @@
 import * as WebBrowser from "expo-web-browser";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import type { AndroidWebViewProps, WebViewNavigation, WebViewProgressEvent } from "react-native-webview/lib/WebViewTypes";
+import type { AndroidWebViewProps, IOSWebViewProps, WebViewNavigation, WebViewProgressEvent } from "react-native-webview/lib/WebViewTypes";
 import type { ComponentType, Ref } from "react";
 
 import { SITE } from "~/lib/config";
@@ -18,7 +18,7 @@ import { Txt } from "~/ui/Txt";
 import { getLang } from "~/i18n";
 
 // Типы react-native-webview (класс с параметром типа) не сходятся с React 19 — даём компоненту явный тип свойств.
-const WebViewC = WebView as unknown as ComponentType<AndroidWebViewProps & { ref?: Ref<WebView> }>;
+const WebViewC = WebView as unknown as ComponentType<AndroidWebViewProps & Pick<IOSWebViewProps, "allowsInlineMediaPlayback" | "mediaCapturePermissionGrantType" | "allowsBackForwardNavigationGestures"> & { ref?: Ref<WebView> }>;
 
 // Разделы сайта, которые пока не переписаны нативно, — внутри приложения: своя шапка, сайт без шапки и панели (?uh_app=1).
 // Первый раз за запуск встроенный браузер получает СВОЮ сессию через одноразовый ключ (/app-embed), дальше она уже есть.
@@ -52,7 +52,7 @@ export default function Web() {
   }, [target]);
 
   // Тема и язык приложения — до загрузки страницы; согласие на аналитику не спрашиваем внутри приложения.
-  const inject = `try{localStorage.setItem('uh-theme','${t.dark ? "dark" : "light"}');localStorage.setItem('uh-lang','${getLang()}');if(!localStorage.getItem('uh-consent'))localStorage.setItem('uh-consent','denied');sessionStorage.setItem('uh-app','1');document.documentElement.dataset.app='1';}catch(e){}true;`;
+  const inject = `try{localStorage.setItem('uh-theme','${t.dark ? "dark" : "light"}');localStorage.setItem('uh-lang','${getLang()}');if(!localStorage.getItem('uh-consent'))localStorage.setItem('uh-consent','denied');sessionStorage.setItem('uh-app','1');document.documentElement.dataset.app='1';${Platform.OS === "ios" ? "sessionStorage.setItem('uh-app-os','ios');document.documentElement.dataset.appOs='ios';" : ""}}catch(e){}true;`;
 
   const leaving = (req: WebViewNavigation) => {
     try {
@@ -90,6 +90,10 @@ export default function Web() {
           onShouldStartLoadWithRequest={leaving}
           setSupportMultipleWindows={false}
           mediaPlaybackRequiresUserAction={false}
+          // iOS: звук без полноэкранного плеера, микрофон для Speaking/интервью без второго системного вопроса, свайп «назад» по истории.
+          allowsInlineMediaPlayback
+          mediaCapturePermissionGrantType="grant"
+          allowsBackForwardNavigationGestures
           onError={() => setFailed(true)}
         />
       ) : null}

@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteFooter } from "@/components/site/SiteChrome";
 import PageHeader from "@/components/ui/PageHeader";
+import { useIosApp } from "@/lib/appOs";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
 import { FEATURE_ROWS, PRO_PRICE_LABEL, TRIAL_DAYS } from "@/lib/plans";
 
 const until = (ms: number) => new Date(ms).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent", day: "numeric", month: "long" });
 
 export default function PricingPage() {
+  const ios = useIosApp();
   const { plan, isPro, planExpiresAt } = usePlan();
   const { user, earlyAccessUntil, planSource, refreshPlan } = useAuth();
   useEffect(() => { void refreshPlan(); }, [refreshPlan]);
@@ -24,7 +26,7 @@ export default function PricingPage() {
   const trial = isPro && planSource === "trial";
   const status = !user ? null
     : paid ? `Pro оплачен до ${until(earlyAccessUntil!)}.`
-    : trial && planExpiresAt ? `Пробный Pro до ${until(planExpiresAt)}. Дальше — ${PRO_PRICE_LABEL} в месяц.`
+    : trial && planExpiresAt ? (ios ? `Пробный Pro до ${until(planExpiresAt)}.` : `Пробный Pro до ${until(planExpiresAt)}. Дальше — ${PRO_PRICE_LABEL} в месяц.`)
     : isPro && planExpiresAt ? `Pro до ${until(planExpiresAt)}.`
     : null;
 
@@ -36,7 +38,9 @@ export default function PricingPage() {
           user ? (
             <>Сейчас у тебя: <b>{plan === "pro" ? (trial ? "Pro, пробный" : "Pro") : "Free"}</b>{isPro && planExpiresAt ? ` до ${until(planExpiresAt)}` : ""}.</>
           ) : (
-            `Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro — ${PRO_PRICE_LABEL} в месяц: снимает лимиты, открывает хард-режим и больше проверок ИИ. Первые ${TRIAL_DAYS} дня после регистрации Pro бесплатно.`
+            ios
+              ? `Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro снимает лимиты, открывает хард-режим и больше проверок ИИ. Первые ${TRIAL_DAYS} дня после регистрации Pro бесплатно.`
+              : `Главное — бесплатно: сила профиля, подбор программ, план и моки. Pro — ${PRO_PRICE_LABEL} в месяц: снимает лимиты, открывает хард-режим и больше проверок ИИ. Первые ${TRIAL_DAYS} дня после регистрации Pro бесплатно.`
           )
         }
       />
@@ -50,7 +54,7 @@ export default function PricingPage() {
         </div>
         <div className="inv-card flex flex-col gap-3 rounded-[24px] p-6">
           <div className="flex items-center justify-between"><span className="font-extrabold">Pro</span><span className="rounded-full bg-orange-strong px-2.5 py-1 text-xs font-extrabold text-white">популярный</span></div>
-          <div className="text-[32px] font-extrabold">{PRO_PRICE_LABEL} <span className="text-base font-semibold text-navy-text">/ мес</span></div>
+          <div className="pay-only text-[32px] font-extrabold">{PRO_PRICE_LABEL} <span className="text-base font-semibold text-navy-text">/ мес</span></div>
           <p className="text-sm text-navy-text">{`Новым пользователям — первые ${TRIAL_DAYS} дня Pro бесплатно, сразу после регистрации.`}</p>
           <div className="mt-2 rounded-2xl bg-navy-2 p-4">
             {!user ? (
@@ -61,12 +65,14 @@ export default function PricingPage() {
             ) : (
               <>
                 {status && <p className="text-sm font-bold text-white">{status}</p>}
-                {payable ? (
+                {ios ? (
+                  <Link className="btn-primary mt-3 inline-flex" href="/coins">Открыть Pro за UniCoins</Link>
+                ) : payable ? (
                   <Link className="btn-primary mt-3 inline-flex" href="/pricing/buy">{paid ? "Продлить на месяц" : `Купить Pro за ${PRO_PRICE_LABEL}`}</Link>
                 ) : (
                   <p className="mt-2 text-sm text-navy-text">Оплата скоро откроется.</p>
                 )}
-                {paid && <p className="mt-2 text-xs text-navy-text">Оплатить можно заранее — месяц добавится к сроку.</p>}
+                {paid && !ios && <p className="mt-2 text-xs text-navy-text">Оплатить можно заранее — месяц добавится к сроку.</p>}
               </>
             )}
           </div>

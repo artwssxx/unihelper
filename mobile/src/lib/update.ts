@@ -1,3 +1,4 @@
+import { APK_UPDATES } from "~/lib/platform";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
 import { useEffect, useState } from "react";
@@ -23,6 +24,7 @@ function latest(): Promise<Release | null> {
 export function useUpdate(): { release: Release | null; skip: () => void } {
   const [release, setRelease] = useState<Release | null>(null);
   useEffect(() => {
+    if (!APK_UPDATES) return;
     let off = false;
     (async () => {
       const r = await latest();

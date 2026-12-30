@@ -5,7 +5,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavTheme, usePathname,
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AuthProvider, useAuth } from "~/lib/auth";
 import { clearData, loadCache, refresh } from "~/lib/data";
@@ -16,6 +16,7 @@ import { langReady, tr, useLang } from "~/i18n";
 import { ThemeProvider, useTheme } from "~/theme/ThemeProvider";
 import { ErrorScreen } from "~/ui/ErrorScreen";
 import { OfflineBanner } from "~/ui/OfflineBanner";
+import { ToastHost } from "~/ui/Toast";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 installReporting();
@@ -111,6 +112,7 @@ function Root() {
         <Stack.Screen name="join/[code]" options={{ animation: "none" }} />
       </Stack>
       {session && <OfflineBanner />}
+      {Platform.OS === "ios" && <ToastHost />}
     </NavTheme>
   );
 }

@@ -1,10 +1,11 @@
+import { toast } from "~/features/community/format";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, ToastAndroid, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, TextInput, View } from "react-native";
 import { RichText } from "~/features/yuni/RichText";
 import { track } from "~/lib/analytics";
 import { VoiceButton } from "~/features/yuni/VoiceButton";
@@ -128,7 +129,7 @@ function Bubble({ m }: { m: Msg }) {
   return (
     <Animated.View entering={FadeInUp.springify().damping(16)} style={[styles.bubble, me ? { alignSelf: "flex-end", backgroundColor: t.blue, borderBottomRightRadius: 6 } : { alignSelf: "flex-start", backgroundColor: t.surface, borderColor: t.line, borderWidth: 1, borderBottomLeftRadius: 6 }]}>
       {!m.content ? <Dots /> : me ? <Txt style={{ color: "#fff" }} selectable noTranslate>{m.content}</Txt> : (
-        <Pressable onLongPress={() => { Clipboard.setStringAsync(m.content).catch(() => {}); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); ToastAndroid?.show?.(tr("Ответ скопирован"), ToastAndroid.SHORT); }} delayLongPress={350}>
+        <Pressable onLongPress={() => { Clipboard.setStringAsync(m.content).catch(() => {}); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); toast("Ответ скопирован"); }} delayLongPress={350}>
           <RichText text={m.content} />
         </Pressable>
       )}

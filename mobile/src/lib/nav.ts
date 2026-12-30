@@ -1,6 +1,7 @@
 import { router, type Href } from "expo-router";
 import { appRouteFor } from "@/lib/appRoutes";
 import type { IconName } from "~/ui/Icon";
+import { EXTERNAL_PAY } from "~/lib/platform";
 
 /** Раздел сайта внутри приложения (экран web со своей шапкой). */
 export const openSite = (path: string, title: string) => router.push({ pathname: "/web", params: { path, title } });
@@ -22,7 +23,7 @@ export const S = {
   yuni: { key: "yuni", title: "Юни", sub: "ИИ-советник по поступлению", icon: "spark", href: "/yuni" },
   plan: { key: "plan", title: "План", sub: "Шаги до подачи по месяцам", icon: "map", href: "/plan" },
   coins: { key: "coins", title: "UniCoins", sub: "Задания, награды, магазин", icon: "coin", href: "/coins" },
-  pro: { key: "pro", title: "Pro", sub: "30 000 сум в месяц", icon: "star", href: "/pro" },
+  pro: { key: "pro", title: "Pro", sub: EXTERNAL_PAY ? "30 000 сум в месяц" : "Без лимитов и хард-режим", icon: "star", href: "/pro" },
   quiz: { key: "quiz", title: "Анкета", sub: "Оценки, тесты, цели", icon: "user", href: "/quiz" },
   unis: { key: "unis", title: "Все вузы мира", sub: "Справочник: добавить и оценить", icon: "globe", href: "/unis" },
   compare: { key: "compare", title: "Сравнить программы", sub: "2–4 из «Моего списка»", icon: "list", href: "/compare" },

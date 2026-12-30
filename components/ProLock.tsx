@@ -85,7 +85,7 @@ export default function ProLock({ title, text, compact = false, coins, refId, on
         </div>
         <div className="flex flex-wrap items-start gap-2">
           {coins && <CoinUnlockButton item={coins} refId={refId} onUnlocked={onUnlocked} className="py-2.5 text-sm" />}
-          <Link href="/pricing" className="btn-primary py-2.5 text-sm">Открыть в Pro</Link>
+          <Link href="/pricing" className="pay-only btn-primary py-2.5 text-sm">Открыть в Pro</Link>
         </div>
       </div>
     </div>
@@ -107,7 +107,7 @@ export function ProGate({ title, text, preview, coins, refId, onUnlocked, classN
           {text && <p className="mt-1 text-sm text-body">{text}</p>}
           <div className="mt-3 flex flex-wrap items-start justify-center gap-2">
             {coins && <CoinUnlockButton item={coins} refId={refId} onUnlocked={onUnlocked} className="py-2.5 text-sm" />}
-            <Link href="/pricing" className="btn-primary py-2.5 text-sm">Открыть в Pro</Link>
+            <Link href="/pricing" className="pay-only btn-primary py-2.5 text-sm">Открыть в Pro</Link>
           </div>
         </div>
       </div>

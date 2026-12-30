@@ -1,5 +1,6 @@
 import { router, type Href } from "expo-router";
 import { Platform, ToastAndroid } from "react-native";
+import { showToast } from "~/ui/Toast";
 import { dayName } from "@/lib/communityView";
 import { tr } from "~/i18n";
 import { fmtDate } from "~/i18n/dates";
@@ -45,7 +46,8 @@ export function dayLabel(day: string): string {
   return fmtDate(`${day}T12:00:00+05:00`, sameYear ? { day: "numeric", month: "long" } : { day: "numeric", month: "long", year: "numeric" });
 }
 
-/** Короткое сообщение внизу экрана (Android); на других платформах — тихо. */
+/** Короткое сообщение: Android — системный тост внизу; iOS — плашка приложения (~/ui/Toast, ToastHost в корневом layout). */
 export function toast(text: string) {
   if (Platform.OS === "android") ToastAndroid.show(tr(text), ToastAndroid.SHORT);
+  else showToast(tr(text));
 }
