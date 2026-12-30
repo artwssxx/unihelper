@@ -13,19 +13,25 @@ import { useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
 import { Txt } from "~/ui/Txt";
+import { FULL_TITLE, STEP_TITLE } from "@/lib/mocks/fullMock";
+import { questionNumbers } from "@/lib/mocks/listening";
 import { MockError, checkAnswer, fetchHint, fetchReview, loadActive, pendingItems, pushHistory, reportViolation, saveActive, saveResult, startAttempt, submitAttempt } from "~/features/mocks/api";
 import { SECTION_TITLE, fullMockLock, historyOf, isPartial, profileIdOf, runParams, scopeFromParams, scopeId, scopeLabel, seenOf } from "~/features/mocks/catalog";
+import { recordFullStep, useFullMocks } from "~/features/mocks/full";
+import { ListeningBottom, ListeningPane } from "~/features/mocks/listening";
 import { ReadingBottom, ReadingPane, type ReadView } from "~/features/mocks/reading";
 import { NavGrid, SatBottom, SatPane, TopBar } from "~/features/mocks/runner";
 import { Between, Busy, Closed, Interrupted, Intro, Loading, PauseCover, Toast } from "~/features/mocks/screens";
 import { nav } from "~/features/mocks/nav";
 import { Dialog, Sheet } from "~/features/mocks/Sheet";
-import type { Active, Exam, MockHistoryItem, NativeSection, PublicQuestion, ReviewItem } from "~/features/mocks/types";
+import type { Active, Exam, ListenState, MockHistoryItem, MockResult, NativeSection, PublicQuestion, ReviewItem } from "~/features/mocks/types";
 import { CalcSheet } from "~/features/calc";
 
 // Прохождение мока в приложении: лёгкий режим и хард (lib/mocks/hardApp.ts — ушёл из приложения = попытка прервана).
 // Порядок как у сайта (components/mock/MockRunner.tsx): /api/mocks/start → ответы на телефоне → /api/mocks/submit
 // (SAT: модуль 2 по результату модуля 1) → результат. Каждый ответ сразу сохраняется: можно выйти и продолжить.
+// SAT Math и RW, IELTS Reading и Listening (запись — features/mocks/listening.tsx). ?full=<id> — секция полного мока:
+// попытка идёт с ID полного мока, после сдачи — назад к нему (lib/mocks/fullMock.ts, features/mocks/full.ts).
 
 type Phase = "loading" | "intro" | "starting" | "running" | "between" | "submitting" | "closed" | "interrupted";
 
@@ -33,12 +39,16 @@ export default function Run() {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   const { me } = useData();
-  const params = useLocalSearchParams<{ exam?: string; section?: string; part?: string; topic?: string; n?: string; mode?: string }>();
+  const params = useLocalSearchParams<{ exam?: string; section?: string; part?: string; topic?: string; n?: string; mode?: string; full?: string }>();
   const exam = params.exam as Exam;
   const section = params.section as NativeSection;
-  const valid = (exam === "sat" && (section === "math" || section === "rw")) || (exam === "ielts" && section === "reading");
+  const valid = (exam === "sat" && (section === "math" || section === "rw")) || (exam === "ielts" && (section === "reading" || section === "listening"));
   const scope = valid ? scopeFromParams(exam, section, params) : ({ kind: "full" } as const);
   const sid = scopeId(scope);
+  // Секция полного мока: его ID и режим задаёт полный мок (переключателя режима нет).
+  const fullId = typeof params.full === "string" && /^[0-9a-f-]{36}$/i.test(params.full) && scope.kind === "full" ? params.full : null;
+  const fulls = useFullMocks();
+  const fullMock = fullId ? fulls.find((f) => f.id === fullId) ?? null : null;
   const hardOk = valid && appHardAllowed(section, scope);
   const [mode, setMode] = useState<"light" | "hard">(params.mode === "hard" ? "hard" : "light");
   const [agree, setAgree] = useState(false);
@@ -46,6 +56,7 @@ export default function Run() {
   const [buying, setBuying] = useState(false);
   const [violation, setViolation] = useState<AppViolation | null>(null);
   const [review, setReview] = useState<ReviewItem[] | null>(null);
+  const [transcripts, setTranscripts] = useState<MockResult["transcripts"] | null>(null);
   const [reviewBusy, setReviewBusy] = useState(false);
   const guard = useRef<GuardState>({ awayAt: null });
   const ended = useRef(false);
@@ -78,11 +89,12 @@ export default function Run() {
     pendingItems().then((p) => !off && setPending(p));
     loadActive().then((act) => {
       if (off) return;
-      if (act && act.exam === exam && act.section === section && scopeId(act.scope) === sid && act.mode === "hard") {
+      const same = act && act.exam === exam && act.section === section && scopeId(act.scope) === sid && (act.full ?? null) === fullId;
+      if (act && same && act.mode === "hard") {
         // Хард-попытка пережила перезапуск приложения — как перезагрузка страницы на сайте: попытка прервана.
         setA(act);
         endHard(act, "unload");
-      } else if (act && act.exam === exam && act.section === section && scopeId(act.scope) === sid) {
+      } else if (act && same) {
         remRef.current = act.remaining;
         setA(act);
         setPaused(true);
@@ -94,7 +106,7 @@ export default function Run() {
       }
     });
     return () => { off = true; };
-  }, [valid, exam, section, sid]);
+  }, [valid, exam, section, sid, fullId]);
 
   useEffect(() => { latest.current = a; }, [a]);
   const phaseRef = useRef<Phase>(phase);
@@ -136,7 +148,9 @@ export default function Run() {
     ended.current = true;
     reportViolation(cur.att.token, type);
     saveActive(null);
-    pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString() }, []);
+    pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString(), ...(cur.full ? { fullId: cur.full } : {}) }, []);
+    // Прерванная секция заканчивает полный мок без итога (как у сайта).
+    if (cur.full) void recordFullStep(cur.full, cur.section, { status: "interrupted", attemptId: cur.att.attemptId });
     setViolation(type);
     setAsk(null);
     setGrid(false);
@@ -167,8 +181,10 @@ export default function Run() {
     setReviewBusy(true);
     const r = await fetchReview(a.att.token, a.answers);
     setReviewBusy(false);
-    if (r) setReview(r);
-    else setToast("Не удалось загрузить разбор — нет связи.");
+    if (r) {
+      setReview(r.review);
+      setTranscripts(r.transcripts ?? null);
+    } else setToast("Не удалось загрузить разбор — нет связи.");
   }
 
   // Неверный адрес (например, Writing — он проходится на сайте) — обратно к мокам.
@@ -207,12 +223,14 @@ export default function Run() {
     setPhase("starting");
     try {
       const hard = hardOk && mode === "hard";
-      const att = await startAttempt({ exam, section, scope, seen: seenOf(me), profileId: profileIdOf(me), mode: hard ? "hard" : "light" });
+      const att = await startAttempt({ exam, section, scope, seen: seenOf(me), profileId: profileIdOf(me), mode: hard ? "hard" : "light", full: fullId });
       const now = Date.now();
       const act: Active = {
         v: 1, exam, section, scope, att, receivedAt: now, answers: {}, times: {}, flags: [], crossed: {}, checks: {}, hints: {}, cur: 0,
         remaining: hard ? Math.ceil(hardRemaining(att.deadlineAt, att.serverNow, now, now)) : att.durationSec,
         ...(hard ? { mode: "hard" as const } : {}),
+        ...(section === "listening" ? { listen: { part: 0, pos: {} } } : {}),
+        ...(fullId ? { full: fullId } : {}),
       };
       ended.current = false;
       setCoinOffer(false);
@@ -326,9 +344,16 @@ export default function Run() {
         attemptId: r.attemptId, exam: r.exam, section: r.section, mode: r.mode, status: "completed", finishedAt,
         scoreLow: r.scoreLow, scoreHigh: r.scoreHigh, band: r.band, weakDomains: r.weakDomains,
         ...(r.scope && isPartial(r.scope) ? { part: scopeLabel(r.scope), raw: r.raw, level: r.level } : {}),
+        ...(cur.full ? { fullId: cur.full } : {}),
       };
       // История — в аккаунт (как pushHistory у сайта), потом монеты: за мок и за рекорд их считает сервер.
       pushHistory(item, r.review.map((x) => x.id)).finally(() => refreshCoins());
+      // Секция полного мока — баллы в полный мок и назад к нему (там следующая секция, перерыв или итог).
+      if (cur.full) {
+        await recordFullStep(cur.full, cur.section, { status: "done", attemptId: r.attemptId, low: r.scoreLow, high: r.scoreHigh, band: r.band ?? null });
+        nav.backToFull(cur.full);
+        return;
+      }
       nav.result(r.attemptId, { replace: true, fresh: true });
     } catch (e) {
       setPhase("running");
@@ -363,14 +388,21 @@ export default function Run() {
   if (!valid || phase === "loading") return <Loading />;
   if (phase === "intro" || phase === "starting") {
     // Лимит Free на полный мок — как на сайте: вместо него предлагаем часть (она без лимита).
-    const lock = scope.kind === "full" ? fullMockLock(section, me?.plan, historyOf(me, pending)) : null;
-    const part = section === "reading" ? ({ kind: "passage", n: 1 } as const) : ({ kind: "module" } as const);
+    // Секция полного мока — лимит уже проверен при старте полного мока.
+    const lock = scope.kind === "full" && !fullId ? fullMockLock(section, me?.plan, historyOf(me, pending)) : null;
+    const part = section === "reading" ? ({ kind: "passage", n: 1 } as const) : section === "listening" ? ({ kind: "lpart", n: 1 } as const) : ({ kind: "module" } as const);
+    const stepIdx = fullMock ? fullMock.steps.findIndex((x) => x.section === section) : -1;
+    const nextStep = fullMock && stepIdx >= 0 ? fullMock.steps[stepIdx + 1] : undefined;
+    const fullNote = fullMock && stepIdx >= 0
+      ? `${FULL_TITLE[fullMock.kind]}: секция ${stepIdx + 1} из ${fullMock.steps.length}.${nextStep ? ` Дальше — ${STEP_TITLE[nextStep.section]}${fullMock.kind === "sat" && section === "rw" ? " после перерыва 10 минут" : ""}.` : " Это последняя секция."}`
+      : null;
     return (
       <Intro
         exam={exam} section={section} scope={scope} busy={phase === "starting"} error={error} other={other} onStart={start} onClose={nav.hub}
-        lock={lock && !(hardOk && mode === "hard") ? { text: lock, label: section === "reading" ? "Пройти один текст" : "Пройти один модуль", onPart: () => nav.run(runParams(exam, section, part), true) } : null}
+        lock={lock && !(hardOk && mode === "hard") ? { text: lock, label: section === "reading" ? "Пройти один текст" : section === "listening" ? "Пройти одну часть" : "Пройти один модуль", onPart: () => nav.run(runParams(exam, section, part), true) } : null}
         mode={hardOk ? mode : "light"}
-        onMode={hardOk ? (m) => { setMode(m); setError(null); setCoinOffer(false); } : undefined}
+        onMode={hardOk && !fullId ? (m) => { setMode(m); setError(null); setCoinOffer(false); } : undefined}
+        note={fullNote}
         agree={agree}
         onAgree={setAgree}
         coin={hardOk && mode === "hard" && coinOffer ? { price: 40, busy: buying, onBuy: buyHard } : null}
@@ -385,10 +417,12 @@ export default function Run() {
           reason={APP_VIOLATION_TEXT[violation ?? "unload"]}
           answered={answered}
           review={review}
+          transcripts={transcripts}
           reviewBusy={reviewBusy}
           onReview={loadReview}
-          onNew={() => { setA(null); setReview(null); setViolation(null); setAgree(false); setPhase("intro"); }}
-          onBack={nav.hub}
+          full={Boolean(a.full)}
+          onNew={() => { setA(null); setReview(null); setTranscripts(null); setViolation(null); setAgree(false); setPhase("intro"); }}
+          onBack={a.full ? () => nav.backToFull(a.full!) : nav.hub}
         />
         {toast ? <Toast text={toast} top={ins.top + 16} /> : null}
       </View>
@@ -410,6 +444,7 @@ export default function Run() {
   }
 
   const isReading = section === "reading";
+  const isListening = section === "listening" && Boolean(a.att.listening);
   const total = a.att.questions.length;
   const unanswered = a.att.questions.filter((q) => (a.answers[q.id] ?? "") === "").length;
   const moreModules = exam === "sat" && a.att.module < a.att.totalModules;
@@ -417,12 +452,19 @@ export default function Run() {
   const title = SECTION_TITLE[section].replace(" · ", " ");
   const hard = a.mode === "hard";
   const sub = isPartial(a.scope) ? scopeLabel(a.scope) : [a.att.totalModules > 1 ? `Модуль ${a.att.module} из ${a.att.totalModules}` : "", hard ? "Хард-режим" : a.att.totalModules > 1 ? "" : "Лёгкий режим"].filter(Boolean).join(" · ");
-  const groups = isReading
-    ? (a.att.passages ?? []).map((p, pi) => ({ label: `Текст ${pi + 1} · ${p.title}`, idx: a.att.questions.map((q, i) => (q.passageId === p.id ? i : -1)).filter((i) => i >= 0) })).filter((g) => g.idx.length)
-    : [{ idx: a.att.questions.map((_, i) => i) }];
+  const groups = isListening
+    ? (a.att.listening?.parts ?? []).map((p) => ({ label: `Part ${p.n}`, idx: a.att.questions.map((q, i) => (q.passageId === p.id ? i : -1)).filter((i) => i >= 0) })).filter((g) => g.idx.length)
+    : isReading
+      ? (a.att.passages ?? []).map((p, pi) => ({ label: `Текст ${pi + 1} · ${p.title}`, idx: a.att.questions.map((q, i) => (q.passageId === p.id ? i : -1)).filter((i) => i >= 0) })).filter((g) => g.idx.length)
+      : [{ idx: a.att.questions.map((_, i) => i) }];
+  const lNums = isListening ? questionNumbers(a.att.questions) : null;
   const pickFromGrid = (i: number) => {
     setGrid(false);
-    if (isReading) {
+    if (isListening) {
+      const n = Math.max(0, Math.min(total - 1, i));
+      setA({ ...withTime(a), cur: n });
+      setJump({ qid: a.att.questions[n].id, n: Date.now() });
+    } else if (isReading) {
       const n = Math.max(0, Math.min(total - 1, i));
       setA({ ...withTime(a), cur: n });
       setView("questions");
@@ -437,18 +479,26 @@ export default function Run() {
     setView("text");
   };
   const focusQ = (i: number) => { if (i !== a.cur) setA({ ...withTime(a), cur: i }); };
+  const setListen = (fn: (l: ListenState) => ListenState) => setA((cur) => (cur ? { ...cur, listen: fn(cur.listen ?? { part: 0, pos: {} }) } : cur));
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       {hard && phase === "running" ? <HardGuards /> : null}
       <TopBar a={a} title={title} sub={sub} running={running} paused={paused} onClose={() => setAsk(hard ? "quitHard" : "exit")} onTimer={togglePause} onTick={onTick} onExpire={submit} onCalc={section === "math" ? () => setCalcOpen(true) : undefined} />
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-        {isReading ? (
+        {isListening ? (
+          <ListeningPane
+            a={a} hard={hard} paused={(paused && !hard) || !appActive} jump={jump} focusQ={focusQ} setAnswer={setAnswer} toggleFlag={toggleFlag}
+            setListen={setListen} onAutoFinish={submit} onFinish={() => setAsk("finish")}
+          />
+        ) : isReading ? (
           <ReadingPane a={a} view={view} jump={jump} focusQ={focusQ} goPassage={goPassage} setAnswer={setAnswer} toggleFlag={toggleFlag} onFinish={() => setAsk("finish")} />
         ) : (
           <SatPane a={a} dir={dir} busy={busy} setAnswer={setAnswer} toggleFlag={toggleFlag} toggleCross={toggleCross} onCheck={onCheck} onHint={onHint} />
         )}
-        {isReading ? (
+        {isListening ? (
+          <ListeningBottom a={a} onGrid={() => setGrid(true)} onFinish={() => setAsk("finish")} />
+        ) : isReading ? (
           <ReadingBottom a={a} view={view} setView={setView} onGrid={() => setGrid(true)} />
         ) : (
           <SatBottom a={a} onPrev={() => goTo(a.cur - 1)} onNext={() => goTo(a.cur + 1)} onGrid={() => setGrid(true)} onFinish={() => setAsk("finish")} finishLabel={finishLabel} />
@@ -464,10 +514,10 @@ export default function Run() {
       <Sheet
         open={grid}
         onClose={() => setGrid(false)}
-        title={isReading ? "Вопросы теста" : exam === "sat" ? `Вопросы модуля ${a.att.module}` : "Вопросы"}
+        title={isReading || isListening ? "Вопросы теста" : exam === "sat" ? `Вопросы модуля ${a.att.module}` : "Вопросы"}
         footer={<Button title={finishLabel} onPress={() => { setGrid(false); setAsk("finish"); }} />}
       >
-        <NavGrid a={a} groups={groups} onPick={pickFromGrid} />
+        <NavGrid a={a} groups={groups} onPick={pickFromGrid} num={lNums ? (i) => lNums[a.att.questions[i].id] ?? i + 1 : undefined} />
         <Txt v="small" color="faint">
           {exam === "sat"
             ? `Внутри модуля можно вернуться к любому вопросу.${a.att.module > 1 ? " К модулю 1 вернуться нельзя." : ""}`

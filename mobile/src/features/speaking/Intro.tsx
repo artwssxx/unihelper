@@ -21,9 +21,11 @@ const PARTS: { n: string; title: string; text: string; glyph: SpGlyph }[] = [
 ];
 
 /** Перед стартом: как устроен мок, что происходит с записью, голос экзаменатора, динамика прошлых попыток. */
-export function SpeakingIntro({ voiceOn, setVoiceOn, micError, busy, history, onStart, onBack }: {
+export function SpeakingIntro({ voiceOn, setVoiceOn, micError, busy, history, onStart, onBack, note }: {
   voiceOn: boolean; setVoiceOn: (v: boolean) => void; micError: string | null; busy: boolean; history: SpeakingAttempt[];
   onStart: (typed: boolean) => void; onBack: () => void;
+  /** Последняя секция полного IELTS. */
+  note?: string | null;
 }) {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
@@ -32,6 +34,12 @@ export function SpeakingIntro({ voiceOn, setVoiceOn, micError, busy, history, on
       <Sky />
       <ScrollView contentContainerStyle={{ paddingTop: ins.top + 8, paddingHorizontal: 18, paddingBottom: 24, gap: 18 }} showsVerticalScrollIndicator={false}>
         <RoundButton glyph="back" label="Назад" onPress={onBack} />
+        {note ? (
+          <View style={[styles.note, { backgroundColor: t.infoBg }]}>
+            <SGlyph name="target" size={18} color={t.accent} />
+            <Txt v="small" style={{ flex: 1, color: t.ink }}>{note}</Txt>
+          </View>
+        ) : null}
         <View>
           <Animated.View entering={FadeInDown.duration(520)} style={{ gap: 8, maxWidth: 300 }}>
             <Txt v="eyebrow">Голосом · около 12 минут</Txt>

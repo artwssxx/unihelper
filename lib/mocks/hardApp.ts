@@ -11,9 +11,12 @@ export type AppViolation = "tab_hidden" | "blur" | "unload";
 /** Шторка уведомлений или системное окно поверх — столько можно, не прерывая попытку. */
 export const BLUR_GRACE_MS = 2000;
 
-/** Хард — только полный мок SAT Math, SAT Reading & Writing или IELTS Reading (части — лёгкий режим, как на сайте). */
+/**
+ * Хард — только полный мок SAT Math, SAT Reading & Writing, IELTS Reading или IELTS Listening (части — лёгкий режим,
+ * как на сайте). Listening в хард-режиме — только тест с записью: она звучит один раз, без паузы и перемотки.
+ */
 export function appHardAllowed(section: string, scope: Pick<MockScope, "kind">): boolean {
-  return scope.kind === "full" && (section === "math" || section === "rw" || section === "reading");
+  return scope.kind === "full" && (section === "math" || section === "rw" || section === "reading" || section === "listening");
 }
 
 /** Секунды до конца по сроку сервера с поправкой на часы телефона: serverNow пришёл вместе с попыткой в момент receivedAt. */

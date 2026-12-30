@@ -9,5 +9,6 @@ const href = (pathname: string, params?: Record<string, string>) => ({ pathname,
 export const goWriting = (params: Record<string, string> = {}, replace = false) => (replace ? router.replace : router.push)(href("/mocks/writing", params));
 /** Результат Writing по id попытки (разбор — если писал на этом телефоне, иначе балл из истории). */
 export const goWritingResult = (id: string) => router.push(href("/mocks/writing", { id }));
-export const goSpeaking = () => router.push(href("/mocks/speaking"));
+/** Speaking; full — ID полного IELTS, если Speaking — его последняя секция. */
+export const goSpeaking = (params: { full?: string } = {}) => router.push(href("/mocks/speaking", params.full ? { full: params.full } : undefined));
 export const goReport = () => router.push(href("/mocks/report"));

@@ -68,6 +68,8 @@ function Root() {
           <Stack.Screen name="mocks/writing" options={{ animation: "fade", gestureEnabled: false }} />
           <Stack.Screen name="mocks/speaking" options={{ animation: "fade", gestureEnabled: false }} />
           <Stack.Screen name="mocks/report" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="mocks/full" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="interview" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
           <Stack.Screen name="event/[id]" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="diary" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="lessons/index" options={{ animation: "slide_from_right" }} />

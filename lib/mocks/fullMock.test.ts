@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeFull, breakLeft, completeStep, currentStep, fullSummary, ieltsOverall, newFullMock, overallLabel, stepHref } from "./fullMock";
+import { FULL_KEEP, activeFull, breakLeft, cleanFullMocks, completeStep, currentStep, fullSummary, ieltsOverall, mergeFullMocks, newFullMock, overallLabel, stepHref } from "./fullMock";
 import { mockScores } from "./profileLink";
 import { limitLock, monthUsage } from "./limits";
 
@@ -121,5 +121,46 @@ describe("лимит Free для полных моков", () => {
     expect(limitLock("reading", monthUsage(ielts, m), free)).toBeNull();
     // Части мока и прошлый месяц не считаются.
     expect(monthUsage([{ attemptId: "4", exam: "sat", section: "math", finishedAt: "2026-12-12T10:00:00Z", part: "Один модуль" }, { attemptId: "5", exam: "sat", section: "math", finishedAt: "2026-11-30T10:00:00Z" }], m).sat).toBe(0);
+  });
+});
+
+describe("полные моки в данных ученика: очистка и слияние устройств", () => {
+  const t0 = new Date("2026-12-20T10:00:00Z");
+  it("чужие и сломанные записи отбрасываются, лишние поля — тоже", () => {
+    const ok = newFullMock({ id: "a", kind: "sat", mode: "light", now: t0 });
+    const list = cleanFullMocks([
+      { ...ok, extra: "x" },
+      { id: "b", kind: "toefl", startedAt: t0.toISOString(), steps: [] },
+      { id: "c", kind: "ielts", startedAt: "вчера", steps: [{ section: "listening", status: "todo" }] },
+      { id: "d", kind: "ielts", startedAt: t0.toISOString(), steps: [{ section: "listening", status: "skipped" }] },
+      null, "x",
+    ]);
+    expect(list.map((f) => f.id)).toEqual(["a"]);
+    expect(list[0]).not.toHaveProperty("extra");
+    expect(list[0].steps).toEqual([{ section: "rw", status: "todo" }, { section: "math", status: "todo" }]);
+    expect(cleanFullMocks(undefined)).toEqual([]);
+  });
+  it("баллы шага и band null (Writing без ИИ) сохраняются", () => {
+    let f = newFullMock({ id: "i", kind: "ielts", mode: "light", now: t0 });
+    f = completeStep(f, "listening", { status: "done", attemptId: "l1", band: 6.5 }, t0);
+    f = completeStep(f, "reading", { status: "done", attemptId: "r1", band: 7 }, t0);
+    f = completeStep(f, "writing", { status: "done", attemptId: "w1", band: null }, t0);
+    const [c] = cleanFullMocks(JSON.parse(JSON.stringify([f])));
+    expect(c.steps.map((s) => s.band)).toEqual([6.5, 7, null]);
+    expect(c.finishedAt).toBe(f.finishedAt);
+    expect(fullSummary(c).overall).toEqual({ band: 7, sections: 2, full: false });
+  });
+  it("слияние: по id берётся более свежая запись целиком, порядок — по началу, не больше FULL_KEEP", () => {
+    const base = newFullMock({ id: "s", kind: "sat", mode: "light", now: t0 });
+    const phone = completeStep(base, "rw", { status: "done", attemptId: "rw1", low: 600, high: 640 }, new Date("2026-12-20T11:00:00Z"));
+    const merged = mergeFullMocks([base], [phone]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].steps[0].status).toBe("done");
+    expect(mergeFullMocks([phone], [base])[0].steps[0].status).toBe("done");
+    const many = Array.from({ length: FULL_KEEP + 5 }, (_, i) => newFullMock({ id: `m${i}`, kind: "sat", mode: "light", now: new Date(t0.getTime() + i * 60_000) }));
+    const out = mergeFullMocks(many.slice(0, 10), many.slice(10));
+    expect(out).toHaveLength(FULL_KEEP);
+    expect(out[0].id).toBe("m5");
+    expect(out.at(-1)!.id).toBe(`m${FULL_KEEP + 4}`);
   });
 });

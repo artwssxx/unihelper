@@ -26,7 +26,7 @@ export class WritingError extends Error {
   }
 }
 
-export async function startWriting(scope: MockScope, seen: string[], profileId: string | null): Promise<WritingAttempt> {
+export async function startWriting(scope: MockScope, seen: string[], profileId: string | null, full: string | null = null): Promise<WritingAttempt> {
   let res: Response;
   try {
     res = await api("/api/mocks/start", {
@@ -35,6 +35,8 @@ export async function startWriting(scope: MockScope, seen: string[], profileId: 
       body: JSON.stringify({
         exam: "ielts", section: "writing", mode: "light", seen, device: { telegram: false, coarse: true }, profileId,
         scope: scope.kind === "task" ? { part: "task", topic: null, n: scope.n } : null,
+        // Секция полного IELTS: сервер пишет ID полного мока в попытку.
+        ...(full ? { full } : {}),
       }),
     });
   } catch {
@@ -71,11 +73,13 @@ export async function buyWritingCheck(): Promise<{ ok: boolean; message?: string
   return r;
 }
 
-/** История в аккаунте — как pushHistory у сайта: полный Writing — band, одно задание — часть и уровень. */
-export function recordHistory(s: StoredWriting): Promise<boolean> {
-  const fields = writingHistoryFields([s.result.task1, s.result.task2], isPartial(s.scope) ? scopeLabel(s.scope) : null);
+/** Поля истории: полный Writing — band (Task 2 весит вдвое больше), одно задание — часть и уровень. */
+export const historyFields = (s: StoredWriting) => writingHistoryFields([s.result.task1, s.result.task2], isPartial(s.scope) ? scopeLabel(s.scope) : null);
+
+/** История в аккаунте — как pushHistory у сайта; full — секция полного IELTS. */
+export function recordHistory(s: StoredWriting, full?: string | null): Promise<boolean> {
   return pushHistory(
-    { attemptId: s.result.attemptId, exam: "ielts", section: "writing", mode: "light", status: "completed", finishedAt: s.finishedAt, ...fields },
+    { attemptId: s.result.attemptId, exam: "ielts", section: "writing", mode: "light", status: "completed", finishedAt: s.finishedAt, ...historyFields(s), ...(full ? { fullId: full } : {}) },
     s.taskIds,
   );
 }

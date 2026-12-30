@@ -70,13 +70,14 @@ export default function History() {
   });
   const satFull = mocks.filter((m) => m.exam === "sat" && !m.part && m.status === "completed" && m.scoreLow && m.scoreHigh).reverse();
 
+  // Разбор — на телефоне, где проходил мок; иначе экран результата покажет балл из истории.
   const open = (r: Row) => {
     if (r.kind === "speaking") return goSpeaking();
     if (stored.has(r.m.attemptId)) return nav.result(r.m.attemptId);
     if (r.m.section === "writing") return goWritingResult(r.m.attemptId);
-    if (r.m.section === "listening") return nav.web(`/mocks/result/${r.m.attemptId}`, "IELTS Listening");
+    return nav.result(r.m.attemptId);
   };
-  const canOpen = (r: Row) => r.kind === "speaking" || stored.has(r.m.attemptId) || r.m.section === "writing" || r.m.section === "listening";
+  const canOpen = (r: Row) => r.kind === "speaking" || r.m.status === "completed" || stored.has(r.m.attemptId);
 
   return (
     <View style={{ flex: 1 }}>

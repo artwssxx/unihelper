@@ -16,10 +16,12 @@ import { Floating, Sky } from "~/ui/Sky";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { flushPending, loadActive, pendingItems, storedResultIds } from "~/features/mocks/api";
+import { FULL_TITLE, activeFull, type FullMock } from "@/lib/mocks/fullMock";
 import {
-  FULL_DEFS, SECTION_TITLE, SECTIONS, activeFullOf, fmtTime, fullMockLock, sitePath, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
+  FULL_DEFS, SECTION_TITLE, SECTIONS, fmtTime, fullMockLock, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
   shortDate, speakingOf, toneFor, type SectionKey,
 } from "~/features/mocks/catalog";
+import { useFullMocks } from "~/features/mocks/full";
 import { Glyph } from "~/features/mocks/glyphs";
 import { nav } from "~/features/mocks/nav";
 import { PartSheet, Ticket } from "~/features/mocks/hub";
@@ -56,7 +58,7 @@ export default function MocksHub() {
   useEffect(() => { refreshCoins(); }, []);
 
   const history = historyOf(me, pending);
-  const fullGoing = activeFullOf(me);
+  const fullGoing = activeFull(useFullMocks());
   const speaking = speakingOf(me);
   const plan = me?.plan;
   const writingOk = plan === "pro" || (coins?.unlocks.credits.writing_ai ?? 0) > 0;
@@ -83,15 +85,12 @@ export default function MocksHub() {
     if (!def) return;
     closeSheet();
     if (def.key === "writing") return goWriting(writingParams(scope));
-    // Listening — сайт внутри приложения (лёгкий режим): запись и вопросы как на компьютерном IELTS.
-    if (def.key === "listening") return nav.web(sitePath("ielts", "listening", scope), "IELTS Listening");
-    nav.run(runParams(def.exam, def.key as "math" | "rw" | "reading", scope));
+    nav.run(runParams(def.exam, def.key as "math" | "rw" | "reading" | "listening", scope));
   };
+  // Разбор — на телефоне, где проходил мок; иначе экран результата покажет балл из истории.
   const openResult = (h: MockHistoryItem) => {
-    if (stored.has(h.attemptId)) nav.result(h.attemptId);
-    else if (h.section === "writing") goWritingResult(h.attemptId);
-    // Listening проходится на сайте внутри приложения — разбор там же (хранится во встроенном браузере).
-    else if (h.section === "listening") nav.web(`/mocks/result/${h.attemptId}`, "IELTS Listening");
+    if (h.section === "writing" && !stored.has(h.attemptId)) goWritingResult(h.attemptId);
+    else nav.result(h.attemptId);
   };
 
   const month = new Date().toISOString().slice(0, 7);
@@ -135,7 +134,7 @@ export default function MocksHub() {
           <View key={family} style={[styles.pad, { gap: 12 }]}>
             <SectionHead title={family} />
             {FULL_DEFS.filter((d) => d.family === family).map((d) => (
-              <Ticket key={d.kind} def={d} index={fi * 5} badge={{ text: "одной попыткой", tone: "accent" }} onPress={() => nav.web(d.path, d.title)} />
+              <Ticket key={d.kind} def={d} index={fi * 5} badge={{ text: "одной попыткой", tone: "accent" }} onPress={() => nav.full({ new: d.kind })} />
             ))}
             {SECTIONS.filter((s) => s.family === family).map((s, i) => (
               <Ticket key={s.key} def={s} index={fi * 5 + i + 1} last={lastFor(s.key)} badge={badgeFor(s.key)} onPress={() => openSection(s.key)} />
@@ -154,7 +153,7 @@ export default function MocksHub() {
           ) : history.length ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 18 }}>
               {history.slice(0, 8).map((h, i) => (
-                <RecentCard key={h.attemptId} h={h} i={i} open={stored.has(h.attemptId) || h.section === "writing" || h.section === "listening"} onPress={() => openResult(h)} />
+                <RecentCard key={h.attemptId} h={h} i={i} open={h.status === "completed" || stored.has(h.attemptId)} onPress={() => openResult(h)} />
               ))}
             </ScrollView>
           ) : (
@@ -242,7 +241,7 @@ function ContinueCard({ a }: { a: Active }) {
               {`${a.att.totalModules > 1 ? `Модуль ${a.att.module} из ${a.att.totalModules} · ` : ""}отвечено ${answered} из ${total} · осталось ${fmtTime(a.remaining)}`}
             </Txt>
           </View>
-          <Press onPress={() => nav.run(runParams(a.exam, a.section, a.scope))} style={styles.white} haptic="medium">
+          <Press onPress={() => nav.run(runParams(a.exam, a.section, a.scope, { full: a.full, mode: a.mode }))} style={styles.white} haptic="medium">
             <Glyph name="play" size={16} color={DAY.onCta} fill={DAY.onCta} />
             <Txt v="title" style={{ color: DAY.onCta }}>Продолжить</Txt>
           </Press>
@@ -252,15 +251,16 @@ function ContinueCard({ a }: { a: Active }) {
   );
 }
 
-/** Незаконченный полный мок (проходится на сайте внутри приложения). */
-function ContinueFull({ f }: { f: NonNullable<ReturnType<typeof activeFullOf>> }) {
+/** Незаконченный полный мок: какая секция дальше. */
+function ContinueFull({ f }: { f: FullMock }) {
+  const step = Math.max(0, f.steps.findIndex((s) => s.status === "todo"));
   return (
     <Animated.View entering={FadeInDown.delay(80).duration(520)} style={styles.pad}>
       <Card enamel="navy">
         <View style={{ gap: 12 }}>
           <Txt v="eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Полный мок не закончен</Txt>
-          <Txt v="title" color="white">{`${f.kind === "sat" ? "Полный SAT" : "Полный IELTS"} · секция ${f.step + 1} из ${f.total}`}</Txt>
-          <Press onPress={() => nav.web(`/mocks/full?id=${f.id}`, f.kind === "sat" ? "Полный SAT" : "Полный IELTS")} style={styles.white} haptic="medium">
+          <Txt v="title" color="white">{`${FULL_TITLE[f.kind]} · секция ${step + 1} из ${f.steps.length}`}</Txt>
+          <Press onPress={() => nav.full({ id: f.id })} style={styles.white} haptic="medium">
             <Glyph name="play" size={16} color={DAY.onCta} fill={DAY.onCta} />
             <Txt v="title" style={{ color: DAY.onCta }}>Продолжить</Txt>
           </Press>

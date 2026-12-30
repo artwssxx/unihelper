@@ -60,6 +60,10 @@ export async function POST(req: Request) {
   if (mode === "hard" && !nativeApp && (isMobileUA(req.headers.get("user-agent") ?? "") || device?.telegram || device?.coarse)) {
     return NextResponse.json({ error: "hard_desktop_only" }, { status: 403 });
   }
+  // Listening в хард-режиме — только тест с записью. Проверяем до того, как тратить открытие за UniCoins:
+  // без записи попытка не начнётся, и купленное открытие не должно сгореть.
+  const listeningPool = section === "listening" ? await pickListeningTest(new Set(seen ?? [])).catch(() => null) : null;
+  if (section === "listening" && mode === "hard" && !listeningPool) return NextResponse.json({ error: "listening_audio_missing" }, { status: 409 });
   if (mode === "hard" && !limits.hardMode && !(await consumeUnlock(req, "hard_mock"))) {
     return NextResponse.json({ error: "pro_required", coins: "hard_mock" }, { status: 402 });
   }
@@ -118,8 +122,7 @@ export async function POST(req: Request) {
   } else if (section === "listening") {
     // Тест с записью из пула (scripts/listening/build.mts), которого ученик ещё не слышал. Нет — процедурный тест,
     // его озвучивает браузер: только лёгкий режим (в хард-режиме нужна настоящая запись, проигрываемая один раз).
-    const pool = await pickListeningTest(new Set(seen ?? [])).catch(() => null);
-    if (!pool && mode === "hard") return NextResponse.json({ error: "listening_audio_missing" }, { status: 409 });
+    const pool = listeningPool;
     const test = pool ?? buildProcListeningTest(rand);
     const parts = scope.kind === "lpart" ? [test.parts[scope.n - 1]] : test.parts;
     const ids = new Set(parts.map((p) => p.id));

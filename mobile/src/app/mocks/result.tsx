@@ -21,9 +21,10 @@ import { loadResult, pendingItems } from "~/features/mocks/api";
 import { SECTION_TITLE, fmtTime, historyOf, isPartial, runParams, scopeLabel, scoreText, shortDate } from "~/features/mocks/catalog";
 import { Glyph } from "~/features/mocks/glyphs";
 import { nav } from "~/features/mocks/nav";
+import { PartsBreakdown, Transcripts } from "~/features/mocks/listenResult";
 import { Burst, DomainBars, Gauge, ReviewList, SatContextCard, Tips, Tiles, useCountUp } from "~/features/mocks/result";
 import { RoundButton, goBack } from "~/features/mocks/ui";
-import type { MockHistoryItem, MockResult, StoredResult } from "~/features/mocks/types";
+import type { MockHistoryItem, MockResult, ReviewItem, StoredResult } from "~/features/mocks/types";
 
 const COIN = require("../../../assets/renders/coin.webp");
 
@@ -54,6 +55,11 @@ export default function ResultScreen() {
 
   const history = historyOf(me, pending);
   const close = () => goBack("/mocks");
+  // Ссылка на результат Writing (из уведомления или сайта) — у Writing свой экран результата.
+  const item = history.find((h) => h.attemptId === id) ?? null;
+  useEffect(() => {
+    if (r === null && item?.section === "writing") router.replace({ pathname: "/mocks/writing", params: { id } } as never);
+  }, [r, item?.section, id]);
 
   return (
     <View style={{ flex: 1 }}>
@@ -73,7 +79,7 @@ export default function ResultScreen() {
         ) : r ? (
           <Full r={r} fresh={isFresh} history={history} />
         ) : (
-          <NotHere item={history.find((h) => h.attemptId === id) ?? null} />
+          <NotHere item={item} />
         )}
       </ScrollView>
     </View>
@@ -91,6 +97,7 @@ function Full({ r, fresh, history }: { r: StoredResult; fresh: boolean; history:
     res.exam === "sat" && !partial ? { label: "Модуль 2", value: res.module2Path === "hard" ? "сложный" : "лёгкий" } : { label: "Режим", value: res.mode === "hard" ? "хард" : "лёгкий" },
   ];
   const retry = () => nav.run(runParams(res.exam, res.section, res.scope ?? { kind: "full" }), true);
+  const listening = res.section === "listening";
   return (
     <>
       <Animated.View entering={FadeInDown.duration(480)} style={{ gap: 4 }}>
@@ -135,8 +142,14 @@ function Full({ r, fresh, history }: { r: StoredResult; fresh: boolean; history:
         <Animated.View entering={FadeInDown.delay(160).duration(500)}><DomainBars domains={res.domains} /></Animated.View>
       ) : null}
       <Animated.View entering={FadeInDown.delay(220).duration(500)}><Tips tips={res.tips} /></Animated.View>
+      {listening ? (
+        <Animated.View entering={FadeInDown.delay(200).duration(500)}><PartsBreakdown review={res.review} /></Animated.View>
+      ) : null}
       {res.review.length ? (
-        <Animated.View entering={FadeInDown.delay(280).duration(500)}><ReviewList items={res.review} /></Animated.View>
+        <Animated.View entering={FadeInDown.delay(280).duration(500)}><ReviewList items={res.review} nums={listening ? listeningNums(res.review) : undefined} /></Animated.View>
+      ) : null}
+      {listening && res.transcripts?.length ? (
+        <Animated.View entering={FadeInDown.delay(320).duration(500)}><Transcripts parts={res.transcripts} review={res.review} /></Animated.View>
       ) : null}
 
       <View style={{ gap: 10, marginTop: 4 }}>
@@ -225,6 +238,18 @@ function NotHere({ item }: { item: MockHistoryItem | null }) {
       <Button title="История попыток" onPress={() => nav.history(true)} />
     </Animated.View>
   );
+}
+
+/** Номера вопросов Listening как на экзамене: в каждой части по 10 (Part 3 — вопросы 21–30). */
+function listeningNums(review: ReviewItem[]): Record<string, number> {
+  const seen: Record<string, number> = {};
+  const out: Record<string, number> = {};
+  for (const it of review) {
+    const n = Number(/^Part (\d)/.exec(it.domain)?.[1] ?? 0);
+    seen[it.domain] = (seen[it.domain] ?? 0) + 1;
+    out[it.id] = n ? (n - 1) * 10 + seen[it.domain] : Object.keys(out).length + 1;
+  }
+  return out;
 }
 
 /** Прошлая попытка той же секции и части — одной фразой (как у сайта). */

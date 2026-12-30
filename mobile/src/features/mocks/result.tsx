@@ -139,10 +139,10 @@ export function Tiles({ items }: { items: { label: string; value: string }[] }) 
 const shareTone = (share: number, t: ReturnType<typeof useTheme>["t"]) => (share >= 0.7 ? t.good : share >= 0.45 ? t.blue : t.acc);
 
 /** Точность по темам: полоски наливаются по очереди. Цвет — тот же порог, что у сайта (lib/format toneFor). */
-export function DomainBars({ domains }: { domains: DomainStat[] }) {
+export function DomainBars({ domains, title = "Точность по темам" }: { domains: DomainStat[]; title?: string }) {
   return (
     <Card style={{ gap: 14 }}>
-      <Txt v="h3">Точность по темам</Txt>
+      <Txt v="h3">{title}</Txt>
       {domains.map((d, i) => <Bar key={d.domain} d={d} delay={200 + i * 110} />)}
     </Card>
   );
@@ -215,11 +215,11 @@ export function SatContextCard({ low, high, section }: { low: number; high: numb
   );
 }
 
-/** Тема вопроса для подписи: SAT — домен, IELTS Reading — тип вопроса (как у сайта). */
-const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^Passage \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
+/** Тема вопроса для подписи: SAT — домен, IELTS Reading и Listening — тип вопроса (как у сайта). */
+const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^(Passage|Part) \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
 
 /** Разбор ответов: сначала ошибки, по нажатию — текст, варианты, правильный ответ и объяснение. */
-export function ReviewList({ items }: { items: ReviewItem[] }) {
+export function ReviewList({ items, nums }: { items: ReviewItem[]; nums?: Record<string, number> }) {
   const [filter, setFilter] = useState<"wrong" | "all">(() => (items.some((i) => !i.correct) ? "wrong" : "all"));
   const [open, setOpen] = useState<string | null>(null);
   const wrong = items.filter((i) => !i.correct).length;
@@ -231,7 +231,7 @@ export function ReviewList({ items }: { items: ReviewItem[] }) {
       {shown.length === 0 ? <Txt color="muted">Ошибок нет — отличная работа.</Txt> : null}
       <View style={{ gap: 10 }}>
         {shown.map((it) => (
-          <ReviewRow key={it.id} it={it} n={items.indexOf(it) + 1} open={open === it.id} onToggle={() => setOpen(open === it.id ? null : it.id)} />
+          <ReviewRow key={it.id} it={it} n={nums?.[it.id] ?? items.indexOf(it) + 1} open={open === it.id} onToggle={() => setOpen(open === it.id ? null : it.id)} />
         ))}
       </View>
     </Card>

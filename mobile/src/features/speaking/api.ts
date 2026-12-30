@@ -22,10 +22,12 @@ export class SpeakingError extends Error {
 
 const audioPart = (t: Take, name: string) => ({ uri: t.uri, name, type: "audio/wav" }) as unknown as Blob;
 
-/** Распознать ответ (или чтение вслух — тогда сервер вернёт и слова, которые прозвучали непонятно). */
-export async function transcribe(qid: string, take: Take): Promise<Transcript> {
+/** Распознать ответ (или чтение вслух — тогда сервер вернёт и слова, которые прозвучали непонятно).
+ *  lang — язык ответа симулятора интервью (qid iv-…): по-русски и по-узбекски распознаётся без подсказки про английский. */
+export async function transcribe(qid: string, take: Take, lang?: "en" | "ru" | "uz"): Promise<Transcript> {
   const fd = new FormData();
   fd.append("qid", qid);
+  if (lang) fd.append("lang", lang);
   fd.append("audio", audioPart(take, "answer.wav"));
   let r: Response;
   try {

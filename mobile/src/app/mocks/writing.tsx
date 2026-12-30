@@ -21,8 +21,10 @@ import { Busy, Closed, Loading, Toast } from "~/features/mocks/screens";
 import { Dialog } from "~/features/mocks/Sheet";
 import { RoundButton } from "~/features/mocks/ui";
 import {
-  MAX_CHARS, WritingError, evaluateWriting, goWriting, loadWriting, loadWritingActive, recordHistory, saveWriting, saveWritingActive, startWriting, writingParams,
+  MAX_CHARS, WritingError, evaluateWriting, goWriting, historyFields, loadWriting, loadWritingActive, recordHistory, saveWriting, saveWritingActive, startWriting, writingParams,
 } from "~/features/writing/api";
+import { FULL_TITLE } from "@/lib/mocks/fullMock";
+import { recordFullStep, useFullMocks } from "~/features/mocks/full";
 import { EssayBox, PauseCover, PromptCard, TaskTabs, TopBar, WordMeter } from "~/features/writing/Editor";
 import { WritingIntro } from "~/features/writing/Intro";
 import { useWritingAi } from "~/features/writing/Offer";
@@ -32,7 +34,8 @@ import type { StoredWriting, TaskKey, WritingActive } from "~/features/writing/t
 // IELTS Writing в приложении — лёгкий режим, как у сайта (components/mock/MockRunner.tsx + WritingView.tsx):
 // /api/mocks/start → задания → тексты на телефоне (сохраняются сразу) → /api/mocks/writing → результат.
 // Free — тренировка без ИИ с разбором по правилам; оценку ИИ можно открыть за UniCoins и проверить эту же работу.
-// ?id=<attemptId> — результат прошлой попытки (с этого телефона).
+// ?id=<attemptId> — результат прошлой попытки (с этого телефона). ?full=<id> — секция полного IELTS: после сдачи —
+// назад к полному моку (там итог и «Разбор»).
 
 type Phase = "loading" | "intro" | "starting" | "running" | "submitting" | "result" | "closed" | "missing";
 
@@ -43,9 +46,11 @@ export default function WritingScreen() {
   const ins = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const { me } = useData();
-  const params = useLocalSearchParams<{ part?: string; n?: string; id?: string; fresh?: string }>();
+  const params = useLocalSearchParams<{ part?: string; n?: string; id?: string; fresh?: string; full?: string }>();
   const scope = scopeFromParams("ielts", "writing", params);
   const sid = scopeId(scope);
+  const fullId = typeof params.full === "string" && /^[0-9a-f-]{36}$/i.test(params.full) && scope.kind === "full" ? params.full : null;
+  const fullMock = useFullMocks().find((f) => f.id === fullId) ?? null;
   const ai = useWritingAi(me?.plan);
   useEffect(() => { void refreshCoins(); }, []);
 
@@ -81,7 +86,7 @@ export default function WritingScreen() {
     }
     loadWritingActive().then((act) => {
       if (off) return;
-      if (act && scopeId(act.scope) === sid) {
+      if (act && scopeId(act.scope) === sid && (act.full ?? null) === fullId) {
         setA(act);
         setRem(act.remaining);
         remRef.current = act.remaining;
@@ -95,7 +100,7 @@ export default function WritingScreen() {
       }
     });
     return () => { off = true; };
-  }, [params.id, params.fresh, sid]);
+  }, [params.id, params.fresh, sid, fullId]);
 
   const phaseRef = useRef<Phase>("loading");
   useEffect(() => { latest.current = a; }, [a]);
@@ -158,8 +163,8 @@ export default function WritingScreen() {
     setError(null);
     setPhase("starting");
     try {
-      const att = await startWriting(scope, seenOf(me), profileIdOf(me));
-      const act: WritingActive = { v: 1, scope, att, essays: { task1: "", task2: "" }, remaining: att.durationSec, tab: only(scope)[0] };
+      const att = await startWriting(scope, seenOf(me), profileIdOf(me), fullId);
+      const act: WritingActive = { v: 1, scope, att, essays: { task1: "", task2: "" }, remaining: att.durationSec, tab: only(scope)[0], ...(fullId ? { full: fullId } : {}) };
       await saveWritingActive(act);
       expired.current = false;
       setA(act);
@@ -188,11 +193,17 @@ export default function WritingScreen() {
     const texts = { task1: keys.includes("task1") ? cur.essays.task1 : "", task2: keys.includes("task2") ? cur.essays.task2 : "" };
     try {
       const result = await evaluateWriting(cur.att.token, texts);
-      const s: StoredWriting = { v: 1, result, texts, tasks: cur.att.writing, scope: cur.scope, token: cur.att.token, taskIds: cur.att.taskIds, finishedAt: new Date().toISOString() };
+      const s: StoredWriting = { v: 1, result, texts, tasks: cur.att.writing, scope: cur.scope, token: cur.att.token, taskIds: cur.att.taskIds, finishedAt: new Date().toISOString(), ...(cur.full ? { full: cur.full } : {}) };
       await saveWriting(s);
       await saveWritingActive(null);
       // История — в аккаунт (как pushHistory у сайта); нет сети — уйдёт при следующем открытии моков.
-      recordHistory(s).finally(() => refreshCoins());
+      recordHistory(s, s.full).finally(() => refreshCoins());
+      // Секция полного IELTS: band (без оценки ИИ — нет) в полный мок и назад к нему.
+      if (cur.full) {
+        await recordFullStep(cur.full, "writing", { status: "done", attemptId: result.attemptId, band: historyFields(s).band ?? null });
+        nav.backToFull(cur.full);
+        return;
+      }
       setA(null);
       setStored(s);
       setFresh(true);
@@ -229,7 +240,7 @@ export default function WritingScreen() {
       setStored(s);
       if (result.ai) {
         setFresh(true);
-        recordHistory(s).finally(() => refreshCoins());
+        recordHistory(s, s.full).finally(() => refreshCoins());
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       } else setToast(result.pro ? "Оценка ИИ пока закрыта — попробуй открыть её ещё раз." : result.limit ? "Лимит проверок на сегодня ещё не прошёл." : "ИИ сейчас недоступен. Попробуй позже.");
     } catch (e) {
@@ -258,6 +269,7 @@ export default function WritingScreen() {
     return (
       <WritingIntro
         scope={scope} busy={phase === "starting"} error={error} other={other} ai={{ ...ai, pro: me?.plan === "pro" }}
+        note={fullMock ? `${FULL_TITLE[fullMock.kind]}: секция ${fullMock.steps.findIndex((x) => x.section === "writing") + 1} из ${fullMock.steps.length}.${fullMock.speaking ? " Дальше — Speaking." : " Это последняя секция."}${fullMock.mode === "hard" ? " В приложении Writing проходится в лёгком режиме." : ""}` : null}
         onStart={start} onClose={nav.hub} onUnlocked={() => void refreshCoins()}
       />
     );

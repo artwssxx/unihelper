@@ -29,6 +29,8 @@ function lines(scope: MockScope): { glyph: GlyphName; text: string }[] {
 export function WritingIntro(props: {
   scope: MockScope; busy: boolean; error: string | null; other: boolean; ai: { ok: boolean; credits: number; pro: boolean };
   onStart: () => void; onClose: () => void; onUnlocked: () => void;
+  /** Секция полного IELTS: какая по счёту и что дальше. */
+  note?: string | null;
 }) {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
@@ -38,6 +40,12 @@ export function WritingIntro(props: {
       <Sky />
       <ScrollView contentContainerStyle={{ paddingTop: ins.top + 8, paddingHorizontal: 20, paddingBottom: 24, gap: 18 }} showsVerticalScrollIndicator={false}>
         <RoundButton glyph="close" label="Закрыть" onPress={props.onClose} />
+        {props.note ? (
+          <View style={[styles.note, { backgroundColor: t.infoBg }]}>
+            <Glyph name="grid" size={18} color={t.accent} />
+            <Txt v="small" style={{ flex: 1, color: t.ink }}>{props.note}</Txt>
+          </View>
+        ) : null}
         <Animated.View entering={FadeInDown.duration(520)} style={{ gap: 14, marginTop: 6 }}>
           <Breathing><GlyphBadge glyph="pen" tone="orange" size={68} /></Breathing>
           <View style={{ gap: 4 }}>
