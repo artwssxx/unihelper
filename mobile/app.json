@@ -90,6 +90,16 @@
               "scheme": "https",
               "host": "unihelper-eight.vercel.app",
               "pathPrefix": "/join/"
+            },
+            {
+              "scheme": "https",
+              "host": "unihelper.net",
+              "pathPrefix": "/f/"
+            },
+            {
+              "scheme": "https",
+              "host": "unihelper-eight.vercel.app",
+              "pathPrefix": "/f/"
             }
           ],
           "category": [
