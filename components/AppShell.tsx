@@ -42,6 +42,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/lessons", label: "Уроки", icon: I.Play },
       { href: "/flashcards", label: "Карточки", icon: I.Cards },
       { href: "/interview", label: "Интервью", icon: I.Chat },
+      { href: "/timer", label: "Таймер учёбы", icon: I.Clock },
     ],
   },
   {
@@ -60,6 +61,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/community", label: "Комьюнити", icon: I.Users },
       { href: "/community/friends", label: "Друзья", icon: I.UserPlus },
       { href: "/notifications", label: "Уведомления", icon: I.Bell },
+      { href: "/support", label: "Поддержка", icon: I.Help },
     ],
   },
 ];
@@ -108,6 +110,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     mo.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => mo.disconnect();
   }, [current]);
+
+  // Поддержка прикладывает к обращению страницу, с которой пришли (components/support/SupportForm.tsx).
+  useEffect(() => {
+    try {
+      if (path !== "/support") sessionStorage.setItem("uh-prev-path", path);
+    } catch {}
+  }, [path]);
 
   // Мобильное меню закрывается по Esc, как любое окно.
   useEffect(() => {

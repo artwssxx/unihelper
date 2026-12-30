@@ -224,3 +224,12 @@ export const Compass = ({ size = 18, className, color }: P) => (
 export const UserPlus = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><circle cx="10" cy="8" r="4" /><path d="M3 21c1.4-4 4.2-6 7-6 1.7 0 3.3.6 4.6 1.8" /><path d="M19 13v7M15.5 16.5h7" /></svg>
 );
+export const Clock = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+export const Help = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4M12 17h.01" /></svg>
+);
+export const Minus = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M5 12h14" /></svg>
+);

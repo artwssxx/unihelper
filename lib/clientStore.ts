@@ -134,6 +134,8 @@ export interface Stored {
   role?: "parent";
   /** Профориентация: ответы теста интересов RIASEC, код и выбранные по итогам направления (lib/career.ts). */
   career?: import("./career").CareerState;
+  /** Занятия по таймеру учёбы (lib/studyTimer.ts): предмет, начало, минуты. Идущий таймер — только в браузере (uh-study-timer). */
+  studySessions?: import("./studyTimer").StudySession[];
 }
 
 const listeners = new Set<() => void>();

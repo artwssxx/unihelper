@@ -9,6 +9,7 @@ const MAP: Record<Key, (p: { size?: number; className?: string }) => React.React
   compass: I.Compass,
   chat: I.Chat,
   friends: I.UserPlus,
+  clock: I.Clock, help: I.Help,
 };
 
 export default function TgIcon({ name, size = 20, className }: { name: Key; size?: number; className?: string }) {

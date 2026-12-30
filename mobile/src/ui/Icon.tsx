@@ -40,6 +40,9 @@ const SHAPES: Record<string, ReactNode> = {
   mic: <><Rect x={9} y={3} width={6} height={11} rx={3} />{P("M5 11a7 7 0 0 0 14 0M12 18v3")}</>,
   pin: <>{P("M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z")}<Circle cx={12} cy={9.5} r={2.5} /></>,
   compass: <><Circle cx={12} cy={12} r={9} />{P("m15.5 8.5-2 5-5 2 2-5 5-2z")}</>,
+  clock: <><Circle cx={12} cy={12} r={9} />{P("M12 7v5l3 2")}</>,
+  help: <><Circle cx={12} cy={12} r={9} />{P("M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4M12 17h.01")}</>,
+  close: P("M6 6l12 12M18 6 6 18"),
 };
 export type IconName = keyof typeof SHAPES;
 

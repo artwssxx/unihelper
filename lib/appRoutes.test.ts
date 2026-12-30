@@ -61,6 +61,10 @@ describe("ссылки сайта → экраны приложения", () => 
     expect(appRouteFor("/community/org/abc")).toBe("/community/org/abc");
     expect(appRouteFor("/community/chats")).toBe("/community");
   });
+  it("opens support tickets from a support reply notification", () => {
+    expect(appRouteFor("/support#0f8b2c1a-1111-4222-8333-444455556666")).toBe("/support");
+    expect(siteEquivalent("/support")).toBe("/support");
+  });
   it("opens a program from ?open=", () => {
     expect(appRouteFor("/programs?open=kr-snu-cs")).toBe("/program/kr-snu-cs");
     expect(appRouteFor("/programs")).toBe("/programs");

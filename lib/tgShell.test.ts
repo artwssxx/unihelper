@@ -13,7 +13,7 @@ describe("tgTabFor", () => {
     expect(tgTabFor("/more")).toBe("more");
   });
   it("учёба — у «Учиться», с вложенными страницами", () => {
-    for (const p of ["/mocks", "/mocks/speaking", "/mocks/report", "/assistant", "/lessons", "/lessons/abc", "/lessons/review", "/flashcards", "/essays"]) {
+    for (const p of ["/mocks", "/mocks/speaking", "/mocks/report", "/assistant", "/lessons", "/lessons/abc", "/lessons/review", "/flashcards", "/essays", "/timer"]) {
       expect(tgTabFor(p)).toBe("learn");
     }
   });
@@ -21,6 +21,7 @@ describe("tgTabFor", () => {
     expect(tgTabFor("/profile")).toBe("more");
     expect(tgTabFor("/roadmap")).toBe("more");
     expect(tgTabFor("/diary")).toBe("more");
+    expect(tgTabFor("/support")).toBe("more");
     expect(tgTabFor("/eventsx")).toBe("more");
     expect(tgTabFor("/mocksy")).toBe("more");
     expect(tgTabFor("/programs/")).toBe("programs");
@@ -58,7 +59,10 @@ describe("кнопка «Назад»", () => {
 describe("разделы", () => {
   it("лист «Учиться» — как в приложении: моки и Юни крупно, ниже плитки", () => {
     expect(TG_LEARN_BIG.map((s) => s.key)).toEqual(["mocks", "yuni"]);
-    expect(TG_LEARN_SMALL.map((s) => s.key)).toEqual(["lessons", "flash", "speaking", "interview", "essays", "review", "notes"]);
+    expect(TG_LEARN_SMALL.map((s) => s.key)).toEqual(["lessons", "flash", "speaking", "interview", "essays", "review", "notes", "timer"]);
+  });
+  it("«Сообщить о проблеме» — в «Ещё» у всех", () => {
+    for (const parent of [false, true]) expect(tgMoreGroups(parent).flatMap((g) => g.items).some((s) => s.key === "support")).toBe(true);
   });
   it("«Кабинет родителя» — только родителю", () => {
     expect(tgMoreGroups(false).flatMap((g) => g.items).some((s) => s.key === "parent")).toBe(false);

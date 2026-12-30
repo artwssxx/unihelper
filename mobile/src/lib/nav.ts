@@ -47,4 +47,6 @@ export const S = {
   applications: { key: "applications", title: "Мои заявки", sub: "Статусы и ответы организаторов", icon: "send", href: "/notifications?tab=apps" },
   parent: { key: "parent", title: "Кабинет родителя", sub: "Прогресс ребёнка с его согласия", icon: "people", href: "/parent" },
   profile: { key: "profile", title: "Профиль и оценки", sub: "eMaktab, EMIS, сертификаты, родители", icon: "user", href: "/profile" },
+  timer: { key: "timer", title: "Таймер учёбы", sub: "Секундомер и помидоро", icon: "clock", web: "/timer" },
+  support: { key: "support", title: "Сообщить о проблеме", sub: "Ошибка, идея, вопрос, оплата", icon: "help", href: "/support" },
 } satisfies Record<string, Section>;

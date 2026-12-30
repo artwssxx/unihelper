@@ -77,6 +77,7 @@ function Root() {
           <Stack.Screen name="essays/practice" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="apply/[id]" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
           <Stack.Screen name="notifications" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="support" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="activities/index" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="activities/[id]" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="app-review" options={{ animation: "slide_from_right" }} />

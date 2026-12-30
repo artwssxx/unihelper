@@ -31,4 +31,10 @@ describe("слияние браузера и аккаунта", () => {
     expect(m.lessonNotes?.b.text).toBe("только тут");
     expect(mergeStates({}, {}).lessonNotes).toBeUndefined();
   });
+  it("таймер учёбы: сессии с обоих устройств, удалённые не возвращаются", () => {
+    const x = (id: string, min: number) => ({ id, subject: "ielts" as const, start: "2026-12-28T05:00:00.000Z", min, mode: "stopwatch" as const });
+    const m = mergeStates({ studySessions: [x("st-a", 10), x("st-b", 5)], removed: ["st-b"] }, { studySessions: [x("st-c", 20)] });
+    expect(m.studySessions?.map((s) => s.id).sort()).toEqual(["st-a", "st-c"]);
+    expect(mergeStates({}, {}).studySessions).toBeUndefined();
+  });
 });

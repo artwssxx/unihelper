@@ -30,6 +30,7 @@ import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { UpdateCard } from "~/ui/UpdateCard";
 import { NotificationBell } from "~/features/notifications/Bell";
+import { DailyCard } from "~/features/daily/DailyCard";
 import { ReminderPrompt } from "~/ui/ReminderPrompt";
 import { getLang, trf, useLang } from "~/i18n";
 import { fmtDate, monthLabel } from "~/i18n/dates";
@@ -190,6 +191,10 @@ export default function Home() {
               ].filter(Boolean) as React.ReactElement[]}
             </Carousel>
           </Block>
+
+          <Animated.View entering={FadeInDown.delay(100).duration(500)}>
+            <DailyCard />
+          </Animated.View>
 
           <Block title="Быстрый доступ" delay={120}>
             <View style={styles.quick}>

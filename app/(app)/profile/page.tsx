@@ -9,6 +9,7 @@ import CertificateUpload from "@/components/quiz/CertificateUpload";
 import LanguageSkills from "@/components/LanguageSkills";
 import PageHeader from "@/components/ui/PageHeader";
 import DeleteAccount from "@/components/account/DeleteAccount";
+import SupportLink from "@/components/support/SupportLink";
 import { fmtNum } from "@/lib/format";
 import { gradesGpa100, gradesSummary } from "@/lib/grades";
 import MajorPicker from "@/components/MajorPicker";
@@ -200,6 +201,7 @@ export default function ProfilePage() {
       <AccountCard />
       <TelegramCard />
       <ParentsCard />
+      <SupportLink />
 
       <LocalDataCard />
       <DeleteAccount />

@@ -3,6 +3,7 @@ import { mergeCareer } from "./career";
 import { mergeNotes } from "./lessonNotes";
 import { cleanSpeaking } from "./speakingHistory";
 import { cleanInterview } from "./interviewHistory";
+import { mergeSessions } from "./studyTimer";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
 // истории и списки объединяем, для профиля берём аккаунт, если он там есть.
@@ -106,6 +107,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     diary: [l.diary, remote.diary].filter(Boolean).sort((a, b) => (b!.fetchedAt).localeCompare(a!.fetchedAt))[0],
     seenQuestions: [...new Set([...(remote.seenQuestions ?? []), ...(l.seenQuestions ?? [])])].slice(-3000),
     customUnis: byKey(remote.customUnis, l.customUnis, (x) => x.id),
+    // Таймер учёбы: сессии с обоих устройств по id, удалённые (store.removed) не возвращаются.
+    studySessions: remote.studySessions || l.studySessions ? mergeSessions(remote.studySessions, l.studySessions, removed) : undefined,
     demo: undefined,
     _restored: undefined,
   };
