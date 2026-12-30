@@ -50,11 +50,12 @@ export default function ListeningView(props: Props) {
     props.goTo(firstOf(pi));
     if (!hard) props.setListen({ ...listen, part: pi });
   };
+  // Часть закончилась — следующая часть и её вопросы (в лёгком режиме запись следующей части — по кнопке).
   const onPartEnded = useCallback((pi: number) => {
-    const cur = listen;
+    const cur = { ...listen, pos: { ...listen.pos, [parts[pi].id]: 0 } };
     if (pi < parts.length - 1) {
       props.setListen({ ...cur, part: pi + 1 });
-      if (hard) props.goTo(firstOf(pi + 1));
+      props.goTo(firstOf(pi + 1));
     } else props.setListen({ ...cur, doneAt: cur.doneAt ?? Date.now() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listen, parts.length, hard]);
@@ -384,7 +385,7 @@ function AudioPlayer(props: {
         <div className="min-w-0 flex-1">
           <div className="text-[13px] font-bold uppercase tracking-[0.08em] text-navy-text">{hard ? "Запись · звучит один раз" : "Запись · лёгкий режим"}</div>
           <div className="text-lg font-extrabold">
-            {listen.doneAt ? "Запись закончилась" : `Part ${part.n} · Questions ${part.from}–${part.to}`}
+            {hard && listen.doneAt ? "Запись закончилась" : `Part ${part.n} · Questions ${part.from}–${part.to}`}
           </div>
         </div>
         {!hard && (
@@ -401,7 +402,7 @@ function AudioPlayer(props: {
         </label>
       </div>
 
-      {!listen.doneAt && (
+      {!(hard && listen.doneAt) && (
         <div className="mt-4 flex items-center gap-3">
           <span className="w-12 text-right text-sm tabular-nums text-navy-text">{fmtTime(t)}</span>
           {hard ? (
@@ -427,7 +428,7 @@ function AudioPlayer(props: {
         </div>
       )}
 
-      {failed && !listen.doneAt && (
+      {failed && !(hard && listen.doneAt) && (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-red/90 px-4 py-3 text-sm font-semibold">
           <I.Warn size={18} color="currentColor" />
           {hard ? "Запись не запустилась. Нажми, чтобы продолжить с того же места." : "Не удалось включить запись."}
