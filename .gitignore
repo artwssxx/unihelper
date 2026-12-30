@@ -50,3 +50,7 @@ next-env.d.ts
 
 # кеш Python (скрипты рендера в brand/render)
 __pycache__/
+
+# IELTS Listening: локальные сборки тестов и записи для разработки (scripts/listening/build.mts)
+/.listening/
+/public/listening-dev/

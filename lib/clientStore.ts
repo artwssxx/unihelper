@@ -17,7 +17,7 @@ export type { SpeakingAttempt } from "./speakingHistory";
 export interface MockHistoryItem {
   attemptId: string;
   exam: "sat" | "ielts";
-  section: "math" | "rw" | "reading" | "writing";
+  section: "math" | "rw" | "reading" | "writing" | "listening";
   mode: "light" | "hard";
   status: "completed" | "interrupted";
   finishedAt: string;
@@ -30,6 +30,8 @@ export interface MockHistoryItem {
   /** Часть мока: верно из всего и уровень 1–9 по части. */
   raw?: { correct: number; total: number };
   level?: number;
+  /** Секция полного мока (SAT или IELTS одной попыткой): ID полного мока (lib/mocks/fullMock.ts). */
+  fullId?: string;
 }
 
 export interface EventRegistration {
@@ -85,6 +87,8 @@ export interface Stored {
   roadmap?: Record<string, StepStatus>;
   customSteps?: { id: string; title: string; month: string; track: string }[];
   mocks?: MockHistoryItem[];
+  /** Полные моки (SAT: RW + Math, IELTS: L + R + W [+ S]) — шаги и баллы секций, lib/mocks/fullMock.ts. */
+  fullMocks?: import("./mocks/fullMock").FullMock[];
   /** Результаты IELTS/SAT ученика (официальные или со слов) с разбором. Файлы не храним — только баллы. */
   scores?: ScoreRecord[];
   /** История силы профиля 1–100: последнее значение и дата изменения. */

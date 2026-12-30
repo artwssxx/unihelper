@@ -509,3 +509,252 @@ export async function transcribeAll(audio: { bytes: Uint8Array; mime: string; na
   const res = await Promise.allSettled(jobs);
   return res.filter((r): r is PromiseFulfilledResult<Transcript> => r.status === "fulfilled").map((r) => r.value);
 }
+
+// ── Текст → речь (IELTS Listening: сборщик scripts/listening/build.mts) ──
+// Gemini TTS (бесплатный ключ Google AI Studio): до двух говорящих в одном запросе, у каждого свой голос; Interactions
+// API (gemini-3.8-flash-tts и др.), запасной путь — старый generateContent (gemini-2.5-flash-preview-tts). Запасной
+// провайдер — Groq (Orpheus, по реплике). Ответ — WAV, 16 бит моно. При 429 — пауза по Retry-After / retryDelay и повтор;
+// дневной лимит исчерпан — ошибка TtsQuotaError (сборщик сохраняет прогресс и продолжит в следующий запуск).
+
+export type TtsGender = "f" | "m";
+export interface TtsVoice { speaker: string; gender: TtsGender; accent: string; voice?: string }
+export interface TtsTurn { speaker: string; text: string; style?: string }
+export interface TtsAudio { pcm: Int16Array; sampleRate: number; provider: string }
+export class TtsQuotaError extends Error {}
+
+export const ttsAvailable = () => Boolean(process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY);
+
+/** Готовые голоса Gemini по полу (женские / мужские) — названия из документации Google AI Studio. */
+export const GEMINI_VOICES: Record<TtsGender, string[]> = {
+  f: ["Kore", "Leda", "Aoede", "Callirrhoe", "Autonoe", "Despina", "Erinome", "Laomedeia", "Achernar", "Gacrux", "Pulcherrima", "Vindemiatrix", "Sulafat", "Zephyr"],
+  m: ["Puck", "Charon", "Fenrir", "Orus", "Enceladus", "Iapetus", "Umbriel", "Algieba", "Algenib", "Rasalgethi", "Alnilam", "Schedar", "Achird", "Zubenelgenubi", "Sadachbia", "Sadaltager"],
+};
+const GROQ_VOICES: Record<TtsGender, string[]> = {
+  f: list(process.env.GROQ_TTS_VOICES_F, ["hannah", "diana", "autumn"]),
+  m: list(process.env.GROQ_TTS_VOICES_M, ["daniel", "austin", "troy"]),
+};
+
+/** WAV (RIFF, PCM 16 бит) → отсчёты моно и частота. Стерео сводится в моно. */
+export function decodeWav(bytes: Uint8Array): { pcm: Int16Array; sampleRate: number } {
+  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (String.fromCharCode(...bytes.slice(0, 4)) !== "RIFF") throw new Error("not a wav");
+  let off = 12, rate = 24000, channels = 1, bits = 16;
+  while (off + 8 <= bytes.length) {
+    const id = String.fromCharCode(...bytes.slice(off, off + 4));
+    const size = v.getUint32(off + 4, true);
+    if (id === "fmt ") {
+      channels = v.getUint16(off + 10, true);
+      rate = v.getUint32(off + 12, true);
+      bits = v.getUint16(off + 22, true);
+    }
+    if (id === "data") {
+      if (bits !== 16) throw new Error(`wav ${bits} bit`);
+      const end = Math.min(bytes.length, off + 8 + (size || bytes.length));
+      const n = Math.floor((end - off - 8) / 2 / channels);
+      const pcm = new Int16Array(n);
+      for (let i = 0; i < n; i++) {
+        let sum = 0;
+        for (let c = 0; c < channels; c++) sum += v.getInt16(off + 8 + (i * channels + c) * 2, true);
+        pcm[i] = Math.round(sum / channels);
+      }
+      return { pcm, sampleRate: rate };
+    }
+    off += 8 + size + (size % 2);
+  }
+  throw new Error("wav without data");
+}
+
+/** Отсчёты моно 16 бит → WAV. */
+export function encodeWav(pcm: Int16Array, sampleRate: number): Uint8Array {
+  const out = new Uint8Array(44 + pcm.length * 2);
+  const v = new DataView(out.buffer);
+  const w = (o: number, s: string) => [...s].forEach((ch, i) => (out[o + i] = ch.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sampleRate, true);
+  v.setUint32(28, sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, pcm[i], true);
+  return out;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Сколько ждать после 429: Retry-After или retryDelay из ответа Google; дневной лимит — TtsQuotaError. */
+async function waitFor429(res: Response, attempt: number): Promise<void> {
+  const body = await res.text().catch(() => "");
+  if (/per.?day|daily|PerDay/i.test(body)) throw new TtsQuotaError(`дневной лимит TTS: ${body.slice(0, 200)}`);
+  const ra = Number(res.headers.get("retry-after"));
+  const rd = body.match(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/);
+  const sec = Number.isFinite(ra) && ra > 0 ? ra : rd ? Number(rd[1]) : Math.min(120, 8 * 2 ** attempt);
+  await sleep(Math.ceil(sec * 1000) + 500);
+}
+
+/** Gemini TTS, Interactions API: один или два говорящих в одном запросе. */
+async function geminiInteractions(model: string, turns: TtsTurn[], voices: TtsVoice[]): Promise<Response> {
+  const speakers = [...new Set(turns.map((t) => t.speaker))];
+  const voiceOf = (s: string) => voices.find((v) => v.speaker === s)?.voice ?? GEMINI_VOICES.f[0];
+  const config = speakers.length > 1 ? { speakers: speakers.map((s) => ({ speaker: s, voice: voiceOf(s) })) } : [{ voice: voiceOf(speakers[0]) }];
+  return fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+    body: JSON.stringify({
+      model,
+      input: [{ type: "user_input", content: turns.map((t) => ({ type: "text", text: t.text, annotations: [{ type: "speech_metadata", ...(speakers.length > 1 ? { speaker: t.speaker } : {}), ...(t.style ? { style: t.style } : {}) }] })) }],
+      response_format: { type: "audio" },
+      generation_config: { speech_config: config },
+    }),
+    signal: AbortSignal.timeout(180_000),
+  });
+}
+
+/** Gemini TTS, старый путь generateContent (модели *-preview-tts): ответ — PCM 24 кГц без заголовка. */
+async function geminiGenerate(model: string, turns: TtsTurn[], voices: TtsVoice[]): Promise<Response> {
+  const speakers = [...new Set(turns.map((t) => t.speaker))];
+  const voiceOf = (s: string) => voices.find((v) => v.speaker === s)?.voice ?? GEMINI_VOICES.f[0];
+  const style = turns.find((t) => t.style)?.style;
+  const text = speakers.length > 1 ? turns.map((t) => `${t.speaker}: ${t.text}`).join("\n") : turns.map((t) => t.text).join(" ");
+  const speechConfig = speakers.length > 1
+    ? { multiSpeakerVoiceConfig: { speakerVoiceConfigs: speakers.map((s) => ({ speaker: s, voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceOf(s) } } })) } }
+    : { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceOf(speakers[0]) } } };
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: `${style ? `Read aloud in a ${style} way.\n` : ""}${speakers.length > 1 ? `TTS the following conversation between ${speakers.join(" and ")}:\n` : ""}${text}` }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig },
+    }),
+    signal: AbortSignal.timeout(180_000),
+  });
+}
+
+async function geminiTts(turns: TtsTurn[], voices: TtsVoice[]): Promise<TtsAudio> {
+  const models = list(process.env.GEMINI_TTS_MODELS, ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]);
+  let last = "";
+  for (const model of models) {
+    const legacy = /preview-tts$|^gemini-2\./.test(model);
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const res = await (legacy ? geminiGenerate : geminiInteractions)(model, turns, voices).catch((e) => ({ ok: false, status: 0, text: async () => (e as Error).message, headers: new Headers() }) as Response);
+      if (res.status === 429) {
+        await waitFor429(res, attempt);
+        continue;
+      }
+      if (res.status >= 500 || res.status === 0) {
+        last = `gemini tts ${model} ${res.status}`;
+        await sleep(3000 * (attempt + 1));
+        continue;
+      }
+      if (!res.ok) {
+        last = `gemini tts ${model} ${res.status}: ${(await res.text()).slice(0, 200)}`;
+        break; // модель недоступна или запрос не подошёл — следующая модель
+      }
+      const j = (await res.json()) as {
+        steps?: { type?: string; content?: { type?: string; data?: string; mime_type?: string }[] }[];
+        outputs?: { type?: string; data?: string }[];
+        candidates?: { content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] } }[];
+      };
+      const fromSteps = j.steps?.flatMap((s) => s.content ?? []).find((c) => c.type === "audio" && c.data)?.data ?? j.outputs?.find((o) => o.type === "audio" && o.data)?.data;
+      const inline = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+      const b64 = fromSteps ?? inline?.data;
+      if (!b64) {
+        last = `gemini tts ${model}: в ответе нет аудио`;
+        break;
+      }
+      const bytes = new Uint8Array(Buffer.from(b64, "base64"));
+      if (String.fromCharCode(...bytes.slice(0, 4)) === "RIFF") return { ...decodeWav(bytes), provider: `gemini:${model}` };
+      // Без заголовка: PCM 16 бит, частота — из mimeType («audio/L16;codec=pcm;rate=24000»), по умолчанию 24 кГц.
+      const rate = Number(inline?.mimeType?.match(/rate=(\d+)/)?.[1] ?? 24000);
+      return { pcm: new Int16Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + (bytes.byteLength & ~1))), sampleRate: rate, provider: `gemini:${model}` };
+    }
+  }
+  throw new Error(last || "gemini tts failed");
+}
+
+/** Groq (Orpheus): по одной реплике, длинную — по предложениям (не больше ~200 символов на запрос). */
+async function groqTts(turns: TtsTurn[], voices: TtsVoice[]): Promise<TtsAudio> {
+  const model = process.env.GROQ_TTS_MODEL || "canopylabs/orpheus-v1-english";
+  const parts: Int16Array[] = [];
+  let rate = 24000;
+  for (const t of turns) {
+    const v = voices.find((x) => x.speaker === t.speaker);
+    const voice = v?.voice && !GEMINI_VOICES.f.includes(v.voice) && !GEMINI_VOICES.m.includes(v.voice) ? v.voice : GROQ_VOICES[v?.gender ?? "f"][0];
+    const chunks = t.text.match(/[^.!?]+[.!?]*\s*/g)?.reduce<string[]>((acc, s) => {
+      if (acc.length && (acc[acc.length - 1] + s).length <= 200) acc[acc.length - 1] += s;
+      else acc.push(s);
+      return acc;
+    }, []) ?? [t.text];
+    for (const chunk of chunks) {
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch("https://api.groq.com/openai/v1/audio/speech", {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+          body: JSON.stringify({ model, voice, input: chunk.trim(), response_format: "wav" }),
+          signal: AbortSignal.timeout(60_000),
+        });
+        if (res.status === 429 && attempt < 6) {
+          await waitFor429(res, attempt);
+          continue;
+        }
+        if (!res.ok) throw new Error(`groq tts ${res.status}: ${(await res.text()).slice(0, 200)}`);
+        const wav = decodeWav(new Uint8Array(await res.arrayBuffer()));
+        rate = wav.sampleRate;
+        parts.push(wav.pcm, new Int16Array(Math.round(rate * 0.25)));
+        break;
+      }
+    }
+  }
+  const pcm = new Int16Array(parts.reduce((s, p) => s + p.length, 0));
+  let o = 0;
+  for (const p of parts) { pcm.set(p, o); o += p.length; }
+  return { pcm, sampleRate: rate, provider: `groq:${model}` };
+}
+
+/**
+ * Озвучить реплики (не больше двух говорящих за вызов — так умеет Gemini). Сначала Gemini, при ошибке (кроме
+ * исчерпанного дневного лимита) — Groq. provider — принудительно один провайдер.
+ */
+export async function speak(o: { turns: TtsTurn[]; voices: TtsVoice[]; provider?: "gemini" | "groq" }): Promise<TtsAudio> {
+  if (new Set(o.turns.map((t) => t.speaker)).size > 2) throw new Error("speak: не больше двух говорящих за вызов");
+  const errors: string[] = [];
+  const order = o.provider ? [o.provider] : (["gemini", "groq"] as const);
+  for (const p of order) {
+    if (p === "gemini" && process.env.GEMINI_API_KEY) {
+      try {
+        return await geminiTts(o.turns, o.voices);
+      } catch (e) {
+        if (e instanceof TtsQuotaError && !process.env.GROQ_API_KEY) throw e;
+        errors.push((e as Error).message);
+      }
+    }
+    if (p === "groq" && process.env.GROQ_API_KEY) {
+      try {
+        return await groqTts(o.turns, o.voices);
+      } catch (e) {
+        errors.push((e as Error).message);
+      }
+    }
+  }
+  if (errors.some((e) => /лимит/.test(e))) throw new TtsQuotaError(errors.join("; "));
+  throw new Error(errors.join("; ") || "no tts provider");
+}
+
+/** Голоса библиотеки Gemini с акцентом (Extended Voice Library, GET /v1beta/voices); [] — недоступно. */
+export async function geminiVoiceLibrary(): Promise<{ id: string; gender: TtsGender | null; accent: string; language: string }[]> {
+  if (!process.env.GEMINI_API_KEY) return [];
+  const out: { id: string; gender: TtsGender | null; accent: string; language: string }[] = [];
+  let token = "";
+  for (let page = 0; page < 20; page++) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/voices?pageSize=200${token ? `&pageToken=${token}` : ""}`, {
+      headers: { "x-goog-api-key": process.env.GEMINI_API_KEY }, signal: AbortSignal.timeout(20_000),
+    }).catch(() => null);
+    if (!res?.ok) break;
+    const j = (await res.json()) as { voices?: { id?: string; name?: string; gender?: string; accent?: string; language_code?: string; languageCode?: string }[]; next_page_token?: string; nextPageToken?: string };
+    for (const v of j.voices ?? []) {
+      const id = v.id ?? v.name;
+      if (!id) continue;
+      const g = (v.gender ?? "").toLowerCase();
+      out.push({ id, gender: g.startsWith("f") ? "f" : g.startsWith("m") ? "m" : null, accent: (v.accent ?? "").toLowerCase(), language: v.language_code ?? v.languageCode ?? "" });
+    }
+    token = j.next_page_token ?? j.nextPageToken ?? "";
+    if (!token) break;
+  }
+  return out;
+}

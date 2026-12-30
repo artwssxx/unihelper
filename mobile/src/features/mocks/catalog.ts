@@ -3,6 +3,7 @@ import { fmtNum, fmtOf } from "@/lib/format";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { isPartial, parseScope, scopeLabel, scopeMinutes, scopeQuery, TOPIC_QUESTIONS, TOPICS, type MockScope } from "@/lib/mocks/scope";
 import { LIMITS } from "@/lib/plans";
+import { limitLock, monthUsage } from "@/lib/mocks/limits";
 import type { Me } from "~/lib/data";
 import type { GlyphName } from "./glyphs";
 import type { Exam, MockHistoryItem, NativeSection, Section, SpeakingRow } from "./types";
@@ -10,7 +11,7 @@ import { fmtDate } from "~/i18n/dates";
 
 // Что можно пройти и сколько это длится — из того же конфига, что у сайта (config/mocks.json, lib/mocks/scope.ts).
 
-export type SectionKey = NativeSection | "writing" | "speaking";
+export type SectionKey = NativeSection | "writing" | "speaking" | "listening";
 export type Tone = "blue" | "orange";
 
 export interface SectionDef {
@@ -47,6 +48,11 @@ export const SECTIONS: SectionDef[] = [
     facts: [`${RW.modules} модуля`, questionsWord(RW.questionsPerModule * RW.modules)], minutes: RW.minutesPerModule * RW.modules,
   },
   {
+    key: "listening", exam: "ielts", family: "IELTS", title: "Listening", glyph: "headphones", tone: "orange", native: false,
+    text: "4 части записи: разговор, монолог с картой, учебное обсуждение и лекция. Разные голоса и акценты.",
+    facts: ["4 части", questionsWord(40)], minutes: 32, minutesLabel: "≈32",
+  },
+  {
     key: "reading", exam: "ielts", family: "IELTS", title: "Reading", glyph: "book", tone: "orange", native: true,
     text: "3 академических текста: True/False/Not Given, заголовки, пропуски и выбор ответа.",
     facts: ["3 текста", questionsWord(RD.questions)], minutes: RD.minutes,
@@ -65,11 +71,41 @@ export const SECTIONS: SectionDef[] = [
 
 export const sectionDef = (k: SectionKey) => SECTIONS.find((s) => s.key === k)!;
 
+/** Полный мок одной попыткой (сайт: /mocks/full, lib/mocks/fullMock.ts) — в приложении открывается сайтом. */
+export interface FullDef extends Omit<SectionDef, "key" | "native"> { kind: "sat" | "ielts"; path: string }
+export const FULL_DEFS: FullDef[] = [
+  {
+    kind: "sat", path: "/mocks/full?new=sat", exam: "sat", family: "SAT", title: "Полный SAT", glyph: "layers", tone: "blue",
+    text: "Reading and Writing, перерыв 10 минут, Math — подряд, как на экзамене. Итог 400–1600 — примерная оценка.",
+    facts: ["2 секции", "перерыв 10 мин"], minutes: 144, minutesLabel: "≈144",
+  },
+  {
+    kind: "ielts", path: "/mocks/full?new=ielts", exam: "ielts", family: "IELTS", title: "Полный IELTS", glyph: "layers", tone: "orange",
+    text: "Listening, Reading и Writing подряд, по желанию — Speaking. Overall по правилу IELTS.",
+    facts: ["3–4 секции", "Overall"], minutes: 150, minutesLabel: "≈150",
+  },
+];
+
+/** Незаконченный полный мок из аккаунта (store.fullMocks) — для карточки «Продолжить». */
+export function activeFullOf(me: Me | null): { id: string; kind: "sat" | "ielts"; step: number; total: number } | null {
+  const raw = (me?.data as unknown as { fullMocks?: unknown } | undefined)?.fullMocks;
+  if (!Array.isArray(raw)) return null;
+  const now = Date.now();
+  const list = raw.filter((x): x is { id: string; kind: "sat" | "ielts"; startedAt: string; updatedAt: string; finishedAt?: string; steps: { status: string }[] } => {
+    const o = x as Record<string, unknown> | null;
+    return Boolean(o && typeof o.id === "string" && (o.kind === "sat" || o.kind === "ielts") && typeof o.startedAt === "string" && Array.isArray(o.steps));
+  }).filter((f) => !f.finishedAt && now - Date.parse(f.startedAt) < 7 * 86_400_000).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  const f = list[0];
+  if (!f) return null;
+  return { id: f.id, kind: f.kind, step: Math.max(0, f.steps.findIndex((s) => s.status === "todo")), total: f.steps.length };
+}
+
 export const SECTION_TITLE: Record<Section, string> = {
   math: "SAT · Math",
   rw: "SAT · Reading & Writing",
   reading: "IELTS · Reading",
   writing: "IELTS · Writing",
+  listening: "IELTS · Listening",
 };
 
 export const topicName = (t: string) => DOMAIN_LABEL[t] ?? t;
@@ -128,6 +164,17 @@ export function partGroups(section: SectionKey): PartGroup[] {
         note: "Из разных текстов · около 20 мин",
         kind: "chips",
         options: TOPICS.reading!.map((t) => ({ id: scopeId({ kind: "topic", topic: t }), scope: { kind: "topic", topic: t }, title: t })),
+      },
+    ];
+  }
+  if (section === "listening") {
+    return [
+      { kind: "cards", options: [{ id: "full", scope: FULL, title: "Полный мок", sub: `4 части · ${questionsWord(40)} · около 30 мин` }] },
+      {
+        label: "Одна часть",
+        note: `${questionsWord(10)} · запись 4–8 мин`,
+        kind: "chips",
+        options: ([1, 2, 3, 4] as const).map((n) => ({ id: scopeId({ kind: "lpart", n }), scope: { kind: "lpart", n }, title: `Part ${n}` })),
       },
     ];
   }
@@ -224,16 +271,11 @@ export function profileIdOf(me: Me | null): string | null {
   return typeof v === "string" && v.length <= 64 ? v : null;
 }
 
-/** Лимит Free: полный SAT-мок и полный IELTS Reading — по одному в месяц; части мока — без лимита (как на сайте). */
+/** Лимит Free: полный SAT-мок (полный SAT из двух секций — один), IELTS Listening и Reading — по одному в месяц;
+ *  части мока — без лимита. Правила общие с сайтом — lib/mocks/limits.ts. */
 export function fullMockLock(section: SectionKey, plan: "pro" | "free" | undefined, history: MockHistoryItem[]): string | null {
-  const limits = LIMITS[plan === "pro" ? "pro" : "free"];
-  const month = new Date().toISOString().slice(0, 7);
-  const full = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
-  if ((section === "math" || section === "rw") && full.filter((h) => h.exam === "sat").length >= limits.satMocksPerMonth)
-    return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, он уже пройден. Модуль или тема — без лимита.`;
-  if (section === "reading" && full.filter((h) => h.section === "reading").length >= limits.ieltsReadingPerMonth)
-    return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, он уже пройден. Один текст или тип вопросов — без лимита.`;
-  return null;
+  if (section === "writing" || section === "speaking") return null;
+  return limitLock(section === "math" || section === "rw" ? "sat" : section, monthUsage(history), LIMITS[plan === "pro" ? "pro" : "free"]);
 }
 
 /** Балл строки истории: диапазон, band, уровень части или «прервано». */
@@ -245,7 +287,7 @@ export function scoreText(h: MockHistoryItem): { main: string; sub?: string; bad
   return { main: "сдано" };
 }
 
-export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : "mic");
+export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : s === "listening" ? "headphones" : "mic");
 export const toneFor = (s: Section | "speaking"): Tone => (s === "math" || s === "rw" ? "blue" : "orange");
 
 export const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });

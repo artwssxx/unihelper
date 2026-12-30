@@ -74,8 +74,9 @@ export default function History() {
     if (r.kind === "speaking") return goSpeaking();
     if (stored.has(r.m.attemptId)) return nav.result(r.m.attemptId);
     if (r.m.section === "writing") return goWritingResult(r.m.attemptId);
+    if (r.m.section === "listening") return nav.web(`/mocks/result/${r.m.attemptId}`, "IELTS Listening");
   };
-  const canOpen = (r: Row) => r.kind === "speaking" || stored.has(r.m.attemptId) || r.m.section === "writing";
+  const canOpen = (r: Row) => r.kind === "speaking" || stored.has(r.m.attemptId) || r.m.section === "writing" || r.m.section === "listening";
 
   return (
     <View style={{ flex: 1 }}>

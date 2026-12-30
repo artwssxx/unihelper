@@ -6,6 +6,7 @@ import { isClosed, recordFinish } from "@/lib/mocks/attemptStore";
 import { buildResult, buildSatModule2, getQuestion, gradeIds, module2Path, toPublic } from "@/lib/mocks/engine";
 import { sign, verify } from "@/lib/mocks/token";
 import { ensurePoolQuestions } from "@/lib/server/readingPool";
+import { ensureListening, listeningTranscripts } from "@/lib/server/listeningPool";
 import { awardMock } from "@/lib/server/coins";
 
 const body = z.object({
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
     if (parsed.data.times[id] != null) times[id] = parsed.data.times[id];
   }
   await ensurePoolQuestions([...st.done.flatMap((m) => m.qids), ...st.qids]);
+  await ensureListening(st.qids);
   const late = st.deadlineAt != null && Date.now() > st.deadlineAt + cfg.hardModeGraceSec * 1000;
   const done = [...st.done, { module: st.module, qids: st.qids, answers, times }];
 
@@ -56,6 +58,8 @@ export async function POST(req: Request) {
   }
 
   const result = buildResult({ attemptId: st.id, exam: st.exam, section: st.section, mode: st.mode, modules: done, path: st.path, scope: st.scope });
+  // Listening: текст записи — только теперь, в разборе после сдачи.
+  if (st.section === "listening") result.transcripts = await listeningTranscripts(st.qids).catch(() => []);
   await awardMock(req, st.id).catch(() => {});
   await recordFinish({ ...st, done }, result);
   return NextResponse.json({ result, late });

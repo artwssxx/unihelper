@@ -50,7 +50,7 @@ export interface ChildSummary {
 }
 
 const gradeLabel = (g: number) => (g <= 11 ? `${g} класс` : `${g - 11} курс`);
-const MOCK_LABEL: Record<string, string> = { "sat:math": "SAT Math", "sat:rw": "SAT Reading & Writing", "ielts:reading": "IELTS Reading", "ielts:writing": "IELTS Writing" };
+const MOCK_LABEL: Record<string, string> = { "sat:math": "SAT Math", "sat:rw": "SAT Reading & Writing", "ielts:listening": "IELTS Listening", "ielts:reading": "IELTS Reading", "ielts:writing": "IELTS Writing" };
 
 export function childSummary(args: {
   linkId: string;

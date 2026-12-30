@@ -82,6 +82,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
     roadmap: { ...(l.roadmap ?? {}), ...(remote.roadmap ?? {}) },
     customSteps: byKey(remote.customSteps, l.customSteps, (x) => x.id),
     mocks: byKey(remote.mocks, l.mocks, (x) => x.attemptId),
+    // Полные моки — более свежая запись (шаги не смешиваем), не больше 20 последних.
+    fullMocks: remote.fullMocks || l.fullMocks ? newest(remote.fullMocks, l.fullMocks, (x) => x.id).sort((a, b) => a.startedAt.localeCompare(b.startedAt)).slice(-20) : undefined,
     events: { ...(l.events ?? {}), ...(remote.events ?? {}) },
     lessons: { ...(l.lessons ?? {}), ...(remote.lessons ?? {}) },
     lessonNotes: remote.lessonNotes || l.lessonNotes ? mergeNotes(remote.lessonNotes, l.lessonNotes) : undefined,

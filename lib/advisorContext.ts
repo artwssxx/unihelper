@@ -17,7 +17,7 @@ import { profileGpa100 } from "./scoring/strength";
 import { cycleStartYear } from "./roadmap";
 import { careerLine } from "./career";
 
-const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", reading: "IELTS Reading", writing: "IELTS Writing" };
+const SECTION: Record<string, string> = { math: "SAT Math", rw: "SAT Reading & Writing", listening: "IELTS Listening", reading: "IELTS Reading", writing: "IELTS Writing" };
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 const n1 = (x: number) => String(Math.round(x * 10) / 10);
 

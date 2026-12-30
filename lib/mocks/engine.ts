@@ -5,6 +5,8 @@ import { buildMathBank, makeMath, MATH_KEYS, rng } from "./bank/satMath";
 import { makeRw, rwGeneratorBases } from "./bank/rwGen";
 import { makeRwProc, RW_PROC_KINDS } from "./bank/rwProc";
 import { makeReadingProc } from "./bank/readingProc";
+import { makeListeningProc } from "./bank/listeningProc";
+import { listeningBand } from "./listening";
 import { buildRwBank } from "./bank/satRw";
 import { buildReadingBank } from "./bank/ieltsReading";
 import type { Difficulty, DomainStat, MockResult, Mode, PublicQuestion, Question, ReviewItem, Section } from "./types";
@@ -48,8 +50,8 @@ export function getQuestion(id: string): Question | undefined {
   if (fixed) return fixed;
   const cached = GEN.get(id);
   if (cached) return cached;
-  if (id.startsWith("rdp-")) {
-    const q = makeReadingProc(id);
+  if (id.startsWith("rdp-") || id.startsWith("lsp-")) {
+    const q = id.startsWith("rdp-") ? makeReadingProc(id) : makeListeningProc(id);
     if (q) GEN.set(id, q);
     return q ?? undefined;
   }
@@ -70,14 +72,14 @@ export function getQuestion(id: string): Question | undefined {
   return q;
 }
 
-/** Вопросы из пула тестов в базе (IELTS Reading от ИИ): сервер подгружает их перед проверкой. */
+/** Вопросы из пулов тестов в базе (IELTS Reading и Listening): сервер подгружает их перед проверкой. */
 export function registerQuestions(qs: Question[]) {
   if (GEN.size > 20_000) GEN.clear();
   // Тест пула приходит целиком и по порядку: лимит слов из инструкции группы переносим на весь блок.
   for (const q of withAnswerRules(qs)) GEN.set(q.id, q);
 }
 
-const PROCEDURAL = /^(rwp-|rdp-)/;
+const PROCEDURAL = /^(rwp-|rdp-|lsp-)/;
 const newSeed = (rand: Rand) => (Math.floor(rand() * 2_000_000_000) + 1).toString(36);
 
 /** Пул вопросов одной попытки SAT: свежие варианты всех шаблонов и вопросов банка. */
@@ -387,7 +389,7 @@ export function buildResult(args: {
         ...(correct ? {} : { strategy: strategyFor(q) ?? undefined }),
         ...(!correct && q.answerType === "text" && textNote(q, given) ? { note: textNote(q, given)! } : {}),
       });
-      const key = args.section === "reading" ? q.skill : q.domain;
+      const key = args.section === "reading" || args.section === "listening" ? q.skill : q.domain;
       const s = stats.get(key) ?? { domain: key, correct: 0, total: 0 };
       s.total++;
       if (correct) s.correct++;
@@ -412,7 +414,7 @@ export function buildResult(args: {
   const partial = isPartial(args.scope);
   if (partial) {
     res.scope = args.scope;
-    res.level = partLevel(args.exam, args.section, { correct: g.correct, total: g.total }, g.fraction, ieltsReadingBand);
+    res.level = partLevel(args.exam, args.section, { correct: g.correct, total: g.total }, g.fraction, args.section === "listening" ? listeningBand : ieltsReadingBand);
   }
   if (args.exam === "sat" && args.path && !partial) {
     const s = satSectionScore(g.fraction, args.path);
@@ -421,7 +423,10 @@ export function buildResult(args: {
     res.module2Path = args.path;
   }
   // Тест из пула может содержать чуть меньше 40 вопросов: приводим к шкале из 40.
-  if (args.section === "reading" && !partial) res.band = ieltsReadingBand(g.total === 40 || !g.total ? g.correct : Math.round((g.correct * 40) / g.total));
+  const to40 = g.total === 40 || !g.total ? g.correct : Math.round((g.correct * 40) / g.total);
+  if (args.section === "reading" && !partial) res.band = ieltsReadingBand(to40);
+  // Listening: официальная таблица ielts.org (config/ielts-listening-scale.json), тест короче 40 — пересчёт на 40.
+  if (args.section === "listening" && !partial) res.band = listeningBand(to40);
   res.tips = ruleTips(res);
   return res;
 }
@@ -443,14 +448,24 @@ const TIP_BY_DOMAIN: Record<string, string> = {
   "Multiple choice": "Найди место в тексте по ключевому слову вопроса и сравни каждый вариант с ним.",
 };
 
+const TIP_LISTENING: Record<string, string> = {
+  "Form completion": "В формах и заметках ответ часто звучит после поправки («no, sorry, it's…»): записывай последнее, что сказали, и проверяй написание имён по буквам.",
+  "Note completion": "Перед частью прочитай заметки и угадай, какое слово нужно (число, существительное, глагол). Пиши слово так, как его произнесли, и следи за лимитом слов.",
+  "Multiple choice": "Говорящие часто называют все три варианта: слушай, какой они отвергают («not really», «that wasn't why»), а какой подтверждают.",
+  "Matching": "Варианты в рамке звучат перефразированными. Слушай решение в конце обсуждения: первое предложение говорящего часто отвергают.",
+  "Map labelling": "До записи найди на карте вход и север и проговори про себя ориентиры. Следи за словами направления: opposite, next to, just north of, on your left.",
+  "Sentence completion": "Предложение задания пересказывает запись другими словами: жди синоним начала предложения, а ответ бери дословно.",
+};
+
 export function ruleTips(r: MockResult): string[] {
-  const tips = r.weakDomains.map((d) => TIP_BY_DOMAIN[d]).filter(Boolean);
-  if (r.avgTimeSec > 0) {
+  const tips = r.weakDomains.map((d) => (r.section === "listening" ? TIP_LISTENING[d] : TIP_BY_DOMAIN[d])).filter(Boolean);
+  if (r.avgTimeSec > 0 && r.section !== "listening") {
     const spec = r.exam === "sat" ? satSpec(r.section as "math" | "rw") : null;
     const limit = spec ? (spec.minutesPerModule * 60) / spec.questionsPerModule : 90;
     if (r.avgTimeSec > limit) tips.push("Ты тратишь на вопрос больше времени, чем есть на экзамене: пропускай трудные и возвращайся к ним в конце модуля.");
   }
   if (tips.length < 3) tips.push("Повтори мок через 1–2 недели в хард-режиме, чтобы увидеть динамику.");
+  if (tips.length < 3 && r.section === "listening") tips.push("Слушай английскую речь с разными акцентами каждый день: подкасты и лекции 15–20 минут, без субтитров.");
   if (tips.length < 3) tips.push("Перед реальным экзаменом пройди официальные пробники (Bluebook для SAT, официальные материалы IELTS).");
   return tips.slice(0, 3);
 }

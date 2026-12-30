@@ -127,7 +127,7 @@ function mocksText(data: Record<string, unknown>): string {
   const mocks = ((data.mocks ?? []) as MockHistoryItem[]).filter((m) => m.status === "completed");
   const rows = mockTimeline(mocks, data.speaking).slice(0, 5);
   if (!rows.length) return "Моков пока нет. Первый мок займёт 30–60 минут — результат будет примерной оценкой, а не официальным баллом.";
-  const name = (m: MockHistoryItem) => (m.exam === "sat" ? `SAT ${m.section === "math" ? "Math" : "Reading & Writing"}` : `IELTS ${m.section === "reading" ? "Reading" : "Writing"}`);
+  const name = (m: MockHistoryItem) => (m.exam === "sat" ? `SAT ${m.section === "math" ? "Math" : "Reading & Writing"}` : `IELTS ${m.section === "reading" ? "Reading" : m.section === "listening" ? "Listening" : "Writing"}`);
   const score = (m: MockHistoryItem) => (m.band != null ? `band ${m.band}` : m.scoreLow != null ? `${m.scoreLow}–${m.scoreHigh}` : "без оценки");
   const day = (at: string) => new Date(at).toLocaleDateString("ru-RU", { timeZone: "Asia/Tashkent" });
   const sp = speakingStats(data.speaking);

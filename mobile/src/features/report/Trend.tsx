@@ -21,7 +21,7 @@ export function IeltsTrend({ mocks, scores, speaking }: { mocks: TrendMock[]; sc
   const [w, setW] = useState(0);
   const s = ieltsSeries(mocks, scores, speaking);
   const last = ieltsLast(s);
-  const COLOR: Record<TrendSeries, string> = { official: t.acc, reading: t.blue, writing: t.gold, speaking: t.good };
+  const COLOR: Record<TrendSeries, string> = { official: t.acc, listening: t.eyebrow, reading: t.blue, writing: t.gold, speaking: t.good };
   if (!last) {
     return (
       <View style={[styles.empty, { backgroundColor: t.fill }]}>

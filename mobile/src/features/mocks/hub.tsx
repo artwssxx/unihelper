@@ -17,7 +17,10 @@ import type { MockScope } from "./types";
 
 const BARS = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2];
 
-export function Ticket({ def, last, badge, index, onPress }: { def: SectionDef; last?: string | null; badge?: { text: string; tone: "accent" | "warn" | "good" } | null; index: number; onPress: () => void }) {
+/** Что нужно талону: секция мока или полный мок (FullDef). */
+export type TicketDef = Pick<SectionDef, "tone" | "family" | "title" | "glyph" | "text" | "facts" | "minutes" | "minutesLabel">;
+
+export function Ticket({ def, last, badge, index, onPress }: { def: TicketDef; last?: string | null; badge?: { text: string; tone: "accent" | "warn" | "good" } | null; index: number; onPress: () => void }) {
   const { t } = useTheme();
   const colors = def.tone === "blue" ? t.cardBlue : t.cardOrange;
   return (
@@ -98,7 +101,7 @@ export function PartSheet(props: {
         />
       }
     >
-      <Txt color="muted">{native ? "Что пройти — целиком или по частям. Режим — лёгкий или хард — выберешь перед стартом; части проходятся в лёгком." : "Writing пока проходится в версии сайта внутри приложения — с таймером и подсчётом слов."}</Txt>
+      <Txt color="muted">{native ? "Что пройти — целиком или по частям. Режим — лёгкий или хард — выберешь перед стартом; части проходятся в лёгком." : def.key === "listening" ? "Listening проходится в версии сайта внутри приложения: запись, вопросы и разбор с текстом записи. Лёгкий режим." : "Writing пока проходится в версии сайта внутри приложения — с таймером и подсчётом слов."}</Txt>
       {groups.map((g, gi) => (
         <View key={gi} style={{ gap: 10 }}>
           {g.label ? (

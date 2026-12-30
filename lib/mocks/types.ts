@@ -1,7 +1,7 @@
 // Типы движка моков (SAT и IELTS).
 
 export type Exam = "sat" | "ielts";
-export type Section = "math" | "rw" | "reading" | "writing";
+export type Section = "math" | "rw" | "reading" | "writing" | "listening";
 export type Mode = "light" | "hard";
 export type Difficulty = 1 | 2 | 3;
 export type AnswerType = "mcq" | "spr" | "text";
@@ -26,7 +26,7 @@ export interface Question {
   stem: string;
   /** Короткий текст к вопросу (SAT RW). */
   passage?: string;
-  /** Длинный текст, общий для нескольких вопросов (IELTS Reading). */
+  /** Длинный текст, общий для нескольких вопросов (IELTS Reading), или часть записи (IELTS Listening). */
   passageId?: string;
   /** Подзаголовок группы вопросов (IELTS: инструкция к блоку). */
   group?: string;
@@ -89,8 +89,10 @@ export interface MockResult {
   scoreLow?: number;
   scoreHigh?: number;
   module2Path?: "easy" | "hard";
-  /** IELTS Reading: примерный band. */
+  /** IELTS Reading и Listening: примерный band. */
   band?: number;
+  /** IELTS Listening: текст записи по частям — только после сдачи (до неё на клиент не уходит). */
+  transcripts?: import("./listening").ListeningTranscript[];
   domains: DomainStat[];
   weakDomains: string[];
   avgTimeSec: number;

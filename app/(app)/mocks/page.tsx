@@ -18,6 +18,8 @@ import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import type { Section } from "@/lib/mocks/types";
 import { isPartial, parseScope, scopeQuery, TOPICS, type MockScope } from "@/lib/mocks/scope";
 import { criteriaLine, mockTimeline, speakingStats, type SpeakingAttempt } from "@/lib/speakingHistory";
+import { FULL_TITLE, activeFull, currentStep, type FullKind } from "@/lib/mocks/fullMock";
+import { limitLock, monthUsage } from "@/lib/mocks/limits";
 
 /**
  * Варианты «части мока» для карточки: значение — параметры адреса (part/topic/n). Группы — чтобы выбор читался:
@@ -40,12 +42,19 @@ function partOptions(section: Section): PartGroup[] {
       { label: "Один тип вопросов", options: TOPICS.reading!.map((t): [string, string] => [`part=topic&topic=${encodeURIComponent(t)}`, t]) },
     ];
   }
+  if (section === "listening") {
+    return [
+      { options: [["", "Полный мок: 4 части, 30 мин"]] },
+      { label: "Одна часть: 10 вопросов", options: [["part=lpart&n=1", "Part 1 — разговор"], ["part=lpart&n=2", "Part 2 — монолог и карта"], ["part=lpart&n=3", "Part 3 — учебное обсуждение"], ["part=lpart&n=4", "Part 4 — лекция"]] },
+    ];
+  }
   return [{ options: [["", "Оба задания, 60 мин"], ["part=task&n=1", "Только Task 1: диаграмма, 20 мин"], ["part=task&n=2", "Только Task 2: эссе, 40 мин"]] }];
 }
 
 const CARDS: { exam: "sat" | "ielts"; section: Section; title: string; text: string; meta: string }[] = [
   { exam: "sat", section: "math", title: "SAT Math", text: "Алгебра, Advanced Math, данные и геометрия. Второй модуль подстраивается под результат первого.", meta: "2 модуля · 22 вопроса · 35 мин" },
   { exam: "sat", section: "rw", title: "SAT Reading & Writing", text: "Слова в контексте, доказательства, пунктуация и переходы — короткие тексты, как на digital SAT.", meta: "2 модуля · 27 вопросов · 32 мин" },
+  { exam: "ielts", section: "listening", title: "IELTS Listening", text: "4 части записи: разговор, монолог с картой, учебное обсуждение и лекция. Разные голоса и акценты.", meta: "40 вопросов · около 30 мин" },
   { exam: "ielts", section: "reading", title: "IELTS Reading", text: "3 академических текста и 40 вопросов: True/False/Not Given, заголовки, пропуски.", meta: "40 вопросов · 60 мин" },
   { exam: "ielts", section: "writing", title: "IELTS Writing", text: "Task 1 по диаграмме и Task 2. ИИ ставит band по 4 критериям с цитатами из текста.", meta: "2 задания · 60 мин" },
 ];
@@ -65,18 +74,14 @@ export default function MocksHub() {
   // Хард-режим и Writing открываются Pro или купленными за UniCoins попытками.
   const hardOk = limits.hardMode || (credits.hard_mock ?? 0) > 0;
   const writingOk = limits.writingAi || (credits.writing_ai ?? 0) > 0;
-  // Лимит Free считается по попыткам этого месяца.
-  const month = new Date().toISOString().slice(0, 7);
-  // Части мока — тренировка: в месячный лимит Free не входят.
-  const thisMonth = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
-  const used = { sat: thisMonth.filter((h) => h.exam === "sat").length, reading: thisMonth.filter((h) => h.section === "reading").length };
+  // Лимит Free — по полным мокам этого месяца (части мока — тренировка, в лимит не входят; lib/mocks/limits).
+  const used = monthUsage(history);
   const blocked = (s: Section, partial = false): string | null => {
-    if (s === "writing" && !writingOk) return "IELTS Writing с ИИ-оценкой — в Pro или за UniCoins.";
+    if (s === "writing") return writingOk ? null : "IELTS Writing с ИИ-оценкой — в Pro или за UniCoins.";
     if (partial) return null;
-    if ((s === "math" || s === "rw") && used.sat >= limits.satMocksPerMonth) return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, этот уже пройден. Модуль или тема — бесплатно и без лимита.`;
-    if (s === "reading" && used.reading >= limits.ieltsReadingPerMonth) return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, этот уже пройден. Один текст или тип вопросов — бесплатно и без лимита.`;
-    return null;
+    return limitLock(s === "listening" ? "listening" : s === "reading" ? "reading" : "sat", used, limits);
   };
+  const going = activeFull(store?.fullMocks);
 
   return (
     <div className="space-y-8">
@@ -90,8 +95,19 @@ export default function MocksHub() {
         }
       />
 
-      <section id="mocks" className="grid scroll-mt-24 gap-5 md:grid-cols-2">
-        {CARDS.map((c) => {
+      {going && <ContinueFull id={going.id} kind={going.kind} step={currentStep(going)} total={going.steps.length} />}
+
+      {/* Две категории: SAT и IELTS. В каждой — полный мок одной попыткой и секции по отдельности. */}
+      <div id="mocks" className="scroll-mt-24 space-y-10">
+      {(["sat", "ielts"] as const).map((exam) => (
+      <section key={exam} className="space-y-5" aria-labelledby={`cat-${exam}`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id={`cat-${exam}`} className="m-0 text-2xl font-extrabold tracking-tight">{exam === "sat" ? "SAT" : "IELTS"}</h2>
+          <p className="m-0 text-sm text-muted">{exam === "sat" ? "Digital SAT: Reading and Writing и Math, по 2 адаптивных модуля" : "Academic: Listening, Reading, Writing и Speaking"}</p>
+        </div>
+        <FullCard kind={exam} lock={limitLock(exam === "sat" ? "full-sat" : "full-ielts", used, limits)} />
+        <div className="grid gap-5 md:grid-cols-2">
+        {CARDS.filter((c) => c.exam === exam).map((c) => {
           const key = c.section;
           const partQ = parts[key] ?? "";
           const scope: MockScope = parseScope(c.exam, c.section, Object.fromEntries(new URLSearchParams(partQ).entries()));
@@ -145,8 +161,8 @@ export default function MocksHub() {
                   <Link href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=light${scopeQuery(scope)}`} className="btn-primary">Тренировка без ИИ</Link>
                 ) : lock ? (
                   <>
-                    <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : "part=module" })}>
-                      {c.section === "reading" ? "Пройти один текст" : "Пройти один модуль"}
+                    <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : c.section === "listening" ? "part=lpart&n=1" : "part=module" })}>
+                      {c.section === "reading" ? "Пройти один текст" : c.section === "listening" ? "Пройти одну часть" : "Пройти один модуль"}
                     </button>
                     <ProLock compact title="полный мок" />
                   </>
@@ -170,9 +186,12 @@ export default function MocksHub() {
             </div>
           );
         })}
+        </div>
+        {exam === "ielts" && <SpeakingCard />}
       </section>
+      ))}
+      </div>
 
-      <SpeakingCard />
       <ReviewBanner />
 
       <section className="card flex flex-wrap items-center justify-between gap-4">
@@ -210,7 +229,7 @@ export default function MocksHub() {
             Наши моки — оригинальные вопросы в формате экзамена, а не задания из официальных материалов. Перед экзаменом пройди и официальные пробники.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted">
-            Free: 1 полный SAT-мок и 1 IELTS Reading в месяц в лёгком режиме, части мока — без лимита. Pro — без лимита и хард-режим.
+            Free: 1 полный SAT-мок, 1 IELTS Listening и 1 IELTS Reading в месяц в лёгком режиме, части мока — без лимита. Pro — без лимита и хард-режим.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 lg:flex-none">
@@ -272,7 +291,7 @@ function MockRowMobile({ h }: { h: MockHistoryItem }) {
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{SECTION_TITLE[h.section]}</span>
         <span className="block text-xs text-muted">
-          {shortDate(h.finishedAt)} · {h.mode === "hard" ? "хард" : "лёгкий"}{h.part ? ` · ${h.part}` : ""}
+          {shortDate(h.finishedAt)} · {h.mode === "hard" ? "хард" : "лёгкий"}{h.part ? ` · ${h.part}` : ""}{h.fullId ? " · в составе полного мока" : ""}
         </span>
       </span>
       <span className="flex-none text-right font-bold"><MockScore h={h} /></span>
@@ -291,7 +310,11 @@ function MockRow({ h }: { h: MockHistoryItem }) {
   return (
     <tr className="border-t border-line-3">
       <td className="py-3">{shortDate(h.finishedAt)}</td>
-      <td className="py-3 font-semibold">{SECTION_TITLE[h.section]}{h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}</td>
+      <td className="py-3 font-semibold">
+        {SECTION_TITLE[h.section]}
+        {h.part && <span className="block text-xs font-semibold text-muted">{h.part}</span>}
+        {h.fullId && <Link href={`/mocks/full?id=${h.fullId}`} className="block text-xs font-semibold text-primary">в составе полного мока</Link>}
+      </td>
       <td className="py-3">{h.mode === "hard" ? <span className="pill bg-orange-soft text-orange-ink-2">хард</span> : <span className="pill bg-line-3 text-muted">лёгкий</span>}</td>
       <td className="py-3 font-bold">
         <MockScore h={h} />
@@ -379,6 +402,59 @@ function SpeakingCard() {
         )}
       </div>
       <Link href="/mocks/speaking" className="btn-primary self-start sm:self-center">Начать Speaking</Link>
+    </section>
+  );
+}
+
+/** Полный мок одной попыткой: SAT (RW → перерыв → Math, итог 400–1600) или IELTS (L → R → W, по желанию Speaking). */
+function FullCard({ kind, lock }: { kind: FullKind; lock: string | null }) {
+  const steps = kind === "sat" ? ["Reading and Writing", "перерыв 10 мин", "Math"] : ["Listening", "Reading", "Writing", "Speaking — по желанию"];
+  return (
+    <div className="grad-card relative overflow-hidden rounded-[24px] p-6 text-white sm:p-7">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-xs font-extrabold uppercase tracking-[0.1em] text-navy-text">Одной попыткой</div>
+          <h3 className="m-0 mt-1 text-2xl font-extrabold">{FULL_TITLE[kind]}</h3>
+        </div>
+        <span className="pill bg-white/10 text-white">{kind === "sat" ? "около 2 ч 25 мин" : "около 2 ч 30 мин"}</span>
+      </div>
+      <p className="mt-2 max-w-[640px] text-[15px] leading-relaxed text-navy-text">
+        {kind === "sat"
+          ? "Секции подряд, как на экзамене. Итог 400–1600 — сумма секций, примерная оценка."
+          : "Секции подряд в порядке экзамена. Overall — по правилу IELTS; без Speaking — по трём секциям, с пометкой «примерно»."}
+      </p>
+      <ol className="mt-4 flex flex-wrap items-center gap-2 text-sm font-bold">
+        {steps.map((t, i) => (
+          <li key={t} className="flex items-center gap-2">
+            {i > 0 && <I.ChevronRight size={14} className="text-navy-text" />}
+            <span className={`rounded-lg px-2.5 py-1 ${t.startsWith("перерыв") || t.includes("по желанию") ? "border border-white/25 text-navy-text" : "bg-white/10"}`}>{t}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {lock ? (
+          <>
+            <span className="text-sm font-semibold text-navy-text">{lock}</span>
+            <ProLock compact title="полный мок" />
+          </>
+        ) : (
+          <Link href={`/mocks/full?new=${kind}`} className="btn-primary">{kind === "sat" ? "Начать полный SAT" : "Начать полный IELTS"}</Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Незаконченный полный мок — продолжить с той секции, на которой остановился. */
+function ContinueFull({ id, kind, step, total }: { id: string; kind: FullKind; step: number | null; total: number }) {
+  return (
+    <section className="card flex flex-wrap items-center gap-4 border-[1.5px] border-primary-soft-2">
+      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-primary-soft text-primary"><I.Timer size={22} /></span>
+      <div className="min-w-0 flex-1 basis-[60%]">
+        <h2 className="m-0 text-lg font-extrabold">{`${FULL_TITLE[kind]} не закончен`}</h2>
+        <p className="mt-0.5 text-sm text-body">{step != null ? `Секция ${step + 1} из ${total}. Прогресс сохранён — продолжай, когда будешь готов.` : "Открой, чтобы посмотреть итог."}</p>
+      </div>
+      <Link href={`/mocks/full?id=${id}`} className="btn-primary w-full sm:w-auto">Продолжить</Link>
     </section>
   );
 }
