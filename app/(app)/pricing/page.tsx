@@ -110,7 +110,7 @@ export default function PricingPage() {
           </tbody>
         </table>
       </section>
-      <p className="text-sm text-muted">Для школ — от 30 000 сум за ученика в месяц: кабинет консультанта и классные пробники. <Link href="/demo#partners" className="font-bold text-primary">Написать нам</Link></p>
+      <p className="pay-only text-sm text-muted">Для школ — от 30 000 сум за ученика в месяц: кабинет консультанта и классные пробники. <Link href="/demo#partners" className="font-bold text-primary">Написать нам</Link></p>
       {/* Гость пришёл с лендинга или блога: внизу — подвал сайта, чтобы было куда идти дальше. */}
       <div className="guest-only -mx-4 sm:-mx-8"><SiteFooter /></div>
     </div>
