@@ -6,6 +6,7 @@ import { countryName } from "@/lib/countries";
 import { t } from "@/lib/i18n/ru";
 import { safeLink, type UniProfile, type UniProfileResponse, type UniRef } from "@/lib/uniProfile";
 import { External } from "@/components/icons";
+import StudentLife from "@/components/programs/StudentLife";
 import { freshDeadlines } from "@/lib/deadlines";
 import { DEFAULT_LOCAL_MIN, LANG_NAME, langCertificates, programLangsFromText } from "@/lib/languages";
 
@@ -63,8 +64,17 @@ const ERR: Record<string, string> = {
 
 const money = (v: number | null) => (v == null ? "нет данных" : `$${v.toLocaleString("ru-RU")}`);
 
-/** Содержимое карточки. compact — блок «О вузе» внутри подробностей программы. */
+/** Содержимое карточки. compact — блок «О вузе» внутри подробностей программы. Сверху — «Студенческая жизнь» (по нажатию). */
 export default function UniDetails({ uni, compact = false }: { uni: UniRef; compact?: boolean }) {
+  return (
+    <div className="space-y-5">
+      <StudentLife uni={uni} />
+      <UniProfileView uni={uni} compact={compact} />
+    </div>
+  );
+}
+
+function UniProfileView({ uni, compact }: { uni: UniRef; compact: boolean }) {
   const { data, error, loading, retry } = useUniProfile(uni);
   if (loading) {
     return (

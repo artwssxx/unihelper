@@ -216,3 +216,7 @@ export const More = ({ size = 18, className, color }: P) => (
 export const Refresh = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
 );
+/** Компас — «Профориентация». */
+export const Compass = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" /></svg>
+);

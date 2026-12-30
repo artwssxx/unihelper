@@ -93,6 +93,9 @@ export default function ProgramsPage() {
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("open");
     if (id) setDetailId(id);
+    // Из профориентации (/programs?major=<направление>) — подбор по этому направлению.
+    const m = new URLSearchParams(location.search).get("major");
+    if (m && (MAJORS as readonly string[]).includes(m)) setMajor(m as Major);
   }, []);
 
   // «Подбор обновился»: сравниваем метки с прошлым визитом (оценки, IELTS, страны изменились — метки тоже).
