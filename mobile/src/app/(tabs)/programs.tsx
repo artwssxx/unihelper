@@ -4,6 +4,8 @@ import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { countryName } from "@/lib/countries";
+import { MAJORS } from "@/lib/profileConst";
+import type { Major } from "@/lib/types";
 import { FIT_LABEL_NAMES } from "@/lib/scoring/fit";
 import {
   LABEL_DEFAULT, NO_FILTERS, applyFilters, byLabel, countriesOf, labelCounts, moreFilters, rowsOf, sortRows, tabCount,
@@ -39,7 +41,7 @@ export default function Programs() {
   const { t } = useTheme();
   const ins = useSafeAreaInsets();
   useLang();
-  const params = useLocalSearchParams<{ tab?: string; note?: string; at?: string }>();
+  const params = useLocalSearchParams<{ tab?: string; note?: string; at?: string; major?: string }>();
   const [tab, setTab] = useState<UniTab>("match");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [labels, setLabels] = useState<Record<ListTab, LabelFilter>>(LABEL_DEFAULT);
@@ -52,13 +54,18 @@ export default function Programs() {
   const u = useUnis(filters.major);
   const { changes, hide } = useMatchChanges(u.full, u.pool.loading, u.store.matchSnap);
 
-  // Переход с других экранов: /programs?tab=custom&note=…&at=… (после «Добавить и оценить», сохранения своего вуза).
-  const pkey = `${params.tab ?? ""}|${params.note ?? ""}|${params.at ?? ""}`;
-  const [seen, setSeen] = useState("||");
+  // Переход с других экранов: /programs?tab=custom&note=…&at=… (после «Добавить и оценить», сохранения своего вуза),
+  // /programs?major=<направление> — подбор по направлению (из профориентации).
+  const pkey = `${params.tab ?? ""}|${params.note ?? ""}|${params.at ?? ""}|${params.major ?? ""}`;
+  const [seen, setSeen] = useState("|||");
   if (pkey !== seen) {
     setSeen(pkey);
     if (params.tab && (TABS as string[]).includes(params.tab)) setTab(params.tab as UniTab);
     if (params.note) setNote(params.note);
+    if (params.major && (MAJORS as readonly string[]).includes(params.major)) {
+      setTab("match");
+      setFilters({ ...NO_FILTERS, major: params.major as Major });
+    }
   }
 
   const lists = u.lists;

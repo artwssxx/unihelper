@@ -31,6 +31,7 @@ import { Txt } from "~/ui/Txt";
 import { UpdateCard } from "~/ui/UpdateCard";
 import { NotificationBell } from "~/features/notifications/Bell";
 import { DailyCard } from "~/features/daily/DailyCard";
+import { TodayStudy } from "~/features/timer/TodayStudy";
 import { ReminderPrompt } from "~/ui/ReminderPrompt";
 import { getLang, trf, useLang } from "~/i18n";
 import { fmtDate, monthLabel } from "~/i18n/dates";
@@ -194,6 +195,10 @@ export default function Home() {
 
           <Animated.View entering={FadeInDown.delay(100).duration(500)}>
             <DailyCard />
+          </Animated.View>
+
+          <Animated.View entering={FadeInDown.delay(110).duration(500)}>
+            <TodayStudy />
           </Animated.View>
 
           <Block title="Быстрый доступ" delay={120}>

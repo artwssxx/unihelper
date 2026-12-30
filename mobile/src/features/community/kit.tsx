@@ -2,11 +2,13 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { ActivityIndicator, Keyboard, ScrollView, StyleSheet, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
+import { isPhotoAvatar, presetById } from "@/lib/avatars";
 import { personMetaParts, initials } from "@/lib/communityView";
 import type { PublicProfile } from "@/lib/community";
 import { tr } from "~/i18n";
 import { useTheme } from "~/theme/ThemeProvider";
 import { FONT, type Theme } from "~/theme/tokens";
+import { Avatar as UserAvatar } from "~/ui/Avatar";
 import { Press } from "~/ui/Press";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
@@ -23,8 +25,10 @@ function avatarColors(t: Theme, key: string): [string, string] {
   return pal[h % pal.length];
 }
 
-export function Avatar({ name, id, size = 44, org }: { name: string; id?: string; size?: number; org?: boolean }) {
+/** Аватар участника: выбранный рисунок или фото (общий ~/ui/Avatar), иначе буквы имени на цвете по имени. */
+export function Avatar({ name, id, size = 44, org, avatar }: { name: string; id?: string; size?: number; org?: boolean; avatar?: string | null }) {
   const { t } = useTheme();
+  if (!org && (presetById(avatar) || isPhotoAvatar(avatar))) return <UserAvatar avatar={avatar} name={name} size={size} />;
   const colors = avatarColors(t, id ?? name);
   return (
     <LinearGradient colors={colors} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={{ width: size, height: size, borderRadius: org ? size * 0.32 : size / 2, alignItems: "center", justifyContent: "center" }}>

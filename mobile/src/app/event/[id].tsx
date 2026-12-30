@@ -26,8 +26,8 @@ import { RegisterSheet } from "~/features/events/RegisterSheet";
 import { TicketSheet } from "~/features/events/TicketSheet";
 import { cancelRegistration, loadRegs, useEventRegs, withdrawApplication, type EventRegistration, type Regs } from "~/features/events/regs";
 import { eventPhase, isExample } from "~/features/events/when";
+import { EventFriends, InviteSheet, useFriendsOnEvents } from "~/features/friends/InviteSheet";
 import { SITE } from "~/lib/config";
-import { openSite } from "~/lib/nav";
 import { useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
@@ -58,6 +58,8 @@ export default function EventScreen() {
   const [zoom, setZoom] = useState(false);
   const [busy, setBusy] = useState(false);
   const [details, setDetails] = useState(false);
+  const [invite, setInvite] = useState(false);
+  const social = useFriendsOnEvents();
   const hasDraft = useHasDraft(id);
   useFocusEffect(useCallback(() => { void loadRegs(); }, []));
 
@@ -222,6 +224,12 @@ export default function EventScreen() {
           </Card>
         </Animated.View>
 
+        {(social?.invitedBy[e.id]?.length || social?.going[e.id]?.length) ? (
+          <Animated.View entering={FadeInDown.delay(160).duration(480)}>
+            <EventFriends invitedBy={social.invitedBy[e.id]} going={social.going[e.id]} />
+          </Animated.View>
+        ) : null}
+
         {showCapacity && <Animated.View entering={FadeInDown.delay(180).duration(480)}><Capacity e={e} /></Animated.View>}
 
         {(activeReg || attended || liveApp || cfg) && (
@@ -263,8 +271,8 @@ export default function EventScreen() {
             </Press>
           )}
           {ph.phase !== "past" && !isExample(e) && (
-            // Друзья — раздел сайта внутри приложения: список друзей с галочками, уведомление и сообщение в бот каждому.
-            <Press onPress={() => openSite(`/events?ev=${encodeURIComponent(e.id)}&invite=1`, "Позвать друзей")} haptic="select" scale={0.98} accessibilityRole="button" style={[styles.share, { borderColor: t.line2, backgroundColor: t.fill }]}>
+            // Список друзей с галочками: каждому — уведомление и сообщение в бот (features/friends/InviteSheet).
+            <Press onPress={() => setInvite(true)} haptic="select" scale={0.98} accessibilityRole="button" style={[styles.share, { borderColor: t.line2, backgroundColor: t.fill }]}>
               <Icon name="people" size={18} color={t.accent} />
               <View style={{ flex: 1 }}>
                 <Txt v="title" color="accent">Позвать друзей</Txt>
@@ -310,6 +318,7 @@ export default function EventScreen() {
       {ticketReg && <TicketSheet e={e} reg={ticketReg} open={sheet === "ticket"} onClose={() => setSheet(null)} />}
       {app && <ApplicationSheet e={e} app={app} open={details} onClose={() => setDetails(false)} />}
       <CoverZoom e={e} open={zoom} onClose={() => setZoom(false)} />
+      {ph.phase !== "past" && !isExample(e) && <InviteSheet e={e} open={invite} onClose={() => setInvite(false)} />}
     </View>
   );
 }

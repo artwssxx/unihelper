@@ -147,7 +147,7 @@ export function OrgScreen() {
         ) : (
           members.map((m, i) => (
             <Panel key={m.userId} delay={120 + i * 40} onPress={() => go(paths.member(m.userId))} label={m.profile.name} style={styles.member}>
-              <Avatar name={m.profile.name} id={m.userId} size={42} />
+              <Avatar name={m.profile.name} id={m.userId} avatar={m.profile.avatar} size={42} />
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 <View style={styles.row}>
                   <Txt v="title" noTranslate numberOfLines={1} style={{ flexShrink: 1 }}>{m.profile.name}</Txt>

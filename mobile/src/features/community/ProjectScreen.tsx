@@ -82,7 +82,7 @@ export function ProjectScreen() {
 
       {p.author && (
         <Panel delay={200} onPress={() => go(paths.member(p.author!.userId))} label={p.author.name} style={styles.author}>
-          <Avatar name={p.author.name} id={p.author.userId} size={46} />
+          <Avatar name={p.author.name} id={p.author.userId} avatar={p.author.avatar} size={46} />
           <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
             <Txt v="tiny" color="faint">{p.mine ? "Автор — ты" : "Автор"}</Txt>
             <Txt v="title" noTranslate numberOfLines={1}>{p.author.name}</Txt>

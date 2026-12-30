@@ -80,7 +80,9 @@ export function syncReminders(): Promise<void> {
         checkedInToday: Boolean(coins?.checkedInToday), streak: coins?.streak ?? 0, due,
       });
       await Notifications.setNotificationChannelAsync(CHANNEL, { name: tr("Напоминания"), importance: AndroidImportance.DEFAULT, lightColor: "#ee7f4f" });
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      // Снимаем только свои напоминания: сигналы идущего таймера учёбы (study-timer-*) остаются.
+      const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+      await Promise.all(scheduled.filter((n) => !n.identifier.startsWith("study-timer")).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
       for (const r of plan) {
         await Notifications.scheduleNotificationAsync({
           identifier: r.id,

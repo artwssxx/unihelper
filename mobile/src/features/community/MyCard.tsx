@@ -49,7 +49,7 @@ export function MyCard() {
         <Press onPress={() => go(paths.card())} scale={0.985} haptic="select" accessibilityRole="button" accessibilityLabel="Моя карточка участника">
           <Card enamel="navy" style={{ gap: 14 }}>
             <View style={styles.row}>
-              <Avatar name={p.name} id={p.userId} size={54} />
+              <Avatar name={p.name} id={p.userId} avatar={p.avatar} size={54} />
               <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
                 <Txt v="tiny" style={{ color: "rgba(255,255,255,0.6)" }}>Моя карточка</Txt>
                 <Txt v="h3" color="white" noTranslate numberOfLines={1}>{p.name}</Txt>

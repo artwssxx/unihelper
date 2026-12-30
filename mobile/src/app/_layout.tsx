@@ -105,10 +105,14 @@ function Root() {
           <Stack.Screen name="community/card" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="community/new-post" options={{ animation: "slide_from_bottom" }} />
           <Stack.Screen name="community/new-org" options={{ animation: "slide_from_bottom" }} />
+          <Stack.Screen name="community/friends" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="timer" options={{ animation: "slide_from_right" }} />
+          <Stack.Screen name="career" options={{ animation: "slide_from_right" }} />
         </Stack.Protected>
         <Stack.Screen name="auth" />
         <Stack.Screen name="e/[id]" options={{ animation: "none" }} />
         <Stack.Screen name="join/[code]" options={{ animation: "none" }} />
+        <Stack.Screen name="f/[code]" options={{ animation: "none" }} />
       </Stack>
       {session && <OfflineBanner />}
     </NavTheme>
