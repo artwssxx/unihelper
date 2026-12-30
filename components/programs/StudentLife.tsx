@@ -44,7 +44,8 @@ const ERR: Record<string, string> = {
   ai_unavailable: "Не получилось собрать описание — ИИ сейчас перегружен. Попробуй через минуту.",
 };
 
-export default function StudentLife({ uni }: { uni: UniRef }) {
+/** countryFacts = false — факты страны уже показаны рядом (список «Все вузы мира», блок «Поступление: страна»). */
+export default function StudentLife({ uni, countryFacts = true }: { uni: UniRef; countryFacts?: boolean }) {
   const [open, setOpen] = useState(false);
   const [official, setOfficial] = useState<OfficialLife | null | undefined>(undefined);
   const [ai, setAi] = useState<AiRes | { error: string } | undefined>(undefined);
@@ -66,7 +67,7 @@ export default function StudentLife({ uni }: { uni: UniRef }) {
     };
   }, [open, uni.name, uni.country, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const hasOfficial = Boolean(official && (official.uni.length || official.country.length));
+  const hasOfficial = Boolean(official && (official.uni.length || (countryFacts && official.country.length)));
   return (
     <section className="rounded-2xl border border-line" aria-label="Студенческая жизнь">
       <button className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -83,7 +84,7 @@ export default function StudentLife({ uni }: { uni: UniRef }) {
           ) : hasOfficial ? (
             <div className="space-y-4">
               {official!.uni.length > 0 && <FactBlock title="Официальные данные о вузе" facts={official!.uni} />}
-              {official!.country.length > 0 && <FactBlock title={`${countryName(uni.country)}: жизнь и работа студентов`} facts={official!.country} />}
+              {countryFacts && official!.country.length > 0 && <FactBlock title={`${countryName(uni.country)}: жизнь и работа студентов`} facts={official!.country} />}
             </div>
           ) : (
             <p className="text-sm text-muted">Официальных данных о жизни студентов этого вуза у нас пока нет.</p>

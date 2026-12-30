@@ -65,10 +65,10 @@ const ERR: Record<string, string> = {
 const money = (v: number | null) => (v == null ? "нет данных" : `$${v.toLocaleString("ru-RU")}`);
 
 /** Содержимое карточки. compact — блок «О вузе» внутри подробностей программы. Сверху — «Студенческая жизнь» (по нажатию). */
-export default function UniDetails({ uni, compact = false }: { uni: UniRef; compact?: boolean }) {
+export default function UniDetails({ uni, compact = false, countryFacts = true }: { uni: UniRef; compact?: boolean; countryFacts?: boolean }) {
   return (
     <div className="space-y-5">
-      <StudentLife uni={uni} />
+      <StudentLife uni={uni} countryFacts={countryFacts} />
       <UniProfileView uni={uni} compact={compact} />
     </div>
   );

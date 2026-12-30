@@ -188,7 +188,7 @@ export default function WorldCatalog(props: {
               <OfficialFacts country={open.country} facts={open.facts} />
               <CatalogFacts instId={open.facts?.instId ?? null} country={open.country} />
               {open.facts?.instId && open.facts.programs ? <CatalogPrograms instId={open.facts.instId} total={open.facts.programs} /> : null}
-              <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} />
+              <UniDetails uni={{ name: open.name, country: open.country, web: open.web }} countryFacts={false} />
             </div>
           </div>
         </div>
