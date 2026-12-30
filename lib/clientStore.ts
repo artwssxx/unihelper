@@ -104,6 +104,8 @@ export interface Stored {
   cardTexts?: Record<string, string>;
   /** Попытки IELTS Speaking: только баллы по критериям (без аудио и расшифровок), см. lib/speakingHistory.ts. */
   speaking?: SpeakingAttempt[];
+  /** Попытки симулятора интервью: только баллы 1–5 по критериям (без записей и ответов), см. lib/interviewHistory.ts. */
+  interview?: import("./interviewHistory").InterviewAttempt[];
   /** Свои колоды флеш-карточек (встроенные — в коде), прогресс по карточкам (ключ «колода:карточка») и учёт дней. */
   flashDecks?: import("./flashcards").Deck[];
   flash?: Record<string, import("./flashcards").CardProgress>;

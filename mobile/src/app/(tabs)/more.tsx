@@ -28,7 +28,7 @@ const fmtDate = (iso: string) => fmtLang(iso, { day: "numeric", month: "long", t
 
 const GROUPS: { title: string; items: Section[] }[] = [
   { title: "Поступление", items: [S.plan, S.programs, S.career, S.unis, S.compare, S.essays, S.activities, S.appReview, S.portfolio] },
-  { title: "Учёба", items: [S.mocks, S.lessons, S.flash, S.review, S.notes, S.speaking, S.report] },
+  { title: "Учёба", items: [S.mocks, S.lessons, S.flash, S.review, S.notes, S.speaking, S.interview, S.report] },
   { title: "Школа и сообщество", items: [S.diary, S.events, S.applications, S.community, S.notifications] },
   { title: "Аккаунт", items: [S.quiz, S.profile, S.coins, S.parent] },
 ];

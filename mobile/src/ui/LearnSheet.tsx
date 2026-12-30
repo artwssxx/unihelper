@@ -15,7 +15,7 @@ const BIG: { s: Section; img: number; tone: "blue" | "navy" }[] = [
   { s: S.mocks, img: require("../../assets/renders/plane.webp"), tone: "blue" },
   { s: S.yuni, img: require("../../assets/renders/fox.webp"), tone: "navy" },
 ];
-const SMALL: Section[] = [S.lessons, S.flash, S.speaking, S.essays, S.review, S.notes];
+const SMALL: Section[] = [S.lessons, S.flash, S.speaking, S.interview, S.essays, S.review, S.notes];
 
 /** Лист «Учиться» из центральной кнопки: выезжает пружиной, плитки появляются по очереди. */
 export function LearnSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

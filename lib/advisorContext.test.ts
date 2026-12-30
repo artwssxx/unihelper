@@ -38,6 +38,14 @@ describe("контекст ассистента", () => {
     expect(s).not.toContain("r1");
     expect(studentSnapshot({ career: { answers: { r1: 5 }, updatedAt: "2026-12-05" } }, PROGRAMS, profile)).not.toContain("ПРОФОРИЕНТАЦИЯ");
   });
+  it("интервью: последняя попытка, тип и баллы критериев — без ответов", () => {
+    const iv = { id: "i", finishedAt: "2026-12-01T10:00:00Z", kind: "gks", lang: "en", overall: 3.4, criteria: [{ key: "clarity", score: 4 }, { key: "language", score: null }], source: "ai", typed: false, questions: 9, words: 700, transcript: "СЕКРЕТ" };
+    const s = studentSnapshot({ interview: [iv] as never }, PROGRAMS, profile);
+    expect(s).toContain("ИНТЕРВЬЮ (тренировка /interview, баллы 1–5, не шанс)");
+    expect(s).toContain("GKS (Корея), итог 3.4 из 5 (Ясность и структура 4); попыток 1.");
+    expect(s).not.toContain("СЕКРЕТ");
+    expect(studentSnapshot({}, PROGRAMS, profile)).not.toContain("ИНТЕРВЬЮ");
+  });
   it("Speaking: последняя попытка, прошлая и лучшая — только баллы", () => {
     const sp = (id: string, finishedAt: string, overall: number) => ({ id, finishedAt, overall, low: overall - 0.5, high: overall + 0.5, criteria: [{ key: "fc" as const, band: overall }], source: "ai" as const, typed: false, topic: "A goal", words: 900 });
     const s = studentSnapshot({ speaking: [sp("a", "2026-10-01T10:00:00Z", 5.5), sp("b", "2026-11-01T10:00:00Z", 6.5), sp("c", "2026-11-20T10:00:00Z", 6)] }, PROGRAMS, profile);

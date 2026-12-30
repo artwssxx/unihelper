@@ -85,7 +85,7 @@ export default function TgTabBar({ path, unread }: { path: string; unread: numbe
   );
 }
 
-/** Лист «Учиться» (mobile/src/ui/LearnSheet.tsx): моки и Юни крупно, ниже — уроки, карточки, Speaking, эссе, повторение, заметки. */
+/** Лист «Учиться» (mobile/src/ui/LearnSheet.tsx): моки и Юни крупно, ниже — уроки, карточки, Speaking, интервью, эссе, повторение, заметки. */
 function LearnSheet({ open }: { open: boolean }) {
   // Пока лист открыт — страница под ним не прокручивается, Esc закрывает.
   useEffect(() => {
