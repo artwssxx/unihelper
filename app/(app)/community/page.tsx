@@ -18,8 +18,8 @@ import Friends from "@/components/community/Friends";
 import { relationOf, type FriendsState, type Relation } from "@/lib/friends";
 
 type Me = { profile: (PublicProfile & { visible: boolean; hiddenByAdmin: boolean }) | null; blocked: string[] };
-type Tab = "posts" | "people" | "friends" | "orgs";
-const TABS: Tab[] = ["posts", "people", "friends", "orgs"];
+type Tab = "posts" | "all" | "people" | "friends" | "orgs";
+const TABS: Tab[] = ["posts", "all", "people", "friends", "orgs"];
 
 export default function CommunityPage() {
   const { ready, enabled, user } = useAuth();
@@ -85,14 +85,14 @@ export default function CommunityPage() {
       <SafetyNote />
 
       <div className="tabs-row" role="tablist" aria-label="Разделы комьюнити">
-        {([["posts", "Проекты и вопросы"], ["people", "Люди"], ["friends", "Друзья"], ["orgs", "Организации"]] as const).map(([id, label]) => (
+        {([["posts", "Проекты и вопросы"], ["all", "Все участники"], ["people", "Люди"], ["friends", "Друзья"], ["orgs", "Организации"]] as const).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className="chip whitespace-nowrap px-4 py-2" data-on={tab === id} onClick={() => setTab(id)}>
             {label}
           </button>
         ))}
       </div>
 
-      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} onPeople={() => setTab("people")} /> : tab === "people" ? <People hasProfile={Boolean(me.profile)} /> : tab === "friends" ? <Friends key={me.profile ? "card" : "none"} /> : <Orgs hasProfile={Boolean(me.profile)} />)}
+      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} onPeople={() => setTab("people")} /> : tab === "all" ? <Directory /> : tab === "people" ? <People hasProfile={Boolean(me.profile)} /> : tab === "friends" ? <Friends key={me.profile ? "card" : "none"} /> : <Orgs hasProfile={Boolean(me.profile)} />)}
     </div>
   );
 }
@@ -447,6 +447,94 @@ function People({ hasProfile }: { hasProfile: boolean }) {
             </article>
           ))}
         </div>
+      )}
+    </div>
+  );
+}
+
+type DirItem = { userId: string; name: string; grade: number | null; city: string | null; major: string | null; avatar: string | null; hasCard: boolean };
+type DirPage = { items: DirItem[]; total: number; page: number; pages: number; hidden: boolean };
+
+/** Все участники: по умолчанию в списке каждый ученик с анкетой (можно скрыться), отсюда — заявки в друзья. */
+function Directory() {
+  const [q, setQ] = useState("");
+  const [grade, setGrade] = useState("");
+  const [page, setPage] = useState(1);
+  const [data, setData] = useState<DirPage | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const friends = useFriendRelations();
+
+  useEffect(() => {
+    const tm = setTimeout(async () => {
+      const r = await api<DirPage>(`/api/community/directory?q=${encodeURIComponent(q)}&grade=${encodeURIComponent(grade)}&page=${page}`);
+      if (r.ok) { setData(r.data); setErr(null); } else { setData((d) => d ?? { items: [], total: 0, page: 1, pages: 1, hidden: false }); setErr(r.data.message ?? "Не получилось загрузить список."); }
+    }, 250);
+    return () => clearTimeout(tm);
+  }, [q, grade, page]);
+
+  async function block(userId: string) {
+    await api("/api/community/block", { method: "POST", json: { userId, block: true } });
+    setData((d) => (d ? { ...d, items: d.items.filter((x) => x.userId !== userId), total: Math.max(0, d.total - 1) } : d));
+  }
+
+  async function toggleHidden() {
+    if (!data || saving) return;
+    setSaving(true);
+    const r = await api<{ hidden: boolean }>("/api/community/directory", { method: "PUT", json: { hidden: !data.hidden } });
+    setSaving(false);
+    if (r.ok) setData({ ...data, hidden: r.data.hidden });
+    else setErr(r.data.message ?? "Не получилось сохранить.");
+  }
+
+  return (
+    <div className="space-y-4">
+      {data && (
+        <div className="card flex flex-wrap items-center justify-between gap-3 py-3">
+          <p className="text-sm text-body">{data.hidden ? "Ты скрыт(а) из списка — тебя не видно другим участникам." : "Ты в списке: другие видят имя, класс, город, направление и аватар. Контакты не показываются."}</p>
+          <button className="btn-secondary px-3.5 py-2 text-sm" disabled={saving} onClick={toggleHidden}>{data.hidden ? "Показывать меня" : "Скрыть меня"}</button>
+        </div>
+      )}
+      <div className="grid gap-2 sm:grid-cols-[1fr_200px]">
+        <input className="input" placeholder="Имя или город" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Поиск участников" />
+        <select className="input" value={grade} onChange={(e) => { setGrade(e.target.value); setPage(1); }} aria-label="Класс или курс">
+          <option value="">Любой класс</option>
+          {[7, 8, 9, 10, 11].map((g) => <option key={g} value={g}>{`${g} класс`}</option>)}
+          {[12, 13, 14].map((g) => <option key={g} value={g}>{`${g - 11} курс`}</option>)}
+        </select>
+      </div>
+      {(err || friends.err) && <p className="text-sm font-semibold text-red">{err || friends.err}</p>}
+      {data === null ? (
+        <p className="text-muted">Загрузка…</p>
+      ) : data.items.length === 0 ? (
+        <EmptyState icon={<I.Users size={20} />} title="Никого не нашли" text="Попробуй другое имя, город или любой класс." action={q || grade ? <button className="btn-secondary py-2.5 text-sm" onClick={() => { setQ(""); setGrade(""); setPage(1); }}>Сбросить поиск</button> : undefined} />
+      ) : (
+        <>
+          <p className="text-xs text-muted">{`Участников: ${data.total}`}</p>
+          <ul className="card divide-y divide-line-3 p-0">
+            {data.items.map((p) => (
+              <li key={p.userId} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                <Avatar name={p.name} avatar={p.avatar} size={40} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-extrabold" translate="no">{p.name}</div>
+                  <div className="truncate text-xs text-muted">{personMeta({ grade: p.grade, city: p.city, major: p.major } as PublicProfile)}</div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <FriendButton rel={friends.relation(p.userId)} busy={friends.busy === p.userId} onAct={(a) => friends.act(a, p.userId)} />
+                  <ReportButton type="profile" id={p.userId} />
+                  <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={() => block(p.userId)}>Заблокировать</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {data.pages > 1 && (
+            <nav className="flex items-center justify-center gap-2" aria-label="Страницы">
+              <button className="btn-secondary px-3 py-2 text-sm" disabled={page <= 1} onClick={() => setPage(page - 1)}><I.ChevronLeft size={16} /> Назад</button>
+              <span className="text-sm tabular-nums text-muted">{`${data.page} из ${data.pages}`}</span>
+              <button className="btn-secondary px-3 py-2 text-sm" disabled={page >= data.pages} onClick={() => setPage(page + 1)}>Дальше <I.ChevronRight size={16} /></button>
+            </nav>
+          )}
+        </>
       )}
     </div>
   );

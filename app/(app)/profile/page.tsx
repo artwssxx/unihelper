@@ -25,6 +25,7 @@ import { useProfile } from "@/lib/useProfile";
 import Link from "next/link";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
 import AvatarPicker from "@/components/avatar/AvatarPicker";
+import DirectoryToggle from "@/components/community/DirectoryToggle";
 import UserAvatar from "@/components/avatar/UserAvatar";
 import { useMyAvatar } from "@/lib/useAvatar";
 
@@ -230,6 +231,9 @@ function AvatarCard() {
         </div>
       </div>
       <AvatarPicker name={name} />
+      <div className="border-t border-line-3 pt-4">
+        <DirectoryToggle />
+      </div>
     </section>
   );
 }

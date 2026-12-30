@@ -146,3 +146,13 @@ export type InviteCandidate = PublicProfile & { invited: boolean; going: boolean
 /** Лёгкая карточка человека на ивенте: кто позвал, кто из друзей идёт. */
 export type EventPerson = { userId: string; name: string; avatar: string | null };
 export type FriendsOnEvents = { invitedBy: Record<string, EventPerson[]>; going: Record<string, EventPerson[]> };
+
+/** Имя для списка всех участников из анкеты: «Имя Ф.» (фамилия — только первая буква); пусто или 1 буква — null. */
+export function directoryName(full: string | null | undefined): string | null {
+  const parts = (full ?? "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  if (!parts.length) return null;
+  const first = parts[0]!.slice(0, 40);
+  const last = parts[1] ? ` ${parts[1][0]!.toLocaleUpperCase("ru-RU")}.` : "";
+  const name = `${first}${last}`;
+  return name.length >= 2 ? name : null;
+}

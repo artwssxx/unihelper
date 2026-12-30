@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { eventEndMs, whenText, type EventItem } from "@/lib/content/events";
 import { eventJoinPath } from "@/lib/eventLinks";
 import {
-  EVENT_INVITES_PER_DAY, FRIEND_REQUESTS_PER_DAY, friendsPath, invitesLeft, inviteTitle, isFriendCode, makeFriendCode, otherOf, pair, requestDecision, respondStatus,
+  directoryName, EVENT_INVITES_PER_DAY, FRIEND_REQUESTS_PER_DAY, friendsPath, invitesLeft, inviteTitle, isFriendCode, makeFriendCode, otherOf, pair, requestDecision, respondStatus,
   type EventPerson, type FriendRow, type FriendStatus,
 } from "@/lib/friends";
 import { SITE_URL } from "@/lib/site";
@@ -63,9 +63,38 @@ export async function cardName(db: Db, userId: string): Promise<string | null> {
 /** Моя карточка для действий с друзьями: нет карточки или она скрыта модератором — объяснение, иначе имя. */
 async function myCard(db: Db, me: string): Promise<{ name: string } | Result> {
   const { data } = await db.from("community_profiles").select("display_name,hidden_by_admin").eq("user_id", me).maybeSingle();
-  if (!data) return fail(409, "no_profile", "Сначала создай карточку участника — по ней друзья поймут, кто ты.");
+  if (!data) {
+    // Нет карточки — создаём сами из анкеты (имя «Имя Ф.», класс, город, направление), скрытую из поиска «Люди»:
+    // заявки в друзья и приглашения на ивенты работают из списка всех участников без лишнего шага.
+    const made = await autoCard(db, me);
+    return made ?? fail(409, "no_profile", "Сначала создай карточку участника — по ней друзья поймут, кто ты.");
+  }
   if (data.hidden_by_admin) return fail(403, "hidden", "Твоя карточка скрыта модератором — пока нельзя добавлять друзей и звать на ивенты.");
   return { name: data.display_name as string };
+}
+
+/** Карточка из анкеты (скрыта из поиска «Люди»): null — в анкете нет имени. */
+async function autoCard(db: Db, me: string): Promise<{ name: string } | null> {
+  const { data } = await db.from("user_state").select("data").eq("user_id", me).maybeSingle();
+  const st = (data?.data ?? {}) as { contact?: { fullName?: string }; profile?: { grade?: unknown; city?: unknown; major?: unknown } };
+  const name = directoryName(st.contact?.fullName);
+  if (!name) return null;
+  const p = st.profile ?? {};
+  const grade = typeof p.grade === "number" && p.grade >= 7 && p.grade <= 16 ? p.grade : null;
+  const city = typeof p.city === "string" && p.city.trim() ? p.city.trim().slice(0, 60) : null;
+  const major = typeof p.major === "string" && p.major.trim() ? p.major.trim().slice(0, 40) : null;
+  const { error } = await db.from("community_profiles").insert({ user_id: me, display_name: name, grade, city, major, visible: false });
+  if (error && error.code !== "23505") return null;
+  if (error) return cardName(db, me).then((n) => (n ? { name: n } : null));
+  return { name };
+}
+
+/** Можно ли позвать в друзья человека без карточки: он в списке всех участников (анкета есть, не родитель, не скрылся). */
+async function inDirectory(db: Db, userId: string): Promise<boolean> {
+  const { data, error } = await db.from("user_state").select("data,directory_hidden").eq("user_id", userId).maybeSingle();
+  if (error || !data) return false;
+  const st = (data.data ?? {}) as { profile?: unknown; role?: string; contact?: { fullName?: string } };
+  return !data.directory_hidden && Boolean(st.profile) && st.role !== "parent" && Boolean(directoryName(st.contact?.fullName));
 }
 const isResult = (x: unknown): x is Result => typeof x === "object" && x !== null && "status" in x && "body" in x;
 
@@ -103,7 +132,7 @@ export async function requestFriend(db: Db, me: string, other: string, via: "car
   if (isResult(mine)) return mine;
   const myName = mine.name;
   const { data: prof } = await db.from("community_profiles").select("user_id,hidden_by_admin").eq("user_id", other).maybeSingle();
-  if (!prof || prof.hidden_by_admin) return fail(404, "not_found", "Участник не найден.");
+  if (prof?.hidden_by_admin || (!prof && !(await inDirectory(db, other)))) return fail(404, "not_found", "Участник не найден.");
   if ((await blockedSet(db, me)).has(other)) return fail(403, "blocked", "С этим участником нельзя дружить: один из вас заблокировал другого.");
 
   const { row, error } = await rowOf(db, me, other);

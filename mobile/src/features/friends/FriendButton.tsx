@@ -22,10 +22,12 @@ export function FriendButton({ userId, hasCard }: { userId: string; hasCard: boo
   if (!rel || st.notReady) return null;
 
   const run = async (action: "request" | "accept") => {
-    if (!hasCard) return needCardAlert("Сначала заполни карточку участника — по ней друг поймёт, кто ты.");
+    // Карточку участника сервер создаёт сам из анкеты; без имени в анкете — просит заполнить карточку.
+    void hasCard;
     setBusy(true);
     const r = await friendAction(action, userId);
     setBusy(false);
+    if (!r.ok && (r as { error?: string }).error === "no_profile") return needCardAlert("Сначала заполни карточку участника — по ней друг поймёт, кто ты.");
     if (!r.ok) return Alert.alert(tr("Не получилось"), tr(errText(r)));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     track(action === "request" ? "friend_request" : "friend_accept", { source: "card" });

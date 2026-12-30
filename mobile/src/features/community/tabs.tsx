@@ -10,11 +10,12 @@ import { useTheme } from "~/theme/ThemeProvider";
 import { FONT } from "~/theme/tokens";
 import { Press } from "~/ui/Press";
 import { Txt } from "~/ui/Txt";
-import { C, errText, type Person } from "./api";
-import { ChatItem, KIND_GLYPH, OrgCard, PersonCard, PostCard } from "./cards";
+import { C, errText, type DirPage, type DirPerson, type Person } from "./api";
+import { FriendButton } from "~/features/friends/FriendButton";
+import { ChatItem, KIND_GLYPH, MoreBtn, OrgCard, PersonCard, PostCard } from "./cards";
 import { go } from "./format";
 import { Glyph } from "./glyphs";
-import { Btn, CardSkeletons, EmptyState, Note, Pills } from "./kit";
+import { Avatar, Btn, CardSkeletons, EmptyState, Meta, Note, Panel, Pills } from "./kit";
 import { openDirect, paths } from "./nav";
 import { usePostActions } from "./postActions";
 import { useSafety } from "./safety";
@@ -83,12 +84,12 @@ export function PostsTab({ hasCard }: { hasCard: boolean }) {
   );
 }
 
-function SearchBar({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function SearchBar({ value, onChange, placeholder = "Навык, интерес или город: Python, MUN, Самарканд" }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   const { t } = useTheme();
   return (
     <View style={[styles.search, { backgroundColor: t.dark ? t.fill : t.surface, borderColor: t.line2 }]}>
       <Glyph name="search" size={18} color={t.faint} />
-      <TextInput value={value} onChangeText={onChange} placeholder={tr("Навык, интерес или город: Python, MUN, Самарканд")} placeholderTextColor={t.faint}
+      <TextInput value={value} onChangeText={onChange} placeholder={tr(placeholder)} placeholderTextColor={t.faint}
         style={[styles.searchInput, { color: t.ink }]} returnKeyType="search" autoCorrect={false} maxLength={60} accessibilityLabel={tr("Поиск людей")} />
       {value ? (
         <Press onPress={() => onChange("")} haptic="select" accessibilityLabel="Очистить" hitSlop={8}><Glyph name="close" size={16} color={t.faint} /></Press>
@@ -205,3 +206,90 @@ const styles = StyleSheet.create({
   search: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, minHeight: 50 },
   searchInput: { flex: 1, fontFamily: FONT.regular, fontSize: 15, paddingVertical: 10 },
 });
+
+/** Все участники: по умолчанию в списке каждый ученик с анкетой (можно скрыться); отсюда — заявки в друзья. */
+export function AllTab() {
+  const safety = useSafety();
+  const c = useCommunity();
+  const [q, setQ] = useState("");
+  const [grade, setGrade] = useState<string>("");
+  const [page, setPage] = useState<DirPage | null>(null);
+  const [items, setItems] = useState<DirPerson[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [menu, setMenu] = useState<DirPerson | null>(null);
+  const [nonce, setNonce] = useState(0);
+  useRefresher(() => setNonce((n) => n + 1));
+
+  useEffect(() => {
+    let off = false;
+    const tm = setTimeout(async () => {
+      const r = await C.directory(q.trim(), grade ? Number(grade) : null, 1);
+      if (off) return;
+      if (r.ok) { setPage(r.data); setItems(r.data.items); setErr(null); }
+      else { setItems((prev) => prev ?? []); setErr(errText(r, "Не удалось загрузить участников.")); }
+    }, 250);
+    return () => { off = true; clearTimeout(tm); };
+  }, [q, grade, nonce]);
+
+  async function loadMore() {
+    if (!page || more || page.page >= page.pages) return;
+    setMore(true);
+    const r = await C.directory(q.trim(), grade ? Number(grade) : null, page.page + 1);
+    setMore(false);
+    if (r.ok) { setPage(r.data); setItems((prev) => [...(prev ?? []), ...r.data.items.filter((x) => !(prev ?? []).some((y) => y.userId === x.userId))]); }
+  }
+  async function toggleHidden() {
+    if (!page || saving) return;
+    setSaving(true);
+    const r = await C.setDirectoryHidden(!page.hidden);
+    setSaving(false);
+    if (r.ok) setPage({ ...page, hidden: r.data.hidden });
+    else Alert.alert(tr("Не получилось"), tr(errText(r)));
+  }
+
+  const list = items ? items.filter((p) => !c.blocked.includes(p.userId)) : null;
+  const grades: { key: string; label: string }[] = [{ key: "", label: "Любой класс" }, ...[8, 9, 10, 11].map((g) => ({ key: String(g), label: `${g} класс` })), { key: "12", label: "1 курс" }, { key: "13", label: "2 курс" }];
+  return (
+    <View style={{ gap: 14 }}>
+      {page && (
+        <Note kind="plain" action={<Btn small kind="ghost" title={page.hidden ? "Показывать меня" : "Скрыть меня"} loading={saving} onPress={() => void toggleHidden()} />}>
+          {page.hidden ? "Ты скрыт(а) из списка — тебя не видно другим участникам." : "Ты в списке: другие видят имя, класс, город, направление и аватар. Контакты не показываются."}
+        </Note>
+      )}
+      <SearchBar value={q} onChange={setQ} placeholder="Имя или город" />
+      <Pills value={grade} onChange={setGrade} items={grades} />
+      {err && <Note kind="bad">{err}</Note>}
+      {list === null ? (
+        <CardSkeletons n={4} avatar />
+      ) : list.length === 0 ? (
+        <EmptyState glyph="people" title="Никого не нашли" text="Попробуй другое имя, город или любой класс."
+          action={q || grade ? <Btn title="Сбросить поиск" kind="ghost" onPress={() => { setQ(""); setGrade(""); }} /> : undefined} />
+      ) : (
+        <>
+          {page && <Txt v="tiny" color="faint">{`Участников: ${page.total}`}</Txt>}
+          {list.map((p, i) => (
+            <Panel key={p.userId} delay={Math.min(i, 8) * 40} style={{ gap: 12 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <Avatar name={p.name} id={p.userId} avatar={p.avatar} size={44} />
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Txt v="title" numberOfLines={1} noTranslate>{p.name}</Txt>
+                  <Meta p={p} />
+                </View>
+                <MoreBtn onPress={() => setMenu(p)} />
+              </View>
+              <FriendButton userId={p.userId} hasCard />
+            </Panel>
+          ))}
+          {page && page.page < page.pages && <Btn kind="ghost" title="Показать ещё" loading={more} onPress={() => void loadMore()} />}
+        </>
+      )}
+      <ActionSheet open={Boolean(menu)} onClose={() => setMenu(null)} title={menu?.name} titleUser actions={menu ? [
+        { label: "Пожаловаться", glyph: "flag", danger: true, onPress: () => safety.report({ type: "profile", id: menu.userId, blockable: { userId: menu.userId, name: menu.name } }) },
+        { label: "Заблокировать", glyph: "ban", danger: true, hint: "Вы перестанете видеть друг друга", onPress: () => safety.block(menu.userId, menu.name) },
+      ] : []} />
+      {safety.sheet}
+    </View>
+  );
+}

@@ -13,13 +13,13 @@ import { MyCard } from "./MyCard";
 import { paths } from "./nav";
 import { useLivePoll } from "./safety";
 import { loadChats, loadMe, refreshAll, useCommunity } from "./store";
-import { ChatsTab, OrgsTab, PeopleTab, PostsTab } from "./tabs";
+import { AllTab, ChatsTab, OrgsTab, PeopleTab, PostsTab } from "./tabs";
 
 // Комьюнити (как /community на сайте): моя карточка, проекты «ищу команду» и вопросы, люди, организации с общим чатом
 // и личные сообщения. Участники — несовершеннолетние: общение только внутри UniHelper, жалобы и блокировки — везде.
 
-type Tab = "posts" | "people" | "orgs" | "chats";
-const TABS: Tab[] = ["posts", "people", "orgs", "chats"];
+type Tab = "posts" | "all" | "people" | "orgs" | "chats";
+const TABS: Tab[] = ["posts", "all", "people", "orgs", "chats"];
 const BALLOON_BLUE = require("../../../assets/renders/balloon-blue.webp");
 const BALLOON_ORANGE = require("../../../assets/renders/balloon-orange.webp");
 
@@ -97,6 +97,7 @@ export function CommunityHub() {
             onChange={pick}
             items={[
               { key: "posts", label: "Проекты", glyph: "rocket" },
+              { key: "all", label: "Все", glyph: "people" },
               { key: "people", label: "Люди", glyph: "people" },
               { key: "orgs", label: "Организации", glyph: "flag" },
               { key: "chats", label: "Чаты", glyph: "chat", badge: c.unread },
@@ -106,6 +107,7 @@ export function CommunityHub() {
 
         {c.me || c.meError ? (
           tab === "posts" ? <PostsTab hasCard={hasCard} />
+            : tab === "all" ? <AllTab />
             : tab === "people" ? <PeopleTab hasCard={hasCard} />
               : tab === "orgs" ? <OrgsTab hasCard={hasCard} />
                 : <ChatsTab onPeople={() => pick("people", true)} />

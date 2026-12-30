@@ -27,6 +27,8 @@ export type OrgMember = { role: "owner" | "member"; profile: PublicProfile };
 export type OrgRes = { org: Org; chatId: string | null; members: OrgMember[] };
 export type CardBody = { name: string; grade: number | null; city: string | null; major: string | null; bio: string; skills: string[]; lookingFor: string; visible: boolean };
 export type ReportTarget = "post" | "message" | "profile" | "org";
+export type DirPerson = { userId: string; name: string; grade: number | null; city: string | null; major: string | null; avatar: string | null; hasCard: boolean };
+export type DirPage = { items: DirPerson[]; total: number; page: number; pages: number; hidden: boolean };
 
 const enc = encodeURIComponent;
 
@@ -35,6 +37,9 @@ export const C = {
   saveCard: (body: CardBody) => call<{ ok: true }>("/api/community/me", "PUT", body),
   people: (q: string, major: string) => call<{ items: Person[] }>(`/api/community/people?q=${enc(q)}&major=${enc(major)}`),
   person: (id: string) => call<{ item: Person }>(`/api/community/people?id=${enc(id)}`),
+  // Все участники (по умолчанию в списке каждый ученик с анкетой; можно скрыться) — /api/community/directory.
+  directory: (q: string, grade: number | null, page: number) => call<DirPage>(`/api/community/directory?q=${enc(q)}&grade=${grade ?? ""}&page=${page}`),
+  setDirectoryHidden: (hidden: boolean) => call<{ ok: true; hidden: boolean }>("/api/community/directory", "PUT", { hidden }),
   posts: (kind?: PostKind) => call<{ items: Post[] }>(`/api/community/posts${kind ? `?kind=${kind}` : ""}`),
   createPost: (body: { kind: PostKind; title: string; body: string; roles: string[] }) => call<{ ok: true; id: string }>("/api/community/posts", "POST", body),
   setPostStatus: (id: string, status: "open" | "closed") => call<{ ok: true }>(`/api/community/posts/${enc(id)}`, "PATCH", { status }),

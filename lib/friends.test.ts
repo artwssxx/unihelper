@@ -118,3 +118,15 @@ describe("приглашения и подписи", () => {
     expect(inviteTitle("Азиз К.", "MUN Tashkent")).toBe("Азиз К. зовёт тебя на ивент «MUN Tashkent»");
   });
 });
+
+describe("имя в списке всех участников", () => {
+  it("«Имя Ф.» из ФИО, пусто — null", async () => {
+    const { directoryName } = await import("./friends");
+    expect(directoryName("Азиз Каримов")).toBe("Азиз К.");
+    expect(directoryName("  азиз   каримович  умаров ")).toBe("азиз К.");
+    expect(directoryName("Madina")).toBe("Madina");
+    expect(directoryName("")).toBeNull();
+    expect(directoryName(null)).toBeNull();
+    expect(directoryName("A")).toBeNull();
+  });
+});
