@@ -17,6 +17,8 @@ export interface TgMessage {
   media_group_id?: string;
   // Группы: вступившие/ушедшие, ответ, пересылка, канал от имени чата, медиа без текста.
   new_chat_members?: TgUserLite[]; left_chat_member?: TgUserLite; reply_to_message?: TgMessage; sender_chat?: TgChat;
+  /** Кнопки под сообщением (у сообщений бота): по ним узнаём ответ Юни, на который ответили. */
+  reply_markup?: { inline_keyboard?: { text?: string; url?: string; callback_data?: string }[][] };
   forward_origin?: unknown; forward_from?: unknown; forward_from_chat?: unknown; via_bot?: TgUserLite;
   sticker?: unknown; animation?: unknown; video?: unknown; voice?: unknown; video_note?: unknown; audio?: unknown;
 }
@@ -87,6 +89,7 @@ export function readLinkCode(code: string, secret: string, now = Date.now()): st
 
 export const COMMANDS = [
   { command: "app", description: "Открыть UniHelper" },
+  { command: "ask", description: "Задать вопрос Юни" },
   { command: "schedule", description: "Расписание на сегодня и завтра" },
   { command: "homework", description: "Домашние задания" },
   { command: "gpa", description: "Оценки и GPA" },

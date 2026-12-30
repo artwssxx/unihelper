@@ -7,6 +7,8 @@ import { escapeHtml, isInChat, type Keyboard, type TgCallback, type TgChat, type
 import {
   captchaMessage, CAPTCHA_MIN, GROUP_HELP, hasLink, helloText, judgeMessage, linkReviewCard, msgHash, linkReviewDone, LINK_DECISION, meText, mention, ownCommand, parseDuration, periodStart, ratingMessage,
   settingsMessage, settingsOf, toggleSetting, TOGGLES, welcomeText, type GroupSettings, type LinkDecision, type MemberSnap, type Review, type Period, type Person, type RatingKind, type RatingRow, type ToggleKey,
+  askPrompt,
+  askReplyKind,
 } from "@/lib/telegram/groups";
 import { postLink } from "@/lib/telegram/giveaways";
 import { applyWelcome, checkWelcome, welcomeEditor, welcomePreview } from "@/lib/telegram/groupTools";
@@ -15,7 +17,7 @@ import { saveDraft } from "./botDrafts";
 import { getContent } from "./contentStore";
 import { takeQuota } from "./rateLimit";
 import { supabaseAdmin } from "./supabase";
-import { send, tg } from "./tgBot";
+import { send, sendLong, tg } from "./tgBot";
 
 // Бот в группах и каналах: учёт актива и рейтинг (с защитой от спама), приветствие и капча новичков, модерация
 // (/warn, /unwarn, /mute, /unmute, /ban), личные ссылки-приглашения и учёт приглашённых, ответы Юни (/ask), лента ивентов.
@@ -277,8 +279,13 @@ async function groupMessage(db: Db, m: TgMessage) {
   const cmd = ownCommand(m.text, BOT);
   if (cmd) return groupCommand(db, g, s, m, from, cmd.cmd, cmd.arg);
   const text = m.text ?? m.caption ?? "";
+  // Ответ на приглашение «/ask» — вопрос; ответ на ответ Юни — уточнение (с прошлым ответом как контекстом).
+  // «Спасибо» в ответ на ответ Юни — не вопрос: уточнением считаем текст с «?» или от 4 слов.
+  const kind0 = s.ai && text ? askReplyKind(m, BOT) : null;
+  const replyKind = kind0 === "followup" && !/\?/.test(text) && text.trim().split(/\s+/).length < 4 ? null : kind0;
+  if (replyKind) await ask(g, m, from, text.replace(new RegExp(`@${BOT}\\b`, "ig"), "").trim(), replyKind === "followup" ? m.reply_to_message?.text : undefined);
   // Упоминание бота с вопросом — ответ Юни (и обычный учёт актива).
-  if (s.ai && BOT && text && new RegExp(`@${BOT}\\b`, "i").test(text)) await ask(g, m, from, text.replace(new RegExp(`@${BOT}\\b`, "ig"), "").trim());
+  else if (s.ai && BOT && text && new RegExp(`@${BOT}\\b`, "i").test(text)) await ask(g, m, from, text.replace(new RegExp(`@${BOT}\\b`, "ig"), "").trim());
   await countActivity(db, g, s, m, from, text);
 }
 
@@ -383,14 +390,21 @@ async function linkDecision(db: Db, cq: TgCallback, d: LinkDecision, id: number)
   }
 }
 
-async function ask(g: GroupRow, m: TgMessage, from: TgUserLite, q: string) {
-  if (q.length < 3) return void (await reply(g.chat_id, m.message_id, "Напиши вопрос после команды: /ask какой IELTS нужен для GKS?"));
+async function ask(g: GroupRow, m: TgMessage, from: TgUserLite, q: string, prevAnswer?: string) {
+  // «/ask» без вопроса (например, из меню команд — Telegram отправляет её сразу): открываем поле ответа с подсказкой.
+  if (q.length < 3) {
+    const p = askPrompt(from.first_name);
+    return void (await tg("sendMessage", { chat_id: g.chat_id, text: p.text, parse_mode: "HTML", reply_parameters: { message_id: m.message_id, allow_sending_without_reply: true }, reply_markup: p.reply_markup }));
+  }
   if (!takeQuota(`tg-group:${g.chat_id}:ask`, 40).ok || !takeQuota(`tg-group:${g.chat_id}:${from.id}:ask`, 5).ok) {
     return void (await reply(g.chat_id, m.message_id, `На сегодня вопросы в этом чате закончились. Задай вопрос Юни в личке${BOT ? ` — @${BOT}` : ""}.`));
   }
   await tg("sendChatAction", { chat_id: g.chat_id, action: "typing" });
-  const a = await groupAnswer(q);
-  await reply(g.chat_id, m.message_id, a ? escapeHtml(a) : `Юни сейчас занят. Спроси в личке${BOT ? ` — @${BOT}` : ""}.`, BOT ? { inline_keyboard: [[{ text: "Личный план поступления", url: `https://t.me/${BOT}?start=group` }]] } : undefined);
+  const a = await groupAnswer(q, prevAnswer);
+  const kb: Keyboard | undefined = BOT ? { inline_keyboard: [[{ text: "Личный план поступления", url: `https://t.me/${BOT}?start=group` }]] } : undefined;
+  if (!a) return void (await reply(g.chat_id, m.message_id, `Юни сейчас занят. Спроси в личке${BOT ? ` — @${BOT}` : ""}.`, kb));
+  // Длинный ответ — 2–3 сообщения подряд (лимит Telegram 4096 знаков); первое — ответом на вопрос, кнопка — у последнего.
+  await sendLong(g.chat_id, a, { replyTo: m.message_id, keyboard: kb, maxParts: 3 });
 }
 
 async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage, from: TgUserLite, cmd: string, arg: string) {

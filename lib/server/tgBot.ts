@@ -14,6 +14,7 @@ import {
 import type { Profile, Program } from "@/lib/types";
 import { appendTurn, chatMessages, freshHistory, NEW_CHAT_CALLBACK, NEW_CHAT_COMMANDS, NEW_CHAT_TEXT, type AiTurn } from "@/lib/telegram/aiHistory";
 import { aiEnabled, isBusyReply, streamChat } from "./ai";
+import { mdToTgHtml, splitMessage, TG_TEXT_LIMIT } from "@/lib/telegram/longText";
 import { getContent } from "./contentStore";
 import { takeQuota } from "./rateLimit";
 import { supabaseAdmin } from "./supabase";
@@ -176,6 +177,25 @@ const answerKb = (): Keyboard => ({
   inline_keyboard: [[{ text: "Продолжить в приложении", web_app: { url: appUrl(SITE_URL, "/assistant") } }], [{ text: "Новый разговор", callback_data: NEW_CHAT_CALLBACK }]],
 });
 
+/**
+ * Ответ Юни в Telegram: делим на 2–4 сообщения по абзацам (лимит 4096), ссылки и жирный — HTML.
+ * Не принял HTML или после разметки длиннее лимита — эта часть уходит обычным текстом. Кнопки — у последней части.
+ */
+export async function sendLong(chatId: number, text: string, opts: { replyTo?: number; keyboard?: Keyboard; maxParts?: number } = {}): Promise<void> {
+  const parts = splitMessage(text, { limit: 3500, maxParts: opts.maxParts ?? 4 });
+  for (let i = 0; i < parts.length; i++) {
+    const base = {
+      chat_id: chatId,
+      link_preview_options: { is_disabled: true },
+      ...(i === 0 && opts.replyTo ? { reply_parameters: { message_id: opts.replyTo, allow_sending_without_reply: true } } : {}),
+      ...(i === parts.length - 1 && opts.keyboard ? { reply_markup: opts.keyboard } : {}),
+    };
+    const html = mdToTgHtml(parts[i]!);
+    const r = html.length <= TG_TEXT_LIMIT ? await tg("sendMessage", { ...base, text: html, parse_mode: "HTML" }) : { ok: false };
+    if (!r.ok) await tg("sendMessage", { ...base, text: parts[i]! });
+  }
+}
+
 // ── Обработка обновления ──
 
 export async function handleUpdate(u: TgUpdate): Promise<void> {
@@ -268,13 +288,19 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     await send(chatId, NEW_CHAT_TEXT);
     return;
   }
-  if (cmd) {
+  // «/ask вопрос» — вопрос Юни; «/ask» без текста (из меню команд Telegram отправляет её сразу) — открываем поле ответа.
+  const askCmd = cmd?.cmd === "ask" || cmd?.cmd === "savol";
+  if (askCmd && (cmd?.arg ?? "").length < 3) {
+    await tg("sendMessage", { chat_id: chatId, text: "Напиши свой вопрос — Юни ответит. Можно и без команды: просто отправь сообщение.", reply_markup: { force_reply: true, input_field_placeholder: "Вопрос Юни о поступлении" } });
+    return;
+  }
+  if (cmd && !askCmd) {
     await send(chatId, HELP_TEXT);
     return;
   }
 
   // Обычное сообщение — вопрос для AI Advisor.
-  const q = (m.text ?? "").trim();
+  const q = (askCmd ? cmd?.arg ?? "" : m.text ?? "").trim();
   if (!q) return;
   if (!row || !data.profile) {
     await send(chatId, "Чтобы ответить по делу, мне нужен твой профиль. Открой UniHelper и пройди оценку — это 3 минуты.", openKb("Оценить профиль", "/quiz"));
@@ -308,14 +334,10 @@ export async function handleUpdate(u: TgUpdate): Promise<void> {
     if (done) break;
     answer += dec.decode(value, { stream: true });
   }
-  answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").trim().slice(0, 3800);
+  answer = answer.trim();
   const failed = !answer || isBusyReply(answer);
-  await tg("sendMessage", {
-    chat_id: chatId,
-    text: answer || "Не получилось ответить. Попробуй переформулировать вопрос.",
-    link_preview_options: { is_disabled: true },
-    reply_markup: answerKb(),
-  });
+  // Длинный ответ — до 4 сообщений подряд (лимит Telegram 4096 знаков); кнопки — у последнего.
+  await sendLong(chatId, answer || "Не получилось ответить. Попробуй переформулировать вопрос.", { keyboard: answerKb(), maxParts: 4 });
   // Ошибку ИИ в историю не пишем: следующий вопрос пойдёт с прежним разговором.
   if (db && !failed) {
     await saveHistory(db, from.id, row.user_id, appendTurn(history, q, answer, Date.now()));

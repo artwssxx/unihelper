@@ -1,7 +1,7 @@
 // Бот в группах: настройки чата, очки за актив с защитой от спама, рейтинги, приветствие и капча новичков.
 // Чистые функции — без сети и базы (с тестами в groups.test.ts). Сетевые вызовы — lib/server/tgGroups.ts.
 
-import { escapeHtml, type InlineButton, type Keyboard } from "./bot";
+import { escapeHtml, type InlineButton, type Keyboard, type TgMessage } from "./bot";
 
 // ── Настройки чата ──
 
@@ -297,7 +297,7 @@ export const GROUP_HELP = [
   "/top — рейтинг активных (7 дней, 30 дней, всё время)",
   "/me — мои очки и место",
   "/invite — моя ссылка-приглашение в этот чат",
-  "/ask вопрос — Юни ответит о поступлении",
+  "/ask — задать вопрос Юни о поступлении (можно сразу: /ask какой IELTS нужен для GKS?)",
   "/events — ближайшие ивенты UniHelper",
   "",
   "<b>Админам</b>: /settings — настройки, сообщения по расписанию; /setwelcome текст — своё приветствие ({name}, {chat}; off — выключить); /giveaway; /warn, /unwarn (/unwarn all — снять все), /mute 30, /unmute, /ban — ответом на сообщение участника.",
@@ -348,3 +348,27 @@ export function linkReviewCard(o: { id: number; reason?: Review; chatTitle: stri
 /** Строка под карточкой после решения (видят все админы, получившие карточку). */
 export const linkReviewDone = (d: LinkDecision, admin: Person, extra = 0) =>
   `<b>Решено:</b> ${LINK_DECISION[d]}${extra && d !== "ok" ? ` (сообщений: ${extra + 1})` : ""} — ${nameOf(admin)}`;
+
+// ── /ask без вопроса: бот открывает поле ответа, вопрос приходит ответом на его сообщение ──
+
+/** Начало сообщения-приглашения: по нему узнаём ответ на него (Telegram присылает его текст в reply_to_message). */
+export const ASK_PROMPT_MARK = "Юни слушает";
+
+/** Сообщение на «/ask» без текста: ForceReply открывает у этого человека поле ответа с подсказкой. */
+export function askPrompt(firstName?: string | null): { text: string; reply_markup: { force_reply: true; selective: true; input_field_placeholder: string } } {
+  const who = firstName?.trim() ? `${escapeHtml(firstName.trim().slice(0, 40))}, ` : "";
+  return {
+    text: `${ASK_PROMPT_MARK}: ${who}напиши вопрос ответом на это сообщение. Например: какой IELTS нужен для GKS? Что нужно для Sciences Po?`,
+    reply_markup: { force_reply: true, selective: true, input_field_placeholder: "Вопрос Юни о поступлении" },
+  };
+}
+
+/** Ответ на сообщение бота: на приглашение «/ask» — вопрос; на ответ Юни (у него кнопка «Личный план») — уточнение. */
+export function askReplyKind(m: TgMessage, bot: string): "prompt" | "followup" | null {
+  const r = m.reply_to_message;
+  if (!r?.from?.is_bot || !bot || r.from.username?.toLowerCase() !== bot.toLowerCase()) return null;
+  if (r.text?.startsWith(ASK_PROMPT_MARK)) return "prompt";
+  const urls = (r.reply_markup?.inline_keyboard ?? []).flat().map((b) => b.url ?? "");
+  // Кнопка «Личный план» — у последней части ответа; у остальных частей в конце «1/3», «2/3».
+  return urls.some((u) => u.includes("start=group")) || /\n\n\d\/\d$/.test(r.text ?? "") ? "followup" : null;
+}

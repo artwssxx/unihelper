@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SETTINGS, captchaMessage, hasLink, judgeMessage, linkReviewCard, linkReviewDone, msgHash, messageQuality, ownCommand, parseDuration, periodStart, ratingMessage, settingsMessage, settingsOf, textHash, toggleSetting, welcomeText, type MemberSnap, type MsgFacts } from "./groups";
+import { DEFAULT_SETTINGS, captchaMessage, hasLink, judgeMessage, linkReviewCard, linkReviewDone, msgHash, messageQuality, ownCommand, parseDuration, periodStart, ratingMessage, settingsMessage, settingsOf, textHash, toggleSetting, welcomeText, type MemberSnap, type MsgFacts, askPrompt, askReplyKind, ASK_PROMPT_MARK } from "./groups";
 
 const NOW = Date.parse("2026-12-07T10:00:00Z");
 const member = (over: Partial<MemberSnap> = {}): MemberSnap => ({ messages: 50, lastPointAt: null, recent: [], warnings: 0, joinedAt: NOW - 30 * 86400_000, ...over });
@@ -112,5 +112,29 @@ describe("рейтинг, настройки, новички", () => {
     expect(ownCommand("/top@other_bot", "uh_bot")).toBeNull();
     expect(ownCommand("/me", "uh_bot")).toEqual({ cmd: "me", arg: "" });
     expect([parseDuration("30"), parseDuration("2h"), parseDuration("1d"), parseDuration(undefined)]).toEqual([30, 120, 1440, 60]);
+  });
+});
+
+describe("/ask без вопроса и ответы на сообщения Юни", () => {
+  const bot = { id: 1, is_bot: true, username: "unihelperapp_bot" };
+  const msg = (reply: Partial<import("./bot").TgMessage> | null) =>
+    ({ message_id: 2, chat: { id: -1, type: "supergroup" }, text: "какой IELTS для GKS?", ...(reply ? { reply_to_message: { message_id: 1, chat: { id: -1, type: "supergroup" }, ...reply } } : {}) }) as import("./bot").TgMessage;
+
+  it("приглашение открывает поле ответа у спросившего и начинается с метки", () => {
+    const p = askPrompt("Арт");
+    expect(p.text.startsWith(ASK_PROMPT_MARK)).toBe(true);
+    expect(p.text).toContain("Арт");
+    expect(p.reply_markup).toMatchObject({ force_reply: true, selective: true });
+    expect(p.reply_markup.input_field_placeholder.length).toBeLessThanOrEqual(64);
+  });
+
+  it("ответ на приглашение — вопрос, на ответ Юни — уточнение, на другие сообщения бота — ничего", () => {
+    expect(askReplyKind(msg({ from: bot, text: askPrompt("Арт").text }), "unihelperapp_bot")).toBe("prompt");
+    expect(askReplyKind(msg({ from: bot, text: "Ответ Юни…", reply_markup: { inline_keyboard: [[{ text: "Личный план поступления", url: "https://t.me/unihelperapp_bot?start=group" }]] } }), "UniHelperApp_Bot")).toBe("followup");
+    expect(askReplyKind(msg({ from: bot, text: "Первая часть длинного ответа…\n\n1/2" }), "unihelperapp_bot")).toBe("followup");
+    expect(askReplyKind(msg({ from: bot, text: "Рейтинг активных за неделю" }), "unihelperapp_bot")).toBeNull();
+    expect(askReplyKind(msg({ from: { id: 5, first_name: "Аня" }, text: `${ASK_PROMPT_MARK}: подделка` }), "unihelperapp_bot")).toBeNull();
+    expect(askReplyKind(msg({ from: { ...bot, username: "other_bot" }, text: askPrompt().text }), "unihelperapp_bot")).toBeNull();
+    expect(askReplyKind(msg(null), "unihelperapp_bot")).toBeNull();
   });
 });

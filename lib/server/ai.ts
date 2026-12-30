@@ -294,19 +294,22 @@ export async function draftPortfolio(profile: Profile, lang: Lang = "ru") {
  * Ответ Юни в групповом чате (/ask или упоминание бота): профиля спрашивающего нет — коротко и в общем виде.
  * null — ИИ недоступен (бот тогда предлагает открыть личный чат).
  */
-export async function groupAnswer(question: string): Promise<string | null> {
+export async function groupAnswer(question: string, prevAnswer?: string): Promise<string | null> {
   if (!aiEnabled()) return null;
   const lang = detectLang(question) ?? "ru";
+  // Уточнение ответом на ответ Юни: прошлый ответ — контекст (и источник вуза/страны для поиска фактов).
+  const prev = prevAnswer?.trim().slice(0, 2500) ?? "";
+  const history: ChatMessage[] = prev ? [{ role: "user", content: "(предыдущий вопрос в этой ветке)" }, { role: "assistant", content: prev }, { role: "user", content: question.slice(0, 1500) }] : [{ role: "user", content: question.slice(0, 1500) }];
   const system = `${SYSTEM_RULES}
 
-ТЫ В ГРУППОВОМ ЧАТЕ TELEGRAM: профиля спрашивающего нет — отвечай для любого поступающего из Узбекистана, по делу и компактно (до 200 слов): все пути, конкретные шаги и ссылки на источники, без списка разделов сайта. Не проси и не обсуждай личные данные. Для персонального плана предложи написать боту в личку.
-ЯЗЫК ОТВЕТА: ${LANG_NAME[lang]}. ${LANG_RULE[lang]}${await references([{ role: "user", content: question.slice(0, 1500) }], [])}`;
+ТЫ В ГРУППОВОМ ЧАТЕ TELEGRAM: профиля спрашивающего нет — отвечай для любого поступающего из Узбекистана, по делу (обычно до 300 слов; длинный ответ бот сам разделит на несколько сообщений): все пути, конкретные шаги и ссылки на источники, без списка разделов сайта. Не проси и не обсуждай личные данные. Для персонального плана предложи написать боту в личку.${prev ? "\nЭТО УТОЧНЕНИЕ: человек ответил на твой прошлый ответ в чате (он выше в разговоре) — продолжай его, не повторяй." : ""}
+ЯЗЫК ОТВЕТА: ${LANG_NAME[lang]}. ${LANG_RULE[lang]}${await references(prev ? [{ role: "user", content: prev.slice(0, 600) }, { role: "user", content: question.slice(0, 1500) }] : [{ role: "user", content: question.slice(0, 1500) }], [])}`;
   let out = "";
   try {
-    for await (const chunk of ai().stream({ tier: "fast", system, messages: [{ role: "user", content: question.slice(0, 1500) }], maxTokens: 700 })) out += chunk;
+    for await (const chunk of ai().stream({ tier: "fast", system, messages: history, maxTokens: 2600 })) out += chunk;
   } catch (e) {
     console.error("[ai:group]", (e as Error).message);
     return null;
   }
-  return scrubIdentity(lang === "ru" ? fixLanguageSlips(out) : out, lang).replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").trim().slice(0, 3500) || null;
+  return scrubIdentity(lang === "ru" ? fixLanguageSlips(out) : out, lang).trim() || null;
 }
