@@ -177,15 +177,17 @@ function flite(text: string, voice: string): { pcm: Int16Array; sampleRate: numb
   return decodeWav(new Uint8Array(readFileSync(wf)));
 }
 
-/** Реплики части → куски для TTS: подряд идущие реплики не больше двух говорящих, до ~1500 символов, диктор — отдельно. */
+/**
+ * Реплики части → куски для TTS (меньше запросов — бережём бесплатный лимит): подряд идущие реплики не больше двух
+ * говорящих (диктор — тоже говорящий) и до ~1500 символов; кусок заканчивается на паузе (время прочитать вопросы).
+ */
 function chunks(lines: { speaker: string; text: string; pause?: number }[]) {
   const out: { lines: typeof lines; pause: number }[] = [];
   for (const l of lines) {
     const last = out.at(-1);
     const speakers = new Set([...(last?.lines ?? []).map((x) => x.speaker), l.speaker]);
     const len = (last?.lines ?? []).reduce((s, x) => s + x.text.length, 0) + l.text.length;
-    const narr = l.speaker === NARRATOR.id || last?.lines[0].speaker === NARRATOR.id;
-    if (!last || last.pause || narr || speakers.size > 2 || len > 1500) out.push({ lines: [l], pause: l.pause ?? 0 });
+    if (!last || last.pause || speakers.size > 2 || len > 1500) out.push({ lines: [l], pause: l.pause ?? 0 });
     else {
       last.lines.push(l);
       last.pause = l.pause ?? 0;
@@ -205,8 +207,8 @@ async function synth(s: State, p: ListeningPart): Promise<{ file: string; durati
     if (TTS === "flite") {
       for (const l of c.lines) pieces.push(resample(flite(l.text, voiceOf(l.speaker).voice!).pcm, RATE), silence(0.35));
     } else {
-      const style = c.lines[0].speaker === NARRATOR.id ? "neutral, clear and calm, like the announcer on an exam recording" : STYLE[p.n];
-      const turns = c.lines.map((l) => ({ speaker: l.speaker, text: l.text, style }));
+      // Стиль — у каждой реплики свой: диктор ровно, как на записи экзамена, остальные — по типу части.
+      const turns = c.lines.map((l) => ({ speaker: l.speaker, text: l.text, style: l.speaker === NARRATOR.id ? "neutral, clear and calm, like the announcer on an exam recording" : STYLE[p.n] }));
       let a;
       try {
         a = await speak({ turns, voices, provider: TTS as "gemini" | "groq" });
