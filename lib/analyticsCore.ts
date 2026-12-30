@@ -24,6 +24,8 @@ export const EVENT_NAMES = [
   "score_analyze",
   "speaking_start",
   "speaking_done",
+  "interview_start",
+  "interview_done",
   "ai_question",
   "lead_submit",
   "program_add",

@@ -15,7 +15,8 @@ export const TG_TABS: { tab: TgTab; href: string | null; label: string }[] = [
 
 export type TgIcon =
   | "timer" | "spark" | "book" | "cards" | "mic" | "pen" | "refresh" | "note" | "map" | "grad" | "target" | "chart" | "globe"
-  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family";
+  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family"
+  | "chat";
 
 export type TgSection = { key: string; title: string; sub: string; icon: TgIcon; href: string };
 
@@ -26,6 +27,7 @@ export const TG_S = {
   lessons: { key: "lessons", title: "Уроки", sub: "Курсы SAT и IELTS", icon: "book", href: "/lessons" },
   flash: { key: "flash", title: "Флеш-карточки", sub: "Слова и формулы каждый день", icon: "cards", href: "/flashcards" },
   speaking: { key: "speaking", title: "IELTS Speaking", sub: "Ответы голосом с оценкой", icon: "mic", href: "/mocks/speaking" },
+  interview: { key: "interview", title: "Интервью", sub: "Симулятор собеседования", icon: "chat", href: "/interview" },
   essays: { key: "essays", title: "Эссе", sub: "Проверка по 6 критериям", icon: "pen", href: "/essays" },
   review: { key: "review", title: "Повторение ошибок", sub: "Карточки из твоих ошибок", icon: "refresh", href: "/lessons/review" },
   notes: { key: "notes", title: "Заметки", sub: "Конспекты уроков", icon: "note", href: "/lessons/notes" },
@@ -45,15 +47,15 @@ export const TG_S = {
   parent: { key: "parent", title: "Кабинет родителя", sub: "Прогресс ребёнка с его согласия", icon: "family", href: "/parent" },
 } satisfies Record<string, TgSection>;
 
-/** Лист «Учиться» — как в приложении (mobile/src/ui/LearnSheet.tsx): две большие плитки и шесть маленьких. */
+/** Лист «Учиться» — как в приложении (mobile/src/ui/LearnSheet.tsx): две большие плитки и маленькие под ними. */
 export const TG_LEARN_BIG: TgSection[] = [TG_S.mocks, TG_S.yuni];
-export const TG_LEARN_SMALL: TgSection[] = [TG_S.lessons, TG_S.flash, TG_S.speaking, TG_S.essays, TG_S.review, TG_S.notes];
+export const TG_LEARN_SMALL: TgSection[] = [TG_S.lessons, TG_S.flash, TG_S.speaking, TG_S.interview, TG_S.essays, TG_S.review, TG_S.notes];
 
 /** Экран «Ещё» — группы как в приложении (mobile/src/app/(tabs)/more.tsx). «Кабинет родителя» — только родителю. */
 export function tgMoreGroups(parent = false): { title: string; items: TgSection[] }[] {
   return [
     { title: "Поступление", items: [TG_S.plan, TG_S.programs, TG_S.essays, TG_S.activities, TG_S.appReview, TG_S.portfolio] },
-    { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.report] },
+    { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.interview, TG_S.report] },
     { title: "Школа и сообщество", items: [TG_S.diary, TG_S.events, TG_S.community, TG_S.notifications] },
     { title: "Аккаунт", items: parent ? [TG_S.parent, TG_S.profile, TG_S.coins, TG_S.pricing] : [TG_S.profile, TG_S.coins, TG_S.pricing] },
   ];

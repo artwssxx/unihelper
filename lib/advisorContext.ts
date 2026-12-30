@@ -6,6 +6,8 @@ import { countryName } from "./countries";
 import { dueCards } from "./reviewCards";
 import { evaluateProgram, FIT_LABEL_NAMES, FUNDING_LABEL_NAMES } from "./scoring/fit";
 import { criteriaLine, speakingStats } from "./speakingHistory";
+import { interviewStats } from "./interviewHistory";
+import { KIND_LABEL } from "./interviewBank";
 import type { Profile, Program } from "./types";
 import { freshDeadline } from "./deadlines";
 import { hasEnglishTrack, programLangsLabel } from "./languages";
@@ -63,6 +65,13 @@ export function studentSnapshot(d: Partial<Stored>, programs: Program[], profile
       out.push(`- ${fmtDate(speaking.finishedAt)}: IELTS Speaking ≈ ${speaking.overall} (${c})${more}`);
     }
   } else out.push("МОКИ: ещё не проходил.");
+
+  // Симулятор интервью: только баллы 1–5 по критериям (без ответов).
+  const iv = interviewStats(d.interview);
+  if (iv.last) {
+    const crit = iv.criteria.filter((c) => c.last != null).map((c) => `${c.name} ${c.last}`).join(", ");
+    out.push(`ИНТЕРВЬЮ (тренировка /interview, баллы 1–5, не шанс): ${fmtDate(iv.last.finishedAt)} — ${KIND_LABEL[iv.last.kind]}, итог ${n1(iv.last.overall)} из 5 (${crit}); попыток ${iv.count}.`);
+  }
 
   // Эссе: только баллы проверки, не тексты.
   const essays = d.essayDocs ?? [];

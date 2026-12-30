@@ -1,6 +1,7 @@
 import type { Stored } from "./clientStore";
 import { mergeNotes } from "./lessonNotes";
 import { cleanSpeaking } from "./speakingHistory";
+import { cleanInterview } from "./interviewHistory";
 
 // Слияние данных ученика: браузер + аккаунт. Ничего не теряем:
 // истории и списки объединяем, для профиля берём аккаунт, если он там есть.
@@ -92,6 +93,8 @@ export function mergeStates(local: Stored, remote: Stored, preferLocal = false):
       : undefined,
     // Speaking: только баллы; старые записи и записи с другого устройства приводим к одной форме (lib/speakingHistory.ts).
     speaking: remote.speaking || l.speaking ? cleanSpeaking([remote.speaking, l.speaking].flatMap((x) => (Array.isArray(x) ? x : []))) : undefined,
+    // Интервью: только баллы, так же как Speaking (lib/interviewHistory.ts).
+    interview: remote.interview || l.interview ? cleanInterview([remote.interview, l.interview].flatMap((x) => (Array.isArray(x) ? x : []))) : undefined,
     scores: byKey(remote.scores, l.scores, (x) => x.id),
     portfolio: pick("portfolio"),
     role: pick("role"),

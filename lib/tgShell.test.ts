@@ -56,9 +56,9 @@ describe("кнопка «Назад»", () => {
 });
 
 describe("разделы", () => {
-  it("лист «Учиться» — как в приложении: моки и Юни крупно, шесть плиток", () => {
+  it("лист «Учиться» — как в приложении: моки и Юни крупно, ниже плитки", () => {
     expect(TG_LEARN_BIG.map((s) => s.key)).toEqual(["mocks", "yuni"]);
-    expect(TG_LEARN_SMALL.map((s) => s.key)).toEqual(["lessons", "flash", "speaking", "essays", "review", "notes"]);
+    expect(TG_LEARN_SMALL.map((s) => s.key)).toEqual(["lessons", "flash", "speaking", "interview", "essays", "review", "notes"]);
   });
   it("«Кабинет родителя» — только родителю", () => {
     expect(tgMoreGroups(false).flatMap((g) => g.items).some((s) => s.key === "parent")).toBe(false);

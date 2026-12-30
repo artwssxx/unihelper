@@ -33,6 +33,7 @@ export const S = {
   review: { key: "review", title: "Повторение ошибок", sub: "Карточки из твоих ошибок", icon: "refresh", href: "/review" },
   notes: { key: "notes", title: "Заметки", sub: "Конспекты уроков", icon: "pen", href: "/lessons/notes" },
   speaking: { key: "speaking", title: "IELTS Speaking", sub: "Ответы голосом с оценкой", icon: "mic", href: "/mocks/speaking" },
+  interview: { key: "interview", title: "Интервью", sub: "Симулятор собеседования", icon: "chat", web: "/interview" },
   report: { key: "report", title: "Мой результат", sub: "Разбор баллов IELTS и SAT", icon: "check", href: "/mocks/report" },
   essays: { key: "essays", title: "Эссе", sub: "Проверка по 6 критериям", icon: "pen", href: "/essays" },
   activities: { key: "activities", title: "Активности", sub: "Как в Common App, с оценкой", icon: "flame", href: "/activities" },

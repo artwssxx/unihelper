@@ -38,6 +38,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: "/mocks", label: "Моки SAT / IELTS", icon: I.Timer },
       { href: "/lessons", label: "Уроки", icon: I.Play },
       { href: "/flashcards", label: "Карточки", icon: I.Cards },
+      { href: "/interview", label: "Интервью", icon: I.Chat },
     ],
   },
   {
