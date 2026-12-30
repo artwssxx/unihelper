@@ -17,6 +17,7 @@ import { ActionSheet } from "./sheets";
 import { Shell } from "./Shell";
 import { getCommunity, loadMe, rememberProfiles, useCommunity } from "./store";
 import { needCardAlert } from "./tabs";
+import { FriendButton } from "~/features/friends/FriendButton";
 
 // Карточка участника: кто, что ищет, навыки. Контактов нет — только «Написать» внутри UniHelper, жалоба и блокировка.
 
@@ -78,7 +79,7 @@ export function MemberScreen() {
     <Shell right={!isMe ? <RoundBtn glyph="more" label="Ещё" onPress={() => setMenu(true)} /> : undefined}>
       <Animated.View entering={FadeInDown.duration(420)}>
         <Card enamel="navy" style={{ alignItems: "center", gap: 10, paddingVertical: 26 }}>
-          <Avatar name={p.name} id={p.userId} size={88} />
+          <Avatar name={p.name} id={p.userId} avatar={p.avatar} size={88} />
           <Txt v="h2" color="white" noTranslate style={{ textAlign: "center" }}>{p.name}</Txt>
           <Meta p={p} color="white" style={{ opacity: 0.75, textAlign: "center" }} />
           {isMe && <Txt v="tiny" style={{ color: "rgba(255,255,255,0.65)" }}>Так тебя видят другие участники</Txt>}
@@ -116,6 +117,7 @@ export function MemberScreen() {
       ) : !blocked ? (
         <View style={{ gap: 10 }}>
           <Btn title="Написать" glyph="chat" loading={busy} onPress={() => void write()} />
+          <FriendButton userId={p.userId} hasCard={c.hasCard} />
           <View style={{ flexDirection: "row", gap: 10 }}>
             <Btn kind="ghost" title="Пожаловаться" glyph="flag" style={{ flex: 1 }} onPress={() => safety.report({ type: "profile", id: p.userId, blockable: { userId: p.userId, name: p.name } })} />
             <Btn kind="danger" title="Заблокировать" glyph="ban" style={{ flex: 1 }} onPress={() => safety.block(p.userId, p.name)} />

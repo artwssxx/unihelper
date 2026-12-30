@@ -9,7 +9,7 @@ import { scoreProfile } from "@/lib/scoring/strength";
 import { useAuth } from "~/lib/auth";
 import { useCoins } from "~/lib/coins";
 import { SITE, SOCIAL } from "~/lib/config";
-import { api, clearData, refresh, useData } from "~/lib/data";
+import { clearData, refresh, useData } from "~/lib/data";
 import { S, go, openSite, type Section } from "~/lib/nav";
 import { useTheme, type Mode } from "~/theme/ThemeProvider";
 import { Card } from "~/ui/Card";
@@ -21,6 +21,8 @@ import { Txt } from "~/ui/Txt";
 import { Avatar } from "~/ui/Avatar";
 import { ReminderSettingsCard } from "~/features/reminders/Settings";
 import { ConsentRow } from "~/features/analytics/ConsentRow";
+import { AvatarSheet } from "~/features/avatar/AvatarSheet";
+import { loadMyAvatar, useMyAvatar } from "~/features/avatar/store";
 import { LANG_OPTIONS, setLang, tr, trf, useLang, type Lang } from "~/i18n";
 import { fmtDate as fmtLang } from "~/i18n/dates";
 
@@ -44,13 +46,10 @@ export default function More() {
   const name = me?.data.contact?.fullName || me?.user.name || me?.user.email || tr("Ученик");
   const pro = me?.plan === "pro";
   const score = useMemo(() => (me?.data.profile ? scoreProfile(me.data.profile).score : null), [me]);
-  // Аватар — выбор на сайте (/api/me/avatar): рисунок, фото из Telegram или буквы. Вернулись с экрана выбора — обновляем.
-  const [avatar, setAvatar] = useState<string | null>(null);
-  useFocusEffect(useCallback(() => {
-    let off = false;
-    api("/api/me/avatar").then((r) => (r.ok ? r.json() : null)).then((j: { avatar?: string | null } | null) => { if (!off && j) setAvatar(j.avatar ?? null); }).catch(() => {});
-    return () => { off = true; };
-  }, []));
+  // Аватар (/api/me/avatar): рисунок, фото из Telegram/Google, своё фото или буквы — выбор в листе снизу.
+  const { avatar } = useMyAvatar();
+  const [avatarOpen, setAvatarOpen] = useState(false);
+  useFocusEffect(useCallback(() => { void loadMyAvatar(); }, []));
   const out = () => Alert.alert(tr("Выйти из аккаунта?"), tr("Данные останутся в аккаунте — войдёшь снова, и всё будет на месте."), [
     { text: tr("Отмена"), style: "cancel" },
     { text: tr("Выйти"), style: "destructive", onPress: async () => { await signOut(); await clearData(); } },
@@ -60,7 +59,7 @@ export default function More() {
       <Animated.View entering={FadeInDown.duration(450)}>
         <Card enamel="navy" style={{ gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-            <Press onPress={() => openSite("/profile?avatar=1", "Аватар")} haptic="select" accessibilityLabel="Сменить аватар" style={styles.ava}>
+            <Press onPress={() => setAvatarOpen(true)} haptic="select" accessibilityLabel="Сменить аватар" style={styles.ava}>
               <Avatar avatar={avatar} name={name} size={58} />
               <View style={styles.avaPen}><Icon name="pen" size={12} color="#2f62e8" /></View>
             </Press>
@@ -135,6 +134,7 @@ export default function More() {
       <Press onPress={() => openSite("/privacy", "Конфиденциальность")} haptic="select" style={{ alignSelf: "center", paddingVertical: 8 }}>
         <Txt v="tiny" color="faint" style={{ textAlign: "center" }}>UniHelper {Constants.expoConfig?.version ?? ""} · Конфиденциальность</Txt>
       </Press>
+      <AvatarSheet open={avatarOpen} onClose={() => setAvatarOpen(false)} name={name} />
     </Screen>
   );
 }

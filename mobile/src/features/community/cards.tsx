@@ -49,7 +49,7 @@ export function PostCard({ p, i, hasCard, onOpen, onWrite, onMore, onToggle }: {
         </View>
       )}
       <View style={[styles.foot, { borderTopColor: t.line }]}>
-        {p.author ? <Avatar name={p.author.name} id={p.author.userId} size={34} /> : <Avatar name="U" size={34} />}
+        {p.author ? <Avatar name={p.author.name} id={p.author.userId} avatar={p.author.avatar} size={34} /> : <Avatar name="U" size={34} />}
         <View style={{ flex: 1, minWidth: 0 }}>
           <Txt v="small" numberOfLines={1} noTranslate={Boolean(p.author)}>{p.author?.name ?? "Участник"}</Txt>
           {p.author && <Meta p={p.author} />}
@@ -70,7 +70,7 @@ export function PersonCard({ p, i, onOpen, onWrite, onMore }: { p: Person; i: nu
   return (
     <Panel delay={i * 60} onPress={onOpen} onLongPress={p.me ? undefined : onMore} label={p.name}>
       <View style={styles.row}>
-        <Avatar name={p.name} id={p.userId} size={48} />
+        <Avatar name={p.name} id={p.userId} avatar={p.avatar} size={48} />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={styles.row}>
             <Txt v="title" numberOfLines={1} noTranslate style={{ flexShrink: 1 }}>{p.name}</Txt>

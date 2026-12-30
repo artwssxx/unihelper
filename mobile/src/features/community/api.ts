@@ -5,7 +5,7 @@ import { api } from "~/lib/data";
 
 export type Res<T> = { ok: true; status: number; data: T } | { ok: false; status: number; error?: string; message?: string };
 
-async function call<T>(path: string, method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" = "GET", json?: unknown): Promise<Res<T>> {
+export async function call<T>(path: string, method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" = "GET", json?: unknown): Promise<Res<T>> {
   try {
     const res = await api(path, {
       method,

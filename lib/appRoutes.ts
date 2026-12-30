@@ -1,6 +1,8 @@
 // Ссылки сайта (из уведомлений, плана и т. п.) → экраны приложения (пути expo-router в mobile/src/app).
 // Неизвестный путь — null: приложение остаётся на месте, а не открывает сайт. Чистые функции, с тестами.
 
+import { parseFriendCode } from "./friends";
+
 const HOSTS = new Set(["unihelper.net", "www.unihelper.net", "unihelper-eight.vercel.app"]);
 
 /** Путь сайта без адреса: «https://unihelper.net/events#x» → «/events#x»; чужой сайт — null. */
@@ -66,6 +68,17 @@ export function appRouteFor(link: string | null | undefined): string | null {
   if (head === "parent") return "/parent";
   if (head === "join" && parts[1] && ID.test(parts[1])) return `/profile/join?code=${enc(parts[1])}`;
   if (head === "review") return "/app-review";
+  if (head === "timer") return "/timer";
+  if (head === "career") return "/career";
+  // Ссылка друга /f/<код> и страница друзей (уведомления о заявках, ?add=<код> — карточка «добавить в друзья»).
+  if (head === "f") {
+    const code = parseFriendCode(parts[1] ?? "");
+    return code ? `/community/friends?add=${code}` : null;
+  }
+  if (head === "community" && parts[1] === "friends") {
+    const code = parseFriendCode(params.get("add") ?? "");
+    return code ? `/community/friends?add=${code}` : "/community/friends";
+  }
   if (head === "community") {
     const chat = parts[1] === "chats" ? params.get("c") : parts[1] === "chat" ? parts[2] : null;
     if (chat && ID.test(chat)) return `/community/chat/${enc(chat)}`;
@@ -86,7 +99,7 @@ export function siteEquivalent(appPath: string): string {
   const MAP: Record<string, string> = {
     "": "/dashboard", yuni: "/assistant", plan: "/roadmap", pro: "/pricing", "app-review": "/review", more: "/app/more",
     event: "/events", e: "/events", apply: "/events", program: "/programs", unis: "/programs", compare: "/programs",
-    login: "/app/login", auth: "/app/login", quiz: "/quiz", web: "/app/web",
+    login: "/app/login", auth: "/app/login", quiz: "/quiz", web: "/app/web", f: "/community/friends",
   };
   if (head in MAP) return MAP[head];
   if (head === "review") return "/lessons/review";
@@ -94,7 +107,7 @@ export function siteEquivalent(appPath: string): string {
   if (head === "mocks") return parts[1] ? `/mocks/${parts[1] === "run" ? "run" : parts[1]}` : "/mocks";
   if (head === "flashcards") return "/flashcards";
   if (head === "essays") return "/essays";
-  if (head === "community") return "/community";
+  if (head === "community") return parts[1] === "friends" ? "/community/friends" : "/community";
   if (head === "activities") return "/activities";
   if (head === "profile") return "/profile";
   return `/${head}`;

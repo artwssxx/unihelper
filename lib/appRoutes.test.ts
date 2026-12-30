@@ -65,6 +65,20 @@ describe("ссылки сайта → экраны приложения", () => 
     expect(appRouteFor("/support#0f8b2c1a-1111-4222-8333-444455556666")).toBe("/support");
     expect(siteEquivalent("/support")).toBe("/support");
   });
+  it("opens the study timer, career test and friends natively", () => {
+    expect(appRouteFor("/timer")).toBe("/timer");
+    expect(appRouteFor("https://unihelper.net/career")).toBe("/career");
+    expect(appRouteFor("/community/friends")).toBe("/community/friends");
+    expect(appRouteFor("/community/friends?add=k7m2q9xa")).toBe("/community/friends?add=K7M2Q9XA");
+    expect(appRouteFor("/community/friends?add=bad")).toBe("/community/friends");
+    expect(appRouteFor("https://unihelper.net/f/K7M2Q9XA")).toBe("/community/friends?add=K7M2Q9XA");
+    expect(appRouteFor("/f/nope")).toBeNull();
+    expect(siteEquivalent("/community/friends?add=K7M2Q9XA")).toBe("/community/friends");
+    expect(siteEquivalent("/community/chat/abc")).toBe("/community");
+    expect(siteEquivalent("/f/K7M2Q9XA")).toBe("/community/friends");
+    expect(siteEquivalent("/timer")).toBe("/timer");
+    expect(siteEquivalent("/career")).toBe("/career");
+  });
   it("opens a program from ?open=", () => {
     expect(appRouteFor("/programs?open=kr-snu-cs")).toBe("/program/kr-snu-cs");
     expect(appRouteFor("/programs")).toBe("/programs");

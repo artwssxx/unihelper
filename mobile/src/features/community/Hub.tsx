@@ -3,10 +3,10 @@ import { useCallback, useRef, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { openSite } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Floating, Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
+import { loadFriends, useFriends } from "~/features/friends/api";
 import { goBack, go } from "./format";
 import { CardSkeletons, Note, Pills, RoundBtn } from "./kit";
 import { MyCard } from "./MyCard";
@@ -34,7 +34,8 @@ export function CommunityHub() {
   const scrollY = useRef(0);
   const c = useCommunity();
 
-  useFocusEffect(useCallback(() => { void loadMe(); void loadChats(); }, []));
+  const friends = useFriends();
+  useFocusEffect(useCallback(() => { void loadMe(); void loadChats(); void loadFriends(); }, []));
   // Список чатов и число непрочитанных: на вкладке чатов — чаще, иначе — реже (как на сайте, 15 с).
   useLivePoll(loadChats, tab === "chats" ? 8000 : 20000);
 
@@ -66,7 +67,7 @@ export function CommunityHub() {
         <View style={styles.bar}>
           <RoundBtn glyph="back" label="Назад" onPress={goBack} />
           <View style={{ flexDirection: "row", gap: 10 }}>
-            <RoundBtn glyph="people" label="Друзья" onPress={() => openSite("/community/friends", "Друзья")} />
+            <RoundBtn glyph="people" label="Друзья" badge={friends.data?.incoming.length} onPress={() => go("/community/friends")} />
             <RoundBtn glyph="chat" label="Мои чаты" badge={c.unread} onPress={() => pick("chats", true)} />
             <RoundBtn glyph="user" label="Моя карточка" onPress={() => go(paths.card())} />
           </View>

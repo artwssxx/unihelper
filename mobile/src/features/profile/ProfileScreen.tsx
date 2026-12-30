@@ -1,4 +1,3 @@
-import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -16,7 +15,10 @@ import { Press } from "~/ui/Press";
 import { Ring } from "~/ui/Ring";
 import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
+import { AvatarSheet } from "~/features/avatar/AvatarSheet";
+import { useMyAvatar } from "~/features/avatar/store";
 import { ParentsCard } from "~/features/family/ParentsCard";
+import { Avatar } from "~/ui/Avatar";
 import { schoolLinks, type SchoolLink } from "~/features/school/api";
 import { AccountCard, DeleteAccount, TelegramCard } from "./Account";
 import { Certificates } from "./Certificates";
@@ -29,7 +31,6 @@ import { Page, Rise, TopBar } from "./kit";
 // дневник и автообновление, сертификаты IELTS/SAT, другие языки, родители, Telegram, аккаунт и удаление.
 // Анкету (класс, город, GPA, тесты, страны, контакты) правит экран /quiz.
 
-const initials = (s: string) => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
 const gradeLabel = (g: number) => (g <= 11 ? `${g} класс` : `${g - 11} курс`);
 
 export function ProfileScreen() {
@@ -91,10 +92,17 @@ function Hero({ me, profile }: { me: Me; profile: Profile | null }) {
   const name = me.data.contact?.fullName || me.user.name || me.user.email || tr("Ученик");
   const s = useMemo(() => (profile ? scoreProfile(profile) : null), [profile]);
   const meta = profile ? [tr(gradeLabel(profile.grade)), profile.city, majorsLabel(profile)].filter(Boolean).join(" · ") : null;
+  // Аватар — как в профиле сайта: рисунок, фото из Telegram/Google, своё фото или буквы (лист выбора снизу).
+  const { avatar } = useMyAvatar();
+  const [avatarOpen, setAvatarOpen] = useState(false);
   return (
     <Card enamel="navy" style={{ gap: 16 }}>
+      <AvatarSheet open={avatarOpen} onClose={() => setAvatarOpen(false)} name={name} />
       <View style={styles.who}>
-        <LinearGradient colors={["#ffb38a", "#ee7f4f"]} style={styles.ava}><Txt v="h3" style={{ color: "#14214d" }} noTranslate>{initials(name)}</Txt></LinearGradient>
+        <Press onPress={() => setAvatarOpen(true)} haptic="select" accessibilityRole="button" accessibilityLabel="Сменить аватар" style={styles.ava}>
+          <Avatar avatar={avatar} name={name} size={58} />
+          <View style={styles.avaPen}><Glyph name="pen" size={11} color="#2f62e8" /></View>
+        </Press>
         <View style={{ flex: 1, gap: 2 }}>
           <Txt v="h2" color="white" numberOfLines={2} noTranslate>{name}</Txt>
           {meta ? <Txt v="small" style={{ color: "rgba(255,255,255,0.7)" }} numberOfLines={2} noTranslate>{meta}</Txt> : null}
@@ -153,6 +161,7 @@ function Loading() {
 const styles = StyleSheet.create({
   who: { flexDirection: "row", alignItems: "center", gap: 14 },
   ava: { width: 58, height: 58, borderRadius: 29, alignItems: "center", justifyContent: "center" },
+  avaPen: { position: "absolute", right: -2, bottom: -2, width: 22, height: 22, borderRadius: 11, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#14214d" },
   strength: { flexDirection: "row", alignItems: "center", gap: 16 },
   tip: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
   tipNum: { width: 22, height: 22, borderRadius: 11, backgroundColor: "#ffb38a", alignItems: "center", justifyContent: "center", marginTop: 1 },
