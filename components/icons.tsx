@@ -216,3 +216,7 @@ export const More = ({ size = 18, className, color }: P) => (
 export const Refresh = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
 );
+/** Добавить в друзья / «Друзья». */
+export const UserPlus = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="10" cy="8" r="4" /><path d="M3 21c1.4-4 4.2-6 7-6 1.7 0 3.3.6 4.6 1.8" /><path d="M19 13v7M15.5 16.5h7" /></svg>
+);

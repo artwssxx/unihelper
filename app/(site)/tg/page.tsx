@@ -8,6 +8,7 @@ import { finishTelegramLogin } from "@/components/auth/LoginCard";
 import * as I from "@/components/icons";
 import { safePath } from "@/lib/telegram/client";
 import { eventIdFromStart, eventJoinPath } from "@/lib/eventLinks";
+import { friendCodeFromStart, friendsPath } from "@/lib/friends";
 import { getTgThemeMode } from "@/lib/telegramApp";
 import { tgTheme } from "@/lib/tgShell";
 
@@ -21,7 +22,7 @@ type TgWebApp = {
 };
 
 // start_param в Telegram — только [A-Za-z0-9_-]; разделы кодируем короткими именами.
-const START: Record<string, string> = { programs: "/programs", mocks: "/mocks", roadmap: "/roadmap", community: "/community", chats: "/community/chats", quiz: "/quiz", courses: "/lessons" };
+const START: Record<string, string> = { programs: "/programs", mocks: "/mocks", roadmap: "/roadmap", community: "/community", chats: "/community/chats", quiz: "/quiz", courses: "/lessons", friends: "/community/friends" };
 const BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
 // Скрипт Telegram не загрузился за это время (нет сети, блокировка) — показываем выход, а не вечное «Открываем…».
 const LOAD_TIMEOUT_MS = 8000;
@@ -62,10 +63,11 @@ export default function TelegramMiniApp() {
     // Режим кабинета «как приложение» (components/tg) и тема: «Как в Telegram» или выбор ученика в «Ещё».
     if (document.documentElement.dataset.app !== "1") document.documentElement.dataset.tg = "1";
     document.documentElement.dataset.theme = tgTheme(getTgThemeMode(), wa.colorScheme);
-    // startapp=ev_<id> (прямая ссылка на мини-приложение) — сразу запись на этот ивент.
+    // startapp=ev_<id> (прямая ссылка на мини-приложение) — сразу запись на этот ивент; fr_<код> — «добавить в друзья».
     const sp = wa.initDataUnsafe?.start_param ?? "";
     const ev = eventIdFromStart(sp);
-    const to = safePath(new URLSearchParams(location.search).get("to") ?? (ev ? eventJoinPath(ev) : START[sp]) ?? "/dashboard");
+    const fr = friendCodeFromStart(sp);
+    const to = safePath(new URLSearchParams(location.search).get("to") ?? (ev ? eventJoinPath(ev) : fr ? friendsPath(fr) : START[sp]) ?? "/dashboard");
     const ok = await finishTelegramLogin({ mode: "webapp", initData: wa.initData });
     if (ok) router.replace(to);
     else setState("failed");

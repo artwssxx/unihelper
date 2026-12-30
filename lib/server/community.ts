@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { resolveAvatar } from "@/lib/avatars";
 import type { PublicProfile } from "@/lib/community";
 import { getUser, type AuthUser } from "./auth";
 import { supabaseAdmin } from "./supabase";
@@ -18,16 +19,36 @@ export async function communityCtx(req: Request): Promise<Ctx | NextResponse> {
 
 export const isResponse = (x: unknown): x is NextResponse => x instanceof NextResponse;
 
-type ProfileRow = {
+export type ProfileRow = {
   user_id: string; display_name: string; grade: number | null; city: string | null; major: string | null;
   bio: string; skills: string[]; looking_for: string; visible: boolean; hidden_by_admin: boolean;
 };
 
 export const PROFILE_COLS = "user_id,display_name,grade,city,major,bio,skills,looking_for,visible,hidden_by_admin";
 
-export function toPublic(r: ProfileRow): PublicProfile {
-  if (r.hidden_by_admin) return { userId: r.user_id, name: "Участник", grade: null, city: null, major: null, bio: "", skills: [], lookingFor: "" };
-  return { userId: r.user_id, name: r.display_name, grade: r.grade, city: r.city, major: r.major, bio: r.bio, skills: r.skills ?? [], lookingFor: r.looking_for };
+export function toPublic(r: ProfileRow, avatar: string | null = null): PublicProfile {
+  if (r.hidden_by_admin) return { userId: r.user_id, name: "Участник", grade: null, city: null, major: null, bio: "", skills: [], lookingFor: "", avatar: null };
+  return { userId: r.user_id, name: r.display_name, grade: r.grade, city: r.city, major: r.major, bio: r.bio, skills: r.skills ?? [], lookingFor: r.looking_for, avatar };
+}
+
+/**
+ * Аватары участников (выбор в user_state.avatar + фото в avatar_url) — для карточек, чатов и друзей.
+ * До миграции 0052 колонки avatar нет: запрос падает — показываем буквы имени.
+ */
+export async function avatarsFor(db: SupabaseClient, ids: (string | null)[]): Promise<Map<string, string | null>> {
+  const uniq = [...new Set(ids.filter((x): x is string => Boolean(x)))];
+  const map = new Map<string, string | null>();
+  if (!uniq.length) return map;
+  const { data, error } = await db.from("user_state").select("user_id,avatar,avatar_url").in("user_id", uniq);
+  if (error) return map;
+  for (const r of (data ?? []) as { user_id: string; avatar: string | null; avatar_url: string | null }[]) map.set(r.user_id, resolveAvatar(r.avatar, r.avatar_url));
+  return map;
+}
+
+/** Строки карточек → публичные карточки с аватарами (скрытым модератором аватар не показываем). */
+export async function publicWithAvatars(db: SupabaseClient, rows: ProfileRow[]): Promise<PublicProfile[]> {
+  const avatars = await avatarsFor(db, rows.filter((r) => !r.hidden_by_admin).map((r) => r.user_id));
+  return rows.map((r) => toPublic(r, avatars.get(r.user_id) ?? null));
 }
 
 export async function profilesFor(db: SupabaseClient, ids: (string | null)[]): Promise<Map<string, PublicProfile>> {
@@ -35,7 +56,7 @@ export async function profilesFor(db: SupabaseClient, ids: (string | null)[]): P
   const map = new Map<string, PublicProfile>();
   if (!uniq.length) return map;
   const { data } = await db.from("community_profiles").select(PROFILE_COLS).in("user_id", uniq);
-  for (const r of (data ?? []) as ProfileRow[]) map.set(r.user_id, toPublic(r));
+  for (const p of await publicWithAvatars(db, (data ?? []) as ProfileRow[])) map.set(p.userId, p);
   return map;
 }
 

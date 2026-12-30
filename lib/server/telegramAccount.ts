@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { safePhotoUrl } from "@/lib/avatars";
 import type { TgUser } from "./telegramAuth";
 
 /**
@@ -17,7 +18,9 @@ export async function telegramLoginTokenHash(db: SupabaseClient, tg: TgUser): Pr
     if (mail && !mail.endsWith("@telegram.unihelper.app")) {
       const link = await db.auth.admin.generateLink({ type: "magiclink", email: mail });
       if (!link.error && link.data.properties?.hashed_token) {
-        await db.from("user_state").update({ telegram_username: tg.username ?? null }).eq("user_id", owner.user_id);
+        // Фото профиля Telegram — для аватара «фото из Telegram» (показывается, только если ученик сам его выберет).
+        const photo = safePhotoUrl(tg.photo_url);
+        await db.from("user_state").update({ telegram_username: tg.username ?? null, ...(photo ? { avatar_url: photo } : {}) }).eq("user_id", owner.user_id);
         return link.data.properties.hashed_token;
       }
       console.error("[tg login] linked", link.error?.message);
@@ -27,7 +30,8 @@ export async function telegramLoginTokenHash(db: SupabaseClient, tg: TgUser): Pr
   const email = `tg${tg.id}@telegram.unihelper.app`;
   const name = [tg.first_name, tg.last_name].filter(Boolean).join(" ") || tg.username || "Telegram";
   // Фото есть только у входа через виджет/мини-приложение; из бота его нет — тогда прежнее фото не трогаем.
-  const photo = tg.photo_url ? { avatar_url: tg.photo_url } : {};
+  const photoUrl = safePhotoUrl(tg.photo_url);
+  const photo = photoUrl ? { avatar_url: photoUrl } : {};
   const meta = { full_name: name, telegram_id: tg.id, telegram_username: tg.username ?? null, provider: "telegram", ...photo };
   const created = await db.auth.admin.createUser({ email, email_confirm: true, user_metadata: { avatar_url: null, ...meta } });
   if (created.error && !/already|registered|exists/i.test(created.error.message)) {

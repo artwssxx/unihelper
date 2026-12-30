@@ -40,6 +40,7 @@ export const S = {
   portfolio: { key: "portfolio", title: "Портфолио", sub: "Свой сайт-портфолио", icon: "globe", href: "/portfolio" },
   diary: { key: "diary", title: "Дневник", sub: "Оценки, расписание, домашка", icon: "book", href: "/diary" },
   community: { key: "community", title: "Комьюнити", sub: "Команды и проекты", icon: "people", href: "/community" },
+  friends: { key: "friends", title: "Друзья", sub: "Одноклассники, чаты, ивенты вместе", icon: "people", web: "/community/friends" },
   notifications: { key: "notifications", title: "Уведомления", sub: "Ответы, заявки, билеты", icon: "bell", href: "/notifications" },
   applications: { key: "applications", title: "Мои заявки", sub: "Статусы и ответы организаторов", icon: "send", href: "/notifications?tab=apps" },
   parent: { key: "parent", title: "Кабинет родителя", sub: "Прогресс ребёнка с его согласия", icon: "people", href: "/parent" },

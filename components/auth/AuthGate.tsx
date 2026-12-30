@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import LoginCard from "@/components/auth/LoginCard";
 import EventInvite from "@/components/events/EventInvite";
 import { eventIdFromPath } from "@/lib/eventLinks";
+import { friendCodeFromPath } from "@/lib/friends";
 import * as I from "@/components/icons";
 import { useAuth } from "@/lib/auth";
 import { useStore } from "@/lib/clientStore";
@@ -75,10 +76,18 @@ function Waiting({ text }: { text: string }) {
 function LoginScreen({ path, full }: { path: string; full: string }) {
   const about = ABOUT.find((a) => path === a.prefix || path.startsWith(a.prefix + "/"));
   const eventId = eventIdFromPath(full);
+  // Пришёл по ссылке друга (/f/<код>): кто зовёт, покажем после входа — без входа имён участников не раскрываем.
+  const friendInvite = Boolean(friendCodeFromPath(full));
   return (
     <div className="mx-auto grid max-w-[1040px] items-start gap-6 lg:grid-cols-[1fr_440px]">
       {/* Пришёл по ссылке записи на ивент — ивент первым (и на телефоне), чтобы было видно, ради чего вход. */}
       {eventId && <div className="order-first lg:col-span-2"><EventInvite id={eventId} stage="login" /></div>}
+      {friendInvite && (
+        <div className="order-first flex items-center gap-3 rounded-2xl border-2 border-primary bg-surface p-4 lg:col-span-2">
+          <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary-soft text-primary"><I.UserPlus size={20} /></span>
+          <p className="text-sm text-body"><b className="text-ink">Тебя зовут в друзья в UniHelper.</b> Войди или зарегистрируйся — после этого откроется карточка друга с кнопкой «Добавить в друзья».</p>
+        </div>
+      )}
       <section className="space-y-5 pt-2">
         <div className="eyebrow">{about ? about.title.toUpperCase() : "UNIHELPER"}</div>
         <h1 className="text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-[42px]">

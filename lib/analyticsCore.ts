@@ -45,6 +45,10 @@ export const EVENT_NAMES = [
   "community_post",
   "community_message",
   "community_org_create",
+  "friend_request",
+  "friend_accept",
+  "event_invite",
+  "avatar_set",
   "portfolio_publish",
   "telegram_link_start",
   "pro_payment",
@@ -93,6 +97,7 @@ export function sanitizePath(path: string): string {
     .replace(/^\/join\/[^/]+/, "/join/[code]")
     .replace(/^\/cert\/[^/]+/, "/cert/[code]")
     .replace(/^\/r\/[^/]+/, "/r/[code]")
+    .replace(/^\/f\/[^/]+/, "/f/[code]")
     .replace(/^\/flashcards\/(?!new(?:\/|$))[^/]+/, "/flashcards/[id]")
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "[id]")
     // Длинные числа (Telegram ID, телефоны) — шаблоном.

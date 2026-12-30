@@ -6,6 +6,7 @@ const MAP: Record<Key, (p: { size?: number; className?: string }) => React.React
   timer: I.Timer, spark: I.Spark, book: I.Book, cards: I.Cards, mic: I.Mic, pen: I.Pen, refresh: I.Refresh, note: I.Note,
   map: I.MapIcon, grad: I.Grad, target: I.Target, chart: I.Chart, globe: I.Globe, check: I.Check, calendar: I.Calendar,
   users: I.Users, bell: I.Bell, user: I.User, coin: I.Coin, card: I.Card, family: I.Family,
+  friends: I.UserPlus,
 };
 
 export default function TgIcon({ name, size = 20, className }: { name: Key; size?: number; className?: string }) {

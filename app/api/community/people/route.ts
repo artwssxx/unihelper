@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { blockedSet, communityCtx, isResponse, PROFILE_COLS, toPublic } from "@/lib/server/community";
+import { avatarsFor, blockedSet, communityCtx, isResponse, PROFILE_COLS, publicWithAvatars, toPublic } from "@/lib/server/community";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -19,7 +19,8 @@ export async function GET(req: Request) {
       blockedSet(c.db, c.user.id),
     ]);
     if (!row || blockedIds.has(id)) return NextResponse.json({ error: "not_found" }, { status: 404 });
-    return NextResponse.json({ item: { ...toPublic(row), me: row.user_id === c.user.id } });
+    const avatar = (await avatarsFor(c.db, [id])).get(id) ?? null;
+    return NextResponse.json({ item: { ...toPublic(row, avatar), me: row.user_id === c.user.id } });
   }
   const q = (url.searchParams.get("q") ?? "").trim().toLowerCase().slice(0, 60);
   const major = (url.searchParams.get("major") ?? "").trim().slice(0, 40);
@@ -29,14 +30,14 @@ export async function GET(req: Request) {
   if (error) return NextResponse.json({ error: "db" }, { status: 500 });
   const blocked = await blockedSet(c.db, c.user.id);
   const words = q.split(/\s+/).filter(Boolean);
-  const items = (data ?? [])
+  const rows = (data ?? [])
     .filter((r) => !blocked.has(r.user_id))
     .filter((r) => {
       if (!words.length) return true;
       const hay = [r.display_name, r.city, r.bio, r.looking_for, ...(r.skills ?? [])].join(" ").toLowerCase();
       return words.every((w) => hay.includes(w));
     })
-    .slice(0, 60)
-    .map((r) => ({ ...toPublic(r), me: r.user_id === c.user.id }));
+    .slice(0, 60);
+  const items = (await publicWithAvatars(c.db, rows)).map((p) => ({ ...p, me: p.userId === c.user.id }));
   return NextResponse.json({ items });
 }

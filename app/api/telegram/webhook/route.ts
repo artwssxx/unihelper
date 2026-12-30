@@ -5,6 +5,7 @@ import { botEnabled, handleUpdate, webhookSecret } from "@/lib/server/tgBot";
 import { handleStaffUpdate } from "@/lib/server/tgStaff";
 import { handleApplicationUpdate } from "@/lib/server/tgApplications";
 import { handleEventsUpdate } from "@/lib/server/tgEvents";
+import { handleFriendsUpdate } from "@/lib/server/tgFriends";
 import { handleSchoolUpdate } from "@/lib/server/tgSchool";
 import { handleGroupUpdate } from "@/lib/server/tgGroups";
 import { handlePostsUpdate } from "@/lib/server/tgPosts";
@@ -47,6 +48,8 @@ export async function POST(req: Request) {
       if (await handleStaffUpdate(update)) return;
       // Ивенты для учеников: лента, запись, подписка по направлениям.
       if (await handleEventsUpdate(update)) return;
+      // Ссылка «добавь меня в друзья» (/start fr_<код>).
+      if (await handleFriendsUpdate(update)) return;
       // Дневник: расписание, домашка, GPA, напоминание об уроках на завтра.
       if (await handleSchoolUpdate(update)) return;
       await handleUpdate(update);

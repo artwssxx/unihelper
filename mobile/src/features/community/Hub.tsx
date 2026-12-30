@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { openSite } from "~/lib/nav";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Floating, Sky } from "~/ui/Sky";
 import { Txt } from "~/ui/Txt";
@@ -65,6 +66,7 @@ export function CommunityHub() {
         <View style={styles.bar}>
           <RoundBtn glyph="back" label="Назад" onPress={goBack} />
           <View style={{ flexDirection: "row", gap: 10 }}>
+            <RoundBtn glyph="people" label="Друзья" onPress={() => openSite("/community/friends", "Друзья")} />
             <RoundBtn glyph="chat" label="Мои чаты" badge={c.unread} onPress={() => pick("chats", true)} />
             <RoundBtn glyph="user" label="Моя карточка" onPress={() => go(paths.card())} />
           </View>

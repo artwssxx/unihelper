@@ -27,7 +27,7 @@ export async function GET(req: Request) {
       const peerId = ch.kind === "direct" ? (peers.find((p) => p.chat_id === ch.id)?.user_id ?? null) : null;
       const title = ch.kind === "org" ? (orgs ?? []).find((o) => o.id === ch.org_id)?.name ?? "Организация" : (peerId && people.get(peerId)?.name) || "Участник";
       return {
-        id: ch.id, kind: ch.kind, title, peerId,
+        id: ch.id, kind: ch.kind, title, peerId, peerAvatar: peerId ? (people.get(peerId)?.avatar ?? null) : null,
         lastMessage: own[0]?.body.slice(0, 120) ?? null,
         lastMessageAt: own[0]?.created_at ?? ch.last_message_at,
         unread: own.filter((m) => m.user_id !== c.user.id && m.created_at > readAt).length,

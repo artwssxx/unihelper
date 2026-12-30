@@ -15,7 +15,8 @@ export const TG_TABS: { tab: TgTab; href: string | null; label: string }[] = [
 
 export type TgIcon =
   | "timer" | "spark" | "book" | "cards" | "mic" | "pen" | "refresh" | "note" | "map" | "grad" | "target" | "chart" | "globe"
-  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family";
+  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family"
+  | "friends";
 
 export type TgSection = { key: string; title: string; sub: string; icon: TgIcon; href: string };
 
@@ -38,6 +39,7 @@ export const TG_S = {
   diary: { key: "diary", title: "Дневник", sub: "Оценки, расписание, домашка", icon: "book", href: "/diary" },
   events: { key: "events", title: "Ивенты", sub: "Олимпиады, MUN, хакатоны", icon: "calendar", href: "/events" },
   community: { key: "community", title: "Комьюнити", sub: "Команды и проекты", icon: "users", href: "/community" },
+  friends: { key: "friends", title: "Друзья", sub: "Одноклассники, чаты, ивенты вместе", icon: "friends", href: "/community/friends" },
   notifications: { key: "notifications", title: "Уведомления", sub: "Ответы, заявки, билеты", icon: "bell", href: "/notifications" },
   profile: { key: "profile", title: "Профиль и оценки", sub: "eMaktab, EMIS, сертификаты, родители", icon: "user", href: "/profile" },
   coins: { key: "coins", title: "UniCoins", sub: "Задания, награды, магазин", icon: "coin", href: "/coins" },
@@ -54,7 +56,7 @@ export function tgMoreGroups(parent = false): { title: string; items: TgSection[
   return [
     { title: "Поступление", items: [TG_S.plan, TG_S.programs, TG_S.essays, TG_S.activities, TG_S.appReview, TG_S.portfolio] },
     { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.report] },
-    { title: "Школа и сообщество", items: [TG_S.diary, TG_S.events, TG_S.community, TG_S.notifications] },
+    { title: "Школа и сообщество", items: [TG_S.diary, TG_S.events, TG_S.community, TG_S.friends, TG_S.notifications] },
     { title: "Аккаунт", items: parent ? [TG_S.parent, TG_S.profile, TG_S.coins, TG_S.pricing] : [TG_S.profile, TG_S.coins, TG_S.pricing] },
   ];
 }

@@ -87,7 +87,7 @@ export default function OrgPage() {
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {d.members.map((m) => (
             <div key={m.profile.userId} className="card flex items-center gap-3">
-              <Avatar name={m.profile.name} />
+              <Avatar name={m.profile.name} avatar={m.profile.avatar} />
               <div className="min-w-0">
                 <div className="truncate font-bold"><span translate="no">{m.profile.name}</span>{m.role === "owner" && <span className="ml-1.5 text-xs font-semibold text-muted">создатель</span>}</div>
                 <div className="truncate text-xs text-muted">{personMeta(m.profile)}</div>
