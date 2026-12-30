@@ -1,0 +1,1554 @@
+[
+  {
+    "key": "nl-tu-delft",
+    "name": "Delft University of Technology",
+    "aliases": [
+      "TU Delft",
+      "Technische Universiteit Delft",
+      "Delft University of Technology",
+      "Delft Technical University",
+      "Делфтский технический университет",
+      "Дельфтский технический университет",
+      "ТУ Делфт",
+      "ТУ Дельфт",
+      "Delft texnika universiteti"
+    ],
+    "country": "NL",
+    "city": "Делфт",
+    "site": "https://www.tudelft.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-tu-delft-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача на бакалавриат — через Studielink (на studielink.nl заполняют личные данные и сведения о прежнем образовании); сбор за рассмотрение заявки — €100, не возвращается.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/application-procedure",
+        "excerpt": "Apply in Studielink Log into Studielink.nl Fill out your personal details and previous education details … Application fee A non-refundable application fee of €100 applies to all applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Срок подачи на бакалавриат с иностранным аттестатом: программы numerus clausus — с 15 октября по 15 января, остальные программы — с 15 октября по 1 апреля.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/dates-deadlines",
+        "excerpt": "Regular BSc programmes 15 October - 1 April Application period for regular BSc programmes. … Numerus Clausus BSc programmes 15 October - 15 January Application period for Numerus Clausus BSc programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С отбором (numerus clausus) идут Aerospace Engineering, Architecture, Urbanism and Building Sciences, Clinical Technology и Computer Science and Engineering: срок подачи — 15 января, результаты отбора — в середине апреля.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/numerus-clausus-programmes",
+        "excerpt": "It concerns: Aerospace Engineering Architecture, Urbanism and Building Sciences Clinical Technology Computer Science and Engineering The application deadline for all Numerus Clausus programmes is 15 January (23:59 CET). … The results of the selection process are announced in mid-April.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке стран TU Delft нет. Например, российский аттестат не считается равным нидерландскому VWO — нужен минимум первый курс (60 ECTS) бакалавриата BSc/BEng в аккредитованном университете.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/country-specific-requirements",
+        "excerpt": "Russia* This secondary school diploma is not considered equivalent to the Dutch pre-university (VWO) diploma. … To be eligible for admission, you must have successfully completed at least the first year (60 ECTS) of a Bachelor of Science (BSc) or Bachelor of Engineering (BEng) programme at an accredited academic university.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Своего подготовительного года (Foundation Year) у TU Delft нет; foundation-программы Holland ISC, OnCampus Amsterdam (UvA), EF и других ненидерландских провайдеров не принимаются.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements",
+        "excerpt": "Please note that TU Delft does not offer a Foundation Year programme itself … Please note that TU Delft does not accept Foundation Year programmes offered by Holland International Study Centre (Holland ISC), OnCampus Amsterdam (University of Amsterdam), Education First (EF), or any other non-Dutch provider.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для бакалавриата на английском (Aerospace Engineering и Computer Science and Engineering — английские треки, Earth, Climate and Technology, Nanobiology) нужен IELTS Academic не ниже 6.5.",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements",
+        "excerpt": "Language Requirements English taught BSc programmes: Aerospace Engineering (English track), Computer Science and Engineering (English track), Earth, Climate and Technology, Nanobiology. … IELTS (Academic version) with an overall band score of at least 6.5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата на нидерландском нужно хорошее владение нидерландским языком (например, сертификат NT2-II).",
+        "source_url": "https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements",
+        "excerpt": "Dutch language requirements: A good command of the Dutch language is required. … Staatsexamen Nederlands als Tweede Taal - Programma II (NT2-II) certificate.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Студенты без гражданства ЕС/ЕЭЗ, Швейцарии или Суринама платят institutional rate: бакалавриат — €19 906 за 2026/2027 и €20 563 за 2027/2028 учебный год.",
+        "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances",
+        "excerpt": "You pay the institutional rate if you do not have any of the following nationalities: Dutch or that of another EU/EEA country, Swiss, or Surinamese … Institutional rate 2026/2027 2027/2028 Institutional rate BSc € 19.906 MSc € 25.633 BSc € 20.563",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tu-delft-aid",
+        "field": "aid",
+        "level": "master",
+        "text": "Собственные стипендии TU Delft — для магистратуры: 16 полных стипендий на обычные MSc-программы (фонд Justus & Louise van Effen).",
+        "source_url": "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/scholarships",
+        "excerpt": "We offer 16 full scholarships for our regular MSc programmes from the Justus & Louise van Effen Excellence foundation",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-uva",
+    "name": "University of Amsterdam",
+    "aliases": [
+      "UvA",
+      "Universiteit van Amsterdam",
+      "University of Amsterdam",
+      "Амстердамский университет",
+      "Университет Амстердама",
+      "Амстердамский университет UvA",
+      "Amsterdam universiteti"
+    ],
+    "country": "NL",
+    "city": "Амстердам",
+    "site": "https://www.uva.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-uva-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Английский трек бакалавриата Economics and Business Economics — numerus fixus: ограниченное число мест, отбор и ранний срок подачи — 15 января 2027.",
+        "source_url": "https://www.uva.nl/en/bachelors/bachelorsprogrammes/economics--business-economics/application-and-admission",
+        "excerpt": "The English track has a numerus fixus (enrolment restriction). This means there is a limited number of places, a selection procedure and an early application deadline of 15 January 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат PPLE (набор сентябрь 2027): заявку в Studielink можно подать с 1 октября, полный пакет через портал SIS — до 1 февраля, 23:59 CET.",
+        "source_url": "https://pple.uva.nl/how-to-apply/planning",
+        "excerpt": "Applicants can submit an enrolment request via Studielink ( www.studielink.nl ) as of 1 October. … Candidates who submit their complete application via the SIS portal* before 1 February, 23.59 (CET) will be considered for admission for the September 2027 intake round.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "PPLE: второй тур 19–26 марта — онлайн-тест, учебный и финансовый план; вступительный экзамен — 27 марта, 14:00–16:00 CET, дата не переносится.",
+        "source_url": "https://pple.uva.nl/how-to-apply/planning",
+        "excerpt": "19 - 26 March: second round - online test, study plan, financial plan 26 March 17.00 CET: deadline study plan and financial plan 27 March: entrance exam, 14.00-16.00 CET (this date is not flexible",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "PPLE: приёмная комиссия во вторую неделю апреля отбирает кандидатов на интервью; интервью проходят с 10 по 27 апреля.",
+        "source_url": "https://pple.uva.nl/how-to-apply/planning",
+        "excerpt": "The Admissions Committee convenes in the second week of April to select the candidates who are invited for the interview round. … The interviews are scheduled from 10 April - 27 April.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "PPLE: IELTS Academic не ниже 7.0 (не больше одной части на 6.5) или TOEFL iBT (шкала 0–120) не ниже 100: reading 24, listening 22, writing 24, speaking 25.",
+        "source_url": "https://pple.uva.nl/how-to-apply/entry-requirements/english-language-requirements",
+        "excerpt": "TOEFL iBT 0 - 120 : minimum total score 100; minimum score for the reading test 24, listening test 22, writing test 24 and speaking test 25. … IELTS academic: overall score of 7.0, and not more than one subscore on 6.5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "PPLE: требование по математике можно подтвердить тестом, в том числе SAT — от 600 по математике; тем, кому нужна виза или вид на жительство, — подтвердить до 1 мая.",
+        "source_url": "https://pple.uva.nl/how-to-apply/entry-requirements/mathematics-requirements",
+        "excerpt": "International: SAT reasoning test : minimum score of 600 on math section PPLE institution code 7932 for SAT Non-EEA applicants For immigration purposes, all students who are required to apply for a visa or residence permit must demonstrate that they will meet the mathematics requirement before 1 May .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-uva-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "PPLE, 2027–2028: для студентов не из ЕС/ЕЭЗ — €19 200 в год (для граждан Нидерландов и ЕС/ЕЭЗ — €5 819).",
+        "source_url": "https://pple.uva.nl/how-to-apply/tuition-fees-and-costs",
+        "excerpt": "The tuition fees for the academic year 2027-2028 are: Dutch and EU/EEA students €5,819 per year Non-EU/EEA students € 19,200 per year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-leiden",
+    "name": "Leiden University",
+    "aliases": [
+      "Universiteit Leiden",
+      "Leiden University",
+      "University of Leiden",
+      "Лейденский университет",
+      "Университет Лейдена",
+      "Лейден университет",
+      "Leiden universiteti"
+    ],
+    "country": "NL",
+    "city": "Лейден",
+    "site": "https://www.universiteitleiden.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-leiden-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат International Relations and Organisations: заявку подают сначала в Studielink (национальный портал), затем в uSis (портал Лейденского университета).",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations/admission-and-application/application-selection-and-placement",
+        "excerpt": "Apply for the programme first in Studielink (the Dutch online higher education enrollment portal) then in uSis (Leiden University’s online application portal).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат: программы numerus fixus (ограниченный набор) — до 15 января; программы с обязательным matching — до 1 мая, а тем, кому нужна виза или вид на жительство, — до 1 апреля.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/admission-and-application/bachelors/application-deadlines",
+        "excerpt": "Bachelor’s programmes with a numerus fixus (limited places) The application deadline is 15 January … Bachelor’s programmes with a (compulsory) matching module The application deadline is 1 May . If you require a visa and/or residence permit to study in the Netherlands, the deadline is 1 April .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов Лейдена нет; это не означает автоматический отказ. Если минимальные требования не выполнены, путь — сначала минимум год бакалавриата в исследовательском университете своей страны.",
+        "source_url": "https://www.universiteitleiden.nl/binaries/content/assets/algemeen/onderwijs/general-admission-diploma-requirements.pdf",
+        "excerpt": "If your country is not included on the Admissions Office’s list, this does not mean that you will automatically be refused admission. … If you do not (expect to) meet the minimum requirements, an alternative pathway to admission can be to first complete at least one year of a bachelor’s programme at a research university in your country",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат International Relations and Organisations: IELTS Academic не ниже 6.0 и не ниже 6.0 по каждой части.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations/admission-and-application/admission-requirements",
+        "excerpt": "IELTS - Academic modules only, on paper or on computer. Minimum score of 6.0 overall and 6.0 for each separate component.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "International Relations and Organisations (набор 2027): для отбора средний балл нужно загрузить в uSis до 31 января 2027, 23:59 CET.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations/admission-and-application/application-selection-and-placement",
+        "excerpt": "Step 2: Submit your grade average What? Submit your grade average. When? Deadline for submitting grade average: 31 January 2027, 23:59 CET.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "International Relations and Organisations: numerus fixus — 400 мест; номер в рейтинге приходит из Studielink 15 апреля 2027.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/political-science/international-relations-and-organisations/admission-and-application/application-selection-and-placement",
+        "excerpt": "On 15 April 2027 you will receive your ranking number from Studielink by e-mail. … Initially, places are offered to candidates with a ranking number between 1 and 400 (which equals the numerus fixus).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-leiden-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для студентов не из ЕЭЗ, Суринама и Швейцарии, 2027–2028: факультеты археологии, гуманитарных, социальных и поведенческих наук — €14 700, факультет естественных наук — €19 200.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/admission-and-application/bachelors/tuition-fee",
+        "excerpt": "Institutional tuition fee for students who are not nationals of an EEA country, Suriname or Switzerland Faculty Tariffs academic year 2027-2028 Faculty of Archaeology €14,700 Faculty of Humanities €14,700 … Faculty of Social and Behavioural Sciences €14,700 Faculty of Science €19,200",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-utrecht",
+    "name": "Utrecht University",
+    "aliases": [
+      "Universiteit Utrecht",
+      "Utrecht University",
+      "University of Utrecht",
+      "Утрехтский университет",
+      "Университет Утрехта",
+      "Утрехт университет",
+      "Utrext universiteti",
+      "Utrecht universiteti"
+    ],
+    "country": "NL",
+    "city": "Утрехт",
+    "site": "https://www.uu.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-utrecht-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Порядок подачи на бакалавриат: выбрать программу и проверить требования и сроки, подать заявку на зачисление в Studielink, затем загрузить документы и оплатить сбор в OSIRIS Online Application.",
+        "source_url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/application-procedure",
+        "excerpt": "Choose your bachelor’s programme and read the entry requirements Check the deadlines Prepare your documents Submit an enrolment application in Studielink Upload your documents and pay the application fee in OSIRIS Online Application",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за подачу заявки на бакалавриат — €100, не возвращается; без оплаты заявку не рассматривают.",
+        "source_url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/fees/application-fee",
+        "excerpt": "You must pay an application fee of €100 to apply. Applications made without the fee being paid will not be considered. The application fee is non-refundable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат History: для студентов не из ЕС заявка должна поступить и быть обработана до 1 апреля, для студентов из ЕС — до 1 мая (сроки у каждой программы свои).",
+        "source_url": "https://www.uu.nl/en/bachelors/history/application-and-admission",
+        "excerpt": "Deadlines: non-EU students: the latest date by which we can receive and process your application is 1 April . … EU students: the latest date by which we can receive and process your application is 1 May .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат, равный нидерландскому VWO. Узбекистана в списке эквивалентности нет; аттестат не из списка всё же может быть признан равным VWO, но тогда могут быть дополнительные требования к предметам и оценкам.",
+        "source_url": "https://www.uu.nl/sites/default/files/UU-DiplomaEquivalencyList%20Bronbestand%20voor%20website%20Update%2027%20October%202026.pdf",
+        "excerpt": "International applicants should have a foreign equivalent of the Dutch VWO-Diploma (pre-university education). … If your diploma is not listed, it may still be an equivalent of the Dutch VWO-Diploma, but additional requirements regarding subjects taken and grades obtained may apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Уровень EMI-ready (его требуют, например, на бакалавриате History): IELTS Academic не ниже 6.0 (speaking 5.5, listening 6.0, reading 6.0, writing 5.5) или TOEFL iBT не ниже 83 (тесты до 21.01.2026).",
+        "source_url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/english-language-requirements/emi-ready",
+        "excerpt": "Overall band score Speaking Listening Reading Writing IELTS Academic*^ 6.0 5.5 6.0 6.0 5.5 TOEFL iBT (including Home Edition)*~ Scores for tests taken before 21 January 2026 83 16 17 18 16",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ уровня EMI-advanced: IELTS Academic не ниже 7.0 (каждая часть от 6.5) или TOEFL iBT не ниже 100 (тесты до 21.01.2026).",
+        "source_url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/english-language-requirements/emi-advanced",
+        "excerpt": "Overall band score Speaking Listening Reading Writing IELTS Academic*^ 7.0 6.5 6.5 6.5 6.5 TOEFL iBT (including Home Edition)*~ Scores for tests taken before 21 January 2026 100 25 22 24 24",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-utrecht-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия бакалавриата PPE (Philosophy, Politics and Economics) — в среднем €2000; это не полная стипендия, а компенсация расходов на учебные материалы.",
+        "source_url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/scholarships-and-grants/philosophy-politics-and-economics-scholarship",
+        "excerpt": "The scholarship is not a full scholarship but a financial contribution for the compensation of study related materials. … Scholarship amount An average of €2000.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-erasmus-rotterdam",
+    "name": "Erasmus University Rotterdam",
+    "aliases": [
+      "Erasmus Universiteit Rotterdam",
+      "Erasmus University Rotterdam",
+      "Erasmus University",
+      "Erasmus School of Economics",
+      "Университет Эразма Роттердамского",
+      "Роттердамский университет Эразма",
+      "Эразмус университет",
+      "Университет Эразмус",
+      "Erasmus universiteti"
+    ],
+    "country": "NL",
+    "city": "Роттердам",
+    "site": "https://www.eur.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-erasmus-rotterdam-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат Econometrics and Operations Research: сначала регистрация в Studielink, затем заявка в EUR Admission Portal — одной регистрации в Studielink недостаточно; с иностранным аттестатом сбор — €100, не возвращается.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/application",
+        "excerpt": "If you are applying with a non-Dutch diploma (no vwo obtained in the Netherlands or hbo-propaedeutic diploma), you must pay a handling fee of €100,-. … Submit your application in the EUR Admission Portal Only registering with Studielink is not a valid application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research, набор 2027: приём заявок с 1 ноября 2026; для абитуриентов не из ЕС/ЕЭЗ — до 1 апреля 2027, из ЕС/ЕЭЗ — до 1 мая 2027.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/application",
+        "excerpt": "Applications open 1 November 2026 and the application deadlines are as follows: Status applicant Deadline application Non-EU / EEA applicants 1 April 2027* EU / EEA applicants 1 May 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "В списке аттестатов программы Econometrics and Operations Research Узбекистана нет (Россия и Казахстан есть); аттестаты не из списка оценивают индивидуально, скорее всего с помощью Nuffic и/или ECCTIS.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "Diplomas not listed on the website will be evaluated on an individual basis and most likely with the expertise of NUFFIC and/or ECCTIS.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research: SAT и ACT не принимаются; подготовительные программы (foundation year) и их сертификаты тоже не принимаются.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "If you are awarded two diplomas, we will only consider the one with the highest academic level SAT / ACT are not accepted Foundation year programmes/courses/certificates are not accepted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research: если математики в аттестате недостаточно, Erasmus School of Economics принимает сертификат OMPT-D (более 75%) или Mathematics B (Staatsexamen, Boswell-Bèta, CCVX); результат нужен до 1 мая.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "Erasmus School of Economics accepts the following certificates OMPT-D certificate >75% Or Mathematics B: VWO deel-certificaat (Staatsexamen), Boswell- Bèta certificaat and CCVX certificaat This mathematics result should be available prior to 1 May",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research: IELTS Academic не ниже 6.0, TOEFL iBT не ниже 4.5 (новая шкала), Cambridge C1 Advanced не ниже 170.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "Accepted certificates and scores TOEFL iBT, minimum overall score 4.5 IELTS Academic, minimum overall score 6.0 Cambridge B2 First, minimum overall score 170 Cambridge C1 Advanced, minimum overall score 170",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research — не numerus fixus: вместо рейтинга действует rolling admission, каждую заявку рассматривают отдельно и дают ответ в течение шести недель после подачи.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "Instead of a ranking, which is applicable to numerus-fixus, the Selection Committee applies rolling admission; each application is reviewed individually, and applicants will receive feedback on their application within six weeks after submitting the application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Econometrics and Operations Research: комиссия по отбору учитывает четыре критерия, в том числе успеваемость в школе и, если сдавался, результат вступительного экзамена по математике.",
+        "source_url": "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/admission",
+        "excerpt": "The Committee uses four criteria for making a selection decision: Your performance during your secondary school curriculum and - if applicable - the result in our mathematics entrance exam or your propaedeutic curriculum.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-erasmus-rotterdam-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат 2027–2028, студенты не из ЕЭЗ: большинство школ (ESE, ESL, ESSB, ESHCC и др.) — €14 700, RSM — €15 200, Erasmus University College (EUC) — €17 800.",
+        "source_url": "https://www.eur.nl/en/education/practical-matters/registration/tuition-fee/tuition-fee-2027-2028",
+        "excerpt": "Bachelor Institutional fees bachelor 2027-2028 ESSB, ESPhil, ESHCC, ESHPM, ESL, ESE EEA Students: €8.600 Non-EEA Students: €14.700 Deviating rates ESPhil Philosophy parttime and Philosophy of a specific discipline equal to statutory fee: €2.771 EUC EEA Students and Non-EEA Students: €17.800 RSM EEA Students: €8.600 Non-EEA Students: €15.200",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-groningen",
+    "name": "University of Groningen",
+    "aliases": [
+      "Rijksuniversiteit Groningen",
+      "University of Groningen",
+      "Groningen University",
+      "RUG",
+      "Гронингенский университет",
+      "Университет Гронингена",
+      "Гронинген университет",
+      "Groningen universiteti"
+    ],
+    "country": "NL",
+    "city": "Гронинген",
+    "site": "https://www.rug.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-groningen-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат с иностранным аттестатом: заявку подают в Studielink до 1 мая; в аккаунте Studielink может быть до 4 активных заявок, из них не больше 2 на программы с ограниченным набором.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor-non-dutch-qualification",
+        "excerpt": "Submit your application in Studielink before 1 May … You can have up to 4 active applications in your Studielink account (including a maximum of 2 programmes with a fixed quota).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат с началом 1 сентября: программы с ограниченным набором (International Business, Psychology и др.) — до 15 января, обычные программы — до 1 мая.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/application-deadlines-programmes",
+        "excerpt": "Bachelor's application deadlines Start date: 1 September Type of Bachelor's programme Deadline (all applicants) Fixed-quota programmes : International Business Geneeskunde Psychologie Psychology Tandheelkunde 15 January Regular Bachelor's programmes 1 May",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Bird для иностранных абитуриентов (факультеты Arts, FEB, FSE, FSS и Law): полный пакет в Progress Portal с 1 октября по 28 февраля — решение о приёме в течение 15 рабочих дней.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor-non-dutch-qualification",
+        "excerpt": "International students applying for a Bachelor's programme at one of the participating faculties (Arts, FEB, FSE, FSS and Law) can take advantage of our Early Bird arrangement. … If you submit your complete application in the Progress Portal between 1 October and 28 February , you will receive a decision on your admission within 15 working days .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов, равных VWO, нет. Если страны нет в списке, школьный аттестат может не соответствовать общим требованиям; тем, кто закончит год обучения в университете или колледже, университет тоже предлагает подавать заявку.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor/bachelor-entry-requirements/vwo-equivalent-qualifications",
+        "excerpt": "If your diploma country is not in the list it may be that the secondary education diploma in your country does not meet our general end level requirements for admission. … will complete a year of higher education at a university or college we also encourage you to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Если страны нет в списке, с аттестатом может помочь сдача международных экзаменов: 3 британских A-level, 4 предмета IB Higher Level или 4 экзамена AP College Board в дополнение к аттестату.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/bachelor/bachelor-entry-requirements/vwo-equivalent-qualifications",
+        "excerpt": "However, if you are obtaining international certificates such as 3 British Advanced Level certificates *, 4 International Baccalaureate Higher Level certificates ** or 4 AP College Board certificates *** in addition to a secondary educational diploma you may be admissible with regard to our general end level requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Требование по английскому зависит от программы: уровень 1 (B2) — IELTS Academic 6.0 и не ниже 6.0 по каждой части; уровень 3 (C1) — IELTS 7.0, каждая часть от 6.5.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/admission/non-dutch-qualification/language-requirement",
+        "excerpt": "Admissions Level 1 | CEFR B2 Language test Total Listening * Reading * Speaking Writing Cambridge C1/C2 169 162 162 165 165 IELTS Academic 6.0 6.0 6.0 6.0 6.0 … Admissions Level 3 | CEFR C1 Language test Total score Listening * Reading * Speaking Writing Cambridge C1/C2 185 176 176 176 176 IELTS Academic 7.0 6.5 6.5 6.5 6.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-groningen-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат для студентов не из ЕС/ЕЭЗ: факультет экономики и бизнеса — €14 000 (2026–2027) и €14 400 (2027–2028); Science and Engineering — €19 800 в оба года.",
+        "source_url": "https://www.rug.nl/education/application-enrolment-tuition-fees/tuition-fee/bachelor",
+        "excerpt": "University tuition fees II for non-EU/EER students Faculty Academic year 2026-2027 Academic year 2027-2028 Economics and Business &euro; 14,000 &euro; 14,400 … Philosophy &euro; 14,000 &euro; 14,400 Science and Engineering &euro; 19,800 &euro; 19,800",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-maastricht",
+    "name": "Maastricht University",
+    "aliases": [
+      "Universiteit Maastricht",
+      "Maastricht University",
+      "University of Maastricht",
+      "Маастрихтский университет",
+      "Университет Маастрихта",
+      "Маастрихт университет",
+      "Maastrixt universiteti",
+      "Maastricht universiteti"
+    ],
+    "country": "NL",
+    "city": "Маастрихт",
+    "site": "https://www.maastrichtuniversity.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-maastricht-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат University College Maastricht, набор 2027–2028: заявку подают через Studielink как можно скорее после 1 октября 2026 (приём открыт с 1 октября).",
+        "source_url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/university-college-maastricht/admission-requirements",
+        "excerpt": "As soon as possible after 1 October 2026 Apply via Studielink* (open for applications for the academic year 2027-2028 from 1 October)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты с аттестатом по программе не из ЕС/ЕЭЗ платят сбор за рассмотрение заявки — €100; без оплаты заявку отклоняют.",
+        "source_url": "https://www.maastrichtuniversity.nl/study/admission-enrolment/aanmelden-bij-universiteit-maastricht/handling-fee",
+        "excerpt": "Applicants whose diploma is based on a non-EU/EEA* curriculum need to pay a handling fee of € 100 (excl. … Your application will be rejected, if the handling fee is not paid.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "University College Maastricht, набор 2027: для граждан не из ЕС/ЕЭЗ — подать заявку в Studielink и выполнить все задания приёма в MyApplication до 1 февраля 2027, 23:59 CET.",
+        "source_url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/university-college-maastricht/admission-requirements",
+        "excerpt": "1 February 2027, 23:59 CET Deadline for applicants with a non-EU/EEA nationality to: apply via Studielink complete all admission tasks",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "International Business — numerus fixus с отбором: срок для всех — 15 января 2027 (вместе с эссе International Classroom Essay и документами для отбора); итоги отбора и номер в рейтинге — 15 апреля 2027.",
+        "source_url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/admission-requirements",
+        "excerpt": "Please be aware that the International Classroom Essay and required documents for the selection procedure have to be submitted by the application deadline of 15 January. … 15 April 2027, 23:59 CET Outcome selection procedure and publication ranking number",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов, равных VWO, нет — такие аттестаты оценивают индивидуально. Для соседнего Казахстана нужен аттестат и полностью пройденный первый курс бакалавриата в университете.",
+        "source_url": "https://www.maastrichtuniversity.nl/non-Dutch-diplomas-equivalent-VWO",
+        "excerpt": "Diplomas not listed will be assessed individually. … Kazakhstan Certificate of completed general secondary education + successful completion of all year 1 credits/courses of a bachelor’s (undergraduate) programme in university",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "International Business: нужна математика уровня VWO Mathematics A; если её не хватает, дефицит закрывают онлайн-курсом и онлайн-экзаменом по математике до начала первого курса.",
+        "source_url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/admission-requirements",
+        "excerpt": "must also include specific subjects all with a duration and depth equivalent to the Dutch VWO subjects, in particular, mathematics A. … The mathematics deficiency has to be cleared before the start of the bachelor’s first year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Business: institutional fee (как правило, для студентов не из ЕС/ЕЭЗ) — €13 400 за 2027/28 учебный год.",
+        "source_url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/tuition-fees",
+        "excerpt": "Academic year 2027/28 The statutory tuition fee (generally for EU/EEA students) for this programme is: €2,771 The institutional tuition fee (generally for non-EU/EEA students) for this programme is: €13,400",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-maastricht-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для бакалавриата Global Studies есть стипендия UM NL Global Studies Scholarship для студентов не из ЕС/ЕЭЗ: приём заявок с 1 октября 2026 до 1 февраля 2027; полную заявку на программу нужно подать до 10 декабря 2026.",
+        "source_url": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships",
+        "excerpt": "UM NL Global Studies Scholarship Bachelor Global Studies Non-EU/EEA Applications open: 1 October 2026 until 1 February 2027 23:59 CET Complete admission application deadline for the study programme: 10 December 2026",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-wageningen",
+    "name": "Wageningen University & Research",
+    "aliases": [
+      "Wageningen University",
+      "Wageningen University & Research",
+      "Wageningen University and Research",
+      "WUR",
+      "Вагенингенский университет",
+      "Университет Вагенингена",
+      "Вагенинген университет",
+      "Vageningen universiteti"
+    ],
+    "country": "NL",
+    "city": "Вагенинген",
+    "site": "https://www.wur.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-wageningen-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат: заявку подают в Studielink; кто не получает нидерландский аттестат VWO, после этого заканчивает регистрацию в портале университета Osiris.",
+        "source_url": "https://www.wur.nl/en/education/bachelor/application-admission-bachelors/apply-bachelors-programme",
+        "excerpt": "Application via Studielink Apply via Studielink for the Wageningen University bachelor’s programme of your choice. … Applicants without a Dutch pre-university (VWO) diploma will need to complete their registration in the Wageningen University application portal (Osiris).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-wageningen-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для граждан не из ЕС/ЕАСТ: заявка в Studielink — до 15 апреля, документы в Osiris — до 1 мая, оплата — до 1 июля, заверенные документы — до 1 июля.",
+        "source_url": "https://www.wur.nl/en/education/bachelor/application-admission-bachelors/apply-bachelors-programme",
+        "excerpt": "Application and admission deadlines Non-EU/non-EFTA nationals Deadline application in Studielink: 15 April Submit application documents in Osiris application portal: 1 May* Deadline complete Payment First Year Process: 1 June Deadline payment of the fees: 1 July Handing in certified admission documents: 1 July",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-wageningen-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов WUR нет; если аттестата нет в списке, это не значит, что принять не могут — университет советует подавать заявку. Для Казахстана: аттестат + ЕНТ со средним баллом не ниже 80% или сертификат NIS 12 класса.",
+        "source_url": "https://backend.wur.nl/sites/default/files/2026-10/Diploma-Eligibility-List-2027-intake-EN.pdf",
+        "excerpt": "If your diploma is not listed it does not automatically mean that you cannot be admitted, we always advise you to apply … Kazakhstan o Certificate of Completed Secondary Education + Unified National Testing (UNT) with a grade point average of at least 80% o NIS grade 12 certificate (Nazarbayev Intellectual Schools)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-wageningen-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат: IELTS Academic не ниже 6.0 и speaking не ниже 6.0 (IELTS Online и One Skill Retake не принимаются); TOEFL iBT — 80, speaking от 20.",
+        "source_url": "https://www.wur.nl/en/education/bachelor/application-admission-bachelors/apply-bachelors-programme/language-requirements",
+        "excerpt": "IELTS Academic Test (IELTS online test (home edition) and IELTS One Skill Retake results are not accepted) overall grade 6.0, with a minimum subscore of 6.0 for speaking TOEFL iBT (TOEFL Home Edition and MyBest scores are not accepted) - overall score 80, with a minimum subscore of 20 for speaking",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-wageningen-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат для студентов не из ЕС/ЕАСТ: €18 300 за 2026/2027, €18 800 за 2027/2028 (оценка); общая оценка расходов за 3 года — €101 466.",
+        "source_url": "https://www.wur.nl/en/education/bachelor/study-expenses-bachelors",
+        "excerpt": "Category Student EU/EFTA Student Non-EU/EFTA Tuition Fee 2026/2027 €2,694.00 €18,300.00 Tuition Fee 2027/2028 €2,775.00 (estimate) €18,800.00 (estimate) … Total estimated costs for 3 years €51,969.00 €101,466.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-wageningen-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Каждому принятому студенту не из ЕС/ЕАСТ выставляют счёт: плата за первый год, расходы на жизнь за 12,5 месяцев, медицинская страховка и оформление вида на жительство.",
+        "source_url": "https://www.wur.nl/en/education/bachelor/study-expenses-bachelors",
+        "excerpt": "Therefore every admitted prospective Non-EU and Non-EFTA student will receive an invoice with the first year tuition fees, 12,5 months living allowance, Health & Liability insurance and the cost of the residence permit.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-tue",
+    "name": "Eindhoven University of Technology",
+    "aliases": [
+      "TU/e",
+      "TU Eindhoven",
+      "Technische Universiteit Eindhoven",
+      "Eindhoven University of Technology",
+      "Эйндховенский технический университет",
+      "Технический университет Эйндховена",
+      "ТУ Эйндховен",
+      "Eyndxoven texnika universiteti"
+    ],
+    "country": "NL",
+    "city": "Эйндховен",
+    "site": "https://www.tue.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-tue-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат: заявку подают через Studielink (письмо от TU/e приходит обычно в течение 2 дней); сбор — €100 за каждую заявку.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/programtype/bachelor-1/program/industrial-engineering/country/india",
+        "excerpt": "An application fee of € 100 is required per application. … Once you submit your application via Studielink, you will receive an email from TU/e usually within 2 days.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tue-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Окончательный срок подачи на бакалавриат с началом в сентябре — 1 мая, 23:59 CET; заявка к этому дню должна быть полной, подавать советуют минимум за месяц.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/programtype/bachelor-1/program/industrial-engineering/country/india",
+        "excerpt": "The final deadline to apply for programs starting in September is 1 May, 23.59 CET. … We strongly recommend submitting your application as early as possible, ideally at least one month before the deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tue-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Математика всегда должна быть выпускным экзаменационным предметом.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/programtype/bachelor-1/program/industrial-engineering/country/india",
+        "excerpt": "Mathematics should always be a final examination subject.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tue-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic не ниже 6.5, каждая часть от 6.0 (IELTS Online не принимается); TOEFL iBT (тесты до 21 января 2026) — 90, каждая секция от 21.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/admission-and-enrollment/language-proficiency-requirements",
+        "excerpt": "TOEFL test reports obtained before January 21, 2026: Minimum overall score: 90 Minimum score per section: 21 … IELTS (Academic version) Minimum overall score: 6.5 Minimum score per section: 6.0 All scores must be from one test date IELTS online test is not accepted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tue-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для студентов без гражданства ЕС/ЕЭЗ, Швейцарии или Суринама (institutional fee) на бакалавриате: €18 600 за 2026–2027 и €22 400 за 2027–2028.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/tuition-fees-and-other-study-costs/tuition-fee",
+        "excerpt": "If you do not have EU/EEA, Swiss or Surinamese nationality or if you have previously obtained a comparable degree in Dutch higher education, you will pay the institutional fee. … 2026-2027 2027-2028 Institutional fee for bachelor’s students € 18,600 € 22,400",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-tue-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендий для студентов бакалавриата TU/e не предлагает.",
+        "source_url": "https://www.tue.nl/en/education/become-a-tue-student/scholarships-and-grants",
+        "excerpt": "Undergraduate students (Bachelor's) TU/e does not offer scholarships for bachelor’s students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-twente",
+    "name": "University of Twente",
+    "aliases": [
+      "Universiteit Twente",
+      "University of Twente",
+      "UTwente",
+      "Университет Твенте",
+      "Твенте университет",
+      "Университет Твента",
+      "Tvente universiteti",
+      "Twente universiteti"
+    ],
+    "country": "NL",
+    "city": "Энсхеде",
+    "site": "https://www.utwente.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-twente-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат: допуск определяют только по официальной заявке через Studielink и полному пакету документов в Osiris.",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+        "excerpt": "Therefore, the only way to determine admissibility is by submitting an official application for enrolment via the online platform Studielink and providing all required documentation in Osiris.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-twente-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат, набор в сентябре: подача с 1 октября, полный пакет в Osiris — до 1 мая (у ряда программ сроки другие); абитуриенты не из ЕЭЗ, которым нужна виза, должны получить право на место до 1 июня.",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/bachelor-deadlines/",
+        "excerpt": "September intake You can start your application from 1 October Deadline completed application with all the required uploads submitted via Osiris before 1 May … Non-EEA applicants for whom we have to submit an application to the IND have to be eligible for a place before the deadline of 1 June in order to comply with the visa deadlines.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-twente-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистан: с аттестатом об общем среднем образовании (11 классов) напрямую на бакалавриат не принимают — уровень не равен нидерландскому VWO.",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+        "excerpt": "Uzbekistan Students with a secondary education diploma, 'Umumiy o'rta ta'lim to'g'risida attestat / shahodatnoma (Certificate of General Secondary Education (grade 11 / XI))' , from this country cannot be admitted directly because the level is not equivalent to Dutch pre-university education (called ‘VWO’ in Dutch).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-twente-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Альтернативный путь — первый курс университета: подать заявку можно только после успешного окончания первого курса (или набора кредитов, равных первому учебному году); учёба всё равно начинается с первого курса бакалавриата.",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+        "excerpt": "You can only apply once you have successfully completed your first year of university, or have obtained the full number of credits equivalent to a first academic year. … Please note that all students start in the first year of the bachelor's programme, regardless of any exemptions granted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-twente-school-3",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат не подходит, путь к поступлению — успешно окончить Foundation Year в Twente International College – Innovation & Technology (его проводит Navitas).",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/",
+        "excerpt": "You can become eligible for admission to the University of Twente if you successfully complete the Foundation Year at Twente International College – Innovation & Technology, provided by Navitas .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-twente-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат: IELTS Academic не старше двух лет, общий балл не ниже 6.0 и каждая часть не ниже 5.5; IELTS Online, Indicator, One Skill Retake и General Training не принимаются.",
+        "source_url": "https://www.utwente.nl/en/education/bachelor/application-admission/admission/language-requirements/",
+        "excerpt": "IELTS (academic) certificate not older than two years, with an overall band score of at least 6.0, and a minimum score on each section of at least 5.5. … the IELTS Online test , IELTS Indicator test , IELTS One Skill Retake , and IELTS General Training are not accepted by the University of Twente.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-vu-amsterdam",
+    "name": "Vrije Universiteit Amsterdam",
+    "aliases": [
+      "VU Amsterdam",
+      "Vrije Universiteit Amsterdam",
+      "Free University Amsterdam",
+      "VU University Amsterdam",
+      "Свободный университет Амстердама",
+      "Свободный университет Амстердам",
+      "ВУ Амстердам",
+      "Amsterdam erkin universiteti"
+    ],
+    "country": "NL",
+    "city": "Амстердам",
+    "site": "https://vu.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-vu-amsterdam-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Общий порядок для иностранных абитуриентов: шаг 1 — заявка в Studielink; сбор за заявку — €100, если аттестат получен не в Нидерландах.",
+        "source_url": "https://vu.nl/en/education/more-about/faq-for-international-applicants",
+        "excerpt": "Step 1: Apply in Studielink . … Step 3: Pay the application fee of €100 if you obtained your diploma(s) outside of the Netherlands.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-vu-amsterdam-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Economics and Business Economics: окончательный срок для студентов не из ЕС/ЕЭЗ — 1 апреля, для граждан Нидерландов и ЕС — 1 мая.",
+        "source_url": "https://vu.nl/en/education/bachelor/economics-and-business-economics/admissions",
+        "excerpt": "The final application deadline for non-EU/EEA students is 1 April and for Dutch and EU students the final deadline is 1 May .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-vu-amsterdam-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов VU нет; если аттестата или страны нет в списке, поступить всё равно может быть возможно. Для России нужен аттестат и минимум 1 год кредитов в признанном университете.",
+        "source_url": "https://vu.nl/en/education/more-about/list-of-diplomas-per-country",
+        "excerpt": "If your diploma or country is not on this list, it might still be possible to gain admission. … Russian Federation Attestat o Srednem (Polnom) Obshchem Obrazovanii and at least 1 year of credits in academic education obtained at an internationally recognised university",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-vu-amsterdam-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском (кроме PPE и Law in Society): IELTS Academic не ниже 6.5; IELTS Online Academic и онлайн-тест IELTS Indicator не принимаются.",
+        "source_url": "https://vu.nl/en/education/more-about/meeting-language-proficiency-requirements",
+        "excerpt": "Accepted English language tests (excluding PPE and Law in Society) VU Amsterdam only accepts the following recognised English proficiency tests, with these minimum score requirements: IELTS (academic): 6.5 overall Note: the IELTS Online Academic and the online IELTS Indicator tests are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-vu-amsterdam-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Economics and Business Economics: нужен уровень математики VWO Mathematics A; если его не хватает, обязателен положительный результат экзамена: 5,5/10 по Mathematics A, 65% в OMPT-A или 60% в OMPT-F.",
+        "source_url": "https://vu.nl/en/education/bachelor/economics-and-business-economics/admissions",
+        "excerpt": "whether your mathematics level is sufficient (equivalent to VWO Mathematics A). … A positive result for the mathematics examination (5,5/10 in the mathematics A exam, 65% in the OMPT-A online exam, or 60% in the OMPT-F exam) is compulsory for admission to the programme.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-radboud",
+    "name": "Radboud University",
+    "aliases": [
+      "Radboud Universiteit",
+      "Radboud University",
+      "Radboud University Nijmegen",
+      "Radboud Universiteit Nijmegen",
+      "Университет Радбауд",
+      "Радбауд университет",
+      "Университет Радбауда",
+      "Radboud universiteti"
+    ],
+    "country": "NL",
+    "city": "Неймеген",
+    "site": "https://www.ru.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-radboud-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат с иностранным образованием: два шага — заявка на зачисление в Studielink, затем загрузка документов в OSIRIS Application; невозвратный сбор за рассмотрение — 100 евро.",
+        "source_url": "https://www.ru.nl/en/education/application-and-admission/application-procedure-bachelors/applying-with-an-international-previous-education/applying-for-regular-bachelors",
+        "excerpt": "The application procedure then consists of two steps: first, submitting an enrolment application in Studielink , then uploading documents in OSIRIS Application. … All Bachelor's and Master's applicants at Radboud University with previous international education pay a non-refundable application fee of 100 euros",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-radboud-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат English Language and Culture, набор сентябрь 2027: заявки с 1 октября 2026; срок зависит от гражданства и прежнего образования — один из вариантов на странице: 1 апреля 2027.",
+        "source_url": "https://www.ru.nl/en/education/bachelors/english-language-and-culture/admission-requirements",
+        "excerpt": "Please select your nationality and previous education to view the application periods. … Application period September intake Applications open from 01 October 2026 Application deadline 01 April 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-radboud-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана в списке аттестатов нет; аттестат не из списка может быть признан равным VWO, но тогда возможны дополнительные требования к предметам и оценкам. Из соседних стран Казахстан представлен только сертификатом NIS 12 класса.",
+        "source_url": "https://www.ru.nl/en/education/application-and-admission/application-procedure-bachelors/applying-with-an-international-previous-education/non-dutch-diploma-requirements",
+        "excerpt": "Is your diploma not listed here? It may still be an equivalent of the Dutch VWO-diploma, but additional requirements regarding subjects taken and grades obtained may apply. … Kazakhstan Nazarbayev Intellectual Schools (NIS) Grade 12 Certificate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-radboud-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат English Language and Culture: IELTS Academic не ниже 6,0 и каждая часть не ниже 6,0; IELTS Online не принимается.",
+        "source_url": "https://www.ru.nl/en/education/bachelors/english-language-and-culture/admission-requirements",
+        "excerpt": "IELTS Academic An IELTS Academic certificate with an overall score of ≥ 6,0 and subscores ≥ 6,0. Note : we do not accept the IELTS Online exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-radboud-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "English Language and Culture, 2027–2028: institutional fee для студентов не из ЕЭЗ — €13 812 (сумма ещё может измениться).",
+        "source_url": "https://www.ru.nl/en/education/bachelors/english-language-and-culture/tuition",
+        "excerpt": "Tuition Academic year 2027 - 2028 Statutory tuition fee €2,771.00 Institutional tuition fee EEA €9,427.00* Institutional tuition fee non-EEA €13,812.00* * The institutional tuition fees are still subject to change.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-luc",
+    "name": "Leiden University College The Hague",
+    "aliases": [
+      "Leiden University College",
+      "LUC The Hague",
+      "LUC",
+      "Leiden University College The Hague",
+      "Лейденский университетский колледж",
+      "Лейденский университетский колледж в Гааге",
+      "Колледж Лейденского университета"
+    ],
+    "country": "NL",
+    "city": "Гаага",
+    "site": "https://www.universiteitleiden.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-luc-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат Liberal Arts and Sciences: Global Challenges (LUC): заявку подают в Studielink и в портал Лейденского университета uSis — оба шага нужно закончить до срока.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/application-deadlines",
+        "excerpt": "To apply for LUC, you need to submit an application in Studielink and the Leiden University application portal (uSis) no later than the stated deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "LUC, набор 2027: ранний срок (Early Bird) — 1 декабря 2026, основной — 15 марта 2027 (23:59 по времени Нидерландов); при раннем сроке результат отбора приходит раньше.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/application-deadlines",
+        "excerpt": "Early Bird Application Deadline: 1 December, 2026 (23:59 Dutch time) Regular Application Deadline: 15 March, 2027 (23:59 Dutch time) Why apply early bird? We encourage you to apply by the early bird deadline if you are able to, because it has a couple of advantages: You will hear the outcome of the selection process earlier.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Требования к аттестату — по списку Лейденского университета с дополнительными требованиями отбора LUC; аттестат не из списка можно оценить только по поданной заявке в портале.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/entry-requirements",
+        "excerpt": "Please view the minimum admission requirements of Leiden University as well as the additional selection requirements for LUC on this diploma list . … The only way to assess a diploma that is not on the list is to submit an application in the application portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "LUC: IELTS Academic не ниже 7.0 и не ниже 6.0 по каждой части.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/entry-requirements",
+        "excerpt": "Accepted English proficiency tests and required scores: IELTS - Academic modules only, on paper or on computer. … M inimum score of 7.0 overall and at least 6.0 for each separate component.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Все абитуриенты LUC проходят отбор; комиссия оценивает заявку целиком: академические навыки, английский и письмо, мотивацию, внеучебную деятельность, письменную рефлексию и математику.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/how-to-apply",
+        "excerpt": "The Admissions Committee will review your entire application holistically considering all components: your academic skills and potential, English proficiency and writing, motivation for studying Global Challenges , extracurricular activities, willingness to engage, written reflection and math skills.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "LUC, 2027–2028, без гражданства ЕС/ЕЭЗ: плата €18 050 плюс доплата LUC €3 070 — всего €21 120 в год.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/fees-and-finances",
+        "excerpt": "This additional fee for studying at LUC, called ‘institutional fee’, is €3.070 for the academic year 2027-2028 … If you do not have an EU/EEA nationality the tuition fee for 2027-2028 is €18.050. The total fee for 2027-2028, including the institutional fee, is: €21.120.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-luc-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Чтобы претендовать на финансовую поддержку LUC (LUC Financial Support), нужно подать заявку к раннему сроку — 1 декабря 2026.",
+        "source_url": "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/liberal-arts-and-sciences-global-challenges-leiden-university-college/admission-and-application/application-deadlines",
+        "excerpt": "If you want to apply for LUC Financial Support, you need to apply for the Early Bird deadline of 1 December 2026.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-ucu",
+    "name": "University College Utrecht",
+    "aliases": [
+      "UCU",
+      "University College Utrecht",
+      "UC Utrecht",
+      "Университетский колледж Утрехта",
+      "Утрехтский университетский колледж",
+      "Университетский колледж Утрехт"
+    ],
+    "country": "NL",
+    "city": "Утрехт",
+    "site": "https://www.uu.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-ucu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "UCU, набор осень 2027: ранний раунд — до 1 декабря 2026, основной — до 1 февраля 2027 (интервью с января по апрель, решения — до 1 мая); претенденты на стипендию Rosemary Orr подают в ранний раунд.",
+        "source_url": "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/application-dates-and-deadlines",
+        "excerpt": "Fall 2027- Early Round* 1 Dec. 2026 … Fall 2027- Regular Round 1 Feb. 2027 Jan. to April After 1 Feb.; On or before 1 May * Rosemary Orr scholarship Fund applicants must apply by the early round deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-ucu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После подачи заявки (мотивационное эссе, выписка оценок, форма активностей, одна академическая рекомендация, сбор при необходимости) кандидата могут пригласить на интервью.",
+        "source_url": "https://www.uu.nl/en/bachelors/university-college-utrecht/application-and-admission",
+        "excerpt": "After submitting your application, including a statement of academic motivation, grade transcript, activities form, one academic reference and paying the application fee (if applicable), you may be invited for an interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-ucu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Если оценки в аттестате не дотягивают до требований UCU, можно сначала год проучиться в университете (академический предмет) со средним баллом от 70% в 3-летнем вузе или от 80% / GPA 3.5 в 4–6-летнем.",
+        "source_url": "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/entry-requirements",
+        "excerpt": "If you do not meet the grade entry requirements, an alternative route to become eligible to apply is to complete one year of university (in an academic subject) with a grade average of at least 70% at a 3-year university OR at least 80% or a 3.5 GPA at a 4, 5, or 6-year university programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-ucu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "UCU: IELTS Academic — в среднем не ниже 7.0, ни одна часть не ниже 6.5; TOEFL iBT — от 5 (новая шкала) или 100. Duolingo English Test как подтверждение английского не принимается.",
+        "source_url": "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/entry-requirements",
+        "excerpt": "IELTS Academic A minimum average of 7.0 for all components, with no partial score lower than 6.5 Scan of official score report with TRF number TOEFL IBT (including Home Edition) A minimum score of 5 or 100. … EF, Duolingo English Test, TOEFL essentials or the IELTS One Skill Retake.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-ucu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "UCU, 2027–2028, студенты не из ЕЭЗ: плата за обучение — €21 600; вместе с кампусом (одноместная комната) и взносом UCSA — €30 217 в год.",
+        "source_url": "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/fees-finances-for-degree-students",
+        "excerpt": "Cost Overview 2027 - 2028 EEA 1 students, Switzerland, Suriname Non-EEA students** EEA with Dutch BA/MA degree Tuition fee (paid to UU) € 5.750 € 21.600 € 21.587 … Total per year (Single room) Total per year (Shared room option) € 14.081 (€ 10.789) € 30.217 (€ 26.925)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-ucu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии UCU Rosemary Orr Scholarship Fund — для голландских и иностранных студентов, которым нужна финансовая помощь; обычно это освобождение от платы за кампус (двухместная комната), а не за обучение.",
+        "source_url": "https://www.uu.nl/en/organisation/university-college-utrecht/how-to-apply/degree-students/fees-finances-for-degree-students/financial-support",
+        "excerpt": "University College Utrecht offers scholarships to both Dutch and international students who need financial support to cover the cost of their study. … Scholarships are usually awarded in the form of a campus fee waiver, covering accommodation for a double (shared) room but not tuition fees or other personal costs.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-auc",
+    "name": "Amsterdam University College",
+    "aliases": [
+      "AUC",
+      "Amsterdam University College",
+      "AUC Amsterdam",
+      "Амстердамский университетский колледж",
+      "Университетский колледж Амстердама",
+      "Amsterdam universitet kolleji"
+    ],
+    "country": "NL",
+    "city": "Амстердам",
+    "site": "https://www.auc.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-auc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "AUC, начало в сентябре 2027: ранний срок (early-bird) — 1 декабря 2026 (решение до 10 февраля 2027), основной — 1 февраля 2027 (решение до 10 апреля), поздний — 1 мая 2027 (если он будет; решение до 10 июня).",
+        "source_url": "https://www.auc.nl/admissions/application-deadlines",
+        "excerpt": "Application deadlines to start in September 2027 Decision on admission 1 December 2026 ('early-bird') Before 10 February 2027 1 February 2027 (regular) Before 10 April 2027 1 May 2027 (late)* Before 10 June 2027 *If there is a late deadline, the application form will open on 1 March 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-auc-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен нидерландский аттестат VWO или равноценный аттестат; требования по математике зависят от выбранного major.",
+        "source_url": "https://www.auc.nl/admissions/admission-requirements",
+        "excerpt": "Dutch VWO diploma or an equivalent secondary school diploma 2. … Mathematics requirements (varies per major)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-auc-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Средний школьный балл студентов AUC — 7.0 и выше по нидерландской шкале; с чуть более низким баллом, но выполненными требованиями по математике и английскому подавать заявку советуют.",
+        "source_url": "https://www.auc.nl/admissions/admission-requirements",
+        "excerpt": "AUC students have on average a secondary school GPA of 7.0 or above in the Dutch system. … If you have a slightly lower GPA but meet our mathematics and English proficiency requirements, we strongly encourage you to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-auc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Если математики не было или программы нет в списке на сайте, требование по математике можно выполнить, сдав OMPT (Online Mathematics Placement Test) для своего major.",
+        "source_url": "https://www.auc.nl/admissions/admission-requirements/mathematics-requirement",
+        "excerpt": "If you did not take maths or your programme is not listed on our website, you can still meet the maths requirement by passing the appropriate OMPT (Online Mathematics Placement Test).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-auc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для подтверждения английского тесты, сданные дома (TOEFL Home Edition, IELTS Online), не принимаются.",
+        "source_url": "https://www.auc.nl/admissions/admission-requirements/english-proficiency",
+        "excerpt": "Home-taken tests (such as TOEFL Home Edition or IELTS Online) are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-auc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для новых студентов, цикл 2026–2027: non-EU/EEA — €20 430 в год (Dutch/EU/EEA — €5 580); жильё (стандартная одноместная комната) — около €6000 в год.",
+        "source_url": "https://www.auc.nl/admissions/fees-costs",
+        "excerpt": "Tuition fees for new students starting in the academic year 2026-2027 All in euros, per year 2026-2027 Dutch & EU/EEA 1 2026-2027 non-EU/EEA Tuition fees €5580 €20430 … Approximate average for housing costs and rent (standard single room): around €6000 per year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-hanze",
+    "name": "Hanze University of Applied Sciences",
+    "aliases": [
+      "Hanze University of Applied Sciences",
+      "Hanze University",
+      "Hanzehogeschool Groningen",
+      "Hanze UAS",
+      "Hanze Groningen",
+      "Университет прикладных наук Ханзе",
+      "Ханзе университет",
+      "Hanze universiteti"
+    ],
+    "country": "NL",
+    "city": "Гронинген",
+    "site": "https://www.hanze.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-hanze-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат International Business: регистрация в национальной системе Studielink, затем приём идёт через собственную систему Hanze Apply.",
+        "source_url": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+        "excerpt": "Application procedure In order to apply you will need to register via our national registration system Studielink . After this, we will start the admissions process through our own application system 'Hanze Apply'.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hanze-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "International Business: общий срок подачи для студентов не из ЕС — 1 июня, для студентов из ЕС — 15 августа; при подаче после 1 мая участие в matching (Study Choice Check) обязательно.",
+        "source_url": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+        "excerpt": "The general application deadline: for EU students is 15 August for non-EU students is 1 June … If you apply after 1 May, participation in the matching procedure is mandatory.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hanze-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "International Business: нужен школьный аттестат, сопоставимый с нидерландским HAVO (общее среднее) или MBO-4, и подтверждение английского.",
+        "source_url": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+        "excerpt": "To enrol for the International Business 4-year programme, you will need a secondary school diploma comparable to a Dutch HAVO (General Secondary Education) or MBO-4 (Secondary Vocational Education) diploma and proof of English language proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hanze-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Business: средний балл IELTS Academic 6.0, ни одна часть не ниже 5.5.",
+        "source_url": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+        "excerpt": "For the International Business bachelor's programme an average IELTS Academic score of 6.0 is required with no subscore below 5.5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hanze-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительный экзамен 21+ состоит из официального TOEFL или IELTS (сдаётся самостоятельно), письменного экзамена по математике уровня HAVO Math A и компьютерного теста общих компетенций.",
+        "source_url": "https://www.hanze.nl/en/programmes/full-time/bachelor/international-business-4-year",
+        "excerpt": "The 21+ admissions exam consists of an official TOEFL or IELTS test (to be taken by the applicants on their own) and two tests to be taken at IB: a written mathematics exam at the final HAVO Math A level and a computer-based general competencies test.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-thuas",
+    "name": "The Hague University of Applied Sciences",
+    "aliases": [
+      "The Hague University of Applied Sciences",
+      "THUAS",
+      "De Haagse Hogeschool",
+      "Haagse Hogeschool",
+      "Гаагский университет прикладных наук",
+      "Университет прикладных наук Гааги",
+      "Gaaga amaliy fanlar universiteti"
+    ],
+    "country": "NL",
+    "city": "Гаага",
+    "site": "https://www.thuas.com",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-thuas-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на программу подают через Studielink; после этого приходят номер студента THUAS и логин в систему Osiris, где заполняют заявку.",
+        "source_url": "https://www.thuas.com/study-choice/applications-finances-and-moving-here/how-apply",
+        "excerpt": "Once you are all set, you can apply for a degree programme using Studielink. … Fill out your application in THUAS’ Osiris system Once you have applied through Studielink, you will receive your THUAS student number and a login for the Osiris application system by email.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-thuas-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На странице пока сроки цикла 2026: для студентов не из ЕС — подача до 1 мая 2026 (из ЕС — до 31 июля 2026); оплата: не из ЕС — до 15 июня 2026.",
+        "source_url": "https://www.thuas.com/study-choice/applications-finances-and-moving-here/how-apply",
+        "excerpt": "Please be aware of the following application deadlines: EU: 31 July 2026 Non-EU: 1 May 2026 … EU: 15 August 2026 Non-EU: 15 June 2026 You will be officially enrolled once we have received your payment",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-thuas-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Бакалавриат International Business (4 года) с иностранным аттестатом: нужен аттестат, сопоставимый с нидерландским HAVO, VWO или MBO уровня 4, и хороший английский.",
+        "source_url": "https://www.thuas.com/programmes/bachelors/international-business-4-years",
+        "excerpt": "You have a non-Dutch diploma To enrol for the IB 4 year programme you will need a secondary school diploma comparable to a Dutch HAVO, VWO or MBO (level 4) diploma and a good command of English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-thuas-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для заявки загружают копию аттестата с оценками (или справку школы с прогнозом оценок и датой выпуска на английском или нидерландском) и действующий результат теста по английскому.",
+        "source_url": "https://www.thuas.com/study-choice/applications-finances-and-moving-here/how-apply",
+        "excerpt": "A copy of your diploma certificate with recent grade list or official transcript In case you haven’t received your diploma results yet, a preliminary statement (in English or Dutch) signed and stamped by your school listing your diplomas, predicted grades and expected graduation date A Valid English language test result",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-thuas-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Institutional tuition fee: €10 528 за 2026–2027 и €10 828 за 2027–2028 (statutory — €2 694 и €2 771).",
+        "source_url": "https://www.thuas.com/study-choice/applications-finances-and-moving-here/tuition-fees",
+        "excerpt": "There are 2 different fees: 2026-2027 2027-2028 Statutory tuition fee € 2.694,- € 2.771,- Institutional tuition fee € 10.528,- * € 10.828,-",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-fontys",
+    "name": "Fontys University of Applied Sciences",
+    "aliases": [
+      "Fontys",
+      "Fontys University of Applied Sciences",
+      "Fontys Hogescholen",
+      "Fontys Eindhoven",
+      "Университет прикладных наук Фонтис",
+      "Фонтис",
+      "Fontis universiteti"
+    ],
+    "country": "NL",
+    "city": "Эйндховен",
+    "site": "https://www.fontys.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-fontys-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — через Studielink, после проверки требований программы; при подаче нужны паспорт, аттестат и выписка оценок.",
+        "source_url": "https://www.fontys.nl/en/Study-at-Fontys/Practical-information/Application-and-enrolment.htm",
+        "excerpt": "Once you have found the right programme and checked the admission requirements, you can apply through Studielink . … Please have your passport, diploma and transcript of records ready.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-fontys-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Срок подачи для студентов не из ЕЭЗ: до 1 мая для начала в сентябре или до 15 ноября для начала в феврале.",
+        "source_url": "https://www.fontys.nl/en/Study-at-Fontys/Practical-information/Application-deadlines.htm",
+        "excerpt": "Non-EEA students: no later than 1 May (September start) or 15 November (February start).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-fontys-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Принимают IELTS, TOEFL iBT, TOEIC, Cambridge, LanguageCert Academic и Pearson PTE Academic; сертификаты старше двух лет не принимаются.",
+        "source_url": "https://www.fontys.nl/en/Study-at-Fontys/Practical-information/Enrolment/English-language-requirements.htm",
+        "excerpt": "Fontys accepts IELTS, TOEFL iBT, TOEIC, Cambridge, LanguageCert Academic and Pearson PTE Academic certificates. … Language test certificates older than two years are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-fontys-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для визы студенты не из ЕЭЗ подтверждают средства на первый год обучения — €13 620; если деньги переведены на счёт Fontys, их возвращают в первый месяц после приезда.",
+        "source_url": "https://www.fontys.nl/en/Study-at-Fontys/Practical-information/Finance.htm",
+        "excerpt": "Financial proof for non-EEA students The Dutch Immigration Service (IND) asks non-EEA students to show that they have enough money: €13,620 - degree students (first year of studies) … If transferred to Fontys, the money will be refunded in the first month after arrival.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-fontys-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Иностранные студенты в Нидерландах тратят на жизнь в среднем €1 100–1 500 в месяц.",
+        "source_url": "https://www.fontys.nl/en/Study-at-Fontys/Practical-information/Finance.htm",
+        "excerpt": "Living costs in the Netherlands International students in the Netherlands spend on average €1,100–€1,500 per month.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-saxion",
+    "name": "Saxion University of Applied Sciences",
+    "aliases": [
+      "Saxion",
+      "Saxion University of Applied Sciences",
+      "Saxion Hogeschool",
+      "Университет прикладных наук Саксион",
+      "Саксион",
+      "Saksion universiteti"
+    ],
+    "country": "NL",
+    "city": "Энсхеде, Девентер",
+    "site": "https://www.saxion.edu",
+    "domains": [
+      "saxion.nl"
+    ],
+    "facts": [
+      {
+        "id": "nl-saxion-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача на программу — через Studielink (для MBA и обмена — через Saxion Portal).",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/application",
+        "excerpt": "Ready to apply for a study programme? Apply through Studielink Apply for an MBA Not sure? … You will be directed to Studielink or the Saxion Portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для граждан не из ЕС/ЕЭЗ (кроме ряда стран, у которых свои сроки) на бакалавриат с сентября 2027: подача — до 1 июня 2027, оплата и документы — до 1 июля 2027.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/application/deadlines",
+        "excerpt": "Students with a non-EU/EEA nationality* … Bachelor / Master / Short Degree programme (Advanced Year) / Associate Degree For admission in September 2027: application deadline is 1 June 2027 deadline for payment and documents is 1 July 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат нужен аттестат с удовлетворительными результатами, дающий доступ к высшему образованию и равный как минимум нидерландскому HAVO, VWO или MBO-4.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/application/requirements-application-deadline",
+        "excerpt": "Diploma You must be admissible to higher education through a diploma with satisfactory results at least equivalent to the Dutch HAVO, VWO or MBO-4 for our bachelor programmes",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Принимается, в частности, IELTS Academic с общим баллом не ниже 6.0.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/application/requirements-application-deadline",
+        "excerpt": "Accepted certificates include: IELTS Academic with a minimum overall score of 6.0.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для студентов не из ЕС/ЕЭЗ, начинающих бакалавриат в сентябре 2027: плата за обучение — €9 630 в год.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/finance-your-studies/finances-scholarships--insurances",
+        "excerpt": "The following fees apply to students starting a full-time bachelor’s, short degree or master’s programme in September 2027 - 2028 . Description Amount per year Amount per year Bachelor's / Short degree Master's Tuition €9,630",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "NL Scholarship для первокурсников не из ЕС/ЕЭЗ, платящих полную institutional fee: €5 000 при GPA от 80% и IELTS от 7.0.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/finance-your-studies/finances-scholarships--insurances",
+        "excerpt": "NL Scholarship (NLS) A scholarship meant for non-EU/EEA students who pay the full institutional tuition fee, and meet the specific requirements: a GPA of 80% or higher and an IELTS 7.0 or higher. The scholarship amounts to € 5,000.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-saxion-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Saxion Talent Scholarship — для студентов не из ЕС/ЕЭЗ, поступающих на бакалавриат и платящих полную institutional fee, при GPA от 75% и IELTS от 6.0.",
+        "source_url": "https://www.saxion.edu/studying-in-the-netherlands/finance-your-studies/finances-scholarships--insurances",
+        "excerpt": "Saxion Talent Scholarship (STS) A scholarship meant for non-EU/EEA students who apply for a Bachelor programme, pay the full institutional tuition fee and meet the specific requirements: a GPA of 75% or higher and an IELTS 6.0 or higher.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "nl-hz",
+    "name": "HZ University of Applied Sciences",
+    "aliases": [
+      "HZ University of Applied Sciences",
+      "HZ University",
+      "Hogeschool Zeeland",
+      "HZ Vlissingen",
+      "Университет прикладных наук HZ",
+      "Университет прикладных наук Зеландии"
+    ],
+    "country": "NL",
+    "city": "Флиссинген",
+    "site": "https://hz.nl",
+    "domains": [],
+    "facts": [
+      {
+        "id": "nl-hz-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Порядок подачи на бакалавриат: проверить требования, проверить сроки, подать заявку через Studielink, загрузить документы, пройти Study choice check.",
+        "source_url": "https://hz.nl/en/applying-for-a-bachelors-programme",
+        "excerpt": "Step 1: Check the admission requirements Step 2: Check the deadlines Step 3: Apply via Studielink Step 4: Submit your documents Step 5: Study choice check",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hz-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Начало в сентябре: подать советуют до 1 мая; официальный срок для студентов не из ЕС — 1 июня (пакет документов должен быть полным), для студентов из ЕС — 1 августа.",
+        "source_url": "https://hz.nl/en/applying-for-a-bachelors-programme",
+        "excerpt": "Step 2: Check the deadlines Start in September We advise you to apply before May 1. The official deadline is: 1 June, non-EU students* (files must be complete before this date) 1 August, EU students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hz-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен аттестат, равный нидерландскому havo, vwo или mbo 4-го уровня. Если аттестата нет в списке, подать заявку всё равно можно — HZ оценит его индивидуально.",
+        "source_url": "https://hz.nl/en/admission-requirements",
+        "excerpt": "To study a bachelor's programme at HZ, you need a diploma that is equivalent to the required Dutch secondary education level (havo, vwo or mbo level 4). … Is your diploma not on the list? You can still apply. HZ will assess your diploma individually to determine whether it meets the admission requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hz-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "В списке принимаемых аттестатов HZ есть Казахстан (сертификат NIS 12 класса и аттестат об общем среднем образовании); Узбекистана в списке нет.",
+        "source_url": "https://hz.nl/en/admissible-diplomas",
+        "excerpt": "Kazakhstan Nazarbayev Intellectual Schools (NIS) Grade 12 certificate Certificate of completed general secondary education (Жалпы Oрта білім туралы аттестат / Аттестат об общем среднем образовании)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hz-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Общее требование по английскому — уровень IELTS Academic 6.0; принимают также TOEFL, TOEIC, Pearson PTE Academic, LanguageCert Academic, Linguaskill и Cambridge English.",
+        "source_url": "https://hz.nl/en/admission-requirements",
+        "excerpt": "The general English language requirement is equivalent to an IELTS Academic score of 6.0. … HZ accepts several English language tests, including IELTS Academic, TOEFL, TOEIC, Pearson PTE Academic, LanguageCert Academic, Linguaskill, Linguaskill Business and Cambridge English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "nl-hz-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027–2028: institutional fee для студентов не из ЕС/ЕЭЗ на бакалавриате — €10 176 в год.",
+        "source_url": "https://hz.nl/en/practical-information/fees-and-finances",
+        "excerpt": "Below you can find the tuition fees for the 2027–2028 academic year. … Non-EU/EEA students The institutional tuition fee for a Bachelor's programme is: €10,176 per academic year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

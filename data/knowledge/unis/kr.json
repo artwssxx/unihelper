@@ -1,0 +1,1655 @@
+[
+  {
+    "key": "kr-snu",
+    "name": "Seoul National University",
+    "aliases": [
+      "SNU",
+      "Seoul National University",
+      "Seoul National Univ",
+      "서울대학교",
+      "서울대",
+      "Сеульский национальный университет",
+      "Сеульский университет",
+      "Сеульский нацуниверситет",
+      "Seul milliy universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.snu.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-snu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Учебный год в SNU начинается весной, но иностранцев на бакалавриат принимают и на весенний, и на осенний семестр.",
+        "source_url": "https://en.snu.ac.kr/admission/undergraduate/application",
+        "excerpt": "The academic year at SNU begins in the spring, yet the university offers international admissions for both the spring and fall semesters.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (набор для иностранцев): онлайн-подача шла с 6 по 9 июля 2026, сбор 70 000 вон — этот срок уже прошёл.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "Online Application Monday, July 6, 2026, 10:00 - Thursday, July 9, 2026, 17:00 ∙ Online Application: SNU Office of Admissions Website (https://en.snu.ac.kr/admission) → Overview → Announcements ∙ Upon payment of the application fee (KRW 70,000)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний набор, цикл 2026 (осень 2026): онлайн-подача шла всего три дня — с 3 по 5 марта 2026; даты осени 2027 в этом документе нет.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2026Fall_under.pdf",
+        "excerpt": "2026 Fall Undergraduate Admissions Guide for International Students … Online Application Tuesday, March 3, 2026, 10:00 - Thursday, March 5, 2026, 17:00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "International Admissions I (весна 2027): нужно окончить школу или иметь равноценное образование к 28 февраля 2027 (GED, домашнее и онлайн-обучение не принимаются); и абитуриент, и оба родителя должны иметь иностранное гражданство.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "Applicants should meet the following level of education and nationality requirements by February 28, 2027. … ◈ Level of education: Individuals who have graduated from high school or possess education equivalent to or exceeding that level ※ Education qualifications such as GED, homeschooling, or cyber learning will NOT be accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужен корейский или английский (по выбору): корейский — TOPIK не ниже 3 уровня или 4 уровень языкового центра корейского вуза; английский — TOEFL iBT 80 (4.0 по новой шкале с 21.01.2026), IELTS Academic 6.0 или TEPS 269.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "[Korean] TOPIK (or TOPIK IBT) level 3 OR completion of a level 4 at language centers in Korean universities [English] TOEFL iBT 80 (a score of 4.0 for tests taken on or after January 21, 2026) OR IELTS Academic Band Score 6.0 OR TEPS 269",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Онлайн-интервью проводят только с теми, кому оно нужно после проверки документов, и по поданным документам.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "Online interviews will be conducted only for those deemed necessary after document review, and they will be based on the submitted documents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для стран Апостильной конвенции справки о зачислении, аттестат (или справка об ожидаемом окончании) и выписка оценок нужны с апостилем; после предварительного зачисления оригиналы отправляют почтой.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "Applicants from Member Countries - Apostille-required documents: enrollment certificates, (expected) high school graduation certificates, and transcripts … Preliminarily admitted students must submit the original copies of documents (by post) that were scanned and uploaded during the online application period.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Таблица платы за обучение (2026 учебный год, в вонах; период в таблице не указан): например, College of Engineering — 2 998 000, College of Business Administration — 2 442 000.",
+        "source_url": "https://admission.snu.ac.kr/webdata/admission/files/2027Spring_under.pdf",
+        "excerpt": "College of Business Administration 2,442,000 College of Engineering 2,998,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-snu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Через Global Korea Scholarship (GKS) в SNU на бакалавриат: полное освобождение от платы на 8 семестров и 1 200 000 вон в месяц.",
+        "source_url": "https://en.snu.ac.kr/admission/undergraduate/scholarships/before_admission",
+        "excerpt": "Subsidies Full tuition fee: tuition exemption for 8 semesters Monthly Allowance: 1,200,000 KRW per month",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-kaist",
+    "name": "KAIST (Korea Advanced Institute of Science and Technology)",
+    "aliases": [
+      "KAIST",
+      "Korea Advanced Institute of Science and Technology",
+      "КАИСТ",
+      "КАЙСТ",
+      "Кайст",
+      "Каист",
+      "한국과학기술원",
+      "카이스트"
+    ],
+    "country": "KR",
+    "city": "Тэджон",
+    "site": "https://www.kaist.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-kaist-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 для иностранцев на бакалавриат: ранний приём (весна или осень) — подача с 22 сентября по 22 октября 2026, обычный приём (только осень) — с 10 ноября 2026 по 14 января 2027, до 18:00 по Корее.",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+        "excerpt": "Early Admissions Regular Admissions Spring Track Fall Track Fall Track Only Application Period & Document Submission September 22 ~ October 22, 2026, 6:00 PM (KST) November 10, 2026 ~ January 14, 2027, 6:00 PM (KST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для осеннего семестра 2027 нужно окончить школу до 31 августа 2027; поступать как иностранец можно с иностранным гражданством, если ни один из родителей не гражданин Кореи (двойное гражданство Кореи не подходит).",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/before/sub02",
+        "excerpt": "Fall Semester, 2027 (Early / Regular) Candidates who have graduated or will graduate from his or her high school by August 31st, 2027. Applicants with foreign citizenship Applicants who hold Korean Citizenship(dual citizenship) are not eligible to apply as foreign students … Neither of the applicant’s parents is a Korean citizen",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Рекомендуемый уровень английского для бакалавриата (набор 2027): TOEFL iBT 83 (сданный до 21.01.2026) или 4.5 по новой шкале, IELTS 6.5, TOEIC 720, TEPS 326.",
+        "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/view/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+        "excerpt": "Test TOEFL iBT Recommended Score IELTS TOEIC TEPS 6.5 720 326 83 (Taken before Jan 21, 2026) / 4.5 (Taken on or after Jan 21, 2026)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужно подать хотя бы один официальный результат экзамена: SAT, ACT, AP, IB, A-Level или национальный выпускной/вступительный экзамен.",
+        "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/view/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+        "excerpt": "Applicants must submit at least one official test score (e.g., SAT, ACT, AP, IB, GCE A-Level, or other national high school leaving or university entrance examinations).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После зачисления нужны аттестат и выписка оценок с апостилем; в странах вне Апостильной конвенции — консульская легализация.",
+        "source_url": "https://admission.kaist.ac.kr/wz/api/common/files/view/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf",
+        "excerpt": "Apostilled Academic Documents … High school graduation diploma and official transcripts … If a public document was issued in a country that is not a party to the Apostille Convention, the applicant’s academic documents must undergo consular legalization.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью (онлайн) проводится только при необходимости: 22 декабря 2026 для раннего приёма и 3 марта 2027 для обычного.",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+        "excerpt": "Interview (Online, if required)* December 22, 2026 March 3, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение в бакалавриате — 3 433 000 вон за семестр (6 866 000 вон за год).",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/coa",
+        "excerpt": "Essential Costs First Semester Second Semester Total Note Tuition Fees 3,433,000 3,433,000 6,866,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kaist-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия KAIST для иностранцев-бакалавров: полное освобождение от платы на 8 семестров, 350 000 вон в месяц на жизнь и медстраховка; зачисленные получают её автоматически, после первого курса нужен GPA выше 2.7 из 4.3.",
+        "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+        "excerpt": "Full tuition fee: tuition exemption for 8 semesters Living expenses: 350,000 KRW per month Medical Health insurance … Students must maintain GPA over 2.7 out of 4.3 at KAIST after their freshman year … Upon being selected for admission, you will automatically be entitled to the KAIST Scholarship.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-postech",
+    "name": "POSTECH (Pohang University of Science and Technology)",
+    "aliases": [
+      "POSTECH",
+      "Pohang University of Science and Technology",
+      "Постех",
+      "ПОСТЕХ",
+      "Поханский университет науки и технологий",
+      "포항공과대학교",
+      "포스텍"
+    ],
+    "country": "KR",
+    "city": "Пхохан",
+    "site": "https://www.postech.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-postech-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Через International Admissions (외국인 전형) поступают, если и абитуриент, и оба родителя не имеют гражданства Кореи; переводов POSTECH не принимает.",
+        "source_url": "https://adm-iu.postech.ac.kr/user/comm/menu/3317587a17a23d4dacdb9ffc4762bf4a/content/index.do",
+        "excerpt": "International Admissions ● Both applicants and their parents must hold non-Korean citizenship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-postech-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027 (International Admissions): подача — конец марта – начало апреля 2027, начало учёбы — 1 сентября 2027; правила приёма на осень 2027 опубликуют в конце января – начале февраля 2027.",
+        "source_url": "https://adm-iu.postech.ac.kr/user/comm/menu/3317587a17a23d4dacdb9ffc4762bf4a/content/index.do",
+        "excerpt": "Application Period Late March 2027 – Early April 2027 … Academic Year Begins 1 September 2027 … ▸ The Fall 2027 application guidelines will be published on the official website in late January or early February 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-postech-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Можно поступать после 11-летней школы, если вся начальная и средняя школа пройдена в одной зарубежной стране; нужно также выполнить требования для поступления в вуз в стране, выдавшей аттестат (выпускные/вступительные экзамены, минимальные баллы), и подтвердить это документами.",
+        "source_url": "https://adm-iu.postech.ac.kr/user/comm/board/7699dd106cb84b2e26748d3db5e78de6/index.do?dataSeq=105922",
+        "excerpt": "Applicants who have completed an 11-year education system must have completed the entire course of elementary and secondary education (lower and upper secondary education) in a single foreign country.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-postech-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение (оценка на 2026) — 2 790 000 вон за семестр, 5 580 000 вон за год.",
+        "source_url": "https://adm-iu.postech.ac.kr/user/comm/menu/4a69b7aee6a156d3c2ddb7413544ab2c/content/index.do",
+        "excerpt": "Estimated Essential Expenses (as of 2026) Category First Semester Second Semester Total Notes Tuition Fees 2,790,000 2,790,000 5,580,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-postech-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии POSTECH для бакалавров: освобождение от платы до 8 семестров; иностранцам — 500 000 вон в месяц на жизнь, включая каникулы; на стипендии рассматривают автоматически при приёме, без отдельной заявки.",
+        "source_url": "https://adm-iu.postech.ac.kr/user/comm/menu/e2afb97fa1b8f43c574be0dabef78f87/content/index.do",
+        "excerpt": "Tuition Waiver (up to 8 regular semesters) … Living Allowance KRW 500,000 per month (including vacation periods) … eligible international undergraduate students are automatically considered for applicable scholarships during the admission process, without a separate application.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-yonsei",
+    "name": "Yonsei University",
+    "aliases": [
+      "Yonsei",
+      "Yonsei University",
+      "연세대학교",
+      "연세대",
+      "Йонсе",
+      "Йонсей",
+      "Ёнсе",
+      "Ёнсей",
+      "Университет Йонсе",
+      "Университет Ёнсе",
+      "Yonsei universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.yonsei.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-yonsei-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027, International Student Track: и абитуриент, и оба родителя должны иметь некорейское гражданство; сбор за подачу — 200 000 вон.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Applicants and both of their parents must hold a non-Korean nationality. … Application Fee Admission Track Major / Department Application Fee International Student Track All Majors & departments 200,000 KRW",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-yonsei-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027 для иностранцев (International Student Track): онлайн-заявка с 9 марта (10:00) по 25 марта 2027 (17:00), подать можно только онлайн.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Online Application 2027. 3. 9.(Tue) 10:00 ~ 3. 25.(Thu) 17:00 … The application can be submitted ONLINE ONLY.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-yonsei-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужно подтвердить корейский или английский (один из вариантов: сертификат, тест, обучение в школе на корейском/английском); на медицину, стоматологию, сестринское дело и фармацию — TOPIK не ниже 5 уровня; первокурсникам Global Basic Education Division для выбора специальности нужен TOPIK 3+.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Applicants must submit documents to verify Korean or English proficiency ※ Only certificates that are valid as of the application deadline will be accepted. … Level 5 or above TOPIK score report … Global Basic Education Division students must achieve TOPIK(including TOPIK IBT) level 3 or higher to declare one's major.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-yonsei-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Оценка комплексная: школьные оценки, результаты стандартизированных тестов (например, SAT, ACT, A-Level, IB, AP), награды, сертификаты, языковые баллы и профиль школы.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Yonsei University conducts a comprehensive evaluation of each applicant based on high school transcripts, standardized test scores, awards, certificates/licenses, language proficiency test scores, and the high school profile * Standardized tests e.g.: 高考, 中考, ACT, AP, AST, ATAR, ENEM, GSAT, GCE A-LEVEL, HKDSE, IB, NCEA, SAT, STPM, UEC, etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-yonsei-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужна справка об окончании (ожидаемом окончании) школы с апостилем или консульским заверением; документ не на корейском или английском — с нотариальным переводом, затем апостиль.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Apostille 또는 영사확인을 받은 졸업(예정) 증명서 1부 - 한국어나 영어로 발급되지 않은 증명서는 번역 공증 후 Apostille 또는 영사확인 받아야 함.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-yonsei-documents-2",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для визы (Certificate of Admission) зачисленные иностранцы-первокурсники подают справку о банковском счёте не меньше 22 000 000 вон на имя абитуриента или одного из родителей.",
+        "source_url": "https://admission.yonsei.ac.kr/seoul/upload/guide/20261230200725LG6HY7.PDF",
+        "excerpt": "Requirements Amount Details § [Degree Program Freshmen] KRW 22,000,000 or more § The account holder named on the Certificate of Bank Balance must be the applicant or one of their parents.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-korea-university",
+    "name": "Korea University",
+    "aliases": [
+      "Korea University",
+      "Korea Univ",
+      "고려대학교",
+      "고려대",
+      "Корё",
+      "Университет Корё",
+      "Корё университет",
+      "Koryo University",
+      "Korea universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.korea.ac.kr",
+    "domains": [
+      "korea.edu"
+    ],
+    "facts": [
+      {
+        "id": "kr-korea-university-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (иностранцы, бакалавриат): онлайн-заявка с 3 по 31 августа 2026 — этот срок уже прошёл; заявка считается поданной только после оплаты сбора и загрузки всех документов.",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "Online Application Submission and Documents Upload August 3 (10:00) August 31, 2026 (17:00) … The online application process is considered complete only after the application fee has been paid and all required documents have been successfully submitted online before the deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Весна 2027: нужно пройти полное школьное образование, равное 1–12 классам корейской системы (в Корее или за рубежом), и окончить школу до февраля 2027; и абитуриент, и родители должны быть не гражданами Кореи.",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "Both the applicant and the applicant’s parent(s) must be non-Korean citizens. … The applicant must have completed regular primary and secondary education, equivalent to Grades 1 to 12 in the Korean education system, either in Korea or overseas, and plan to graduate before February 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для подачи нужно выполнить одно из требований к корейскому (TOPIK, курс языкового центра KU или другого вуза IEQAS, средний уровень King Sejong / SKA); для International Studies (английский трек) нужен английский.",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "Applicants must meet one of the Korean language proficiency requirements specified in items (a)–(c) on page 6 of the Application Guide in order to apply. … ★ For the International Studies major (English track), proof of English language proficiency is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Чтобы попасть на выбранную специальность, нужен TOPIK 5 (корейский) или IELTS 7.0, или TOEFL iBT 100 (5 по новой шкале TOEFL) и выше (английский).",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "To be assigned to the major you apply for, TOPIK level 5 (Korean) or IELTS 7.0 or TOEFL iBT 100 (5 in the new TOEFL scale) (English) or higher is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT, ACT, A-level, AP, IB и другие международные экзамены, а также другие языковые сертификаты (HSK, JLPT, DELF…) — необязательные документы (до 10 штук).",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "Optional documents for submission (maximum 10 items) - Official language proficiency test result (HSK, JLPT, JPT, DELF, DALF, etc.) - Standardized international admissions qualifications tests (ACT, A-level, AP, IB, SAT, 高考, HKDSE, ATAR, NCEA, STPM, etc.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "На оригиналах школьных документов (аттестат, выписка оценок) нужен апостиль или консульское заверение Кореи.",
+        "source_url": "https://oia.korea.ac.kr/_attach/file/2026/08/lpZzpFXiuEfpfIZPBrYB.pdf",
+        "excerpt": "Apostille stamps or Korean consular authentication must be on the original High/Secon academic documents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр (2026 учебный год): гуманитарные и социальные науки — около 5 800 000 вон, естественные — около 6 700 000 вон, инженерия — около 7 700 000 вон.",
+        "source_url": "https://oia.korea.ac.kr/oia2026/Tuition.do",
+        "excerpt": "※ as of 2026 academic year / per semester Category KRW USD Note Criteria Humanities & Social Sciences Approx. 5,800,000 Approx. 4,000 - Natural Sciences Approx. 6,700,000 Approx. 4,600 - Engineering Approx. 7,700,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-korea-university-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии KU для новых иностранных студентов даются по итогам приёма без отдельной заявки; самые крупные — полная оплата обучения на 8 семестров (при 12 кредитах и GPA 3.5+ в прошлом семестре).",
+        "source_url": "https://oia.korea.ac.kr/oia2026/KU-Scholarships.do",
+        "excerpt": "Global Leader Scholarship A How to apply All applicants are automatically eligible and therefore there is no separate application … Benefits Full tuition fee for 8 semesters Note(s) Students must have earned at least 12 credits and maintained a GPA of 3.5 or higher in the previous semester.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-gist",
+    "name": "GIST (Gwangju Institute of Science and Technology)",
+    "aliases": [
+      "GIST",
+      "Gwangju Institute of Science and Technology",
+      "광주과학기술원",
+      "지스트",
+      "ГИСТ",
+      "Кванджуский институт науки и технологий",
+      "Кванджу институт науки и технологий"
+    ],
+    "country": "KR",
+    "city": "Кванджу",
+    "site": "https://www.gist.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-gist-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027 (иностранцы, бакалавриат): онлайн-заявка и документы — с 1 декабря 2026 по 29 января 2027 через систему GIST; на набор берут около 15 иностранцев.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "▍ Quota Approximately 15 students will be selected. … Online Application Dec 1st (Tue), 2026 ~ Jan 29th (Fri), 2027 GIST System Submission of Documents Dec 1st (Tue), 2026 ~ Jan 29th (Fri), 2027 GIST System",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Осень 2027: нужно окончить школу до 31 июля 2027; для иностранцев также — ни один из родителей не гражданин Кореи.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "Eligibility • Applicants who have graduated from high school by July 31st, 2027. … – Neither of the applicant’s parents is a Korean citizen.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен официальный результат теста по английскому: TOEFL, IELTS, TEPS, TOEIC, Cambridge (CAE, CPE), PTE Academic или Duolingo English Test, сданный не раньше чем за 2 года до конца подачи.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "05 Official English Proficiency Test Score Report • TOEFL (Code: 0144), IELTS, TEPS, TOEIC, Cambridge English Exam(CAE, CPE), PTE Academic, Duolingo English Test … Only tests taken within 2 years prior to the deadline of the online application are valid.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Настоятельно рекомендуется подать один из результатов: SAT, ACT, A-Level, IB, AP, ATAR или сертификат международной олимпиады.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "Submission of one of the SAT, ACT, GCE A-Level, IB, AP, ATAR and Certification of International Olympiad is strongly recommended.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью — только для отобранных после проверки документов.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "▍ Interview • Interviews will be requested only for selected applicants after document screening.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Все зачисленные присылают почтой оригинал аттестата с апостилем (или консульским заверением) к сроку регистрации.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "All successful applicants must submit the Apostille(or consular verified) high school diploma by the registration deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-gist-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Всем иностранцам без условий плата за обучение (4 050 000 вон за семестр) полностью снимается; также 270 000 вон в месяц на питание и 200 000 вон на обустройство; поддержка — на 8 семестров.",
+        "source_url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf",
+        "excerpt": "Tuition fee Benefits Fully waived Requirements • Granted to all international students without any conditions (₩4,050,000/semester) … Meal allowance International allowance ₩270,000/month ₩130,000/month Settlement subsidy ₩200,000 … Tuition fees and allowances are supported for 8 semesters.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-unist",
+    "name": "UNIST (Ulsan National Institute of Science and Technology)",
+    "aliases": [
+      "UNIST",
+      "Ulsan National Institute of Science and Technology",
+      "울산과학기술원",
+      "유니스트",
+      "ЮНИСТ",
+      "Юнист",
+      "Ульсанский национальный институт науки и технологий"
+    ],
+    "country": "KR",
+    "city": "Ульсан",
+    "site": "https://www.unist.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-unist-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка на бакалавриат для иностранцев подаётся онлайн через портал Study in Korea (studyinkorea.go.kr); сбор — 50 000 вон, он покрывает только проверку документов, за интервью отдельно не платят.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "Application ▶ Application fee: 50,000 KRW * The application fee covers document screening only; no additional fee is charged … https://studyinkorea.go.kr/",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027: онлайн-заявка со 2 декабря 2026 (9:00) по 22 января 2027 (16:00 по Корее); около 50 мест со стипендией, сверх них могут принять без стипендии.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "Online application Dec. 2, 2026 (Wed) 9:00 Jan. 22, 2027 (Fri) 16:00 (KST) https://studyinkorea.go.kr/ … Admission Quota l Approximately 50 students * Beyond the stated quota, additional students may be admitted through the non-scholarship track.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно окончить школу (или иметь равный уровень) к началу осеннего семестра 2027; иностранцам — если ни один из родителей не гражданин Кореи; GED, домашнее и дистанционное обучение не признаются.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "Applicants who have graduated from high school or have attained an equivalent level of education by the beginning of the Fall 2027 semester … Neither of the applicant’s parents is a Korean citizen. … Academic credentials earned through GED, homeschooling, or online/distance learning programs are not recognized.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обязателен официальный результат теста по английскому — TOEFL, IELTS, TEPS или TOEIC, полученный не раньше чем за 2 года до конца подачи.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "English test report :TOEFL(Code:8807), IELTS, TEPS, TOEIC An official English test report must be included in the required PDF … Only English proficiency test scores obtained within two years of the online application deadline will be accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Награды (до 5), результаты выпускного или вступительного экзамена и стандартизированных тестов (IB, A-Level, SAT, ACT и др.) прикладываются как дополнительные документы.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "Supplementary Documents l Categories Remark 1 Awards obtained during high school (Up to 5 certificates) … High School Graduation Examination or College Entrance Examination … Standardized official test score report (IB, GCE A-Level, SAT, ACT etc)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью онлайн — только для прошедших отбор по документам (может проходить с 29 марта по 9 апреля 2027); итог — 50% документы и 50% интервью.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "* Interview may be scheduled between Mar. 29, 2027 (Mon) - Apr. 9, 2027 (Fri). … ▶ Interviews will be conducted online. … in descending order of total scores (50% document and 50% interview)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Все зачисленные после регистрации подают аттестат и выписку оценок с апостилем (или легализацией) к сроку; иначе зачисление отменяют.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437",
+        "excerpt": "All admitted applicants must submit an apostilled (or legalized) high school diploma, transcript, and any other required documents by the deadline after registration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение: инженерные направления — 3 316 500 вон, бизнес — 2 795 500 вон (период на странице не указан).",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "excerpt": "Amount of Tuition Fees Engineering Field: 3,316,500KRW Business Field: 2,795,500KRW",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-unist-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Плата за обучение снимается полностью (в первом семестре — всем первокурсникам; дальше — при 12 кредитах и GPA от 2.7); стипендия на жизнь Global Uni-Star — 630 000 вон (Gold) или 330 000 вон (Silver) в месяц плюс питание.",
+        "source_url": "https://admu-intl.unist.ac.kr/admission-eng/life/scholarships.do",
+        "excerpt": "Tuition Fees Fully waived [In the previous term] Acquired credits: 12 GPA: 2.7 or above All Freshmen gets full scholarship in their 1st term … Global Uni-Star Scholarship [Gold] 630,000KRW a month with meals … Global Uni-Star Scholarship [Silver] 330,000KRW a month with meals",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-ewha",
+    "name": "Ewha Womans University",
+    "aliases": [
+      "Ewha",
+      "Ewha Womans University",
+      "Ewha Women's University",
+      "Ewha University",
+      "이화여자대학교",
+      "이화여대",
+      "Ихва",
+      "Ихва женский университет",
+      "Женский университет Ихва",
+      "Эвха",
+      "Ewha ayollar universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.ewha.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-ewha-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Ewha принимает только девушек; по спецприёму для иностранцев и абитуриентка, и её родители должны быть гражданами (иметь паспорт) не Кореи.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1441/subview.do",
+        "excerpt": "Nationality : Non-Korean* ※ Applicants and their parents must be nationals(i.e.passport holders) of a country other than Korea. … ※ Ewha Womans University accepts applications from female applicants only.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ewha-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (иностранцы): онлайн-подача со 2 сентября 2026 (13:00) по 8 октября 2026 (17:00) — срок уже прошёл.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1441/subview.do",
+        "excerpt": "Spring 2027 Admissions Timeline: The information below is subject to change. … Online Application Wednesday, September 2, 2026, 13:00 – Thursday, October 8, 2026, 17:00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ewha-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Весна 2027: нужно окончить школу до февраля 2027; GED, корейский экзамен-эквивалент, домашнее и онлайн-обучение не считаются аттестатом.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1441/subview.do",
+        "excerpt": "Undergraduate Program Freshman Applicants who have graduated or are expected to graduate from high school by Febrary 2027 ※ GED, Korean High school Graduate Equivalency Test, home schooling, cyber schooling, or other high school equivalency certificates are not considered as high school diploma.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ewha-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для первокурсников требований к языку нет; первый год все учатся в Global Scholars Program, а для перехода на специальность нужно его закончить и получить TOPIK 3+ или равный уровень.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1441/subview.do",
+        "excerpt": "Undergraduate Freshman Applicants : No language proficiency requirement … To advance to their respective majors, students must first complete one year (two semesters) of study in the Global Scholars Program and obtain a TOPIK level of 3 or higher, or an equivalent qualification.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ewha-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Division of International Studies (International Studies, Global Korean Studies): нужен TOEFL iBT 80 (4.0 для сдавших после 21.01.2026), IELTS 6.0 или New TEPS 326+, либо школа целиком на английском.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1441/subview.do",
+        "excerpt": "Applicants to Division of International Studies(International Studies, Global Korean Studies) meet one or more of the English requirements below ① English Proficiency Test Scores: TOEFL iBT 80 (If the exam is taken after January 21st, 2026, 4.0) , IELTS 6.0, New Teps 326 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ewha-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия ISS F4 для поступающих на бакалавриат по спецприёму иностранцев с лучшими результатами отбора: полная плата за обучение (с вступительным взносом) до 8 семестров; ISS F2 — полная плата до 4 семестров.",
+        "source_url": "https://isa.ewha.ac.kr/oisa/1083/subview.do",
+        "excerpt": "ISS F4 (Full tuition fee- 4 years) 외국인특별전형으로 학부(신입학)에 지원하는 자로 서, 입학평가 우수자 등록금 전액 (입학금 포함) 최대 8학기 * ISS F2 (Full tuition fee- 2 years) 외국인특별전형으로 학부(신입학·편입학) 또는 일반 대학원(석사·박사·통합)에 지원하는 자로서, 입학평 가 우수자 등록금 전액 (입학금 포함) 최대 4학기",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-kyung-hee",
+    "name": "Kyung Hee University",
+    "aliases": [
+      "Kyung Hee",
+      "Kyung Hee University",
+      "Kyunghee University",
+      "KHU",
+      "경희대학교",
+      "경희대",
+      "Кёнхи",
+      "Кёнхи университет",
+      "Кенхи",
+      "Кенхи университет",
+      "Кюнг Хи",
+      "Университет Кёнхи",
+      "Kyonxi universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.khu.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-kyung-hee-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка иностранца на бакалавриат принимается только онлайн; сбор — 180 000 вон (на музыку, танец, изобразительное искусство и Postmodern Music — больше).",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Admission application forms are ONLY available and accepted online. … Application fee: KRW 180,000 - College of Music, School of Dance, College of Fine Arts (Seoul Campus), Department of Post Modern Music (Global Campus)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kyung-hee-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027, первый поток: онлайн-заявка с 17 по 28 августа 2026 (до 17:00), документы почтой с отметкой не позже 27 августа 2026; срок прошёл.",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Online Application Submission Monday, August 17th, 2026, ~ Friday, August 28th, 2026, 5:00 PM … All submissions must be postmarked on or before Thursday, August 27th, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kyung-hee-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "И абитуриент, и оба родителя должны быть гражданами не Кореи ещё до начала старшей школы; GED, домашнее и онлайн-обучение не подходят.",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Applicants and both of their parents must be non-Korean citizens and must meet all the following conditions … Both the applicant and both their parents must have non-Korean citizenship prior to the applicant beginning high school/secondary school … GEDs (General Equivalency Diploma), homeschooling, online education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kyung-hee-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Корейский трек (первокурсники): одно из — TOPIK 3+, 3 уровень экзамена KHU Korean Language Test и др.; на Big Data Analytics — TOPIK 6.",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Language Requirement(Korean Track): Applicants must meet one of the following conditions … Obtained TOPIK Level 3 or above (TOPIK iBT is acceptable except trial tests.) … Passed level 3 of the KHU Korean Language Test … Department of Big Data Analytics (Seoul Campus) : Obtained TOPIK Level 6",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kyung-hee-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек: гражданство страны с английским родным/официальным языком или TOEFL iBT 80 (4.0 для сдавших с 21.01.2026), IELTS 6.0, NEW TEPS 327 и выше.",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Language Requirement(English Track): Applicants must meet one of the following conditions … Hold a citizenship of an English-speaking country or a country where English is an official language … (The score must be TOEFL iBT 80 (4.0 for tests taken on/after Jan. 21, 2026), IELTS 6.0, or NEW TEPS 327 or higher)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kyung-hee-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия для первокурсников, вошедших в 5% лучших на вступительном экзамене своей (или другой) страны: полная плата за семестр, со второго семестра — при GPA от 3.5.",
+        "source_url": "https://iadmission.khu.ac.kr/upload/contents/202608/202608140232586120.pdf",
+        "excerpt": "Students who rank within the top 5% on a university entrance examination in their home country or another country and demonstrate outstanding academic excellence. Full tuition for the semester (From the second semester onward, only those with a GPA of 3.5 or above in the previous semester.)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-chung-ang",
+    "name": "Chung-Ang University",
+    "aliases": [
+      "Chung-Ang University",
+      "Chung Ang University",
+      "Chungang University",
+      "CAU",
+      "중앙대학교",
+      "중앙대",
+      "Чунан",
+      "Чунан университет",
+      "Университет Чунан",
+      "Чон Анг",
+      "Chung-Ang universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.cau.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-chung-ang-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (март), второй раунд для иностранцев: онлайн-заявка с 16 ноября 2026 (10:00) по 27 ноября 2026 (18:00); срок прошёл.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "Online Application 1) Online application period: November 16, 2026 (Mon) 10:00 – November 27, 2026 (Fri) 18:00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-chung-ang-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Спецприём иностранцев: на дату подачи и абитуриент, и оба родителя должны иметь иностранное гражданство, полученное до начала учёбы на уровне корейской старшей школы.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "Eligibility 1) Nationality A) The applicant and both parents must hold foreign nationality as of the application date. … (1) Both the applicant and parents must have acquired foreign nationality before the applicant began an educational curriculum equivalent to the Korean high-school curriculum.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-chung-ang-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужен TOPIK 4+ или 4 уровень корейского в институте CAU (School of Design и School of Global Arts — TOPIK 3+); без нужного корейского можно получить предварительное зачисление и до весны 2029 набрать уровень и подать снова.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "Requirement: TOPIK Level 4 or higher, or completion of Level 4 or higher at the CAU Institute of International Education Korean Language Program … TOPIK 3 or higher for School of Design and School of Global Arts … For preliminary admission in Spring 2027, the applicant must meet the Korean language requirement and reapply no later than Spring 2029.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-chung-ang-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Department of Game Convergence (обучение на 100% на английском): нужен TOEFL iBT 60 (3.5 по новой шкале) или IELTS 5.5 и выше.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "4) Department of Game Convergence: English language proficiency test result must be submitted as classes are taught 100% in English … TOEFL iBT 60 (converted score: 3.5)1)or higher, or IELTS 5.5 or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-chung-ang-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата по таблице 2026 учебного года (на 2027 ещё не утверждена; период не указан): для новых студентов гуманитарных, социальных наук и бизнеса — 5 320 000 вон; следующая строка (естественные науки, биотехнологии) — 6 166 000 вон.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "Tuition Table (Based on the 2026 Academic Year) ※ Tuition for the 2027 academic year has not yet been determined. College Humanities College, Social Sciences College, Business & Economics College Natural Sciences College, Biotechnology College Newly Admitted Students Current Students KRW 5,320,000 KRW 5,124,000 KRW 6,166,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-chung-ang-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии при поступлении: TOPIK 6 — скидка 100% платы, TOPIK 5 — 50%; окончившим 5 уровень (или выше) в институте корейского языка CAU — 50%.",
+        "source_url": "https://oia.cau.ac.kr/_attach/gradcau/file/2026/11/rYkIJQufucTfDbkeaSmKnRyHYc.pdf",
+        "excerpt": "Admission Scholarships (New Students) Benefit Tuition fee TOPIK level 6 100% reduction in tuition TOPIK level 5 50% reduction in tuition Applicants who have completed the level-5 (or higher) at the CAU Korean Language Institute 50% reduction in tuition",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-inha",
+    "name": "Inha University (Инчхон, Корея)",
+    "aliases": [
+      "Inha University Incheon",
+      "Inha University Korea",
+      "인하대학교",
+      "인하대",
+      "Инха университет в Инчхоне",
+      "Университет Инха в Корее",
+      "Инха Инчхон"
+    ],
+    "country": "KR",
+    "city": "Инчхон",
+    "site": "https://www.inha.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-inha-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027 (иностранцы, бакалавриат): онлайн-заявка с 14 апреля 2027 (10:00) по 11 мая 2027 (17:00).",
+        "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
+        "excerpt": "Schedule ■ Admission Schedule Process Schedule 2027. 04. 14 (Wed) 10:00 Online Application ~ 2027. 05. 11 (Tue) 17:00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен (ожидаемый) аттестат об окончании школы; поступают иностранцы, у которых оба родителя не граждане Кореи, причём гражданство получено до начала старшей школы.",
+        "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
+        "excerpt": "Nationality International students whose parents are both non-Korean Education High school graduates (or expecting to graduate) and those who can prove that they have a level of education higher than high school. … applicants and parents must have obtained foreign citizenship before applicants entered high school.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Корейский трек (первокурсники): TOPIK 3+ или 4 уровень языковой программы корейского вуза / King Sejong Intermediate-4A; для выпуска нужен TOPIK 4+.",
+        "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
+        "excerpt": "① TOPIK or TOPIK IBT Level 3 or higher, Level 4 or higher from a Korean language program at a university in Korea or King Sejong institute intermediate-4A course completed or higher … ※ Those who pass the Admissions for International students must obtain TOPIK level 4 or higher as a graduation requirement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек: IELTS 5.5+ или TOEFL iBT 71 (4 по новой шкале для сдавших после 21.01.2026); TOEFL Home Edition и IELTS Indicator не принимаются.",
+        "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
+        "excerpt": "① IELTS 5.5 or above, or TOEFL iBT 71 or TOEFL iBT 4(for applicants who took the test after January 21,2026) or above … Online-based tests such as TOEFL iBT Home Edition and IELTS Indicator are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Окончившим школу за рубежом (кроме Китая) нужно заверение аттестата и выписки оценок: апостиль в странах Апостильной конвенции или консульское подтверждение посольства Кореи в остальных.",
+        "source_url": "https://apply.inha.ac.kr/bbs/apply/148681/185118/download.do",
+        "excerpt": "who have graduated or are expected to graduate from a school abroad must obtain the following confirmation: <Students who have nationalities except Chinese> · Apostille Convention Bureau: Confirmation of Apostille · Apostille Non-Conventional Bureau: Confirmation of Consular Affairs at the Korean Embassy Consulate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр (2026): инженерия — 5 462 000 вон, естественные науки — 5 076 000 вон, гуманитарные и социальные — 4 253 000 вон.",
+        "source_url": "https://apply.inha.ac.kr/apply/18431/subview.do",
+        "excerpt": "Department / College Engineering Natural Science Consumal/Child/Nursing Liberal Arts & Social Sciences Tuition per Semester(year2026)(USD=1 & KRW=1470 CURRENCY) ₩5,462,000 3715 USD ₩5,076,000 3453 USD ₩4,665,000 3173 USD ₩4,253,000 2893 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-inha-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии первокурсникам по TOPIK: уровень 4 — 30% платы за 1 семестр, 5 — половина, 6 — полная плата за 1 семестр; по английскому (кроме носителей): TOEFL iBT 106 или IELTS 8+ — полная плата за 4 года и 300 000 вон в месяц.",
+        "source_url": "https://apply.inha.ac.kr/apply/18430/subview.do",
+        "excerpt": "TOPIK LEVEL 4 : 1 semester 30% tuition fee Inha University Korean Language Center LEVEL 6 Graduate : 1 semester full tuition fee TOPIK LEVEL 5 : 1 semester half tuition fee TOPIK LEVEL 6 : 1 semester full tuition fee … TOEFL IBT 106 or IELTS 8 or higher 4-year full tuition fee (5 years for Architecture majors) Monthly supplement of KRW 300,000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-ajou",
+    "name": "Ajou University",
+    "aliases": [
+      "Ajou University",
+      "Ajou",
+      "아주대학교",
+      "아주대",
+      "Аджу",
+      "Аджоу",
+      "Университет Аджу",
+      "Аджу университет",
+      "Ajou universiteti"
+    ],
+    "country": "KR",
+    "city": "Сувон",
+    "site": "https://www.ajou.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-ajou-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Спецприём иностранцев: абитуриент и оба родителя — не граждане Кореи; нужен (ожидаемый) аттестат школы в Корее или за рубежом либо признанное законом своей страны равноценное образование.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/qualification.do",
+        "excerpt": "Eligibility Those who qualified in the 3 categories below Prospective student and both parents must be non-Korean citizens Prospective student who has graduated or is expecting to graduate from a high school in Korea or abroad or has an academic background equivalent to high school recognized by the law of the individual's home country",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужен (или ожидается) TOPIK 3+, либо 3 уровень корейского в языковом центре аккредитованного вуза Кореи, либо сданный экзамен Ajou по корейскому.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/qualification.do",
+        "excerpt": "Prospective student who Has or is expecting to acquire Level 3 or higher in TOPIK Has or is expecting to pass a Level 3 program or higher offered by a Korean language center which is affiliated with an accredited university in Korea Has passed in Ajou University's Korean language exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек на первый курс не открыт: Ajou принимает на английский трек (Business Administration) только переводом.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/faqs.do",
+        "excerpt": "Can I apply for English track as freshmen? Ajou University only accept transfer students for English track in Business Administration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027: онлайн-заявка и документы — с 28 сентября по 20 ноября 2026 (17:00), результаты — 31 декабря 2026; срок подачи прошёл.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/qualification.do",
+        "excerpt": "Admission Process Schedule Online Application September 28, 2026 (Mon), 09:00~ November 20, 2026 (Fri), 17:00 Document Submission September 28, 2026 (Mon), 09:00 ~ November 20, 2026 (Fri), 17:00 Notice of Acceptance December 31, 2026 (Thu), 18:00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр (в долларах по курсу 1 USD = 1 000 KRW): инженерия и IT — $4 916, естественные науки — $4 349, бизнес, гуманитарные и социальные — $3 748, International Business (английский трек) — $4 270.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/tuition.do",
+        "excerpt": "Tuition $3,748 ~ $4,916 Tuition per semester Engineering, Information Technology, Computing & Informatics: $4,916 Natural Sciences: $4,349 Business Administration: $3,748 International Business(Korean Track): $4,050 International Business(English Track): $4,270 Humanities, Social Sciences : $3,748 … 1USD = 1,000KRW",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии новым студентам: Ajou Frontier S — 100% платы на 4 года (отбор среди лучших по оценкам); Ajou Global на 1 семестр по языку: 100% при TOPIK 6 (IELTS 8.0 / TOEFL iBT 100), 70% при TOPIK 5 (IELTS 7.0 / TOEFL iBT 90), есть и меньшие ступени.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/scholarship.do",
+        "excerpt": "Ajou Frontier Scholarship S 100% of tuition waiver (4 years) Internally selected from among the students with oustanding grades … Ajou Global Scholarship 1 100% of tuition waiver (1 semester) TOPIK Level 6 IELTS 8.0 TOEFL iBT 100 Ajou Global Scholarship 2 70% of tuition waiver (1 semester) TOPIK Level 5 IELTS 7.0 TOEFL iBT 90",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-ajou-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат и выписка оценок должны быть с апостилем или подтверждены консульством/посольством Кореи.",
+        "source_url": "https://www.ajou.ac.kr/iadmissions_en/undergraduate/faqs.do",
+        "excerpt": "Can I just submit an original degree certificate and academic transcript? The required certificates must be apostilled or confirmed by Korean Consulate or Embassy.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-pusan",
+    "name": "Pusan National University",
+    "aliases": [
+      "Pusan National University",
+      "Busan National University",
+      "PNU",
+      "부산대학교",
+      "부산대",
+      "Пусанский национальный университет",
+      "Пусанский университет",
+      "Пусан национальный университет",
+      "Busan milliy universiteti"
+    ],
+    "country": "KR",
+    "city": "Пусан",
+    "site": "https://www.pusan.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-pusan-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Ориентировочный график для иностранцев: осенний семестр — правила в конце февраля, онлайн-заявка в начале апреля, документы в конце апреля; весенний — правила в конце августа, заявка в начале октября; точные даты — в правилах приёма на семестр.",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "Interview ▷ Announcement of Final Admission Decision ▷ Payment of Tuition ▷ Distribution of Certificate of Admission Spring Semester End of August Early October End of October … Fall Semester End of February Early April End of April",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "И абитуриент, и родители должны быть иностранными гражданами; от Кореи нужно отказаться до конца подачи.",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "Qualifications Nationality Both the applicant and the parents must be foreign nationals … ※ Both the applicant and the parents must complete the renunciation or loss of Korean nationality before the application deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Корейский для всех факультетов, кроме Global Studies: TOPIK 3 (или 3 уровень языкового института PNU); для гуманитарных и социальных наук и ряда других — TOPIK 4 (или 4 уровень).",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "Language Proficiency (For all Departments except the Department of Global Studies) TOPIK(Test of Proficiency in Korean) Level 3 or completion of Korean course Level 3 at PNU Language Education Institute TOPIK Level 4 or completion of Korean course Level 4 at PNU Language Education Institute Field of Humanities and Social Sciences",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Department of Global Studies: TOEFL iBT 80, IELTS 5.5 или NewTEPS 326 и выше, TOPIK не обязателен.",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "(Department of Global Studies) TOEFL(iBT 80), IELTS 5.5, NewTEPS 326 or higher ※ TOPIK is not compulsory.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Отбор: проверка права на подачу, оценка документов (школьные оценки, учебный план, личное заявление, финансовые документы) и интервью — в Корее очно, из-за рубежа по телефону или Skype.",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "Evaluations Evaluation of Application Qualification ▷ Document Screening ▷ Interview Checking the required documents that you submitted Records of Past studies(GPA), Study plan, Personal statement and financial documents - In Korea : Face-to-face - Overseas : Phone or Skype",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Среди документов — справка о банковском счёте не меньше 18 000 долларов США, выданная не раньше чем за 30 дней до подачи; документы не на корейском/английском — с нотариальным переводом.",
+        "source_url": "https://international.pusan.ac.kr/international/15256/subview.do",
+        "excerpt": "7 Certificate of Bank Balance [USD18,000 or more] ※ Certificate/Proof of Bank Balance must have been issued within 30 days of the date of submission. … When written in a language other than Korean or English, the documents should be translated into either Korean or English and notarized",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-pusan-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия новым иностранным студентам на первый семестр по TOPIK: уровень 6 — полная плата (Full tuition), 5 — Full tuition II, 4 — Full tuition I; отдельной заявки не нужно, сумма вычитается из платы.",
+        "source_url": "https://www.pusan.ac.kr/eng/CMS/Contents/Contents.do?mCode=MN016",
+        "excerpt": "New/ Transfer Admission for International Students TOPIK Lv.6 Full tuition The first semester TOPIK Lv.5 Full tuition Ⅱ TOPIK Lv.4 Full tuition Ⅰ … Application process: No application needed(will be evaluated with admission documents) Payment method: Tuition deduction",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-hufs",
+    "name": "Hankuk University of Foreign Studies (HUFS)",
+    "aliases": [
+      "HUFS",
+      "Hankuk University of Foreign Studies",
+      "한국외국어대학교",
+      "한국외대",
+      "Хангук университет иностранных языков",
+      "Университет иностранных языков Хангук",
+      "Ханкук университет иностранных языков",
+      "Hankuk xorijiy tillar universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.hufs.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-hufs-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриент и его родители должны получить иностранное гражданство до начала старшей школы; GED, домашнее и онлайн-обучение, языковые курсы не признаются обычным образованием.",
+        "source_url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+        "excerpt": "The applicant and their parents should have acquired foreign nationality before the applicant entered high school. … home-schooling, cyber learning, language institute programs, etc., it will not be recognized as regular education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-hufs-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Весна 2027: подать заявку можно без языкового сертификата, но для интервью он нужен; для корейского трека — например, TOPIK 3+.",
+        "source_url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+        "excerpt": "International undergraduate admission students can apply without proof of language proficiency. … language proficiency documents, however, will be required to participate in an interview. … TOPIK Level 3 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-hufs-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек (International Studies, лекции на 100% на английском): TOEFL iBT 3.5+ по новой шкале (59+ для отчётов до 20.01.2026) или IELTS 5.5+.",
+        "source_url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+        "excerpt": "TOEFL iBT 3.5 or above (59 or above for score reports issued before Jan 20, 2026) … ② IELTS 5.5 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-hufs-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью проводится онлайн.",
+        "source_url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+        "excerpt": "Interviews will be conducted online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-hufs-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Новые студенты Division of Open Majors for International Students получают скидку 50% платы и 1 200 000 вон на жизнь за семестр — до выбора специальности.",
+        "source_url": "https://international.hufs.ac.kr/sites/international/contents/files/2027spring/HUFS_2027-1_Admission_guide(ENG).pdf",
+        "excerpt": "Newly admitted students in the Division of Open Majors for International Students are expected to receive a 50% tuition scholarship and a living allowance of KRW 1.2 million per semester until they select a major and transfer to their new academic division.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-sejong",
+    "name": "Sejong University",
+    "aliases": [
+      "Sejong University",
+      "Sejong Univ",
+      "세종대학교",
+      "세종대",
+      "Седжон",
+      "Сечжон",
+      "Университет Седжон",
+      "Университет Сечжон",
+      "Седжонг университет",
+      "Sejong universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.sejong.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-sejong-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка, сбор (150 000 вон) и загрузка всех документов — онлайн на sos.sejong.ac.kr; документы должны быть с апостилем (или консульским заверением) и переводом; оригиналы почтой присылают только зачисленные.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "All required documents must be apostilled (or consularly authenticated) and notarized as required, scanned, and uploaded online during the application period. … Applicants who are admitted and wish to enroll must submit the original (physical) Documents by post during the registration (tuition payment) period. … Application fee: Total 150,000 KRW",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027: онлайн-заявка в первом раунде — 7–21 сентября 2026, во втором — 22 октября – 13 ноября 2026 (до 17:00 по Корее); оба срока прошли.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Online Application Sep 07, 2026 ~ Sep 21, 2026 (5:00PM) Oct 22, 2026 ~ Nov 13, 2026 (5:00PM)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Поступает иностранец, у которого оба родителя — не граждане Кореи; гражданин Кореи с двойным гражданством иностранцем не считается.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Admission Eligibility • A non-Korean national whose parents are BOTH non-Korean nationals",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек: IELTS 5.5, TOEFL iBT 3.5 (59 по старой шкале) или New TEPS 202; выходцы из стран с английским родным/официальным языком могут вместо теста подать документ об окончании школы или вуза.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Division All Majors IELTS 5.5 TOEFL iBT 3.5 (old scoring system: 59 points) New TEPS 202 … Students from countries where English is a native language or an official language may submit proof of completion of secondary or higher education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Корейский трек: минимальный TOPIK зависит от специальности; принятые с TOPIK 2 обязаны в первый год пройти не меньше 300 часов корейского (или выполнить другое условие); для выпуска нужен TOPIK 4 (на Creative Studies, искусство и спорт, Entertainment and Content — TOPIK 3).",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Students admitted with TOPIK Level 2: Mandatory completion of one of the following within one year after admission … at least 300 hours of Korean language training … Korean track students must achieve Level 4 (Level 3 for Creative Studies, Arts and Physical Education majors, School of Entertainment and Content) or higher of TOPIK before graduation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение (по 2026 году, в вонах; в 2027 может вырасти): гуманитарные, соцнауки, бизнес, экономика, туризм — 4 669 000; естественные и физвоспитание — 5 521 000; IT, инженерия, науки о жизни — 6 340 000; искусство — 6 392 000.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Tuition (as of 2026, KRW) Division Tuition Humanities and Social Sciences/ Business, Economics, Hospitality and Tourism 4,669,000 Natural Sciences College / Physical Education 5,521,000 Information Technology / Advanced Convergence / Engineering / Life Sciences College 6,340,000 Arts (excluding PE) 6,392,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужно подтверждение средств (VOD) на сумму не меньше 20 млн вон / 16 000 USD / 110 000 юаней на имя абитуриента (родителей — только в исключительных случаях).",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "Applicant’s Verification of Deposit(VOD): 20 Million KRW / 16,000 USD / RMB 110,000 or more Required … The VOD must be under the applicant’s name, but only parents are considered as an exception when inevitable",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-sejong-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия первокурсникам корейского трека — доля платы за первый семестр по уровню TOPIK: 6 — 100%, 5 — 70%, 4 — 50%, 3 — 30%.",
+        "source_url": "https://sos.sejong.ac.kr/pdf/488157/2027%ED%95%99%EB%85%84%20%EC%A0%84%EA%B8%B0%20%ED%95%99%EB%B6%80%20%EC%A0%95%EC%9B%90%EC%99%B8%20%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95%20(%EC%98%81%EB%AC%B8)_2026.09.03.pdf",
+        "excerpt": "A scholarship of the corresponding % of the first semester’s tuition fees, if one satisfies one of the following language scores … Benefits TOPIK 100% Level 6 70% Level 5 50% Level 4 30% Level 3",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-konkuk",
+    "name": "Konkuk University",
+    "aliases": [
+      "Konkuk University",
+      "Konkuk",
+      "KU Konkuk",
+      "건국대학교",
+      "건국대",
+      "Конкук",
+      "Университет Конкук",
+      "Конкук университет",
+      "Konkuk universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.konkuk.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-konkuk-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (иностранцы): онлайн-заявка с 19 октября по 13 ноября 2026 — срок прошёл; заявка — на www.ek-apply.com/ku, сбор 150 000 вон.",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "Admissions Timeline Oct. 19, 2026 (Mon)—Nov. 13, 2026 (Fri) … Online applications can be submitted at www.ek-apply.com/ku … General Admissions Unit (excluding College of Art & Design) KRW 150,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-konkuk-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриент, отец и мать должны иметь только иностранное гражданство (с двойным корейским гражданством — нельзя).",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "Applicant, father, and mother must all hold a … single foreign nationality (Applicants with dual … Korean citizenship are disqualified)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-konkuk-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Весна 2027: для большинства специальностей нужен TOPIK 4+ или 4 уровень регулярной программы корейского в языковом институте Konkuk (или равный уровень).",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "TOPIK Lv. 4 or higher ② Completion of Lv. 4 or higher in the Regular Korean Language Program at Konkuk Language Institute, Seoul Campus",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-konkuk-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Software (английский трек): одно из — TOEFL iBT 71+, IELTS 5.5+, CEFR B2+ или NEW TEPS 327+.",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "① TOEFL iBT score of 71 or higher … ② IELTS score of 5.5 or higher ③ CEFR level B2 or higher ④ NEW TEPS score of 327 or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-konkuk-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для визовых документов зачисленным из других стран нужна справка зарубежного банка на сумму не меньше 20 000 000 вон.",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "Overseas bank KRW 20,000,000 or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-konkuk-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия первокурсникам на первый семестр по языку: TOPIK 3 — 30%, TOPIK 4 — 50%, TOPIK 5 — 70% платы; по английскому — от 30% при TOEFL iBT 71+ до 100% при TOEFL iBT 114+ или IELTS 8.5+.",
+        "source_url": "https://www.konkuk.ac.kr/sites/ciss/%EA%B1%B4%EA%B5%AD%EB%8C%80_2027%EC%A0%84%EA%B8%B0%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_%EC%98%81%EB%AC%B8.pdf",
+        "excerpt": "71~ 30% of tuition … 114~ 100% of tuition … 8.5~ 100% of tuition … 3 30% of tuition … 4 50% of tuition … 5 70% of tuition",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-dongguk",
+    "name": "Dongguk University",
+    "aliases": [
+      "Dongguk University",
+      "Dongguk",
+      "동국대학교",
+      "동국대",
+      "Донгук",
+      "Тонгук",
+      "Университет Донгук",
+      "Донгук университет",
+      "Dongguk universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.dongguk.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-dongguk-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Весна 2027: поступают иностранцы, у которых оба родителя — иностранцы; на 1 курс — окончившие обычную старшую школу или заканчивающие её в феврале 2027 (или с равным признанным образованием).",
+        "source_url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766179",
+        "excerpt": "3.지원자격 ■국적자격 -부모 모두 외국인인 외국인 ■학력자격 - 신입학(1학년): 정규 고등학교 졸업자 또는 2027년 2월 졸업예정자 또는 기타 관련법령에 의하여 이와 동등한 학력이 있다고 인정되는 자",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-dongguk-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужно одно из: TOPIK (или TOPIK IBT) 3+, курс King Sejong средний 3B+, 4 семестра в институте корейского языка Dongguk с уровнем 3+ или 4 семестра в институте корейского языка другого вуза Кореи с уровнем 4+.",
+        "source_url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766179",
+        "excerpt": "■어학자격(아래 요건([A]~[E])중 하나를 충족하는 자) [A]한국어능력시험(TOPIK또는IBT TOPIK) 3급 이상 소지자 [B]세종학당 한국어 중급3B이상 [C]동국대학교 한국어교육원 정규과정4개 학기 이수 및3급 이상 이수 [D]국내4년제 대학 한국어교육원 정규과정4개 학기 이수 및4급 이상 이수",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-dongguk-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027 (первый набор иностранцев): интернет-заявка 8–21 октября 2026, документы почтой до 23 октября 2026, результаты — 7 декабря 2026; срок прошёл.",
+        "source_url": "https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766179",
+        "excerpt": "원서접수 2026.10.08.( 목) ~ 2026.10.21.( 수) 인터넷접수 서류제출 우편제출 2026.10.08.( 목) ~ 2026.10.23.( 금) … 합격자 발표 2026.12.07.( 월) 홈페이지 공지",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-dongguk-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для выпуска иностранным студентам нужен TOPIK 4 или выше.",
+        "source_url": "https://www.dongguk.edu/resources/pdf/26_Stduent_Guide_Book_Eng.pdf",
+        "excerpt": "Must submit Certificate of TOPIK Level 4 or higher before graduation(Applied to all international students enrolled in",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-kookmin",
+    "name": "Kookmin University",
+    "aliases": [
+      "Kookmin University",
+      "Kookmin",
+      "KMU Kookmin",
+      "국민대학교",
+      "국민대",
+      "Кукмин",
+      "Университет Кукмин",
+      "Кукмин университет",
+      "Kukmin universiteti"
+    ],
+    "country": "KR",
+    "city": "Сеул",
+    "site": "https://www.kookmin.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-kookmin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся онлайн через UWAYAPPLY, документы — почтой или лично.",
+        "source_url": "https://iat.kookmin.ac.kr/admission/community/notice/666",
+        "excerpt": "▶ www.UWAYAPPLY.com 에서 온라인 원서접수 후 지원서류 우편 또는 방문 제출 Apply Online through www.UWAYAPPLY.com and Submit Required Documents by post or in-person.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kookmin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027: три раунда подачи — 6–22 октября, 9–26 ноября и 7–29 декабря 2026 (все прошли).",
+        "source_url": "https://iat.kookmin.ac.kr/admission/community/notice/666",
+        "excerpt": "▶ 신입학1차 Freshman 1st Application : 2026.10.06.(화) 10:00 ~ 2026.10.22.(목) 16:00까지 ▶ 신입학2차 Freshman 2nd Application : 2026.11.09.(월) 10:00 ~ 2026.11.26.(목) 16:00까지 … ▶ 신입학3차 Freshman 3rd Application : 2026.12.07.(월) 10:00 ~ 2026.12.29.(화) 16:00까지",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kookmin-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриент и его родители должны иметь иностранное гражданство; осенний семестр — приём с конца марта по начало июля, весенний — с конца сентября по конец декабря.",
+        "source_url": "https://english.kookmin.ac.kr/admissions/undergraduate",
+        "excerpt": "Application Schedule Spring Semester Late September ~ Late December Fall Semester Lat March ~ Early July … Eligibility Nationality Applicant and his/her parents must have foreign citizenship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kookmin-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Без корейского можно поступать на Korean as a Global Language, Global Business Administration и спортивный приём; тогда нужно подтвердить, например, IELTS 5.5 или TOEFL iBT 80 и выше.",
+        "source_url": "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
+        "excerpt": "No language requirement for “Korean as a Global Language Major”, “Global Business Administration Major”, and “College of Physical Education(Sport- Specific Admissions)” … IELTS 5.5 or TOEFL iBT 80 (CBT 210, PBT 550) or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kookmin-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат и подтверждение образования — с апостилем или консульской легализацией посольства Кореи; ожидающим выпуска — нотариально переведённая справка об ожидаемом окончании (без апостиля).",
+        "source_url": "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
+        "excerpt": "Academic Verification Documents with APOSTILLE CONFIRMATION … Academic Verification Documents with CONSULAR LEGALIZATION from the Korean Embassy or Embassy of the Home Country in Korea … Prospective Graduates: Translated & Notarized copy of Expected Graduation Certificate (Apostille not required)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-kookmin-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия первокурсникам по баллу языка (на первый семестр): TOPIK 6 (или IELTS 8.0+) — 100% платы, TOPIK 5 (IELTS 7.5+) — 70%, TOPIK 4 (IELTS 7.0+) — 50%, TOPIK 3 (IELTS 6.5+) — 30%.",
+        "source_url": "https://wfile.kookmin.ac.kr/files-v2/%5B%EC%8B%A0%EC%9E%85%ED%95%99%5D+%5BEN%5D+2027-1+%EB%B6%80%EB%AA%A8%ED%95%99%EC%83%9D%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%8B%A0%EC%9E%85%ED%95%99+%ED%8A%B9%EB%B3%84%EC%A0%84%ED%98%95+%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95.pdf?id=12c78ed9f43e0804e3915ee237ceec28",
+        "excerpt": "6 100% of Tuition * Equivalent to IELTS 8.0 or above • TOPIK Lv. 5 70% of Tuition * Equivalent to IELTS 7.5 or above • TOPIK Lv. 4 50% of Tuition * Equivalent to IELTS 7.0 or above • TOPIK Lv. 3 30% of Tuition * Equivalent to IELTS 6.5 or above",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-handong",
+    "name": "Handong Global University",
+    "aliases": [
+      "Handong Global University",
+      "Handong University",
+      "Handong",
+      "HGU Handong",
+      "한동대학교",
+      "한동대",
+      "Хандон",
+      "Хандонг",
+      "Университет Хандон",
+      "Глобальный университет Хандон",
+      "Handong universiteti"
+    ],
+    "country": "KR",
+    "city": "Пхохан",
+    "site": "https://www.handong.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-handong-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся только онлайн через английский сайт университета; сбор — 100 000 вон банковским переводом.",
+        "source_url": "https://www.handong.edu/eng/admission/undergraduate/application/freshman/",
+        "excerpt": "All applications must be submitted through the online application system on the University's English website. … Application Fee: 100,000 KRW, paid by wire transfer.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Приём 2027: и абитуриент, и родители должны иметь иностранное гражданство, полученное до начала старшей школы; домашнее, онлайн-обучение, образование для взрослых и экзамены-эквиваленты (GED) не признаются.",
+        "source_url": "https://www.handong.edu/ext/bbs/download.dcp?id=16397",
+        "excerpt": "Recognized if both the Applicant and the Applicantʼs parents acquired foreign nationality before the Applicant entered high school. … The following educational backgrounds are not recognized as meeting the eligibility requirements: homeschooling, cyber/online learning, adult education, and equivalency examinations (e.g., GED).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Языковой сертификат (TOPIK 4+ или официальный тест по английскому) рекомендуется, но не обязателен: без него язык проверят на интервью, если пройдёте отбор по документам.",
+        "source_url": "https://www.handong.edu/ext/bbs/download.dcp?id=16397",
+        "excerpt": "Official language proficiency scores (TOPIK Level 4 or higher, or an official English proficiency score) are recommended documents for submission. … Applicants who do not submit them will have their language ability assessed",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Отбор в два этапа: документы, затем интервью (онлайн, например Zoom, или очно); итог — 50% документы и 50% интервью; ниже минимального балла за интервью — отказ.",
+        "source_url": "https://www.handong.edu/ext/bbs/download.dcp?id=16397",
+        "excerpt": "In Stage 2, admitted students are selected based on the combined total of the Stage 1 score (50%) and the interview score (50%). … Applicants who are absent from the interview or who fail to meet the minimum required interview score will be disqualified, regardless of their other admission scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Зачисленные присылают оригиналы документов об образовании и гражданстве с апостилем или консульским заверением: до 28 февраля (весенний набор) или до 31 августа (осенний).",
+        "source_url": "https://www.handong.edu/eng/admission/undergraduate/application/freshman/",
+        "excerpt": "Final admitted students must submit apostille- or consular-authenticated original academic and nationality documents to the Office of International Affairs by February 28 (Spring entry) / August 31 (Fall entry)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр (на осень 2025, утверждается каждый январь): первый семестр первокурсника — 4 023 000 вон, второй — 3 843 000 вон; гуманитарные и соцнауки — 3 171 000 вон, инженерия и искусство — 4 068 000 вон.",
+        "source_url": "https://www.handong.edu/eng/admission/undergraduate/tuition/",
+        "excerpt": "Tuition (per semester, as of FALL 2025) Freshman (1st Semester) 4,023,000 KRW Freshman (2nd Semester) 3,843,000 KRW Humanities & Social Science 3,171,000 KRW Engineering & Arts 4,068,000 KRW",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-handong-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Handong Cornerstone Scholarship (до 15 человек вместе с переводящимися): тип A — во время семестров покрывает вступительный взнос, 100% платы, общежитие, питание и около 200 000 вон в месяц на расходы.",
+        "source_url": "https://www.handong.edu/eng/admission/undergraduate/scholarship/new/",
+        "excerpt": "Limited to 15 recipients including freshmen and transferring students Coverage Type A (Tuition 100%) During semesters: … Admission Fee … Tuition Fee … Dormitory Fee … Meals … Daily Expenses (about 200,000 KRW per month)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kr-woosong",
+    "name": "Woosong University",
+    "aliases": [
+      "Woosong University",
+      "Woosong",
+      "SolBridge International School of Business",
+      "SolBridge",
+      "Endicott College Woosong",
+      "우송대학교",
+      "우송대",
+      "Усонг",
+      "Усон",
+      "Вусонг",
+      "Вусон",
+      "Университет Усонг",
+      "Woosong universiteti"
+    ],
+    "country": "KR",
+    "city": "Тэджон",
+    "site": "https://www.wsu.ac.kr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kr-woosong-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Весна 2027: заявка онлайн на apply.wsu.ac.kr, сбор — 50 долларов США.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "우송대학교 입학정보 홈페이지 https://apply.wsu.ac.kr/apply/ … 전형료: USD50 ※ 한국어트랙에 지원하는 중국 유학생은 서면접수",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "И абитуриент, и оба родителя — иностранные граждане (если хоть один родитель гражданин Кореи — нельзя); на 1 курс — окончившие школу в Корее или за рубежом (или заканчивающие до конца февраля 2027).",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "국적 본인 및 부모가 모두 외국 국적을 가진 외국인 ※ 부모 중 한 명이라도 한국 국적을 가졌을 경우 지원이 불가함 … 신입학 국내·외 고등학교 졸업",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек: IELTS 5.5+ или TOEFL iBT 59+ (или равный результат; принимаются также NEW TEPS, CEFR).",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "영어트랙 - IELTS 5.5점 이상 또는, TOEFL iBT 59점 이상 - 또는 이에 상응하는 점수의 해당 국가공인영어능력시험 점수를 획득한 학생 - IELTS, TOEFL iBT 외에도 NEW TEPS, CEFR등 인정",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Корейский трек: TOPIK 3+ (также принимаются уровни KIIP и King Sejong); на сестринское дело — TOPIK 5 и TOEIC 701.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "- TOPIK 3급 이상 - TOPIK 외에도 법무부 사회통합프로그램·세종학당 한국어 기준 추가 인정 … 간호학과는 한국어 TOPIK 5급 및 영어 TOEIC 701점",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат и оценки зарубежной школы — с апостилем (для стран конвенции консульское заверение не принимается) или консульским заверением; нужна справка о банковском вкладе спонсора на сумму, эквивалентную 16 000 000 вон.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "재정보증인의 16,000,000KRW 상당의 국내·외 은행예금잔고증명서 … •아포스티유(Apostille) 확인 … ※ 아포스티유 협약국은 영사확인 인정 불가",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Все поступающие проходят интервью; живущим за рубежом — онлайн.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "전 모집단위 온라인 면접 평가방법 ▶ 국내 거주 지원자: 온라인 면접 (대면확인이 필요한 경우 대면참석 요청할수 있음) ▶ 해외 거주 지원자: 온라인 면접",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение (в долларах США, по семестрам): SolBridge BBA — 5 247, AI-менеджмент — 3 396.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "■ 수업료 안내 (단위: USD) … 솔브릿지경영학부(BBA) 5,247.00 AI경영학과 3,396.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии при поступлении (скидка с платы): корейский трек — TOPIK 5+ 100%, TOPIK 4 40–60%, TOPIK 3 30–50%; английский трек (кроме SolBridge и JCFS) — от 30–40% при IELTS 5.5 до 60–70% при IELTS 7.5 / TOEFL iBT 102.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "TOPIK 5급 이상 또는 세종학당 한국어 과정 고급1 이상 이수 수업료 100% 감면 TOPIK 4급 또는 세종학당 한국어 과정 중급2 이수 수업료 40%~60% 감면 TOPIK 3급 또는 세종학당 한국어 과정 중급1 이수 수업료 30%~50% 감면 … IELTS 7.5 또는 TOEFL iBT 102 이상 취득자 및 동등 자격 보유자 수업료 60%~70% 감면 … IELTS 5.5 이상 또는 TOEFL iBT 46~59 취득자 및 동등 자격 보유자 수업료 30%~40% 감면",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kr-woosong-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Весна 2027: онлайн-заявка для живущих за рубежом — с 1 сентября 2026 по 15 января 2027 (18:00 по Корее); для живущих в Корее — до 5 февраля 2027.",
+        "source_url": "https://english.wsu.ac.kr/site/main_eng/images/Application%20Guide%20Booklets_ko_2027.pdf",
+        "excerpt": "1 입학지원서 온라인 접수 ▶ 2026. 9. 1.(화)∼2027. 1. 15.(금) 18:00 (한국시간) * 해외거주자 ▶ 2026. 9. 1.(화)∼2027. 2. 5.(금) 18:00 (한국시간) * 국내거주자",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

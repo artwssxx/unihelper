@@ -1,0 +1,1401 @@
+[
+  {
+    "key": "uz-wiut",
+    "name": "Westminster International University in Tashkent (WIUT)",
+    "aliases": [
+      "Westminster International University in Tashkent",
+      "WIUT",
+      "Westminster Tashkent",
+      "Westminster University in Tashkent",
+      "Вестминстер",
+      "Вестминстерский университет в Ташкенте",
+      "Вестминстерский университет",
+      "Toshkentdagi Westminster xalqaro universiteti",
+      "Vestminster"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://www.wiut.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-wiut-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "После школы поступают на подготовительный год CIFS (Certificate in International Foundation Studies, набор 2027–2028): нужен аттестат о среднем образовании Узбекистана, как правило со средней оценкой 70%.",
+        "source_url": "https://www.wiut.uz/certificate-international-foundation-studies",
+        "excerpt": "ENTRY REQUIREMENTS (2027-2028 Academic Year) … Applicants must have studied a broad range of subjects and have a school leaving certificate equivalent to GCSE O Level, e.g., the Uzbekistan Certificate of Secondary Education normally with an overall average mark of 70%.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Прямой приём на бакалавриат (Direct Entry) требует оконченного подходящего International Foundation или эквивалента, а также требований по английскому и математике.",
+        "source_url": "https://www.wiut.uz/direct-entry-transfer",
+        "excerpt": "Our entry requirements vary by course and include successful completion of an appropriate International Foundation course or equivalent; English language requirements; acceptable level of competence in Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-english",
+        "field": "english",
+        "level": "foundation",
+        "text": "Для CIFS: IELTS от 6.0 (Writing не ниже 5.0) или TOEFL iBT 78 (Writing не ниже 17), либо English C по GCSE/IGCSE.",
+        "source_url": "https://www.wiut.uz/certificate-international-foundation-studies",
+        "excerpt": "Grade C or above in GCSE ‘O‘ level/ IGCSE English; or IELTS score from 6.0 and above (writing 5.0) … TOEFL should be 78 overall with a minimum of 17 in Writing",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-tests",
+        "field": "tests",
+        "level": "foundation",
+        "text": "Математику подтверждают вступительным экзаменом WIUT по математике, либо SAT Math от 600, либо GCSE O level Mathematics не ниже C.",
+        "source_url": "https://www.wiut.uz/certificate-international-foundation-studies",
+        "excerpt": "A pass in WIUT Mathematics Entrance Exam approved by the University of Westminster; or Grade C or above in GCSE \"O\" level Mathematics or its equivalent; or SAT Mathematics component 600;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-tests-2",
+        "field": "tests",
+        "level": "foundation",
+        "text": "Вступительный экзамен по математике — компьютерный, сбор 300 000 сум; проходной балл — 50 и выше.",
+        "source_url": "https://www.wiut.uz/foundation-apply",
+        "excerpt": "Select your preferred date for the computer-based Mathematics Entrance Examination and pay the examination fee of UZS 300,000 . … A score of 50 or above is considered a passing score.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают онлайн: регистрируются на admission.wiut.uz и загружают документы — фото, копию паспорта и документ о среднем образовании.",
+        "source_url": "https://www.wiut.uz/foundation-apply",
+        "excerpt": "STEP 4 Upload Required Documents Upload all required documents, including a passport-sized photograph, passport copy, and document confirming your secondary education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-deadline",
+        "field": "deadline",
+        "level": "foundation",
+        "text": "Набор 2027: срок подачи на CIFS — 15 июля 2027 года; до этой же даты можно донести сертификат IELTS или SAT, если его не было на момент экзамена.",
+        "source_url": "https://www.wiut.uz/foundation-apply",
+        "excerpt": "Application Deadline for CIFS: Thursday, July 15, 2027 … Applicants who do not hold an IELTS certificate at the time of the examination, or those wishing to apply using an SAT certificate, may submit the relevant documents by 15 July 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок подачи на бакалавриат (прямой приём/перевод) — 2 августа 2027 года.",
+        "source_url": "https://www.wiut.uz/direct-entry-transfer",
+        "excerpt": "Application Deadline for Undergraduate Programmes: Monday, August 2, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "2026/27: CIFS — 38 820 000 сум за курс, бакалавриат — 38 820 000 сум за учебный год.",
+        "source_url": "https://www.wiut.uz/tuition-fees",
+        "excerpt": "Certificate in International Foundation Studies / Undergraduate Courses 2026/27 Programme Tuition Fee (UZS) Duration Certificate in International Foundation Studies 38,820,000 UZS Per course / 120 credits Undergraduate Courses 38,820,000 UZS Per academic year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-wiut-aid",
+        "field": "aid",
+        "level": "foundation",
+        "text": "WIUT Scholarship — 100% освобождение от платы для граждан Узбекистана, принятых на подготовительный год CIFS; отбор по IELTS (вес 60%) и вступительному экзамену по математике (вес 40%).",
+        "source_url": "https://www.wiut.uz/scholarship",
+        "excerpt": "WIUT Scholarship Programme is a 100% fee waiver offered to citizens of the Republic of Uzbekistan entering WIUT at Level 3 (Certificate in International Foundation Studies). … The principle is a weighted score of 60% IELTS and 40% Math.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-newuu",
+    "name": "New Uzbekistan University (NewUU)",
+    "aliases": [
+      "New Uzbekistan University",
+      "NewUU",
+      "NEWUU",
+      "Yangi O'zbekiston universiteti",
+      "Yangi Ozbekiston universiteti",
+      "Университет Новый Узбекистан",
+      "Новый Узбекистан университет",
+      "Университет «Новый Узбекистан»",
+      "Янги Узбекистан университет"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://newuu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-newuu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026 (набор осени 2026): регистрация до 19 июня, пропуск на экзамен — до 25–27 июня, вступительный экзамен 27 июня; даты на 2027 год пока не опубликованы.",
+        "source_url": "https://newuu.uz/en/undergraduate-admissions",
+        "excerpt": "Applications for Fall 2026 are now open! … 4 19th June Deadline for Registration 5 By 25th June (placed in the applicant’s personal cabinet) Permit Card Availability 6 By 27th June Permit Card Download and Print 7 27th June Exam date",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "До 13 июля (по графику цикла) донести сертификат по английскому (IELTS, TOEFL iBT, CEFR и др.) и аттестат/диплом лицея или колледжа с выпиской оценок; при наличии — справку из Единого реестра социальной защиты.",
+        "source_url": "https://newuu.uz/en/undergraduate-admissions",
+        "excerpt": "8 13th July Deadline for Submission of Documents · English proficiency test certificate (IELTS, TOEFL iBT, CEFR or other equivalents) · Secondary school / Academic lyceum / Professional college diploma with academic transcripts · Document of Unified Register of Social Protection (Ijtimoiy himoya yagona reestri) - if available",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум IELTS 5.5 или 6.0 в зависимости от программы; вместо него принимают CEFR B2 (51–55 или 56–60 баллов) или TOEFL iBT 46 / 60 соответственно.",
+        "source_url": "https://newuu.uz/en/undergraduate-admissions",
+        "excerpt": "Applicants must have an IELTS score of 5.5 or 6.0 , depending on the program. … IELTS Score CEFR Score TOEFL iBT Score* 5.5 B2 (51–55) 46 6.0 B2 (56–60) 60",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужно сдать вступительный экзамен вуза Math & Logical Thinking; от него освобождают (со 100% стипендией за заслуги) при SAT Math 780–800, IB Math 5–7 или AS & A Levels Math B–A*.",
+        "source_url": "https://newuu.uz/en/undergraduate-admissions",
+        "excerpt": "Applicants are required to pass the Math & Logical Thinking entrance exam . … Certificate Required Score Equivalent Entrance Exam Score SAT Math 780 - 800 100% International Baccalaureate (IB) Math 5 - 7 100% International AS & A Levels Math B - A* 100%",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Собеседование — только для тех, у кого есть нужные IELTS и SAT / IB / A Levels (путь без экзамена со стипендией); проходит на английском, очно в вузе, 10–15 минут, один раз.",
+        "source_url": "https://newuu.uz/en/undergraduate-admissions",
+        "excerpt": "Only applicants with the required scores in IELTS and SAT / IB / AS & A Levels are eligible for the interview. … The interview is conducted in English and must be attended in person at New Uzbekistan University. Each interview lasts 10 - 15 minutes . Each applicant may attend the interview only once .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026/2027, полная плата за учебный год: Economics and Data Science — 48 000 000 сум, Doctor of Medicine — 94 000 000 сум; со стипендией 70% или 50% — меньше (например, 14 400 000 или 24 000 000 сум).",
+        "source_url": "https://newuu.uz/en/scholarships/tuition-fees-overview",
+        "excerpt": "The tuition fees for 2026/2027 academic year for undergraduate programs are as follows: Program Full Tuition Fee (per academic year) Tuition fees with scholarship 100% Scholarship 70% Scholarship 50% Scholarship Economics and Data Science 48 000 000 UZS No payment 14 400 000 UZS 24 000 000 UZS … Doctor of Medicine 94 000 000 UZS",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "AI and Robotics, Cyber Security и Software Engineering — по 42 000 000 сум в год (полная плата), Applied Mathematics — 34 000 000 сум.",
+        "source_url": "https://newuu.uz/en/scholarships/tuition-fees-overview",
+        "excerpt": "AI and Robotics 42 000 000 UZS No payment 12 600 000 UZS 21 000 000 UZS Chemical and Materials Engineering* 25 200 000 UZS No payment 12 600 000 UZS 21 000 000 UZS Cyber Security 42 000 000 UZS … Software Engineering 42 000 000 UZS No payment 12 600 000 UZS 21 000 000 UZS Applied Mathematics 34 000 000 UZS",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-newuu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Need-based стипендия покрывает 100% платы за все четыре года тем, кто сдал вступительный экзамен или имеет приемлемый SAT/IB/A Levels и прошёл собеседование.",
+        "source_url": "https://newuu.uz/en/scholarships/4-year-scholarships",
+        "excerpt": "Need-Based Scholarship This scholarship provides full tuition coverage (100%) for all four academic years to applicants who: Successfully pass the university entrance exam or have an acceptable score from international exam (SAT, International Baccalaureate (IB), International AS & A Levels) and have passed the interview.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-ttpu",
+    "name": "Turin Polytechnic University in Tashkent (TTPU)",
+    "aliases": [
+      "Turin Polytechnic University in Tashkent",
+      "TTPU",
+      "Turin Polytechnic Tashkent",
+      "Politecnico di Torino Tashkent",
+      "Туринский политехнический университет в Ташкенте",
+      "Туринский политехнический в Ташкенте",
+      "Туринский политех",
+      "Turin politexnika universiteti",
+      "Toshkent shahridagi Turin politexnika universiteti",
+      "Turin Tashkent"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://turin.uz",
+    "domains": [
+      "polito.uz"
+    ],
+    "facts": [
+      {
+        "id": "uz-ttpu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/28: на портале qabul.turin.uz открыта предварительная запись с выбором направления; даты вступительных экзаменов ещё не объявлены — вуз сообщит, когда их опубликуют.",
+        "source_url": "https://qabul.turin.uz/",
+        "excerpt": "Qabul 2027/28 Qabulga oldindan yoziling 1 daqiqada yo'nalishni tanlang. … Imtihon sanalari e'lon qilinganda birinchi bo'lib xabar beramiz.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ttpu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Подача — через портал qabul.turin.uz: выбрать факультет и дату вступительного экзамена, оплатить, после оплаты в личном кабинете появится пропуск с QR-кодом и данные об экзамене.",
+        "source_url": "https://qabul.turin.uz/",
+        "excerpt": "03 Dastur tanlash va to'lov Fakultet va imtihon sanasini tanlang. … 04 Kirish kartasini olish To'lovdan so'ng darhol QR-kod va imtihon ma'lumotlari shaxsiy kabinetingizda paydo bo'ladi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ttpu-language",
+        "field": "language",
+        "level": "all",
+        "text": "Программы Foundation (1 год), бакалавриата (4 года) и магистратуры (2 года) ведутся на английском, в партнёрстве с Politecnico di Torino.",
+        "source_url": "https://qabul.turin.uz/",
+        "excerpt": "Foundation, Bakalavr va Magistratura dasturlari ingliz tilida. … Ta'lim bosqichi Foundation 1 yil Bakalavr 4 yil Magistratura 2 yil",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ttpu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Вуз указывает 150 грантов — бесплатное обучение для студентов с высокими результатами; по контракту, грантам и льготам за IELTS/SAT консультирует приёмная комиссия.",
+        "source_url": "https://qabul.turin.uz/",
+        "excerpt": "150 Grant imkoniyatlari Yuqori natijalarga erishgan talabalar uchun bepul o'qish imkoniyatlari … Qabul mutaxassisi kontrakt, grant va IELTS/SAT imtiyozlari bo'yicha maslahat beradi.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-uwed",
+    "name": "University of World Economy and Diplomacy (UWED)",
+    "aliases": [
+      "University of World Economy and Diplomacy",
+      "UWED",
+      "УМЭД",
+      "Университет мировой экономики и дипломатии",
+      "Jahon iqtisodiyoti va diplomatiya universiteti",
+      "JIDU",
+      "ЖИДУ",
+      "Жаҳон иқтисодиёти ва дипломатия университети",
+      "Университет мировой экономики"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://uwed.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-uwed-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026/2027: заявки на бакалавриат принимались с 5 по 25 июня 2026 года только онлайн; даты на 2027 год пока не опубликованы.",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Arizalar 2026-yil 5-iyundan 25-iyungacha faqat onlayn shaklda qabul qilinadi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация онлайн — на my.uzbmb.uz в разделе «Приём в высшие и профессиональные учебные заведения»; затем государственный тест.",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Onlayn ro'yxatdan o'tish: my.uzbmb.uz saytining \"Oliy va professional ta'lim muassasalariga qabul\" bo'limi orqali amalga oshiriladi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Государственный тест: три обязательных предмета для всех — родной язык, математика и история Узбекистана, по 10 вопросов (по 1,1 балла, всего до 33 баллов).",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Barcha test topshiruvchilar uchun majburiy uchta fan Fanlar nomi Test soni Baholash mezoni Maks. ball Ona tili (o'zbek, rus, qoraqalpoq) 10 1,1 11,0 Matematika 10 1,1 11,0 O'zbekiston tarixi 10 1,1 11,0 Jami 30 33,0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Профильные предметы на «Мировую экономику и международные экономические отношения»: математика (30 вопросов по 3,1 балла) и иностранный язык (30 вопросов по 2,1 балла); максимум по 5 предметам — 189 баллов.",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar Fanlar nomi Test soni Baholash mezoni Maks. ball Matematika 30 3,1 93,0 Chet tili 30 2,1 63,0 Jami 60 156,0 5 ta fan bo'yicha jami 90 189,0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-tests-3",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Профильные предметы на «Международные отношения»: история (30 вопросов по 3,1 балла) и иностранный язык (30 вопросов по 2,1 балла).",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Xalqaro munosabatlar Fanlar nomi Test soni Baholash mezoni Maks. ball Tarix 30 3,1 93,0 Chet tili 30 2,1 63,0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Квота 2026/2027 (очно): всего 550 мест (375 — узбекские группы, 175 — русские); «Политология» — 75, «Международные отношения» — 125, «Мировая экономика и МЭО» — 175, «Юриспруденция» — 175.",
+        "source_url": "https://uwed.uz/admission/bachelor",
+        "excerpt": "Qabul kvotasi 2026/2027 o'quv yili uchun … Jahon iqtisodiyoti va diplomatiya universiteti 550 375 175 60310100 Siyosatshunoslik 75 50 25 60310200 Xalqaro munosabatlar 125 75 50 60411100 Jahon iqtisodiyoti va xalqaro iqtisodiy munosabatlar 175 125 50 60420100 Yurisprudensiya 175 125 50",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-uwed-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Контракт 2026-2027 для бакалавриата (1–3 курс): 33 750 000 сум без стипендии или 41 064 576 сум со стипендией.",
+        "source_url": "https://uwed.uz/pages/tuition-fees-18",
+        "excerpt": "2026-2027-oʻquv yili bakalavriat yo'nalishlari va magistratura mutaxassisliklarida shartnoma asosida oʻqitish toʻlov-shartnoma yangilangan miqdori tasdiqlandi. … S tipendiyasiz shartnoma miqdori Stipendiyali shartnoma miqdori I. Bakalavriat - 1-3- bosqich talabalari 33 750 000,00 41 064 576,00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-nuuz",
+    "name": "National University of Uzbekistan named after Mirzo Ulugbek (NUUz)",
+    "aliases": [
+      "National University of Uzbekistan",
+      "NUUz",
+      "NUU",
+      "НУУз",
+      "Национальный университет Узбекистана",
+      "Национальный университет Узбекистана имени Мирзо Улугбека",
+      "O'zbekiston Milliy universiteti",
+      "O'zMU",
+      "OzMU",
+      "Ўзбекистон Миллий университети",
+      "ЎзМУ",
+      "Мирзо Улугбек университет"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://nuu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-nuuz-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительный тест: три обязательных предмета (родной язык, математика, история Узбекистана) по 10 вопросов по 1,1 балла — до 33 баллов.",
+        "source_url": "https://qabul.nuu.uz/test-science",
+        "excerpt": "Matematika x 10 ta; ♦️ O‘zbekiston tarixi x 10 ta; ✔️30 ta savol uchun 1.1 balldan jami 33 ball.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-nuuz-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Плюс два профильных предмета по направлению: первый — 30 вопросов по 3,1 балла (до 93), второй — 30 вопросов по 2,1 балла (до 63), всего до 156 баллов.",
+        "source_url": "https://qabul.nuu.uz/test-science",
+        "excerpt": "Bakalavriat ta’lim yo‘nalishiga mos bo‘lgan 2 ta fan: ➡️1-fan: 30 ta savol x 3.1 ball = 93.0 ball ➡️2-fan: 30 ta savol x 2.1 ball = 63.0 ball ✔️60 ta savoldan jami 156,0 ball.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-nuuz-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "2026/2027: тем, кто не добрал баллов, можно поступить на повышенный «супер-контракт» — при сумме не ниже 56,7 балла и отставании от проходного не больше 4,05 балла.",
+        "source_url": "https://qabul.nuu.uz/news?id=114",
+        "excerpt": "2026/2027-o‘quv yili qabuli bo‘yicha kirish imtihonlarida yetarli ball to‘play olmagan … Super kontrakt asosida o‘qishga to‘plagan bali 56,7 balldan kam bo‘lmagan va belgilangan qabul chegarasiga 4,05 ballgacha yetmagan abituriyentlar qo‘shimcha ravishda qabul qilinishi mumkin.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-nuuz-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Действует реестр из 41 вида льгот при поступлении, в том числе 15 видов — рекомендация к зачислению без экзаменов на дополнительный государственный грант.",
+        "source_url": "https://qabul.nuu.uz/privilege",
+        "excerpt": "Reyestrdan 41 ta imtiyoz turi oʻrin olgan: 1.Imtihonsiz qoʻshimcha davlat granti asosida talabalikka tavsiya etish boʻyicha imtiyozlar (15 ta)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-nuuz-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После зачисления в личное дело сдают заявление на имя ректора, копию паспорта или ID-карты и оригинал диплома или аттестата с приложением.",
+        "source_url": "https://qabul.nuu.uz/personal-file",
+        "excerpt": "1 Rektor nomiga ariza 2 Pasport yoki ID‑karta nusxasi 3 Diplom yoki attestat (ilovasi bilan birga) asl nusxasi",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-webster",
+    "name": "Webster University in Tashkent",
+    "aliases": [
+      "Webster University in Tashkent",
+      "Webster University Tashkent",
+      "Webster Tashkent",
+      "Вебстер",
+      "Университет Вебстер в Ташкенте",
+      "Вебстерский университет",
+      "Webster Toshkent",
+      "Toshkentdagi Webster universiteti"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://www.webstertashkent.uz",
+    "domains": [
+      "webster.uz"
+    ],
+    "facts": [
+      {
+        "id": "uz-webster-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Все заявки в Webster Tashkent подаются онлайн; рассмотрение обычно занимает 2–3 недели, решение приходит по почте.",
+        "source_url": "https://www.webstertashkent.uz/admissions/index.php",
+        "excerpt": "All applications to Webster University in Tashkent are submitted online. … Once we receive your application and documents through the online system, it typically takes us 2-3 weeks to review your candidacy and send you a decision by email.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-webster-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат нужен документ об окончании школы (аттестат или диплом); пока ещё учишься — можно подать оценки за 10 и 11 классы, решение станет окончательным после итогового документа.",
+        "source_url": "https://www.webstertashkent.uz/admissions/index.php",
+        "excerpt": "Each applicant must submit a document certifying he or she has completed high school, such as an attestat or diploma. … If you are still in school, you may submit a transcript of your grades from your 10th and 11th years of studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-webster-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат: IELTS от 6.0 (5.5 — условный приём с курсом ESL Bridge), TOEFL iBT от 80 (69–79 — условно), Duolingo от 120; SAT принимается при Reading and Writing от 450.",
+        "source_url": "https://www.webstertashkent.uz/admissions/index.php",
+        "excerpt": "IELTS: 6.0 minimum score (5.5 for admission conditional on completion of the ESL Bridge program) TOEFL iBT: 80 minimum score (69-79 for admission conditional on completion of the ESL Bridge program) Duolingo: 120 minimum score … SAT: at least a 450 in the Evidence-Based Reading and Writing Section",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-webster-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Все документы — на английском; если оригинал не на английском, нужен нотариально заверенный перевод (загружаются сканы оригинала и перевода).",
+        "source_url": "https://www.webstertashkent.uz/admissions/index.php",
+        "excerpt": "All documents must be in English. If these documents are not originally in English, please get a notarized translation and submit the scanned version of the original and translation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-webster-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026–2027: очный бакалавриат (кроме Nursing, Biology и Chemistry) — 50 350 000 сум в год фиксированно; для иностранцев — на 25% дороже.",
+        "source_url": "https://www.webstertashkent.uz/financialinformation/tuitionandfees.php",
+        "excerpt": "Undergraduate Tuition Rates, 2026–2027 … Full-time undergraduate tuition per year (excluding nursing, biology and chemistry) 50,350,000 Uzbek soums flat fee … Full-time undergraduate tuition per year (foreign students) 25% more than locals",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-msu-tashkent",
+    "name": "Lomonosov Moscow State University in Tashkent (филиал МГУ в Ташкенте)",
+    "aliases": [
+      "Филиал МГУ в Ташкенте",
+      "МГУ в Ташкенте",
+      "Филиал МГУ имени М.В. Ломоносова в городе Ташкенте",
+      "Ташкентский филиал МГУ",
+      "MSU Tashkent",
+      "Moscow State University in Tashkent",
+      "Lomonosov Moscow State University Tashkent branch",
+      "Moskva davlat universiteti Toshkent filiali",
+      "MDU Toshkent filiali",
+      "МГУ Ташкент"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://msu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-msu-tashkent-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Документы подают через систему дистанционной подачи МГУ webanketa.msu.ru или лично в приёмную комиссию филиала в Ташкенте.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "через систему дистанционной подачи документов МГУ – webanketa.msu.ru лично в приемную комиссию Филиала МГУ в городе Ташкенте.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: приём документов на бакалавриат — с 20 июня по 11 июля 2026 года, вступительные экзамены — с 13 по 22 июля; даты на 2027 год пока не опубликованы.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "Прием документов – с 20 июня по 11 июля 2026 года. … Вступительные экзамены в бакалавриат состоятся в период с 13 по 22 июля.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Свои письменные вступительные экзамены: на «Прикладную математику и информатику» — математика и русский язык; результаты ЕГЭ не учитываются и экзамены не заменяют.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "Вступительные экзамены по направлению «Прикладная математика и информатика»: · Математика (письменно) · Русский язык (письменно) … Результаты ЕГЭ при поступлении в филиал МГУ в городе Ташкенте не учитываются и не заменяют вступительные экзамены.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение и экзамены — на русском: письменный экзамен по русскому языку сдают на все направления (на «Психологию» — ещё биология, на «Рекламу и связи с общественностью» — обществознание, на «Филологию» — литература, на «Менеджмент» — математика).",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "Вступительные экзамены по направлению «Психология»: · Биология (письменно) · Русский язык (письменно) Вступительные экзамены по направлению «Реклама и связи с общественностью»: · Обществознание (письменно) · Русский язык (письменно)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Места на бакалавриат: «Прикладная математика и информатика» — 60, из них 24 бюджетных; «Психология» — 60, из них 20 бюджетных.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "«Прикладная математика и информатика» – 60 мест, в том числе 24 места за счет государственного бюджета; · «Психология» – 60 мест, в том числе 20 мест за счет государственного бюджета.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужен оригинал документа об образовании: школьный аттестат переводить не нужно, а диплом лицея или колледжа с приложением — с нотариальным переводом на русский; паспорт/ID — тоже с нотариальным переводом.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "школьного аттестата - нотариальный перевод не требуется; Для диплома лицея и колледжа необходимо нотариальный перевод самого диплома и приложение к диплому на русский язык;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-msu-tashkent-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Контракт для граждан Узбекистана (без стипендии): «Прикладная математика и информатика» и «Филология» — 30 500 000 сум, «Психология» и «Реклама и связи с общественностью» — 35 900 000 сум; стоимость ещё утверждается и может измениться.",
+        "source_url": "https://msu.uz/enrollee",
+        "excerpt": "БАКАЛАВРИАТ (направления \"ПМиИ\" и \"Филология\"): 30 500 000 сум (без стипендии) для граждан Республики Узбекистан. БАКАЛАВРИАТ (направления \"Психология\" и \"РИСО\"): 35 900 000 сум (без стипендии) для граждан Республики Узбекистан. … Примечание: опубликованная стоимость обучения находится в процессе утверждения и может быть изменена.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-akfa",
+    "name": "AKFA University",
+    "aliases": [
+      "AKFA University",
+      "Akfa University",
+      "Akfa",
+      "Акфа",
+      "Университет Акфа",
+      "AKFA universiteti",
+      "Akfa Medical School",
+      "Акфа медицинская школа"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://akfauniversity.org",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-akfa-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Медицинская школа (граждане Узбекистана): выпускники лицеев, колледжей и школ, а также учащиеся выпускного класса; нужно выполнить требование по английскому и сдать вступительный экзамен.",
+        "source_url": "https://akfauniversity.org/course/about-ms/",
+        "excerpt": "Eligibility requirements for domestic applicants (citizens of Uzbekistan) Lyceum, college or high school graduates in Uzbekistan or abroad; Lyceum, college or high school students in Uzbekistan or abroad who are studying in their final year; Applicants who passed the English Proficiency Requirements Successful completion of the Entrance exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-akfa-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Медицинская школа: IELTS от 5.5, TOEFL iBT от 55 или Duolingo English Test от 95 — для местных и иностранных абитуриентов.",
+        "source_url": "https://akfauniversity.org/course/about-ms/",
+        "excerpt": "English Proficiency Requirements for Domestic and International Applicants IELTS 5.5 / TOEFL iBT 55 / Duolingo English Test 95 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-akfa-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Медицинская школа: для граждан Узбекистана — 58 млн сум за учебный год (29 млн за семестр), для иностранцев — 10 000 USD в год.",
+        "source_url": "https://akfauniversity.org/course/about-ms/",
+        "excerpt": "The tuition fee for Medical School for domestic students is set at 58 million soums per academic year (29 million soums per semester) and for international students – 10,000 US dollars per academic year (5000 US dollars per semester).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-akfa-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор на следующий учебный год вуз обычно объявляет летом; точных дат на 2027 год на странице нет.",
+        "source_url": "https://akfauniversity.org/course/about-ms/",
+        "excerpt": "HOW TO APPLY Admission to AKFA University usually announces admission for the upcoming academic year in summer.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-ajou",
+    "name": "Ajou University in Tashkent (AUT)",
+    "aliases": [
+      "Ajou University in Tashkent",
+      "Ajou Tashkent",
+      "Ajou University Tashkent",
+      "Университет Аджу в Ташкенте",
+      "Аджоу",
+      "Аджу",
+      "Ajou universiteti",
+      "Toshkentdagi Ajou universiteti"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://ajou.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-ajou-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужно сдать вступительный экзамен вуза или пройти собеседование и подать все документы.",
+        "source_url": "https://ajou.uz/en/page/14",
+        "excerpt": "Submit all required admission documents. … Successfully pass the entrance examination or interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ajou-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Без письменных вступительных экзаменов принимают при международном сертификате: IELTS от 5.0, TOEFL от 50, CEFR от B1, SAT от 800 или TOPIK от 3.",
+        "source_url": "https://ajou.uz/en/page/44",
+        "excerpt": "The following applicants are exempt from entrance examinations (written tests): 1. International Qualification Certificates: IELTS 5.0 +, TOEFL 50 +, CEFR B1 +, SAT 800 +, TOPIK 3 +.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ajou-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы: аттестат или диплом о среднем образовании, международный языковой сертификат (если есть), справка с my.gov.uz (для местных абитуриентов).",
+        "source_url": "https://ajou.uz/en/page/14",
+        "excerpt": "Secondary education certificate or diploma. … International language certificate (if available). … Certificate from my.gov.uz (for local students).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ajou-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за год: архитектура и инженерные направления (в т. ч. AI Software) — 32 500 000 сум для местных и 2 500 USD для иностранцев; IT Business, Business Administration и филологии — 26 000 000 сум / 2 000 USD.",
+        "source_url": "https://ajou.uz/en/page/17",
+        "excerpt": "Departments Tuition Fee (annual) Local students International students 1 Architecture 32 500 000 UZS 2 500 USD … 6 IT Business 26 000 000 UZS 2 000 USD 7 Business Administration 26 000 000 UZS 2 000 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ajou-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия при поступлении по сертификатам: 100% — IELTS 8.5 / TOEFL 115 / SAT 1500 / TOPIK 6; 50% — IELTS 7.5 / TOEFL 105 / C2 / SAT 1300 / TOPIK 5; 30% — IELTS 6.5 / TOEFL 86 / C1 / SAT 1100 / TOPIK 4; 10% — IELTS 5.5 / TOEFL 53 / B2 / SAT 1000.",
+        "source_url": "https://ajou.uz/en/page/48",
+        "excerpt": "Admission Scholarship Level IELTS TOEFL CEFR SAT TOPIK (KorPM) 100% 8.5 115 1500 6 50% 7.5 105 C2 1300 5 30% 6.5 86 C1 1100 4 10% 5.5 53 B2 1000 3",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-ajou-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "По результатам вступительного экзамена дают стипендию до 50%; выпускникам Президентской школы в Ташкенте — 100%, Президентских школ в регионах — 50%.",
+        "source_url": "https://ajou.uz/en/page/48",
+        "excerpt": "Schools 100% Tashkent Presidential School 50% Presidential Schools (Other regions) … Admission Scholarship of up to 50% are awarded based on the results of the entrance exam .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-amity",
+    "name": "Amity University Tashkent",
+    "aliases": [
+      "Amity University Tashkent",
+      "Amity University in Tashkent",
+      "Amity Tashkent",
+      "Амити",
+      "Университет Амити в Ташкенте",
+      "Amity universiteti",
+      "Toshkent shahridagi Amity universiteti"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://amity.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-amity-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают онлайн: через «Apply now» создают личный профиль в системе приёма, заполняют анкету и загружают сканы документов; вся связь с вузом идёт через этот профиль.",
+        "source_url": "https://amity.uz/en/pages/view/application_process",
+        "excerpt": "Click on Apply now to create your personal application profile, fill the application form and and upload scanned version of the documents. Note: Your personal profile in the Admission system of Amity University in Tashkent is the only way to communicate between you as an applicant and the University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-school",
+        "field": "school",
+        "level": "all",
+        "text": "На подготовительный год International Foundation Studies принимают с 11 или 12 годами среднего образования (IELTS — по желанию); на бакалавриат нужно подтвердить 12 лет среднего образования.",
+        "source_url": "https://amity.uz/en/pages/view/application_process",
+        "excerpt": "International Foundation Studies Proof of total 11 or 12 years of Secondary Education (Diploma/transcript) Passport copy Photography 3*4 IELTS Certificate (Optional) Undergraduate programs (ICT directions) B.Tech. (CSE)/B.Sc. (IT) Proof of total 12 years of Secondary Education (Diploma/transcript)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IT-направления (B.Tech CSE, B.Sc IT): IELTS от 5.5 (TOEFL 35–45, CEFR B1); гуманитарные (BA Economics, Tourism Administration, BBA): IELTS от 6 (TOEFL 60–78, CEFR B2).",
+        "source_url": "https://amity.uz/en/pages/view/application_process",
+        "excerpt": "B.Tech. (CSE)/B.Sc. (IT) Proof of total 12 years of Secondary Education (Diploma/transcript) Passport copy Photography 3*4 IELTS 5.5 or higher (TOEFL 35-45, CEFR B1) Undergraduate programs (Humanities directions) BA (Economics) / BA (Tourism Administration) / BBA … IELTS 6 or higher (TOEFL 60-78, CEFR B2)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительные испытания: B.Tech (CSE) — экзамен по математике, физике и химии и собеседование; B.Sc (IT) — математика и тест способностей (Aptitude) и собеседование.",
+        "source_url": "https://amity.uz/en/pages/view/entry_requirements",
+        "excerpt": "Secondary School or Academic Lyceum or Professional College (12 years of compulsory education) &bull; Entrance exam in Math, Physics and Chemistry &bull; Interview &bull; IELTS 5.5 or higher (equivalent TOEFL) … Entrance exam in Math and Aptitude &bull; Interview",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "На BA (Economics), BA (Tourism Administration) и BBA — тест способностей (Aptitude), собеседование и IELTS от 6; от IELTS могут освободить, если обучение в школе шло на английском.",
+        "source_url": "https://amity.uz/en/pages/view/entry_requirements",
+        "excerpt": "BA (Economics) / BA (Tourism Admin.) / BBA &bull; Secondary School or Academic Lyceum or Professional College(12 years of compulsory education) &bull; Entrance exam in Aptitude &bull; Interview &bull; IELTS 6 or higher (equivalent TOEFL) * Can be exempted if primary language of qualifying examination is English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Контракт 2025-26: B.Sc (IT, CS & BC, AI & DS) — 35 млн сум, B.Tech (CSE) — 39 млн сум в год; оплата по курсу на день платежа.",
+        "source_url": "https://amity.uz/en/pages/view/fees",
+        "excerpt": "Amount of Contracts in 2025-26 academic year Payments is made at the state rate on the day of payment of the contract … 1. B.Sc. (IT) Bachelor 35 mln. soum 2. B.Sc. (CS & BC) Bachelor 35 mln. soum 3. B.Sc. (AI & DS) Bachelor 35 mln. soum 4. B.Tech. (CSE) Bachelor 39 mln. soum",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Контракт 2025-26 на подготовительный год International Foundation Studies — 29 млн сум.",
+        "source_url": "https://amity.uz/en/pages/view/fees",
+        "excerpt": "Amount of Contracts in 2025-26 academic year … IFS (International Foundation Studies) Foundation Course 29 mln. sums",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-amity-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Merit-стипендия при поступлении на бакалавриат — 10% за выдающееся собеседование и лучший результат письменного экзамена; ещё 10% — второму ребёнку из семьи (Sibling Scholarship).",
+        "source_url": "https://amity.uz/en/pages/view/scholarships",
+        "excerpt": "Undergraduate Programs: 10% scholarships are awarded to students having: Outstanding Performance in the Interview and Top result in Written Exam … When a second sibling joins Amity University Tashkent, a 10% scholarship is awarded to that student.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-tsue",
+    "name": "Tashkent State University of Economics (TSUE)",
+    "aliases": [
+      "Tashkent State University of Economics",
+      "TSUE",
+      "TDIU",
+      "ТГЭУ",
+      "Ташкентский государственный экономический университет",
+      "Toshkent davlat iqtisodiyot universiteti",
+      "Тошкент давлат иқтисодиёт университети",
+      "ТДИУ",
+      "Экономический университет в Ташкенте"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://tsue.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-tsue-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С 2025/2026 учебного года приём на бакалавриат госвузов идёт в два этапа: на первом — регистрация на тест с 5 по 25 июня, вступительные экзамены в июле и августе.",
+        "source_url": "https://tsue.uz/en/page/admission-2026",
+        "excerpt": "Starting from the 2025/2026 academic year, the admission process for bachelor's degree in state higher educational institutions will be carried out in the following two stages: In the 1st stage: applicants will register for the test from June 5 to June 25, and in July and August, they will take entrance exams:",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsue-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация на бакалавриат и проходные баллы ТГЭУ — на портале Агентства оценки знаний my.uzbmb.uz.",
+        "source_url": "https://tsue.uz/en/page/bakalavriatga-qabul",
+        "excerpt": "Ötiş ballari : https://my.uzbmb.uz/university/1 Bakalavriat qabul uçun röyxatdan ötiş : https://my.uzbmb.uz/",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsue-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Регистрация на вступительный тест — с 5 по 25 июня, экзамены — в июле и августе; на втором этапе вуз, направление и форму обучения выбирают в течение 15 дней после окончания тестов.",
+        "source_url": "https://tsue.uz/en/page/admission-2026",
+        "excerpt": "applicants will register for the test from June 5 to June 25, and in July and August, they will take entrance exams: At the 2nd stage: applicants choose a higher educational institution, a bachelor's field of study and a form of education within 15 days after the tests have been completed.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-tsul",
+    "name": "Tashkent State University of Law (TSUL)",
+    "aliases": [
+      "Tashkent State University of Law",
+      "TSUL",
+      "ТГЮУ",
+      "Ташкентский государственный юридический университет",
+      "Toshkent davlat yuridik universiteti",
+      "TDYU",
+      "ТДЮУ",
+      "Юридический университет в Ташкенте",
+      "Тошкент давлат юридик университети"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://tsul.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-tsul-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Этап 1 (5–25 июня): через my.gov.uz и my.uzbmb.uz выбирают набор предметов, язык обучения и регион теста; тесты проводит Агентство оценки знаний в июле–августе.",
+        "source_url": "https://tsul.uz/en/general-page/bakalavriat",
+        "excerpt": "Stage 1 (5–25 June): applicants choose the set of subjects, language of instruction and test region via my.gov.uz and my.uzbmb.uz . … Tests are held in July–August by the Agency for Assessment of Knowledge and Qualifications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsul-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "В течение 15 дней после теста выбирают до 5 направлений в разных вузах и ставят приоритет (госгрант или направление).",
+        "source_url": "https://tsul.uz/en/general-page/bakalavriat",
+        "excerpt": "Within 15 days after the test, applicants choose up to 5 programmes across universities and set the priority (state grant or programme priority).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsul-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Тест: три обязательных предмета (родной язык, математика, история Узбекистана) по 10 вопросов по 1,1 балла — до 33 баллов.",
+        "source_url": "https://tsul.uz/en/general-page/bakalavriat",
+        "excerpt": "Three subjects compulsory for all test-takers Native language (Uzbek / Russian / Karakalpak etc.) 10 1.1 11.0 Mathematics 10 1.1 11.0 History of Uzbekistan 10 1.1 11.0 Total 30 — 33.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsul-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Профильные предметы: юриспруденция (на госуправление — история) — 30 вопросов по 3,1 балла и иностранный язык — 30 вопросов по 2,1 балла; максимум по 5 предметам — 189 баллов.",
+        "source_url": "https://tsul.uz/en/general-page/bakalavriat",
+        "excerpt": "Jurisprudence (History — for Public Admin) 30 3.1 93.0 Foreign language 30 2.1 63.0 Total 60 — 156.0 Total for 5 subjects 90 — 189.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tsul-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Контракт 2026/2027, бакалавриат (дневная форма): «Юриспруденция», «Государственное и общественное управление», «Международное право и сравнительное правоведение», «Цифровое право» — по 22 496 700 сум.",
+        "source_url": "https://tsul.uz/media/qyjdyxxayz17_04_04_29_08.pdf",
+        "excerpt": "2026/2027 o'quv yillarida bakalavr/magistratura mutaxassislilkari bo'yicha to'lov-kontrakt miqdori … Bakalavriyat (kunduzgi taʻlim shakli) 1 2 3 4 60420100 60420200 60421400 60421500 Yurisprudensiya Davlat va jamiyat boshqaruvi Xalqaro huquq va qiyosiy huquqshunoslik Raqamli huquq Bakalavriyat (Sirtqi taʻlim shakli) 22 496 700 22 496 700",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-kiut",
+    "name": "Kimyo International University in Tashkent (KIUT)",
+    "aliases": [
+      "Kimyo International University in Tashkent",
+      "KIUT",
+      "Kimyo International University",
+      "Университет Кимё",
+      "Международный университет Кимё в Ташкенте",
+      "Kimyo xalqaro universiteti",
+      "Toshkentdagi Kimyo xalqaro universiteti",
+      "Кимё интернешнл"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://kiut.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-kiut-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2026/2027: обучение на узбекском, русском и английском; документы принимают офлайн или онлайн через admission.kiut.uz до официального срока.",
+        "source_url": "https://kiut.uz/en/admissions/tashkent-admission/",
+        "excerpt": "Admission 2026/2027 Admissions are open at Kimyo International University in Tashkent Studies are offered in Uzbek, Russian and English. … Documents are accepted offline or online until the official deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-kiut-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы: цветная копия паспорта, аттестата или диплома лицея/колледжа, фото 3,5 × 4,5 см; языковой сертификат — при наличии (IELTS 5.5, CEFR B1, Duolingo 85, TOEFL 58, TOPIK 3, TÖMER).",
+        "source_url": "https://kiut.uz/en/admissions/tashkent-admission/",
+        "excerpt": "Passport colour copy Diploma or school certificate lyceum, college or school, colour copy Photo 3.5 × 4.5 cm taken within the last 3 months Language certificate if available: IELTS 5.5, CEFR B1, Duolingo 85, TOEFL 58, TOPIK 3, TOMER",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-kiut-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительное испытание — тест по профильному предмету или собеседование; на архитектуру и дизайн — творческий экзамен или собеседование, на филологию — языковой сертификат с достаточным баллом или собеседование.",
+        "source_url": "https://kiut.uz/en/admissions/tashkent-admission/",
+        "excerpt": "Applied Mathematics 16 892 000 12 772 000 4 years Test in the relevant subject / interview … Fashion Design 17 716 000 12 772 000 4 years Creative exam / interview … English Education 18 952 000 15 656 000 4 years Foreign language certificate with a sufficient score / interview",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-kiut-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за учебный год (очно): инженерия — 17 716 000 сум, цифровые технологии — от 16 892 000 до 18 952 000 сум, лечебное дело — 29 664 000 сум.",
+        "source_url": "https://kiut.uz/en/admissions/tashkent-admission/",
+        "excerpt": "Faculty of Engineering 10 programmes · 17 716 000 UZS … Faculty of Digital Technologies 6 programmes · 16 892 000 – 18 952 000 UZS … General Medicine 29 664 000 — 6 years",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-kiut-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Для уже обучающихся — образовательный грант (нужны мотивационное письмо, отличная учёба и языковой сертификат TOPIK 4 или IELTS от 6.0) и именные стипендии со 100% покрытием.",
+        "source_url": "https://kiut.uz/en/programs/scholarship-financial-aid/",
+        "excerpt": "Possess a certificate confirming proficiency in at least one foreign language in addition to the state language (TOPIK Level 4 or IELTS 6.0 and above); … Recipients are awarded a 100% scholarship.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-plekhanov-tashkent",
+    "name": "Plekhanov Russian University of Economics, Tashkent Branch (Ташкентский филиал РЭУ им. Плеханова)",
+    "aliases": [
+      "Ташкентский филиал РЭУ им. Плеханова",
+      "Ташкентский филиал РЭУ",
+      "Плехановский в Ташкенте",
+      "Плехановский университет в Ташкенте",
+      "Плеханова в Ташкенте",
+      "ТФ РЭУ",
+      "Plekhanov Tashkent",
+      "Plekhanov University Tashkent",
+      "Plexanov universiteti Toshkent filiali",
+      "Plexanov Toshkent"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://reu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-plekhanov-tashkent-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2026: документы принимают и дистанционно, и очно (приёмная комиссия — Ташкент, Мирзо-Улугбекский район, ул. Шахриобод, 3).",
+        "source_url": "https://reu.uz/ru/abiturientam/",
+        "excerpt": "Плеханова в 2026 году? Приемная комиссия расположена по адресу: Республика Узбекистан, Мирзо Улугбекский район, улица Шахриобод, дом 3. Приём документов будет осуществляться как дистанционно, так и в очном формате.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-plekhanov-tashkent-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: приём документов на бакалавриат — до 17 августа; даты на 2027 год пока не опубликованы.",
+        "source_url": "https://reu.uz/ru/abiturientam/",
+        "excerpt": "Плеханова в 2026 году? … Прием документов завершается: – на программы бакалавриата – до 17 августа;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-plekhanov-tashkent-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительные экзамены в бакалавриат — письменно: математика (профильный предмет), русский язык и информатика или английский в зависимости от направления (на странице с оговоркой «только для граждан РФ»).",
+        "source_url": "https://reu.uz/ru/abiturientam/",
+        "excerpt": "Вступительные экзамены в бакалавриат проводятся по математике (профилирующий предмет), русскому языку и информатике/английскому языку в зависимости от выбранного направления обучения (только для граждан РФ), в письменной форме.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-plekhanov-tashkent-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат/диплом нужен с нотариальным переводом на русский, если предметы и оценки в нём не указаны и по-русски; окончившим учёбу до 30 мая 2019 года после поступления нужна нострификация документа об образовании.",
+        "source_url": "https://reu.uz/ru/abiturientam/",
+        "excerpt": "Если в аттестате предметы и оценки отражены и на русском языке, нотариальный перевод не нужен; … Если Вы окончили учебное заведение до 30 мая 2019 года, то Вам необходимо, после поступления, пройти процедуру нострификации Ваших документов об образовании",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-plekhanov-tashkent-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Бюджетных мест (грантов) в филиале нет: обучение только платно-контрактное.",
+        "source_url": "https://reu.uz/ru/abiturientam/",
+        "excerpt": "Плеханова бюджетные места (грант)? Обучение в Ташкентском филиале проходит на платно-контрактной основе.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-gubkin-tashkent",
+    "name": "Gubkin University Branch in Tashkent (филиал РГУ нефти и газа имени Губкина)",
+    "aliases": [
+      "Филиал Губкинского университета в Ташкенте",
+      "Губкинский в Ташкенте",
+      "Губкинский университет в Ташкенте",
+      "Филиал РГУ нефти и газа имени Губкина в Ташкенте",
+      "Филиал РГУ нефти и газа",
+      "Gubkin Tashkent",
+      "Gubkin University Tashkent",
+      "Gubkin universiteti Toshkent filiali",
+      "Губкин Ташкент",
+      "Губкина в Ташкенте"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://gubkin.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-gubkin-tashkent-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость обучения за один учебный год — 28 размеров минимальной расчётной заработной платы (МРЗП).",
+        "source_url": "https://gubkin.uz/ru/item/faq",
+        "excerpt": "Сколько стоит обучение в Филиале Российского государственного университета нефти и газа (НИУ) имени И.М.Губкина в городе Ташкенте? - Стоимость обучения за один учебный год составляет 28 размеров МРЗП.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-gubkin-tashkent-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Среди вступительных испытаний — экзамен по английскому языку (есть устная часть); сертификат IELTS при этом экзамене не учитывается.",
+        "source_url": "https://gubkin.uz/ru/item/faq",
+        "excerpt": "Учитывается ли сертификат IELTS при сдаче экзамена по английскому языку? Что собой представляет устный экзамен по иностранному языку и какова его продолжительность? … Сертификат IELTS при сдаче экзамена по английскому языку не учитывается.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-gubkin-tashkent-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Гражданин России поступает в филиал на общих основаниях: сдаёт все вступительные экзамены и участвует в конкурсе; обучение — на контрактной основе.",
+        "source_url": "https://gubkin.uz/ru/item/faq",
+        "excerpt": "Как гражданин России Вы можете поступить в Филиал на общих основаниях (сдавая все вступительные экзамены и участвуя в конкурсе) на контрактной основе.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-bmu",
+    "name": "British Management University in Tashkent (BMU)",
+    "aliases": [
+      "British Management University",
+      "British Management University in Tashkent",
+      "BMU",
+      "Британский университет менеджмента",
+      "Британский университет менеджмента в Ташкенте",
+      "British Management universiteti",
+      "BMU Tashkent"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://bmu-edu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-bmu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На 1 курс бакалавриата нужен пройденный Foundation BMU (или признанный международный foundation) либо оконченный первый курс признанного вуза.",
+        "source_url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "excerpt": "General Requirements Successful completion of the BMU Foundation Programme or an equivalent international foundation programme recognised by the University Successful completion of the first year of an undergraduate degree course at a recognised higher education institution",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-bmu-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Прямой приём на 2 курс (без Foundation) — при 12+ годах международного среднего образования или оконченном первом курсе другого признанного вуза.",
+        "source_url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "excerpt": "Requires 12+ years of international secondary education or successful completion of Year 1 at another recognised university",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-bmu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен IELTS 6.0 (ни одна часть не ниже 5.5) или Aptis ESOL Advanced C1+; внутренние экзамены по английскому для бакалавриата не принимаются.",
+        "source_url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "excerpt": "An IELTS score of 6.0 overall with no individual component below 5.5, or an equivalent score on Aptis ESOL: Advanced level (minimum C1+) … (Note: No internal English examinations are accepted for undergraduate admission)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-bmu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Математику подтверждают одним из вариантов: модуль QM I на Foundation BMU, вступительный экзамен BMU по математике или SAT Math не ниже порога вуза.",
+        "source_url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "excerpt": "In addition to the above, applicants must also have one of the following: Pass in the Quantitative Methods I (QM I) module on the BMU Foundation Programme Pass in the BMU Mathematics Entrance Examination An SAT Mathematics score at the threshold specified by the University",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-bmu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата: Foundation и бакалавриат — 40 000 000 сум (с грантом 20% — 32 000 000, с грантом 50% — 20 000 000 сум).",
+        "source_url": "https://bmu-edu.uz/page/admission-requirements-tuition-fees",
+        "excerpt": "Tuition Fees for Bachelor's Programmes Direction / Course Price Grant 20% Grant 50% BMU Foundation 40 000 000 UZS 32 000 000 UZS 20 000 000 UZS Bachelor's Programme 40 000 000 UZS 32 000 000 UZS 20 000 000 UZS",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-bmu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Социальный грант BMU — 100% на 4 года, до 20 студентов: собеседование, IELTS от 6.5 (каждая часть от 6.0) или Aptis C1, внутренний экзамен от 271 из 300 или SAT Math от 650.",
+        "source_url": "https://bmu-edu.uz/page/grants-scholarships",
+        "excerpt": "BMU social grant 100% tuition coverage (4 years) Admission to Year 1 All programmes Up to 20 students Interview IELTS &ge; 6.5 (at least 6.0 in each section) or Aptis ESOL Advanced C1 Internal exam &ge; 271 out of 300 or SAT Math &ge; 650",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-millat-umidi",
+    "name": "Millat Umidi University",
+    "aliases": [
+      "Millat Umidi University",
+      "Millat Umidi",
+      "Миллат Умиди",
+      "Университет Миллат Умиди",
+      "Millat Umidi universiteti"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://millatumidi.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-millat-umidi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём открыт в режиме rolling (без единого срока); вступительные экзамены — каждую среду, сбор за экзамен — 300 000 сум.",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "Admissions Open now (rolling) Entrance Exams Every Wednesday Exam Fee 300,000 UZS",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-millat-umidi-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужны аттестат и вступительный экзамен; английский: Accounting & Finance (ACCA) — IELTS от 5.0, English Language Teaching (CELTA) — IELTS от 5.5 или эквивалент.",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "Bachelor of Accounting & Finance (ACCA) ACCA High school diploma or equivalent IELTS 5.0+ or equivalent English proficiency Pass the university entrance exam Bachelor of English Language Teaching (CELTA) CELTA High school diploma or equivalent IELTS 5.5+ or equivalent English proficiency Pass the university entrance exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-millat-umidi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительный экзамен вуза — математика и логика (аналитическое и количественное мышление).",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "Maths & Logic Exam: Assessment of analytical and quantitative reasoning skills.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-millat-umidi-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После экзамена — личное собеседование с приёмной комиссией о целях и мотивации.",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "4 Interview Attend a personal interview with the admissions committee to discuss your goals and motivation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-millat-umidi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за год: международные программы — Software Engineering и Accounting & Finance (ACCA) по 28 000 000 сум, Business Management — 25 000 000 сум; местные программы — от 18 000 000 сум (English Language Teaching — 21 000 000 сум).",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "Bachelor's - International Software Engineering 28,000,000 UZS/ year Business Management 25,000,000 UZS/ year Accounting & Finance (ACCA) 28,000,000 UZS/ year Bachelor's - Local English Language Teaching 21,000,000 UZS/ year Business Administration 18,000,000 UZS/ year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-millat-umidi-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Гранты первокурсникам: IELTS 7.5+ и SAT 1400+ — до 100% платы; IELTS 7.5+ или SAT 1300+ — до 50%.",
+        "source_url": "https://millatumidi.uz/admissions",
+        "excerpt": "FRESHMEN Admission Grants IELTS 7.5+ and SAT 1400+ can earn up to 100% tuition coverage; IELTS 7.5+ or SAT 1300+ earns up to 50% for first-year students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-jdu",
+    "name": "Japan Digital University (JDU)",
+    "aliases": [
+      "Japan Digital University",
+      "JDU",
+      "Японский цифровой университет",
+      "Japan Digital universiteti",
+      "Джапан Диджитал",
+      "Japan Digital University Tashkent"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://jdu.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-jdu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём на 2027/2028 учебный год уже начался.",
+        "source_url": "https://jdu.uz/abituriyentlar_uchun",
+        "excerpt": "2027/2028-o'quv yili uchun qabul boshlandi!",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-jdu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Набор 2027: принимают выпускников 11-летней школы, лицея или колледжа (в том числе выпуска 2027 года) в возрасте от 17 до 23 лет на 1 октября 2027 года.",
+        "source_url": "https://jdu.uz/abituriyentlar_uchun",
+        "excerpt": "11 yillik maktab, litsey yoki kollej bitiruvchilari; (2027 yil bitiruvchilari) … 2027-yil 1-oktabrda yoshi 17 dan 23 gacha bo'lganlar.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-jdu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Первый этап — конкурс аттестатов: по документам и оценкам аттестата за 9 класс считаются баллы.",
+        "source_url": "https://jdu.uz/abituriyentlar_uchun",
+        "excerpt": "Dastlabki saralash (Attestat tanlovi): Topshirilgan hujjatlar va 9-sinf attestati baholari tahlil qilinib, ballar hisoblanadi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-jdu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Прошедших отбор приглашают на устный экзамен-собеседование о кругозоре, мотивации и интересе к специальности; для абитуриентов из регионов и иностранцев — онлайн.",
+        "source_url": "https://jdu.uz/abituriyentlar_uchun",
+        "excerpt": "Og‘zaki imtihon (Suhbat): Dastlabki saralashdan o‘tgan nomzodlar bilan ularning dunyoqarashi, motivatsiyasi va tanlagan sohasiga qiziqishini aniqlash uchun suhbat o‘tkaziladi. … Viloyatlarda istiqomat qiluvchi abiturientlar yoki chet ellik abiturientlar uchun suhbat imtihoni onlayn tarzda o‘tkaziladi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-jdu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение длится 4,5 года: 6 месяцев японского языка и 4 года занятий по программе японского университета.",
+        "source_url": "https://jdu.uz/jdu_faqs",
+        "excerpt": "O'qish muddati qancha davom etadi? O'qish davrininh umumiy muddati quydagicha: ・4,5 yillik ta'lim kursi (Yapon tili ta'limi 6 oy + Yaponiyaning universitet darslari 4 yil)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-jdu-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для участия во вступительном экзамене знание японского языка не требуется.",
+        "source_url": "https://jdu.uz/abituriyentlar_uchun",
+        "excerpt": "Abituriyentlardan universitetga kirish imtihonida qatnashish uchun yapon tilini bilish talab qilinmaydi.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-tiue",
+    "name": "Tashkent International University of Education (TIUE)",
+    "aliases": [
+      "Tashkent International University of Education",
+      "TIUE",
+      "Ташкентский международный университет образования",
+      "Toshkent xalqaro ta'lim universiteti",
+      "Toshkentdagi TIUE xalqaro universiteti",
+      "TIUE Tashkent"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://tiue.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-tiue-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026-2027: документы принимали с 1 февраля по 31 августа 2026 года, вступительные экзамены — с 1 июня по 30 сентября 2026 года; даты на 2027 год пока не опубликованы.",
+        "source_url": "https://tiue.uz/en/information-for-applicants/admission-guide/",
+        "excerpt": "Admission guide for the 2026-2027 academic year Apply now Deadlines for document submission Applications are accepted from 1 February to 31 August 2026. … Entrance examinations will be held from June 1 to September 30, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tiue-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На программы на английском нужны 12 лет образования (9+3), сертификат International Foundation Programme или оконченный первый курс вуза, плюс IELTS от 5.5 (на IFP — от 5.0) или эквивалент.",
+        "source_url": "https://tiue.uz/en/information-for-applicants/admission-guide/",
+        "excerpt": "Programs in English Proof of 12 years of education (9+3) — a certificate/diploma with transcript — or an International Foundation Programme (IFP) Certificate, or proof of successful completion of the first year at a local or foreign university An IELTS certificate with a score of 5.5 or higher (5.0 or higher for the IFP)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tiue-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительные экзамены вуза — тесты или задания по языку обучения и математике; с сертификатом по английскому экзамен по английскому сдавать не нужно.",
+        "source_url": "https://tiue.uz/en/information-for-applicants/admission-guide/",
+        "excerpt": "Entrance examinations consist of tests or other assignments in the language of instruction and mathematics. … If an applicant has a certificate confirming proficiency in English, they are automatically exempt from taking the English entrance exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-tiue-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр: Information Technology на узбекском/русском (4 года) — 9 000 000 сум, на английском (3 года) — 12 500 000 сум.",
+        "source_url": "https://tiue.uz/en/information-for-applicants/tuition-fees/",
+        "excerpt": "Tuition for one semester, so‘m Faculty of Digital Technologies Information Technology Uzbek / Russian 4 9 000 000 Information Technology English 3 12 500 000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "uz-utas",
+    "name": "University of Tashkent for Applied Sciences (UTAS)",
+    "aliases": [
+      "University of Tashkent for Applied Sciences",
+      "UTAS",
+      "Toshkent amaliy fanlar universiteti",
+      "Ташкентский университет прикладных наук",
+      "Университет прикладных наук в Ташкенте"
+    ],
+    "country": "UZ",
+    "city": "Ташкент",
+    "site": "https://utas.uz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "uz-utas-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают в личном кабинете на сайте вуза в период приёма; после успешного теста договор формируется в кабинете автоматически.",
+        "source_url": "https://utas.uz/admission",
+        "excerpt": "2 Ariza topshiring va kirish testidan o‘ting Qabul davrida shaxsiy kabinetingizda ariza topshirish funksiyasi mavjud bo‘ladi. … Testni muvaffaqiyatli topshirganingizdan so‘ng, shaxsiy kabinetingizda avtomatik ravishda shartnoma tuziladi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-utas-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительный тест сдают онлайн в удобное время; результат известен сразу после теста.",
+        "source_url": "https://utas.uz/admission",
+        "excerpt": "Kirish testini o‘zingizga qulay vaqtda onlayn formatda topshiring - natijalar test tugagandan so‘ng darhol ma’lum bo‘ladi.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "uz-utas-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После оплаты в приёмную комиссию приносят паспорт или ID-карту, оригинал школьного аттестата, распечатанный договор, квитанцию об оплате и одно фото 3×4 см.",
+        "source_url": "https://utas.uz/admission",
+        "excerpt": "To‘lovdan so‘ng qabul komissiyasiga quyidagi hujjatlarni olib keling: 1) Pasport yoki ID karta, 2)Maktab attestatining asl nusxasi, 3) Chop etilgan shartnoma, 4) To‘lov kvitansiyasi, 5) 3×4 sm o‘lchamdagi bitta fotosurat",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

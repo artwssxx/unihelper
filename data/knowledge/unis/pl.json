@@ -1,0 +1,1711 @@
+[
+  {
+    "key": "pl-uw",
+    "name": "University of Warsaw (Uniwersytet Warszawski)",
+    "aliases": [
+      "University of Warsaw",
+      "Uniwersytet Warszawski",
+      "UW",
+      "Warsaw University",
+      "Варшавский университет",
+      "Варшавский государственный университет",
+      "Варшавский универ",
+      "Varshava universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.uw.edu.pl",
+    "facts": [
+      {
+        "id": "pl-uw-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Подача — через систему IRK университета; сбор за регистрацию на одно направление — 85 злотых (100 злотых, если на направлении письменный или устный экзамен либо собеседование).",
+        "source_url": "https://rekrutacja.uw.edu.pl/en/application-and-tuition-fees/",
+        "excerpt": "Amount of application fee for registration to one chosen field of studies as well as level and form of studies is 85 PLN . … If the candidate is obliged to participate in written exam, oral exam or qualification interview, the amount of application fee is 100 PLN .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Political Science на английском, цикл 2026: регистрация в IRK шла в три этапа — 03.02–23.02.2026, 10.04–11.05.2026 и 09.06–09.07.2026.",
+        "source_url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S1-PO-ANG/",
+        "excerpt": "Phase 1 (03.02.2026 00:00 – 23.02.2026 23:59) Phase 2 (10.04.2026 00:00 – 11.05.2026 23:59) Phase 3 (09.06.2026 00:00 – 09.07.2026 23:59)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранец с аттестатом из страны вне ЕС, ЕАСТ и ОЭСР, не связанной с Польшей международным соглашением (кроме дипломов IB и EB), при поступлении на бакалавриат обязан представить аттестат вместе с письменной информацией директора NAWA об этом документе.",
+        "source_url": "https://rekrutacja.uw.edu.pl/en/additional-requirements-for-candidates-with-foreign-documents/",
+        "excerpt": "who holds a foreign educational document (excluding IB and EB diplomas) issued in a country that is not a member of the EU, EFTA, OECD and is not a party to an international agreement, is obliged to: present a document issued abroad together with written information from the director of NAWA concerning this document;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Такие абитуриенты (аттестат из страны вне ЕС, ЕАСТ и ОЭСР) также должны подтвердить язык обучения не ниже B2 и сдать вступительный экзамен на знания, нужные для учёбы.",
+        "source_url": "https://rekrutacja.uw.edu.pl/en/additional-requirements-for-candidates-with-foreign-documents/",
+        "excerpt": "present a document certifying the knowledge of the language in which the studies are conducted at least at B2 level; present a positive result from the entrance exam testing the knowledge necessary to undertake studies at a given level.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример — бакалавриат Political Science: для аттестатов из стран вне ЕС/ЕАСТ/ОЭСР отбор в два этапа; второй — устный вступительный экзамен по трём темам, максимум 100 баллов, порог 50.",
+        "source_url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S1-PO-ANG/",
+        "excerpt": "Stage 2: entrance examination testing the knowledge required for admission to a relevant field of study The number of points possible to obtain: 100 Qualification threshold: 50 Form: The oral examination will cover three topics selected by the examination committee from a list of provided subjects/questions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для бакалавриата и магистратуры на английском нужен сертификат английского, признаваемый университетом, минимум уровня B2.",
+        "source_url": "https://welcome.uw.edu.pl/before-you-arrive/admissions/",
+        "excerpt": "In order to undertake Bachelor’s or Master’s degree studies in English at the University of Warsaw, candidates are required to prove their English proficiency (the B2 level being the minimum) by submitting an English proficiency certificate recognised by the University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-english-2",
+        "field": "english",
+        "level": "foundation",
+        "text": "Foundation Year — подготовительный год для тех, у кого английский ниже B2; успешное окончание гарантирует зачисление на выбранную англоязычную программу UW. 2026/2027: 1 октября 2026 – 30 июня 2027, 3 500 евро, вход с IELTS 4.5 / B1.",
+        "source_url": "https://en.uw.edu.pl/foundation-year-2026-2027/",
+        "excerpt": "Successful completion of the Foundation Year guarantees admission to a selected English-taught degree programme at the University of Warsaw. … Programme duration: 1st October 2026 – 30th June 2027 Course fee: €3,500 Entry level: IELTS 4.5 / CEFR B1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uw-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата за программы на английском указана за год; например, Political Science — 4 300 евро в год.",
+        "source_url": "https://rekrutacja.uw.edu.pl/files/pdf/tuition_fees_2026-2027_05.10.2026.pdf",
+        "excerpt": "TUITION FEES PER YEAR … POLITICAL SCIENCE 4,300 EUR 4,300 EUR",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-uj",
+    "name": "Jagiellonian University (Uniwersytet Jagielloński)",
+    "aliases": [
+      "Jagiellonian University",
+      "Uniwersytet Jagielloński",
+      "Uniwersytet Jagiellonski",
+      "UJ",
+      "Jagiellonian",
+      "Jagellonian University",
+      "Ягеллонский университет",
+      "Ягеллонский",
+      "Ягелонский университет",
+      "Ягеллонка",
+      "Yagellon universiteti"
+    ],
+    "country": "PL",
+    "city": "Краков",
+    "site": "https://www.uj.edu.pl",
+    "facts": [
+      {
+        "id": "pl-uj-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают в системе IRK; чтобы её рассмотрели, нужно оплатить сбор 100 злотых — срок и реквизиты появляются во вкладке «Payments» в аккаунте IRK.",
+        "source_url": "https://welcome.uj.edu.pl/en/admission/fees",
+        "excerpt": "Application fee For your application to be considered by the University, you must pay an application fee of 100 PLN . … The exact deadline for paying the application fee and the payment details can be found in the “Payments” tab in your IRK account after you submit your application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев, цикл 2026/2027: первый (основной) раунд — с 23 февраля по 9 марта; аттестат нужно получить не позже 9 сентября 2026. Информация о наборе 2027/2028 появится в начале 2027 года.",
+        "source_url": "https://welcome.uj.edu.pl/en/admission/schedule/schedule-undergraduate-programmes",
+        "excerpt": "Updated content regarding admissions for the 2027/2028 academic year will be published at the beginning of 2027. … first application round (basic) - from 23 February to 9 March You may participate in this application round if you obtain your school leaving certificate no later than 9 September 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Если аттестат выдан вне Польши, ЕС, ОЭСР и ЕАСТ (кроме Украины и китайского gaozhong) и нет диплома IB/EB, для бакалавриата нужно индивидуальное заключение директора NAWA о признании аттестата (подтверждение, что он даёт право на учёбу).",
+        "source_url": "https://welcome.uj.edu.pl/en/admission/admission2025",
+        "excerpt": "hold a school-leaving certificate issued outside Poland, the European Union*, OECD* and EFTA* countries, Ukraine, China (only g aozhong ), and do not hold an IB diploma or EB certificate. … For first-, and long-cycle studies: confirmation that a secondary school certificate entitles to study NAWA's Director individual recognition statement",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-english",
+        "field": "english",
+        "level": "all",
+        "text": "Нужен английский не ниже B2 по списку документов, признаваемых вузом; например, IELTS не ниже 5.5, TOEFL iBT не ниже 72.",
+        "source_url": "https://welcome.uj.edu.pl/en/admission/knowledge-of-language",
+        "excerpt": "IELTS – at least 5.5 points Trinity College London: ESOL Skills for Life – Level 1 (B2) or higher Integrated Skills in English (ISE) – ISE II or higher ISE Digital – above 80 points (B2) Educational Testing Service (ETS): Test of English as a Foreign Language (TOEFL) Internet-Based Test (iBT) – at least 72 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA in European Studies: без сертификата при подаче английский проверяют на собеседовании, нужно набрать не менее 60% баллов; признаваемый сертификат всё равно нужно сдать к зачислению.",
+        "source_url": "https://ces.uj.edu.pl/prospective-students/admissions",
+        "excerpt": "Achieving at least 60% of the total points is required to pass the interview. … Passing the interview allows the candidate to proceed in the admission process; however, the recognised language certificate must still be submitted by the time of registration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA in European Studies для иностранцев (цикл 2026/2027): онлайн-собеседование; в 1-м раунде подача 23 февраля – 9 марта 2026, собеседования 13, 16–20 и 23–26 марта 2026.",
+        "source_url": "https://ces.uj.edu.pl/prospective-students/admissions",
+        "excerpt": "Admissions for the 2026/2027 academic year for international tudents WITHOUT Polish citizenship: Application deadline Confirmation of the documents in the online system and paying the application fee Interview (online) Round 1 Feb 23 - March 9, 2026 by March 10, 2026 March 13, 16-20, 23-26, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Иностранцы на бакалавриате платят за обучение. Пример: BA in European Studies (набор 2026/27) — 13 200 евро за 3 года для граждан ЕС и не ЕС.",
+        "source_url": "https://ces.uj.edu.pl/prospective-students/tuition-and-fees",
+        "excerpt": "BA in European Studies Programme Fee (Entry 2026/27): EU/Non-EU Citizens: 13200 EUR for 3 years (the programme lasts 6 semesters).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Медицина на английском (School of Medicine in English), набор 2027/28: 18 000 евро в год; стоматология — 19 000 евро в год.",
+        "source_url": "https://medschool.uj.edu.pl/practical-info/tuition-fees/",
+        "excerpt": "Admission in 2027/28 Program Year Fee Medicine, Program in English one through six 18 000 Euro/year Dentistry, Program in English one through five 19 000 Euro/year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uj-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Освобождение от платы не распространяется на дневные программы на иностранных языках (кроме стипендиатов NAWA) и на заочные программы.",
+        "source_url": "https://welcome.uj.edu.pl/en/admission/fees",
+        "excerpt": "Exemption does not apply to: part-time studies in Polish or in foreign languages, full-time studies in foreign languages (except for NAWA scholarship holders).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-pw",
+    "name": "Warsaw University of Technology (Politechnika Warszawska)",
+    "aliases": [
+      "Warsaw University of Technology",
+      "Politechnika Warszawska",
+      "WUT",
+      "Warsaw Polytechnic",
+      "Варшавский политехнический университет",
+      "Варшавский политехнический",
+      "Варшавская политехника",
+      "Политехника Варшавская",
+      "Varshava politexnika universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.pw.edu.pl",
+    "facts": [
+      {
+        "id": "pl-pw-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на бакалавриат подают в онлайн-системе IRK; при регистрации можно выбрать три программы; сбор за заявку — 85 злотых.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "IMPORTANT: When registering, you can select three courses you are interested in. … Proof of payment of PLN 85 application fee .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (сроки ещё будут уточняться): регистрация с начала мая 2027, создать заявку — до середины июля 2027, загрузить документы (для прошедших отбор) — до середины августа 2027; занятия с 1 октября 2027.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "Starting date for registration: beginning of May 2027 (to be updated) Deadline to create a new application : middle of July 2027 (to be updated) Deadline to upload the Admission Documents (for qualified candidates): middle of August 2027 (to be updated) Beginning of classes: 1 October 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для окончательного зачисления нужно заключение NAWA о признании школьного аттестата (оформляется онлайн в системе NAWA Syrena); это не касается аттестатов из стран ЕС, ОЭСР и ЕАСТ.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "The Recognition Statement on a Secondary Education Certificate issued by the National Agency for Academic Exchange (NAWA) – this document may be obtained now online in NAWA’s Syrena System. … *These requirements do not apply to candidates whose high school certificates were issued by the EU, OECD and EFTA members",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "По закону от 4 апреля 2025 года для окончательного письма о зачислении нужно пройти вступительный экзамен в форме онлайн-собеседования.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "*According to the new law of 4 April 2025 regarding, among others, the rules for admission to Polish universities, obtaining a final acceptance letter will require candidates to fulfil the following conditions: 1. participate in an entrance exam (an online interview), and 2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Обычно требуется средний балл (GPA) не ниже 70% и очень хорошие оценки по математике и естественным наукам; подать можно и с более низким GPA.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "We usually require a GPA of at least 70% and very good grades in Math and Science. You can apply with a lower GPA, but your chances of admission may be lower.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен сертификат английского уровня B2 из списка вуза; IELTS Academic — минимум 6; Duolingo не принимается.",
+        "source_url": "https://new.students.pw.edu.pl/Resources/Application-Glossary/English-Proficiency",
+        "excerpt": "From candidates for Bachelor's degree studies, we require one of the certificates of proficiency in English on B2 level listed below. … Duolingo? No, we do not accept the certificates not listed below. List of the accepted certificates (minimum requirements): Document / Institution Details IELTS Academic Minimum 6 points (valid)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После статуса «qualified» загружают документы: легализацию или апостиль школьного аттестата, подтверждение права на бакалавриат, сертификат английского и оплату первого семестра.",
+        "source_url": "https://new.students.pw.edu.pl/How-to-Apply/Admission-to-B.Sc",
+        "excerpt": "If you received a 'qualified' status, please upload the Admission Documents: 1. Legalisation of/apostille on your High School Leaving Certificate. … 4. Tuition Fee Payment – proof of tuition fee payment for the 1st semester of studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pw-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр для граждан не из ЕС (бакалавриат на английском): Computer Science — 5 520 евро, Computer Science and Information Systems — 5 700 евро.",
+        "source_url": "https://new.students.pw.edu.pl/Studies-Offer/B.Sc.-offer",
+        "excerpt": "DURATION TUITION FEE STARTS IN (semesters) (one semester) … Computer Science 8 semesters non-EU: € 5 520 October specialisation: Computer Systems and Networks EU: 7 800 zł Mathematics and Information Science Computer Science and Information Systems 7 semesters non-EU: € 5 700",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-agh",
+    "name": "AGH University of Krakow (Akademia Górniczo-Hutnicza)",
+    "aliases": [
+      "AGH University of Krakow",
+      "AGH University of Science and Technology",
+      "Akademia Górniczo-Hutnicza",
+      "Akademia Gorniczo-Hutnicza",
+      "AGH",
+      "AGH University",
+      "АГХ",
+      "Горно-металлургическая академия",
+      "Краковская горно-металлургическая академия",
+      "Краковский университет AGH"
+    ],
+    "country": "PL",
+    "city": "Краков",
+    "site": "https://www.agh.edu.pl",
+    "facts": [
+      {
+        "id": "pl-agh-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация — в системе e-Rekrutacja и только в период набора; вопросы по заявке вуз принимает только через эту систему.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/step-by-step-bachelor",
+        "excerpt": "Register in the system You can register in e-Rekrutacja system only during the recruitment period. … Do you have questions related to your application? We can answer them only directly in e-Rekrutacja system.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку на бакалавриат (набор 2026/2027): 85 злотых за каждое направление без экзамена по математике AGH и 100 злотых — если сдаёшь этот экзамен.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/fees",
+        "excerpt": "In recruitment for the 2026/2027 academic year, the recruitment fee for each field of study is the following: for Bachelor studies: PLN 85 for each declared field of study if you do not take the math exam organized by the AGH University; PLN 100 for each declared field of study if you take the math exam organized by the AGH University;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор на бакалавриат 2027/2028 начнётся в июне 2027 года; календарь приёма опубликуют примерно в мае 2027.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/deadlines-bachelor-studies",
+        "excerpt": "Recruitment for the academic year 2027/2028 will start in June 2027. The Admission calendar will be published around May 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для аттестатов из стран ЕС, ОЭСР и ЕАСТ заключение NAWA не нужно; в остальных случаях (кроме IB/EB, украинских аттестатов и китайского gaozhong) нужно индивидуальное заключение NAWA — заявку в NAWA советуют подать до начала набора, так как ждать долго.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/required-documents-bachelor",
+        "excerpt": "If your certificate was issued by a school or educational institution operating in the education system of an EU, OECD or EFTA member state - the individual NAWA recognition statement is not required . … Submit the application to NAWA before the recruitment starts due to long waiting time for the individual NAWA recognition statement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С аттестатом из системы образования вне ЕС, ЕАСТ и ОЭСР экзамен AGH по математике обязателен; его результат идёт в рейтинговый балл вместо оценки по математике из аттестата.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/recruitment-rules-bachelor",
+        "excerpt": "I have a document issued outside the EU, EFTA and OECD education system You take the obligatory AGH math exam. The result of the AGH math exam is included in the admission rate instead of the result of advanced mathematics from your document.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Рейтинговый балл (admission rate) — максимум 1000; на дневной бакалавриат принимают только с баллом не ниже 300.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/recruitment-rules-bachelor",
+        "excerpt": "The maximum value of the admission rate WR is 1000 points. Only candidates who obtained the admission rate equal to or greater than 300 points may be admitted to the first year of full-time Bachelor (first-cycle) studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском граждане не из ЕС подают языковой документ; например, IELTS не ниже 5.5 или TOEFL iBT не ниже 72.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/required-documents-bachelor",
+        "excerpt": "IELTS – at least 5.5 points, Trinity College London: ESOL Skills for Life – Level 1 (B2) or higher, Integrated Skills in English (ISE) – ISE II or higher, ISE Digital – above 80 points (B2), Educational Testing Service (ETS): Test of English as a Foreign Language (TOEFL) in the Internet-Based Test (iBT) version – at least 72 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат из страны — участницы Гаагской конвенции нужен с апостилем (иначе — легализация в консульстве); документы не на английском загружают в e-Rekrutacja с переводом на польский или английский.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/recruitment/required-documents-bachelor",
+        "excerpt": "Your document needs to have an apostille, if it was issued in a country that is party to the Hague Convention. … If your educational documents are issued in a language other than English - upload Polish or English translations in e-Rekrutacja system at the time of recruitment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-agh-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на дневном обучении в 2026/2027 указана за семестр; Computer Science (бакалавриат) — 3 000 евро за семестр.",
+        "source_url": "https://www.international.agh.edu.pl/en/studies/fees",
+        "excerpt": "Semestral tuition fees for full-time studies in the academic year 2026/2027 Field of study Bachelor studies Master studies … Computer Science EUR 3000/semester not available",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-sgh",
+    "name": "SGH Warsaw School of Economics (Szkoła Główna Handlowa w Warszawie)",
+    "aliases": [
+      "SGH Warsaw School of Economics",
+      "Warsaw School of Economics",
+      "Szkoła Główna Handlowa",
+      "Szkola Glowna Handlowa",
+      "SGH",
+      "Варшавская школа экономики",
+      "Варшавская высшая школа экономики",
+      "Главная торговая школа",
+      "Varshava iqtisodiyot maktabi"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.sgh.waw.pl",
+    "facts": [
+      {
+        "id": "pl-sgh-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском (дневной), набор 2027/2028: регистрация кандидатов в системе ISR — с 10 июня по 22 июля 2027 года; полный график опубликуют ближе к началу набора.",
+        "source_url": "https://www.sgh.waw.pl/en/admissions-schedule-undergraduate-studies-international-applicants",
+        "excerpt": "Admissions schedule for the 2027/2028 academic year will be published closer the start of the upcoming admissions process Full-Time first-cycle studies in english Registration of candidates in the ISR: from 10 June to 22 July 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку: 100 злотых, если есть вступительный экзамен, 85 злотых в остальных случаях.",
+        "source_url": "https://www.sgh.waw.pl/en/table-fees-undergraduate-studies",
+        "excerpt": "application fee 1) PLN 100 – in the case of an entrance exam 2) PLN 85 – in other cases",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "К иностранному аттестату нужно заключение директора NAWA о праве поступать в вуз в Польше; не требуется для IB/EB и документов из ЕС, ЕАСТ и ОЭСР.",
+        "source_url": "https://www.sgh.waw.pl/en/required-documents-undergraduate-studies-international-applicants",
+        "excerpt": "A foreign secondary school should be supplemented with a recognition statement from the Director of Polish National Agency for Academic Exchange (NAWA) confirming the right to apply for admission to higher education in Poland … not apply to IB and EB diplomas, documents issued in EU, EFTA and OECD member states",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат не из Польши и не из ЕС/ОЭСР/ЕАСТ нужно легализовать или заверить апостилем; переводы, заверенные нотариусом, не принимаются.",
+        "source_url": "https://www.sgh.waw.pl/en/required-documents-undergraduate-studies-international-applicants",
+        "excerpt": "In the case of non-Polish and non-EU/OECD/EFTA secondary school/high school leaving certificates, you should also: legalise your certificate or endorse it with apostille … Translations certified by a notary will not be recognised for admission process purposes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Все иностранные кандидаты на бакалавриат на английском сдают онлайн-экзамен: 20 вопросов с одним верным ответом (логика, основы экономики, простые расчёты), максимум 30 баллов, для сдачи нужно не менее 30%.",
+        "source_url": "https://www.sgh.waw.pl/en/entrance-exam-international-applicants-undergraduate-studies-english",
+        "excerpt": "All international candidates are required to take the entrance examination and should read the following information : The entry exam is conducted online in the form of single-choice tests with closed-ended questions. The exam consists of 20 questions: … A minimum score of 30% is required to pass.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Принимаемые сертификаты английского: например, IELTS не ниже 5,5 или TOEFL iBT не ниже 72.",
+        "source_url": "https://www.sgh.waw.pl/en/list-documents-confirming-proficiency-english",
+        "excerpt": "IELTS – at least 5,5 points; Trinity College London: ESOL Skills for Life – Level 1 (B2) or higher, Integrated Skills in English (ISE) – ISE II or higher, ISE Digital – above 80 points (B2); Educational Testing Service (ETS): Test of English as a Foreign Language (TOEFL) Internet-Based Test (iBT) – at least 72 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-sgh-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Дневной бакалавриат на английском (таблица 2026/2027): 2 500 евро за семестр при единовременной оплате или 2 550 евро в пять платежей.",
+        "source_url": "https://www.sgh.waw.pl/en/table-fees-undergraduate-studies",
+        "excerpt": "Table of fees for the 2026/2027 academic year … full-time studies in English EUR 2,500 (one-time fee per semester) or EUR 2,550 (five instalments per semester, one instalment is EUR 510).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-kozminski",
+    "name": "Kozminski University (Akademia Leona Koźmińskiego)",
+    "aliases": [
+      "Kozminski University",
+      "Koźmiński University",
+      "Akademia Leona Koźmińskiego",
+      "Akademia Leona Kozminskiego",
+      "ALK",
+      "Kozminski",
+      "Козьминский университет",
+      "Козминский университет",
+      "Университет Козьминского",
+      "Козьминский",
+      "Kozminski universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.kozminski.edu.pl",
+    "facts": [
+      {
+        "id": "pl-kozminski-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Bachelor in Management (на английском, Варшава): приём на набор 2027 начинается 01.02.2027.",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "Management Bachelor in Management Undergraduate Programs (Bachelor) City: Warsaw Duration: 3 years Language: EN Obtained title: Bachelor Level Degree Full-time Admission starts 01.02.2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-kozminski-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Поступающие на бакалавриат с документами из стран вне ЕС, ЕАСТ, ОЭСР, Украины и Китая подают письменную информацию директора NAWA о документе об образовании, подтверждающую право поступать.",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "Candidates applying to Bachelor or Integrated Master based on documents issued in countries outside European Union, EFTA, OECD, Ukraine or China must also submit written information from the director of NAWA about the educational certificate confirming eligibility to apply for studies",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-kozminski-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Те, кто подаёт заключение NAWA (документы вне ЕС/ЕАСТ/ОЭСР, Украины и Китая), сдают тест знаний до включения в конкурс: онлайн, 20 минут, вопросы с вариантами ответа.",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "International candidates required to submit above mentioned information of NAWAs director must also pass a test of knowledge before being included in the admission process. … The test is conducted online, it is limited to 20 minutes and is composed of closed-ended questions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-kozminski-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor in Management: IELTS Academic не ниже 6,0 или TOEFL iBT не ниже 87 (TOEIC — 785 за Listening & Reading, 150 за Speaking, 160 за Writing).",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "certificate confirming proficiency in English*: IELTS Academic certificate – at least 6,0 overall band; TOEFL iBT certificate - at least 87 points; TOEIC certificate – at least 785 points in \"Listening & Reading\" and 150 points in \"Speaking\" and 160 points in \"Writing\"",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-kozminski-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor in Management (специализации Marketing, International Management, Entrepreneurship): за семестр при полной оплате — 19 400 злотых на 1-м курсе, 21 400 на 2-м, 23 400 на 3-м; сбор за заявку — 85 злотых.",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "Bachelor in Management tuition (Applies to Marketing, International Management and Entrepreneurship Majors) I year II year III year Tuition per semester in full (PLN) 19 400 PLN 21 400 PLN 23 400 PLN … Admission fee: 85 PLN",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-kozminski-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Иностранцы, которым нужна виза, до выдачи документов для визы оплачивают полный первый год обучения; при отказе в визе плату возвращают. Сбор за заявку не возвращается.",
+        "source_url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management",
+        "excerpt": "Foreigners who need a visa to study in Poland are additionally required to make payment of tuition for one full year of studies before we can issue documents necessary in the visa application process … In case the candidate is denied a visa tuition is returned. Admission fee is non-refundable.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-pwr",
+    "name": "Wrocław University of Science and Technology (Politechnika Wrocławska, Wrocław Tech)",
+    "aliases": [
+      "Wroclaw University of Science and Technology",
+      "Wrocław University of Science and Technology",
+      "Politechnika Wrocławska",
+      "Politechnika Wroclawska",
+      "Wrocław Tech",
+      "Wroclaw Tech",
+      "PWr",
+      "Вроцлавский политехнический университет",
+      "Вроцлавский политехнический",
+      "Вроцлавская политехника",
+      "Vrotslav politexnika universiteti"
+    ],
+    "country": "PL",
+    "city": "Вроцлав",
+    "site": "https://pwr.edu.pl",
+    "facts": [
+      {
+        "id": "pl-pwr-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают в системе IRK: можно выбрать до 6 программ; сбор — 100 злотых (150 злотых для архитектуры).",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "Choose up to 6 study programs 6 Pay the application fees 7 Take the mandatory entrance exam! … The application fee is 100 PLN (150 PLN for Architecture).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат, цикл 2026: онлайн-регистрация в IRK с 1 июня 2026, срок регистрации и оплаты сбора — 20 июня 2026; обязательный онлайн-экзамен по математике для всех иностранцев — 2 июля 2026.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "1 st June 2026 the beginning of the online registration in the IRK system [1] 20 th June 2026 the deadline [2] for: signing up in the IRK system and paying the application fee … 2 nd July 2026 mandatory online entrance exam in mathematics with elements of logic – applies to all foreign candidates",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Каждый иностранный кандидат обязательно сдаёт вступительный экзамен по математике с элементами логики (онлайн); информацию об экзамене на 2027/2028 опубликуют в конце апреля или начале мая 2027.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "MANDATORY ENTRANCE EXAM 2027/2028 Information about the entrance exam will be released in late April or early May 2027. … every foreign candidate is required to take an entrance examination in mathematics with elements of logic organized by the Faculty of Pure and Applied Mathematics of Wrocław University of Science and Technology.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "На программы на польском или английском нужен сертификат языка не ниже B2 по распоряжению министра от 30 июля 2025.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "Candidates applying for programs conducted in Polish or English are required to provide a certificate confirming language proficiency at a level no lower than B2, in accordance with the Regulation of the Minister of Science and Higher Education of 30 July 2025",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Если в стране есть внешний/национальный экзамен для поступления на бакалавриат, его результат может засчитываться как продвинутый уровень; принимаются результаты не старше 5 лет.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "In countries where an external/national examination may be taken as an additional entrance qualification for first-cycle (Bachelor’s) studies, the result of such an exam may be evaluated at the advanced level (e.g., NMT, CT/CE). External examination results obtained within the last 5 years are accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны апостиль (для стран Гаагской конвенции) или легализация оригиналов документов об образовании с переводом на польский или английский, а также письменное заключение директора NAWA или решение кураториума о признании образования.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "Apostille or legalization of original educational documents issued outside Poland, along with a translation into Polish or English Apostille applies to educational documents issued in a country that is a party to the Hague Convention. … written statement from the Director of NAWA or decision of the Superintendent on the recognition of education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pwr-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Дневной бакалавриат для иностранцев, 2026/2027 (за семестр): Applied Computer Science на английском — 8 900 злотых, Management — 8 600 злотых.",
+        "source_url": "https://rekrutacja.pwr.edu.pl/en/for-foreigners/fee-paying-basis-of-studies-and-scholarship-holders/admission/bachelor-studies/",
+        "excerpt": "Tuition fees for Foreign Students in the academic year 2026/2027 for full-time Bachelor’s studies FACULTY FIELD OF STUDY MEDIUM OF INSTRUCTION SEMESTER FEE (PLN) … Applied Computer Science English 8 900 PLN FACULTY OF MANAGEMENT Management English 8 600 PLN",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-wum",
+    "name": "Medical University of Warsaw (Warszawski Uniwersytet Medyczny)",
+    "aliases": [
+      "Medical University of Warsaw",
+      "Warszawski Uniwersytet Medyczny",
+      "WUM",
+      "MUW",
+      "Warsaw Medical University",
+      "Варшавский медицинский университет",
+      "Варшавский медуниверситет",
+      "Варшавский медицинский",
+      "Varshava tibbiyot universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.wum.edu.pl",
+    "facts": [
+      {
+        "id": "pl-wum-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Медицина на английском (English Division): заявку подают онлайн; сбор — 24 евро, если сдаёшь тест вуза, и 20 евро, если подаёшь результат UCAT/BMAT/MCAT/GAMSAT/HPAT.",
+        "source_url": "https://ed.wum.edu.pl/en/admissions-steps",
+        "excerpt": "Step 2 Apply online. … EUR 24 – if you will sit the Medical University of Warsaw (MUW) competency test. EUR 20 – if you are going to submit your UCAT, BMAT, MCAT, GAMSAT, or HPAT score * .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026: последний день онлайн-регистрации — 30 июня 2026, последняя сессия теста — до 1 июля 2026.",
+        "source_url": "https://ed.wum.edu.pl/en/admissions-steps",
+        "excerpt": "The last day to register online is June 30, 2026. The last qualification for the competency test ends on July 01, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-school",
+        "field": "school",
+        "level": "all",
+        "text": "Если документ о среднем образовании не признаётся в Польше в силу закона, нужно подать на признание в NAWA через систему SYRENA — как можно раньше.",
+        "source_url": "https://ed.wum.edu.pl/high-school-graduates",
+        "excerpt": "your documents confirming that you have completed secondary education are NOT in Poland by operation of law, you must apply for NAWA recognition. It is crucial that you submit such an application as soon as possible via the NAWA website using the SYRENA system.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Тест вуза (competency test): 80 вопросов в трёх разделах — биология 30, химия 30, Decision Making 20.",
+        "source_url": "https://ed.wum.edu.pl/en/admissions-steps",
+        "excerpt": "Competency test consists of 80 questions divided into 3 sections: Biology – 30 questions Chemistry – 30 questions Decision Making – 20 questions",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-tests-2",
+        "field": "tests",
+        "level": "all",
+        "text": "Если аттестату нужно индивидуальное заключение NAWA, единственный законный путь поступления — тест вуза; сертификаты UCAT/BMAT/MCAT/GAMSAT/HPAT признаются в течение 5 лет с даты выдачи.",
+        "source_url": "https://ed.wum.edu.pl/high-school-graduates",
+        "excerpt": "Note: Taking a competency test is the only legally possible recruitment path if your high school diploma requires the NAWA's Director's individual recognition statement. … UCAT, BMAT, MCAT, GAMSAT, and HPAT certificates are recognised within 5 years from the issue date.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Медицина на английском, набор 2026/2027: 18 800 евро в год (112 800 евро за весь курс I–VI).",
+        "source_url": "https://ed.wum.edu.pl/sites/ed.wum.edu.pl/files/2026-03/order_58_2026_of_the_muw_rector_tuition_fee.pdf",
+        "excerpt": "for full-time studies in English starting from the academic year 2026/2027 at the Medical University of Warsaw … 112 800 I-VI 18 800 9 600 4 900",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Подтверждающий взнос (часть платы за обучение) — 1000 евро; при письменном отказе до 15 июля 2026 возвращают 500 евро.",
+        "source_url": "https://ed.wum.edu.pl/node/1043",
+        "excerpt": "The confirmation fee is 1000 EUR. … *If the candidate pays the confirmation fee but withdraws from the admissions process by submitting a written request to the Admissions Board before 15 July 2026, they are eligible for a refund of 500 EUR.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-wum-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы должны быть на английском или польском либо с заверенным переводом на английский или польский.",
+        "source_url": "https://ed.wum.edu.pl/high-school-graduates",
+        "excerpt": "Documents must be in English or Polish or include a certified translation into English or Polish.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-amu",
+    "name": "Adam Mickiewicz University, Poznań (Uniwersytet im. Adama Mickiewicza)",
+    "aliases": [
+      "Adam Mickiewicz University",
+      "Adam Mickiewicz University Poznan",
+      "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+      "Uniwersytet Adama Mickiewicza",
+      "AMU",
+      "UAM",
+      "Poznan University",
+      "Университет Адама Мицкевича",
+      "Познанский университет Адама Мицкевича",
+      "Университет имени Адама Мицкевича",
+      "Adam Miskevich universiteti"
+    ],
+    "country": "PL",
+    "city": "Познань",
+    "site": "https://amu.edu.pl",
+    "facts": [
+      {
+        "id": "pl-amu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Подача — через Online Admission System (OAS); сбор за заявку на программы на иностранном языке — 85 злотых, 100 злотых, если есть письменный или устный экзамен, собеседование или практическое испытание.",
+        "source_url": "https://amu.edu.pl/en/admissions/full-study-programs-online-enrollment-system/financial-conditions",
+        "excerpt": "For students undertaking studies in a foreign language The application fee is 85 PLN , which increases to 100 PLN if a written exam, an oral exam, an interview, a competency-based interview, or a practical test is required. The fee can be paid directly through the Online Admission System .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Календарь приёма на бакалавриат (опубликованный цикл): регистрация в OAS с 1 июня, последний день приёма — 9 июля, вступительные экзамены (где они есть) — 14–16 июля, списки принятых — 20 июля.",
+        "source_url": "https://amu.edu.pl/en/admissions/recruitment-schedule",
+        "excerpt": "Start of registration in the Online Admission System (OAS) June 1st The last day of admission process July 9th … Entrance exams for candidates for whom admission rules stipulate additional examinations July 14th-16th Announcement of accepted candidates list in OAS July 20th",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат с апостилем или легализацией, дающий право на высшее образование в стране выдачи, и индивидуальная информация директора NAWA о нём — в первую очередь для аттестатов из стран вне ЕС, ЕАСТ и ОЭСР.",
+        "source_url": "https://amu.edu.pl/en/admissions/required-documents2",
+        "excerpt": "a foreign certificate certified with an apostille/legalised entitling to pursue higher education studies in the country where the document was issued; Individual information from the NAWA Director regarding foreign qualifications … This applies primarily to certificates from countries outside the EU, EFTA and OECD.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для программ на английском нужен документ об английском уровня B2 (если правилами приёма не указано иное); граждане не из ЕС с 1 августа 2025 подтверждают его только документами из перечня распоряжения министра.",
+        "source_url": "https://amu.edu.pl/en/admissions/required-documents2",
+        "excerpt": "A document certifying English language proficiency at B2 level unless otherwise specified in the admissions rules (applies to studies conducted in English) : From 1 August 2025, foreigners who are not EU citizens , to confirm their proficiency in English at B2 level, are required to possess one of the documents specified in the Ordinance",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на польском нужен документ о польском уровня B2 (если правилами приёма не указано иное); граждане не из ЕС с 1 августа 2025 подтверждают его документами из перечня министерства.",
+        "source_url": "https://amu.edu.pl/en/admissions/required-documents2",
+        "excerpt": "A document certifying knowledge of the Polish language at B2 level, unless otherwise stated in the recruitment rules (applies to studies conducted in Polish). Starting from 1 August 2025, foreigners who are not EU citizens , to confirm their knowledge of the Polish language at B2 level, are required to have one of the documents",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы не на польском переводят на польский (присяжный переводчик или заверение консула); если перевести на польский нельзя, а учёба на английском, допускается перевод на английский.",
+        "source_url": "https://amu.edu.pl/en/admissions/required-documents2",
+        "excerpt": "Any document issued in a language other than Polish should be translated into Polish. … If it is not possible to translate the document into Polish and the language of study is English, an English translation is possible.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Первокурсники дневных программ на иностранном языке с 2026/2027 платят за семестр; максимум — 4 000 злотых за семестр (Communication and Media Studies, India and South Asia Studies, International Relations — бакалавриат и магистратура, Public Governance).",
+        "source_url": "https://amu.edu.pl/en/admissions/tuition-fees",
+        "excerpt": "starting in the academic year 2026/2027 pay the semester fee specified down below. … The biggest fee, 4,000 PLN per semester, is for Communication and Media Studies, India and South Asia Studies, International Relations (bachelor's and master's degrees), and Public Governance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-amu-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Иностранцы на дневных программах на польском платят 3 000 злотых за семестр.",
+        "source_url": "https://amu.edu.pl/en/admissions/full-study-programs-online-enrollment-system/financial-conditions",
+        "excerpt": "Foreigners who take up full-time studies in Polish pay a semester fee of PLN 3000 .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-pg",
+    "name": "Gdańsk University of Technology (Politechnika Gdańska, Gdańsk Tech)",
+    "aliases": [
+      "Gdansk University of Technology",
+      "Gdańsk University of Technology",
+      "Politechnika Gdańska",
+      "Politechnika Gdanska",
+      "Gdańsk Tech",
+      "Gdansk Tech",
+      "Гданьский политехнический университет",
+      "Гданьский политехнический",
+      "Гданьская политехника",
+      "Gdansk politexnika universiteti"
+    ],
+    "country": "PL",
+    "city": "Гданьск",
+    "site": "https://pg.edu.pl",
+    "facts": [
+      {
+        "id": "pl-pg-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация — в системе eRekrutacja в период набора; невозвратный сбор — 85 злотых, 100 злотых при экзамене, 150 злотых для архитектуры; загружают сканы документов (на английском или польском либо с присяжным переводом).",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/required-documents",
+        "excerpt": "Register at eRekrutacja during an active intake, pay non-refundable 85 PLN, 100 PLN for examination or 150 PLN for Architecture application fee and submit scans of entry documents (issued in English or Polish or translated into English or Polish by the sworn translator + original language version ): 1.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём на бакалавриат — раз в год на зимний семестр (октябрь). Цикл 2026/2027: система открылась 26.05.2026, последний день подачи и оплаты сбора — 9.07.2026.",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/dates-and-deadlines",
+        "excerpt": "Admission for bachelor programs is open once a year for winter semester (October). Admission process schedule for AY 2026/2027: Regular admission process (except Architecture) 26.05.2026 Launching the electronic admission system … 9.07.2026 The last day of electronic admission and registration fee payment 85 PLN.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат с легализацией или апостилем, дающий право на бакалавриат в стране выдачи, и признание аттестата NAWA (кроме аттестатов Китая, Украины, Польши, стран ЕС, ЕЭЗ, ЕАСТ, ОЭСР и дипломов IB/EB).",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/application-procedure",
+        "excerpt": "Secondary School / Marticulation Certificate (with Legalization or Apostille) which entitles you to apply for a bachelor degree in a country where the document was issued. … or by NAWA (except diplomas issued by China, Ukraine, Poland and EU, EEA, EFTA or OECD member states",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С аттестатом из других стран (не ЕС/ЕЭЗ/ЕАСТ/ОЭСР, не Украина и не Китай) вступительный экзамен по математике обязателен; его баллы идут в формулу без пересчёта; сбор — 100 злотых (для архитектуры 150).",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/application-procedure",
+        "excerpt": "For candidates holding school leaving certificate from other countries (application fee 100 PLN or 150 PLN for Architecture): M athematics entrance examination is MANDATORY … The points obtained in the mathematics entrance examination will be recognized in the scoring formula for candidates without conversion.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен сертификат английского уровня B2 (кроме исключений); например, TOEFL iBT не ниже 72 (для экзаменов до 21 января 2026) или IELTS не ниже 5,5.",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/required-documents",
+        "excerpt": "Test of English as a Foreign Language (TOEFL): min. 72 points Internet-Based Test (IBT) (regards score from exams taken before January 21, 2026) … International English Language Testing System IELTS: at least 5,5 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат из страны — участницы Гаагской конвенции нужен с апостилем, иначе — легализация. Присяжный перевод на польский нужен, если аттестат не на английском, немецком, испанском, итальянском, русском, украинском или белорусском.",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/required-documents",
+        "excerpt": "If high school certificate is issued in other language than: English, German, Spanish, Italian, Russian, Ukrainian or Belarusian sworn translation into Polish is required … If the certificate was issued by the country which is a part to The Haque Convention – that means you need to provide Apostille",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-pg-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр для граждан не из ЕС (2026/2027): BSc in Architecture — 9 500 злотых, Bachelor in Management — 8 600 злотых, BSc in Data Engineering — 10 000 злотых.",
+        "source_url": "https://pg.edu.pl/en/admission/bachelor-studies-international-students/tuition-fee",
+        "excerpt": "The academic year 2026/2027 tuition fees for non-EU candidates. … Bachelor program with English as medium of instruction Fee per semester BSc in Architecture 9 500 zł Non-UE citizens Bachelor in Management 8 600 zł Non-UE citizens 1 300 zł UE citizens BSc in Data Engineering 10 000 zł Non-UE citizens",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-uwr",
+    "name": "University of Wrocław (Uniwersytet Wrocławski)",
+    "aliases": [
+      "University of Wroclaw",
+      "University of Wrocław",
+      "Uniwersytet Wrocławski",
+      "Uniwersytet Wroclawski",
+      "UWr",
+      "Wroclaw University",
+      "Вроцлавский университет",
+      "Вроцлавский универ",
+      "Vrotslav universiteti"
+    ],
+    "country": "PL",
+    "city": "Вроцлав",
+    "site": "https://uwr.edu.pl",
+    "facts": [
+      {
+        "id": "pl-uwr-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration (факультет права, администрации и экономики): заявки по почте и лично не принимаются; сбор за заявку — 27 евро, если нужен вступительный экзамен, и 23 евро без экзамена (за каждую программу).",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "As a candidate, you need to pay: 27 EUR for students who have to take entrance exam / 23 EUR for students who don’t have to take the entrance exam – the application fee (for the each program that you want to study) … We do not accept applications for studies via e-mail or in person.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration, цикл 2026/27: приём шёл со 2 февраля по 31 августа 2026 года.",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "Our enrolment process for the academic year of 2026/27 started on February 2 nd , 2026 and will last until August 31 st , 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С 1 июля 2025 года школьные аттестаты признаются через систему NAWA Syrena; это обязательно для поступающих на бакалавриат с документами не из систем ЕС/ОЭСР/ЕАСТ, без IB/EB и без признания по международному соглашению.",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "From 1 July 2025, secondary school certificates must be recognised through the Syrena system ( www.syrena.nawa.gov.pl ). … This process is mandatory from 1 July 2025 for first-cycle degree candidates with documents other than ones issued in EU/OECD/EFTA systems, IB/EB diplomas, or those recognised under international agreements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration: с документами не из ЕС/ОЭСР/ЕАСТ (без IB/EB) нужен вступительный экзамен — письменное эссе по заданному кругу тем; для сдачи нужно не меньше 10 баллов из 20.",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "ENTRANCE EXAMINATION You’ll need to take an exam if your documents were issued outside the EU, OECD, EFTA, or if you don’t hold an IB/EB diploma or a certificate recognised through an international agreement. The exam will take the form of written essay (based on a defined scope of material). … You’ll need at least 10 out of 20 points to pass",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration: при регистрации прикладывают сертификат английского уровня B2.",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "During registration, you will have to attach the scanned copies of the following documents: … Certificate confirming English Language knowledge on B2 level",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration: нужны легализованные аттестат (с решением о нострификации) и выписка оценок, заключение о признании, сертификат английского B2, копия паспорта и фото; неполную заявку не принимают.",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "Legalized High School graduation certificate or equivalent with the decision about nostrification (learn more about nostrification procedure here ) Legalized High School transcript of grades Recognition statement Certificate confirming English Language knowledge on B2 level Passport photocopy Digital passport size photo (guideline)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-uwr-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Business and Administration: для граждан не из ЕС — 3 900 евро за первый год, затем по 3 700 евро за второй и третий год (для граждан ЕС — 2 400 евро в год).",
+        "source_url": "https://law.uwr.edu.pl/enrollment/bachelor-of-business-and-administration-enrolment/",
+        "excerpt": "3900 EUR (candidates from the non-EU countries) / 2400 EUR (candidates from the EU countries) for the first year of studies. … 3700 EUR for the second year (for students from the non-EU countries)/ 2400 EUR for the second year (for students from EU countries); 3700 EUR for the third year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-ul",
+    "name": "University of Lodz (Uniwersytet Łódzki)",
+    "aliases": [
+      "University of Lodz",
+      "University of Łódź",
+      "Uniwersytet Łódzki",
+      "Uniwersytet Lodzki",
+      "Lodz University",
+      "Лодзинский университет",
+      "Лодзинский универ",
+      "Университет Лодзи",
+      "Lodz universiteti"
+    ],
+    "country": "PL",
+    "city": "Лодзь",
+    "site": "https://www.uni.lodz.pl",
+    "facts": [
+      {
+        "id": "pl-ul-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают в системе IRK; сбор за заявку — 85 злотых за каждую выбранную программу.",
+        "source_url": "https://www.uni.lodz.pl/en/candidate-zone/information-for-candidates-without-polish-citizenship/how-to-apply-for-ba-bachelors-for-candidates-who-do-not-hold-polish-citizenship",
+        "excerpt": "Step 6 - Pay the application fee Pay the application fee (85 PLN) for the programme that you are interested in. Important: the 85 PLN fee applies per study programme. If you decide to apply for more than one programme, you’ll need to pay an additional application fee for each extra programme you choose.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science (на английском), цикл 2026: регистрация в IRK и оплата сбора — 07.05.2026–13.07.2026, вступительный экзамен — до 17.07.2026, списки прошедших — до 22.07.2026, документы — до 10.08.2026.",
+        "source_url": "https://rekrutacja.uni.lodz.pl/en-gb/offer/WYZSZE2026C/programme/DLIa_11/criteria/preview/turn/1/",
+        "excerpt": "Registration to the IRK online enrollment platform, and the application fee payment - 07.05.2026 - 13.07.2026 Entrance exam ( Rules for taking the exam ) - until 17.07.2026 Online publication of the lists of applicants qualified for studies - until 22.07.2026 Submitting the documents - until 10.08.2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно признание иностранного аттестата NAWA, подтверждающее право учиться в Польше; не требуется для документов из ЕС, ЕЭЗ, ОЭСР, Украины, Ливии и китайского gaozhong.",
+        "source_url": "https://rekrutacja.uni.lodz.pl/en-gb/offer/WYZSZE2026C/programme/DLIa_11/criteria/preview/turn/1/",
+        "excerpt": "recognition of foreign educational documents by NAWA (a decision issued by the Education Superintendent by 30 June 2025) – confirming eligibility to undertake studies in Poland; recognition is not required for documents from the EU, EEA, OECD, Ukraine, Libya, and Chinese gaozhong.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Иностранцы с аттестатом из стран вне ЕС, ОЭСР и ЕАСТ (без IB/EB и без документа, признанного по международному соглашению) сдают вступительный экзамен онлайн.",
+        "source_url": "https://www.uni.lodz.pl/en/candidate-zone/information-for-candidates-without-polish-citizenship/how-to-apply-for-ba-bachelors-for-candidates-who-do-not-hold-polish-citizenship",
+        "excerpt": "Step 7 - Take part in an online entrance exam Take part in the entrance exam, which will be held online. Important: International candidates applying for first-cycle (Bachelor’s) studies who obtained their secondary school diploma outside the EU, OECD or EFTA,",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Оценки иностранного аттестата засчитываются как результаты базового уровня, а баллы национальных экзаменов (CT/MT/EGE/ENT/SAT и др.) — как результаты продвинутого уровня.",
+        "source_url": "https://www.uni.lodz.pl/en/candidate-zone/information-for-candidates-without-polish-citizenship/how-to-apply-for-ba-bachelors-for-candidates-who-do-not-hold-polish-citizenship",
+        "excerpt": "The results from a foreign certificate of full secondary education (high school leaving certificate/attestat/svidoctvo/other) are treated as basiclevel results, while scores obtained in national examinations (CT/MT/EGE/ENT/SAT/other) are considered advancedlevel results.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском нужен сертификат не ниже B2; например, IELTS не ниже 6.0 или TOEFL iBT не ниже 87.",
+        "source_url": "https://www.uni.lodz.pl/en/candidate-zone/information-for-candidates-without-polish-citizenship/how-to-apply-for-ba-bachelors-for-candidates-who-do-not-hold-polish-citizenship",
+        "excerpt": "IELTS – at least 6.0 points, Trinity College London: ESOL Skills for Life – Level 1 (B2) or higher, Integrated Skills in English (ISE) – ISE II or higher, ISE Digital – over 80 points (B2), Educational Testing Service (ETS): Test of English as a Foreign Language (TOEFL) version: Internet-Based Test (iBT) – at least 87 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском: Computer Science — 3 000 евро в год, Business Management — 2 500 евро в год.",
+        "source_url": "https://www.uni.lodz.pl/en/ba-bachelors-degree",
+        "excerpt": "Business Management Programme details: Degree: Bachelor’s (First-cycle studies) Duration: 3 years (6 semesters) Format: Full-time Faculty: Faculty of Management The tuition fee of 2500 EUR per year … Faculty: Faculty of Mathematics and Computer Science The tuition fee of 3000 EUR per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ul-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Без особого статуса (например, вида на жительство) иностранец платит за обучение; можно учиться и по внешней стипендии — NAWA, программа Калиновского, Вышеградский фонд.",
+        "source_url": "https://rekrutacja.uni.lodz.pl/en-gb/offer/WYZSZE2026C/programme/DLIa_11/criteria/preview/turn/1/",
+        "excerpt": "You may also study under the conditions of an external scholarship, such as NAWA, the Kalinowski Programme, or the Visegrad Fund. If you do not hold any of the statuses listed above, you will need to cover tuition fees .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-tul",
+    "name": "Lodz University of Technology (Politechnika Łódzka)",
+    "aliases": [
+      "Lodz University of Technology",
+      "Łódź University of Technology",
+      "Politechnika Łódzka",
+      "Politechnika Lodzka",
+      "Technical University of Lodz",
+      "Лодзинский политехнический университет",
+      "Лодзинский политехнический",
+      "Лодзинская политехника",
+      "Lodz politexnika universiteti"
+    ],
+    "country": "PL",
+    "city": "Лодзь",
+    "site": "https://p.lodz.pl",
+    "facts": [
+      {
+        "id": "pl-tul-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация — в Candidate Portal (apply.p.lodz.pl); сбор за заявку на бакалавриат — 85 злотых (150 злотых для Architecture, Design, Advanced Design and Technology), за каждую программу.",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/fees-and-scholarships",
+        "excerpt": "The admission fee for first degree studies is: 150 PLN - for the following fields of study: Architecture, Design, Advanced Design and Technology; 85 PLN - for other fields of study. … The candidate pays the admission fee for each programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат, цикл 2026/2027, 1-й раунд: регистрация и оплата сбора для большинства направлений — 9.06.2026–10.07.2026; вступительные экзамены для иностранцев (английский, математика, физика) — 14.07.2026.",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/deadlines",
+        "excerpt": "9.06.2026 – 10.07.2026 electronic registration in the Candidate Portal and payment of the recruitment fee for the remaining fields of study … 14.07.2026 entrance exam in English, Mathematics, Physics at a basic and/or advanced level for foreign candidates",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительные экзамены обязательны для аттестатов не из ЕС, ЕАСТ, ОЭСР, Китая и Украины, а для бакалавриата на английском — экзамен по английскому продвинутого уровня с результатом не ниже 60%.",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/exams",
+        "excerpt": "The following applicants are required to take the entrance examinations: those holding a secondary school certificate issued in an education system other than those listed above, those applying for first-cycle programmes conducted in English (mandatory English examination at the extended level – minimum 60%),",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском принимается, например, IELTS не ниже 6.0; кандидаты на бакалавриат на английском также сдают вступительный экзамен по английскому продвинутого уровня (не ниже 60%).",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/language-requirements",
+        "excerpt": "IELTS (International English Language Testing System), conducted by University of Cambridge ESOL Examinations, British Council, or IDP IELTS Australia – minimum score of 6.0 … you will also have to take an advanced level English language entrance exam and pass it with a score of at least 60%.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-language",
+        "field": "language",
+        "level": "all",
+        "text": "На программы на польском можно поступать со знанием польского не ниже B2 (подготовительный курс не короче 9 месяцев или сертификат из списка).",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/language-requirements",
+        "excerpt": "You can apply for a course conducted in Polish if you know Polish at least at B2 level and: You have completed a preparatory course (lasting no less than 9 months) for undertaking studies in Polish",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны аттестат с перечнем предметов и оценок, апостиль или легализация (либо подтверждение, что процедура начата) и присяжный перевод на польский или английский, если документы не на этих языках.",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/required-documents",
+        "excerpt": "school leaving certificate or diploma entitling the holder to apply for higher education, together with a document containing a list of subjects and grades; an Apostille or legalization of the above-mentioned documents, or confirmation that the Apostille or legalization procedure has been initiated; a sworn translation of the certificate/diploma",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-tul-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев за семестр в 2026/2027: программы бакалавриата International Faculty of Engineering на английском (например, Computer Science, Information Technology) — 9 000 злотых за семестр.",
+        "source_url": "https://apply.p.lodz.pl/en/enrollment/enroll/fees-and-scholarships",
+        "excerpt": "The tuition fees per semester for full-time and part-time studies for foreign candidates in the academic year 2026/2027 … Computer Science FT 9000 PLN Electronic and Telecommunication Engineering FT 9000 PLN Industrial Biotechnology FT 9000 PLN Information Technology FT 9000 PLN",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-put",
+    "name": "Poznan University of Technology (Politechnika Poznańska)",
+    "aliases": [
+      "Poznan University of Technology",
+      "Poznań University of Technology",
+      "Politechnika Poznańska",
+      "Politechnika Poznanska",
+      "PUT",
+      "Познанский политехнический университет",
+      "Познанский политехнический",
+      "Познанская политехника",
+      "Poznan politexnika universiteti"
+    ],
+    "country": "PL",
+    "city": "Познань",
+    "site": "https://put.poznan.pl",
+    "facts": [
+      {
+        "id": "pl-put-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Регистрация — в онлайн-системе приёма; сбор за набор 2026/2027 — 150 злотых для архитектуры, 100 злотых для остальных программ при вступительном экзамене и 85 злотых без экзамена; платится один раз, сколько бы программ ни выбрал.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle/fees",
+        "excerpt": "RECRUITMENT FEE FOR THE ACADEMIC YEAR 2026/2027 150 PLN - Architecture 100 PLN - other programmes, for Candidates required to take the entrance exam 85 PLN - other programmes, for Candidates not required to take an entrance exam The candidate pays a single fee, regardless of the number of selected programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат, цикл 2026: онлайн-регистрация с 12.05.2026 по 09.07.2026; до 09.07.2026 же — оплата сбора и полный комплект документов.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle/schedule",
+        "excerpt": "12.05.2026 beginning of online registration for candidates 09.07.2026 end of online registration for candidates for first-cycle studies and final deadline for payment of the application fee and submission of the full set of recruitment documents",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "В заявке нужны решение директора NAWA о признании образования, полученного за рубежом, и (если есть) результат внешнего/национального экзамена, дающего право на бакалавриат в стране выдачи аттестата.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle-studies/documents-required",
+        "excerpt": "Decision on the recognition of education obtained abroad issued by the Director of NAWA (more information available on the NAWA website ). … An external/national examination result qualifying the candidate for first-cycle studies in the country or educational system in which the certificate was issued (if available).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "После проверки документов кандидата приглашают на онлайн-экзамен (кроме BSc in Architecture — там нужно портфолио).",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/procedure",
+        "excerpt": "Once your documents have been reviewed, you will be invited to take an online exam (except for B.Sc. in Architecture, where portfolio is required).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "При оценке заявки учитывают оценки аттестата и результаты центрального экзамена; результаты внешних экзаменов могут приравниваться к расширенному уровню польской матуры.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/procedure",
+        "excerpt": "Grades from the school-leaving certificate and the results of the central exam are taken into consideration during the application assessment. … In countries where external exams are possible, such exam results may be considered equivalent to the extended level of the Polish Matura exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен один из сертификатов английского из приложения 2 к распоряжению министра науки и высшего образования от 30 июля 2025 года.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle-studies/documents-required",
+        "excerpt": "One of the English language certificates listed listed in Annex 2 to the Regulation of the Minister of Science and Higher Education of 30 July 2025 (Journal of Laws of the Republic of Poland of 31 July 2025, item 1045).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы переводятся на польский или английский присяжным переводчиком из списка Минюста Польши или консулом Польши в стране выдачи.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle-studies/documents-required",
+        "excerpt": "The documents must be translated into Polish or English by a sworn translator entered in the list of translators maintained by the Minister of Justice of the Republic of Poland or by a Consul of the Republic of Poland serving in the country where the document was issued.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском, 2026/2027: Architecture и Artificial Intelligence — 2 460 евро за 1-й семестр и 8 800 злотых за каждый следующий; другая группа программ (до Quantum Technologies в списке) — 1 850 евро за 1-й семестр и 6 800 злотых за каждый следующий.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/first-cycle/fees",
+        "excerpt": "Tuition fees for international students in the 2026/2027 academic year First-cycle studies in English Name of the study programme Amount ARCHITECTURE, ARTIFICIAL INTELLIGENCE 2 460 EUR - 1st semester 8 800 PLN - each subsequent semester … QUANTUM TECHNOLOGIES 1 850 EUR - 1st semester 6 800 PLN - each subsequent semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-put-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы могут учиться по программам NAWA с освобождением от платы на основании решения директора NAWA.",
+        "source_url": "https://put.poznan.pl/en/admission-for-international/studies-free-of-charge",
+        "excerpt": "Foreign nationals can study in Poland under programs offered by the Polish National Agency for Academic Exchange (NAWA) , with exemption from tuition fees based on a decision issued by the NAWA Director.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-vistula",
+    "name": "Vistula University (Akademia Finansów i Biznesu Vistula)",
+    "aliases": [
+      "Vistula University",
+      "Akademia Finansów i Biznesu Vistula",
+      "Akademia Finansow i Biznesu Vistula",
+      "Vistula University Warsaw",
+      "Uczelnia Vistula",
+      "Университет Висла",
+      "Университет Вистула",
+      "Висла университет",
+      "Вистула",
+      "Vistula universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://vistula.edu.pl",
+    "facts": [
+      {
+        "id": "pl-vistula-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Онлайн-заявка: копия паспорта, аттестат с приложением, фото и языковой сертификат уровня B2; если сертификата нет, вуз даёт ваучер на онлайн-экзамен LanguageCert.",
+        "source_url": "https://vistula.edu.pl/en/candidate/recruitment",
+        "excerpt": "Passport copy; Secondary School certificate with attachment; Scan of the photo; Language Certificate on B2 level. … In case you don’t have the certificate, we will provide you with the voucher for the online LanguageCert exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-vistula-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Кандидата могут пригласить на онлайн-собеседование.",
+        "source_url": "https://vistula.edu.pl/en/candidate/recruitment",
+        "excerpt": "You may also get invitation for online interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-vistula-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для окончательного зачисления на бакалавриат и инженерные программы нужно сдать вступительный экзамен вуза (кроме дипломов из ЕС, ОЭСР, ЕАСТ и Украины).",
+        "source_url": "https://vistula.edu.pl/en/candidate/recruitment",
+        "excerpt": "Pass University Entry Exam (only for Bachelor and Engineering candidates) … One of the key requirements for final admission is to successfully pass an entry examination (except diplomas obtained in EU, OECD, EFTA countries or Ukraine).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-vistula-school",
+        "field": "school",
+        "level": "all",
+        "text": "Документы о зачислении для визы выдают после решения о признании диплома (кроме дипломов из ЕС, ОЭСР, ЕАСТ и Украины) и сданного вступительного экзамена (для бакалавриата и инженерных программ).",
+        "source_url": "https://vistula.edu.pl/en/candidate/recruitment",
+        "excerpt": "You will get your documents of acceptance for visa application once you fulfil the entry requirements as: Diploma Recognition decision obtained (except diplomas obtained in EU, OECD, EFTA countries or Ukraine); Entry exam successfully passed (in case of Bachelor or Engineering programs;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-vistula-english",
+        "field": "english",
+        "level": "all",
+        "text": "Ссылку на вступительный экзамен присылают после загрузки документов об образовании и сертификата не ниже B2 по языку обучения (английский или польский — в зависимости от программы).",
+        "source_url": "https://vistula.edu.pl/en/candidate/recruitment",
+        "excerpt": "You will receive the exam link only after you submit the basic required documents, which include: Your educational documents (e.g., diploma, transcripts); A language certificate confirming at least B2 level proficiency in the language of instruction (English or Polish, depending on your chosen program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-vistula-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Relations (бакалавриат на английском): вступительный взнос 250 евро, обучение 3 800 евро в год (2 000 евро за семестр); на первом курсе действует годовая оплата.",
+        "source_url": "https://vistula.edu.pl/en/major/international-relations",
+        "excerpt": "Entry fee one-time 250 € Available forms of payment for full-time studies in English Tuition fee (per year) 3 800 € Tuition fee (per semester) 2 000 € Tuition fee in 6 instalments 700 € For the first year of study, the annual tuition fee applies.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-lazarski",
+    "name": "Lazarski University (Uczelnia Łazarskiego)",
+    "aliases": [
+      "Lazarski University",
+      "Łazarski University",
+      "Uczelnia Łazarskiego",
+      "Uczelnia Lazarskiego",
+      "Lazarski",
+      "Университет Лазарского",
+      "Лазарский университет",
+      "Лазарский",
+      "Lazarski universiteti"
+    ],
+    "country": "PL",
+    "city": "Варшава",
+    "site": "https://www.lazarski.pl",
+    "facts": [
+      {
+        "id": "pl-lazarski-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "International Relations (double degree, на английском): регистрация онлайн, сбор за заявку — 18 евро (выпускники вуза освобождены); реквизиты появляются в аккаунте кандидата после регистрации.",
+        "source_url": "https://www.lazarski.pl/en/offer/admission/higher-education/international-relations-double-degree-bachelors-degree",
+        "excerpt": "Pay admission fee and submit your documents Admission fee is EUR 18* (bank account details will be available in the Candidate’s Account after online registration) *Lazarski University graduates are exempt from the admission fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-lazarski-school",
+        "field": "school",
+        "level": "all",
+        "text": "По правилам министерства части поступающих нужно индивидуальное заключение директора NAWA о признании документа об образовании.",
+        "source_url": "https://www.lazarski.pl/pl/media/9016",
+        "excerpt": "THE NAWA’S DIRECTOR INDIVIDUAL RECOGNITION STATEMENT Please, consider that according to the Polish Educational Ministry Regulations some students have to receive the NAWA’s Director individual recognition statement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-lazarski-english",
+        "field": "english",
+        "level": "all",
+        "text": "Английский подтверждают сертификатом уровня B2–C2; например, IELTS не ниже 5.5 или TOEFL iBT не ниже 72.",
+        "source_url": "https://www.lazarski.pl/pl/media/12014",
+        "excerpt": "University of Cambridge ESOL: IELTS min. 5.5 • TELC GmbH … TOEFL iBT – at least 72 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-lazarski-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы double degree с University of Westminster: для бакалавриата IELTS 6.0 (не ниже 5.5 по каждой части) или TOEFL iBT 87.",
+        "source_url": "https://www.lazarski.pl/pl/media/12014",
+        "excerpt": "ENGLISH LANGUAGE VERIFICATION (double degree programme – University of Westminster) CERTIFICATES • IELTS, IELTS Academic, IELTS Online [valid for 2 years]: ➢ BA – 6.0 (min. 5.5 all components) … ETS - TOEFL iBT (in person) [valid for 2 years]: ➢ BA – 87 points overall",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-lazarski-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на польском нужен польский уровня B2 (на медицинском факультете — не ниже C1), например государственный сертификат B2, ECL или TELC B2.",
+        "source_url": "https://www.lazarski.pl/pl/media/12014",
+        "excerpt": "POLISH LANGUAGE VERIFICATION (At the Faculty of Medicine, a minimum level of C1 is required) CERTIFICATES • Certificate Examination in Polish as a Foreign Language at the B2 level • European Consortium for the Certificate of Attainment in Modern Languages (ECL) – B2 level",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-lazarski-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Relations (double degree), дневная форма: 1-й курс — 2 семестра по 3 060 евро, 2-й — по 3 180 евро, 3-й — по 3 300 евро.",
+        "source_url": "https://www.lazarski.pl/en/offer/admission/higher-education/international-relations-double-degree-bachelors-degree",
+        "excerpt": "Tuition per semester (EUR) Year of study Full-time Part-time Year 1 (2 semesters) 2 × 3 060 EUR … Year 2 (2 semesters) 2 × 3 180 EUR — Year 3 (2 semesters) 2 × 3 300 EUR",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-umk",
+    "name": "Nicolaus Copernicus University in Toruń (Uniwersytet Mikołaja Kopernika)",
+    "aliases": [
+      "Nicolaus Copernicus University",
+      "Nicolaus Copernicus University in Torun",
+      "Uniwersytet Mikołaja Kopernika w Toruniu",
+      "Uniwersytet Mikolaja Kopernika",
+      "UMK",
+      "NCU Torun",
+      "Copernicus University",
+      "Университет Николая Коперника",
+      "Торуньский университет",
+      "Университет Коперника",
+      "Nikolay Kopernik universiteti"
+    ],
+    "country": "PL",
+    "city": "Торунь",
+    "site": "https://www.umk.pl",
+    "facts": [
+      {
+        "id": "pl-umk-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают в системе IRK; сбор за заявку — 85 злотых.",
+        "source_url": "https://www.umk.pl/en/admissions/programmes-in-english/",
+        "excerpt": "Important information for candidates Admission fee amounts to 85 PLN.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026/2027 — три этапа: I — регистрация 15.04–03.05.2026, экзамены 7–8.05.2026; II — 01.06–28.06.2026, экзамены 1–3.07.2026; III — 20.07–24.07.2026, экзамены 30–31.07.2026.",
+        "source_url": "https://www.umk.pl/uploads/1781471134857/Deadlines.pdf",
+        "excerpt": "ADMISSION DEADLINES ACADEMIC YEAR 2026/2027 … I 15.04.2026 03.05.2026 7-8.05.2026 13.05.2026 II 01.06.2026 28.06.2026 1-3.07.2026 08.07.2026 III 20.07.2026 24.07.2026 30-31.07.2026 05.08.2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-school",
+        "field": "school",
+        "level": "all",
+        "text": "Если документы об образовании выданы не в стране ЕС, ЕЭЗ, ЕАСТ, ОЭСР и страна не заключила с Польшей соглашение о признании, нужно запросить информацию о документе через систему SYRENA агентства NAWA.",
+        "source_url": "https://www.umk.pl/en/admissions/fees-and-documents/",
+        "excerpt": "If your educational documents are issued by a country which is not EU, EEA, EFTA, OECD member or your country has not signed a bilateral agreement with Poland concerning recognition of educational documents, please apply for a information on your diploma or secondary education certificate via SYRENA system of National Agency for Academic Exchange.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для программ на английском нужен сертификат английского не ниже B2 (или выше, если так указано в критериях программы в IRK); список сертификатов — по распоряжению министра от 30 июля 2025.",
+        "source_url": "https://www.umk.pl/uploads/1781471134228/REQUIRED_DOCUMENTS.pdf",
+        "excerpt": "For studies in English – English Language Proficiency Certificate at minimum B2 level, specified as higher in the qualification criteria in IRK Admission System. The list of acceptable certificates is regulated by the REGULATION OF THE MINISTER OF SCIENCE AND HIGHER EDUCATION of 30 July 2025",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на польском нужен сертификат польского не ниже B2 (если в критериях программы в IRK не указан более высокий уровень).",
+        "source_url": "https://www.umk.pl/uploads/1781471134228/REQUIRED_DOCUMENTS.pdf",
+        "excerpt": "For studies in Polish – Polish language certificate at a minimum B2 level unless specified as higher in the qualification criteria in IRK Admission System.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы об образовании нужны с легализацией или апостилем (апостиль — если документ выдан в стране — участнице Гаагской конвенции от 5 октября 1961 года).",
+        "source_url": "https://www.umk.pl/uploads/1781471134228/REQUIRED_DOCUMENTS.pdf",
+        "excerpt": "A legalisation (authorisation) or apostille (if the document was issued by an institution operating in the educational system in a country that is a party to the Convention Abolishing the Requirement of Legalisation for Foreign Public Documents, concluded in The Hague, 5 October 1961)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-umk-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендия ректора может назначаться студенту с высоким средним баллом за предыдущий год или значительными научными, творческими или спортивными достижениями; выплачивается 9 месяцев, с октября по июнь.",
+        "source_url": "https://www.umk.pl/en/study-and-courses/scholarships-and-tuition-fees/",
+        "excerpt": "Rector's scholarship may be granted to a student who obtained high GPA in the preceding year, has significant scientific achievements, artistic achievements or has achievements in sport on the national and/or international level. … The scholarship is granted for a 9-month period from October to June.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-mug",
+    "name": "Medical University of Gdańsk (Gdański Uniwersytet Medyczny)",
+    "aliases": [
+      "Medical University of Gdansk",
+      "Medical University of Gdańsk",
+      "Gdański Uniwersytet Medyczny",
+      "Gdanski Uniwersytet Medyczny",
+      "MUG",
+      "GUMed",
+      "Гданьский медицинский университет",
+      "Гданьский медуниверситет",
+      "Gdansk tibbiyot universiteti"
+    ],
+    "country": "PL",
+    "city": "Гданьск",
+    "site": "https://mug.edu.pl",
+    "domains": [
+      "gumed.edu.pl"
+    ],
+    "facts": [
+      {
+        "id": "pl-mug-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Медицина (M.D., 6 лет, English Division): регистрация в онлайн-базе кандидатов; набор на осень 2026 открылся 18 марта 2026, срок подачи — 15 июля 2026.",
+        "source_url": "https://admission.mug.edu.pl/1453.html",
+        "excerpt": "Register on-line in electronic candidate database (available at: admission2026.mug.edu.pl ). Admission for the Fall 2026 will be open on March 18th, 2026, deadline for applying is July 15th, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-mug-apply-2",
+        "field": "apply",
+        "level": "all",
+        "text": "Кандидаты из Азии подают через приёмную комиссию вуза; среди официальных партнёров по набору указана Avicenna`s International Group Poland — в том числе для Узбекистана, Казахстана, Кыргызстана, Таджикистана и Туркменистана.",
+        "source_url": "https://admission.mug.edu.pl/17767.html",
+        "excerpt": "Candidates from Asian countries have the possibility to apply via University Admissions Office ( www.admission.mug.edu.pl … Avicenna`s International Group Poland (Armenia, Azerbaijan, Iraq, Iran, Israel, Jordan, Kazakhstan, Kuwait, Kyrgyzstan, Lebanon, Palestine, Qatar, Saudi Arabia, Syria, Tajikistan, Turkmenistan, Uzbekistan, Yemen only)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-mug-grades",
+        "field": "grades",
+        "level": "all",
+        "text": "Оцениваются две школьные оценки: биология (обязательно) и химия, физика или математика; оба предмета должны изучаться на продвинутом уровне.",
+        "source_url": "https://admission.mug.edu.pl/1453.html",
+        "excerpt": "Two grades out of the following four subjects are required and taken for evaluation: Biology (obligatory) and Chemistry, Physics or Mathematics . Each of two required subjects has to be taught at the advanced level ;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-mug-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Обязательный вступительный экзамен вуза по биологии и химии школьного уровня: письменный тест с выбором ответа и собеседование (английский, мотивация, склонность к медицине, знание предметов).",
+        "source_url": "https://admission.mug.edu.pl/1453.html",
+        "excerpt": "The number of points achieved during obligatory entrance exam in Biology and Chemistry at the High School level which is organized by the University. … Entrance exam consists of written part (MCQ test – topics, example questions ), and interview based on English language proficiency, motivation and predisposition for medical profession",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-mug-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "После зачисления нужно доставить оригинал аттестата с легализацией или апостилем, подписанный Catalog of Payment и подтверждение медицинской страховки.",
+        "source_url": "https://admission.mug.edu.pl/1453.html",
+        "excerpt": "Documents required after acceptance: original High School Diploma or its equivalent legalized or with Apostille signed Catalog of Payment confirmation of health insurance",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-mug-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Медицина на английском (набор 2026): 64 200 злотых в год с 1-го по 6-й курс; регистрационный сбор — 100 злотых, Orientation Week — 3 100 злотых.",
+        "source_url": "https://admission.mug.edu.pl/1453.html",
+        "excerpt": "Tuition fee and charges: registration fee 100 PLN Orientation Week fee 3 100 PLN tuition fee for the first to the six year of study 64 200 PLN per year (Admission 2026)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-us",
+    "name": "University of Silesia in Katowice (Uniwersytet Śląski w Katowicach)",
+    "aliases": [
+      "University of Silesia in Katowice",
+      "University of Silesia",
+      "Uniwersytet Śląski w Katowicach",
+      "Uniwersytet Śląski",
+      "Uniwersytet Slaski",
+      "Силезский университет",
+      "Силезский университет в Катовице",
+      "Катовицкий университет",
+      "Sileziya universiteti"
+    ],
+    "country": "PL",
+    "city": "Катовице",
+    "site": "https://us.edu.pl",
+    "facts": [
+      {
+        "id": "pl-us-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "English Studies: Literature and Culture (на английском), цикл 2026: подача заявок в системе IRK, загрузка документов и оплата сбора — с 1 июня 2026; документ о знании языка обучения — до 13 июля.",
+        "source_url": "https://irk.us.edu.pl/en-gb/offer/SW-2026-Z/programme/W1-S1EL25/criteria/preview/turn/1/",
+        "excerpt": "Making recruitment applications in the Online Application System (IRK), entering diploma grades, uploading scans of documents and paying admission fees from 1 June 2026 from 12:00 p.m. … Uploading a document confirming the knowledge of the language of instruction (Polish / English) by July 13",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-us-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С аттестатом из стран вне ЕС, ОЭСР, ЕАСТ, ЕЭЗ и стран с соглашениями (например, Украина, Китай) путь поступления длиннее; документ о праве поступать — индивидуальная письменная информация NAWA, заявку подают через систему SYRENA.",
+        "source_url": "https://rekrutacja.us.edu.pl/en/foreigners/how-to-apply-for-studies/",
+        "excerpt": "If your certificate was issued outside the EU, OECD, EFTA, EEA and outside the countries covered by the agreements, e.g. Ukraine, China (gaozhong), your recruitment path is slightly longer. … Individual written information from NAWA (National Agency for Academic Exchange) you must submit your application electronically via the SYRENA system",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-us-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Таким кандидатам нужно подтвердить язык обучения не ниже B2 и сдать вступительный экзамен по выбранной программе.",
+        "source_url": "https://rekrutacja.us.edu.pl/en/foreigners/how-to-apply-for-studies/",
+        "excerpt": "You will need: Language proficiency proof: proof of proficiency in the language of instruction at a minimum B2 level. Entrance examinations: taking the entrance examination for your chosen degree programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-us-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "English Studies (на английском): если в иностранном аттестате нет оценки по английскому, английский проверяют экзаменом; результат (30–100%) переводится в рейтинговые баллы.",
+        "source_url": "https://irk.us.edu.pl/en-gb/offer/SW-2026-Z/programme/W1-S1EL25/criteria/preview/turn/1/",
+        "excerpt": "Candidates holding a foreign secondary school diploma which does not include a grade in the subject \"English language\" : their English language proficiency will be verified by means of an exam. … Exam results will be expressed as percentages, on a scale from 30% to 100%,",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-us-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата для иностранцев (цикл с 2025/2026) — за семестр по факультетам; например, Faculty of Humanities — 4 000 злотых за семестр (3 850 злотых при оплате семестра сразу).",
+        "source_url": "https://us.edu.pl/kandydat/wp-content/uploads/sites/13/Kandydat/tabele-oplat/2025-2026-foreigners-tuition_fees.pdf",
+        "excerpt": "The cycle of education starting from the academic year 2025/2026 … Faculty of Humanities 4 000 1 320 1 320 1 360 3 850",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-us-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "От платы за обучение могут освободить, в частности стипендиатов NAWA; право не платить есть и у победителей конкурса лучших иностранных кандидатов.",
+        "source_url": "https://us.edu.pl/kandydat/en/cudzoziemcy/oplaty-za-studia/",
+        "excerpt": "In some cases, they can be exempted from such fees (particularly if they have received a scholarship from NAWA, the National Agency for Academic Exchange). … s/he is a winner of the contest for the best foreign candidates.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "pl-ug",
+    "name": "University of Gdańsk (Uniwersytet Gdański)",
+    "aliases": [
+      "University of Gdansk",
+      "University of Gdańsk",
+      "Uniwersytet Gdański",
+      "Uniwersytet Gdanski",
+      "Гданьский университет",
+      "Гданьский универ",
+      "Gdansk universiteti"
+    ],
+    "country": "PL",
+    "city": "Гданьск",
+    "site": "https://ug.edu.pl",
+    "facts": [
+      {
+        "id": "pl-ug-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Сбор за заявку — 85 злотых за каждое направление.",
+        "source_url": "https://recruitment.ug.edu.pl/recrutation/recruitment-fee/",
+        "excerpt": "Recruitment fee Recruitment fee is 85 PLN for each course of study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ug-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом сканы всех документов нужно загрузить в IRK не позже чем за 5 рабочих дней до конца регистрации на направление; оригиналы (цикл 2026) — не позже 15 октября 2026 или в течение 4 дней после итогового списка.",
+        "source_url": "https://recruitment.ug.edu.pl/recrutation/documents-issued-outside-poland/",
+        "excerpt": "must upload scan of all required documents in the IRK system, no later than 5 working days before the end of the registration for the chosen field of study. … Original paper documents must be delivered either: no later than 15 October 2026 , or within 4 days of the announcement of the final list of qualified candidates",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ug-school",
+        "field": "school",
+        "level": "all",
+        "text": "Нужно индивидуальное заключение директора NAWA о признании (нужно ли оно для твоего аттестата — проверить на сайте NAWA).",
+        "source_url": "https://recruitment.ug.edu.pl/recrutation/documents-issued-outside-poland/",
+        "excerpt": "Individual recognition statement issued by NAWA’s Director (check whether your diploma requires recognition on NAWA’s website ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ug-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Иностранный аттестат заверяют апостилем (если страна — участница Гаагской конвенции); для программ на английском нужен присяжный перевод на польский или английский.",
+        "source_url": "https://recruitment.ug.edu.pl/recrutation/documents-issued-outside-poland/",
+        "excerpt": "Foreign high school diploma, certified by: an Apostille (if the document was issued by an institution operating in the education system of a country that is a party to the Hague Convention ). … into Polish or English – for applications to programmes conducted in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "pl-ug-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр для граждан не из ЕС (2026/2027): International Business (бакалавриат) — 1 755 евро, Criminology and Criminal Justice — 1 905 евро.",
+        "source_url": "https://recruitment.ug.edu.pl/recrutation/tuition-fees/",
+        "excerpt": "TUITION FEES for academic year 2026/2027 Tuition fees per semester Program of studies EU citizens Non-EU citizens Criminology and Criminal Justice, full-time bachelor program 1305 € 1905 € … International Business, full-time bachelor program 1410 € 1755 €",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1757 @@
+[
+  {
+    "key": "fr-sciences-po",
+    "name": "Sciences Po",
+    "aliases": [
+      "Sciences-Po",
+      "Science Po",
+      "Sciences Po Paris",
+      "SciencesPo",
+      "Institut d'études politiques de Paris",
+      "IEP de Paris",
+      "Сьянс По",
+      "Сайнс По",
+      "Сьянс-По",
+      "Сиянс По",
+      "Sians Po"
+    ],
+    "country": "FR",
+    "city": "Париж (и кампусы в Дижоне, Гавре, Ментоне, Нанси, Пуатье, Реймсе)",
+    "site": "https://www.sciencespo.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-sciences-po-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты с иностранным (не французским) аттестатом подают на бакалавриат через собственный сайт приёма Sciences Po; сбор за заявку — 150 евро, не возвращается.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+        "excerpt": "we strongly recommend our applicants to ensure that their profile is eligible before applying as the 150 euros application fees are non refundable. … Applicants must create and submit an application via the Sciences Po admissions website , adhering to deadlines outlined in the admissions calendar.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (международный путь): приём заявок до 1 марта 2027; подав до 13 января 2027 — результат в начале апреля 2027, до 1 марта 2027 — в начале мая 2027.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+        "excerpt": "International admissions are open on a rolling basis from the start of the admissions period to 1 March 2027 . … if you apply by 13 January 2027, you will have your admissions results at the beginning of April 2027; if you apply before March 1, 2027, you will have the results in early May 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На первый курс бакалавриата принимают тех, кто сейчас учится на французский бакалавр или равноценный иностранный документ о среднем образовании; при международном пути важен тип аттестата, а не гражданство.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/undergraduate-admissions/",
+        "excerpt": "candidates are eligible to enter Sciences Po in the first year of the Undergraduate College if they are currently enrolled in study for a French Baccalaureate , or an equivalent foreign diploma of secondary education .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Сертификат по языку прикладывать не обязательно: уровень английского и/или французского проверяют по письменным текстам и на интервью. Для англоязычных треков (например, минор «Средиземноморье и Ближний Восток» в Ментоне) нужен английский уровня C1.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/language-requirements/",
+        "excerpt": "Attaching proof of language proficiency (such as language tests) at the time of application is entirely optional. … Menton campus - The Mediterranean and Middle east Minor Applicants must have a command of the English language equivalent to a European C1 level .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Франкоязычные треки бакалавриата (например, минор «Средиземноморье — Ближний Восток» в Ментоне) требуют французского уровня C1; в Дижоне занятия на французском, уровень проверяют на интервью.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/language-requirements/",
+        "excerpt": "Menton campus - mineure méditerranée - moyen-orient Applicants must have a command of the French language equivalent to a European C1 level . … Classes on the Dijon campus are taught in French . The applicant’s French proficiency will be assessed during the admission procedure, especially during the interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT необязательны, но приветствуются; языковые тесты (IELTS, TOEFL, Cambridge, DELF, DALF) рекомендуются, но не обязательны.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/documents/",
+        "excerpt": "Recommended but not mandatory: language tests (IELTS, TOEFL, Cambridge, DELF, DALF, etc.). Optional but encouraged: Standardised tests, such as the SAT or the ACT.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Оценки за последние три года школы оценивают по транскриптам (итоговые, промежуточные и прогнозные), загруженным на сайт приёма.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+        "excerpt": "results in final exams equivalent to the French Baccalaureate and/or midterm exams and/or predicted grades (upon availability) will be assessed on the basis of school transcripts submitted through the Sciences Po admissions website. … This phase of evaluation will focus on academic performance throughout the last three years of secondary school.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны две рекомендации от учителей или директора школы (обязательно); транскрипты и аттестат подают на языке оригинала, при необходимости — с официальным или неофициальным переводом на французский или английский.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/documents/",
+        "excerpt": "Two academic references from high school teachers or heads of school (mandatory). … Copies of your transcripts and diplomas must be provided in the original language version. When necessary, they must be accompanied by an official or informal translation into French or English .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Прошедших порог по оценке досье приглашают на дистанционное интервью (четвёртый, последний этап), около 25 минут, в три части; интервью оценивается из 50, итог — из 100.",
+        "source_url": "https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/",
+        "excerpt": "Candidates who have obtained the necessary mark will be invited to an interview , which is the fourth and final evaluation for admission. … After the interview, which is also graded out of 50 , the jury totals the four marks to give a final mark out of 100. … The interview lasts approximately 25 minutes and involves three stages.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат, первое зачисление: при налоговом резидентстве семьи вне Европейской экономической зоны — €15,090 в год; для резидентов ЕЭЗ плата зависит от дохода семьи (от €0 до €15,090).",
+        "source_url": "https://www.sciencespo.fr/students/en/fees-funding/tuition-fees/",
+        "excerpt": "Undergraduate students First enrolment Fiscal residence in the European Economic Area … and from €0 to €15,090. Fiscal residence outside the European Economic Area Tuition fees are €15,090 per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sciences-po-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия Émile Boutmy — для лучших иностранных студентов не из ЕС: полное освобождение от платы или скидка €9,500; для иностранного аттестата срок — 13 января 2027 (результат в апреле).",
+        "source_url": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/emile-boutmy-scholarship/",
+        "excerpt": "in order to welcome the very best international students from outside the European Union. … The Émile Boutmy scholarship entitles students to either a total exemption or an exemption of €9,500 from tuition fees. … Deadline for undergraduate programme (applicants from foreign secondary schools) : January 13, 2027 (results in April).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-polytechnique",
+    "name": "École polytechnique (Institut Polytechnique de Paris) — Bachelor of Science",
+    "aliases": [
+      "École polytechnique",
+      "Ecole polytechnique",
+      "Polytechnique",
+      "Institut Polytechnique de Paris",
+      "IP Paris",
+      "Политехническая школа",
+      "Политехническая школа Парижа",
+      "Эколь Политекник",
+      "Ecole Polytechnique Bachelor",
+      "X Bachelor"
+    ],
+    "country": "FR",
+    "city": "Палезо (под Парижем)",
+    "site": "https://www.polytechnique.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-polytechnique-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На Bachelor of Science подают только через онлайн-систему заявок школы (французские выпускники — также через Parcoursup, но не на обеих платформах сразу); сбор за заявку — €105.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "It is not possible to apply to the Program via both platforms. … Applications to the Bachelor Program are only available through our online application system . … Each applicant will be asked to pay an application fee of €105, payable by credit card or bank transfer.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 — три раунда: Round 2 — с 21 октября 2026 до 8 января 2027 (результаты в марте 2027), Round 3 — с 8 января до 8 февраля 2027 (результаты в апреле 2027); Round 1 закрыт 20 октября 2026.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "Round 1 September 17, 2026 to October 20, 2026 at 11:59 PM (CEST) First two weeks of December January 2027 Round 2 October 21, 2026 to January 8, 2027 at 12 PM (CET) Feb-Mar, 2027 March 2027 Round 3 January 8, 2027 to February 8, 2027 at 2 PM (CET) Mar-Apr, 2027 April 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно учиться на выпускной школьный аттестат, признанный международно или в своей стране, либо на сертификат для поступления в научный вуз, либо уже иметь такой сертификат.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "Currently be studying for a high school leaving certificate, recognized either internationally or in the candidate's home country … OR Currently be studying for a scientific university entrance certificate OR Have already obtained an entrance certificate to study science at a higher education institution",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Нужны высокий средний балл, углублённая математика и хотя бы один углублённый естественно-научный предмет, английский уровня C1.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "have an overall strong academic average take advanced mathematics courses, and at least one advanced science course have a level of English sufficient to successfully complete this Program (Common European Framework of Reference for Languages level C1)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум для бакалавриата: TOEFL iBT 90, IELTS 6,5 (не ниже 6 по каждому навыку), Cambridge CAE/CPE — B/176; результат не старше двух лет на момент начала учёбы.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "The minimum grades required are: TOEFL iBT … 90 IELTS … 6,5 (minimum grade per each language skill: 6) Cambridge test – (CAE/CPE) … B – 176 (minimum grade per each language skill: 169) … The test result should be less than two years old upon entering the Bachelor Program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Прошедших отбор по досье приглашают на дистанционное интервью — около 50 минут, полностью на английском.",
+        "source_url": "https://programmes.polytechnique.edu/en/bachelor/admissions/admissions-criteria-and-procedure",
+        "excerpt": "Shortlisted applicants receive an invitation for an interview, which will be conducted remotely (videoconference). … The interview will last around 50 minutes and will be conducted entirely in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за Bachelor of Science: для граждан ЕС/ЕЭЗ — €15,900 в год, для граждан стран вне ЕС — €19,600 в год.",
+        "source_url": "https://programmes.polytechnique.edu/bachelor/frais-et-financement/frais-de-scolarite",
+        "excerpt": "FRAIS DE SCOLARITÉ Ressortissant de l’UE/EEE €15,900 / an Non ressortissants de l’UE €19,600 / an",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-polytechnique-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Фонд École polytechnique даёт финпомощь по академическим и социальным критериям. Для медалистов международных олимпиад есть полные стипендии — максимум 87 900 евро (обучение и проживание) на студента не из ЕС/ЕЭЗ.",
+        "source_url": "https://programmes.polytechnique.edu/bachelor/frais-et-financement/bourses-et-aides-financieres",
+        "excerpt": "la première portant sur des critères d’excellence académique, la seconde sur des critères sociaux. … PROGRAMME DE FULL SCHOLARSHIPS POUR LES MÉDAILLÉS D'OLYMPIADES INTERNATIONALES … Le montant maximum de la bourse (frais de scolarité et frais de vie) est de 87 900 euros par étudiant hors UE/EEE",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-sorbonne",
+    "name": "Sorbonne Université",
+    "aliases": [
+      "Sorbonne University",
+      "Sorbonne Universite",
+      "Université Sorbonne",
+      "Сорбонна",
+      "Сорбонский университет",
+      "Университет Сорбонны",
+      "Sorbonna",
+      "Sorbonne"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://www.sorbonne-universite.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-sorbonne-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На 1-й курс licence с иностранным аттестатом подают предварительную заявку DAP: в стране с Espace Campus France — через «Études en France» на сайте Campus France этой страны, иначе — «белое досье» в отдел сотрудничества посольства Франции.",
+        "source_url": "https://sciences.sorbonne-universite.fr/international-1/venir-la-faculte/etudiantes-et-etudiants-internationaux/venir-titre-individuel-0",
+        "excerpt": "Si votre pays dispose d'un espace Campus France … faire une demande de candidature via \"Études en France\" sur le site du Campus France de votre pays … pays qui n’est pas connecté à Campus France vous devez déposer un Dossier blanc dans le service de coopération et d’action culturelle de l'ambassade de France",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027, 1-й курс licence (факультет наук и инженерии): DAP подают с 1 октября 2026 по 15 января 2027 (крайний срок); ответы трёх университетов — к 30 апреля 2027.",
+        "source_url": "https://sciences.sorbonne-universite.fr/international-1/venir-la-faculte/etudiantes-et-etudiants-internationaux/venir-titre-individuel-0",
+        "excerpt": "Les étudiantes et étudiants titulaires d’un diplôme étranger de fin d’études secondaires désireux de s’inscrire en 1re année de licence doivent impérativement faire une Demande d’Admission Préalable (DAP) entre le 1er octobre 2026 et le 15 janvier 2027 délai de rigueur. … Vous devez recevoir une réponse des trois universités le 30 avril 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для licence на факультете наук и инженерии нужен французский не ниже B2, подтверждённый признанным министерством дипломом или тестом (TEF, TCF, DELF).",
+        "source_url": "https://sciences.sorbonne-universite.fr/international-1/venir-la-faculte/etudiantes-et-etudiants-internationaux/venir-titre-individuel-0",
+        "excerpt": "Un niveau B2 minimum en français est indispensable pour candidater au niveau licence à la faculté des Sciences et Ingénierie de Sorbonne Université. Vous devez être en mesure de présenter un diplôme ou une attestation reconnue par le ministère de l'Enseignement supérieur français certifiant de votre niveau (type TEF, TCF, DELF).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Факультет гуманитарных наук (Lettres): при подаче нужен тест по французскому уровня B2 для licence (C1 — для магистратуры).",
+        "source_url": "https://lettres.sorbonne-universite.fr/formation/inscription/etudiants-non-europeens",
+        "excerpt": "Lors du dépôt de votre dossier sur les différentes plateformes d’admission, il est exigé de présenter un test de français de niveau B2 pour une candidature en licence et de niveau C1 pour une candidature en master.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Базовый взнос за бакалавриат в 2026/2027 — €178 в год; с 2019 года студенты не из ЕС, поступающие на национальный диплом, платят дифференцированную (повышенную) плату.",
+        "source_url": "https://www.sorbonne-universite.fr/en/education/study-sorbonne-university/enrolment-procedures-and-tuition-fees",
+        "excerpt": "Enrolment fees for the 2026/2027 academic year*: Bachelor’s degree programmes: €178 … Since 2019, the French government has introduced differentiated tuition fees for non-EU students enrolling in higher education institutions to obtain a national degree.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "По политике, одобренной советом 7 июля 2026, новые студенты не из ЕС могут подать на частичное или полное освобождение от дифференцированной платы; университет может освободить всех подавших, кто соответствует критериям.",
+        "source_url": "https://www.sorbonne-universite.fr/en/news/governing-board-sorbonne-university-unanimously-approves-its-exemption-policy-international",
+        "excerpt": "At Sorbonne University, newly-arrived non-EU students and those changing degree programmes are eligible to apply for partial or total exemption from differentiated tuition fees … Sorbonne University is therefore able to exempt all non-EU students who apply for the exemption and who meet the criteria approved by the Governing Board on 7 July 2026.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-psl",
+    "name": "Université PSL (Paris Sciences et Lettres)",
+    "aliases": [
+      "Université PSL",
+      "PSL University",
+      "Paris Sciences et Lettres",
+      "PSL Research University",
+      "PSL",
+      "Университет PSL",
+      "Пари Сьянс э Летр",
+      "IBSAI",
+      "International Bachelor of Science in AI"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://www.psl.eu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-psl-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Гражданин не из ЕС с иностранным аттестатом из страны процедуры «Études en France» подаёт на International Bachelor of Science in AI и бакалавриаты Dauphine-PSL через «Études en France»; не из такой страны — на бакалавр по ИИ через DAP.",
+        "source_url": "https://www.psl.eu/en/admission/international-students/international-admissions-procedures-at-psl/",
+        "excerpt": "International Bachelor of Science in IA: follow the “Etudes en France” (Studying in France) … Dauphine – PSL Bachelor’s degrees: follow the “Etudes en France” (Studying in France) … International Bachelor of Science in IA: you have to follow the Demande d’admission préalable (DAP) procedure.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-psl-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "International Bachelor of Science in AI (набор 2027): для иностранцев процедуры «Études en France» — подача на платформе Campus France с 1 октября до 15 января 2027.",
+        "source_url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "excerpt": "For international applicants subject to the Etudes en France procedure , applications must be submitted on the Campus France platform between October 1 and January 15, 2027 (according to the official calendar).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-psl-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Bachelor of Science in AI преподаётся полностью на английском; нужен английский уровня C1 (устный и письменный).",
+        "source_url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "excerpt": "Taught entirely in English, this new bachelor program benefits from the combined expertise of PSL member schools. … C1-level command of English. Students must be proficient in both written and spoken English to understand course materials and follow courses delivered in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-psl-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавра по ИИ нужен общий французский бакалавр или иностранный аттестат с признанной равноценностью и сильными оценками по всем предметам; с иностранным аттестатом ожидают углублённую школьную математику.",
+        "source_url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "excerpt": "or a foreign diploma with recognized equivalence, with strong academic results across all subjects. … For international students following a non-French Baccalaureate secondary diploma, it is expected that they have completed an advanced high school mathematics curriculum",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-psl-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Досье на бакалавра по ИИ оценивают по оценкам (отличный уровень математики и английского, динамика за последние годы), языковым навыкам и мотивации.",
+        "source_url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "excerpt": "Applications are assessed on the basis of academic criteria, language skills and the candidates’ motivation. … Academic results: Excellent level in mathematics and English Progression of results in recent years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-psl-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Bachelor of Science in AI, 2026/27: для налоговых резидентов вне ЕС — €19,500 в год; для резидентов ЕС — от €0 до €14,900 в зависимости от дохода семьи.",
+        "source_url": "https://www.psl.eu/en/training/choose-your-training/license/international-bachelor-of-science-in-ai/",
+        "excerpt": "Tuition fees for 2026/27 (September 2026 intake) For students who are tax residents in an EU member state: Progressive tuition fees (based on the household income): from €0 to €14,900 . If you are a tax resident outside an EU member state: €19,500",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-paris-saclay",
+    "name": "Université Paris-Saclay",
+    "aliases": [
+      "Paris-Saclay",
+      "Paris Saclay University",
+      "Université Paris Saclay",
+      "Universite Paris-Saclay",
+      "Saclay University",
+      "Университет Париж-Сакле",
+      "Париж-Сакле",
+      "Париж Сакле",
+      "Paris-Saclay universiteti"
+    ],
+    "country": "FR",
+    "city": "Орсе / Жиф-сюр-Иветт (под Парижем)",
+    "site": "https://www.universite-paris-saclay.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-paris-saclay-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранец не из ЕС/ЕЭЗ без французского или европейского бакалавра подаёт на 1-й курс licence через «Études en France», если живёт в стране этой процедуры; иначе — предварительная заявка DAP («белое досье»).",
+        "source_url": "https://www.universite-paris-saclay.fr/en/admissions/applying-undergraduate-programmes",
+        "excerpt": "you reside in a country covered by the Etudes en France (Eef - Studying in France) programme. … you do not reside in a country covered by the Etudes en France … You must complete a Preliminary Request for Admission (Demande d'Admission Préalable) (DAP) to apply for the first year of a Licence 1 at Université Paris-Saclay.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-saclay-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "DAP подают между ноябрём и январём перед учебным годом начала учёбы; «белое досье» сдают в отдел сотрудничества и культуры посольства Франции в стране проживания.",
+        "source_url": "https://www.universite-paris-saclay.fr/en/admissions/applying-undergraduate-programmes",
+        "excerpt": "This request must be made between the November and January preceding the academic year in which you wish to start your studies in France. … DAP – Dossier blanc (white) : Requests should be submitted to the Cooperation and Cultural Action Department of the French Embassy in your country of residence.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-saclay-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Национальный календарь DAP (Campus France) для поступления в 2027/2028: регистрация с 1 октября по 15 декабря 2026; заявку одновременно рассматривают 3 выбранных университета.",
+        "source_url": "https://www.campusfrance.org/en/application-non-EU-student-living-outside-EU-without-etudes-en-France-procedure",
+        "excerpt": "Timetable of the \"Demande d'Admission Préalable - DAP\" procédure to join the French higher education system in the academic year 2027/2028 Registrations open on 1st October 2026 Registrations close on 15 December 2026 Your application will be examined at the same time by the 3 universities you have requested.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-saclay-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Студенты не из ЕС/ЕЭЗ/Швейцарии на национальный диплом платят дифференцированную плату (действует и в 2027–2028); в 2026–2027 за бакалавриат — €2,902 в год.",
+        "source_url": "https://www.universite-paris-saclay.fr/en/admission/tuition-fees",
+        "excerpt": "Differentiated tuition fees for non-EU students Academic year 2027–2028 … For the 2026–2027 academic year, the applicable differentiated tuition fees are: National first-cycle degree (Bachelor’s level): €2,902",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-saclay-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Можно запросить индивидуальное освобождение от платы у руководителя вуза — с учётом личных обстоятельств, прежде всего финансов; порядок таких освобождений на 2027–2028 объявят позже.",
+        "source_url": "https://www.universite-paris-saclay.fr/en/admission/tuition-fees",
+        "excerpt": "an individual exemption* granted by the head of the institution, taking into account their personal circumstances, in particular their financial resources; … With regard to individual exemptions that may be requested from the head of the institution, the arrangements for 2027–2028 will be communicated at a later date.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-dauphine",
+    "name": "Université Paris Dauphine-PSL",
+    "aliases": [
+      "Paris Dauphine-PSL",
+      "Paris Dauphine",
+      "Dauphine-PSL",
+      "Université Paris-Dauphine",
+      "Dauphine University",
+      "Dauphine",
+      "Дофин",
+      "Париж-Дофин",
+      "Университет Париж-Дофин",
+      "Университет Дофин",
+      "Dofin"
+    ],
+    "country": "FR",
+    "city": "Париж (есть кампусы в Лондоне и Тунисе)",
+    "site": "https://dauphine.psl.eu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-dauphine-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Гражданин не из ЕС из страны процедуры «Études en France» с иностранным аттестатом подаёт на 1-й курс бакалавриата через DAP на сайте «Études en France»; живущий в стране без этой процедуры — «белое» DAP.",
+        "source_url": "https://dauphine.psl.eu/en/international/come-study-at-dauphine/international-students/how-to-apply",
+        "excerpt": "Are you preparing or do you hold another high school diploma or another Baccalaureate? You must submit a DAP (prior admission request) and apply on the \" Études en France \" website. … Foreign students not residing in a country covered by the Campus France “Etudes en France” procedure must submit a white DAP (prior admission request).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-dauphine-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Подавшие через DAP получают результат по e-mail во второй половине апреля и должны подтвердить первый выбор в течение недели; листа ожидания для DAP нет.",
+        "source_url": "https://dauphine.psl.eu/en/training/faqs",
+        "excerpt": "you will receive your results by email in the second half of April, and will be required to confirm your first choice within the week. … or the special procedure : there is no waiting list.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-dauphine-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Международные треки 1-го курса (Лондон, Мадрид, франко-немецкий двойной бакалавр) требуют английский не ниже B2+, при подаче — официальное подтверждение уровня минимум B2 (IELTS, Cambridge, TOEFL и др.).",
+        "source_url": "https://dauphine.psl.eu/en/training/faqs",
+        "excerpt": "Applicants are expected to have a B2+ level, enabling them to follow courses taught in a foreign language without difficulty after an initial adaptation period. … For each of these programmes, applicants must provide official proof of at least B2-level language proficiency at the time of application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-dauphine-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат Sciences des Organisations: плата зависит от дохода родителей (максимум 4 848 €); при налоговом резидентстве вне ЕС — 2 349 € в год без скидок.",
+        "source_url": "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs",
+        "excerpt": "Tarifs modulés Licence Sciences des Organisations Les droits d'inscription modulés sont calculés en fonction du revenu brut global des parents de l’année N-2. … A partir de 200 000 € 4 848 € En cas de résidence fiscale hors d’un état membre de l’UE (pour les parents ou l’étudiant si détaché fiscal) 2 349 € Sans réduction des droits possible",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-dauphine-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендиаты CROUS и иностранные стипендиаты правительства Франции (стипендия Campus France) освобождаются от платы за обучение по подтверждающему документу.",
+        "source_url": "https://dauphine.psl.eu/formations/scolarite/droits-et-tarifs",
+        "excerpt": "Les boursiers CROUS / Boursiers étrangers du Gouvernement français (bourse Campus France) sont exonérés des droits de scolarité, sur production d’un justificatif",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-paris1",
+    "name": "Université Paris 1 Panthéon-Sorbonne",
+    "aliases": [
+      "Paris 1 Panthéon-Sorbonne",
+      "Paris 1 Pantheon-Sorbonne",
+      "Panthéon-Sorbonne",
+      "Pantheon Sorbonne",
+      "Paris 1",
+      "Paris I",
+      "Université Paris 1",
+      "Пантеон-Сорбонна",
+      "Пантеон Сорбонна",
+      "Париж 1",
+      "Париж-1",
+      "Университет Париж 1"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://www.pantheonsorbonne.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-paris1-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриент не из ЕЭЗ с иностранным аттестатом подаёт на 1-й курс бакалавриата через DAP: из страны с платформой Campus France — через «Études en France» (с 15 октября до 15 января 2027), из страны без неё — «белое досье» DAP (с 1 октября до 15 января 2027).",
+        "source_url": "https://international.pantheonsorbonne.fr/en/join-paris-1-pantheon-sorbonne/full-degree-student",
+        "excerpt": "using the Campus France application platform, apply through the Études en France platform - DAP dematerialised procedure (from 15 th October to 15 th January 2027). … that does not use the Campus France application platform, apply through the \"dossier blanc\" from the DAP procedure (from 1 st October to 15 th January 2027).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris1-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Все бакалаврские программы Paris 1 — полностью на французском; для DAP обязателен французский B2, подтверждение нужно до конца срока подачи (можно сдать TCF DAP в университете).",
+        "source_url": "https://international.pantheonsorbonne.fr/en/join-paris-1-pantheon-sorbonne/full-degree-student",
+        "excerpt": "All of our Bachelor's degrees are fully taught in French … It is mandatory to have a B2 level of French language. If you are not exempted from a French test, you will need to present a proof of language proficiency before the application deadline. … You may register to take a TCF DAP test organised by our university.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris1-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Дипломы и выписки оценок нужно перевести на французский у профессионального переводчика; если в стране есть вступительный экзамен в вузы, его результаты прикладывают к досье.",
+        "source_url": "https://international.pantheonsorbonne.fr/en/join-paris-1-pantheon-sorbonne/full-degree-student",
+        "excerpt": "Your diplomas and transcripts of records need to be translated in French by a professional translator If there is an entrance exam for universities in your home country, you will be asked to provide the results of this exam as part of your application file",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris1-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для студентов не из ЕС/ЕЭЗ/Швейцарии действует дифференцированная плата; Paris 1 применяет её и в 2027–2028. Справочно, 2026–2027: бакалавриат — €2,902 в год.",
+        "source_url": "https://international.pantheonsorbonne.fr/en/differentiated-tuition-fees",
+        "excerpt": "Paris 1 Panthéon-Sorbonne University will apply these differentiated fees for the 2027-2028 academic year. … For information purposes, the differentiated fees applicable for the 2026-2027 academic year are as follows: Bachelor's degree: €2,902 per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris1-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Освобождение от дифференцированной платы университет даёт по заявлению студента с учётом его личных обстоятельств; оно бывает частичным (платится только обычная национальная плата) или полным.",
+        "source_url": "https://international.pantheonsorbonne.fr/en/differentiated-tuition-fees",
+        "excerpt": "Depending on the student’s situation, the exemption may be partial, in which case only the standard national tuition fees are required, or full, in which case no tuition fees are payable. … Exemptions may be granted by the university upon request from the student, based on their personal circumstances",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-essec",
+    "name": "ESSEC Business School — Global BBA",
+    "aliases": [
+      "ESSEC",
+      "ESSEC Business School",
+      "ESSEC Global BBA",
+      "Global BBA ESSEC",
+      "Эссек",
+      "ЭССЕК",
+      "Бизнес-школа ESSEC",
+      "Essek"
+    ],
+    "country": "FR",
+    "city": "Сержи (под Парижем); кампусы также в Сингапуре и Рабате",
+    "site": "https://www.essec.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-essec-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом на Global BBA подают через онлайн-портал ESSEC (аккаунт кандидата, загрузка документов); сбор — €100 за кампусы Сержи и Сингапур, €75 за Марокко, не возвращается.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "Step 2: Start your online application Create your candidate account and you will receive an email with your login and password. … Application Fees Cergy Campus: &euro;100 non-refundable fee Singapore Campus: &euro;100 non-refundable fee Morocco Campus: &euro;75 non-refundable fee",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский трек (Сержи, Рабат, Сингапур): минимум IELTS Academic 6.5, TOEFL iBT 90, TOEIC 850, Cambridge B2 First 175; Duolingo (только Рабат) — 120. Тест не старше 2 лет на дату дедлайна раунда.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "The English tests must not be older than 2 years at the application deadline (application round you choose to apply in). 850 780 IELTS Academic 6.5 6.0 TOEFL iBT 90 or 4.5/6 80 Cambridge B2 First minimum 175 B2 First minimum Duolingo English test (Only Rabat Campus Application) 120 105",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT не обязателен: его можно приложить как дополнительный документ по желанию; обязателен только тест по английскому для английского трека.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "1 English test score – mandatory for the English Track (Cergy, Rabat, Singapore). … Optional You may include any other supporting documents (SAT, scholarships, language scores...)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Успеваемость должна быть значительно выше средней, со стабильными или растущими результатами; нужны транскрипты за последние 3 года школы.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "Your academic record must be way above the average with consistent or increasing results. … Academic Transcripts From the last 3 years of High School",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Прошедших отбор приглашают на мотивационное интервью — 30 минут, перед двумя экзаменаторами, очно на кампусе или по видеосвязи.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "Shortlisted applicants will be contacted to organise an interview either in person on one of our campuses or via videoconference. The interview will last 30 minutes in front of two examiners. It is a classic motivational interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027, кампусы Сержи и Сингапур: обучение €20,900 в год + регистрационный взнос €2,000 в год + сервисный сбор €2,730; вся программа — €94,330.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "Applicable for Intake 2027 Intake campus Cergy & Singapore Rabat Tuition Fee / year &euro;20,900 MAD 225,820 Registration Fee / year &euro;2,000 MAD 21,500 Service Fee &euro;2,730 MAD 30,000 Total cost of the program &euro;94,330",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-essec-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "ESSEC Scholarship открыта всем иностранным абитуриентам: частичная скидка на обучение за академические успехи и силу заявки; отдельной заявки и документов не нужно.",
+        "source_url": "https://www.essec.edu/en/program/global-bba-international/",
+        "excerpt": "The scholarship is open to all international applicants. SCHOLARSHIP AMOUNT A partial tuition fee scholarship awarded to selected candidates in recognition of their academic achievements and overall application strength. … No separate scholarship application or additional supporting documentation is required.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-centralesupelec",
+    "name": "CentraleSupélec — Bachelor in AI, Data & Management Sciences (с ESSEC)",
+    "aliases": [
+      "CentraleSupélec",
+      "CentraleSupelec",
+      "Centrale Supélec",
+      "Centrale-Supélec",
+      "Ecole CentraleSupélec",
+      "BSc AIDAMS",
+      "AIDAMS",
+      "Централь Супелек",
+      "ЦентральСупелек",
+      "Централь-Супелек"
+    ],
+    "country": "FR",
+    "city": "Жиф-сюр-Иветт (Париж-Сакле) и Сержи",
+    "site": "https://www.centralesupelec.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-centralesupelec-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "BSc AIDAMS (совместно с ESSEC, преподавание на английском): иностранцы подают через отдельный онлайн-портал для международных заявок, сбор — €100 (не возвращается); готовящиеся к французскому бакалавру — через Parcoursup.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "Apply here (international students) Please note that this platform is exclusively for international applications. If you are preparing for a French baccalaureate, you must apply via Parcoursup. … Application fees €100 non-refundable fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 — раунды: 19 января 2027 (тест по математике 26 января), 3 февраля 2027, 10 марта 2027, 18 мая 2027; Round 1 закрыт 10 ноября 2026.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "Round 1 November 10, 2026 November 17, 2026, from 2:30 PM to 4:00 PM December 2, 2026 Between December 8 & 11, 2026 December 17, 2026 Round 2 January 19, 2027 January 26, 2027, from 2:30 PM to 4:00 PM … Round 3 February 3, 2027 … Round 4 March 10, 2027 … Round 5 May 18, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: IELTS Academic 6.5, TOEFL iBT 90 (по новой шкале 4.5), TOEIC 850, Cambridge FCE 175; тест не старше 2 лет на дату дедлайна.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "Cambridge (FCE First Certificate in English): minimum global score: 175 IELTS (Academic): minimum global score: 6.5 TOEIC Listening & Reading: minimum global score: 850 TOEFL IBT (old scale): minimum global score: 90 TOEFL IBT (new scale implemented January 2026): minimum global score: 4.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "После подачи заявки обязателен онлайн-тест по математике — это условие допуска к программе.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "Step 4: Online mathematics test After submitting your application, you will receive login details to access a platform to take the online Mathematics test on the date indicated above. The mathematics test is compulsory as it is a criterion for eligibility to the Program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Отобранных приглашают на онлайн-интервью на английском — 25 минут, два интервьюера от CentraleSupélec и ESSEC.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "Shortlisted candidates will only be contacted to organize a motivational interview in English - Online. The interview will last 25 minutes in front of two interviewers (a member of the Faculty, or a professional from CentraleSupélec and ESSEC).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027: €23,700 в год для всех студентов; невозвратный депозит при регистрации — €7,000; проживание — примерно €1,000 в месяц.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "For the 2027 intake, tuition fees are € 23,700 per academic year, for all students: Non-refundable deposit paid upon registration: €7,000 Remaining tuition payable before August 31st Living Cost Monthly approximate covering housing, food, etc.: €1,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-centralesupelec-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия ESSEC за академические успехи для лучших иностранных кандидатов покрывает до 25% общей платы; решение — вместе с решением о приёме.",
+        "source_url": "https://www.centralesupelec.fr/en/programmes/bachelor-ai-data-management-sciences",
+        "excerpt": "ESSEC Business School offers scholarships to the most outstanding international candidates. … Amount : Can cover up to 25% of total tuition fees. Scholarship are awarded with the admission decision at each session of admission.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-edhec",
+    "name": "EDHEC Business School — International BBA",
+    "aliases": [
+      "EDHEC",
+      "EDHEC Business School",
+      "EDHEC International BBA",
+      "EDHEC BBA",
+      "Эдек",
+      "ЭДЕК",
+      "Бизнес-школа EDHEC",
+      "Edhek"
+    ],
+    "country": "FR",
+    "city": "Лилль / Ницца",
+    "site": "https://www.edhec.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-edhec-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На International BBA подают онлайн (создать и активировать аккаунт); нужны транскрипты за последние три семестра школы; сбор за заявку — 100€.",
+        "source_url": "https://www.edhec.edu/en/programmes/bba/admissions-and-tuition-fees/international-admissions",
+        "excerpt": "2 easy steps to apply to EDHEC International BBA: Create your account here Activate your account by clicking on the activation link from the confirmation e-mail you have received Documents High School Transcripts: please provide transcripts from the last three semesters of secondary education. … Application fees are 100€.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-edhec-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 — пять раундов: Round 2 до 7 января 2027 (результаты 18 февраля 2027), Round 3 до 11 февраля 2027, Round 4 до 1 апреля 2027, Round 5 до 8 июня 2027.",
+        "source_url": "https://www.edhec.edu/en/programmes/bba/admissions-and-tuition-fees/international-admissions",
+        "excerpt": "Round 2 Application deadline: from 5 November 2026 to 7 January 2027 … Admission results: Thursday 18 February 2027 Round 3 Application deadline: from 12 January to 11 February 2027 … Round 4 Application deadline: from 16 February to 1st April 2027 … Round 5 Application deadline: from 6 April to 8 June 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-edhec-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Этапы отбора: личностный тест Emage-me, онлайн-тест по английскому и онлайн-интервью; сертификат по языку можно приложить до дедлайна сессии для поддержки заявки.",
+        "source_url": "https://www.edhec.edu/en/programmes/bba/admissions-and-tuition-fees/international-admissions",
+        "excerpt": "Candidates will be required to complete the following steps : Emage-me personality test Online English assessment Online interview For all tracks, whether taught in French or English, you may submit a language test result or any other proof of language proficiency before the application deadline for your chosen session to support your application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-edhec-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027, до стипендий: трек Business Management — 15,900€ в год, трек Global Business — 24,900€ в год; депозит 5,000€ перед зачислением.",
+        "source_url": "https://www.edhec.edu/en/programmes/bba/admissions-and-tuition-fees/tuition-fees-and-scholarships",
+        "excerpt": "Business Management track: 15,900€/year* Global Business track: 24,900€/year* … Tuition fees applicable for the 2027 intake and covering the full duration of the programme, before the application of any scholarships. … A deposit of 5,000€ must be paid by credit card prior to enrollment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-edhec-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии только для иностранных студентов: Excellence — до 25% общей платы при подаче в Round 1 или 2; High Honours — €8,000 при невзвешенном GPA 3.80.",
+        "source_url": "https://www.edhec.edu/en/programmes/bba/admissions-and-tuition-fees/tuition-fees-and-scholarships",
+        "excerpt": "scholarships for international students only. … Excellence Scholarships Up to 25% of the total tuition fees If you apply to round 1 or round 2 of our international session … High Honours Scholarships €8,000 EDHEC offers High Honours Scholarship to candidates with a 3.80 cumulative unweighted GPA",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-emlyon",
+    "name": "emlyon business school — Global BBA",
+    "aliases": [
+      "emlyon",
+      "emlyon business school",
+      "EM Lyon",
+      "EM Lyon Business School",
+      "emlyon Global BBA",
+      "ЭмЛион",
+      "Эм Лион",
+      "Бизнес-школа EM Lyon",
+      "EMLyon"
+    ],
+    "country": "FR",
+    "city": "Лион",
+    "site": "https://em-lyon.com",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-emlyon-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На 1-й курс Global BBA поступают через полностью онлайн-отбор: онлайн-заявка с документами; для иностранного аттестата онлайн-тесты — когнитивный, на общие знания и поведенческий.",
+        "source_url": "https://em-lyon.com/en/student/bachelor/global-bba",
+        "excerpt": "Enter emlyon business school via a full online admission test : Step 1: Complete your online application and submit the required supporting documents. … For first-year applicants with an international qualification, the online assessments include three components: a cognitive test, a general knowledge test, and a behavioral assessment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-emlyon-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (старт — сентябрь 2027): сессии отбора с ноября 2026 по июль 2027; принятым в первой сессии иностранцам — скидка 10% на обучение.",
+        "source_url": "https://em-lyon.com/en/student/bachelor/global-bba",
+        "excerpt": "Format: Full-time (next intake: September 2027) … Admissions sessions are organized from November 2026 to July 2027. … emlyon waives a discount of 10% of the tuition fees for the admitted international students applying with the first session.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-emlyon-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Официальный тест по английскому нужен всем; минимального балла нет, кроме английского трека Global BBA на 1-м курсе и прямого поступления на 3-й курс — там нужен минимум B2.",
+        "source_url": "https://em-lyon.com/en/student/guides/admission-emlyon-bachelor-programs",
+        "excerpt": "an official English language test is required for all applicants. … No minimum score is required, except for applicants wishing to join the Global BBA English Track in Year 1 and candidates applying for direct entry into Year 3. In these cases, a minimum B2 level (CEFR) is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-emlyon-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Итог считается по весам: досье — 5, онлайн-тесты — 2, видеоинтервью — 3 (из 10).",
+        "source_url": "https://em-lyon.com/en/student/bachelor/global-bba",
+        "excerpt": "Assessment Weighting Application review: 5 Online assessments: 2 Video interview: 3 Total: 10",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-emlyon-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027, поступление на 1-й курс: €15,500 в год (€15,050 обучение + €450 административный сбор).",
+        "source_url": "https://em-lyon.com/en/student/bachelor/global-bba",
+        "excerpt": "For the 2027 intake: Admissions into 1st year: €15,500 / year (€15,050 tuition fees + €450 general administrative fees)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-emlyon-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия Dean's Choice покрывает до 35% платы за обучение и присуждается автоматически при рассмотрении заявки; ранним иностранным абитуриентам (первая сессия) — скидка 10%.",
+        "source_url": "https://em-lyon.com/en/student/guides/admission-emlyon-bachelor-programs",
+        "excerpt": "Dean's Choice Scholarship: up to 35% tuition coverage, awarded automatically during the admissions review Early Bird Discount: 10% tuition waiver for international students admitted in the first session",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-paris-cite",
+    "name": "Université Paris Cité",
+    "aliases": [
+      "Universite Paris Cite",
+      "Paris Cité University",
+      "Paris Cite University",
+      "Université de Paris",
+      "UPCité",
+      "Университет Париж Сите",
+      "Париж Сите",
+      "Paris Cité"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://u-paris.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-paris-cite-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы не из ЕС/ЕЭЗ/Швейцарии без французского бакалавра подают на 1-й курс licence предварительную заявку DAP: живущие вне Франции — «белое досье»; живущие в стране процедуры «Études en France» — через сайт Campus France своей страны.",
+        "source_url": "https://u-paris.fr/demande-dadmission-prealable/",
+        "excerpt": "DAP blanche : qui concerne les candidats souhaitant intégrer une 1ère année de licence non ressortissants de l’UE, de l’EEE, de Suisse et ne résidant pas en France … résidant dans l’un des pays* à procédure Etudes en France (EEF) doivent déposer leur candidature sur le site de l'espace Campus France correspondant à leur pays d'origine",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-cite-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 через DAP: досье берут с 1 октября по 15 декабря 2026 и сдают не позднее 15 декабря 2026; ответ — не позднее 30 апреля 2027, принять предложение — до 31 мая 2027.",
+        "source_url": "https://u-paris.fr/demande-dadmission-prealable/",
+        "excerpt": "Du 1er octobre 2026 au 15 décembre 2026 … Au plus tard le 15 décembre 2026 (le cachet de la poste faisant foi) … Les réponses parviendront à l'étudiant au plus tard le 30 avril 2027. Les candidats ayant reçu une proposition d’admission auront jusqu’au 31 mai 2027 pour donner une réponse.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-cite-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "В процедуре DAP есть тест по французскому (2 ч 25 мин: понимание письменной и устной речи, письмо), его организует France Education International; можно найти ближайший центр TCF.",
+        "source_url": "https://u-paris.fr/demande-dadmission-prealable/",
+        "excerpt": "Étape 4 : test de français Un examen d'une durée de 2h25 est prévu pour évaluer la compréhension écrite et orale de la langue française et apprécier l’expression écrite des candidats. L’organisation du test linguistique et sa correction relèvent de France Education International .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-cite-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Базовая плата за licence в 2026–2027 — 178 евро. При зачислении 2027–2028 все студенты не из ЕС могут платить дифференцированную плату, если нет освобождения (в 2026–2027 она составляла 2 902 € за licence).",
+        "source_url": "https://u-paris.fr/droits-dinscription-tarifs-exonerations/",
+        "excerpt": "Montant des droits 2026-2027 : 178 euros pour une inscription en licence … pour les inscriptions administratives 2027-2028. Tous les étudiants extracommunautaires sont désormais susceptibles d'être assujettis aux droits différenciés … – Inscription en licence : 2 902 €",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-paris-cite-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендиаты CROUS и правительства Франции (BGF Campus France) не платят дифференцированную плату.",
+        "source_url": "https://u-paris.fr/droits-dinscription-tarifs-exonerations/",
+        "excerpt": "Les boursiers CROUS, boursiers du gouvernement français (BGF campus France), pupille de la nation française ou pupille de la république française ne sont pas concernés par les droits différenciés.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-aup",
+    "name": "The American University of Paris",
+    "aliases": [
+      "American University of Paris",
+      "AUP",
+      "AUP Paris",
+      "Американский университет в Париже",
+      "Американский университет Парижа",
+      "Amerika universiteti Parij"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://www.aup.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-aup-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подать можно онлайн двумя способами: через портал AUP (сбор €50) или через Common Application (сбор $50), оба сбора не возвращаются.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/apply",
+        "excerpt": "We offer students two options to apply to the University, both of them online: AUP Application Portal - €50 non-refundable application fee Common Application - $50 non-refundable application fee",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний набор — раундами: Early Action до 15 ноября, Priority до 1 февраля (рекомендуется), Regular до 15 марта, после 1 апреля — поздний/международный раунд.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/apply",
+        "excerpt": "You’re strongly encouraged to apply by 1 February (Priority Admission). Fall Admission Review Rounds Application round deadline Early Action Admission by 15 November Priority Admission by 1 February Regular Admission by 15 March Late or International Admission after 1 April",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны: онлайн-анкета, личные эссе, внеучебная деятельность и опыт работы, две рекомендации, официальные транскрипты, тест по английскому; SAT/ACT — по желанию.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/apply",
+        "excerpt": "Online application form Personal statements Extracurricular activities and work experience Two letters of recommendation Official transcripts English language test SAT/ACT test scores (optional)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум: TOEFL iBT 88 (для тестов с 21 января 2026 — 4.5 по новой шкале), IELTS Academic 6.5, Cambridge First/Advanced/Proficiency — 176.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/apply",
+        "excerpt": "TOEFL – Internet Based Test (ibT) score requirements: For exams taken before January 21, 2026 : Minimum total score: 88 For exams taken o n or after January 21, 2026 : Minimum total score: 4.5 … IELTS - Academic Option, minimum score 6.5. … Cambridge English - First, Advanced, or Proficiency level, minimum score: 176.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "AUP — test optional: абитуриент сам решает, подавать ли SAT или ACT.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/apply",
+        "excerpt": "AUP is a test optional university and as such we allow applicants to decide themselves whether or not their SAT or ACT results accurately reflect their academic ability and potential.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027–2028 (поступление осенью 2027): обучение €39,616 за год (€19,808 за семестр), медицинский сбор €1,640, разовый сбор на развитие кампуса €900 — итого €42,156, плюс €500 за ориентацию.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/tuition-costs",
+        "excerpt": "2027-2028 Academic Year Fall Entry Fall 2027 Spring 2028 Academic Year Tuition €19,808 €19,808 €39,616 Health Fees* €820 €820 €1,640 Campus Development Fee** €900 €0 €900 Total*** €21,528 €20,628 €42,156 … ***A 500 Euros Orientation fee will be added to the total tuition fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aup-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "AUP ежегодно выделяет более €6 млн студентам всех национальностей; есть стипендии по заслугам (не зависят от нужды) и need-based скидки на обучение с учётом финансового положения семьи.",
+        "source_url": "https://www.aup.edu/admissions/undergraduate/scholarships-financial-aid",
+        "excerpt": "We award over €6 million every year to students of all nationalities … The awards below are based on your profile and background, not on financial need. … AUP processes need-based Tuition Awards drawing on the information included in the student’s admissions application and combining it with an evaluation of a family’s financial need.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-grenoble-alpes",
+    "name": "Université Grenoble Alpes",
+    "aliases": [
+      "Université Grenoble Alpes",
+      "Universite Grenoble Alpes",
+      "Grenoble Alpes University",
+      "University of Grenoble Alpes",
+      "Университет Гренобль-Альпы",
+      "Университет Гренобль Альпы",
+      "Гренобль-Альпы",
+      "Гренобльский университет",
+      "Grenobl Alp universiteti"
+    ],
+    "country": "FR",
+    "city": "Гренобль",
+    "site": "https://www.univ-grenoble-alpes.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-grenoble-alpes-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранец не из ЕЭЗ, живущий вне Франции, подаёт на 1-й курс бакалавриата через платформу «Études en France» (PEF), если его страна участвует в соглашении PEF; иначе — предварительная заявка «белое DAP».",
+        "source_url": "https://etudier.univ-grenoble-alpes.fr/en/apply-and-register/application/the-procedure-to-follow-based-on-your-situation/application-steps-to-follow-based-on-your-situation-1629987.kjsp",
+        "excerpt": "Your country is a party to the PEF Convention Given your situation, You must apply through the \"Portal for Studying in France\" app (PEF). … Your country is not a party to the PEF Convention Given your situation, You must submit a request for preliminary admission (White DAP).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-grenoble-alpes-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "«Белое DAP»: подать до 15 декабря 2026 через отдел культуры посольства Франции в стране проживания; ответ вузов — до 30 апреля 2027, ответ абитуриента — до 31 мая 2027.",
+        "source_url": "https://etudier.univ-grenoble-alpes.fr/en/apply-and-register/application/all-procedures/apply-with-a-preliminary-admission-application-from-dap-blanche/apply-for-a-training-program-with-a-preliminary-admission-application-dap-blanche-1615795.kjsp?RH=1756458402687",
+        "excerpt": "December 15, 2026 : Deadline for submitting your application. April 30, 2027 : Deadline for universities to respond. May 31, 2027 : Deadline to respond if you have been accepted. … Submit the \"white paper\" through the Cultural Affairs Office of the French Embassy in your country of residence.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-grenoble-alpes-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для DAP нужен тест TCF (кроме отдельных случаев); освобождает, например, сертификат DELF/DALF, если уровень (B2, C1…) соответствует требованию программы.",
+        "source_url": "https://etudier.univ-grenoble-alpes.fr/en/apply-and-register/application/all-procedures/apply-with-a-preliminary-admission-application-from-dap-blanche/apply-for-a-training-program-with-a-preliminary-admission-application-dap-blanche-1615795.kjsp?RH=1756458402687",
+        "excerpt": "The French Language Proficiency Test (TCF) is required , except in certain cases. … You must hold a French as a Foreign Language certificate (DELF or DALF), provided that your level (B2, C1, etc.) meets the requirements of your program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-grenoble-alpes-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026–2027: бакалавриат — 178 € (национальная плата) или €2,902 (дифференцированная плата, её обычно платят студенты не из ЕС/ЕЭЗ/Швейцарии).",
+        "source_url": "https://etudier.univ-grenoble-alpes.fr/en/apply-and-register/cost-of-education/registration-fees/the-amount-of-the-enrollment-fees-at-the-university-of-grenoble-alpes-1615749.kjsp",
+        "excerpt": "These higher fees are generally paid by students enrolled in bachelor’s and master’s programs who are not citizens of the European Union, the European Economic Area, Monaco, Andorra, Quebec, or Switzerland. … UGA Tuition and Fees for the 2026–2027 Academic Year … 178 € 167 € (*) €2,902 €1,934 (*)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-grenoble-alpes-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "По новому декрету освобождение от дифференцированной платы (вне автоматических случаев) дают по личным обстоятельствам студента, прежде всего финансовым; число освобождений постепенно ограничат 20% заявлений.",
+        "source_url": "https://www.univ-grenoble-alpes.fr/news/headlines/international-students-what-the-new-decree-changes-regarding-tuition-fees-at-uga-1775896.kjsp",
+        "excerpt": "For other situations, exemptions will from now on have to be granted on the basis of the personal circumstances of the student who has applied for an exemption, in particular their financial resources. The decree also provides for a gradual cap on the number of exemptions that may be granted, with a limit ultimately set at 20% of applications.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-lyon1",
+    "name": "Université Claude Bernard Lyon 1",
+    "aliases": [
+      "Lyon 1",
+      "Lyon 1 University",
+      "Université Lyon 1",
+      "Universite Claude Bernard Lyon 1",
+      "Claude Bernard University Lyon 1",
+      "UCBL",
+      "Лион 1",
+      "Лион-1",
+      "Университет Лион 1",
+      "Университет Клода Бернара",
+      "Университет Клод Бернар Лион 1"
+    ],
+    "country": "FR",
+    "city": "Лион",
+    "site": "https://www.univ-lyon1.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-lyon1-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Живущие в стране процедуры «Études en France» подают на 1-й курс через досье DAP на сервере «Études en France» (с октября до середины декабря). Для живущих в стране вне этой процедуры на набор 2027–2028 ни одна программа 1-го курса licence для DAP не открыта.",
+        "source_url": "https://www.univ-lyon1.fr/formation/candidatures-et-inscriptions/inscription-candidats-internationaux-hors-echange-comment-candidater-1",
+        "excerpt": "suivre la procédure Campusfrance / Etudes en France du dossier DAP par CAMPUSFRANCE sur le serveur Etudes en France (dossier dématérialisé) – ouverte d'octobre à mi-décembre . … dans un pays ne relevant pas du dispositif Campusfrance / Etudes En France : Pour la rentrée 2027-2028, aucune formation de première année de licence n'est ouverte aux DAP.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lyon1-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для всех программ на французском иностранцы подтверждают французский B2 — например, TCF tout public уровня 4 или DELF B2; B2 — необходимое, но не достаточное условие.",
+        "source_url": "https://www.univ-lyon1.fr/formation/candidatures-et-inscriptions/inscription-candidats-internationaux-hors-echange-comment-candidater-1",
+        "excerpt": "Pour toutes les formations dispensées en langue française, l’université Claude Bernard LYON 1 exige de tous les candidats étrangers de justifier du niveau de langue française B2 … certification TCF tout public niveau 4 … ou diplôme DELF tout public B2 … Ce niveau de français est une condition nécessaire mais non suffisante",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lyon1-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Заявки обычно готовят за год: подача — с октября по декабрь на сентябрь следующего года.",
+        "source_url": "https://www.univ-lyon1.fr/formation/candidatures-et-inscriptions/inscription-candidats-internationaux-hors-echange-comment-candidater-1",
+        "excerpt": "Une candidature se prépare en général un an à l'avance : les candidatures se font d'octobre à décembre pour le mois de septembre suivant (début de l'année universitaire).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lyon1-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Дифференцированная плата (для студентов не из ЕС) в 2026–2027: licence — 2 902 € в год.",
+        "source_url": "https://www.univ-lyon1.fr/formation/candidatures-et-inscriptions/etudiantes-et-etudiants-internationaux-droits-dinscription-differencies-et-exonerations",
+        "excerpt": "Les montants des droits différenciés applicables en 2026-2027 sont les suivants : Inscription en licence : 2 902 €",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lyon1-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Университет может дать полное или частичное освобождение от дифференцированной платы в пределах квоты 30% (2026–2027); заявление подают на портале eCandidat.",
+        "source_url": "https://www.univ-lyon1.fr/formation/candidatures-et-inscriptions/etudiantes-et-etudiants-internationaux-droits-dinscription-differencies-et-exonerations",
+        "excerpt": "l'Université peut accorder des exonérations totales ou partielles des droits d'inscription différenciés dans la limite du quota de 30% fixé par la réglementation pour l'année universitaire 2026-2027. … déposer une demande sur le portail eCandidat … Les premières réponses seront communiquées via la plateforme eCandidat",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-strasbourg",
+    "name": "Université de Strasbourg",
+    "aliases": [
+      "University of Strasbourg",
+      "Universite de Strasbourg",
+      "Unistra",
+      "Страсбургский университет",
+      "Университет Страсбурга",
+      "Strasburg universiteti"
+    ],
+    "country": "FR",
+    "city": "Страсбург",
+    "site": "https://www.unistra.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-strasbourg-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Кандидат не из ЕС/ЕЭЗ/Швейцарии подаёт на 1-й курс licence досье DAP: из страны процедуры «Études en France» — онлайн через платформу Campus France, из других стран — «белое досье» в отдел сотрудничества и культуры посольства Франции (пример — юридический факультет).",
+        "source_url": "https://droit.unistra.fr/scolarite/procedures-dadmission/admission-en-1re-annee-de-licence/",
+        "excerpt": "Le candidat doit constituer un dossier de Demande d'Admission Préalable (DAP) . … relevant de la procédure Études en France) : La procédure s’effectue en ligne via la plateforme Campus France . … utiliser le dossier blanc et le transmettre complet au \"service de coopération et d'action culturelle\" de l'ambassade de France de votre pays.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-strasbourg-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "DAP на юридический факультет (набор 2027): досье открываются 1 октября 2026, срок подачи — 15 декабря 2026; ответ — не позднее 30 апреля 2027, подтверждение выбора — 31 мая 2027.",
+        "source_url": "https://droit.unistra.fr/scolarite/procedures-dadmission/admission-en-1re-annee-de-licence/",
+        "excerpt": "Ouverture des dossiers : 1 er octobre 2026 Date limite de dépôt des dossiers : 15 décembre 2026 … Réponse de l’université : Au plus tard le 30 avril 2027 Confirmation de votre choix : Le 31 mai 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-strasbourg-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для DAP обычно нужен тест по французскому (TCF DAP или равноценный), кроме освобождённых — например, с DELF B2 или DALF.",
+        "source_url": "https://droit.unistra.fr/scolarite/procedures-dadmission/admission-en-1re-annee-de-licence/",
+        "excerpt": "Test de langue : Un test de maîtrise du français (TCF DAP ou équivalent) est généralement requis, sauf en cas de dispense (titulaires du DELF B2, DALF, etc.).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-strasbourg-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026–2027, licence: обычная плата — 178 €, дифференцированная (для большинства студентов не из ЕС/ЕЭЗ/Швейцарии без освобождения) — 2902 € в год.",
+        "source_url": "https://www.unistra.fr/fr/droits-dinscription",
+        "excerpt": "Droits obligatoires 2026-2027 … Diplôme national relevant du cycle de licence Formations concernées Taux normal Taux normal droits différenciés … Capacité en droit 178 € 2902 € 118 € 1934 €",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-strasbourg-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Студенты не из ЕС в принципе платят дифференцированную плату, если нет освобождения; можно подать на индивидуальное освобождение в президиум университета — заявление рассматривает комиссия по освобождениям.",
+        "source_url": "https://www.unistra.fr/fr/droits-dinscription",
+        "excerpt": "sont en principe redevables du paiement des droits différenciés à moins de bénéficier d'une exonération. … Il est également possible de solliciter une exonération individuelle auprès de la Présidence de l'Université. Cette demande sera instruite par la commission d'exonération de l'Université.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-aix-marseille",
+    "name": "Aix-Marseille Université",
+    "aliases": [
+      "Aix-Marseille University",
+      "Aix Marseille Universite",
+      "Université d'Aix-Marseille",
+      "Экс-Марсельский университет",
+      "Университет Экс-Марсель",
+      "Университет Экс-Марселя"
+    ],
+    "country": "FR",
+    "city": "Марсель / Экс-ан-Прованс",
+    "site": "https://www.univ-amu.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-aix-marseille-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Предварительная заявка DAP обязательна для иностранцев с аттестатом, полученным вне ЕС, при первом поступлении на 1-й курс бакалавриата; живущие за границей подают «белое» DAP (онлайн через Campus France или на бумаге).",
+        "source_url": "https://feg.univ-amu.fr/en/application-registration/application/pre-admission-application-dap",
+        "excerpt": "The application for prior admission (DAP ) is compulsory for foreign students , holders (or future holders) of a foreign secondary school diploma obtained outside the EU … applying for a first enrolment in the first year of the Bachelor's degree (L1 ). … a blank DAP file (through the dematerialised procedure or not) if you reside abroad .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aix-marseille-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет наук, набор 2027: живущие в стране вне процедуры «Études en France» сдают «белое» DAP в отдел сотрудничества и культуры (SCAC) посольства Франции не позднее 15 января 2027.",
+        "source_url": "https://sciences.univ-amu.fr/en/applications-enrolment/apply/application-for-provisional-admission",
+        "excerpt": "international students residing in a country outside the CEF who hold a foreign secondary school leaving certificate … You must return the completed application to the Service for Cooperation and Cultural Action (SCAC) at the French Embassy by 15 January 2027 at the latest .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aix-marseille-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Живущие в стране процедуры «Études en France» (CEF) с иностранным аттестатом подают на 1-й курс через полностью онлайн-платформу «Études en France» — она ведёт все шаги до заявления на визу.",
+        "source_url": "https://sciences.univ-amu.fr/en/applications-enrolment/apply/application-for-provisional-admission",
+        "excerpt": "International student residing in a country with the ‘Etudes en France’ application process – DAP Etudes en France to gain entry to L1 … The Études en France platform is entirely online and allows you to manage all the steps involved in enrolling at a higher education institution, right up to applying for a visa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aix-marseille-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "В зависимости от ситуации кандидату DAP может понадобиться тест на знание французского TCF (сессия TCF-DAP в университете).",
+        "source_url": "https://sciences.univ-amu.fr/en/applications-enrolment/apply/application-for-provisional-admission",
+        "excerpt": "Please note: depending on your circumstances, you may be required to sit a French language proficiency test, the TCF. … The TCF-DAP session for the University of Aix-Marseille will be held on a date to be confirmed",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-aix-marseille-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "После декрета от 19 мая 2026 дифференцированную плату не платят только перечисленные категории; полностью от платы освобождены стипендиаты правительства Франции.",
+        "source_url": "https://sciences.univ-amu.fr/fr/actualites/droits-differencies",
+        "excerpt": "Le décret n° 2026-385 du 19 mai 2026 relatif aux modalités d’exonération des droits d’inscription des étudiants étrangers … Désormais seuls les profils suivants ne sont pas assujettis aux droits d'inscription différenciés … Boursiers : Les boursiers du gouvernement français.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-montpellier",
+    "name": "Université de Montpellier",
+    "aliases": [
+      "University of Montpellier",
+      "Universite de Montpellier",
+      "Montpellier University",
+      "Университет Монпелье",
+      "Монпельеский университет",
+      "Monpele universiteti"
+    ],
+    "country": "FR",
+    "city": "Монпелье",
+    "site": "https://www.umontpellier.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-montpellier-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет наук, 1-й курс бакалавриата, иностранцы с иностранным аттестатом, живущие за границей: приём заявок с 1 октября 2026; из стран списка — онлайн через campusfrance.org до 15 декабря 2026, из остальных — бумажное «белое досье».",
+        "source_url": "https://sciences.edu.umontpellier.fr/en/relations-internationales/etudiants-hors-programmes-dechanges-in-individual-enrolment/",
+        "excerpt": "Foreign applicants who hold a foreign degree and reside abroad The registration period begins on October 1, 2026 … www.campusfrance.org Registration deadline: December 15, 2026 – Or by using the paper form (white form) available below, if the applicant is a resident of a country not included in the list above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-montpellier-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом нужно соответствовать требованиям для поступления в вуз в стране, где получен аттестат, и подтвердить подходящий уровень французского экзаменом.",
+        "source_url": "https://sciences.edu.umontpellier.fr/en/relations-internationales/etudiants-hors-programmes-dechanges-in-individual-enrolment/",
+        "excerpt": "To gain admission to higher education in France with a foreign degree, you must: Have met the requirements for admission to higher education in the country where you earned your high school diploma Demonstrate a level of proficiency in French appropriate for the intended program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-montpellier-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Уровень французского проверяют экзаменом: B2 по TCF или равноценный; большинство курсов факультета наук — на французском.",
+        "source_url": "https://sciences.edu.umontpellier.fr/en/relations-internationales/etudiants-hors-programmes-dechanges-in-individual-enrolment/",
+        "excerpt": "This level is verified through an exam. Level B2 on the TCF (Test de Connaissance du Français) or its equivalent. … Most courses in the Faculty of Sciences are taught in French.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-montpellier-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Юридический факультет: живущие в стране процедуры «Études en France» подают через сайт «Espace Études en France»; из других стран для 1-го курса бакалавриата нужна предварительная заявка DAP.",
+        "source_url": "https://droit.edu.umontpellier.fr/en/scolarite/inscription/",
+        "excerpt": "country covered by the “Études en France” program: You must submit your application through the “Espace Études en France” website … You are a resident of a country not covered by the “Études en France” program: To enroll in the first year of a bachelor’s degree program at a French university, an application for preliminary admission (DAP)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-montpellier-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Licence: национальная плата — 178 €, дифференцированная (для студентов не из ЕС) — 2 902 € в год.",
+        "source_url": "https://www.umontpellier.fr/wp-content/uploads/2026/07/droits-differencies.pdf",
+        "excerpt": "Je paie les droits d’inscription nationaux Licence : 178 € - Master : 255 € fixés en fonction de l’arrêté des droits … Je paie les droits d’inscription différenciés Licence : 2 902 € Master : 3 950 €",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-montpellier-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "От дифференцированной платы освобождены по праву, в частности, стипендиаты; после зачисления можно запросить освобождение из-за личной ситуации.",
+        "source_url": "https://www.umontpellier.fr/wp-content/uploads/2026/07/droits-differencies.pdf",
+        "excerpt": "Je peux être exonéré de plein droit dans une des situations suivantes : boursier, pupille … Suite à mon inscription, en raison de ma situation personnelle, je peux demander une exonération des droits d’inscription",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-bordeaux",
+    "name": "Université de Bordeaux",
+    "aliases": [
+      "University of Bordeaux",
+      "Universite de Bordeaux",
+      "Bordeaux University",
+      "Бордоский университет",
+      "Университет Бордо",
+      "Bordo universiteti"
+    ],
+    "country": "FR",
+    "city": "Бордо",
+    "site": "https://www.u-bordeaux.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-bordeaux-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "1-й курс: живущий вне Франции отправляет «белое» досье с документами в культурный отдел дипмиссии Франции в стране проживания до 15 декабря; для стран со службой «Études en France» (CEF) — отдельная онлайн-заявка «Studies in France».",
+        "source_url": "https://www.u-bordeaux.fr/en/international/come-to-bordeaux/international-students/applying-for-admission",
+        "excerpt": "Send the \"white\" application (in French) together with the required supporting documents to the cultural department of the diplomatic post in your place of residence before 15 th December. … A dedicated \" Studies in France \" application is available for applicants from the following countries",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-bordeaux-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для «белого» досье на 1-й курс нужен аттестат (полученный или ожидаемый), дающий право поступать в вуз в своей стране; перед подачей нужно проверить требуемый уровень французского.",
+        "source_url": "https://www.u-bordeaux.fr/en/international/come-to-bordeaux/international-students/applying-for-admission",
+        "excerpt": "are preparing or hold a diploma qualifying you to enter higher education in your country of origin … Check all the important information BEFORE applying: level of French required, registration fees, residence permit, budget, etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-bordeaux-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат: базовая плата — 178 €, для иностранных студентов не из ЕС — 2 902 € в год (суммы опубликованы правительством 23 июня 2026).",
+        "source_url": "https://www.u-bordeaux.fr/en/education/admissions/tuition-fees/international-non-eu-students",
+        "excerpt": "178 &euro; 255 &euro; 398 &euro; International non-EU students 2 902 &euro; 3 950 &euro; 398 &euro; Fee amounts published on June 23 rd 2026 by the French government.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-bordeaux-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "В зависимости от обстоятельств студент не из ЕС может получить частичное освобождение — тогда он платит как студенты из Франции и ЕС.",
+        "source_url": "https://www.u-bordeaux.fr/en/education/admissions/tuition-fees/international-non-eu-students",
+        "excerpt": "Depending on your circumstances, you may be eligible for a partial exemption from the specific international student fees. If your application is approved, you will pay the same tuition fees as French and European Union students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-toulouse-capitole",
+    "name": "Université Toulouse Capitole",
+    "aliases": [
+      "Toulouse Capitole University",
+      "Universite Toulouse Capitole",
+      "Université Toulouse 1 Capitole",
+      "Toulouse 1 Capitole",
+      "UT Capitole",
+      "UT1 Capitole",
+      "Тулуза Капитоль",
+      "Университет Тулуза Капитоль",
+      "Университет Тулуза 1"
+    ],
+    "country": "FR",
+    "city": "Тулуза",
+    "site": "https://www.ut-capitole.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-toulouse-capitole-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранец не из ЕС на 1-й курс licence: из стран процедуры «Études en France» — обязательно через Espace Campus France страны, остальные — «белое досье» в SCAC посольства Франции в стране проживания; срок — до 15 декабря перед началом учебного года.",
+        "source_url": "https://www.ut-capitole.fr/accueil/formations/candidater-et-sinscrire/titulaire-dun-diplome-etranger/candidatures-en-1ere-annee-licence-etudiant-non-europeen-residant-a-letranger-dossier-blanc-ou-campus-france",
+        "excerpt": "Doivent OBLIGATOIREMENT prendre contact avec l'Espace Campus France … Pour les autres étudiants: Ils doivent prendre contact avec le service de coopération et d'action culturelle (SCAC) de l'Ambassade de France implanté dans le pays de résidence, et déposer leur dossier Blanc avant le 15 décembre qui précède la rentrée universitaire.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-toulouse-capitole-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом нужно индивидуальное разрешение на зачисление; на окончательную регистрацию приезжают с долгосрочной визой и оригиналами документов об образовании.",
+        "source_url": "https://www.ut-capitole.fr/accueil/formations/candidater-et-sinscrire/titulaire-dun-diplome-etranger/candidatures-en-1ere-annee-licence-etudiant-non-europeen-residant-a-letranger-dossier-blanc-ou-campus-france",
+        "excerpt": "Le titulaire d'un diplôme ETRANGER doit obtenir une AUTORISATION INDIVIDUELLE D'ADMISSION, et rejoindre l'établissement aux dates indiquées, muni d'un VISA DE LONG SEJOUR (sauf les ressortissants de l'Union Européenne) et des ATTESTATIONS ORIGINALES d'études",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-toulouse-capitole-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Уровень французского проверяют тестом TCF; от TCF освобождены, в частности, обладатели DALF C1/C2 и DELF B2.",
+        "source_url": "https://www.ut-capitole.fr/accueil/formations/candidater-et-sinscrire/titulaire-dun-diplome-etranger/niveau-de-francais",
+        "excerpt": "Le niveau linguistique des candidats sera vérifié par un test de connaissances du français (TCF). … les titulaires du DALF niveaux C1 et C2, du DELF niveau B2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-toulouse-capitole-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026/2027, бакалавриат: 178 € для студентов из Франции и ЕС, 2902 € для иностранных студентов не из ЕС (включая взнос в библиотеку €34).",
+        "source_url": "https://www.ut-capitole.fr/home/international/international-student-registration-fees",
+        "excerpt": "Fees for the 2026 / 2027 academic year Bachelor Master registration fees for French and European students 178 €* 255 €* registration fees for non-EU international students 2902 €* 3950 €* * including membership of the Library at a cost of €34",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-lille",
+    "name": "Université de Lille",
+    "aliases": [
+      "University of Lille",
+      "Universite de Lille",
+      "Lille University",
+      "Лилльский университет",
+      "Университет Лилля",
+      "Lill universiteti"
+    ],
+    "country": "FR",
+    "city": "Лилль",
+    "site": "https://www.univ-lille.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-lille-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На 1-й курс licence (пример — Économie et gestion, трек ISIEM) тем, кто не подаёт через Parcoursup (иностранцы не из ЕС с иностранным аттестатом), нужна предварительная заявка DAP на сайте международного отдела университета.",
+        "source_url": "https://formation.univ-lille.fr/fr/offre-de-formation/licence-lmd-XA/licence-economie-et-gestion-MG002369/international-studies-in-economics-and-management-MX002373.html",
+        "excerpt": "Vous ne relevez pas du public visé par Parcoursup : Vous devez constituer une demande d'admission préalable (DAP) sur : https://international.univ-lille.fr/venir-a-luniversite/etudiantes/horsprogramme-dechange/",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lille-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Трек International Studies in Economics and Management (ISIEM) licence «Экономика и менеджмент» — двуязычный (английский и французский), селективный, около 35 студентов с хорошим английским.",
+        "source_url": "https://formation.univ-lille.fr/fr/offre-de-formation/licence-lmd-XA/licence-economie-et-gestion-MG002369/international-studies-in-economics-and-management-MX002373.html",
+        "excerpt": "Le parcours International Studies in Economics and Management (ISIEM) est un parcours bilingue anglais-français de la licence Économie et Gestion. Sélectif et à capacité restreinte, il accueille environ 35 étudiant·es de bon niveau en anglais",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lille-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на французском при поступлении нужно подтвердить уровень B2 (требование зависит от программы).",
+        "source_url": "https://international.univ-lille.fr/venir-a-luniversite-de-lille/je-suis-etudiant/hors-programme-dechange",
+        "excerpt": "Quel niveau de français avoir au moment de la candidature et à l’entrée à l’université ? Tout dépend de la formation que vous allez intégrer, mais pour les formations en français, vous devez justifier un niveau B2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-lille-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Комиссия по освобождениям рассматривает социальную и личную ситуацию и может предложить полное или частичное освобождение студентам с дифференцированной платой; на 2026/2027 для licence заявки — до 31 октября 2026.",
+        "source_url": "https://www.univ-lille.fr/formation/exoneration",
+        "excerpt": "La commission examine la situation sociale et personnelle des étudiant.e.s et peut proposer une exonération totale ou partielle pour les étudiants soumis aux frais différenciés. … Les demandes d’exonération des droits d’inscription pour l’année 2026-2027 sont à envoyer : avant le 31 octobre 2026 pour les inscriptions en : Licence",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-cote-dazur",
+    "name": "Université Côte d'Azur",
+    "aliases": [
+      "Universite Cote d'Azur",
+      "Côte d'Azur University",
+      "Cote d'Azur University",
+      "University of Côte d'Azur",
+      "Université de Nice",
+      "University of Nice Sophia Antipolis",
+      "Университет Лазурного Берега",
+      "Университет Кот-д'Азюр",
+      "Университет Ниццы"
+    ],
+    "country": "FR",
+    "city": "Ницца",
+    "site": "https://univ-cotedazur.fr",
+    "domains": [
+      "univ-cotedazur.eu"
+    ],
+    "facts": [
+      {
+        "id": "fr-cote-dazur-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "DAP обязательна для всех иностранцев с аттестатом из-за пределов ЕС при поступлении на 1-й курс licence; готовое «белое» DAP подают по записи в посольство Франции в стране проживания.",
+        "source_url": "https://univ-cotedazur.eu/attending-universite-cote-dazur/attending-as-a-student/registering-at-universite-cote-dazur",
+        "excerpt": "The DAP (Demande d'Admission Préalable) procedure is compulsory for all international students who hold a secondary school leaving certificate from outside the European Union and who wish to enrol at the University in the first year of a bachelor's degree (L1). … contact the French embassy in your country of residence to make an appointment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-cote-dazur-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "«Белое» DAP (для живущих в стране вне процедуры «Études en France») на сентябрьский набор: кампания с 1 октября по 15 декабря предыдущего года.",
+        "source_url": "https://univ-cotedazur.eu/attending-universite-cote-dazur/attending-as-a-student/registering-at-universite-cote-dazur",
+        "excerpt": "who are residing in a country not covered by the Études en France procedure and wish to enrol at the University in the first year of a licence (L1). … For admission in September, the dates for the application campaign are from 1 October to 15 December of the previous year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-cote-dazur-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026/2027, licence MIASHS (пример): граждане Франции и ЕС — 178 евро в год + CVEC; иностранцы не из ЕС (если нет освобождения по закону) — 2 902 евро в год + CVEC.",
+        "source_url": "https://univ-cotedazur.fr/formation/offre-de-formation/parcours-de-licence/licence-mass",
+        "excerpt": "Année universitaire 2026/2027 Étudiants français et ressortissants communautaires * : frais d'inscription de 178 euros par an + CVEC Étudiants étrangers extra-communautaires (sauf cas de non-assujettissement et exonérations prévues par la loi) : 2 902 euros/an + CVEC",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-cote-dazur-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата зависит от программы: например, двойная licence «математика — физика» в 2026/2027 для иностранцев не из ЕС — 3 020 евро в год + CVEC (для граждан ЕС — 296 евро).",
+        "source_url": "https://univ-cotedazur.fr/formation/offre-de-formation/double-licence-mathematiques-physique",
+        "excerpt": "Année universitaire 2026/2027 Etudiants français et ressortissants communautaires * : frais d'inscription de 296 euros par an + CVEC Etudiants étrangers extra-communautaires (sauf cas de non-assujettissement et exonérations prévues par la loi) : 3 020 euros/an + CVEC",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-sorbonne-nouvelle",
+    "name": "Université Sorbonne Nouvelle (Paris 3)",
+    "aliases": [
+      "Sorbonne Nouvelle",
+      "Sorbonne Nouvelle University",
+      "Université Sorbonne Nouvelle",
+      "Paris 3",
+      "Paris III",
+      "Sorbonne Nouvelle Paris 3",
+      "Новая Сорбонна",
+      "Сорбонна Нувель",
+      "Париж 3",
+      "Париж-3"
+    ],
+    "country": "FR",
+    "city": "Париж",
+    "site": "https://www.sorbonne-nouvelle.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-sorbonne-nouvelle-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для учёбы нужен французский B2 или C1 в зависимости от программы; подтверждение — DALF C1/C2, DELF B2 или TCF B2 (не меньше 10/20 за письменную часть).",
+        "source_url": "https://www.sorbonne-nouvelle.fr/procedure-de-candidature-en-1ere-annee-de-licence-l1-etudiants-internationaux-individuels-779632.kjsp?RH=1248098305165",
+        "excerpt": "A la Sorbonne Nouvelle, un niveau de français B2 ou C1 est nécessaire pour suivre les cours, en fonction de la formation visée. Vous devez justifier de votre connaissance du français et présenter une attestation de votre niveau de langue : DALF C1 ou C2 DELF B2 TCF B2 (avec un minimum de 10/20 à l'écrit)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-nouvelle-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "1-й курс licence: живущие в стране процедуры «Études en France» с иностранным аттестатом подают DAP онлайн на платформе «Études en France»; живущие в стране вне этой процедуры — DAP «белое досье» в отдел сотрудничества и культуры посольства Франции.",
+        "source_url": "https://www.sorbonne-nouvelle.fr/procedure-de-candidature-en-1ere-annee-de-licence-l1-etudiants-internationaux-individuels-779632.kjsp?RH=1248098305165",
+        "excerpt": "vous devrez effectuer une Demande d'Admission Préalable (DAP) et suivre la procédure \"Etudes en France\" . La DAP se fait en ligne depuis la plateforme \"Études en France\". … Vous résidez dans un pays ne relevant pas de la procédure Etudes en France (EeF) : Dossier Blanc Vous devez déposer une Demande d'Admission Préalable (DAP) Dossier Blanc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-nouvelle-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Тем, кто не из Европы и живёт в стране вне процедуры «Études en France», подавать — с начала октября до середины декабря перед учебным годом начала учёбы.",
+        "source_url": "https://www.sorbonne-nouvelle.fr/procedure-de-candidature-en-1ere-annee-de-licence-l1-etudiants-internationaux-individuels-779632.kjsp?RH=1248098305165",
+        "excerpt": "Vous n'êtes ni européen ni dans un pays relevant de la procédure Etudes en France (EeF) [Candidatez entre début octobre et mi-décembre précédant l'année universitaire durant laquelle vous souhaitez débuter vos études en France]",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-sorbonne-nouvelle-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "DAP обязательна для иностранцев с иностранным аттестатом при первом поступлении на 1-й курс licence; «белые» DAP и электронные заявки Campus France культурные службы пересылают в университет первого выбора.",
+        "source_url": "https://www.sorbonne-nouvelle.fr/demande-d-admission-prealable-dap-pour-les-etudiants-etrangers-candidats-a-une-licence-1-141103.kjsp?RH=1308060048649",
+        "excerpt": "est obligatoire pour les étudiants étrangers, titulaires (ou futur titulaires) d'un diplôme étranger de fin d'études secondaires et sollicitant une première inscription en 1ère de Licence (L1) . … DAP blancs et les candidatures électroniques Campus-France sont transmis directement par les services culturels à l'université de votre 1er choix.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-nantes",
+    "name": "Nantes Université",
+    "aliases": [
+      "Université de Nantes",
+      "Universite de Nantes",
+      "University of Nantes",
+      "Nantes University",
+      "Нантский университет",
+      "Университет Нанта",
+      "Nant universiteti"
+    ],
+    "country": "FR",
+    "city": "Нант",
+    "site": "https://www.univ-nantes.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-nantes-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2027, 1-й курс (Licence 1, BUT): из стран процедуры «Études en France» — электронная заявка только через платформу «Études en France» с 1 октября по 15 декабря 2026; из остальных стран вне ЕЭЗ — досье DAP в тот же период.",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/regular-admissions",
+        "excerpt": "Complete your electronic application only through the Etudes en France platform . Licence 1, BUT : Application from OCTOBER 1 TO DECEMBER 15, 2026 … You do not live in a country covered by the Etudes en France procedure … Licence 1: Complete a pre-admission application (DAP) file APPLICATION FROM OCTOBER 1 TO DECEMBER 15, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-nantes-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На 1-й курс (Licence 1) закрыт приём заявок по программам: здравоохранение, психология, LEA и STAPS (спорт).",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/regular-admissions",
+        "excerpt": "Attention: the following courses are closed to applications (Licence 1): Health, Psychology, LEA and STAPS (Sport).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-nantes-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Досье DAP (для стран вне «Études en France») подают одним PDF-файлом только по e-mail на dap@univ-nantes.fr до 15 декабря 2026.",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/regular-admissions",
+        "excerpt": "The application file must be sent in ONE UNIQUE PDF FILE, exclusively by e-mail, before December 15, 2026 to: dap@univ-nantes.fr",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-nantes-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Почти всем кандидатам нужен платный тест TCF DAP: минимум уровень 4 (B2) и 14/20 за письменную часть; некоторые программы требуют больше (французский выше C1/C2 и/или английский B2).",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/regular-admissions",
+        "excerpt": "candidates must pass a paid language test, the TCF DAP; minimum grades required for admission to Nantes University: TCF Level 4 (B2) and 14/20 on the written expression test. … some courses impose additional criteria, such as a French level higher than the above-mentioned C1 or C2 and/or an English certification (B2).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-nantes-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Нужно соответствовать условиям поступления в вуз в стране аттестата и иметь средний балл аттестата не ниже 12/20; решающие критерии — академический и языковой уровень и связность профессионального проекта.",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/regular-admissions",
+        "excerpt": "have met the conditions for access to higher education in the country where the secondary school diploma was obtained; have a 12/20 BAC average or be a secondary school-leaving certificate with a grade of 12/20 or higher … The academic level, the linguistic level and the consistency of the professional project are decisive criteria",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-nantes-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат (Licence, BUT): национальная плата €178 или дифференцированная €2,902 в год (+ CVEC €105); с 2026–2027 освобождения строго ограничены, и больше иностранных студентов будут платить дифференцированную плату.",
+        "source_url": "https://english.univ-nantes.fr/education/admissions/tuition-fees-scholarships",
+        "excerpt": "It strictly limits and regulates the possibilities for exemption from the 2026-2027 academic year onwards . In practical terms, a greater number of international students will now be required to pay these differentiated fees. … BUT, Bachelor's, or Professional Bachelor's degree € 178 € 2,902 € 105",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "fr-rennes",
+    "name": "Université de Rennes",
+    "aliases": [
+      "University of Rennes",
+      "Universite de Rennes",
+      "Université Rennes 1",
+      "Rennes 1 University",
+      "Университет Ренна",
+      "Реннский университет",
+      "Renn universiteti"
+    ],
+    "country": "FR",
+    "city": "Ренн",
+    "site": "https://www.univ-rennes.fr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "fr-rennes-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "1-й курс бакалавриата, гражданин не из ЕС с иностранным аттестатом, страна процедуры «Études en France»: онлайн-заявка DAP, до 3 университетов на выбор.",
+        "source_url": "https://www.univ-rennes.fr/en/applying-first-year-bachelors-degree",
+        "excerpt": "Countries concerned by the \"Études en France\" procedure Non-UE Nationality Secondary School Diploma Procedure: Application for Prior Admission (DAP online) Online application Choices : up to 3 universities",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-rennes-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Вне процедуры «Études en France»: живущим за границей форму «белого досье» DAP выдаёт отдел сотрудничества и культуры (SCAC) посольства Франции в стране проживания.",
+        "source_url": "https://www.univ-rennes.fr/en/applying-first-year-bachelors-degree",
+        "excerpt": "Applying for the First Year of a Bachelor's Degree: out of the Etudes en France procedure Non-UE Nationality Secondary School Diploma … DAP - Dossier Blanc: for students living abroad, obtain the application from the French Service de Coopération et d'Action Culturelle (SCAC) in the country of residence",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "fr-rennes-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Ориентировочный график DAP: открытие в октябре, срок подачи — середина декабря, интервью в Espace Campus France — до середины марта, решение университета о приёме и частичном освобождении от платы — конец апреля, ответ абитуриента — конец мая.",
+        "source_url": "https://www.univ-rennes.fr/en/applying-first-year-bachelors-degree",
+        "excerpt": "Provisional timetable October : Opening of the application process Mid-December : Deadline for applications Mid-March : Deadline for interviews at the Espace Campus France … End of April : Institutional decision on application/partial fee waivers End of May: Student's decision deadline",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

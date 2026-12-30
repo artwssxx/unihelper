@@ -7,6 +7,7 @@ import { t } from "@/lib/i18n/ru";
 import { safeLink, type UniProfile, type UniProfileResponse, type UniRef } from "@/lib/uniProfile";
 import { External } from "@/components/icons";
 import StudentLife from "@/components/programs/StudentLife";
+import OfficialRequirements from "@/components/programs/OfficialRequirements";
 import { freshDeadlines } from "@/lib/deadlines";
 import { DEFAULT_LOCAL_MIN, LANG_NAME, langCertificates, programLangsFromText } from "@/lib/languages";
 
@@ -68,6 +69,7 @@ const money = (v: number | null) => (v == null ? "нет данных" : `$${v.t
 export default function UniDetails({ uni, compact = false, countryFacts = true }: { uni: UniRef; compact?: boolean; countryFacts?: boolean }) {
   return (
     <div className="space-y-5">
+      <OfficialRequirements uni={uni} />
       <StudentLife uni={uni} countryFacts={countryFacts} />
       <UniProfileView uni={uni} compact={compact} />
     </div>

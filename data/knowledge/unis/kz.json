@@ -1,0 +1,1520 @@
+[
+  {
+    "key": "kz-nu",
+    "name": "Nazarbayev University",
+    "aliases": [
+      "NU",
+      "Nazarbayev University",
+      "Назарбаев Университет",
+      "Назарбаев университет",
+      "Назарбаев Университеті",
+      "Nazarbaev University",
+      "Nazarbayev Universiteti",
+      "Назарбаев универ"
+    ],
+    "country": "KZ",
+    "city": "Астана",
+    "site": "https://nu.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-nu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы подают все заявки онлайн через портал admissions.nu.edu.kz; большинство программ начинается в осеннем семестре.",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "excerpt": "All applications are submitted through admissions.nu.edu.kz . … Most programs start in the fall semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На 2027–2028 учебный год приём заявок на NUFYP и бакалавриат открыт с 12 октября 2026 года (дата окончания — TBA); IELTS/TOEFL нужно прислать до 1 июня 2027 года.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
+        "excerpt": "For the 2027–2028 academic year: Application submission period: October 12, 2026 – TBA … For the 2027–2028 academic year: Deadline for submitting IELTS/TOEFL results to NU: June 1, 2027 (until 2 p.m Astana time)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Заявка на финансовую поддержку (набор 2027): в категории NUET, включая иностранцев, — до 15 декабря 2026 года; в остальных категориях (в том числе SAT/ACT) — до 2 февраля 2027 года.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
+        "excerpt": "\"NUET Applicants\" category (NUFYP and Undergraduate programs, including international applicants) : by December 15, 2026 (until 2 p.m Astana time); Other categories (Undergraduate programs and international applicants applying to the NUFYP under the \"SAT/ACT Applicants category\") : by February 2, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен IELTS 6.0 (Writing 6.0, остальные секции 5.5) или эквивалент TOEFL; IELTS Online, TOEFL iBT Home Edition и TOEFL PDT не принимаются.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
+        "excerpt": "English Proficiency Test IELTS – 6.0;* writing -6.0; reading & listening & speaking – 5.5 or the equivalent TOEFL score as posted on the ETS website; IELTS/TOEFL tests are considered without superscoring. … IELTS Online, TOEFL iBT Home Edition, and TOEFL PDT results are not considered;.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "При обычном (платном) приёме на бакалавриат академический результат — один из: GPA 4.0 из 5.0, Digital SAT 1240 или ACT 26, IB 27 баллов (HL 4, 4, 4), A-level не ниже BBB.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
+        "excerpt": "Academic Results (one of the results) GPA – 4.0 out of 5.0 Other grading scales shall be converted to a GPA 5.0 scale for equivalency. … Digital SAT: 1240 or ACT: 26 SAT/ACT certificates are considered without superscoring. … IB Diploma results: 27 total score and 4, 4, 4 for 3 subjects of HL",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для финансовой поддержки (гранта) нужен NUET от 120 баллов (не меньше 50 по математике и Critical Thinking); иностранцы могут вместо него подать Digital SAT от 1140 или ACT от 24. Сбор за NUET — 7 000 тенге.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
+        "excerpt": "NUET Fee – 7,000 KZT. … Minimum passing score to be eligible for a state grant – 120 in total for two subjects, while the minimum passing score for each of the subjects is 50. … Digital SAT: 1140 or ACT: 24 (ONLY FOR INTERNATIONAL APPLICANTS)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "NUFYP — годовая подготовительная программа к бакалавриату NU (IELTS 5.5 для поступления); она не обязательна: после школы можно поступать сразу на бакалавриат.",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
+        "excerpt": "NUFYP (Nazarbayev University Foundation Year Program) – a one-year intensive preparatory program for admission to the university’s undergraduate program Entry requirements Note English Proficiency Test IELTS – 5.5; … Admission to NUFYP after high school/college is optional. Applicants can enroll directly in the undergraduate program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Обучение на бакалавриате стоит $15 000 в год, на подготовительной программе (Foundation) — $12 000 (2026/2027 учебный год, одинаково для местных и иностранцев).",
+        "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/",
+        "excerpt": "The tuition fee for the Foundation Year Program is $12,000 for the 2026/2027 academic year for both local and international students. … The tuition fee for undergraduate programs is $15,000 for the 2026/2027 academic year for both local and international students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендия имени Абая Кунанбаева для лучших иностранных абитуриентов покрывает обучение, медстраховку и ежемесячную стипендию; все иностранцы рассматриваются на неё автоматически.",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "excerpt": "This scholarship covers the tuition fee, medical insurance, and a monthly stipend. … How can I receive the Abay Kunanbayev scholarship? All international applicants are considered automatically.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-nu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Приёмная комиссия каждой школы отбирает кандидатов на интервью — по видеосвязи или очно.",
+        "source_url": "https://nu.edu.kz/admissions/international-admission/international-admission_general/",
+        "excerpt": "Each school’s admission committee assesses eligible candidates and shortlists them for an interview. … Shortlisted candidates are invited to a video call or face-to-face interview with the admission committee.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-kaznu",
+    "name": "Al-Farabi Kazakh National University (KazNU)",
+    "aliases": [
+      "KazNU",
+      "Al-Farabi Kazakh National University",
+      "al-Farabi University",
+      "КазНУ",
+      "КазНУ им. аль-Фараби",
+      "КазНУ имени аль-Фараби",
+      "Казахский национальный университет имени аль-Фараби",
+      "Университет аль-Фараби",
+      "Әл-Фараби атындағы Қазақ ұлттық университеті",
+      "Al-Farobi nomidagi Qozog'iston milliy universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://www.kaznu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-kaznu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы подают документы онлайн через портал univer.kaznu.kz, лично в приёмную комиссию в Алматы или по почте international@kaznu.kz; регистрация открыта круглый год.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Registration is available all year round. … Register on the portal https://univer.kaznu.kz/abiturient_user/register/11 and get access to the online application form in the “Online Registration” section of your personal account and attach the necessary documents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Документы иностранцев принимаются с 15 мая по 30 июля (осенний набор) и с 16 октября по 5 декабря (весенний набор); поданные позже к конкурсу не допускаются.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Acceptance of documents for study for foreign applicants is carried out from May 15 to July 30 (autumn admission), from October 16 to December 5 (spring admission) of the calendar year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для бакалавриата иностранец сдаёт в вузе тест по языку и тест по профильному предмету; дату назначает представитель университета.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Next, a university representative will contact you and set a test date/interview 1) For the undergraduate level, you must pass a language proficiency test and a core subject test.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-language",
+        "field": "language",
+        "level": "all",
+        "text": "Обучение идёт на казахском, русском и английском; кто не знает языка обучения, автоматически зачисляется на подготовительный факультет.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Education is provided in three languages: Kazakh, Russian and English. If the applicant does not know one of the languages, then automatically is enrolled in the preparatory faculty",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-english",
+        "field": "english",
+        "level": "all",
+        "text": "На программы здравоохранения на английском иностранцев принимают по интервью, к которому допускают только с сертификатом: IELTS Academic от 5.0, TOEFL iBT от 35 или Duolingo от 80.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Admission of foreign citizens to study at al‑Farabi Kazakh National University in the field of Healthcare in English (for an educational grant or on a paid basis) is based on the results of an interview, only if there is a valid certificate confirming English proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен оригинал аттестата с нотариальным переводом на казахский (2 копии); переводы и нотариальное заверение делаются только в Казахстане, дипломы — с апостилем.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Diplomas must have an apostille. (Important: all documents must be translated and notarized in Kazakhstan!)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-documents-2",
+        "field": "documents",
+        "level": "all",
+        "text": "После приезда иностранец подаёт школьный аттестат на нострификацию и приносит справку ЦОН о том, что документы на неё поданы.",
+        "source_url": "https://welcome.kaznu.kz/en/17999/page",
+        "excerpt": "Submit documents to undergo the nostrification procedure for original school certificates. 4. A certificate from the Public Service Center stating that the documents have been submitted for nostrification.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы учатся платно, кроме поступающих по межправительственным соглашениям; этнические казахи без гражданства Казахстана платят по казахстанским ценам.",
+        "source_url": "https://welcome.kaznu.kz/en/19388/page",
+        "excerpt": "al-Farabi on a paid basis, with the exception of students applying on the basis of intergovernmental agreements. … *Persons of Kazakh nationality who are not citizens of the Republic of Kazakhstan are accepted at Kazakhstani prices",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-enu",
+    "name": "L.N. Gumilyov Eurasian National University (ENU)",
+    "aliases": [
+      "ENU",
+      "Gumilyov Eurasian National University",
+      "Eurasian National University",
+      "L.N. Gumilyov ENU",
+      "ЕНУ",
+      "ЕНУ им. Гумилёва",
+      "ЕНУ имени Гумилева",
+      "Евразийский национальный университет",
+      "Евразийский национальный университет имени Л. Н. Гумилёва",
+      "Л.Н. Гумилев атындағы Еуразия ұлттық университеті",
+      "ЕҰУ",
+      "Gumilyov nomidagi Yevroosiyo milliy universiteti"
+    ],
+    "country": "KZ",
+    "city": "Астана",
+    "site": "https://enu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-enu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают документы на платный бакалавриат для интервью онлайн через АИС Platonus (модуль «Абитуриент») или лично в приёмной комиссии в Астане; зачисление — очно.",
+        "source_url": "https://enu.kz/en/page/applicants/for-foreign-citizens",
+        "excerpt": "Online format Register in AIS Platonus, module «Applicant» - «Application for an interview» https://edu.enu.kz/registration.html … Enrollment is carried out in offline format.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-enu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для бакалавриата (год на странице не указан): документы — 1–31 марта или 15 июня – 25 июля, онлайн-интервью — 6–10 апреля или 14–26 июля, договор, оплата и зачисление — до 28 августа.",
+        "source_url": "https://enu.kz/en/page/applicants/for-foreign-citizens",
+        "excerpt": "Submission of documents – from March 1 to March 31 / June 15–July 25 Online interview – April 6 - 10 / July 14 - 26 Contract conclusion, payment, and enrollment: before August 28",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-enu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Иностранцев принимают по онлайн-интервью; ссылку присылают за день, программа интервью для иностранцев — на сайте нужного факультета.",
+        "source_url": "https://enu.kz/en/page/applicants/for-foreign-citizens",
+        "excerpt": "The link will be sent by the representative of the ENU Admissions Committee the day before the interview. Learn the Interview Program for foreigners by groups of educational programs on the website of the relevant faculty.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-enu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны заявление на имя ректора, документ об образовании и паспорт (при необходимости — с нотариальным переводом на казахский или русский), фото 3×4 и медсправка 075/у; для зачисления — ещё справка о платёжеспособности.",
+        "source_url": "https://enu.kz/en/page/applicants/for-foreign-citizens",
+        "excerpt": "2) The document on education (original, notarized translation into Kazakh or Russian, if necessary); 3) A copy of the passport (notarized translation into Kazakh or Russian, if necessary). … 7) A certificate confirming the solvency of foreign citizens.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-enu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы, зачисленные на платной основе, могут участвовать в конкурсе на стипендию «Кюльтегин» (бакалавриат — 2 места): бесплатное обучение, проживание и ежемесячная стипендия.",
+        "source_url": "https://enu.kz/en/page/applicants/for-foreign-citizens",
+        "excerpt": "foreign students enrolled on a contractual basis can participate in the competition for the award of the Kultegin scholarship (bachelor's degree - 2 places) and Gumilyov (Master's degree - 2 places). This scholarship provides free tuition, accommodation and a monthly scholarship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-enu-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Подготовительное отделение (Foundation) принимает иностранцев и этнических казахов и развивает казахский и русский языки по предметам, нужным для поступления в вуз.",
+        "source_url": "https://enu.kz/en/page/education/foundation",
+        "excerpt": "developing the language competencies (Kazakh and Russian languages) of foreign nationals, including ethnic Kazakhs, in subjects required for successful admission to higher education institutions.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-kimep",
+    "name": "KIMEP University",
+    "aliases": [
+      "KIMEP",
+      "KIMEP University",
+      "КИМЭП",
+      "Университет КИМЭП",
+      "КИМЭП Университеті",
+      "Кимеп",
+      "Kimep universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://www.kimep.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-kimep-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают онлайн-заявку на бакалавриат через портал абитуриента KIMEP (работает круглосуточно и круглый год); документы принимают на русском, казахском и английском или с нотариальным переводом на эти языки.",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/admission/high-school-graduates/",
+        "excerpt": "KIMEP University accepts applications in Russian, Kazakh and English, or – with the notarized translation into the listed languages … APPLY ON-LINE Portal for applicants is available 24/7, 365 days a year Fill in the online application at the applicants’ portal: https://www.kimep.kz/ext/application/online/en-US/",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На осенний семестр 2027 года документы на бакалавриат (граждане Казахстана и иностранцы) принимают с 16 октября 2026 по 15 августа 2027 года; занятия начинаются 25 августа 2027 года.",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/admission/application-deadlines/",
+        "excerpt": "2027 ж күзгі семестрге құжаттар тапсырудың ең соңғы мерзімі Бакалавриат бағдарламаларының студенттері (Қазақстан және шет елдер азаматтары) Құжаттар қабылдаудың басталуы 2026 ж 16 қазан Құжаттар қабылдаудың аяқталуы 2027 ж 15 тамыз",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обучение на английском; уровень Academic English (B2) для бакалавриата — IELTS Academic 5.5 (не ниже 5.0 по секциям), TOEFL iBT 51–66 или Duolingo от 95; при более низком результате — подготовительные уровни (UFA, UFC).",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/admission/high-school-graduates/",
+        "excerpt": "Undergraduate English Proficiency Requirements Level CEFR IELTS Academic TOEFL iBT* Duolingo PTE Academic Cambridge FCE (B2 First) LanguageCert Academic Academic English B2 5.5 (≥5.0 in each section) 51-66 (Reading 12-15; Listening 12-15; Speaking 17-18; Writing 14-18) 95+ (≥90 in each section)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Иностранец загружает аттестат с приложением, банковскую выписку минимум на один семестр обучения (не меньше USD 3 000) или письмо о стипендии и справку о несудимости.",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/admission/high-school-graduates/",
+        "excerpt": "Copy of you Certificate of General Secondary Education with a supplement Bank statement demonstrating the availability of the amount sufficient to cover KIMEP tuition expenses at least for 1 semester (the amount of no less than USD 3 000) or the letter of awarding the scholarship for education Criminal record",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-documents-2",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Оригинал иностранного аттестата сдают по приезде с нотариальным переводом на казахский или русский и проходят нострификацию/признание в первом семестре.",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/admission/high-school-graduates/",
+        "excerpt": "*Academic credentials issued by the foreign academic institutions should be accompanied by the notarized translation into Kazakh or Russian language and undergo the procedure of nostrification /recognition during the first academic semester of study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "В 2026–2027 году кредит на бакалавриате стоит 163 230 тенге; при рекомендуемой нагрузке 30–36 кредитов год обходится в 4 896 900 – 5 876 280 тенге.",
+        "source_url": "https://www.kimep.kz/prospective-students/files/2026/05/tuition_fees_ugrad_eng.pdf",
+        "excerpt": "EXAMPLE OF CALCULATING THE TUITION IN KZT Semester Period Tuition per 1 academic credit Recommended study load per year … KZT 163 230 30-36 credits 10-12 courses KZT 4 896 900 – 4 years 5 876 280",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kimep-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Государственных грантов в KIMEP нет; все гранты университета распределяются по конкурсу с учётом успеваемости и призовых мест на национальных и международных конкурсах за последние 3 года.",
+        "source_url": "https://www.kimep.kz/prospective-students/kz/financial-aid/",
+        "excerpt": "КИМЭП Университетінде мемлекеттік гранттар жоқ. Барлық гранттар бекітілген шарттар бойынша байқау негізінде үлестіріледі. Іріктеу кезінде студенттің академиялық үлгерімі мен соңғы 3 жыл ішіндегі ұлттық және халықаралық деңгейегі жұлдері орындары ескеріледі.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-sdu",
+    "name": "SDU University (Suleyman Demirel University)",
+    "aliases": [
+      "SDU",
+      "SDU University",
+      "Suleyman Demirel University",
+      "Университет Сулеймана Демиреля",
+      "Сулейман Демирель",
+      "СДУ",
+      "Университет SDU",
+      "Сулейман Демирель атындағы университет",
+      "Suleyman Demirel universiteti"
+    ],
+    "country": "KZ",
+    "city": "Каскелен (Алматинская область)",
+    "site": "https://sdu.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-sdu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы подают онлайн-заявку через портал приёма SDU, платят сбор (Student Fee) 200 USD и загружают квитанцию; нужны паспорт, аттестат с оценками, рекомендация, мотивационное письмо и сертификат IELTS или SDU Extension Center (если есть).",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "To proceed with the application process, applicants are required to pay a Student Fee of 200 USD and upload the payment receipt to the admissions portal. To complete the application, applicants must upload scanned copies of the following documents: Passport Residence Permit (if applicable) Diploma (School Certificate) & Transcript Letter of Recommendation* Motivational Letter*",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026: заявки на осенний набор — до 31.07.2026, на весенний — до 30.11.2026; оригиналы документов — до 20.08.2026 (осень) и 20.12.2026 (весна).",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "Fall Intake Application Deadline: 31.07.2026 Spring Intake Application Deadline: 30.11.2026 … Original documents must be submitted to SDU by the following deadlines: Fall Intake: before 20.08.2026 Spring Intake: before 20.12.2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Иностранцы сдают вступительный тест по английскому (Placement Test); его можно не сдавать при IELTS от 5.5 (каждая секция не ниже 5.0).",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "The Placement Test serves as an English Entrance Exam and requires successful completion before proceeding to the next step. * Applicants who possess an English language certificate such as IELTS 5.5 (each section min 5.0) or above may provide a scanned copy of the certificate to waive the Placement Test requirement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "После Placement Test координатор специальности проводит с абитуриентом онлайн-интервью; после теста и интервью выдаётся письмо о зачислении (Acceptance Letter).",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "Online Interview with Speciality Coordinator After completing the Placement Test, the speciality coordinator will contact the applicant to conduct an online interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Большинство программ — на английском (нужен уровень Intermediate); «Право» — на казахском и русском, «Казахский язык и литература» — только на казахском.",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "Most of the programs are instructed in English. However there are some programs as “Law” conducted in Kazakh and Russian, “Journalism” that has Kazakh groups, “Kazakh language and literature” program are studied only in Kazakh. All other programs are instructed in English. The required proficiency level is Intermediate.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Все иностранные студенты обязаны пройти признание (нострификацию) документов об образовании в первом семестре; SDU помогает с этим после зачисления.",
+        "source_url": "https://sdu.edu.kz/en/international-admissions/",
+        "excerpt": "all international students are required to complete the recognition (nostrification) procedure for their previous educational documents within the first semester of study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Foundation Program — год английского (400 академических часов, с уровня A0 до уровня для IELTS); участие в ней не даёт преимуществ при поступлении на бакалавриат SDU.",
+        "source_url": "https://sdu.edu.kz/en/education-and-humanities/foundation-program/",
+        "excerpt": "Throughout the year, students improve their English level from A0 to the level required for successful IELTS completion, studying a total of 400 academic hours. … Note: Participation in the Foundation Program does not provide any admission advantages when applying to SDU undergraduate programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-sdu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата считается по ECTS: в семестр студент берёт 20–42 ECTS и оплачивает их до начала семестра; для бакалавра нужно 240 ECTS, стоимость курсов разная по программам.",
+        "source_url": "https://sdu.edu.kz/en/tuition-fees/",
+        "excerpt": "Each semester a student can choose between 20-42 ECTS courses and needs to make payment accordingly before the start of the semester. To graduate with bachelor’s degree a student needs to cover 240 ECTS credit courses",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-aitu",
+    "name": "Astana IT University (AITU)",
+    "aliases": [
+      "AITU",
+      "Astana IT University",
+      "Astana IT",
+      "Астана IT",
+      "Астана IT Университет",
+      "Астана АйТи",
+      "Астана АйТи Университет",
+      "Astana IT universiteti"
+    ],
+    "country": "KZ",
+    "city": "Астана",
+    "site": "https://astanait.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-aitu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы подают онлайн-заявку через форму регистрации на сайте (гражданство, программа, балл IELTS/TOEFL, если есть); зачисление иностранцев — только после успешного интервью.",
+        "source_url": "https://int.astanait.edu.kz/",
+        "excerpt": "Important! Admission of international students is subject to successful completion of an interview STEP 1 - Online application Applicants should follow the link below Registration",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "После рассмотрения заявок кандидатов приглашают на онлайн-интервью с приёмной комиссией.",
+        "source_url": "https://int.astanait.edu.kz/",
+        "excerpt": "STEP 2 - Interview After considering the applications, candidates will be invited for an online interview with the Admission Committee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев — 3 года на английском, плата 5 000 USD за учебный год; место в общежитии — $70 в месяц.",
+        "source_url": "https://int.astanait.edu.kz/",
+        "excerpt": "Accommodation in student residence - $70/month Learn More Bachelor Studies Duration of study: 3 years Teaching language: English Tuition fee: 5 000 USD / academic year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны аттестат или диплом (оригинал), копия паспорта, 6 фото 3×4, сертификат IELTS / TOEFL iBT / Duolingo и др. (если есть) и медицинская справка.",
+        "source_url": "https://int.astanait.edu.kz/",
+        "excerpt": "Certificate or diploma (original) 2. Passport (copy) 3. 3x4 photos (6 pcs.) 4. If available, IELTS / TOEFL iBT / TOEFL ITP / APTIS / Duolingo English Test / Interpress certificate (copy).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы (и этнические казахи без гражданства РК) могут подать на государственную стипендию Казахстана для учёбы в AITU (оператор — центр «Болашак»): полная оплата обучения и ежемесячное пособие; дорога, жильё, виза и страховка не покрываются. Приём заявок — 30 марта – 31 мая.",
+        "source_url": "https://int.astanait.edu.kz/en/scholarship-foreign",
+        "excerpt": "Scholarship application period: March 30 – May 31 The Scholarship is funded by the government of Kazakhstan. Operator of the Scholarship Program - “Bolashak” Centre for International programmes. Scholarship covers • Full cost of tuition fee • Monthly allowance, depending on the academic progress Scholarship does not cover • Travel cost • Accommodation expence • Visa, medical insurance expences",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "На 2026–2027 учебный год для иностранцев выделено 490 грантов бакалавриата; отбор — регистрация на портале Study in Kazakhstan, онлайн-тест на адаптационный потенциал и онлайн-интервью.",
+        "source_url": "https://int.astanait.edu.kz/en/scholarship-foreign",
+        "excerpt": "Number of grants allocated for international students for the upcoming 2026–2027 academic year 1 Bachelor’s degree 490 2 Master’s degree 50 3 PhD 10 How to win a scholarship? Register on the Study in Kazakhstan portal. Online-testing. Pass online-testing for the identification of adaptative potential.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-aitu-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для заявки на государственную стипендию прикладывают языковой сертификат (если есть): IELTS не ниже 5.5, TOEFL iBT не ниже 46 или TOEFL ITP не ниже 460.",
+        "source_url": "https://int.astanait.edu.kz/en/scholarship-foreign",
+        "excerpt": "international certificate (if you have), confirming the language skills: English language: TOEFL ITP – no less than 460 score, TOEFL IBT – no less than 46 score, TOEFL PBT – no less than 453 score, IELTS – no less than 5.5",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-almau",
+    "name": "Almaty Management University (AlmaU)",
+    "aliases": [
+      "AlmaU",
+      "Almaty Management University",
+      "Алматы Менеджмент Университет",
+      "Алматинский университет менеджмента",
+      "АлмаУ",
+      "Almaty Management Universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://almau.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-almau-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Иностранцев принимают на бакалавриат без вступительных экзаменов и без ЕНТ — по результатам собеседования.",
+        "source_url": "https://almau.edu.kz/en/admission-conditions/",
+        "excerpt": "Foreign citizens are admitted without entrance examinations or UNT on the basis of an interview!",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-almau-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Иностранец проходит онлайн-интервью (Zoom, MS Teams) с представителями выбранной школы, затем лично сдаёт оригиналы документов в приёмную комиссию.",
+        "source_url": "https://almau.edu.kz/en/admission-conditions/",
+        "excerpt": "It is necessary to pass an online interview via Zoom, MS Teams platform with representatives of the Schools you plan to apply to; 2. After you will need to submit a full list of original documents to us in the Admissions Committee in person.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-almau-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Иностранцев принимают в летний период приёма — с 18 июня по 25 августа (год на странице не указан); первый транш оплаты — до 25 августа.",
+        "source_url": "https://almau.edu.kz/en/admission-conditions/",
+        "excerpt": "Admission conditions for foreign citizens: During the summer admission period (18 June – 25 August). … Stages of registration: Conclusion of the contract; Payment for tuition (the first tranche until August 25); Start of studying.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-almau-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны оригинал документа об образовании и паспорт с нотариальным переводом на казахский и/или русский, 6 фото 3×4, медсправка 075-У и справка о несудимости; иностранный аттестат нострифицируют в первом семестре после зачисления.",
+        "source_url": "https://almau.edu.kz/en/admission-conditions/",
+        "excerpt": "Document on general secondary, technical and vocational, post-secondary or higher education (original) with a notarized translation into Kazakh (state) and/or Russian; … Documents on education, issued by foreign educational organizations, undergo the procedure of nostrification in the order established by the legislation after enrolment of persons, during the first semester of study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-almau-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного отделения нужен IELTS от 5.5, TOEFL iBT от 87 или TOEFL ITP от 460; без сертификата сдают внутренний языковой экзамен университета.",
+        "source_url": "https://almau.edu.kz/en/admission-conditions/",
+        "excerpt": "Minimum threshold score for admission to the English Department: IELTS – 5.5 TOEFL ITP – 460 TOEFL IBT – 87 TOEFL – 560 In case these certificates are not available, an internal language examination is taken at the University .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-almau-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "В 2025–2026 учебном году бакалавриат стоит 2 600 000, 2 900 000 или 3 200 000 тенге в год в зависимости от программы; ежегодное повышение платы для резидентов и нерезидентов — 10%.",
+        "source_url": "https://almau.edu.kz/wp-content/uploads/2025/07/Tuition-fee-2025-2026.pdf",
+        "excerpt": "Tuition Fees for the 2025–2026 Academic Year Bachelor’s Degree Programs … 2 600 000 KZT … 2 900 000 KZT … *Annual tuition fee increase for Bachelor’s degree programs for resident and non-resident applicants has been approved at 10%; 3 200 000 KZT",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-kaznmu",
+    "name": "Asfendiyarov Kazakh National Medical University (KazNMU)",
+    "aliases": [
+      "KazNMU",
+      "Asfendiyarov Kazakh National Medical University",
+      "Kazakh National Medical University",
+      "Asfendiyarov University",
+      "КазНМУ",
+      "КазНМУ им. Асфендиярова",
+      "КазНМУ имени С.Д. Асфендиярова",
+      "Казахский национальный медицинский университет",
+      "Медуниверситет Асфендиярова",
+      "Асфендияров атындағы Қазақ ұлттық медицина университеті",
+      "Asfendiyarov nomidagi Qozog'iston milliy tibbiyot universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://kaznmu.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-kaznmu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "На англоязычные программы «Медицина» и «Стоматология» (2025–2026) иностранцы подают документы через компании-партнёры университета; их список — на сайте КазНМУ.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "The Admission process of FOREIGN CITIZENS to English-language educational programs “Medicine”, “Dentistry” (2025-2026 academic year) I. Submission of documents 1. For admission to KazNMU, foreign citizens need to apply to Companies cooperating with the university. The list of the Companies and their contacts are posted on the university website.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznmu-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для англоязычных «Медицины» и «Стоматологии» нужен сертификат: IELTS Academic не ниже 5.0, TOEFL iBT не ниже 35, TOEFL ITP не ниже 417, TOEIC не ниже 550 или Duolingo не ниже 80.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "International English Language Test System Academic (IELTS Academic) - at least 5.0 points, - Test of English as a Foreign Language Institutional Testing Programm Internetbased Test (TOEFL IBT) - at least 35 points, … - Duolingo English Test - at least 80 points.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznmu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Иностранцев зачисляют по итогам интервью (можно онлайн); минимальный балл — 60 из 100.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "Admission of foreign citizens for training is carried out based on the results of the interview. … The minimum interview score is 60 points out of 100 points.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznmu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Оригинал документа об образовании должен быть с апостилем; переводы паспорта и аттестата на казахский или русский заверяет нотариус в Казахстане или дипслужба Казахстана в стране выдачи документа.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "Education document (original) must be apostilled; 5) notarized translations of the passport, education document and application/transcript into Kazakh or Russian. Certification of translations is carried out by a notary in the territory of the Republic of Kazakhstan or by the diplomatic service of the Republic of Kazakhstan in the country in which the document was issued;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznmu-documents-2",
+        "field": "documents",
+        "level": "all",
+        "text": "Для договора нужна справка о средствах на счёте не меньше стоимости года обучения и проживания в общежитии; приглашение и визу оформляют после приказа о зачислении.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "The certificate indicates an amount of at least the cost of payment for one year of study and accommodation in a student dormitory.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznmu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Обучение иностранцев на англоязычных «Медицине» и «Стоматологии» (2025–2026) стоит 3 000 000 тенге в год.",
+        "source_url": "https://kaznmu.edu.kz/wp-content/uploads/2025/07/ADMISSION-PROCESS_2025-2026.pdf",
+        "excerpt": "The fee of education is 3000000 tenge per year.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-iitu",
+    "name": "International Information Technology University (IITU)",
+    "aliases": [
+      "IITU",
+      "International IT University",
+      "International Information Technology University",
+      "МУИТ",
+      "Международный университет информационных технологий",
+      "Халықаралық ақпараттық технологиялар университеті",
+      "Xalqaro axborot texnologiyalari universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://iitu.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-iitu-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Иностранцев принимают на платной основе по результатам тестирования по предметам выбранной программы и собеседования (устно, онлайн или очно) в течение календарного года.",
+        "source_url": "https://iitu.edu.kz/documents/545/%D0%9F%D1%80%D0%B8%D0%B5%D0%BC_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD_%D0%BD%D0%B0_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D0%B0%D0%BD%D1%82%D0%B0_%D0%B8_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B9_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B5.pdf",
+        "excerpt": "Прием иностранных граждан на обучение в ОВПО на платной основе осуществляется по результатам тестирования (по предметам, соответствующим выбранной образовательной программе) и собеседования, проводимого приемными комиссиями ОВПО в течение календарного года. … Собеседование проводится в устной форме в режиме онлайн/оффлайн.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-iitu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Иностранный документ об образовании проходит признание (нострификацию) после зачисления, в первом академическом периоде; нострификацией студент занимается сам.",
+        "source_url": "https://iitu.edu.kz/documents/545/%D0%9F%D1%80%D0%B8%D0%B5%D0%BC_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D1%85_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD_%D0%BD%D0%B0_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B5_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B3%D1%80%D0%B0%D0%BD%D1%82%D0%B0_%D0%B8_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B9_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B5.pdf",
+        "excerpt": "Документы об образовании, выданные зарубежными организациями образования, проходят процедуру признания документов об образовании в установленном законодательством порядке Республики Казахстан после зачисления лиц в течение 1 (первого) академического периода обучения. 4. Процесс нострификации документов об образовании осуществляется самим студентом.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-iitu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На странице для иностранцев: документы на грант или платное обучение — 20 июня – 25 августа, экзамен по английскому (IELTS/TOEFL, если нужен) — 20 мая – 5 июля, зачисление — до 25 августа (год не указан).",
+        "source_url": "https://iitu.edu.kz/en/students/international/foreign-students/",
+        "excerpt": "Document submission June 20 – August 25 · For a grant or tuition-based study English exam May 20 – July 5 · IELTS / TOEFL if required Enrollment By August 25 · Publication of the enrollment order",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-iitu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ с обучением на английском сдаётся экзамен по английскому (1 июля – 25 августа); в документах указывают IELTS, если он есть, или результат этого экзамена.",
+        "source_url": "https://iitu.edu.kz/en/applicants/bachelor/",
+        "excerpt": "Step 3 July 1 — August 25 English Language Exam (Optional) For admission to programs with English as the medium of instruction. … IELTS (if available) or English Language Test Result",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-iitu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "На общей странице бакалавриата (граждане и иностранцы не разделены): 4-летняя программа «Информационные технологии» — 1 479 000 тенге за 1-й курс и 6 279 000 тенге за все 4 года.",
+        "source_url": "https://iitu.edu.kz/en/applicants/bachelor/",
+        "excerpt": "Tuition Fees — Full-time, 4 Years (240 credits) Группа программ 1 курс 2 курс 3 курс 4 курс Всего B057 — Информационные технологии 1 479 000 1 530 000 1 590 000 1 680 000 6 279 000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-dku",
+    "name": "Kazakh-German University (DKU)",
+    "aliases": [
+      "Kazakh-German University",
+      "Deutsch-Kasachische Universität",
+      "German-Kazakh University",
+      "Казахстанско-Немецкий университет",
+      "Казахско-Немецкий университет",
+      "Қазақ-Неміс университеті",
+      "Qozog'iston-Germaniya universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://dku.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-dku-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Иностранцу для полного бакалавриата нужен русский не ниже B2 и английский уровня Pre-Intermediate/Intermediate; немецкий для учёбы не требуется.",
+        "source_url": "https://dku.kz/en/inostrannym-abiturientam",
+        "excerpt": "If you are a foreign applicant and plan to take a full Bachelor's degree program at DKU, you need to have a minimum level of Russian - B2, as well as English at Pre-Intermediate/Intermediate level. German language skills are not required to study at our university.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-dku-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Иностранцы сдают вступительный экзамен (онлайн-тестирование) и проходят устное собеседование; образцы заданий можно запросить по admission@dku.kz.",
+        "source_url": "https://dku.kz/en/inostrannym-abiturientam",
+        "excerpt": "For admission to DKU foreign applicants need to pass an entrance exam and an oral interview The entrance exam is held in the format of online testing. … You can request samples of DKU entrance test tasks by sending us an e-mail to admission@dku.kz.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-dku-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Внутренний экзамен DKU по иностранному языку (английский или немецкий на выбор): порог 40 из 100; IELTS засчитывается: 6 — 90 баллов, 6.5 — 95, от 7 — 100.",
+        "source_url": "https://dku.kz/ru/postuplenie/o-programme",
+        "excerpt": "Иностранный язык (английский) 100 100 40 Иностранный язык (немецкий) 100 100 40 … IELTS Баллы в DKU ( 90 –100 баллов) 7 и выше (С1) 100 6.5 (В2.2) 95 6 (В2.1) 90",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-dku-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После зачисления аттестат нужно нострифицировать в течение первого семестра (иначе право на учёбу теряется); аттестат и приложение должны быть с апостилем или легализованы.",
+        "source_url": "https://dku.kz/en/inostrannym-abiturientam",
+        "excerpt": "Students who have not fulfilled this requirement during the first semester of study are deprived of the right to continue their studies in Kazakhstan. … Documents specified in subparagraphs 1) and 2) of this paragraph issued by educational organizations must be apostilled or legalized.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-dku-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Базовая плата за бакалавриат и магистратуру — 2 500 000 тенге в год (без учёта стипендий).",
+        "source_url": "https://dku.kz/en/stoimost-obucheniya-i-stipendii",
+        "excerpt": "The basic cost of tuition (excluding scholarships) at us is 2,500,000 tenge per year for Bachelor's and Master's degrees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-dku-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Внутренние гранты и стипендии снижают плату на 15–50% и зависят от успеваемости; около 40% студентов ежегодно получают гранты DAAD или МВД Германии, все — по конкурсу на один учебный год.",
+        "source_url": "https://dku.kz/en/stoimost-obucheniya-i-stipendii",
+        "excerpt": "There are internal grants and scholarships that can reduce tuition fees by 15 to 50%. Internal grants are proportional to the student's academic success. … About 40% of DKU undergraduate and graduate students receive grants/scholarships each year from the German Academic Exchange Service (DAAD) or the German Ministry of the Interior.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-yassawi",
+    "name": "Khoja Akhmet Yassawi International Kazakh-Turkish University",
+    "aliases": [
+      "Yassawi University",
+      "Akhmet Yasawi University",
+      "Ahmet Yesevi University",
+      "Ahmet Yesevi Üniversitesi",
+      "Khoja Akhmet Yassawi University",
+      "Международный казахско-турецкий университет имени Ходжи Ахмеда Ясави",
+      "МКТУ им. Ясави",
+      "МКТУ",
+      "Университет Ясави",
+      "Ясави",
+      "Яссауи",
+      "Қожа Ахмет Ясауи атындағы Халықаралық қазақ-түрік университеті",
+      "Xoja Ahmad Yassaviy nomidagi universitet",
+      "Yassaviy universiteti",
+      "AYU"
+    ],
+    "country": "KZ",
+    "city": "Туркестан",
+    "site": "https://ayu.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-yassawi-apply",
+        "field": "apply",
+        "level": "foundation",
+        "text": "На 2026–2027 учебный год студентов из тюркских республик и родственных общин принимают на подготовительное отделение; заявка — только онлайн через tteadmission.ayu.edu.kz, все документы в PDF.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "For the 2026–2027 academic year, students from the Turkic Republics and related communities will be admitted to the Preparatory School of our University . … Candidates who wish to study at our University can apply online between March 16, 2026 and July 26, 2026 via the following website: https://tteadmission.ayu.edu.kz/",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-deadline",
+        "field": "deadline",
+        "level": "foundation",
+        "text": "Цикл 2026: заявки на стипендию — 16 марта – 26 июля 2026, экзамен — 28 июля 2026, результаты — 3 августа 2026; на платное обучение — заявки 4–7 августа 2026.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "Scholarship Application Schedule Stage Date Application Period 16 March – 26 July 2026 Application Review 26 – 27 July 2026 Exam Date 28 July 2026 Announcement of Results 3 August 2026 2. Application Schedule for Paid Education Stage Date Application Period 04 – 07 August 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Для иностранцев обязателен один подготовительный год, на котором изучают казахский и турецкий; подготовительное отделение находится в Кентау.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "There is a mandatory one-year preparatory program at our University. During this preparatory year, students receive Kazakh and Turkish language education . … The Preparatory School is located in the city of Kentau .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-documents",
+        "field": "documents",
+        "level": "foundation",
+        "text": "Нужны паспорт или ID, аттестат и выписка оценок (выпускникам школы; ученикам выпускного класса — справка и табель), рекомендательное письмо и мотивационное письмо.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "Required Documents Passport (if available) or national identity document For students currently in their final year of high school: Student certificate School report card For graduates: High school diploma Transcript Letter of recommendation Motivation letter",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Для студентов из тюркского мира обучение бесплатное; проживание стоит 130 000 тенге в год.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "Education and tuition fees are free of charge . … The annual accommodation fee is 130,000 Tenge .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендия Казахстана: 53 419 тенге в месяц на подготовительном году, с 1 курса — 62 846 тенге (медицина, стоматология, педагогика — 100 800); для её сохранения нужен GPA от 2.33 из 4.00. Турция доплачивает 28 500 тенге в месяц 10 месяцев в году.",
+        "source_url": "https://ayu.edu.kz/birimler/en/311-yabanci-ogrenciler/gerekli-belgeler",
+        "excerpt": "Scholarship provided by the Republic of Kazakhstan Preparatory year: 53,419 Tenge per month From the 1st year onwards: Medicine, Dentistry and Teaching programs: 100,800 Tenge per month Other programs: 62,846 Tenge per month To maintain the scholarship provided by Kazakhstan, students must maintain a minimum GPA of 2.33 (on a 4.00 scale) … 28,500 Tenge per month for 10 months per year (September–June)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Университет принимает на бакалавриат 250 студентов из тюркских республик и родственных общин: 200 получают полную стипендию Турции и Казахстана (с оплатой дороги домой раз в год), 50 — по квоте Турции.",
+        "source_url": "https://ayu.edu.kz/birimler/en/0-ahmet-yesevi-universitesi/uluslararasi-ogrenciler",
+        "excerpt": "Our university accepts 250 students from Turkic Republics and Related Communities to undergraduate programmes. Among the students set to be admitted, 200 students shall receive a complete scholarship (education support scholarship from the Republics of Turkey and Kazakhstan, inclusive of travel fees to and from their countries once a year) whilst 50 students shall receive the Turkey Quota.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-yassawi-tests",
+        "field": "tests",
+        "level": "foundation",
+        "text": "Заявки оценивает комиссия ректората; с кандидатами из ближних регионов проводят очные экзамены, остальные сдают онлайн-тест.",
+        "source_url": "https://ayu.edu.kz/birimler/en/0-ahmet-yesevi-universitesi/uluslararasi-ogrenciler",
+        "excerpt": "Based on the applications submitted, we conduct in-person exams with candidates from nearby regions. Candidates from other areas undergo auditing via the online testing module to ensure the reliability of the exams.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-auezov",
+    "name": "M. Auezov South Kazakhstan University",
+    "aliases": [
+      "Auezov University",
+      "M. Auezov South Kazakhstan University",
+      "South Kazakhstan University named after M. Auezov",
+      "Южно-Казахстанский университет имени М. Ауэзова",
+      "ЮКУ им. Ауэзова",
+      "ЮКУ имени Ауэзова",
+      "ЮКГУ им. Ауэзова",
+      "Университет Ауэзова",
+      "Ауэзов университет",
+      "М. Әуезов атындағы Оңтүстік Қазақстан университеті",
+      "Auezov nomidagi Janubiy Qozog'iston universiteti",
+      "SKU Auezov"
+    ],
+    "country": "KZ",
+    "city": "Шымкент",
+    "site": "https://auezov.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-auezov-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "На 2026–2027 учебный год для иностранцев есть платные подготовительные курсы к поступлению в вузы Казахстана: 270 000 тенге; предметы — русский язык, история Казахстана, математика и всемирная история.",
+        "source_url": "https://old.auezov.edu.kz/eng/pages-en/3502-dear-applicants",
+        "excerpt": "Auezov South Kazakhstan University invites students to preparatory courses for foreigners in the 2026-2027 academic year. The main purpose of the paid course of study: - preparation of foreign citizens for admission to higher educational institutions of Kazakhstan. … The tuition fee is 270,000tenge",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-auezov-aid",
+        "field": "aid",
+        "level": "foundation",
+        "text": "Казахов из-за рубежа на 2026–2027 учебный год приглашают на бесплатные подготовительные курсы с выплатой (стипендией) 44 500 тенге.",
+        "source_url": "https://old.auezov.edu.kz/eng/pages-en/3502-dear-applicants",
+        "excerpt": "Auezov South Kazakhstan University invites Kazakhs from abroad to a preparatory course in a NEW FORMAT for the 2026-2027 academic year! Citizens enrolled in preparatory courses will be provided with a payment (scholarship) in the amount of 44,500 tenge. … The preparatory course is FREE of CHARGE.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-auezov-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Этнические казахи с иностранным гражданством могут учиться на грантовой основе, если успешно сдадут ЕНТ; при университете есть подготовительные курсы (foundation) для иностранцев.",
+        "source_url": "https://old.auezov.edu.kz/index.php/eng/for-student/list-2/for-a-foreign-student",
+        "excerpt": "The university has preparatory courses (foundation), where foreign applicants study languages, history and specialized subjects. Ethnic Kazakhs from among the citizens of foreign countries have the opportunity to study on a grant basis, provided they successfully pass the Unified National Testing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-auezov-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Иностранные граждане подают документы на иностранном языке с нотариально заверенным переводом на казахский или русский.",
+        "source_url": "https://priem.auezov.edu.kz/en/",
+        "excerpt": "Примечание: Для иностранных граждан документы на иностранном языке предоставляются с нотариально засвидельствованным переводом на казахский или русский язык.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-mnu",
+    "name": "Maqsut Narikbayev University (MNU)",
+    "aliases": [
+      "MNU",
+      "Maqsut Narikbayev University",
+      "KAZGUU",
+      "KAZGUU University",
+      "КАЗГЮУ",
+      "Университет КАЗГЮУ",
+      "Университет имени Максута Нарикбаева",
+      "Университет Нарикбаева",
+      "Maqsut Narikbaev University",
+      "Мақсұт Нәрікбаев атындағы университет"
+    ],
+    "country": "KZ",
+    "city": "Астана",
+    "site": "https://mnu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-mnu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026: документы принимают с 1 июня по 25 августа, иностранцам рекомендуют подать до 10 августа 2026; учебный год начинается в первую неделю сентября.",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "International Applicants August 10, 2026 Recommended deadline for submitting documents to complete all procedures on time … General Application Period From June 1 to August 25 ( in accordance with current legislation )",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычных бакалаврских программ (BBA International School of Economics и др.) нужен IELTS 5.0, TOEFL iBT 35 или Duolingo 80; сертификат обязателен.",
+        "source_url": "https://admission.mnu.kz/programs/bachelor",
+        "excerpt": "International School of Economics English Language Test Requirements: BBA Programs BBA in Marketing, BBA in Management, BBA in Finance, BBA in Accounting with AI, BBA in Economics and Data Science 4-year program IELTS 5.0 TOEFL IBT 35 (3.0) DUOLINGO 80",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для программ International School of Economics (кроме «Международных отношений») обязателен MathTest: например, BBA in Finance и Economics and Data Science — 30 баллов, Marketing и Management — 25; три попытки, первая — онлайн.",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "Programs requiring MathTest: BBA in Marketing 25 points BBA in Management 25 points BBA in Finance 30 points BBA in Accounting 25 points BBA in Economics and Data Science 30 points Conditions: • A total of 3 attempts is allowed • First attempt — online",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны копия паспорта, оригинал аттестата с оценками, нотариальный перевод документов на казахский или русский, сертификат IELTS/TOEFL/Duolingo, справка о несудимости, мотивационное и рекомендательное письма; иностранный аттестат обязательно нострифицируют.",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "What documents are required for admission? • Copy of passport; • Original education document (certificate/diploma with transcript); • нотариально заверенный перевод документов на казахский или русский язык; • IELTS / TOEFL iBT / Duolingo / PET / CAE / FCE certificate; … Is diploma recognition required? Recognition (nostrification) is mandatory for foreign education documents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата — 55 000 тенге за кредит; при средней нагрузке 60 кредитов год стоит 3 300 000 тенге (кроме «Международных отношений», где цена ещё не утверждена).",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "Calculation: 60 credits × 55,000 ₸ = 3,300,000 ₸ per year (Tuition fees are calculated individually for each student)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы могут подать на внутренние гранты MNU через intl.mnu.kz (в FAQ указан срок — 15 апреля).",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "Are there scholarships or grants? Yes, international applicants can apply for internal grants via www.intl.mnu.kz. Deadline: April 15.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-mnu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Внутренний экзамен QR Test определяет уровень казахского и русского для распределения студентов по языковым группам.",
+        "source_url": "https://admission.mnu.kz/international",
+        "excerpt": "QR Test is an internal exam to determine proficiency in Kazakh/Russian, required for further student placement into groups.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-ablaikhan",
+    "name": "Kazakh Ablai Khan University of International Relations and World Languages",
+    "aliases": [
+      "Ablai Khan University",
+      "Kazakh Ablai Khan University",
+      "KazUIR&WL",
+      "Ablai Khan KazUIR&WL",
+      "КазУМОиМЯ",
+      "КазУМОиМЯ им. Абылай хана",
+      "Университет Абылай хана",
+      "Казахский университет международных отношений и мировых языков",
+      "Абылай хан университеті",
+      "Абылайхан университет",
+      "Абылай хан атындағы Қазақ халықаралық қатынастар және әлем тілдері университеті",
+      "Abilayxon universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://www.ablaikhan.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-ablaikhan-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём документов от иностранцев на бакалавриат — с 20 июня по 20 августа.",
+        "source_url": "https://www.ablaikhan.kz/en/for-applicants/for-applicants/international_students.html",
+        "excerpt": "BACHELOR'S DEGREE Application Period: June 20 – August 20",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ablaikhan-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Иностранцев зачисляют на бакалавриат по итогам собеседования с приёмной комиссией, которое оценивает академическую готовность к учёбе.",
+        "source_url": "https://www.ablaikhan.kz/en/for-applicants/for-applicants/international_students.html",
+        "excerpt": "Foreign citizens are admitted based on an interview conducted by the University Admissions Committee to assess their academic preparedness for studying at the university.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ablaikhan-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны нотариальные копии паспорта, оригинал аттестата с оценками и 2 нотариальные копии, нотариальный перевод на казахский или русский (заверяется нотариусом в Казахстане или дипслужбой Казахстана в стране выдачи), 2 фото 3×4 и медсправка 075/У из Казахстана.",
+        "source_url": "https://www.ablaikhan.kz/en/for-applicants/for-applicants/international_students.html",
+        "excerpt": "Notarized copy of the passport – 2 copies; Original diploma and transcript (academic record), along with 2 notarized copies of each; Notarized translation of the diploma and transcript into Kazakh or Russian – 2 copies; … The translation of educational documents into Kazakh or Russian must be certified by a notary in the Republic of Kazakhstan or by the diplomatic service of the Republic of Kazakhstan in the country where the document was issued.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ablaikhan-documents-2",
+        "field": "documents",
+        "level": "all",
+        "text": "Кто учился за рубежом, после подачи документов в приёмную комиссию проходит признание документов об образовании через госкорпорацию «Правительство для граждан» (ЦОН).",
+        "source_url": "https://www.ablaikhan.kz/en/for-applicants/for-applicants/international_students.html",
+        "excerpt": "After submitting documents to the University Admissions Committee, applicants must apply for the recognition procedure through the State Corporation \"Government for Citizens\" (Public Service Center).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ablaikhan-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранцев после школы бакалавриат (4 года) в 2026–2027 году стоит от 2 500 до 2 950 USD за учебный год в зависимости от программы.",
+        "source_url": "https://www.ablaikhan.kz/images/2526/EN_%D0%9F%D0%A0%D0%95%D0%99%D0%A1%D0%9A%D0%A3%D0%A0%D0%90%D0%9D%D0%A2_FINAL_%D0%9F%D1%80%D0%B8%D0%B5%D0%BC_2026_%D0%91%D0%B0%D0%BA%D0%B0%D0%BB%D0%B0%D0%B2%D1%80%D0%B8%D0%B0%D1%82_11%D0%BA%D0%BB_%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D0%B5__%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_31.07.2026.pdf",
+        "excerpt": "PRICE LIST of Tuition Fees for Bachelor's Degree Educational Programmes of JSC \"Kazakh Ablai Khan University of International Relations and World Languages\" for Foreign Citizens and Stateless Persons Admitted on the Basis of General Secondary Education for the 2026–2027 Academic Year … Tuition Fee per Student (Foreign Citizen or Stateless Person) per Academic Year, USD 2 950 4 years 2 500",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-tou",
+    "name": "Toraighyrov University",
+    "aliases": [
+      "Toraighyrov University",
+      "Toraigyrov University",
+      "TOU",
+      "Торайгыров Университет",
+      "Торайгыров университеті",
+      "Университет Торайгырова",
+      "ПГУ им. Торайгырова",
+      "Павлодарский государственный университет имени С. Торайгырова",
+      "Toraygirov universiteti"
+    ],
+    "country": "KZ",
+    "city": "Павлодар",
+    "site": "https://tou.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-tou-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Полностью на английском преподают программы Oil and Gas Engineering, Biotechnology, Translation Studies, Foreign Philology и Computer Science.",
+        "source_url": "https://global.tou.edu.kz/community/students",
+        "excerpt": "DEGREE PROGRAMS IN ENGLISH The following educational programs are taught entirely in English: Oil and Gas Engineering Biotechnology Translation Studies Foreign Philology Computer Science",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-tou-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат в 2025–2026 учебном году — от 650 000 тенге (≈ USD 1 260) в год; цены действуют только на этот учебный год.",
+        "source_url": "https://global.tou.edu.kz/community/students",
+        "excerpt": "Tuition Fees (2025–2026 Academic Year) Bachelor’s programs: from 650,000 KZT (≈ USD 1,260) … Important: Tuition fees are valid only for the 2025–2026 academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-tou-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Подготовительная программа (Foundation) — до 8 месяцев, 550 000 тенге (≈ USD 1 100) в 2025–2026 году, можно платить помесячно около 55 000 тенге.",
+        "source_url": "https://global.tou.edu.kz/community/students",
+        "excerpt": "Duration: up to 8 months (depending on the start date) Tuition fee (2025–2026): 550,000 KZT (approximately USD 1,100) Monthly payment option: approximately 55,000 KZT per month",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-tou-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Для поступления нужны паспорт на весь срок учёбы, аттестат или диплом с оценками (с апостилем или консульской легализацией), медсправка и прививочный паспорт; оригиналы документов привозят с собой.",
+        "source_url": "https://global.tou.edu.kz/community/students",
+        "excerpt": "School certificate or diploma with transcript (apostille or consular legalization required) Medical certificate Vaccination passport … It is mandatory to bring original educational documents with official stamps and valid health insurance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-tou-stats",
+        "field": "stats",
+        "level": "all",
+        "text": "В 2025–2026 учебном году (на 4 февраля 2026) в университете 489 иностранных студентов, включая 99 госгрантов для этнических казахов на подготовительном факультете.",
+        "source_url": "https://global.tou.edu.kz/community/students",
+        "excerpt": "Academic year 2025–2026 (as of February 4, 2026) – 489 students This number includes 99 state-funded grants allocated for ethnic Kazakhs at the Foundation Faculty",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-turan",
+    "name": "Turan University",
+    "aliases": [
+      "Turan University",
+      "University Turan",
+      "Университет Туран",
+      "Университет «Туран»",
+      "Тұран университеті"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://turan.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-turan-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Иностранцев принимают по собеседованию в приёмной комиссии; иностранец, окончивший школу в Казахстане, поступает по ЕНТ.",
+        "source_url": "https://turan.edu.kz/ru/international-cooperation/reception-of-foreign-citizens",
+        "excerpt": "Для иностранных граждан поступление проходит на основании собеседования в приемной комиссии. … Если гражданин другой страны окончил школу в Казахстане, то поступление проходит по ЕНТ.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-turan-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Документы принимают с 1 июня по 25 августа.",
+        "source_url": "https://turan.edu.kz/ru/international-cooperation/reception-of-foreign-citizens",
+        "excerpt": "Прием документов проходит с 1 июня по 25 августа.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-turan-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны нотариально заверенные копии аттестата с приложением и переводом на казахский или русский (перевод заверяет нотариус в Казахстане), свидетельство о признании и нострификации, справка 075 (делается в Казахстане).",
+        "source_url": "https://turan.edu.kz/ru/international-cooperation/reception-of-foreign-citizens",
+        "excerpt": "Нотариально заверенные копии документа об образовании и приложения к нему (с переводом документа об образовании и приложения к нему на государственный или русский язык). Заверение перевода осуществляется нотариусом на территории Республики Казахстан; … Свидетельство о признании и нострификации документов об образовании",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-turan-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Английское отделение есть, например, у программ «Международные отношения», «Журналистика», «Международное право», «Менеджмент», «Экономика», «Финансы», «Маркетинг», «Логистика»; остальные — на казахском и русском.",
+        "source_url": "https://turan.edu.kz/ru/international-cooperation/reception-of-foreign-citizens",
+        "excerpt": "Образовательные программы с английским отделением № Образовательная программа 1 Международные отношения 2 Журналистика 3 Международное право 4 Ресторанное дело и гостиничный бизнес 5 Менеджмент инноваций туризма и гостеприимства 6 Менеджмент 7 Мировая экономика 8 Экономика 9 Учет и аудит 10 Финансы 11 Маркетинг 12 Логистика",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-turan-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для поступающих в 2026–2027 году (граждане и иностранцы на странице не разделены) очный бакалавриат стоит, например, 1 476 600 тенге в год на казахском/русском отделении и 1 814 700 тенге — на английском («Международные отношения»).",
+        "source_url": "https://turan.edu.kz/en/tuition-fee",
+        "excerpt": "Tuition fees at Turan University for new entrants for the 2026-2027 academic year for bachelor's degree programs Full-time (4 years of study) Educational program Kazakh/Russian branch English branch Translation profeciency 1 476 600 tenge – International relations 1 476 600 tenge 1 814 700 tenge",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-turan-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Для тех, кто не владеет казахским или русским, есть Центр довузовской подготовки: язык с нуля и профильные предметы, обычно 9 месяцев (один учебный год).",
+        "source_url": "https://turan.edu.kz/en/international-program-for-foreigners",
+        "excerpt": "Training includes both language preparation (from scratch) and subject preparation in the relevant disciplines of the future specialization. Standard duration: 9 months (one academic year)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-kaznaru",
+    "name": "Kazakh National Agrarian Research University (KazNARU)",
+    "aliases": [
+      "KazNARU",
+      "Kazakh National Agrarian Research University",
+      "Kazakh National Agrarian University",
+      "КазНАИУ",
+      "Казахский национальный аграрный исследовательский университет",
+      "Казахский национальный аграрный университет",
+      "ҚазҰАЗУ",
+      "Qozog'iston milliy agrar tadqiqot universiteti"
+    ],
+    "country": "KZ",
+    "city": "Алматы",
+    "site": "https://www.kaznaru.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-kaznaru-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Иностранцев принимают на все формы обучения — и на бюджет, и по договору; на платное обучение — по результатам устного собеседования.",
+        "source_url": "https://kaznaru.edu.kz/en/cooperation/visa-protocol-processes",
+        "excerpt": "Admission of foreign citizens to the University is carried out for all forms of study, both on a budget and on a contractual basis. Admission of foreign citizens to study on a paid basis is carried out according to the results of an interview;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznaru-language",
+        "field": "language",
+        "level": "all",
+        "text": "Иностранцы учатся на казахском, русском или английском.",
+        "source_url": "https://kaznaru.edu.kz/en/cooperation/visa-protocol-processes",
+        "excerpt": "The training of foreign citizens is conducted in Kazakh, Russian or English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznaru-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Иностранцев на платной основе принимают с 1 июня по 20 августа (год на странице не указан).",
+        "source_url": "https://kaznaru.edu.kz/en/cooperation/visa-protocol-processes",
+        "excerpt": "Admission of international students to higher education institutions on a fee basis is carried out from June 01 to August 20.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznaru-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны копия паспорта, заверенная нотариусом Казахстана, с переводом на казахский или русский, нотариально заверенный и апостилированный перевод аттестата с приложением, флюорография, 6 фото 3×4; иностранный аттестат нострифицируют.",
+        "source_url": "https://kaznaru.edu.kz/en/cooperation/visa-protocol-processes",
+        "excerpt": "Notarized (notary of the Republic of Kazakhstan) certified copy of the passport with translation into Kazakh or Russian. … Notarized and apostilled translation of the certificate / diploma of graduation from a secondary school / college, university, appendix to the certificate / diploma.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kaznaru-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "После собеседования заключают договор и вносят депозит 30–50% от общей суммы оплаты обучения на счёт университета.",
+        "source_url": "https://kaznaru.edu.kz/en/cooperation/visa-protocol-processes",
+        "excerpt": "Conclusion of a contract for the provision of educational services (2 copies) Payment of a deposit in the amount of 30-50% of the total amount of tuition to the university account.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-kozybayev",
+    "name": "Manash Kozybayev North Kazakhstan University",
+    "aliases": [
+      "Kozybayev University",
+      "Manash Kozybayev North Kazakhstan University",
+      "North Kazakhstan University",
+      "СКУ им. Козыбаева",
+      "СКУ имени М. Козыбаева",
+      "Северо-Казахстанский университет имени Манаша Козыбаева",
+      "Северо-Казахстанский университет",
+      "Университет Козыбаева",
+      "Манаш Қозыбаев атындағы Солтүстік Қазақстан университеті"
+    ],
+    "country": "KZ",
+    "city": "Петропавловск",
+    "site": "https://ku.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-kozybayev-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы (в том числе этнические казахи без гражданства РК) могут учиться бесплатно на бакалавриате и магистратуре, если выиграют конкурс Стипендиальной программы, которую объявляет Национальный центр развития высшего образования МНВО РК.",
+        "source_url": "https://ku.edu.kz/ru/page/view?id=1565",
+        "excerpt": "Иностранные граждане, в т.ч. лица казахской национальности, не являющиеся гражданами Республики Казахстан, могут получить возможность бесплатного обучения по образовательным программам бакалавриата и магистратуры в СКУ им. М. Козыбаева. Для этого необходимо принять участие в конкурсе Стипендиальной программы",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kozybayev-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "На платное обучение (на русском и на английском) иностранцев принимают по результатам собеседования; на английское отделение — в течение календарного года, зачисление — за 5 дней до начала академического периода.",
+        "source_url": "https://ku.edu.kz/ru/page/view?id=1565",
+        "excerpt": "Прием иностранных граждан на платное отделение осуществляется по результатам собеседования. … Прием иностранных граждан на платное отделение с обучением на английском языке осуществляется по результатам собеседования, проводимого приемными комиссиями Университета в течение календарного года.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kozybayev-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Для зачисления нужны паспорт, документ об образовании с приложением (подлинник), нотариальный перевод на казахский или русский, медсправки (психическое здоровье, инфекции, ВИЧ) из страны проживания и 8 фото 3×4.",
+        "source_url": "https://ku.edu.kz/ru/page/view?id=1565",
+        "excerpt": "Нотариально засвидетельствованный перевод на казахский или русский язык документа об образовании и приложения к нему. Медицинские справки о психическом здоровье, отсутствии инфекционных заболеваний и противопоказаний к обучению в вузе, заверенные официальным органом здравоохранения направляющей страны",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-kozybayev-english",
+        "field": "english",
+        "level": "all",
+        "text": "На программы «Здравоохранение» на английском иностранцев принимают по собеседованию только с сертификатом: IELTS Academic не ниже 5.0 или TOEFL iBT не ниже 35.",
+        "source_url": "https://ku.edu.kz/ru/page/view?id=1565",
+        "excerpt": "поступающих на обучение на английском языке, осуществляется по результатам собеседования, проводимого приемной комиссией университета в течение календарного года только при наличии сертификата, подтверждающего владение английским языком: International English Language Tests System Academic (Интернашнал Инглиш Лангудж Тестс Систем Академик) (IELTS Academic) (АЙЛТС Академик), пороговый балл – не менее 5.0 … (TOEFL IBT) (ТОЙФЛ АЙБИТИ), пороговый балл – не менее 35 баллов",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-zhubanov",
+    "name": "K. Zhubanov Aktobe Regional University",
+    "aliases": [
+      "Zhubanov University",
+      "K. Zhubanov Aktobe Regional University",
+      "Aktobe Regional University",
+      "АРУ им. Жубанова",
+      "Актюбинский региональный университет имени К. Жубанова",
+      "Университет Жубанова",
+      "Қ. Жұбанов атындағы Ақтөбе өңірлік университеті"
+    ],
+    "country": "KZ",
+    "city": "Актобе",
+    "site": "https://zhubanov.edu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-zhubanov-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Иностранцев на платное обучение (бакалавриат, магистратура, докторантура) принимают по собеседованию в течение календарного года; на программах Infil и Heriot-Watt оно на английском, на остальных — на казахском или русском по выбору (правила приёма с изменениями от 5 июня 2026).",
+        "source_url": "https://zhubanov.edu.kz/media/uploads/tkuanyshev/2026/06/19/2026-2.pdf",
+        "excerpt": "148. Прием иностранных поступающих бакалавриат, магистратуру и докторантуру на платное обучение осуществляется приемной комиссией в форме собеседования в течение календарного года. Собеседование на ОП Инфил бак пен маг и докт, Хериот проводится на английском языке, а по остальным ОП проводится на на казахском или русском языках (по выбору поступающего).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-zhubanov-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Зачисление иностранцев приказом ректора проводится с 20 июня по 25 августа.",
+        "source_url": "https://zhubanov.edu.kz/media/uploads/tkuanyshev/2026/06/19/2026-2.pdf",
+        "excerpt": "156. Зачисление иностранных граждан в университет проводится приемной комиссией с 20 июня по 25 августа календарного года",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-zhubanov-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "На программы KZ-UK (Heriot-Watt) иностранцев на платной основе зачисляют по собеседованию и специальному экзамену по английскому или с IELTS не ниже 5.0.",
+        "source_url": "https://zhubanov.edu.kz/media/uploads/tkuanyshev/2026/06/19/2026-2.pdf",
+        "excerpt": "186.2 Зачисление иностранных граждан на платной основе осуществляется на основании собеседования и результатом специального экзамена английского языка или сертификат IELTS не менее 5.0.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-zhubanov-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "На программах KZ-UK иностранцы учатся за свой счёт либо по квоте для этнических казахов без гражданства РК за счёт бюджета — её дают по результатам ЕНТ.",
+        "source_url": "https://zhubanov.edu.kz/media/uploads/tkuanyshev/2026/06/19/2026-2.pdf",
+        "excerpt": "186. Иностранные граждане зачисляются за счет собственных средств либо по квоте для лиц казахской национальности, не являющихся гражданами Республики Казахстан, за счет средств республиканского бюджета. 186.1 Зачисление лиц казахской национальности, не являющихся гражданами Республики Казахстан за счет средств республиканского бюджета осуществляется на основании ЕНТ.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-zhubanov-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы на иностранном языке подают с нотариальным переводом на казахский или русский; иностранный аттестат проходит признание в первом академическом периоде после зачисления.",
+        "source_url": "https://zhubanov.edu.kz/media/uploads/tkuanyshev/2026/06/19/2026-2.pdf",
+        "excerpt": "185. Документы на иностранном языке предоставляются с нотариально засвидетельствованным переводом на казахский или русский язык. Документы об образовании, выданные зарубежными организациями образования, проходят процедуру признания документов об образовании в установленном законодательством порядке Республики Казахстан после зачисления лиц в течение 1 (первого) академического периода обучения.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "kz-ektu",
+    "name": "D. Serikbayev East Kazakhstan Technical University (EKTU)",
+    "aliases": [
+      "EKTU",
+      "East Kazakhstan Technical University",
+      "Serikbayev University",
+      "ВКТУ",
+      "ВКТУ им. Серикбаева",
+      "Восточно-Казахстанский технический университет имени Д. Серикбаева",
+      "Восточно-Казахстанский технический университет",
+      "Д. Серікбаев атындағы Шығыс Қазақстан техникалық университеті"
+    ],
+    "country": "KZ",
+    "city": "Усть-Каменогорск",
+    "site": "https://www.ektu.kz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "kz-ektu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Иностранцев на платное обучение принимают по результатам собеседования с приёмной комиссией в течение календарного года.",
+        "source_url": "https://www.ektu.kz/newsevents/kak-postupit-inostrancam-v-vktu.aspx?lang=ru",
+        "excerpt": "Прием иностранных граждан на обучение в Университет на платной основе осуществляется по результатам собеседования, проводимого приемной комиссией в течение календарного года.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ektu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Документы принимают с 1 июня по 25 августа.",
+        "source_url": "https://www.ektu.kz/newsevents/kak-postupit-inostrancam-v-vktu.aspx?lang=ru",
+        "excerpt": "Прием документов проходит с 1 июня по 25 августа .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ektu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны нотариальные копии аттестата с приложением и переводом на казахский или русский (перевод заверяет нотариус в Казахстане), свидетельство о признании и нострификации, справка 075 (делается в Казахстане).",
+        "source_url": "https://www.ektu.kz/newsevents/kak-postupit-inostrancam-v-vktu.aspx?lang=ru",
+        "excerpt": "Нотариально заверенные копии документа об образовании и приложения к нему (с переводом документа об образовании и приложения к нему на государственный или русский язык). Заверение перевода осуществляется нотариусом на территории Республики Казахстан; … Свидетельство о признании и нострификации документов об образовании",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "kz-ektu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранцев из ближнего зарубежья 1-й курс бакалавриата в 2026–2027 году стоит, например, 696 960 тенге в год (бизнес и управление) и 805 860 тенге в год (информационные технологии).",
+        "source_url": "https://www.ektu.kz/enrollee/price.aspx?lang=ru",
+        "excerpt": "ПРЕЙСКУРАНТ размера стоимости за обучение на одного иностранного студента (бакалавра) из Ближнего Зарубежья на возмездной основе по договорам с полным возмещением затрат для 1 курса на 2026-2027 учебный год … 6В04103 Бизнес-управление производственными системами 696 960 11 616 … В057 Информационные технологии 6В06101 Информационные системы 805 860 13 431",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

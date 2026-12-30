@@ -1,0 +1,1926 @@
+[
+  {
+    "key": "cn-tsinghua",
+    "name": "Tsinghua University",
+    "aliases": [
+      "Tsinghua",
+      "Tsinghua Univ",
+      "Qinghua University",
+      "Tsinghua Daxue",
+      "清华大学",
+      "清华",
+      "Цинхуа",
+      "Университет Цинхуа",
+      "Цинхуа университет",
+      "Цинхуа Университет",
+      "Tsinghua universiteti",
+      "Sinxua universiteti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.tsinghua.edu.cn",
+    "domains": [
+      "join-tsinghua.edu.cn"
+    ],
+    "facts": [
+      {
+        "id": "cn-tsinghua-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают на бакалавриат через онлайн-систему Цинхуа: создать аккаунт, заполнить анкету в сроки приёма, загрузить документы и оплатить невозвратный сбор 800 юаней.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Application_Procedures.htm",
+        "excerpt": "Online Application 1.1 Create an account in the Online Application System. 1.2 Complete the application form within the designated application periods. 1.3 Upload all documents as required. … Pay the non-refundable application fee (800 RMB) online and submit the application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: первый тур — с 30 сентября по 20 ноября 2026 года (уже закрыт), второй тур — с 21 ноября 2026 по 28 февраля 2027 года (до 17:00 по Пекину); результаты второго тура — к началу мая 2027 года.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Schedule.htm",
+        "excerpt": "Online application (Beijing Time): 8:00 AM September 30, 2026—5:00 PM November 20, 2026 The First Round result will be issued by: January, 2027 … Online application (Beijing Time): 8:00 AM November 21, 2026—5:00 PM February 28, 2027 The Second Round result will be issued by: Early May , 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен действующий аттестат о среднем образовании, полученный при очном обучении; кандидат должен быть иностранным гражданином без китайского гражданства.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm",
+        "excerpt": "Applicants should be in good physical and mental health, demonstrate goodwill toward China, and hold a valid high school graduation certificate. The educational qualification must have been obtained through full-time, in-person education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы: нужен высокий уровень английского и официальный результат теста (TOEFL, IELTS и др.), если английский не родной; минимальный балл на странице не назван, китайский не требуется.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm",
+        "excerpt": "Language Proficiency 4.1 For English-Taught Programs: 4.1.1 A high level of English language proficiency is required. Applicants whose native language is not English must provide official English language proficiency test results (e.g. TOEFL/IELTS/others). 4.1.2 Proof of Chinese language proficiency is not required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Китайско-английские программы: HSK 5 или выше, не меньше 60 баллов по аудированию, чтению и письму; дополнительно нужен хороший английский с официальным результатом теста.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm",
+        "excerpt": "For Chinese- English - Taught Programs: 4.2.1 Applicants must demonstrate Chinese language proficiency at HSK Level 5 or above, with scores above 60 in each of the following categories: Listening, Reading, and Writing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Успеваемость подтверждают школьные оценки, итоговые экзамены страны и результаты международных тестов — CSCA, SAT/ACT, A-Level, AP, IB и др.; дипломы олимпиад по математике, физике, химии, биологии, информатике — если есть.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm",
+        "excerpt": "3.3 Results of international standard ized tests (e.g. CSCA / SAT/ACT/A-Level /AP/IB/others). 3.4 Award Certificate (s) from international - or national -level Olympiads in mathematics, physics, chemistry, biology, informatics, etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Поступающему должно быть не меньше 18 лет на 1 сентября 2027 года; младше 18 — при регистрации нужно гарантийное письмо опекуна в Китае.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm",
+        "excerpt": "Applicants must be at least 18 years old as of September 1, 2027. … Applicants under 18 must presente Guarantee Statement of Guardian in China and relevant supporting documents at the time of registration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Прошедших проверку документов приглашают на комплексную оценку (формат и сроки сообщают заранее); для архитектуры и дизайна/изобразительного искусства — ещё портфолио.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Application_Procedures.htm",
+        "excerpt": "Applicants who pass the Document Screening will be invited to participate in the Comprehensive Assessment. The method and schedule of the Comprehensive Assessment will be informed in advance. 2.2.2 For applicants to the Arts Division (Design & Fine Arts) or the Architecture Division, a portfolio review will be required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата в год: китайско-английские программы — 26 000 юаней (экономика, право и др.) или 30 000 юаней (инженерия, CS и др.), искусство — 40 000; англоязычные программы колледжа Zijing — 100 000 юаней в год.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Fees.htm",
+        "excerpt": "Tanwei College 30,000.00 / Per Year … Zhishan College 26,000.00 / Per Year Arts 40,000.00 / Per Year … English-Taught Programs Zijing Colleg e: Global Talents in Science and Engineering Program 100,000.00 / Per Year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия Цинхуа для иностранных первокурсников покрывает первый учебный год — полная, половина или часть платы за обучение; в 2026 году её получили около 45% иностранных первокурсников.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+        "excerpt": "In 2026, approximately 45% of international undergraduate freshmen were awarded this scholarship. Outstanding international freshmen who apply for and are awarded the scholarship through the application system will receive financial support for their first academic year, including full-tuition, half-tuition, and partial-tuition scholarships.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tsinghua-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия правительства Китая (CSC) — подача через посольство или консульство Китая (тип A), обычно с ноября 2026 по апрель 2027 года (по странам по-разному); первым вузом в анкете указать Цинхуа.",
+        "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+        "excerpt": "The scholarship application should be directed to the local Chinese Embassy or Consulate (Type A). The application period is usually from November 202 6 to April 202 7 (var ying from country to country).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-pku",
+    "name": "Peking University",
+    "aliases": [
+      "PKU",
+      "Peking Univ",
+      "Beijing University",
+      "Beida",
+      "北京大学",
+      "北大",
+      "Пекинский университет",
+      "Пекинский университет (PKU)",
+      "Бэйда",
+      "Бейда",
+      "Пекинский государственный университет",
+      "Pekin universiteti",
+      "Peking universiteti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.pku.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-pku-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев в Пекинском университете длится 4–6 лет и ведётся на китайском языке.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=892",
+        "excerpt": "International undergraduate programs at Peking University last four to six years and are taught in Chinese.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2027, путь со вступительным экзаменом: онлайн-подача с 18 декабря 2026 (12:00) по 19 февраля 2027 года (23:59 по Пекину), сбор — 800 юаней.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=890",
+        "excerpt": "The system will open at 12:00 on 18 December 2026 and close at 23:59 on 19 February 2027. … The fee is RMB 800, payable online when the application is submitted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Путь со вступительным экзаменом (набор 2027): письменный экзамен по китайскому, английскому и математике — в конце марта 2027, прошедшие сдают второй этап в середине апреля 2027; зачисление — с июня 2027.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=890",
+        "excerpt": "The subjects are Chinese, English, and Mathematics. … The examination will take place at the end of March 2027. … Only applicants who pass the preliminary examination may take the secondary examination. … It will take place in mid-April 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Путь без письменного экзамена (набор 2027): SAT от 1400 плюс три AP с баллом от 4, или IB Diploma от 36 баллов, или ACT от 30 (с письмом); плюс HSK 6 от 210 баллов.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=816",
+        "excerpt": "Total SAT score&ge; 1400；Results from three AP courses must additionally be submitted; … AP score &ge; 4. IB Diploma obtained; … Total score &ge; 36. … Total score &ge; 30，and the writing component is required. Chinese Language Proficiency Requirement HSK 6 with score &ge; 210",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Путь без письменного экзамена (набор 2027): два тура — с 18 декабря 2026 по 19 февраля 2027 года и с 11 июня по 9 июля 2027 года; подать можно только в один тур.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=892",
+        "excerpt": "Each applicant may apply in only one round. Round 1. From 12:00 on Friday, 18 December 2026 to 23:59 on Friday, 19 February 2027. All times in this guide are Beijing time. Round 2. From 12:00 on Friday, 11 June 2027 to 23:59 on Friday, 9 July 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Набор 2027: возраст, как правило, от 18 до 25 лет (рождённые с 1 сентября 2002 по 1 сентября 2009), нужно окончить очную старшую школу или иметь более высокую квалификацию.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=892",
+        "excerpt": "In principle, applicants should be between 18 and 25 years of age (born between 1 September 2002 and 1 September 2009). … They must have graduated from a full-time senior high school or hold a higher qualification.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы — на китайском или английском, на других языках — с нотариально заверенным переводом; в т. ч. два рекомендательных письма, личное заявление и видеосамопрезентация (путь без экзамена).",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=892",
+        "excerpt": "All application materials must be in Chinese or English. Documents in other languages must be accompanied by a notarized Chinese or English translation. … Two written letters of recommendation. 7. A personal statement. … A self-introduction video by the applicant",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за бакалавриат на 2027 год будет объявлена отдельно после утверждения; сбор за подачу — 800 юаней.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=890",
+        "excerpt": "The fee is RMB 800, payable online when the application is submitted. … Tuition fees will be announced separately once approved.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для стипендии правительства Китая (CSC) нужно сдать тест CSCA и подать через посольство Китая (тип A), указав PKU первым вузом; кандидаты CSC проходят проверку и интервью PKU. Стипендия покрывает обучение, жильё, страховку и ежемесячное пособие.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=890",
+        "excerpt": "Applicants for the Chinese Government Scholarship must take the China Scholastic Competency Assessment (CSCA), administered by the China Scholarship Council (CSC) under China's Ministry of Education, and submit valid scores. … The scholarship covers tuition, provides accommodation and medical insurance, and pays a monthly living allowance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендию Пекинского университета для новых иностранных студентов (полное или частичное освобождение от платы, страховка, пособие) и стипендию правительства Пекина вуз присуждает отобранным зачисленным по комплексной оценке.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=890",
+        "excerpt": "The university awards the Beijing Government Scholarship for International Students or the Peking University Scholarship for New International Students to selected eligible admitted applicants on the basis of a comprehensive assessment. … A full or partial tuition waiver, medical insurance, and a monthly living allowance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-pku-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Подготовительная программа Yuke (набор 2027): 1–2 года подготовки для выпускников школ; прошедшие итоговый экзамен и отбор зачисляются в бакалавриат PKU. Плата — 30 000 юаней за семестр.",
+        "source_url": "https://isd.pku.edu.cn/en/detail.php?id=882",
+        "excerpt": "The program provides one to two years of preparatory training for academically outstanding high-school graduates who wish to pursue an undergraduate degree at Peking University. … pass the final examination and review and meet the admission standards are admitted to PKU's undergraduate program. … CNY30,000/semester.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-fudan",
+    "name": "Fudan University",
+    "aliases": [
+      "Fudan",
+      "Fudan Univ",
+      "复旦大学",
+      "复旦",
+      "Фудань",
+      "Университет Фудань",
+      "Фуданьский университет",
+      "Фудан",
+      "Fudan universiteti"
+    ],
+    "country": "CN",
+    "city": "Шанхай",
+    "site": "https://www.fudan.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-fudan-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2027 (англоязычные программы): сначала сдать тест CSCA, затем подать заявку в онлайн-системе Фуданя istudent.fudan.edu.cn и оплатить невозвратный сбор 800 юаней.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "Step 1 Take the China Scholastic Competency Assessment (CSCA). … Please register on and then log into Fudan’s Online Application System for International Students: https://istudent.fudan.edu.cn/apply for application. … The application fee is 800 RMB (online payment, nonrefundable).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: первый тур — с 1 декабря 2026 по 26 февраля 2027 года, второй — с 1 по 15 апреля 2027 года; результаты — с конца апреля и с конца июня 2027 года соответственно.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "Application Rounds Round 1: December 1, 2026 – February 26, 2027 Round 2: April 1 – April 15, 2027 … Applicants can check admission results for Round 1 and 2 in the application system starting from late April 2027 and late June 2027 respectively.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы (набор 2027): TOEFL iBT от 90 (новый TOEFL от 4.5), или IELTS от 6.5, или Duolingo от 110, или PTE Academic от 61; освобождены носители английского и выпускники школ с обучением полностью на английском.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "TOEFL iBT score of ≥ 90 (New TOEFL ≥ 4.5), or IELTS ≥ 6.5, or Duolingo English Test ≥ 110, or PTE Academic ≥ 61. Applicants whose native language is English or who graduated from a high school fully taught in English can be exempt from this requirement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском (набор 2027): HSK 5 от 210 баллов или HSK 6 от 180 баллов; нужен и результат теста CSCA.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/55/2b/b61f12f94f4fab42344eeb677d76/670585e6-d006-4e82-8ac8-c7052ac92a70.pdf",
+        "excerpt": "（CSCA 测试）成绩单。 5.汉语能力证明。HSK5 级 210 分（含）以上或 HSK6 级 180 分（含）以上证书",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Набор 2027: поступающим на англоязычные программы обязательно сдавать тест CSCA в варианте на английском языке (предметы CSCA зависят от программы).",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/28/db/0b41874047a88b29842423a62d35/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+        "excerpt": "Students applying for English-taught programs are required to use CSCA test papers in the English language version.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После предварительной проверки подходящих кандидатов приглашают на интервью: оценивают общие качества и навыки общения на языке обучения.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "Following the university's preliminary review, eligible applicants will be invited to participate in an interview. The interview will focus on assessing the applicant's comprehensive competencies and language communication skills.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат: выпускникам этого года — оригинал справки школы об ожидаемом окончании; документы не на китайском или английском — с нотариальным переводом; два рекомендательных письма; младше 18 лет на 1 сентября 2027 — гарантийное письмо опекуна.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "Applicants in their final year of high school must submit an original expected graduation certificate issued by their current school. For documents in languages other than Chinese or English, notarized translation copies must be provided. … Two recommendation letters. … under 18 years of age by September 1, 2027, must submit this document.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Программы на китайском (набор 2027): от 23 000 до 42 000 юаней за учебный год в зависимости от специальности; точная сумма — при зачислении.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/55/2b/b61f12f94f4fab42344eeb677d76/670585e6-d006-4e82-8ac8-c7052ac92a70.pdf",
+        "excerpt": "六、学费标准（人民币） 23,000 元 – 42,000 元/学年 各专业对应学费请见《复旦大学 2027 年外国留学生本科 生中文授课专业目录》，具体收费标准以入学时通知为准。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Англоязычная программа по экономике UIPE (набор 2027) — 100 000 юаней в год; сумма ориентировочная, точная — при регистрации.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/28/db/0b41874047a88b29842423a62d35/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+        "excerpt": "100,000 Program in Economics (UIPE) … The price of tuition fee is just for reference.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-fudan-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендию Фуданя для иностранных студентов (по заслугам, по комплексной оценке) дают зачисленным — освобождение от платы за первый год; у стипендии правительства Шанхая есть пособие 2500 юаней в месяц. Результаты — по почте с июля 2027.",
+        "source_url": "https://iso.fudan.edu.cn/_upload/article/files/32/4b/da86b1aa450f9b295b63a88bb6d3/082c79b0-dbba-413a-bdd0-cc201c34c6a6.pdf",
+        "excerpt": "Shanghai Government Scholarship For eligible admitted applicants, the university will award this merit-based scholarship grounded on a comprehensive evaluation. … Stipend: 2500RMB/month … Fudan University International Students' Scholarship … First-year tuition Scholarship Result Fudan will notify the scholarship result via email from July 2027.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-sjtu",
+    "name": "Shanghai Jiao Tong University",
+    "aliases": [
+      "SJTU",
+      "Shanghai Jiaotong University",
+      "Shanghai Jiao Tong Univ",
+      "Jiao Tong University Shanghai",
+      "上海交通大学",
+      "上海交大",
+      "Шанхайский университет Цзяотун",
+      "Шанхайский университет транспорта",
+      "Шанхай Цзяотун",
+      "Цзяотун Шанхай",
+      "Шанхайский Цзяотун",
+      "Shanxay Jiaotong universiteti"
+    ],
+    "country": "CN",
+    "city": "Шанхай",
+    "site": "https://www.sjtu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-sjtu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат на китайском (набор 2027): подача в онлайн-системе apply.sjtu.edu.cn в три тура — 18 ноября 2026 – 5 января 2027, 6 января – 28 февраля 2027, 1 – 31 марта 2027 года (по Пекину).",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/387",
+        "excerpt": "Application Period Round 1: 00:00, November 18, 2026 – 23:59, January 5, 2027 (Beijing Time) Round 2: 00:00 , January 6, 2027 – 23:59, February 28, 2027 (Beijing Time) Round 3: 00:00, March 1, 2027 – 23:59, March 31, 2027 (Beijing Time) … register and log in to the online application system ( https://apply.sjtu.edu.cn ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычный инженерный кластер (Global College, набор 2027): ранний срок — 1 ноября 2026 года, обычный — 31 марта 2027 года (по Пекину); все документы — на английском.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/278",
+        "excerpt": "Application Deadlines for 2027 Admission Early Action: November 1 , 2026 (Beijing Time, GMT+8) Regular Application: March 31, 202 7 (Beijing Time, GMT+8) Application Materials *All materials should be in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычный инженерный кластер (набор 2027): TOEFL iBT от 90 (тесты с 21 января 2026 — от 4.5 по новой шкале), IELTS от 6, Duolingo от 120; без теста можно при SAT EBRW от 650 или ACT Reading и English от 27.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/278",
+        "excerpt": "TOEFL iBT – exams taken before January 21, 2026: minimum 90 (0 – 120 scale); exams taken on or after January 21, 2026: minimum 4.5 (1 – 6 scale). … 2.2 IELTS: 6 or above 2.3 Duolingo English Test : 120 or above … SAT Evidence-Based Reading and Writing score is 650 or above … ACT Reading and English scores are 27 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Англоязычный инженерный кластер (набор 2027): нужен CSCA с математикой; SAT/ACT/A-Level/IB можно подать сначала, но CSCA они не заменяют — его досдают до 30 июня 2027. Средние 50% зачисленных в 2026: SAT 1390–1500, ACT 30–34.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/278",
+        "excerpt": "Test Scores 1.1 China Scholastic Competency Assessment (CSCA) , Score with Mathematics is required. … must submit their CSCA scores by June 30, 2027 . … 2026 First-year admitted class test scores of Middle 50th percentile ranges: SAT total score: 1390-1500 SAT Math: 750-790 ACT total score: 30-34",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат на китайском (набор 2027): HSK 5 от 200 баллов или HSK 6 от 180 баллов (или иное подтверждение, например родной китайский); нужен и документ об английском.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/387",
+        "excerpt": "Chinese language proficiency proof, with at least one of the following materials required: (1) HSK results: HSK Level 5 with a score of 200 or above, or HSK Level 6 with a score of 180 or above. (2) Other equivalent proof, such as documentation indicating Chinese as a native language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно окончить старшую школу или иметь равноценное образование; выпускники этого года подают справку школы и получают аттестат до зачисления.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/387",
+        "excerpt": "Graduation from high school or equivalent educational background. Prospective graduates must provide a pre-graduation certificate issued by their school and obtain their high school diploma before enrollment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Бакалавриат на китайском: прошедших предварительный отбор приглашают на интервью — оценивают общие качества и владение языком.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/387",
+        "excerpt": "Step 2: Attend the interview Applicants who pass the university's preliminary selection will be eligible to participate in the interview. The interview aims to assess students' comprehensive qualities and language proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на китайском (набор 2027): 50 000 юаней за учебный год, сбор за подачу 800 юаней, страховка 800 юаней в год.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/387",
+        "excerpt": "Application Fee 800 RMB. … Tuition Fee 50,000 RMB per academic year. … Insurance Fee 800 RMB per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Англоязычный инженерный кластер (набор 2027): 150 000 юаней в год, сбор за подачу 75 долларов США.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/278",
+        "excerpt": "Fees Application Fee: USD 75 (non-refundable) Tuition: RMB 150,000/Year (Tuition rates are subject to the record-filing with the governing authorities)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sjtu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Англоязычный инженерный кластер, стипендии на 4 года: 1-й класс — освобождение от платы, страховка, 1100 юаней в месяц на жильё и 2500 юаней в месяц на жизнь; 2-й класс — скидка 50% и жильё со страховкой; 3-й — скидка 25% и страховка.",
+        "source_url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/278",
+        "excerpt": "First-Class Scholarship Period: 4 years Tuition waiver, provides living allowance, accommodation subsidy and insurance … Accommodation subsidy: 1,100 RMB/ Month; Living allowance: 2,500 RMB/Month … 50% tuition waiver, provides accommodation subsidy and insurance Third-Class Scholarship Period: 4 years 25% tuition waiver, provides insurance",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-zju",
+    "name": "Zhejiang University",
+    "aliases": [
+      "ZJU",
+      "Zhejiang Univ",
+      "Zhejiang Daxue",
+      "浙江大学",
+      "浙大",
+      "Чжэцзянский университет",
+      "Чжецзянский университет",
+      "Университет Чжэцзян",
+      "Чжэцзян университет",
+      "Zhejiang universiteti",
+      "Chjejiang universiteti"
+    ],
+    "country": "CN",
+    "city": "Ханчжоу",
+    "site": "https://www.zju.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-zju-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: приём заявок на бакалавриат — до 28 февраля 2027 года, по некоторым специальностям — до 31 мая 2027 года (включительно).",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "Applications are open from the date of publication until February 28, 2027. Deadline for certain majors is May 31, 202 7 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Возраст, как правило, от 18 до 25 лет; нужны языковой сертификат, результат теста CSCA и выполнение требований конкретной программы из каталога.",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "General Requirements 2.1 In principle, between 18 and 25 years of age. … 2.3 Applicants must provide qualifying Language Proficiency Certificate, a China Scholastic Competency Assessment (CSCA) score report, and meet any additional requirements specified in the program catalog.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Шаг 1 — сдать тест CSCA (организует CSC от имени Минобразования Китая); предметы и язык варианта для каждой специальности указаны в каталоге программ.",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "Step 1: Take the China Scholastic Competency Assessment (CSCA) This assessment is organized by the China Scholarship Council on behalf of the Ministry of Education of China. … For the subjects and language of the test papers corresponding to each major, please refer to the program catalog.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском (набор 2027): минимальный HSK зависит от программы — например, «Компьютерные науки» и «Программная инженерия» — HSK 5 от 180 баллов; китайская филология — HSK 6 от 210. Для части программ неносителям английского нужен TOEFL от 80 или IELTS от 6.5.",
+        "source_url": "https://iczu.zju.edu.cn/_upload/article/files/b9/7d/427d48974cafbea7ba25c6898f8d/3c7f1990-6ce4-4a04-ae60-3814678e8f83.pdf",
+        "excerpt": "4 years RMB19,800/year Score 210 in HSK Level 6 … Software Engineering 4 years RMB24,800/year Score 180 in HSK Level 5 STEM Chinese, Mathematics, Physics … Applicants whose native language is not English must provide proof of English proficiency, such as TOEFL (80 or higher), IELTS (6.5 or higher).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы (набор 2027): MBBS и биомедицинская инженерия — IELTS от 6.0 (не ниже 5.0 по частям), TOEFL iBT от 75, Duolingo от 100; Global Communication and Management — IELTS от 6.5, TOEFL от 80, Duolingo от 120.",
+        "source_url": "https://iczu.zju.edu.cn/_upload/article/files/a4/8f/31f6ea204f89a4142ee998fd6644/c81129ba-bb5a-4320-8ae2-15364eb37d25.pdf",
+        "excerpt": "IELTS: 6.0 overall or above (academic module) with a minimum of 5.0 in each component. … TOEFL-iBT: 75 or above … Duolingo: 100 or above. … （Global Communication and Management） http://zibs.zju.edu.cn/eng 4 years IELTS: 6.5 or above; RMB65,000/year TOEFL: 80 or above; Duolingo: 120 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После проверки документов подходящие кандидаты проходят видеоинтервью с факультетом; отбор — по школьной успеваемости, языку и интервью.",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "Q ualified applicants will take video interview arranged by academic schools. Step 5: Check Pre-admission Result and Pay Tuition Fee Applicants are admitted on the basis of competitive selection according to their academic performance in senior high school, language proficiency and performance in the interview,etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы — на китайском или английском, тексты на других языках — с нотариально заверенным переводом и оригиналом; поступающим младше 18 лет на 1 сентября 2027 — гарантийное письмо опекуна, живущего в материковом Китае. Сбор за подачу — 800 юаней.",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "The application fee is 800 RMB (non-refundable). … Applicants under the age of 18 (by September 1st, 202 7 ) should submit Letter of Guardian Guarantee … materials must be in Chinese or English, and notarized copies of translations must be provided for texts in other languages along with the original copy.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Англоязычные программы (набор 2027): MBBS — 68 000 юаней в год, биомедицинская инженерия — 42 800, Global Communication and Management — 65 000 юаней в год.",
+        "source_url": "https://iczu.zju.edu.cn/_upload/article/files/a4/8f/31f6ea204f89a4142ee998fd6644/c81129ba-bb5a-4320-8ae2-15364eb37d25.pdf",
+        "excerpt": "RMB68,000/year … of Medicine: https://ism.zju.edu.cn RMB42,800/year … （Global Communication and Management） http://zibs.zju.edu.cn/eng 4 years IELTS: 6.5 or above; RMB65,000/year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Программы на китайском (набор 2027): гуманитарные — от 19 800 юаней в год, CS и программная инженерия — 24 800, археология — 29 800 юаней в год.",
+        "source_url": "https://iczu.zju.edu.cn/_upload/article/files/b9/7d/427d48974cafbea7ba25c6898f8d/3c7f1990-6ce4-4a04-ae60-3814678e8f83.pdf",
+        "excerpt": "4 years RMB19,800/year Score 210 in HSK Level 6 … Software Engineering 4 years RMB24,800/year Score 180 in HSK Level 5 … Archaeology School of Art and Archaeology http://www.soaa.zju.edu.cn/soaaen/ 4 years RMB29,800/year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-zju-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия правительства Китая (CSC, тип A) и стипендия правительства провинции Чжэцзян — только для программ на китайском.",
+        "source_url": "https://iczu.zju.edu.cn/admissionsen/95565/list.htm",
+        "excerpt": "Scholarships 1.Chinese Government Scholarship-Bilateral Program (CSC Type A) ( Link ) Only open to Chinese-taught programs. … 2.Zhejiang Government Scholarship ( Link ) Only open to Chinese-taught programs.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-ustc",
+    "name": "University of Science and Technology of China",
+    "aliases": [
+      "USTC",
+      "Univ of Science and Technology of China",
+      "China University of Science and Technology",
+      "中国科学技术大学",
+      "中国科大",
+      "中科大",
+      "Научно-технический университет Китая",
+      "Китайский научно-технический университет",
+      "Университет науки и технологий Китая",
+      "Хэфэйский университет науки и технологий"
+    ],
+    "country": "CN",
+    "city": "Хэфэй",
+    "site": "https://www.ustc.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-ustc-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат USTC для иностранцев — четырёхлетние очные программы на китайском; нужен новый HSK уровня 5 или выше (освобождение — для носителей китайского или выпускников школ с обучением на китайском).",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "The undergraduate programs at USTC are four-year, full-time programs with Chinese as the language of instruction. … Applicants must have passed new HSK test at Level 5 or above; applicants whose native language is Chinese, or who can provide proof of studying at a high school where the teaching language is Chinese, can apply for HSK test exemption.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен тест CSCA: обязательно — профессиональный китайский (STEM) и математика, на выбор — физика или химия; результаты подают вместе с онлайн-заявкой. По желанию можно приложить SAT, IB, A-Level, ACT за последние два года.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "Compulsory subjects: Professional Chinese (STEM), Mathematics Elective subject (choose one): Physics or Chemistry CSCA Test results must be provided when submitting the “Online Application” … within the past two years may also submit their scores: SAT, IB, GCE A-Level, ACT, or AST.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: онлайн-подача с 25 октября 2026 по 31 марта 2027 года; результаты — в июне или июле 2027 года.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "Online Application October 25, 2026–March 31, 2027 … Admission results will be announced in June or July 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Выпускники школы этого года должны получить аттестат до июля 2027 года.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "Applicants who are expected to graduate from high school must obtain their high school graduation certificate by July 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны нотариальные копии аттестата и полной выписки оценок за старшую школу и форма медосмотра для иностранцев (Foreigner Physical Examination Form — все обследования, фото с печатью, выдана не раньше чем за 6 месяцев до подачи).",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "● Notarized copies of the high school graduation certificate and complete academic transcripts for all courses taken during high school. … ● Foreigner Physical Examination Form (The form must include all required examination items, bear a photograph affixed with an official seal … no more than six months prior to the date of application",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "По баллам CSCA и документам USTC отбирает кандидатов для собственной оценки вуза и при необходимости назначает дополнительные экзамены.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "USTC will review applicants’ CSCA scores together with their application materials to determine which applicants will proceed to the University’s assessment. The University will decide, as appropriate, whether additional examinations are required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата — 26 000 юаней за учебный год, страховка — 800 юаней в год, общежитие — 500–1000 юаней в месяц.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "Tuition fee: 26,000 RMB per academic year 2. Insurance fee: 800 RMB per academic year 3. Accommodation fee for on-campus dormitories varying from 500–1,000 RMB per month depending on room type and size",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-ustc-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Сильные кандидаты могут подать на стипендию USTC, а также через посольство или консульство Китая в своей стране — на стипендию правительства Китая.",
+        "source_url": "https://ic.ustc.edu.cn/?abroad=4801",
+        "excerpt": "Scholarships Excellent applicants may apply for USTC Scholarship. … Excellent applicants may also apply through the Chinese Embassy or Consulate General in their home country for Chinese Government Scholarship.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-nju",
+    "name": "Nanjing University",
+    "aliases": [
+      "NJU",
+      "Nanjing Univ",
+      "Nanda",
+      "南京大学",
+      "南大",
+      "Нанкинский университет",
+      "Нанкинский государственный университет",
+      "Университет Нанкина",
+      "Nankin universiteti",
+      "Nanjing universiteti"
+    ],
+    "country": "CN",
+    "city": "Нанкин",
+    "site": "https://www.nju.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-nju-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев: подача с 1 марта по 15 мая через онлайн-систему istudy.nju.edu.cn (анкета и загрузка документов).",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "申报时间 3月1日至5月15日 申报方式 登录南京大学外国留学生线上报名系统 http://istudy.nju.edu.cn/ 填写申请表、上传所要求的申请材料，完成后提交。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для всех специальностей, кроме «Китайского языка», нужен HSK 5 от 180 баллов (не меньше 60 по каждой части); для «Китайского языка» — HSK 4 от 180.",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "HSK汉语水平考试证书 *除汉语言专业外，所有专业须达到HSK5级180分以上(单项不低于60分)； *汉语言专业须达到HSK4级180分以上(单项不低于60分)；",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен тест CSCA (6 сессий в год: январь, март, апрель, июнь, ноябрь, декабрь); предметы — по каталогу специальностей 2027 года, результаты в NJU — до 15 мая.",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "每年提供6场测试，分别于1月、3月、4月、6月、11月、12月；测试时间、形式、费用等详见CSCA官方网站（ www.csca.cn ）；科目要求请见《南京大学留学生2027年本科专业目录》 https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/zyml/index.html ； *我校成绩提交截止日期为5月15日。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Только для специальности «Английский язык»: IELTS от 5.5 или TOEFL от 70 (код NJU для TOEFL — C288).",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "*报考英语专业的申请人需提供雅思成绩5.5分(含)以上或托福成绩70分(含)以上的成绩单；（托福成绩南京大学接收代码：C288 ）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Письменный экзамен или интервью проводят школы математики, компьютерных наук, иностранных языков, бизнеса и институт для иностранных студентов.",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "笔试或面试 （ 数学学院、计算机学院、海外教育学院、外国语学院、商学院 ）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: гуманитарные специальности — 21 000 юаней в год, естественные науки и бизнес — 24 000 юаней в год; сбор за заявку — 500 юаней (после первичной проверки), страховка — 400 юаней за семестр.",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "学 费： 文科专业 21,000元/年；理科和商科各专业 24,000元/年（入学前按照邮件通知进行支付） 申请费： 500元 （通过初审后支付，不退) 保险费： 400元/学期 (入学后支付)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nju-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для учебной визы X нужны письмо о зачислении NJU, форма JW202 и форма медосмотра для иностранцев (Foreigner Physical Examination Form).",
+        "source_url": "https://hwxy.nju.edu.cn/lxnd/zsxx/bkxm/sbzn/index.html",
+        "excerpt": "凭录取通知书和JW202表去中华人民共和国驻外使（领）馆办理来华学习（X）签证；必须携带《南京大学外国留学生录取通知书》、JW202表和《外国人体格检查表》",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-nyu-shanghai",
+    "name": "NYU Shanghai",
+    "aliases": [
+      "New York University Shanghai",
+      "NYUSH",
+      "NYU-SH",
+      "上海纽约大学",
+      "上海纽大",
+      "Нью-Йоркский университет в Шанхае",
+      "Нью-Йоркский университет Шанхай",
+      "НЙУ Шанхай",
+      "NYU Шанхай",
+      "NYU Shanxay"
+    ],
+    "country": "CN",
+    "city": "Шанхай",
+    "site": "https://shanghai.nyu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-nyu-shanghai-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — через Common Application (одна заявка на кампусы NYU в Шанхае, Нью-Йорке и Абу-Даби); кампус и программу выбирают на странице NYU Questions.",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply",
+        "excerpt": "Step 1: Start and Complete the Common Application Online The Common Application is required for students applying to any or all of NYU's three degree-granting campuses in Shanghai, New York … You'll be able to choose your campus(es) and program(s) of interest on the NYU Questions page of the Common Application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Сроки: Early Decision I — 1 ноября, Early Decision II — 1 января, Regular Decision — 5 января (до 23:59 по восточному времени США).",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply",
+        "excerpt": "Early Decision I - November 1 Early Decision II - January 1 Regular Decision - January 5 *The cut-off time for applications is 11:59 p.m EST.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужны результаты стандартизированных тестов или национальных экзаменов: SAT (без эссе), или ACT (без письма), или три экзамена AP, или IB и др.; баллы должны быть окончательными на момент подачи.",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply",
+        "excerpt": "Results from standardized tests and/or national exams The SAT Reasoning Test (essay test not required); or The ACT (writing test not required); or Three AP exam scores (one in literature or humanities, one in math or science, and one of your choosing); or The International Baccalaureate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Тест по английскому обязателен для неносителей языка, если они не учились последние 3 года в школе, где обучение идёт только на английском.",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply",
+        "excerpt": "Results from English language testing are required for students whose native language is not English (unless they have been in a school where English is the sole language of instruction for 3 years prior to applying).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны School Report и официальная выписка оценок через Common App, одна характеристика учителя (не больше двух), Mid-Year Report до 1 марта; документы не на английском — с официальным переводом.",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply",
+        "excerpt": "The Common Application School Report and official high school transcript One teacher evaluation (students may submit an optional second teacher evaluation, but please submit no more than two) … Have your counselor submit the report by March 1 through the Common Application.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка стоимости на 2027–2028 учебный год: обучение — 71 662 доллара, жильё — 7659, страховка — 5503; всего с питанием и расходами — около 95 314 долларов в год.",
+        "source_url": "https://shanghai.nyu.edu/page/cost-attendance",
+        "excerpt": "dollars for the 2027-2028 academic year is as follows: Direct Costs: Costs that you will be charged by the University Cost Tuition $71,662 Books and Supplies $1,330 Housing * $7,659 Student Health Insurance ** $5,503 … Estimated Total Cost of Attendance $95,314",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для бакалавров не из Китая право на грант по нуждаемости определяется по CSS Profile — если подать на финпомощь до установленного срока.",
+        "source_url": "https://shanghai.nyu.edu/page/cost-and-financial-aid",
+        "excerpt": "For non-Chinese national undergraduate students, eligibility for need-based grants is based on your demonstrated financial need from the CSS Profile, if you apply for financial aid by the required financial aid deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-nyu-shanghai-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Сроки подачи CSS Profile для первокурсников: Early Decision I — 10 ноября, Early Decision II — 22 января, Regular Decision — 1 февраля.",
+        "source_url": "https://shanghai.nyu.edu/page/how-apply-financial-aid",
+        "excerpt": "Eastern Standard Time Early Decision I Early Decision II Regular Decision CSS Profile and FAFSA (for U.S. … eligible applicants) November 10 January 22 February 1",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-dku",
+    "name": "Duke Kunshan University",
+    "aliases": [
+      "DKU",
+      "Duke Kunshan",
+      "Duke Kunshan Univ",
+      "昆山杜克大学",
+      "昆山杜克",
+      "Университет Дьюка Куньшань",
+      "Дьюк Куньшань",
+      "Дюк Куньшань",
+      "Дьюк-Куньшань",
+      "Duke Kunshan universiteti"
+    ],
+    "country": "CN",
+    "city": "Куньшань",
+    "site": "https://dukekunshan.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-dku-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку через Common App; приём заявок на набор 2027 открыт с августа 2026 года.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/how-to-apply/",
+        "excerpt": "How to Apply: Applications to Duke Kunshan University are submitted using the Common App website . We begin accepting applications for the 2027 entry term in August 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-dku-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: Early Decision — до 2 ноября 2026 года, Regular Decision — до 4 января 2027 года (23:59 по восточному времени США).",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/how-to-apply/",
+        "excerpt": "Application Deadlines (2027 Entry Term): Early decision application deadline: November 2, 2026 (11:59pm ET) Regular decision application deadline: January 4, 2027 (11:59pm ET)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-dku-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Ожидаемый минимум по английскому: Duolingo 130, IELTS 7, PTE Academic 70, TOEFL iBT 100 (для тестов с 21 января 2026 — 5 по новой шкале), Cambridge C1/C2 — 180; засчитывают лучший результат.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/how-to-apply/",
+        "excerpt": "– Duolingo (Minimum score expected is 130) – IELTS (Minimum band score expected is 7) – PTE Academic (Minimum score expected is 70) – TOEFL (Minimum scores expected: 5 after Jan. … 21, 2026, or 100 before Jan. … – Cambridge C1 Advanced or C2 Proficiency (Minimum score expected is 180)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-dku-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Цикл 2026–2027 (набор осень 2027) — test-optional: SAT/ACT подавать по желанию, без них кандидат не в проигрыше; тогда смотрят другие академические материалы, например национальные экзамены.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/test-optional-policy/",
+        "excerpt": "However, applicants who do not submit an SAT or ACT will not be at a disadvantage in our admissions process. … Duke Kunshan offers a test-optional policy for the 2026-2027 application cycle.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-dku-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для финпомощи по нуждаемости нужен CSS Profile (подаёт семья через College Board, код DKU — 7059); DKU учитывает нуждаемость при приёме (need-aware).",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/how-to-apply/",
+        "excerpt": "CSS Profile (required if seeking financial aid) • Required only if applying for need-based financial aid; DKU is a need-aware institution • Submitted by the applicant and their family via the College Board – Additional documentation may be required via IDOC • The CSS code for Duke Kunshan University is 7059",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-dku-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Полная стипендия DKU покрывает всю плату за обучение и большую часть прочих расходов (книги, перелёт, жильё, питание, местная страховка). Срок подачи CSS Profile продлён до 25 января 2027 года.",
+        "source_url": "https://admissions.dukekunshan.edu.cn/en/merit-scholarships-need-based-financial-aid/",
+        "excerpt": "Duke Kunshan University is extending our CSS Profile deadline to January 25th, 2027. … These awards cover the full cost of tuition and the majority of non-tuition costs associated with enrollment including books, airfare, housing, food, and local health insurance.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-whu",
+    "name": "Wuhan University",
+    "aliases": [
+      "WHU",
+      "Wuhan Univ",
+      "Wuhan Daxue",
+      "武汉大学",
+      "武大",
+      "Уханьский университет",
+      "Университет Ухани",
+      "Уханьский государственный университет",
+      "Uxan universiteti",
+      "Wuhan universiteti"
+    ],
+    "country": "CN",
+    "city": "Ухань",
+    "site": "https://www.whu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-whu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор на осень 2027 (без стипендии): приём заявок с 1 октября 2026 по 15 июня 2027 года.",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "The application period for autumn semester 202 7 runs from Oct . … 1, 202 6 to Jun.15, 20 27 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Возраст, как правило, от 18 до 30 лет на 1 сентября 2027 года; младше 18 — при подаче нужно гарантийное письмо опекуна в Китае. Нужен аттестат или справка об ожидаемом окончании школы (на китайском или английском).",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "Applicants generally shall be between 18 and 30 years of age as of Sep. … 1, 202 7 . … Applicants under the age of 18 shall submit a guarantee letter from their guardians in China when applying. … High school graduation diploma or proof of prospective graduation (in Chinese or English)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском: новый HSK 4 от 180 баллов; носителей китайского и выпускников школ с обучением на китайском могут освободить.",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "Applicants whose mother tongue is Chinese or who have been taught in Chinese in high school can be exempted from an HSK certificate if approved by Wuhan University. … 申请中文授课者，汉语水平须达到新 HSK4 级 180 分（含）以上。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы: TOEFL от 80, TOEFL Essential от 8 или IELTS от 6.0; носителей английского и тех, кто учился на английском, могут освободить.",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "Applicants for English-taught programs shall hold a TOEFL 80+, TOEFL Essential 8+ or IELTS 6.0+ certificate. Applicants whose mother tongue is English or who have previous degrees taught through the medium of English can be exempted from TOEFL, TOEFL Essential and IELTS if approved by Wuhan University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Поступающим на бакалавриат нужен результат CSCA — он важен и для зачисления, и для отбора на стипендии.",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "Undergraduate applicants to Wuhan University are required to provide CSCA result.Scores will serve as the important references for Wuhan University in undergraduate admissions and scholarship evaluation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы загружают сканами; на языках, кроме китайского и английского, — с нотариально заверенным переводом. Нужен медосмотр не старше 6 месяцев.",
+        "source_url": "https://admission.whu.edu.cn/info/1121/6192.htm",
+        "excerpt": "Physical examination report issued within six months … All uploaded documents must be in Chinese or English; otherwise, notarized translations in Chinese or English are required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за бакалавриат в год: гуманитарные — 20 000 юаней (на английском — 23 000), естественные и инженерные — 24 000 (на английском — 28 000), медицина и стоматология — 30 000 (на английском — 40 000); сбор за заявку — 800 юаней, страховка — 1000 юаней в год.",
+        "source_url": "https://admission.whu.edu.cn/FRESHMEN_RELATED/FEES.htm",
+        "excerpt": "Application Fee RMB800 or USD111 Insurance RMB500 per semester RMB 1000 per year Tuition Fee Pay by Year Liberal Arts Science and Engineering Medicine /Stomatology Undergraduate student RMB 20,000 RMB24,000 RMB30,000 English Medium RMB23,000 English medium RMB28,000 English medium RMB40,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-whu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия правительства Китая (двусторонняя программа, тип A, 2027): на бакалавриат — до 25 лет, с аттестатом, нужен результат CSCA; сроки подачи — у направляющей стороны (посольства) в своей стране.",
+        "source_url": "https://admission.whu.edu.cn/info/1251/6042.htm",
+        "excerpt": "Please consult the dispatching authorities for the specific deadline of each year. … high school diploma or its equivalent under the age of 25 when applying for an undergraduate program; … Applicants must take the \"China Scholastic Competency Assessment (short as CSCA)\" and upload a valid score report when applying for bachelor programs",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-hit",
+    "name": "Harbin Institute of Technology",
+    "aliases": [
+      "HIT",
+      "Harbin Institute of Tech",
+      "Harbin Tech",
+      "哈尔滨工业大学",
+      "哈工大",
+      "Харбинский политехнический университет",
+      "Харбинский политехнический институт",
+      "Харбинский технологический институт",
+      "Харбинский технический университет",
+      "Xarbin politexnika instituti",
+      "Harbin politexnika instituti"
+    ],
+    "country": "CN",
+    "city": "Харбин",
+    "site": "https://www.hit.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-hit-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Шаг 1 — сдать тест CSCA, шаг 2 — подать онлайн-заявку на портале apply.hit.edu.cn, загрузить документы и оплатить сбор; шаг 3 — интервью для отобранных.",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Step 1: Take the China Scholastic Competency Assessment (CSCA). … Step 2: Complete online application via HIT International Student Application Portal: https://apply.hit.edu.cn/ . Upload all required documents and pay the application fee. Step 3: Shortlisted applicants will proceed to the interview assessment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: за свой счёт — с 1 ноября 2026 по 31 мая 2027 года; на стипендию HIT — с 1 ноября 2026 по 20 апреля 2027 года.",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Application Period Self-financed: November 1 st , 2026 - May 31 st , 2027 HIT International Students Scholarship: November 1 st , 202 6 - April 20 th , 202 7",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат о среднем образовании или равноценный; возраст — до 30 лет (для стипендии HIT — до 25).",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Academic & Age Requirement: Applicants must hold a senior high school diploma or equivalent. Applicants shall be under 30 years old (HIT Scholarship applicants must be under the age of 25).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы на английском: IELTS от 6.0 (не ниже 5.5 по частям), TOEFL iBT от 80 или равноценный документ; программы на китайском: HSK 4 от 210 баллов (действует 2 года).",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Chinese-taught Programs: Valid HSK Level-4 score ≥ 210 (valid for 2 years); English-taught Programs: IELTS ≥ 6.0 (no individual band below 5.5), TOEFL iBT ≥ 80, or other equivalent English proficiency credentials",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужна форма медосмотра для иностранцев (не старше 6 месяцев; без печати больницы, подписи врача или фото с печатью — недействительна); младше 18 лет на 1 сентября 2027 — нотариальные документы об опекуне.",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Physical Examination Record fo r Foreigners … Valid within six months. Incomplete forms, forms without hospital stamp, physician signature or sealed photo will be deemed invalid. … If you have not turned 18 by September 1, 2027, you must submit notarized guardianship documents",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: программы на китайском — 20 000 юаней в год, на английском — 26 000 юаней в год; страховка — 1000 юаней в год, сбор за заявку — 500 юаней.",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Tuition Chinese-taught CNY 20,000/year (approximately USD 3,000) English-taught CNY 26,000/year (approximately USD 3,900) Insurance CNY 10 00/year (approximately USD 1 60 ) Self-financed Application Fee CNY 5 00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-hit-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия HIT для иностранцев (подача до 20 апреля 2027): Elite — 100% платы за обучение, First — 50%, Second — 30%, Third — 20%. Стипендия правительства Китая тип A — обучение, жильё, страховка и 2500 юаней в месяц, сроки — по посольству.",
+        "source_url": "https://studyathit.hit.edu.cn/18338/list.htm",
+        "excerpt": "Monthly living allowance : CNY 2,500 Subjec t to notification from Chinese embassies or consulates HIT International Student s Scholarship Elite 100% tuition fee waiver April 20 th , 2027 First 50 % tuition fee waiver Second 30 % tuition fee waiver Third 20 % tuition fee waiver",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-xjtu",
+    "name": "Xi'an Jiaotong University",
+    "aliases": [
+      "XJTU",
+      "Xian Jiaotong University",
+      "Xi'an Jiao Tong University",
+      "Xian Jiao Tong University",
+      "西安交通大学",
+      "西安交大",
+      "Сианьский университет Цзяотун",
+      "Сиань Цзяотун",
+      "Сианьский транспортный университет",
+      "Сианьский университет транспорта",
+      "Сиань Цзяотун университет",
+      "Sian Jiaotong universiteti"
+    ],
+    "country": "CN",
+    "city": "Сиань",
+    "site": "https://www.xjtu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-xjtu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (за свой счёт): первый тур — с 1 ноября 2026 по 15 мая 2027 года, второй — с 16 мая по 30 июня 2027 года (по Пекину); для стипендий — свои сроки.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Application Time Round 1: November 1, 2026 – May 15, 2027 (Beijing Time) Round 2: May 16, 2027 – June 30, 2027 (Beijing Time) For scholarship applicants, the application period shall be subject to the schedules of different scholarships respectively.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском: HSK выше 4-го уровня или равноценный документ; не дотягивающим по языку рекомендуют подготовительную программу (Pre-university Foundation).",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Language skills l Chinese-taught program: Submit Chinese proficiency certificate. Proficiency must be above HSK 4 or equivalent. (Applicants who do not meet the language requirement are recommended to take Pre-university Foundation programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы ведущих направлений (набор 2027): TOEFL от 80, IELTS от 6.0 или Duolingo от 110, либо равноценный сертификат; носителей английского могут освободить.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3286.htm",
+        "excerpt": "Language certificates such as TOEFL 80, IELTS 6.0, and Duolingo English Test 110 (or above), or other equivalent English proficiency certificates recognized by our university are accepted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен тест CSCA: для программ на китайском — вариант на китайском, для англоязычных — на английском; зачисляют по оценкам, языку, CSCA и комплексному интервью.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Applicants for Chinese-taught programs are required to select the Chinese language version of the CSCA. Applicants for English-taught programs are required to select the English language version of the CSCA. … based on their academic records, language proficiency, CSCA results, and performance in the comprehensive interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Возраст — до 25 лет (младше 18 — с разрешением опекуна); нужен аттестат старшей школы, выпускники этого года подают справку об ожидаемом окончании, аттестат — до 1 сентября 2027 года.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3286.htm",
+        "excerpt": "Under the age of 25 & in good health (Guardian authorization is required for those under 18 years old). … Applicants who are still in the last year of high school can provide the expected graduation certificate for applying while the official diploma must be provided before Sep 1st, 2027 upon enrollment",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны нотариально заверенные копии или переводы аттестата и выписки оценок (на китайском или английском) и форма медосмотра для иностранцев (Physical Examination Record for Foreigner).",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Notarized original or translated copies of senior high school graduation diploma, either in Chinese or English. … Physical Examination Record for Foreigner (download at http://sie.xjtu.edu.cn/en/2.pdf and fill in Chinese or English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Программы на китайском: естественные науки и инженерия — 22 000 юаней в год, бизнес/экономика/гуманитарные — 20 000, искусство — 40 000; общежитие — 8000–19 000 юаней в год; сбор за заявку — 500 юаней (за свой счёт) или 800 (на стипендию).",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Tuition fee (RMB/Year) Chinese-taught Program Science & Engineering Business\\Economics\\Humanities Arts 22,000 20,000 40,000 … The accommodation fee varies from RMB 8000 to 19000 every year. … Application fee Self-sponsored program: RMB 500 Scholarship program: RMB 800",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Англоязычные программы ведущих направлений (набор 2027): 180 000 юаней в год; сбор за заявку — 500 юаней (за свой счёт) или 800 (на стипендию); мест — 40 на весь мир.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3286.htm",
+        "excerpt": "Key Information Fees Tuition Fee : 180,000 RMB/year Application Fee: RMB 500 for self-sponsored program / RMB 800 for scholarship program … Enrollment Capacity Limited to 40 students globally",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендию XJTU для иностранных первокурсников подают через онлайн-систему XJTU, она покрывает первый год обучения; из стипендий правительства Китая принимаются только заявки типа A.",
+        "source_url": "https://sie.xjtu.edu.cn/en/info/1119/3271.htm",
+        "excerpt": "Chinese Government Scholarship Only Chinese Government Scholarship Type A applications are accepted. … XJTU International Undergraduate Freshman Scholarship Applicants can submit their applications directly through the XJTU International Student Online Application System. The scholarship covers the first year of undergraduate study.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-buaa",
+    "name": "Beihang University",
+    "aliases": [
+      "BUAA",
+      "Beijing University of Aeronautics and Astronautics",
+      "Beihang Univ",
+      "北京航空航天大学",
+      "北航",
+      "Бэйхан",
+      "Бейхан",
+      "Пекинский университет авиации и космонавтики",
+      "Пекинский авиационно-космический университет",
+      "Beixang universiteti",
+      "Beihang universiteti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.buaa.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-buaa-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: приём заявок открыт с 1 ноября 2026 года, крайний срок подачи заявки и документов — 30 мая 2027 года; зачисление — в июле 2027 года.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "Application Timeline Application Opening Date: November 1, 2026 Deadline for Online Application and Materials Submission: May 30, 2027 … Official Admission: July 2027 Enrollment: September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском: HSK 5 или выше, не меньше 180 баллов, результат не старше двух лет.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "Chinese-taught programs: applicants must submit a valid HSK Level 5 or above score report issued within the past two years, with a score of no less than 180.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы на английском: для неносителей — IELTS от 6.0 или TOEFL от 90, результат не старше двух лет.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "English-taught programs: applicants whose native language is not English must submit an IELTS score of 6.0 or above, or a TOEFL score of 90 or above, valid within two years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Шаг 1 — сдать тест CSCA (организует CSC); предметы — по списку требований Бэйхана к CSCA. Затем — комплексная оценка и интервью (декабрь 2026 — июнь 2027).",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "Step 1: Take the China Scholastic Competency Assessment (CSCA) Applicants must take the China Scholastic Competency Assessment for undergraduate admission (hereinafter “the CSCA”), organized by the China Scholarship Council, and obtain a score. … Comprehensive Assessment and Interview December 2026 to June 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны форма медосмотра для иностранцев и анализ крови (действуют 6 месяцев); младше 18 лет на 1 сентября 2027 — нотариальная гарантия опекуна; документы не на китайском/английском — с нотариальным переводом.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "6.Foreigner Physical Examination Form and blood test report, valid for 6 months from the date of examination. … Required for applicants who will be under 18 years old on September 1, 2027. … Notes: * If the original of any application material is not in Chinese or English, a notarized translation must also be provided.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: программы на китайском (инженерия, экономика и менеджмент, гуманитарные) — 25 000 юаней в год, биомедицинская инженерия и искусство — 30 000; англоязычные — 30 000 юаней в год (с исключениями); сбор за заявку — 400 юаней, страховка — 3200 юаней за 4 года.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "Application fee: RMB 400, paid by bank transfer. … RMB 25,000 per academic year • Majors of the School of Biological Science and Medical Engineering and art majors: RMB 30,000 per academic year • English-taught programs: • RMB 30,000 per academic year … Insurance fee: RMB 3,200 (for four academic years in total).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-buaa-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия Outstanding Talents для первокурсников (выпускники школы этого года): 100% освобождение от платы, пособие и общежитие; подача до 30 апреля 2027 года. Стипендия правительства Китая (тип A) — только для программ на китайском.",
+        "source_url": "https://is.buaa.edu.cn/en/lxsq/Undergraduate.htm",
+        "excerpt": "Chinese Government Scholarship-Bilateral Program (Type A) (Chinese-taught majors only) … Outstanding Talents Scholarship of Beihang University (Freshman) • Current-year high school graduates … Application deadline: April 30, 2027 100% tuition waiver Living allowance Accommodation on campus",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-bit",
+    "name": "Beijing Institute of Technology",
+    "aliases": [
+      "BIT",
+      "Beijing Institute of Tech",
+      "Beijing Ligong University",
+      "北京理工大学",
+      "北理工",
+      "北理",
+      "Пекинский технологический институт",
+      "Пекинский политехнический институт",
+      "Пекинский технологический университет",
+      "Pekin texnologiya instituti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.bit.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-bit-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2027: онлайн-заявка в системе «Study in BIT» (apply.isc.bit.edu.cn) с оплатой сбора; система открыта с конца октября 2026 года, крайний срок — 1 июня 2027 года.",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "申请人需登录“留学北理”报名系统（http://apply.isc.bit.edu.cn）进行网上报名，填写报名表并网上缴纳报名费。报 名系统于2026年10月底开通。 … 截止日期：2027年6月1日",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bit-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат о среднем образовании (или выше), дающий право поступать в вуз; возраст — 18–25 лет, младше 18 — документы опекуна в Пекине.",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "高中毕业或以上学历，具备大学申请资格，身体健康，愿意遵守中国相关法律法规和学校规章制度并持有外国有效护照 的非中国籍公民； 2. … 年龄在18至25岁之间。未满18岁，需提供在中国北京的监护人材料；",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bit-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы на китайском — HSK 5 от 180; на английском — IELTS от 6.0, TOEFL от 85 или Duolingo от 110 (носителям английского не нужно).",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "*4.汉语或英语水平证明（汉语授课：HSK5级≥180，英文授课：雅思≥6.0/托福≥85/多邻国≥110或其他经我校认定的同等 语言水平证明，母语为英语者无需提供英语水平证明）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bit-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен результат теста CSCA; если его ещё нет — можно приложить подтверждение регистрации на тест и загрузить результат позже.",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "*5.来华留学本科入学学业水平测试(CSCA)成绩单（若暂无成绩单，请提供报考凭证，获取正式成绩单后再上传系统，考 试信息参考www.csca.cn）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bit-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Выписка оценок и аттестат — нотариально заверенные, на китайском или английском; нужны видео-самопрезентация, форма медосмотра для иностранцев и справка о несудимости. Этапы: первичная проверка → сбор → повторная проверка → интервью/видео → предварительное зачисление.",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "*2.高中成绩单（需公证，需中文或英文版本） *3.高中毕业证（需公证，需中文或英文版本） … *7.自我介绍视频 … 10.外国人体格检查表 … 12.无犯罪证明（需前往当地警察局开具） … 提交网上申请并等待初审→支付报名费→材料复审→面试/视频审核→预录取→缴纳保证金→正式录取",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bit-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: программы на китайском — 23 000 юаней в год, на английском — 30 000 юаней в год; сбор за заявку — 600 юаней, страховка — 800–1800 юаней в год.",
+        "source_url": "https://isc.bit.edu.cn/docs//2026-12/ded3e059a11647918d2770a810faa0b7.pdf",
+        "excerpt": "报名费：600元 保险费：800-1800元/年 居留许可：400元/年 中文授课学费：23,000元/年 英文授课学费：30,000元/年",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-blcu",
+    "name": "Beijing Language and Culture University",
+    "aliases": [
+      "BLCU",
+      "Beijing Language & Culture University",
+      "Beijing Language University",
+      "Beiyu",
+      "北京语言大学",
+      "北语",
+      "Пекинский университет языка и культуры",
+      "Пекинский языковой университет",
+      "Пекинский университет языков и культуры",
+      "Бэйюй",
+      "Pekin til va madaniyat universiteti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.blcu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-blcu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — через онлайн-систему apply.blcu.edu.cn: зарегистрировать аккаунт, заполнить данные и программу, загрузить документы и оплатить сбор онлайн (невозвратный).",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/sqlc.htm",
+        "excerpt": "访问我们的国际学生在线申请系统http://apply.blcu.edu.cn注册个人帐户。登录后，请如实填写个人信息、学历、拟就读项目，并上传所需电子文件。您还必须通过系统完成申请费的在线支付。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат на китайском: «Международные отношения» — HSK 5 от 200 (не меньше 60 по каждой части); «Компьютерные науки» — HSK 5 от 180; плата — 25 800 юаней в год.",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/kclb/zwsk.htm",
+        "excerpt": "汉语水平达到HSK5级200分（含），单科不低于60分； … 国际事务与国际关系 北京 每年9月 25800元/学年 … 计算机科学与技术 北京 每年9月 25800元/学年 … 1.汉语水平达到HSK5级180分（含）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "«Компьютерные науки»: HSK 5 от 180, письменный экзамен по математике и логике и собеседование (математика, логика, IT); плата — 25 800 юаней в год.",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/kclb/zwsk.htm",
+        "excerpt": "计算机科学与技术 北京 每年9月 25800元/学年 … 1.汉语水平达到HSK5级180分（含）； 2.通过专业笔、面试（笔试内容：数学与逻辑，面试内容：数学、逻辑、信息技术能力）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Специальности «Английский язык» и «Деловой английский»: HSK 5 от 180 и IELTS от 6.5 или TOEFL от 90; плата — 27 600 юаней в год.",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/kclb/zwsk.htm",
+        "excerpt": "英语 北京 每年9月 27600元/学年 … 汉语水平达到HSK5级180分（含）； 2. … 英语水平达到雅思总分6.5分/托福90分（含） 商务英语 北京 每年9月 27600元/学年",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за бакалавриат в Пекине — 25 800 юаней в год (например, «Международные отношения», «Компьютерные науки»), английские специальности — 27 600 юаней в год.",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/kclb/zwsk.htm",
+        "excerpt": "国际事务与国际关系 北京 每年9月 25800元/学年 … 英语 北京 每年9月 27600元/学年",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Программа 1+3: подготовительный год (Пекин — 39 000 юаней, Хайнань — 26 000) без требования HSK, затем бакалавриат (Пекин — 25 800 юаней в год) с HSK 4 от 180.",
+        "source_url": "https://admission.blcu.edu.cn/zsxx/bksjy/kclb/zwsk.htm",
+        "excerpt": "1+3本科项目 北京/海南 每年3月/9月 预科阶段：北京39000元/学年，海南26000元/学年 本科阶段：北京25800元/学年，海南22000元/学年 查看详情 预科阶段无HSK要求，本科阶段须HSK4级180分及以上",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-blcu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия правительства Китая (двусторонняя, тип A, 2027): нужно заранее связаться с принимающей организацией (обычно посольство Китая); диплом о последнем образовании — с нотариальным заверением, выпускники подают справку об ожидаемом окончании.",
+        "source_url": "https://admission.blcu.edu.cn/info/1341/11381.htm",
+        "excerpt": "申请人应提前联系本项目的申请受理机构（一般为中国驻申请人所在国的使领馆） … 4.最高学历证明。须经公证。在校学生可提交就读学校出具的预计毕业证明或在学证明，报到注册时补交正式毕业证。",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-tongji",
+    "name": "Tongji University",
+    "aliases": [
+      "Tongji",
+      "Tongji Univ",
+      "Tongji Daxue",
+      "同济大学",
+      "同济",
+      "Университет Тунцзи",
+      "Тунцзи",
+      "Университет Тунцзи (Шанхай)",
+      "Тунцзийский университет",
+      "Tongji universiteti"
+    ],
+    "country": "CN",
+    "city": "Шанхай",
+    "site": "https://www.tongji.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-tongji-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (программы на английском и на китайском): приём заявок с 10 декабря 2026 по 31 марта 2027 года.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "Application Time December 10 ,2026 to March 31, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Возраст: на стипендию — 17–25 лет, за свой счёт — 17–35 лет (на 31 декабря года подачи); нужно окончить обычную очную старшую школу — онлайн-обучение и экстернат не принимаются.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "Scholarship Applicants: applicants aged between 17 and 25 Self-supporting Applicants: applicants aged between 17 and 35 (up to and including December 31 in the year of application) … (Only regular full-time high school graduates are accepted; online or equivalent qualification programs are not eligible.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы (набор 2027): IELTS от 6.5 или TOEFL iBT от 85.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "Proof of language proficiency For English taught majors: Copy of English proficiency certificate: IELTS 6.5 / TOEFL IBT 85 or above.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском (набор 2027): HSK 5 от 180 баллов (сертификат не старше 2 лет); для «Китайского языка» на первый курс — новый HSK 4 от 180.",
+        "source_url": "https://study.tongji.edu.cn/__local/4/70/B5/1318D06EA8D752CA9DA933F5A1A_BA0BAF18_6DDA6.pdf",
+        "excerpt": "-HSK5 级 180 分（含）以上汉语水平考试证书（有效期 2 年内）。 -国际文化交流学院汉语言（经贸方向/国际教育方向）本科入学要求： 一年级：新版 HSK 4 级 180 分（含）以上",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Все поступающие на бакалавриат (на стипендию и за свой счёт, на китайском и английском) сдают тест CSCA; для англоязычных программ математику, физику и химию сдают на английском.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "All undergraduate program applicants (including those applying for various scholarships, self-funded students, and programs taught in Chinese or English) must take the \"China Scholastic Competency Assessment \" (CSCA) for Undergraduate Admission … the language of the examination papers for Mathematics, Physics, and Chemistry should also be English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После предварительной проверки факультет проводит онлайн-интервью: оценивают язык, академическую подготовку и общие способности; после предварительного зачисления плату за первый год нужно внести в течение двух недель.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "The relevant college will organize online interviews for applicants who meet the college's professional study requirements to assess the students' language, academic, and other comprehensive abilities. … must pay the first academic year's tuition within two weeks from the date of the preliminary admission result announcement",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-tongji-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны оригинал или нотариальная копия выписки оценок за всю старшую школу (на других языках — с нотариальным переводом) и форма медосмотра для иностранцев не старше 6 месяцев; страховка — 800 юаней в год.",
+        "source_url": "https://study.tongji.edu.cn/__local/5/4A/3D/5F56F634CB4559C1D93A1DB08DD_05413159_3834D.pdf",
+        "excerpt": "Original or notarized transcripts of all courses in high school; -For a transcript in a language other than Chinese and English, the original notarized copy must be provided. … Physical examination form for foreigners (within six months) … hospitalization insurance premiums (RMB800 /year)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-sysu",
+    "name": "Sun Yat-sen University",
+    "aliases": [
+      "SYSU",
+      "Sun Yat Sen University",
+      "Sun Yatsen University",
+      "Zhongshan University",
+      "Zhongda",
+      "中山大学",
+      "Университет Сунь Ятсена",
+      "Университет имени Сунь Ятсена",
+      "Сунь Ятсен",
+      "Университет Чжуншань",
+      "Sun Yatsen universiteti"
+    ],
+    "country": "CN",
+    "city": "Гуанчжоу",
+    "site": "https://www.sysu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-sysu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: первый тур — 1 января – 28 февраля 2027 года, второй — 1 марта – 30 апреля 2027 года; сроки для стипендий — в отдельных правилах стипендий.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Application Time First Round: January 1-February 28, 2027 Second Round: March 1-April 30, 2027 The application deadlines for scholarship programs are provided in the scholarship application guidelines",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно окончить старшую школу (или иметь высшее либо равноценное образование); выпускники этого года могут подать справку школы об ожидаемом окончании.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Applicants must have completed senior high school or higher education, or an equivalent level of education. … For current-year graduates, a pre-graduation certificate issued by the applicant’s school may be submitted during the application process",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Обязателен тест CSCA для приёма в бакалавриат; предметы и язык варианта — по каталогу программ SYSU на 2027 год.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Applicants must participate in the China Scholastic Competency Assessment (hereinafter referred to as the “CSCA Test”) for undergraduate admission … For the required test subjects and the language of the test papers for each major or program, please refer to the Catalog of Bachelor’s Programs",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском: HSK 5 или выше от 180 баллов (результат после 1 января 2025); для специальности «Китайский язык» — HSK 4 от 180.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Applicants applying for programs taught in Chinese must submit a valid HSK (Hanyu Shuiping Kaoshi) score report dated after January 1, 2025 with a minimum score of 180 at Level 5 or above. Applicants applying for the undergraduate program in Chinese Language must have a minimum score of 180 at HSK Level 4 or above.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы на английском (для неносителей): TOEFL iBT от 80 (не ниже 15 по частям) или IELTS Academic от 6.0 (не ниже 5.5 по частям), результат после 1 января 2025 года.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "A TOEFL iBT score report dated after January 1, 2025, with a total score of at least 80 and no section score below 15. … An IELTS Academic score report dated after January 1, 2025, with an overall band score of at least 6.0 and no component score below 5.5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После проверки документов подходящих кандидатов приглашают на интервью: оценивают академический потенциал, общие качества, адаптацию к культуре и язык; предварительный результат — через 15 дней.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "qualified applicants will be invited to attend an interview. The interview will assess the applicant’s academic potential, overall competence, cultural adaptability, and language proficiency. … Applicants can log in to the Application System to check their preliminary admission results 15 days after the interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужна форма медосмотра для иностранцев со сканами рентгена грудной клетки, ЭКГ и анализов; младше 18 лет на 1 сентября 2027 — обязательство опекуна с нотариальными документами; документы на других языках — с нотариальным переводом.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "the Foreigner Physical Examination Form along with scanned copies of the original reports for a chest X-ray, electrocardiogram (ECG), and laboratory tests … under 18 years old before September 1, 2027 must submit a Guardian Commitment Letter along with its notarized documents. … a notarized Chinese or English translation must be provided",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2027 год: гуманитарные — 26 000 юаней в год, естественные, инженерные и аграрные — 33 800, медицина — 48 000 юаней; сбор за заявку (с вступительной оценкой) — 400 юаней.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Application Fee (including required entrance assessment fees): RMB 400 per person. … Category Humanities and Liberal Arts Natural Science, Engineering, and Agricultural Science Medical Science Undergraduate RMB 26,000 RMB 33,800 RMB 48,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия провинции Гуандун: из зачисленных студентов без государственной стипендии SYSU отбирает лучших — разовая выплата 10 000 юаней на бакалавриате. Для первого класса стипендии SYSU нужна рекомендация агентства своей страны или признанного SYSU амбассадора.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "The undergraduate scholarship is RMB 10,000 per student and is awarded as a one-time payment. … Applicants for the SYSU First-Class Scholarship must obtain a recommendation from either a scholarship recommending agency in their home country or an international student recruitment ambassador recognized by Sun Yat-sen University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-sysu-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия правительства Китая Silk Road (тип B): подача в системе CSC (campuschina.org) и в системе SYSU apply.sysu.edu.cn; код SYSU в системе CSC — 10558.",
+        "source_url": "https://iso.sysu.edu.cn/en/admission/enrollment-guidelines-for-international-students-bachelor-degree",
+        "excerpt": "Silk Road-Chinese Government Scholarship Program (Type B) Chinese Government Scholarship application system: https://campuschina.org Sun Yat-sen University International Student Application System: http://apply.sysu.edu.cn Agency Number of Sun Yat-sen University in the Chinese Government Scholarship System: 10558 .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-xmu",
+    "name": "Xiamen University",
+    "aliases": [
+      "XMU",
+      "Xiamen Univ",
+      "Xiamen Daxue",
+      "Amoy University",
+      "厦门大学",
+      "厦大",
+      "Сямэньский университет",
+      "Сямыньский университет",
+      "Университет Сямэнь",
+      "Университет Сямынь",
+      "Syamen universiteti",
+      "Xiamen universiteti"
+    ],
+    "country": "CN",
+    "city": "Сямэнь",
+    "site": "https://www.xmu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-xmu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: подача с 1 декабря 2026 года; на стипендию правительства Китая (тип B) — до 20 февраля 2027, на стипендии провинции Фуцзянь и XMU для первокурсников — до 30 апреля 2027, за свой счёт — до 31 мая 2027 года.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "Application Timeline Start Time Deadline Scholarship Category Dec. 1, 2026 Feb. 20, 2027 Chinese Government Scholarships (Type B) Apr. 30, 2027 Fujian Provincial Government Scholarship Xiamen University Scholarship for New Students May 31, 2027 Self-funded",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Возраст — 18–30 лет на 1 сентября 2027 года; нужно быть выпускником старшей школы этого года или иметь аттестат с удовлетворительной успеваемостью.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "Applicants must be non-Chinese citizens aged between 18 and 30 by September 1st, 2027, be mentally and physically healthy, and possess a valid regular passport. … 2) Applicants should be a graduating senior high school student or hold a senior high school diploma with a satisfactory academic record.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Программы на китайском: гуманитарные, экономика, менеджмент, право, искусство, китайская медицина — HSK 5 от 210; естественные науки, инженерия, медицина, физкультура — HSK 4 от 210.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "Programs in Humanities, Economics, Management, Law, Arts, Traditional Chinese Medicine : HSK 5 with a score of 210 or better … Programs in Sciences, Engineering, Medicine and Physical Education : HSK 4 with a score of 210 or better",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программы на английском: TOEFL iBT от 80 (код XMU — C310) или IELTS Academic от 6.0, или справка о школе с обучением на английском.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "English proficiency requirements for English-medium programs Ø TOEFL iBT Certificate: an overall minimum score of 80 (XMU's DI Code for TOEFL is C310) Ø OR an IELTS Academic Certificate: an overall minimum score of 6.0 Ø OR the English-as-medium-of-instruction Certificate from the high school where English is the primary language of instruction.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен результат CSCA: математика — для всех; STEM — для естественных, инженерных, аграрных и медицинских направлений; язык теста — как язык обучения. Факультет при необходимости проводит дистанционное интервью или письменный экзамен.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "STEM Compulsory for Categories of Sciences, Engineering, Agriculture and Medicine Mathematics Compulsory for both Testing language should be the same as the medium of instruction of the program. … including evaluation of the application documents as well as a remote interview or written examination of the applicant if necessary.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужна форма медосмотра для въезжающих (с рентгеном, ЭКГ, анализами и фото с печатью больницы); результаты действуют 6 месяцев.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "Physical Examination Record for Inbound Travelers including chest X-ray image, electrocardiogram, laboratory exam results and data sheets of some required items, with the lower part of the applicant’s photo stamped by the hospital. Physical examination results are valid for 6 months.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xmu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: на китайском — гуманитарные 24 000 юаней в год, остальные 26 000; на английском — MBBS 38 000, дизайн и цифровое искусство 90 000 юаней в год; сбор за заявку — 400 юаней.",
+        "source_url": "https://admissions.xmu.edu.cn/Admissions/Undergraduate_Students.htm",
+        "excerpt": "Study Costs Application Fee: RMB 400 (payable upon signing up online; non-refundable) Tuition Fee (1) Chinese-medium programs: Ø Humanities: RMB 24,000/year. … RMB 26,000/year. … (2) English-medium programs: Ø MBBS: RMB 38,000/year. … Ø Visual Communication Design, Environmental Design, Digital Media Art: RMB 90,000/year.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-bnu",
+    "name": "Beijing Normal University",
+    "aliases": [
+      "BNU",
+      "Beijing Normal Univ",
+      "Beishida",
+      "北京师范大学",
+      "北师大",
+      "Пекинский педагогический университет",
+      "Пекинский педуниверситет",
+      "Пекинский государственный педагогический университет",
+      "Pekin pedagogika universiteti"
+    ],
+    "country": "CN",
+    "city": "Пекин",
+    "site": "https://www.bnu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-bnu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: онлайн-заявка с 15 ноября 2026 по 15 марта 2027 года; бумажные документы — отправить почтой до 31 марта 2027 года; сбор — 500 юаней.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "Online Application: November 15, 2026 - March 15, 2027 2. … Applicants must mail the paper application documents before March 31, 2027. … The application fee is 500 RMB, which should be paid online after submitting the application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно быть иностранным гражданином 18–40 лет (родившимся после 31 августа 1987); младше 18 на 1 сентября 2027 — нужен опекун в Китае.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "Applicants should be non-Chinese citizens with valid foreign passports, between the ages of 18 to 40 (Date of Birth is after August 31, 1987). Applicants under the age of 18 as of September 1, 2027, must have a guardian in China.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужен HSK 5 от 180 (для «Китайского как второго языка» и «Преподавания китайского иностранцам» — HSK 4 от 180); дата экзамена HSK — не ранее 1 ноября 2024 года.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "The exam date on the HSK certificate should be no earlier than November 1, 2024. For those applying for the \"Chinese as a Second Language\" major and \"Teaching Chinese to Speakers of Other Languages\" major, a minimum score of 180 in HSK Level 4 is required; for other majors, a minimum score of 180 in HSK Level 5 is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен действительный результат CSCA (предметы — по каталогу специальностей); при 75 и более баллах по CSCA (китайский язык) можно не подавать HSK.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "Valid China Scholastic Competency Assessment (CSCA) Report. … Applicants who achieve a score of 75 or higher on the CSCA (Chinese) exam are exempt from submitting an HSK score report.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Вступительный экзамен проходит в форме онлайн-интервью; подавшие на две специальности проходят два отдельных интервью. Результаты — с июня 2027 года.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "Entrance Examination The Entrance Examination is conducted via online interview. Applicants who apply for two majors must attend two separate interviews respectively. … Admission Starting from June 2027, the admission office will begin notifying applicants of the admission result",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата: гуманитарные и социальные специальности — 12 400 юаней за семестр / 24 000 юаней за учебный год (как указано на странице); естественные, инженерные и искусство — 14 250 за семестр / 27 700 юаней за год.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "Tuition Fee for Humanities and Social Sciences majors: 12,400 RMB per semester, 24,000 RMB per academic year. Tuition Fee for Science, Engineering, and Arts majors: 14,250 RMB per semester, 27,700 RMB per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-bnu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии для поступающих: BNU New International Students Scholarship, BNU «Silk Road Muduo», стипендия правительства Пекина, стипендия правительства Китая, International Chinese Language Teachers Scholarship.",
+        "source_url": "https://admission-is.bnu.edu.cn/english/admissionprogram/bachelordegreeprogram/admissionbrochure/index.html",
+        "excerpt": "-BNU New International Students Scholarship -BNU \"Silk Road Muduo\" Scholarship -Beijing Government Scholarship for International Students -Chinese Government Scholarship -International Chinese Language Teachers Scholarship",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cn-xjtlu",
+    "name": "Xi'an Jiaotong-Liverpool University",
+    "aliases": [
+      "XJTLU",
+      "Xian Jiaotong Liverpool University",
+      "Xi'an Jiaotong Liverpool",
+      "Jiaotong-Liverpool",
+      "西交利物浦大学",
+      "西浦",
+      "Сиань Цзяотун-Ливерпульский университет",
+      "Сиань-Ливерпуль",
+      "Цзяотун-Ливерпуль",
+      "Ливерпульский университет в Сучжоу",
+      "Sian Jiaotong-Liverpul universiteti"
+    ],
+    "country": "CN",
+    "city": "Сучжоу",
+    "site": "https://www.xjtlu.edu.cn",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cn-xjtlu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистан: на первый курс принимают аттестат об общем среднем образовании (Umumiy o'rta ta'lim to'g'risida attestat) со средним баллом 4 из 5 и 4 по профильным предметам.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/global/qualifications",
+        "excerpt": "Uzbekistan Umumiy o’rta ta’lim to’g’risida attestat / shahodatnoma (Certificate of General Secondary Education) with an average of 4 (out of 5), and 4 in relevant subjects.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Общие ожидания на первый курс: средняя оценка не ниже B по всем и профильным предметам; например, A-level BBB, IB Diploma 30 баллов или аттестат с GPA от 3.0/4.0 плюс 3 экзамена AP на 4.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/ug/global/entry-requirements",
+        "excerpt": "Students will normally be expected to have a high standing in their high school performance with a minimum B average in all subjects as well as relevant subjects. … A-level: BBB IB Diploma: 30 points High school graduation diploma with a GPA of 3.0/4.0 or above, plus 3 AP exams with 444.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "На первый курс: IELTS от 5.0 (не ниже 4.5 по частям) или TOEFL iBT от 62; на второй курс: IELTS от 6.5 (не ниже 5.5) или TOEFL от 90 (не ниже 21 по частям).",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/ug/global/entry-requirements",
+        "excerpt": "Various English qualifications are accepted: Year one entry IELTS: 5.0 (min 4.5 in all sections) TOEFL: 62 (iBT) Year two entry IELTS 6.5 (min 5.5 in all sections) TOEFL: 90 (iBT) (min 21 in any skill)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027: для большинства бакалаврских программ — до 31 мая 2027 года; перевод на третий курс — до 30 апреля 2027 года.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/global/how-to-apply",
+        "excerpt": "For most undergraduate programmes , the closing date for September 2027 entry is 31 May 2027 . The Year Three transfer application deadline is 30 April 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Поступающим младше 18 лет на 1 сентября 2027 нужно оформить опекунство в Китае; младше 17 лет на бакалавриат не принимают.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/ug/global/entry-requirements",
+        "excerpt": "For Degree programs: If you are under 18 years old by 1 Sept 2027, students need to make guardianship arrangement accordingly. We do not admit any students under 17 years old by 1 Sept 2027 for degree programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранных студентов — 99 000 юаней за учебный год; скидка 10% (early bird) при подаче всех документов и получении предложения до 31 марта 2027 года.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/global/fees-and-scholarships",
+        "excerpt": "Fees International Students: RMB 99,000 per academic year. … The requirements are: Submit their applications and documents by 31 March 2027. Plus, receive a conditional or unconditional offer by 31 March 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cn-xjtlu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия Entry Scholarship — до 50% платы в год за академические успехи (для иностранцев). Раунды отбора: 30 ноября 2026, 15 января, 28 февраля, 31 марта и 30 апреля 2027 года.",
+        "source_url": "https://www.xjtlu.edu.cn/en/admissions/global/fees-and-scholarships",
+        "excerpt": "We offer an entry scholarship of up to 50 percent of the tuition fee per year for international and Hong Kong, Macao and Taiwan undergraduate students, based on academic excellence. … First Round 30 November 2026 … Second Round 15 January 2027 … Third Round 28 February 2027 … Fourth Round 31 March 2027 … Fifth Round 30 April 2027",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

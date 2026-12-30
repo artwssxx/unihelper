@@ -1,0 +1,2055 @@
+[
+  {
+    "key": "tr-metu",
+    "name": "Middle East Technical University (METU / ODTÜ)",
+    "aliases": [
+      "Middle East Technical University",
+      "METU",
+      "ODTÜ",
+      "ODTU",
+      "Orta Doğu Teknik Üniversitesi",
+      "Orta Dogu Teknik Universitesi",
+      "ОДТУ",
+      "МЕТУ",
+      "Ближневосточный технический университет",
+      "Ближневосточный технический",
+      "Middle East Technical"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.metu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-metu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат онлайн через программу приёма вуза, бумажные документы для подачи отправлять не нужно; подаёт сам абитуриент, вуз не работает с посредниками.",
+        "source_url": "https://iso.metu.edu.tr/en/how-apply",
+        "excerpt": "METU Ankara Campus does not work with any third-party organization or person in the student recruitment to the METU Ankara Campus Undergraduate Programs. Prospective students should apply individually. … Applications to Undergraduate Programs for international students are made online. It is not necessary to send any hard copy documents to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: приём заявок иностранцев на бакалавриат (2026-2027 учебный год) — с 1 июня по 12 июля 2026 года.",
+        "source_url": "https://iso.metu.edu.tr/en/application-dates",
+        "excerpt": "Application Period for the 2026-2027 Academic Year: June 1-July 12, 2026 International student applications for undergraduate programs offered at METU Ankara campus for the 2026-2027 academic year will be received between June 1 and July 12, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистан — в категории C: для подачи по школьному аттестату нужен средний результат не ниже 90% (это минимальные требования вуза, не гарантия приёма).",
+        "source_url": "https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf",
+        "excerpt": "Country Category-C* Having achieved a minimum of 90% success in a high school graduation certificate … Libya, Egypt, Uzbekistan, Pakistan, Somalia, Sudan, Syria, Tajikistan, Turkmenistan, Oman, Jordan,",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вместо аттестата можно подать по экзамену: SAT от 1200 (для инженерного, архитектуры и естественных наук ещё Math от 700), ACT от 27 из 36 или TR-YÖS в первых 5% (верхний 5-й процентиль).",
+        "source_url": "https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf",
+        "excerpt": "(ACT) A minimum score of 27 out of 36. A minimum total score of 1200 (with an additional minimum “Math” score of 700 out of 800 for the Faculty of Engineering, Faculty of Architecture, and scientific SAT I programs offered by the Faculty of Arts and Sciences ) … TR-YÖS Having ranked in the first 5th percentile in the TR-YÖS exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обучение на английском, но для подачи на бакалавриат сертификат не обязателен; без TOEFL, IELTS или PTE при зачислении сдают экзамен ODTÜ, не сдавшие учатся год на подготовительном английском. IELTS, сданный 24 декабря 2022 года и позже, не принимается.",
+        "source_url": "https://iso.metu.edu.tr/en/english-proficiency",
+        "excerpt": "The medium of instruction at METU is English. However, for undergraduate programs, submitting an English proficiency score is not obligatory for the application . … IELTS exams taken on or after the 24th of December 2022 will not be anymore accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Чтобы на бакалавриате не идти на подготовительный год английского, нужен METU EPE от 60 или TOEFL iBT от 75 (таблица вуза).",
+        "source_url": "https://oidb.metu.edu.tr/en/equivalence-table-english-language-exams-recognized-metu-undergraduate-and-graduate-students",
+        "excerpt": "EQUIVALENCE TABLE FOR ENGLISH LANGUAGE EXAMS RECOGNIZED BY METU FOR UNDERGRADUATE AND GRADUATE STUDENTS METU EPE TOEFL IBT … Minimum score required for admission to graduate programs 60 75 55 65 Undergraduate programs: Minimum score required for exemption from the Department of Basic English (Preparatory School) program",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы загружают сканами; если оригинал не на турецком или английском, нужен официальный перевод. Сбор за заявку на 2026–2027 учебный год не взимается.",
+        "source_url": "https://iso.metu.edu.tr/en/required-documents",
+        "excerpt": "If the original document is not in Turkish or English, an official translation should also be added. … There will be no application fee for applications to the 2026–2027 academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев (по квоте иностранных студентов) на 2026-2027 указана за семестр; для новых студентов инженерного и архитектурного факультетов — 1200 USD за семестр (у поступивших в прошлые годы — 34 055 TL).",
+        "source_url": "https://iso.metu.edu.tr/en/system/files/2026-2027_tuition_fees_14092026.pdf",
+        "excerpt": "2026-2027 Academic Year Tuition Fees for International Students per semester (those who registered through international student quotas) … All programs 1200 USD 34055 TL 34055 TL",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-metu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Вуз даёт иностранным студентам скидки или освобождение от платы по успеваемости; отдельно подавать не нужно, студентов оценивают каждый год.",
+        "source_url": "https://iso.metu.edu.tr/en/scholarship-opportunities",
+        "excerpt": "Our University provides tuition discounts or exemptions for international students according to their academic success. In order to benefit from discounts or exemptions, you do not need to make an application. Each year students are evaluated for discounts or exemptions according to their academic success.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-bogazici",
+    "name": "Boğaziçi University",
+    "aliases": [
+      "Bogazici University",
+      "Boğaziçi Üniversitesi",
+      "Bogazici Universitesi",
+      "Boğaziçi",
+      "Bogazici",
+      "Bogazichi",
+      "Boun",
+      "Богазичи",
+      "Богазиджи",
+      "Университет Богазичи",
+      "Босфорский университет",
+      "Bog'azichi"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://bogazici.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-bogazici-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: заявки иностранцев на бакалавриат (2026-2027 учебный год) принимались онлайн с 6 апреля по 5 июня 2026 года.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/application-process/6014",
+        "excerpt": "International student applications for the 2026-2027 academic year undergraduate programs will be made online. Applications will be accepted from April 6 to June 5, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "По квоте иностранцев подают ученики последнего класса школы и выпускники, если всю школу окончили вне Турции и Северного Кипра.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/who-can-apply/3010",
+        "excerpt": "Candidates who are in the final year of high school or have already graduated may apply, provided that they have completed their entire high school education in a country other than Türkiye or the Turkish Republic of Northern Cyprus (TRNC).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "При подаче у иностранца должен быть хотя бы один результат экзамена или диплома из списка вуза (например, SAT) с минимальным баллом.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/accepted-exams-diplomas/6015",
+        "excerpt": "International student applicants must have at least one of the following exam / diploma results at the minimum required scores when applying. SAT (Scholastic Aptitude Test)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT: инженерный факультет — от 1350 и Math от 700; факультет наук — от 1300 и Math от 700; образование — от 1200; остальные программы — от 1300. Superscore не принимается.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/accepted-exams-diplomas/6015",
+        "excerpt": "Faculty of Engineering: General minimum 1350/1600 , Mathematics minimum 700/800 Faculty of Science : Minimum overall score of 1300/1600 , minimum Math score of 700/800 Faculty of Education: Minimum overall score of 1200/1600 Other Programs: Minimum overall score of 1300/1600 IMPORTANT NOTE: Superscores are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Другие варианты для подачи: ACT от 29 из 36, IB Diploma от 36 из 45, TR-YÖS от 450 из 500.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/accepted-exams-diplomas/6015",
+        "excerpt": "The ACT Composite score must be at least 29/36 . International Baccalaureate (IB) The IB diploma total score must be at least 36/45 . … TR-YÖS (Turkey Foreign Student Exam) The TR-YÖS score must be at least 450/500 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обучение на английском. Вместо экзамена вуза BÜYES/BUEPT принимается IELTS Academic с общим баллом 6.5 и Writing 6.5 (IELTS Online не принимается) или, с 12 июня 2026 года, TOEFL iBT от 4.5 по новой шкале и не ниже 4.5 в каждой части.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/english-proficiency-and-exemption/3020",
+        "excerpt": "IELTS Academic (Paper-based/Computer-delivered) Overall Band Score of 6.5, with a Writing score of 6.5. (IELTS Online examinations are not accepted.) … effective as of 12 June 2026: TOEFL® IBT Overall Score of at least 4.5, with a minimum score of 4.5 in each of the Reading, Listening, Speaking, and Writing sections.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата по праву и по турецкому языку и литературе при подаче нужен турецкий не ниже B2: сертификат TÖMER (только центры государственных вузов) или экзамен Института Юнуса Эмре.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/application-documents/3013",
+        "excerpt": "BA in Law or BA in Turkish Language and Literature Applicants must demonstrate Turkish language proficiency at a minimum B2 level at the time of application. This must be documented with a certificate obtained from TÖMER (only certificates issued by centers affiliated with state universities are accepted) or the Yunus Emre Institute",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны результат принятого экзамена, официальный транскрипт школы, копия аттестата, сертификат английского, мотивационное письмо, копия паспорта; все документы — на английском, сбор за заявку 103 USD онлайн.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/application-documents/3013",
+        "excerpt": "(2) Official High School transcript (wet signed or e-signed or QR code) * (3) Copy of High School diploma or a copy of an official letter certifying graduation* … (10) Application fee (103 USD and paid online) (*) All the documents must be in English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на бакалавриате в год: экономика и управление, гуманитарные и социальные науки, инженерия — 10 000 USD; образование, естественные науки, право — 8 000 USD; подготовительный английский — 10 000 USD.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/tuition-fees/3022",
+        "excerpt": "Tuition for Undergraduate Programs for International Students Tuition per Years Faculty of Economics and Administrative Sciences 10.000 USD Faculty of Education 8.000 USD Faculty of Science 8.000 USD Faculty of Humanities and Social Sciences 10.000 USD Faculty of Engineering 10.000 USD Faculty of Law 8.000 USD English Preparatory 10.000 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bogazici-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Вуз не даёт иностранным студентам стипендий и финансовой помощи.",
+        "source_url": "https://globalstudents.bogazici.edu.tr/en/pages/tuition-fees/3022",
+        "excerpt": "Financial aid Bogazici University does not offer scholarships or financial aid to international students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-bilkent",
+    "name": "Bilkent University",
+    "aliases": [
+      "Bilkent Üniversitesi",
+      "Bilkent Universitesi",
+      "İhsan Doğramacı Bilkent University",
+      "Ihsan Dogramaci Bilkent University",
+      "Bilkent",
+      "Билкент",
+      "Университет Билкент",
+      "Билькент"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://w3.bilkent.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-bilkent-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: заявки иностранцев на бакалавриат (2027–2028 учебный год) принимаются с 1 февраля по 16 июля 2027 года через онлайн-форму вуза.",
+        "source_url": "https://w3.bilkent.edu.tr/international/how-to-apply/",
+        "excerpt": "Undergraduate applications for the 2027 – 2028 academic year will be open between 1 February – 16 July 2027: Online Application Form",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку на бакалавриат — 30 USD, не возвращается.",
+        "source_url": "https://stars.bilkent.edu.tr/intapp/",
+        "excerpt": "Bilkent University charges a 30 USD application fee for undergraduate applications. … The application fee is non-refundable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекский аттестат принимается для подачи: минимум 70%, или 3,5 из 5, или 7 из 10 (минимальные баллы вуза для национальных дипломов).",
+        "source_url": "https://w3.bilkent.edu.tr/form/Ulusal_ve_Uluslararasi_Sinavlarda_Aranan_Asgari_Puanlar.pdf",
+        "excerpt": "Özbekistan Attestat En az %70 veya 5 üzerinden en az 3,5 veya 10 üzerinden en az 7.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Из международных экзаменов: SAT от 1000 из 1600, IB Diploma от 28 из 45; это минимальные требования, они не гарантируют зачисления.",
+        "source_url": "https://w3.bilkent.edu.tr/international/how-to-apply/",
+        "excerpt": "These are the minimum qualifications required for application. Meeting these minimum qualifications does not guarantee admission to a program. SAT (digital & paper-based): Reasoning Test: A minimum score of 1000 out of 1600 … International Baccalaureate (IB): A minimum diploma score of 28 out of 45.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обучение на английском: IELTS 6.5 (не ниже 5.5 по каждой части) или TOEFL iBT 87; кто не подтвердил уровень, идёт на подготовительную программу английского.",
+        "source_url": "https://w3.bilkent.edu.tr/international/english-language-proficiency/",
+        "excerpt": "Students who cannot meet proficiency requirements are required to attend the English Language Preparatory Program. Recognized external exams and required scores are: IELTS – 6.5 overall, with a minimum of 5.5 on each section … TOEFL iBT – 87 in total",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев в 2026–2027 учебном году (с НДС 10%): для поступивших в 2026 году — 18 400 USD в год.",
+        "source_url": "https://w3.bilkent.edu.tr/en/international-and-other-students-tuition-fees/",
+        "excerpt": "Tuition fee for the 2026 – 2027 academic year (including 10% VAT): … – For students admitted in 2026 is 18,400 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bilkent-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцам дают частичные или полные стипендии-скидки на обучение пяти уровней — от 20% до 100% с шагом 20%; для части лучших студентов с полной скидкой может быть и стипендия на проживание.",
+        "source_url": "https://w3.bilkent.edu.tr/international/scholarships-for-international-students/",
+        "excerpt": "Qualified applicants are offered partial or full tuition waiver scholarships. Tuition waiver scholarships are awarded at five levels, ranging from 20% to 100% in increments of 20%. Accommodation scholarships may be available for a limited number of top students who are on full tuition waiver scholarship.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-koc",
+    "name": "Koç University",
+    "aliases": [
+      "Koc University",
+      "Koç Üniversitesi",
+      "Koc Universitesi",
+      "Koç Uni",
+      "KU Istanbul",
+      "Коч",
+      "Университет Коч",
+      "Коч университет",
+      "Koch University",
+      "Кoч Университет"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.ku.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-koc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осень 2027 для иностранцев: ранний этап — 15 декабря 2026 – 15 февраля 2027, основной — 16 февраля – 30 апреля 2027, поздний — 1 мая – 30 июня 2027; подавшим до 15 июля 2027 гарантировано общежитие.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "Fall 2027 Application Dates Early Application: 15 December 2026 – 15 February 2027 Regular Application: 16 February 2027 – 30 April 2027 Late Application: 01 May 2027 – 30 June 2027 IMPORTANT : Applications received until 15 July 2027 will be guaranteed on-campus housing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Документы по почте не отправляют; кандидатов оценивают целостно: успеваемость в школе, экзамены, внеучебная деятельность, рекомендации и мотивация.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "Candidates are evaluated in a holistic manner taking into account their academic performance in high school, entry qualifications, extra-curricular activities, recommendation letters, and the motivation to join Koç University … You should not email or post any documents to the university during the application process.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Национальный аттестат принимается только для стран из списка вуза; если страны в списке нет, нужно подать один из международных экзаменов или дипломов (например, SAT). Нужны транскрипты за все классы школы (9–11, при наличии 12).",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "If your country isn’t listed above, it means that your national qualification is not accepted by Koç University, and hence you must submit one of the international qualifications stated above, with your application. … High school transcripts or predicted results from every attended grade (9th, 10th, 11th, and if available 12th grades).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Минимум SAT: экономика и управление, гуманитарные и социальные науки, сестринское дело — 1200; естественные науки — 1260; инженерия — 1300; право — 1420; медицина — 1450. Superscore не принимается.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "SAT (Scholastic Aptitude Test) College of Administrative Sciences and Economics, College of Social Sciences and Humanities, School of Nursing 1200 out of 1600 College of Science 1260 out of 1600 College of Engineering 1300 out of 1600 Law School 1420 out of 1600 School of Medicine 1450 out of 1600 … superscores are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Минимум ACT: экономика, гуманитарные науки и сестринское дело — 25, естественные науки — 27, инженерия — 28, право — 32, медицина — 33 из 36.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "ACT (American College Testing) College of Administrative Sciences and Economics ,College of Social Sciences and Humanities, School of Nursing 25 out of 36 College of Science 27 out of 36 College of Engineering 28 out of 36 Law School 32 out of 36 School of Medicine 33 out of 36",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский: TOEFL iBT от 4.5 из 6 (сданный с 21 января 2026), до этой даты — от 80 и Writing от 20. IELTS не принимается по правилам Совета высшего образования Турции (YÖK).",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "Exams taken on or after January 21, 2026: Minimum 4.5 (total) Exams taken before January 21, 2026: Minimum 80 total and 20 in Writing … IELTS is not accepted as a valid English proficiency exam as per The Council of Higher Education (YÖK) regulations.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Все абитуриенты проходят онлайн-интервью с заранее записанным видеоответом на случайный вопрос о мотивации и сильных сторонах.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/how-to-apply/",
+        "excerpt": "The interview is about your motivation and strengths as a candidate and is not designed to measure your technical knowledge of the program(s) you are applying. … All applicants are asked to provide an online interview and it does not imply that you have been shortlisted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев, поступивших осенью 2025 (2025/2026): большинство программ — 38 000 USD в год, медицина — 59 000 USD.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/tuition-and-scholarships/",
+        "excerpt": "Tuition fees for Fall 2025/2026 Admitted International Students College Name Program Name 2025/2026 Tuition Fee in USD 2025/2026 Tuition Fee in TL School of Medicine (SOM) MD Medicine (MEDI) 59000 2.520.000 Law School BA Law (LAW) 38000 1.700.000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-koc-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Всех новых иностранных абитуриентов бакалавриата автоматически рассматривают на полные или частичные стипендии (только на обучение) по академическим заслугам; отдельной заявки нет.",
+        "source_url": "https://international.ku.edu.tr/undergraduate-programs/tuition-and-scholarships/",
+        "excerpt": "Koç University automatically evaluates all new undergraduate international candidates for full or partial tuition-only scholarships based on academic merit. … There is no separate form or application period for merit scholarships.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-sabanci",
+    "name": "Sabancı University",
+    "aliases": [
+      "Sabanci University",
+      "Sabancı Üniversitesi",
+      "Sabanci Universitesi",
+      "Sabancı",
+      "Sabanci",
+      "Sabanchi",
+      "Сабанджи",
+      "Сабанчи",
+      "Университет Сабанджи",
+      "SU Istanbul"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.sabanciuniv.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-sabanci-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: онлайн-заявки иностранцев на бакалавриат принимаются с 1 января по 27 августа 2027 года (до 16:00 по турецкому времени); заявки рассматривают по мере поступления.",
+        "source_url": "https://www.sabanciuniv.edu/en/undergraduate-admissions/requirements",
+        "excerpt": "Complete applications are reviewed on a continuous basis, and you will be informed via email. … First Day of Application Period: January 1, 2027 Last Day for Applications: August 27, 2027 (Online application form will be closed at 16:00 with Turkish time.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — онлайн-форма вуза; заявка действительна только после оплаты сбора 30 USD картой, сбор не возвращается.",
+        "source_url": "https://www.sabanciuniv.edu/en/undergraduate-admissions/requirements",
+        "excerpt": "After filling out and submitting the online application form, the applicants are directed to the online application fee payment page. A 30 USD application fee needs to be paid in order for the application to be valid and evaluated.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат Узбекистана (Attestat / Shahodatnoma) принимается для подачи при среднем балле не ниже 70%; SAT не обязателен.",
+        "source_url": "https://iro.sabanciuniv.edu/en/required-examdiploma-list",
+        "excerpt": "Please note that SAT is not mandatory. … Attestat / General Secondary Education Certificate / Shahodatnoma (Azerbaijan, Ukraine, Moldova, Belarus, Kazakhstan, Kyrgyzstan, Georgia, Tajikistan, Uzbekistan, Turkmenistan, Mongolia, Russia) A minimum average of 70% diploma score*",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Если подавать по международным экзаменам: SAT от 1100 из 1600 (superscore не принимается), IB от 28 из 45, ACT от 23 из 36.",
+        "source_url": "https://iro.sabanciuniv.edu/en/required-examdiploma-list",
+        "excerpt": "SAT Reasoning A minimum grade of 1100 out of 1600 (Sabancı University SAT Code: 7100) SAT results are valid for 2 years from the date it is taken. Results older than 2 years and Superscore results will not be accepted. … A minimum diploma score of 28 out of 45 ACT ACT (American College Testing) A minimum score of 23 out of 36 in Composite",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Без подготовительного года английского (Foundations Development Year): TOEFL iBT 85 (старая шкала) или 4.5 (новая), PTE Academic 71, CAE/CPE — C, экзамен вуза ELAE — 70. Онлайн- и home-версии экзаменов не принимаются.",
+        "source_url": "https://sabanciuniv.edu/en/exemption-fdy",
+        "excerpt": "Exams Validity Minimum Scores PTE Academic 2 years 71 (Minimum score should be 67 from each part) TOEFL IBT 2 years 85 - 4,5* (MyBest scores are not accepted) CAE 3 years C CPE 3 years C YDS 5 years 90 ELAE Stage 2 (Sabanci University's own Proficiency Exam) 2 years 70",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS не принимается. Сертификат английского при подаче не обязателен, но без него не освобождают от подготовительного года английского.",
+        "source_url": "https://iro.sabanciuniv.edu/en/degree-students/frequently-asked-questions/english-language-requirements",
+        "excerpt": "You do not have to provide a TOEFL score, yet, you have to provide an English Proficiency document to be exempt from the English Prep School. … No, IELTS is not accepted in Turkey.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата без стипендии для иностранцев, поступивших в 2025–2026 годах, — 36 500 USD в год.",
+        "source_url": "https://www.sabanciuniv.edu/en/admission/university-registration-scholarships-and-fees/undergraduate-tuition-and-scholarships-2026",
+        "excerpt": "For International Students: Enrollment Year Tuition Fee (Non-Scholarship) Annual Payment 2019 and before USD 26,000 2020–2024 USD 27,000 2025–2026 USD 36,500",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Каждого иностранного абитуриента, выполнившего требования, автоматически рассматривают на стипендию; у ранних заявок приоритет.",
+        "source_url": "https://www.sabanciuniv.edu/en/undergraduate-admissions/scholarships",
+        "excerpt": "Every international candidate, who applies to Sabanci University, is evaluated for a scholarship automatically when they fulfill the application requirements. … early applicants will have a priority for scholarship committee and more likely to earn a scholarship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-sabanci-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны результат принятого экзамена или аттестата, аттестат (если не на турецком или английском — с нотариальным переводом) и официальный транскрипт за всю школу.",
+        "source_url": "https://www.sabanciuniv.edu/en/undergraduate-admissions/requirements",
+        "excerpt": "If graduated, High School Diploma (if in another language other than Turkish or English, notarized translation should also be submitted) Official transcript, showing all courses and grades taken in the entire high school education, approved by the high school authority.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-hacettepe",
+    "name": "Hacettepe University",
+    "aliases": [
+      "Hacettepe Üniversitesi",
+      "Hacettepe Universitesi",
+      "Hacettepe",
+      "Хаджеттепе",
+      "Хаджеттепе университет",
+      "Хаджетепе",
+      "Хацеттепе",
+      "Hajettepe"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.hacettepe.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-hacettepe-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026 (2026–2027 учебный год): с результатами TR-YÖS и SAT заявки принимались с 25 мая по 31 июля 2026 года, результаты — 21 августа 2026.",
+        "source_url": "https://internationalstudents.hacettepe.edu.tr/en/application?section=application-deadlines",
+        "excerpt": "2026–2027 ACADEMIC YEAR INTERNATIONAL STUDENT ADMISSION APPLICATION AND PLACEMENT CALENDAR Candidates Applying with TRYÖS and SAT Results • Application Dates: May 25, 2026 – July 31, 2026 • Announcement of Results: August 21, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-hacettepe-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача только онлайн через портал вуза, все документы загружают туда; сбор за заявку на 2026–2027 — 2500 TL картой.",
+        "source_url": "https://internationalstudents.hacettepe.edu.tr/en/application?section=application-requirements",
+        "excerpt": "the application service fee for the admission of international students for the 2026–2027 Academic Year has been set at 2500 TL. The application service fee can be paid by credit card through the application system. The application process will be conducted online and all the documents will be submitted through the application portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-hacettepe-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Заявки с экзаменами или аттестатами не из списка вуза не рассматриваются; выполнение требований не гарантирует зачисления.",
+        "source_url": "https://internationalstudents.hacettepe.edu.tr/en/application?section=application-requirements",
+        "excerpt": "Meeting the application requirements does not guarantee admission to Hacettepe University. Applications with national or international test scores or certificates of secondary education, other than those listed hereby, will not be taken into consideration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-hacettepe-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат загружают с переводом присяжного переводчика, если он не на английском или турецком; заверить может школа, посольство, консульство или нотариус, незаверенные не рассматривают.",
+        "source_url": "https://internationalstudents.hacettepe.edu.tr/en/application?section=required-documents",
+        "excerpt": "Secondary Education Certificate/High School Diploma and its translation by a sworn translator in case it is in a language other than English or Turkish. The school awarding the certificate, embassies, consulates or notaries are regarded as certifying authorities. Uncertified diplomas will not be taken into consideration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-hacettepe-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Часть программ — на английском (например, компьютерная инженерия, искусственный интеллект и инженерия данных, медицина) с подготовительным английским ING 150; от подготовительного турецкого освобождает результат C1 и выше на экзамене.",
+        "source_url": "https://internationalstudents.hacettepe.edu.tr/en/application?section=medium-of-instruction",
+        "excerpt": "Computer Engineering (English) English English preparatory class (ING 150) TRK 117/118 Artificial Intelligence and Data Engineering (English) English English preparatory class (ING 150) TRK 117/118 Faculty of Medicine Medicine (English) … those who score C1 and above from the Turkish preparatory exemption exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-hacettepe-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на 2025–2026 (USD): медицина — 12 000; стоматология и фармация — 8 000; инженерия — 7 500; ежегодно пересчитывается в лиры по курсу ЦБ Турции.",
+        "source_url": "https://fs.hacettepe.edu.tr/intstudent/008_EN_Ogrenim_Ucretleri.pdf",
+        "excerpt": "International Students 2025-2026 Tuition Fees (USD)* FACULTY OF MEDICINE FACULTY OF DENTISTRY FACULTY OF PHARMACY 12,000.00 8,000.00 FACULTY OF ENGINEERING ANKARA STATE CONSERVATORY FACULTY OF FINE ARTS FACULTY OF SCIENCE 7,500.00 5,000.00 … converting USD to TRY based on the effective selling rate of Central Bank of the Republic of Türkiye",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-ankara",
+    "name": "Ankara University",
+    "aliases": [
+      "Ankara Üniversitesi",
+      "Ankara Universitesi",
+      "Ankara Uni",
+      "Анкарский университет",
+      "Анкарский государственный университет",
+      "Университет Анкары",
+      "Ankara universiteti"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.ankara.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-ankara-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026 (2026-2027 учебный год): онлайн-заявки иностранцев принимались с 22 мая по 26 июня 2026 года.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/05/2026-1.TERCIH-ILAN-INGILIZCE.pdf",
+        "excerpt": "ANNOUNCEMENT FOR INTERNATIONAL STUDENT ADMISSION FOR THE 2026-2027 ACADEMIC YEAR … APPLICATION START DATE AND HOURS May 22th 2026 – 09.30 A.M APPLICATION END DATE AND HOURS June 26th 2026 – 17.00 P.M",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают онлайн на ugadmissions.ankara.edu.tr, после загрузки документов выбирают до 5 программ.",
+        "source_url": "https://isoidb.ankara.edu.tr/en/how-to-apply/",
+        "excerpt": "Candidates apply online within the specified date range. Applications are made at ugadmissions.ankara.edu.tr. … After the required documents are uploaded, the candidate can choose up to 5 programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для медицины, стоматологии, компьютерной инженерии и некоторых других программ в таблице указан только TR-YÖS (от 440 баллов); для остальных программ — TR-YÖS от 200 баллов, IB от 30 и другие экзамены.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/07/gecerli-sinavlar-ingilizce.pdf",
+        "excerpt": "Medicine Medicine (English) Dentistry Dentistry (English) Computer Engineering Minimum 440 points from TR-YÖS … VALID EXAMINATIONS AND REQUIRED SCORES FOR PROGRAMMES EXCLUDING THE ABOVE-LISTED TR-YÖS Minimum 200 points Valid for 2 years from the exam date. Germany ABITUR Minimum 4 points International Baccalaureate (IB) Minimum 30 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT: от 1100 в сумме и от 650 по математике (для распределения используется балл Math); на набор 2026 принимались SAT, сданные с июня 2024 по июнь 2026.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/05/2026-1.TERCIH-ILAN-INGILIZCE.pdf",
+        "excerpt": "To have obtained a minimum score of 1100 in total and a minimum Mathematic score of 650 in SAT “Scholastic Assessment Test” (Math score will be used in the evaluation and placement process. SAT results belonging ONLY to the dates between 2024 June and 2026 June will be accepted.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "По общему школьному аттестату (средний балл от 80 из 100) распределяют только на места, оставшиеся свободными после распределения по экзаменам.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/07/gecerli-sinavlar-ingilizce.pdf",
+        "excerpt": "General High School Diploma Valid for 2 years from the exam date. Graduation GPA of at least 80 out of 100 … The general high school diploma is used to evaluate quotas that remain vacant after placement based on exam results.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Основной язык обучения — турецкий, часть программ полностью на иностранном языке. Турецкий подтверждают сертификатом TÖMER Анкарского университета или Института Юнуса Эмре.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/05/2026-1.TERCIH-ILAN-INGILIZCE.pdf",
+        "excerpt": "Although the primary language of instruction at our University is Turkish, certain programs are conducted entirely in a foreign language. … Turkish Language Proficiency Certificate from Ankara University Turkish and Foreign Languages Research and Application Center (TÖMER) or Yunus Emre Institute.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны заверенная копия аттестата с переводом на турецкий у присяжного переводчика (если аттестат не на турецком), официальный транскрипт за все классы, результат экзамена, паспорт.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/05/2026-1.TERCIH-ILAN-INGILIZCE.pdf",
+        "excerpt": "Certified copy of High School Diploma and its Turkish translation by a Sworn Translator: If the original high school diploma is not in Turkish, a certified copy of the diploma translated into Turkish by Sworn Translation Offices is presented along with the certified copy of the high school diploma.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ankara-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на 2026-2027 учебный год (USD): стоматология — 6750, фармация — 6300.",
+        "source_url": "https://isoidb.ankara.edu.tr/wp-content/uploads/sites/381/2026/11/TRY-2026-2027-Katki-Payi-Ucretleri.pdf",
+        "excerpt": "2026-2027 Academic Year Tuition Fees (USD) … Diş Hekimliği Fakültesi Faculty of Dentistry 5 USD 6.750,00 Eczacılık Fakültesi Faculty of Pharmacy 5 USD 6.300,00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-gazi",
+    "name": "Gazi University",
+    "aliases": [
+      "Gazi Üniversitesi",
+      "Gazi Universitesi",
+      "Gazi Uni",
+      "Университет Гази",
+      "Гази университет",
+      "Газийский университет",
+      "Gazi universiteti"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://gazi.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-gazi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: онлайн-заявки иностранцев принимались с 19.06.2026 по 29.06.2026, результаты — 03.08.2026.",
+        "source_url": "https://ogris.gazi.edu.tr/view/announcement/324384?type=1&item=2026-2027-academic-year-application-announcement-for-international-student-admission-to-associate-and-undergraduate-programs",
+        "excerpt": "Application Dates Start Finish 19.06.2026 (08.30) 29.06.2026 (16.00) Announcement of Evaluation Results 03.08.2026 APPLICATION PROCESS Applications must be submitted online through the Gazi University Student Information System",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача только онлайн через студенческую систему вуза (лично и по почте не принимают); нужно загрузить выписку об оплате сбора за заявку и экзамен — 100 USD.",
+        "source_url": "https://ogris.gazi.edu.tr/view/announcement/324384?type=1&item=2026-2027-academic-year-application-announcement-for-international-student-admission-to-associate-and-undergraduate-programs",
+        "excerpt": "applications submitted in person or by mail will not be accepted. … applicants must upload a bank statement to the application system showing that they have deposited 100 U.S. dollars (USD) as the \"application and exam fee\" into the account specified below.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Кто окончил школу в стране, где проводится TR-YÖS, подаёт результат TR-YÖS (действителен два года) и оценивается по нему; из других стран — по национальным или международным экзаменам и дипломам из списка вуза.",
+        "source_url": "https://webupload.gazi.edu.tr/upload/12/2025/6/16/c8eb3e80-8920-4443-bfb0-ef9c8ff0ad02-yabanci-uyruklu-o-g-renci-kabul-yo-nergesi-_eng.pdf",
+        "excerpt": "Applicants who completed high school in countries where TR-YÖS is administered must submit a TR-YÖS score report valid for two years. These applicants are evaluated based on their TR-YÖS scores. (2) Applicants from countries where TR-YÖS is not administered must apply with one of the national or international exams/diplomas listed in the annex.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Минимум для бакалавриата по положению вуза: TR-YÖS — 400 из 500, IB — 35 из 45, ACT — 30 из 36.",
+        "source_url": "https://webupload.gazi.edu.tr/upload/12/2025/6/16/c8eb3e80-8920-4443-bfb0-ef9c8ff0ad02-yabanci-uyruklu-o-g-renci-kabul-yo-nergesi-_eng.pdf",
+        "excerpt": "TR-YÖS (Exam for Foreign Students wanting to study in Türkiye) At least 400 points out of 500 points At least 300 points out of 500 points At least 35 points out of 45 At least 28 points out of 45 At least 30 points out of 36 full points At least 22 points out of 36 full points International Baccalaureate (IB) ACT Exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужен сертификат эквивалентности аттестата (выдают Минобразования Турции или посольство Турции) и официальный транскрипт школы со средним баллом и заверенным переводом на турецкий.",
+        "source_url": "https://ogris.gazi.edu.tr/view/announcement/324384?type=1&item=2026-2027-academic-year-application-announcement-for-international-student-admission-to-associate-and-undergraduate-programs",
+        "excerpt": "This certificate can be obtained from the Turkish Ministry of National Education or the Turkish Embassy in their country. … grades earned at the secondary education level (high school), along with a certified copy of its Turkish translation. The submitted document must include a grade point average (GPA).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "На программах полностью на иностранном языке нужен турецкий B1, на программах полностью или частично на турецком — C1; сертификат нужно получить в течение двух лет, иначе регистрацию отменяют.",
+        "source_url": "https://ogris.gazi.edu.tr/view/announcement/324384?type=1&item=2026-2027-academic-year-application-announcement-for-international-student-admission-to-associate-and-undergraduate-programs",
+        "excerpt": "Students placed in programs where the language of instruction is entirely a foreign language must have a B1 level of Turkish proficiency, while students placed in programs where the language of instruction is entirely or partially Turkish must have a C1 level of Turkish proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gazi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "В объявлении о приёме годовая плата для иностранцев ещё не была определена — её объявляют отдельно в ходе приёма.",
+        "source_url": "https://ogris.gazi.edu.tr/view/announcement/324384?type=1&item=2026-2027-academic-year-application-announcement-for-international-student-admission-to-associate-and-undergraduate-programs",
+        "excerpt": "TUITION FEES The annual tuition fees for the programs to which applicants will apply have not yet been determined and will be announced separately during the application and evaluation process.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-ytu",
+    "name": "Yıldız Technical University (YTÜ)",
+    "aliases": [
+      "Yildiz Technical University",
+      "Yıldız Teknik Üniversitesi",
+      "Yildiz Teknik Universitesi",
+      "YTÜ",
+      "YTU",
+      "Йылдыз",
+      "Йылдызский технический университет",
+      "Технический университет Йылдыз",
+      "Yildiz Texnika universiteti",
+      "Yildiz Technical"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.yildiz.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-ytu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026 (2026–2027 учебный год): онлайн-заявки иностранцев на бакалавриат принимались с 20 по 31 июля 2026 года, зачисленные регистрируются лично.",
+        "source_url": "https://ogi.yildiz.edu.tr/en/node/16731",
+        "excerpt": "Our university will accept applications for undergraduate programs from international students for the 2026–2027 academic year via the online application system from July 20 to 31, 2026 . Students who are accepted following the online application process must complete their registration in person.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT: от 1100 из 1600, для инженерных факультетов, архитектуры и естественных наук ещё Math от 550 из 800; ACT — от 24 из 36.",
+        "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/media/files/YT%C3%9C%20Uluslararas%C4%B1%20%C3%96%C4%9Frenci%20Kabul%C3%BC%20%C4%B0%C3%A7in%20Kabul%20Edilen%20S%C4%B1nav%20ve%20Diploma%20Puanlar%C4%B1.pdf",
+        "excerpt": "1600 üzerinden en az 1100 toplam puan + (Mühendislik Fakülteleri, Mimarlık Fakülteleri ve Fen-Edebiyat Fakültesinin Fen Bilimleri programları için 800 üzerinden en az 550 ‘’Math’’ puan) … 36 üzerinden en az 24 puan",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "TR-YÖS — от 450 из 500, IB — от 30 из 45 (порядок значений в таблице: TR-YÖS, Abitur, IB).",
+        "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/media/files/YT%C3%9C%20Uluslararas%C4%B1%20%C3%96%C4%9Frenci%20Kabul%C3%BC%20%C4%B0%C3%A7in%20Kabul%20Edilen%20S%C4%B1nav%20ve%20Diploma%20Puanlar%C4%B1.pdf",
+        "excerpt": "TR-YÖS (Türkiye Yurt Dışından Öğrenci Kabul Sınavı) ABITUR (Genel Alman Yüksekokul Yeterliliği) Uluslararası Bakalorya … 500 puan üzerinden en az 450 puan En fazla 3 puan (1-3 puan arası) 45 puan üzerinden en az 30 puan",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-tests-3",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вуз не проводит собственный YÖS, а YÖS других университетов не принимает.",
+        "source_url": "https://ogi.yildiz.edu.tr/en/node/16731",
+        "excerpt": "YTÜ does not administer the YÖS (Exam for Foreign Students) for the admission of international students to its undergraduate programs. YÖS exams administered by other universities are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "При регистрации нужен оригинал аттестата с переводом на турецкий, заверенным нотариусом или турецким загранучреждением, и апостилем; одной справки о выпуске недостаточно.",
+        "source_url": "https://ogi.yildiz.edu.tr/en/node/16761",
+        "excerpt": "The original high school diploma and a Turkish translation certified by a notary or a Turkish diplomatic mission abroad with an Apostille , [Registration will not be accepted based on a graduation certificate alone.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Многие программы идут на 30% на английском (например, компьютерная инженерия), часть — полностью на английском (например, искусственный интеллект и инженерия данных).",
+        "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-2026-2027-yurt-disindan-lisans-programlarina-ogrenci-kabulu-kontenjanlari.pdf",
+        "excerpt": "Elektrik-Elektronik Fakültesi Bilgisayar Mühendisliği LISANS %30 İNGİLİZCE … Elektrik-Elektronik Fakültesi Yapay Zeka ve Veri Mühendisliği (İngilizce) LISANS %100 İNGİLİZCE",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ytu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев, поступивших в 2026-2027 учебном году (все факультеты): 35 000 TL за осенний и 35 000 TL за весенний семестр, 70 000 TL в год.",
+        "source_url": "https://ogi.yildiz.edu.tr/sites/ogi.yildiz.edu.tr/files/ytu-2026-2027yurt-disindan-lisans-programlarina-ogrenci-ogrenim-ucretleri.pdf",
+        "excerpt": "2026-2027 EĞİTİM-ÖĞRETİM YILI GÜZ YARIYILI (Tüm Fakülteler) 2026-2027 EĞİTİM-ÖĞRETİM YILI BAHAR YARIYILI (Tüm Fakülteler) 2026-2027 EĞİTİM-ÖĞRETİM YILI YILLIK ÖDEME TUTARI (Tüm Fakülteler) 35.000,00.-TL 35.000,00.-TL 70.000,00.-TL",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-marmara",
+    "name": "Marmara University",
+    "aliases": [
+      "Marmara Üniversitesi",
+      "Marmara Universitesi",
+      "Marmara Uni",
+      "Университет Мармара",
+      "Мармара университет",
+      "Мармарский университет",
+      "Marmara universiteti"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.marmara.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-marmara-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026 (2026-2027 учебный год): заявки и выбор программ — с 20.05.2026 по 05.06.2026.",
+        "source_url": "https://muyos.marmara.edu.tr/dosya/muyos/2026%20TR%20Y%C3%96S/2026_TR-YOS_Basvuru_ve_Kayit_Kilavuzu_IlanEdilen.pdf",
+        "excerpt": "2026-2027 EĞİTİM-ÖĞRETİM YILI YURTDIŞINDAN veya YABANCI UYRUKLU ÖĞRENCİ SEÇME ve YERLEŞTİRME BAŞVURU VE KAYIT TAKVİMİ Başvuru ve Tercih İşlemleri … Başlangıç Bitiş 20.05.2026 (10:00) 05.06.2026 (16:00)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-marmara-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Приём иностранцев — по результату TR-YÖS: на набор 2026 подавали с ID или паспортом, использованным при регистрации на TR-YÖS 2024/2, 2025/1, 2025/2 или 2026/1.",
+        "source_url": "https://muyos.marmara.edu.tr/dosya/muyos/2026%20TR%20Y%C3%96S/2026_TR-YOS_Basvuru_ve_Kayit_Kilavuzu_IlanEdilen.pdf",
+        "excerpt": "ÖSYM’ye 2024 TR-YÖS/2, 2025 TR-YÖS/1, 2025 TR-YÖS/2 veya 2026 TR-YÖS/1 için başvuruda kullandıkları kimlik ve/veya pasaport numaraları ile başvuru yapmaları gerekmektedir.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-marmara-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "В системе подачи можно выбрать не более 4 программ.",
+        "source_url": "https://muyos.marmara.edu.tr/dosya/muyos/2026%20TR%20Y%C3%96S/2026_TR-YOS_Basvuru_ve_Kayit_Kilavuzu_IlanEdilen.pdf",
+        "excerpt": "Tercih sayfasında aşağıda görüldüğü gibi en fazla 4 (dört) program tercihi yapılabilecektir.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-marmara-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "По таблице мест для иностранцев (плата за семестр): экономика на английском — проходной TR-YÖS 400, 29 982 TL за семестр; медицина на английском — TR-YÖS от 450, 177 715 TL за семестр.",
+        "source_url": "https://muyos.marmara.edu.tr/dosya/muyos/2026%20TR%20Y%C3%96S/2026_Kontenjan_%C4%B0lan_V02.pdf",
+        "excerpt": "Economics (English) Lisans İngilizce TR-YÖS 4 3 400 ₺29.982 … Tıp Fakültesi Tıp (İngilizce) Faculty of Medicine Medicine (English) Lisans İngilizce TR-YÖS 6 5 450 ₺177.715",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-marmara-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ полностью или частично на турецком после зачисления нужен турецкий не ниже B2, иначе учёбу не начать.",
+        "source_url": "https://muyos.marmara.edu.tr/dosya/muyos/2026%20TR%20Y%C3%96S/2026_TR-YOS_Basvuru_ve_Kayit_Kilavuzu_IlanEdilen.pdf",
+        "excerpt": "Öğretim dili kısmen veya tamamen Türkçe olan programlara kabul edilen adayların kaydolduktan sonra öğrenimlerine başlayabilmeleri için Türkçe’de B2 dil düzeyinde sahip olmaları gerekmektedir.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-ege",
+    "name": "Ege University",
+    "aliases": [
+      "Ege Üniversitesi",
+      "Ege Universitesi",
+      "Ege Uni",
+      "Эгейский университет",
+      "Университет Эге",
+      "Эге университет",
+      "Ege universiteti"
+    ],
+    "country": "TR",
+    "city": "Измир",
+    "site": "https://ege.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-ege-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявки и выбор программ — только онлайн на www.yutys.ege.edu.tr в сроки календаря приёма; зачисляют только на одну программу.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "Applications and preferences to our university are made online only through the www.yutys.ege.edu.tr website on the dates specified in the Application, Preference, Placement and Registration Calendar. … Candidates are placed in only one program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ege-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: первый период подачи заявок и выбора программ — с 22 по 26 июня 2026 года.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "Starts on June 22, 2026 at 09:00 Türkiye time. … Ends on June 26, 2026 at 17:00 Türkiye time.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ege-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для подачи нужен TR-YÖS не ниже 200 баллов, сданный в течение последнего года (сессии 19.10.2025 и 12.04.2026 для набора 2026); распределение — по баллу TR-YÖS.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "In order to apply to the programs of our University, candidates must have received at least 200 points from any of the TR-YÖS exams held within the last one year as of the application date, namely the exams held on 19.10.2025 and 12.04.2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ege-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Повышенные пороги TR-YÖS: медицина — от 400, компьютерная инженерия — от 380.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "Candidates who will choose the Faculty of Medicine Program must have a score of 400 and above, candidates who will choose the Faculty of Engineering/Computer Engineering Program must have a score of 380 and above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ege-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "При регистрации нужен турецкий не ниже C1 (центры турецкого языка вузов Турции, Институт Юнуса Эмре или e-YDTS ÖSYM); без него даётся 1 год на подготовку.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "Turkish Language Teaching Centers/Units of universities in Türkiye, Yunus Emre Institute, or ÖSYM’s “Turkish as a Foreign Language Exam” (e-YDTS), showing that they have at least C1 level Turkish language proficiency. … obliged to raise their Turkish level to a sufficient level within 1 year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ege-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "От подготовительного иностранного языка освобождает экзамен вуза от 70 из 100 или равноценный сертификат, признанный Школой иностранных языков.",
+        "source_url": "https://oidb.ege.edu.tr/files/oidb/icerik/2026_7_EGE_UNIVERSITESI_YOS_KILAVUZ_eng.pdf",
+        "excerpt": "Candidates who receive at least 70 points out of 100 from the proficiency exam conducted by our university or those who have sufficient points from exams accepted as equivalent to this exam by Ege University School of Foreign Languages are also exempted from preparatory education.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-iyte",
+    "name": "İzmir Institute of Technology (IZTECH / İYTE)",
+    "aliases": [
+      "Izmir Institute of Technology",
+      "İzmir Yüksek Teknoloji Enstitüsü",
+      "Izmir Yuksek Teknoloji Enstitusu",
+      "IZTECH",
+      "İYTE",
+      "IYTE",
+      "Измирский технологический институт",
+      "Измирский институт технологий",
+      "Izmir Texnologiya instituti"
+    ],
+    "country": "TR",
+    "city": "Измир",
+    "site": "https://www.iyte.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-iyte-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для подачи иностранцам нужен TR-YÖS не ниже 300 баллов (действителен два года).",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "TR-YÖS (ÖSYM Türkiye Exam for Admission of International Students): Applications of candidates who have obtained at least 300 points from the TR-YÖS exam will be accepted. The validity period of the TR-YÖS exam is two (2) years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-iyte-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача онлайн с загрузкой документов, можно выбрать 3 программы; для учёбы со стипендией вуз отправляет на Türkiye Bursları.",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "Applications will be made online through the application page during the application dates. The required documents must be uploaded to the system. Candidates will be able to make 3 program preferences during the application. … Candidates who wish to study at IZTECH with a scholarship should visit the Türkiye Scholarships page",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-iyte-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: дополнительный этап приёма иностранцев на бакалавриат проходил 8–10 сентября 2026 года.",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "Applications for the additional term of undergraduate programs from abroad for the 2026-2027 academic year will take place on September 8-9-10, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-iyte-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Все курсы на всех факультетах — на английском; есть подготовительный год английского, уровень проверяет экзамен вуза SBS.",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "All courses at all faculties at IZTECH is 100% English. Students have the chance to study English for a preparatory year at IZTECH. SBS (English Proficiency Exam) of the School of Foreign Languages of IZTECH can be performed in single or multi-stage.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-iyte-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2026-2027 учебный год: инженерный и архитектурный факультеты — 60 000 TL за семестр (120 000 TL в год), факультет наук — 40 000 TL за семестр (80 000 TL в год).",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "Tuition Fees 2026-2027 Academic Year Tuition Fee (Turkish Lira TL) Fall Semester Spring Semester Annual Fee Faculty of Science 40000 TL 40000 TL 80000 TL Faculty of Architecture 60000 TL 60000 TL 120000 TL Faculty of Engineering 60000 TL 60000 TL 120000 TL",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-iyte-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "При регистрации нужно подтвердить финансовые средства на учёбу в сумме, эквивалентной 80 000 TL в долларах США.",
+        "source_url": "https://uio.iyte.edu.tr/en/undergraduate-students/",
+        "excerpt": "Students who gain admission to our institute as a result of international student admissions must submit a document showing that they have sufficient financial means to continue their education in our country, amounting to the USD equivalent of 80,000 TL (Turkish Lira), during registration.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-gtu",
+    "name": "Gebze Technical University (GTU)",
+    "aliases": [
+      "Gebze Teknik Üniversitesi",
+      "Gebze Teknik Universitesi",
+      "Gebze Technical",
+      "GTÜ",
+      "GTU",
+      "Гебзе",
+      "Технический университет Гебзе",
+      "Гебзенский технический университет",
+      "Gebze Texnika universiteti"
+    ],
+    "country": "TR",
+    "city": "Гебзе (Коджаэли)",
+    "site": "https://www.gtu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-gtu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: онлайн-заявки иностранцев на бакалавриат принимались с 9 марта по 3 июля 2026 года, сбора за заявку нет.",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "Applicants to our university are not required to pay any application fee. Process / Stage Start Date End Date Applicants' Online Applications March 9, 2026 July 3, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gtu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Подать можно только с оценками национального аттестата и официальным транскриптом, но заявки оцениваются целостно, и, по словам вуза, результаты национальных или международных экзаменов заметно повышают возможность зачисления.",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "You may apply using only your national high school diploma grades and official transcript; however, applications are evaluated holistically. … Applicants who submit national or international examination scores will generally have a significantly higher chance of admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gtu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат при регистрации — апостилированный или заверенный посольством/консульством Турции; зачисленные платят предрегистрационный взнос 5000 TL (засчитывается в плату за обучение).",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "Original High School Diploma Apostilled/certified by the Turkish Embassy/Consulate. … During the pre-registration process, accepted students are required to pay a pre-registration fee of 5,000 TL",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gtu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Освобождение от подготовительного английского: экзамен GTU от 60, TOEFL iBT от 78, PTE Academic от 67, CAE — B.",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "Accepted Exams for English Preparatory Class Exemption EXAM NAME MINIMUM SCORE GTU ENGLISH PROFICIENCY EXAM (September 14, 2026) 60 … TOEFL (IBT)* (Valid for 2 years) 78 PTE Academic* (Valid for 2 years) 67 Cambridge C1 Advanced (CAE) (Valid for 3 years) B",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gtu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ полностью на английском турецкий B1 нужен до выпуска; для программ на турецком (экономика, геоматика и др.) и с не менее 30% английского (электроника, архитектура, бизнес и др.) — турецкий B2.",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "100% Turkish Programs (Economics, Geomatic Engineering, City and Regional Planning, Industrial Design) B2 Level At least 30% English Programs (Electronic Engineering, Material Science and Engineering, Architecture, Business Administration, Cybersecurity Analyst and Operator) B2 Level 100% English Programs (Others) B1 Level before graduation",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-gtu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на 2026-2027 учебный год — за семестр: инженерный факультет — 42 885 TL (около 920 евро), аэрокосмический — 51 462 TL (около 1100 евро).",
+        "source_url": "https://www.gtu.edu.tr/en/kategori/7286/0/display.aspx",
+        "excerpt": "TuItIon Fees Table for the 2026-2027* AcademIc Year Undergraduate Program TL / Semester ~ &euro; / Semester (only for information) Faculty of Engineering ₺42.885,00 ~&euro; 920 Aerospace Faculty ₺51.462,00 ~&euro; 1100",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-tobb-etu",
+    "name": "TOBB University of Economics and Technology (TOBB ETÜ)",
+    "aliases": [
+      "TOBB ETÜ",
+      "TOBB ETU",
+      "TOBB Ekonomi ve Teknoloji Üniversitesi",
+      "TOBB Ekonomi ve Teknoloji Universitesi",
+      "TOBB University",
+      "ТОББ",
+      "ТОББ ЭТУ",
+      "Университет экономики и технологий ТОББ",
+      "TOBB Iqtisodiyot va texnologiya universiteti"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.etu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-tobb-etu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекский аттестат принимается для подачи: средний балл от 70%, или от 3,5 из 5, или от 7 из 10.",
+        "source_url": "https://www.etu.edu.tr/files/dosyalar/2023/03/29/5db45ba5907d7d4e7298f85665e5c329.pdf",
+        "excerpt": "Uzbekistan Attestat … A minimum average of 70% or a minimum grade of 3,5 out of 5 or a minimum grade of 7 out of 10.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На странице вуза указан прошлый цикл: заявки на бакалавриат принимались с 3 февраля по 15 августа 2025 года; даты следующего набора нужно уточнить.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/application-dates",
+        "excerpt": "The application dates for Undergraduate Programs are 03 February – 15 August 2025.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Копии паспорта, результата экзамена и транскрипта заверяют у нотариуса или в посольстве Турции; нужны мотивационное письмо до 500 слов и два рекомендательных письма от школьных учителей.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/required-application-documents",
+        "excerpt": "A certified copy of the exam result which can be obtained from notaries or Turkish Embassies abroad. … Your letter of intent should not exceed 500 words. 7. Two Letters of Recommendation Two letters of recommendation written by the student's high school teachers",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "К заявке прикладывают 3-минутное видео-презентацию на турецком, английском или французском — с рассказом о себе и ответами на вопросы из списка вуза.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/required-application-documents",
+        "excerpt": "Presentation Video Add a 3-minute video in Turkish, English or French including the following information: Tell us about yourself.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение на турецком и английском; подготовительный английский обязателен для всех программ, кроме турецкой литературы, истории, визуального дизайна коммуникаций и дизайна интерьера.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/frequently-asked-questions",
+        "excerpt": "The language of instruction is Turkish and English. … The English preparatory class is compulsory for all programs except the programs in Turkish literature, History, Visual Communication Design, and Interior Architecture and Environmental Design.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев — 16 500 USD в год на всех программах бакалавриата, кроме медицины (23 100 USD в год); можно платить в три части.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/tuition-fees-and-scholarship-opportunities",
+        "excerpt": "The annual tuition fee for all undergraduate programs, except the Medicine program, is 16,500 USD, while the annual tuition fee for the Medicine program is 23,100 USD. … students have the option to pay their tuition fees in three installments.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tobb-etu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии — только скидки на обучение по академическим заслугам: 25% (для отобранных сильных кандидатов), 50% и 75% (редкие, высокий конкурс); финансовое положение не учитывается.",
+        "source_url": "https://www.etu.edu.tr/en/uluslararasi/sayfa/tuition-fees-and-scholarship-opportunities",
+        "excerpt": "Financial need or personal circumstances are not considered in the evaluation process. … The 25% discount is awarded only to selected, highly qualified candidates. The 50% and 75% discounts are rare and highly competitive.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-ozyegin",
+    "name": "Özyeğin University",
+    "aliases": [
+      "Ozyegin University",
+      "Özyeğin Üniversitesi",
+      "Ozyegin Universitesi",
+      "OzU",
+      "Özyeğin",
+      "Ozyegin",
+      "Озйегин",
+      "Озъегин",
+      "Озьегин",
+      "Университет Озйегин",
+      "Ozyegin universiteti"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.ozyegin.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-ozyegin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осень 2027 (2027-2028): срок подачи для иностранцев — 15 сентября 2027 года; заявку подают онлайн на apply.ozyegin.edu.tr.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/admission-process/",
+        "excerpt": "International Student Admission Process 2027-2028 Fall Semester Application Deadline: September 15, 2027 Apply Now 1 Online Application You can complete your application by registering with your email address on the portal at apply.ozyegin.edu.tr",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекский аттестат (Attestat o Srednem Obrazovanii) принимается для подачи при оценках не ниже 3.5 из 5.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/application-criteria/",
+        "excerpt": "Uzbekistan Attestat o Srednem Obrazovanii Minimum 3.5 out of 5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT принимается: для подачи нужно от 1000 в сумме и Math от 600; более высокий SAT может повлиять на размер стипендии.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/frequently-ask-questions/",
+        "excerpt": "Yes, the SAT exam is accepted at Özyeğin University. A minimum total score of 1000 and a minimum Math score of 600 are required to apply. Scholarship Advantage: A higher SAT score may positively impact the scholarship percentage you receive.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "TOEFL принимается только iBT, сданный в центре, от 80 (4.0 из 6 по новой шкале); IELTS не освобождает от подготовительного английского, но учитывается при стипендии.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/frequently-ask-questions/",
+        "excerpt": "For TOEFL, only the test-center TOEFL iBT score (minimum 80 , or 4.0 / 6.0 on the updated scale) is accepted. … IELTS scores are not accepted for English Preparatory Program exemption; however, your IELTS score is taken into positive consideration during your scholarship evaluation",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для регистрации аттестат, транскрипты и результат экзамена должны быть апостилированы; если аттестат не на английском или турецком — нужен нотариальный перевод.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/admission-process/",
+        "excerpt": "High School Diploma: Original and copy. Must be apostilled. If not in English or Turkish, a notarized translation is required. High School Transcripts: Transcripts for all years of study. Must be apostilled (and translated if necessary). Exam Score Report: Official score report used for admission. Must be apostilled",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "После условного зачисления нужна предоплата 1000 USD (засчитывается в плату за первый семестр, при отказе от учёбы не возвращается, кроме официального отказа в визе).",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/admission-process/",
+        "excerpt": "a $1,000 USD pre-payment is required. Please note: • The pre-payment is not an additional fee. It will be deducted from your first-semester tuition fee. … Important: The pre-payment is non-refundable if you decide not to enroll. Students whose visa applications are officially rejected may request a refund by providing official proof.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стандартная плата на 2027-2028 учебный год — 25 000 USD в год (например, компьютерная инженерия на английском).",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/tuition-fees-and-scholarship/",
+        "excerpt": "2027-2028 academic year tuition fees listed below represent the standard program fees. … Computer Engineering in English $25,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ozyegin-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Всех абитуриентов автоматически рассматривают на стипендию, отдельной заявки нет; пример: при стипендии 40% плата 15 000 USD в год, 50% — 12 500 USD, 60% — 10 000 USD.",
+        "source_url": "https://admissions.ozyegin.edu.tr/en/tuition-fees-and-scholarship/",
+        "excerpt": "All applicants are automatically considered for scholarship evaluation. No separate scholarship application is required. … Estimated tuition fees after scholarship discounts applied to the standard rate ($25,000): Scholarship Rate Annual Tuition Fee 40% scholarship $15,000 50% scholarship $12,500 60% scholarship $10,000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-bahcesehir",
+    "name": "Bahçeşehir University (BAU)",
+    "aliases": [
+      "Bahcesehir University",
+      "Bahçeşehir Üniversitesi",
+      "Bahcesehir Universitesi",
+      "BAU Istanbul",
+      "Bahçeşehir",
+      "Bahcesehir",
+      "Бахчешехир",
+      "Бахчешехир университет",
+      "Университет Бахчешехир",
+      "Бахчешехирский университет",
+      "Baxchashehir"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://bau.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-bahcesehir-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавриата узбекский аттестат принимается при минимальной оценке 3 из 5.",
+        "source_url": "https://int.bau.edu.tr/country-requirements/uzbekistan/",
+        "excerpt": "UZBEKISTAN Entry Requirements for Undergraduate Programmes Attestat / Certificate of Secondary Education Minimum score: 3 (Out of 5)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают через онлайн-портал; оценивают по минимальным требованиям страны и программы, выполнение минимума не гарантирует зачисления. Сертификат языка на этапе подачи не нужен.",
+        "source_url": "https://int.bau.edu.tr/admission/undergraduate-applicants/",
+        "excerpt": "Please be aware that meeting the minimum requirements does not guarantee approval of your application. … Language proficiency certificate is not required for the application step.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для освобождения от английского на бакалавриате: TOEFL iBT от 72 (стоматология и фармация — 85, медицина — 96) или PTE Academic от 55. IELTS, TOEFL Home Edition, PTE Online и Duolingo не принимаются.",
+        "source_url": "https://int.bau.edu.tr/admission/language-proficiency/",
+        "excerpt": "TOEFL IBT: 72 TOEFL IBT: 85 TOEFL IBT: 96 2 Pearson PTE Academic: 55 … Please also note that IELTS, TOEFL Special Home Edition, PTE Academic Online and Duolingo test results are not acceptable proficiency scores at BAU.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на турецком нужен турецкий B2; на экзамене вуза по турецкому для бакалавриата нужно 60 баллов.",
+        "source_url": "https://int.bau.edu.tr/admission/language-proficiency/",
+        "excerpt": "The students who will study in Turkish are required to provide B2 level Turkish language proficiency. … Required score for undergraduate programs in BAU Turkish proficiency exam is 60 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2026-2027 учебный год (в год): медицина — 28 000 USD, стоматология — 24 000 USD, фармация — 15 000 USD, Artificial Intelligence Engineering — 12 000 USD, инженерия и естественные науки — 9000 USD.",
+        "source_url": "https://int.bau.edu.tr/admission/tuition-fees/",
+        "excerpt": "2026-2027 Academic Year Tuition Fees … School of Medicine 6 Years $28,000 per year School of Dentistry 5 Years $24,000 per year School of Pharmacy 5 Years $15,000 per year School of Health Sciences 4 Years $8,500 per year Artificial Intelligence Engineering 4 Years $12,000 per year School of Engineering & Natural Sciences 4 Years $9,000 per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "При подаче: паспорт, транскрипты школы, аттестат (если уже есть), мотивационное письмо (для медицины), дополнительные документы — например SAT, TOEFL iBT, результаты национальных экзаменов.",
+        "source_url": "https://int.bau.edu.tr/admission/undergraduate-applicants/",
+        "excerpt": "Required Documents ✔ Passport High School Transcripts High School Diploma (if out) Letter of Motivation (for Medicine applicants) Supportive Documents (if any) e.g. SAT, TOEFL IBT, National Examination Result, Certificates, Reference Letters",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-bahcesehir-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "После условного зачисления до указанного срока вносят невозвратный депозит, он засчитывается в плату за обучение; после этого высылают официальное письмо о зачислении.",
+        "source_url": "https://int.bau.edu.tr/how-to-apply/",
+        "excerpt": "An advance tuition deposit amount should be paid by the mentioned deadline in order to receive an Official Acceptance Letter. This non-refundable deposit will be considered a guarantee of the applicant’s intent to enroll at BAU and deducted from the tuition fee at registration in İstanbul.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-kadir-has",
+    "name": "Kadir Has University (KHAS)",
+    "aliases": [
+      "Kadir Has Üniversitesi",
+      "Kadir Has Universitesi",
+      "Kadir Has",
+      "KHAS",
+      "Кадир Хас",
+      "Университет Кадир Хас",
+      "Kadir Xas"
+    ],
+    "country": "TR",
+    "city": "Стамбул",
+    "site": "https://www.khas.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-kadir-has-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "По критериям вуза аттестат о среднем общем образовании (Attestat) принимается с минимальной оценкой 3 (в таблице критерии идут по порядку: ACT — 21, Attestat — 3, французский бакалавриат — 10).",
+        "source_url": "https://www.khas.edu.tr/wp-content/uploads/2025/05/Admission-Criteria-31.03.2022.pdf",
+        "excerpt": "INTERNATIONAL American College Test (ACT) Attestat o Srednem (Polinom) Obshchem Obrazovanii French Baccalaureate … Math, Science and total Min. 21 Min. 3 Min. 10",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Экзамены для подачи: SAT — от 1000 (код вуза 7396), ACT — от 21.",
+        "source_url": "https://www.khas.edu.tr/wp-content/uploads/2025/05/Admission-Criteria-31.03.2022.pdf",
+        "excerpt": "SAT (Scholastic Assessment Test) Reasoning. KADIR HAS INSTITUTIONAL CODE: 7396 … Minimum Criteria Min. 1000 Max.4 For all B.Sc. Min. 180, for B.A. programs min. 170 For all B.Sc. Min. 180, for B.A. programs min. 170 Math, Science and total Min. 21",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский: TOEFL iBT от 4 (по старой шкале, до 21 января 2026, — от 72), PTE Academic от 59, Cambridge C1 Advanced или C2 Proficiency — C.",
+        "source_url": "https://www.khas.edu.tr/en/inter-application-requirements-for-undergraduate-programs/",
+        "excerpt": "TOEFL-IBT min. 4, 2 years valid Cambridge C2 Proficiency Exam min. C, 3 years valid Cambridge C1 Advanced Exam min. C, 3 years valid PTE Academic min. 59, 2 years valid … *The minimum total score accepted for the former TOEFL-IBT test, taken before 21 January 2026, is 72.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на турецком нужен турецкий C1: TÖMER (центр при государственном университете или официальный) или тест Института Юнуса Эмре.",
+        "source_url": "https://www.khas.edu.tr/en/inter-application-requirements-for-undergraduate-programs/",
+        "excerpt": "Turkish Language Proficiency for Programs which are taught in Turkish: The following examination results are accepted by Kadir Has University: TÖMER min. C1, the testing center has to be at the State Turkish University or at the official TÖMER center Yunus Emre Institute Turkish Proficiency test min. C1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы: аттестат (если уже есть), школьный транскрипт, копия паспорта, при наличии — результат по английскому, рекомендательное и мотивационное письма.",
+        "source_url": "https://www.khas.edu.tr/en/inter-application-requirements-for-undergraduate-programs/",
+        "excerpt": "Required Documents: High School Diploma (if already obtained) High School Transcript Passport copy English Proficiency exam results (if applicable) Reference letter (if applicable) Motivation letter (if applicable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на бакалавриате — 20 000 USD в год; стипендии доступны.",
+        "source_url": "https://www.khas.edu.tr/en/international/inter-tuition-fee-and-scholarships-for-undergraduate-programs/",
+        "excerpt": "Programs Tuition Fee (per year) Scholarships Undergraduate 20,000$ Scholarships Available",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-kadir-has-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "У вуза есть стипендии для иностранцев — скидки на обучение 50%, 55%, 60% и 65%.",
+        "source_url": "https://www.khas.edu.tr/wp-content/uploads/2025/11/13_69088b66553ed.pdf",
+        "excerpt": "KHAS has an extensive scholarship program to support well-qualified international students at KHAS. … *Tuition fee per program. Scholarships %50 %55 %60 %65",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-tedu",
+    "name": "TED University (TEDU)",
+    "aliases": [
+      "TED Üniversitesi",
+      "TED Universitesi",
+      "TEDÜ",
+      "TEDU",
+      "TED University Ankara",
+      "Университет ТЕД",
+      "ТЕД университет",
+      "TED universiteti"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.tedu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-tedu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат стран СНГ, включая Узбекистан, принимается при среднем балле от 60% или не ниже 3 из 5.",
+        "source_url": "https://ipo.tedu.edu.tr/en/admission-criteria",
+        "excerpt": "Attestat (Azerbaijan, Russia, Ukraine, Moldova, Belarus, Kazakhstan, Kyrgyzstan, Georgia, Tajikistan, Uzbekistan, Turkmenistan, Mongolia) A minimum score of 60% or a GPA of at least 3 out of 5 on the Attestat diploma given at the end of high school education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tedu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT — от 1000 из 1600, для инженерии, архитектуры, экономики и бизнеса ещё Math от 600; результат действителен 2 года.",
+        "source_url": "https://ipo.tedu.edu.tr/en/admission-criteria",
+        "excerpt": "SAT Reasoning Test A minimum total score of 1000 out of 1600 in the \"Math\" and \"Evidence-Based Reading and Writing\" sections; a minimum \"Math\" score of 600 out of 800 for the programs of Engineering and Architecture programs and for the Economics and Business Administration programs. SAT results are valid for 2 years from the date it is taken.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tedu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Освобождение от английского: TOEFL iBT по новой шкале (с 21 января 2026) — от 4, Writing от 4; IELTS не принимается с 1 февраля 2026 года.",
+        "source_url": "https://els.tedu.edu.tr/en/equivalencies",
+        "excerpt": "New TOEFL IBT System (out of 6) (Results obtained on or after January 21, 2026) • For all departments: Minimum score of 4 (Writing: minimum score of 4) … as of 1 February 2026, scores and certificates obtained from the IELTS and FCE examinations shall be deemed invalid",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tedu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев в год: инженерия (например, компьютерная, гражданская) — 11 800 USD, педагогические программы — 7 500 USD.",
+        "source_url": "https://ipo.tedu.edu.tr/en/undergraduate-tuition-fees",
+        "excerpt": "Education Early Childhood Education 7 500 English Language Education 7 500 Guidance and Psychological Counselling 7 500 Mathematics Education 7 500 Primary Education 7 500 Engineering Civil Engineering 11 800 Computer Engineering 11 800",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-tedu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы могут получить скидку на обучение от 25% до 75% по оценкам аттестата и результатам SAT или ACT.",
+        "source_url": "https://ipo.tedu.edu.tr/en",
+        "excerpt": "International prospective students may qualify for tuition fee exemptions ranging from 25% to 75% based on their diploma grades and performance in SAT or ACT exams.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-atilim",
+    "name": "Atılım University",
+    "aliases": [
+      "Atilim University",
+      "Atılım Üniversitesi",
+      "Atilim Universitesi",
+      "Atılım",
+      "Atilim",
+      "Атылым",
+      "Атилим",
+      "Университет Атылым",
+      "Atilim universiteti"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://www.atilim.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-atilim-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Документы подают электронными копиями через онлайн-портал; без кода электронной проверки, подписи или печати их отклоняют.",
+        "source_url": "https://ic.atilim.edu.tr/programs-undergraduate/",
+        "excerpt": "Submit the electronic copies of these documents completely via our online application portal. … Make sure all documents have an electronic verification code, wet signature, or seal —otherwise, they will be denied.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужны заверенная копия аттестата, транскрипт за все годы и документ, что средний балл аттестата не ниже 50%.",
+        "source_url": "https://ic.atilim.edu.tr/programs-undergraduate/",
+        "excerpt": "A certified copy of your high school graduation certificate (or equivalent). Your transcript (in English or Turkish, approved by authorities) showing all your courses and grades. A document proving you are at least 50% successful in your high school equivalent graduation GPA.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Результаты национальных экзаменов или международных экзаменов, признанных YÖK (например, TR-YÖS), — по желанию.",
+        "source_url": "https://ic.atilim.edu.tr/programs-undergraduate/",
+        "excerpt": "Optional: The results of any national exams (for higher education placement in your country) or international exams recognized by the Council of Higher Education (e.g., TR-International Student Exam (YÖS) results).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском: экзамен вуза APEX или TOEFL iBT, PTE Academic, YDS/YÖKDİL; IELTS не принимается.",
+        "source_url": "https://ic.atilim.edu.tr/admissions-language-requirements/",
+        "excerpt": "APEX: Take Atılım University’s own English proficiency exam. External exams: You can submit accepted tests like TOEFL iBT, PTE Academic, or YDS/YÖKDİL. … IELTS Scores as they are not accepted as proof of language proficiency in Turkey.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на турецком нужен сертификат TÖMER не ниже C1.",
+        "source_url": "https://ic.atilim.edu.tr/admissions-language-requirements/",
+        "excerpt": "If your program is in Turkish, you must show Turkish language proficiency . How to Get Exempt You must present a TÖMER certificate demonstrating a proficiency level of at least C1 in Turkish.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев в год: инженерия и науки о здоровье — 14 500 USD, медицина — 27 000 USD.",
+        "source_url": "https://ic.atilim.edu.tr/programs-undergraduate/",
+        "excerpt": "School of Engineering All Programs 14.500 USD School of Health Sciences All Programs 14.500 USD Medical School Medicine 27.000 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-atilim-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "До регистрации нужно полностью оплатить первый семестр и подтвердить финансовые средства на обучение и проживание минимум на нормативный срок учёбы.",
+        "source_url": "https://ic.atilim.edu.tr/admissions-acceptance-policy/",
+        "excerpt": "You must pay the tuition fee for the first semester in full before you are permitted to register. … You must provide documentation proving you have sufficient financial security to cover tuition and living expenses for at least the normal duration of study.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-aybu",
+    "name": "Ankara Yıldırım Beyazıt University (AYBÜ)",
+    "aliases": [
+      "Ankara Yildirim Beyazit University",
+      "Ankara Yıldırım Beyazıt Üniversitesi",
+      "Ankara Yildirim Beyazit Universitesi",
+      "AYBÜ",
+      "AYBU",
+      "Yıldırım Beyazıt",
+      "Yildirim Beyazit",
+      "Йылдырым Беязыт",
+      "Университет Йылдырым Беязыт",
+      "Анкарский университет Йылдырым Беязыт"
+    ],
+    "country": "TR",
+    "city": "Анкара",
+    "site": "https://aybu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-aybu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: заявки принимались с 25 мая по 26 июня 2026 года; сбор за заявку — 1000 TL / 50 евро / 50 долларов.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "Başvuru Tarihleri: 25 Mayıs – 26 Haziran 2026 (Başvuru ekranı Türkiye saati ile 23.59’da kapanır.) Başvuru Ücreti: 1000 TL/ 50 Avro/ 50 Dolar",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Приоритетная категория (таблица 2-A): кандидатов с этими экзаменами распределяют первыми; SAT для бакалавриата — от 1120, для медицины, стоматологии и инженерно-естественного факультета ещё Math от 560.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "belirtilen sınav sonuç belgelerine sahip olan adaylara öncelik verilir. … SAT I (Scholastic Assessment Test) “Kanıta Dayalı Okuma ve Yazma” ve “Matematik” puan toplamı minimum 1120 (Tıp, Diş Hekimliği ile Mühendislik ve Doğa Bilimleri Fakültesi Programları için ayrıca Matematikte en az 560/800 puan)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "В той же таблице 2-A для бакалавриата: ACT от 26 из 36, IB от 30 из 45.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "ACT (American College Testing, Standard) Minimum 26/36 puan Minimum 20/36 puan 2 yıl IB (International Baccalaureate) Minimum 30/45 diploma notu",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекский аттестат (Attestat o Srednem Obshchem Obrazovanii) принимается для бакалавриата с оценкой от 3,5 из 5.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "Gürcistan, Özbekistan, Rusya, Tacikistan/ Attestat o Srednem (Polnom) Obshchem Obrazovanii Minimum 3,5/5 puan Minimum 3/5 puan",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "На медицину и стоматологию при подаче только по аттестату нужен результат не ниже 90%.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "TABLO 2-C* *Tıp ve Diş Hekimliği Programlarına sadece diploma notu ile başvuracak adaylarda minimum %90 başarı şartı aranır.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ полностью или частично на турецком нужен сертификат турецкого C1 (AYBÜ DİLMER, Институт Юнуса Эмре или признанные YÖK центры, за последние 2 года).",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "Eğitim-öğretim dili tamamen veya kısmen Türkçe olan programlarda adayların dil yeterliğini belgelemeleri için; AYBÜ DİLMER, Yunus Emre Enstitüsü veya YÖK tarafından kabul edilmiş Türkçe eğitimi veren merkezlerden son 2 yıl içinde eğitime katılıp başarılı olarak aldıkları C1 Türkçe dil yeterlik belgeleri geçerli olacaktır.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-aybu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев по таблице мест (USD): компьютерная инженерия на английском — 4000, медицина на английском — 9200.",
+        "source_url": "https://aybu.edu.tr/GetFile?id=Upload%2Ff886d103-1ea1-49fa-93ba-697a4021f451.pdf",
+        "excerpt": "Bilgisayar Mühendisliği (İngilizce) 5 1 1 1 $ 4.000 Bk. … TIP FAKÜLTESİ – Bilkent Yerleşkesi (Öğrenim süresi 6 yıl) Tıp (İngilizce) 21 2 2 4 $ 9.200 Bk.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-agu",
+    "name": "Abdullah Gül University (AGU)",
+    "aliases": [
+      "Abdullah Gul University",
+      "Abdullah Gül Üniversitesi",
+      "Abdullah Gul Universitesi",
+      "AGÜ",
+      "AGU Kayseri",
+      "Абдуллах Гюль",
+      "Университет Абдуллах Гюль",
+      "Университет Абдуллы Гюля",
+      "Abdulla Gul universiteti"
+    ],
+    "country": "TR",
+    "city": "Кайсери",
+    "site": "https://www.agu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-agu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: заявки иностранцев на бакалавриат принимались с 19 января по 14 августа 2026 года (до 12:00 по турецкому времени).",
+        "source_url": "https://intoffice.agu.edu.tr/uploads/news/%28Uluslararasi%20Ogrenci%20Kabul%20Kriterleri%20ve%20Basvuru%20Tarihleri%29%20I%CC%87ngilizce.pdf",
+        "excerpt": "Date Of Application: 19 January 2026 - 14 August 2026 (12:00 PM (noon) - Turkish time)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача напрямую через официальный портал, вуз не работает с агентствами, сбора за заявку нет; после зачисления вносят предрегистрационный депозит.",
+        "source_url": "https://intoffice.agu.edu.tr/uploads/news/%28Uluslararasi%20Ogrenci%20Kabul%20Kriterleri%20ve%20Basvuru%20Tarihleri%29%20I%CC%87ngilizce.pdf",
+        "excerpt": "International student applications to AGU are submitted directly through the official application portal. There are no partnerships with any agencies, and no application fee is required. … Once students are accepted, a pre-registration deposit (tuition fee) is required to finalize pre- registration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT — от 1100 из 1600 (сумма двух секций, эссе не нужно), ACT — от 24 из 36 (с математикой и естественными науками).",
+        "source_url": "https://intoffice.agu.edu.tr/uploads/news/%28Uluslararasi%20Ogrenci%20Kabul%20Kriterleri%20ve%20Basvuru%20Tarihleri%29%20I%CC%87ngilizce.pdf",
+        "excerpt": "A minimum of 1100 general points out of 1600 for both sections combined (SAT Essay not required) SAT (Scholastic Aptitude Test) … A minimum of 24 points out of 36 in Composite including Maths and Science",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С TR-YÖS нужно попасть в заданный процентиль программы: например, архитектура — 15%, компьютерная инженерия — 10%.",
+        "source_url": "https://intoffice.agu.edu.tr/uploads/news/%28Uluslararasi%20Ogrenci%20Kabul%20Kriterleri%20ve%20Basvuru%20Tarihleri%29%20I%CC%87ngilizce.pdf",
+        "excerpt": "The candidate must rank within the percentile specified in the table below for the program they are applying for, based on their TR-YÖS exam results. Program Faculty TR-YÖS Percentile Architecture Faculty of Architecture 15% Computer Engineering Faculty of Engineering 10%",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Кандидатам с признанным аттестатом и средним баллом от 90% может быть дан условный приём; до окончания регистрации они должны представить один из экзаменов вуза (SAT, TR-YÖS, ACT и др.).",
+        "source_url": "https://intoffice.agu.edu.tr/uploads/news/%28Uluslararasi%20Ogrenci%20Kabul%20Kriterleri%20ve%20Basvuru%20Tarihleri%29%20I%CC%87ngilizce.pdf",
+        "excerpt": "conditional admission may be granted to candidates with a cumulative grade point average of 90% or above. These candidates are required to submit, at the time of university registration and no later than the final registration date, one of the AGU International Student Admission Criteria (such as SAT, TR-YÖS, ACT, etc.).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Все программы на английском; IELTS вуз больше не принимает как подтверждение английского (по новым правилам для государственных вузов Турции), но его можно приложить к заявке.",
+        "source_url": "https://intoffice.agu.edu.tr/english-proficiency",
+        "excerpt": "Because AGU offers all its programs 100% in English … Please note that we can no longer accept the IELTS exam as proof of English proficiency due to new regulations for Turkish State universities (however, you may include your IELTS score in your application for our reference).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-agu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на 2026/27 учебный год: инженерия, архитектура и естественные науки — 2000 USD в год, менеджмент — 1500 USD, гуманитарные и социальные науки — 1400 USD.",
+        "source_url": "https://intoffice.agu.edu.tr/fees-costs",
+        "excerpt": "FACULTY OF ENGINEERING, ARCHITECTURE AND LIFE & NATURAL SCIENCES ---------------- 2000 $ per year for 2026/27 Academic Year FACULTY OF MANAGERIAL SCIENCES ---------------- 1500 $ per year for 2026/27 Academic Year FACULTY OF HUMANITIES & SOCIAL SCIENCES ---------------- 1400 $ per year for 2026/27 Academic Year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-deu",
+    "name": "Dokuz Eylül University (DEÜ)",
+    "aliases": [
+      "Dokuz Eylul University",
+      "Dokuz Eylül Üniversitesi",
+      "Dokuz Eylul Universitesi",
+      "DEÜ",
+      "DEU Izmir",
+      "Докуз Эйлюль",
+      "Университет Докуз Эйлюль",
+      "Dokuz Eylul universiteti"
+    ],
+    "country": "TR",
+    "city": "Измир",
+    "site": "https://www.deu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-deu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача иностранцев бесплатная; фиксированных дат нет — календарь каждый год утверждает сенат и публикует на deyos.deu.edu.tr до начала приёма.",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/FAQ.pdf",
+        "excerpt": "There is no fixed date range for applications. Each year, the application calendar is determined by the University Senate, and one or more application periods can be determined. … Q: Is there a fee for the application of international student admission? A: No. Application is free of charge.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-deu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Набор 2026–2027: минимальный балл для медицины — 425 из 500 (по таблице документов и минимальных критериев, основной экзамен — TR-YÖS).",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/2026_Accepted_Documents.pdf",
+        "excerpt": "DOKUZ EYLUL UNIVERSITY 2026 – 2027 ACADEMIC YEAR DOCUMENTS AND MINIMUM CRITERIA TO BE EVALUATED IN APPLICATIONS FOR ADMISSION OF INTERNATIONAL STUDENTS … Faculty of Medicine At least 425 points out of 500 Faculty of Dentistry",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-deu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT на набор 2026 не принимался.",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/FAQ.pdf",
+        "excerpt": "However, SAT results are not accepted for 2026 applications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-deu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение в основном на турецком. Чтобы начать учёбу, нужен сертификат турецкого: C1 — для программ на турецком и частично на иностранном языке, не ниже B1 — для программ полностью на иностранном языке.",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/FAQ.pdf",
+        "excerpt": "The language of education at Dokuz Eylül University is mainly Turkish. … they must have a Turkish Proficiency Certificate at C1 level in programs whose medium of instruction is Turkish and partially foreign language, and at least B1 level in programs whose medium of instruction is completely foreign language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-deu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2026-2027 учебный год: инженерный факультет — 140 700 TL, медицина — 742 000 TL.",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/2026_Tuition_Fees.pdf",
+        "excerpt": "DOKUZ EYLÜL UNIVERSITY TUITION FEES FOR THE 2026 - 2027 ACADEMIC YEAR … FACULTY OF ENGINEERING 140.700 TL NECAT HEPKON FACULTY OF SPORTS SCIENCES 94.500 TL FACULTY OF MEDICINE 742.000 TL",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-deu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Вуз не даёт стипендий иностранным студентам.",
+        "source_url": "https://deyos.deu.edu.tr/wp-content/uploads/2026/07/FAQ.pdf",
+        "excerpt": "Dokuz Eylül University does not give scholarships to foreign students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-erciyes",
+    "name": "Erciyes University",
+    "aliases": [
+      "Erciyes Üniversitesi",
+      "Erciyes Universitesi",
+      "ERÜ",
+      "Erciyes Uni",
+      "Эрджиес",
+      "Эрджиесский университет",
+      "Университет Эрджиес",
+      "Erciyes universiteti"
+    ],
+    "country": "TR",
+    "city": "Кайсери",
+    "site": "https://www.erciyes.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-erciyes-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Можно подать по среднему баллу аттестата: на инженерию и право — от 70 из 100, на остальные факультеты — от 60 из 100 (или TR-YÖS от 200).",
+        "source_url": "https://obp.erciyes.edu.tr/yabanci-uyruklu-ogrencI-basvuru-duyurulari/1/1/1",
+        "excerpt": "For the programs in the Faculty of Law and the Faculty of Engineering, the minimum required score is 200 points from the TR-YÖS exam, or at least 70 out of 100 for applications based on high school diploma grade or high school graduation exam scores. … the minimum required score is 200 points from the TR-YÖS exam, or at least 60 out of 100",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-erciyes-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На медицину по аттестату не принимают, минимальный балл для подачи — 400.",
+        "source_url": "https://obp.erciyes.edu.tr/yabanci-uyruklu-ogrencI-basvuru-duyurulari/1/1/1",
+        "excerpt": "For the Faculty of Medicine – Medicine program, applications based on high school diploma grade or high school graduation exam scores will not be accepted. The minimum application score is 400 points.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-erciyes-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Цикл 2025: подача онлайн с 23 июня по 2 июля 2025 года, сбор за рассмотрение — 3000 TL; документы почтой, факсом или e-mail не отправляют.",
+        "source_url": "https://obp.erciyes.edu.tr/yabanci-uyruklu-ogrencI-basvuru-duyurulari/1/1/1",
+        "excerpt": "IMPORTANT NOTE: As applications will be made online, the requested documents must not be sent additionally via post, fax, or e-mail. EVALUATION AND PLACEMENT FEE: Three thousand Turkish lira (3000 TL) … APPLICATION DATES: on June 23 – July 2, 2025",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-erciyes-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: распределённые кандидаты вносили 25% платы с 3 по 7 августа 2026 года, окончательная регистрация — 5–28 августа 2026.",
+        "source_url": "https://ogrisl.erciyes.edu.tr/tr/duyuru-detay/2026-2027-egitim-ogretim-yili-yabanci-uyruklu-ogrenci-yerlestirme-sonuclari-ve-kayit-duyurusu",
+        "excerpt": "Öğrenim ücretinin %25'inin yatırılması 03 – 07 Ağustos 2026 Kabul Mektuplarının gönderilmesi Ödeme kontrollerinin tamamlanmasının ardından Kesin kayıt işlemleri 05 – 28 Ağustos 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-erciyes-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев, поступающих в 2026-2027 (колонка новых студентов): медицина — 375 000 TL, стоматология — 175 000 TL, инженерия — 82 000 TL.",
+        "source_url": "https://ogrisl.erciyes.edu.tr/tr/katki-payiogrenim-ucretleri-2026-27",
+        "excerpt": "2023-2024, 2024-2025, 2025-2026 Kayıtlılar 2026-2027 Yılı / Yeni Kayıt Öğrenim Ücreti TIP FAKÜLTESİ 68.000 TL 201.000 TL 375.000 TL DİŞ HEKİMLİĞİ FAKÜLTESİ 32.000 TL 108.000 TL 175.000 TL … MÜHENDİSLİK FAKÜLTESİ 15.000 TL 48.000 TL 82.000 TL",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-ktu",
+    "name": "Karadeniz Technical University (KTU)",
+    "aliases": [
+      "Karadeniz Teknik Üniversitesi",
+      "Karadeniz Teknik Universitesi",
+      "Karadeniz Technical",
+      "KTÜ",
+      "KTU",
+      "Технический университет Карадениз",
+      "Карадениз",
+      "Черноморский технический университет",
+      "Karadeniz Texnika universiteti"
+    ],
+    "country": "TR",
+    "city": "Трабзон",
+    "site": "https://www.ktu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-ktu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: основной приём заявок и выбор программ — с 7 мая по 2 июня 2026 года, результаты — 5 июня 2026.",
+        "source_url": "https://www.ktu.edu.tr/oidben/announcement/application-and-preference-period",
+        "excerpt": "A) APPLICATION AND PREFERENCE PERIOD (May 7 - June 2, 2026) Click here for the Quota Table. Click here for Application and Preference Selection Process. Click here for Online Application and Preference (PowerPoint) Presentation. ANNOUNCEMENT OF PLACEMENT RESULTS (June 5, 2026)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ktu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку — 1500 TL онлайн картой; документы загружают с переводом на турецкий или английский.",
+        "source_url": "https://www.ktu.edu.tr/oidben/announcement/application-and-preference-period",
+        "excerpt": "The application fee is 1,500 TL (Turkish Lira) and must be paid online via credit card/debit card. … Students are required to upload Turkish or English translations of their documents during the application process.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ktu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Группа A — TR-YÖS от 220; группа B — SAT от 1000 и Math от 500 или ACT от 21 (по естественным наукам, математике и в сумме).",
+        "source_url": "https://www.ktu.edu.tr/oidben/announcement/application-and-preference-period",
+        "excerpt": "A TRY&Ouml;S( Foreign Student Exam) A minimum score of 220 points. B SAT (Scholastic Assessment Test) Obtaining a minimum total score of 1000 and a minimum math score of 500. ACT (American College Test) Obtaining at least 21 points in science, mathematics, and total score.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ktu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Группа C — средний балл школьного аттестата от 60 баллов; распределяют сначала группу A, затем B на оставшиеся места, затем C.",
+        "source_url": "https://www.ktu.edu.tr/oidben/announcement/application-and-preference-period",
+        "excerpt": "-National/International Secondary School Grade Point Average (GPA) Obtaining at least 60 points. … Placement will be based on the exam scores in Group A (defined in Table-1), Group B (if there are vacancies remaining), and Group C (if there are still vacancies remaining).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ktu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Освобождение от подготовительного английского: для программ на 30% на английском — TOEFL 72, PTE 55, экзамен вуза 60; для программ полностью на английском — TOEFL 84, PTE 71, экзамен вуза 70.",
+        "source_url": "https://www.ktu.edu.tr/oidben/internationalstudents",
+        "excerpt": "30% English English Language exam by KTU Foreign School of Languages 60 YDS, YÖKDİL and other equal language exams 60 TOEFL 72 PTE 55 CAE C level 100% English English Language exam by KTU Foreign School of Languages 70 YDS, YÖKDİL and other equal language exams 70 TOEFL 84 PTE 71",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-ktu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Принятые на программы на турецком должны подтвердить уровень турецкого, чтобы начать учёбу.",
+        "source_url": "https://www.ktu.edu.tr/oidben/internationalstudents",
+        "excerpt": "Students accepted to the university programs with the Turkish language as the language of instruction, must certify their Turkish language proficiency to begin their education.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "tr-cukurova",
+    "name": "Çukurova University",
+    "aliases": [
+      "Cukurova University",
+      "Çukurova Üniversitesi",
+      "Cukurova Universitesi",
+      "Çukurova",
+      "Cukurova",
+      "Чукурова",
+      "Университет Чукурова",
+      "Чукуровский университет",
+      "Chukurova universiteti"
+    ],
+    "country": "TR",
+    "city": "Адана",
+    "site": "https://www.cu.edu.tr",
+    "domains": [],
+    "facts": [
+      {
+        "id": "tr-cukurova-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: первый период подачи — с 11 по 29 мая 2026 года через isoapply.cu.edu.tr.",
+        "source_url": "https://iso.cu.edu.tr/haber-detay/81/2026-2027-egitim-ogretim-yili-uluslararasi-ogrenci-basvurusu",
+        "excerpt": "🔗 Başvuru: https://isoapply.cu.edu.tr 📅 Başvuru Tarihleri 11 Mayıs 2026 – 29 Mayıs 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-cukurova-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Без экзамена из списка вуза можно подать по аттестату своей страны, если он даёт право на 4-летний бакалавриат; но при распределении приоритет у национальных и международных экзаменов.",
+        "source_url": "https://iso.cu.edu.tr/haber-detay/81/2026-2027-egitim-ogretim-yili-uluslararasi-ogrenci-basvurusu",
+        "excerpt": "Bu listede yer almayan sınavlara sahip adaylar; 4 yıllık lisans eğitimine ge&ccedil;iş imk&acirc;nı tanıması koşuluyla mezun oldukları &uuml;lkenin lise diplomasıyla da başvuru yapabilir. ⚠️ Yerleştirme s&uuml;recinde ulusal ve uluslararası sınav sonu&ccedil;ları &ouml;ncelikli olarak değerlendirmeye alınacaktır.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "tr-cukurova-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку — 2500 TL, 50 USD или 50 EUR, не возвращается.",
+        "source_url": "https://iso.cu.edu.tr/haber-detay/81/2026-2027-egitim-ogretim-yili-uluslararasi-ogrenci-basvurusu",
+        "excerpt": "Başvuru &Uuml;creti 2.500 TL 50 USD 50 EUR &Ouml;deme kredi kartı veya banka havalesi ile yapılabilir. Başvuru &uuml;creti iade edilmez .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

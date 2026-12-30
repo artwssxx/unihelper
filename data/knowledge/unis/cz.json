@@ -1,0 +1,1723 @@
+[
+  {
+    "key": "cz-charles",
+    "name": "Charles University (Univerzita Karlova)",
+    "aliases": [
+      "Charles University",
+      "Univerzita Karlova",
+      "Charles University in Prague",
+      "Charles University Prague",
+      "Karlova univerzita",
+      "CUNI",
+      "Карлов университет",
+      "Карлов университет в Праге",
+      "Карловый университет",
+      "Университет Карла",
+      "Karl universiteti",
+      "Karlov universiteti"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://cuni.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-charles-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Computer Science на английском (факультет математики и физики, набор 2027/28): заявка до 30 апреля 2027, все документы — до 30 июня 2027, сбор за заявку 1500 CZK.",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-bachelor-s-programmes-in-english/2027-2028",
+        "excerpt": "Application deadline: April 30, 2027 Submission of all required documents: June 30, 2027 Application fee: 1500 CZK",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-charles-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Факультет математики и физики (бакалавриат на английском, 2027/28): окончившие школу вне Чехии подают нострификацию (признание аттестата в Чехии) или документ о среднем образовании, который факультет оценит сам бесплатно.",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-bachelor-s-programmes-in-english/2027-2028",
+        "excerpt": "must deliver one of the following documents: a document about a general recognition of equality or validity of a foreign secondary school graduation certificate in the Czech Republic (so called \"nostrification\") … or a document about completing secondary education which will be assessed by the faculty itself (no fee is charged).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-charles-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат Computer Science на английском (набор 2027/28): минимум IELTS 7, TOEFL iBT 5.5 (новая шкала), Duolingo 130 или Cambridge C1 Advanced.",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-bachelor-s-programmes-in-english/2027-2028",
+        "excerpt": "Minimum Test Score TOEFL iBT: 5.5 points. … The International English Language Testing System (IELTS): 7 Cambridge C1 Advanced: Pass … Duolingo: 130 Michigan English Test (MET): 64 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-charles-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат Computer Science на английском (2027/28): нужен один из результатов по математике — например, SAT от 1250 с Math от 720 или ACT от 26 с Math от 32.",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/admission-requirements-for-bachelor-s-programmes-in-english/2027-2028",
+        "excerpt": "SAT: total score 1250, including a score in Math of at least 720. … ACT: composite score 26, including a score in Math of at least 32",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-charles-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Факультет математики и физики: с 2027/28 обучение на английском (бакалавриат и магистратура) стоит 7500 евро в год для студентов не из ЕС (4200 евро — для ЕС).",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/costs-and-dates",
+        "excerpt": "The tuition fee for students from the EU is 4200 EUR per academic year, for students from outside the EU 7500 EUR per academic year from 2027/2028.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-charles-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "С 2027/28 факультет математики и физики даёт сильным абитуриентам стипендии на оплату обучения на бакалавриате Computer Science.",
+        "source_url": "https://www.mff.cuni.cz/en/admissions/scholarships",
+        "excerpt": "Starting from Academic Year 2027/28, the Faculty of Mathematics and Physics, Charles University, offers the following scholarships to highly qualified applicants: Computer Science Tuition Fee Scholarships for the Bachelor’s Programme in Computer Science",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-cvut",
+    "name": "Czech Technical University in Prague (ČVUT)",
+    "aliases": [
+      "Czech Technical University in Prague",
+      "Czech Technical University",
+      "České vysoké učení technické v Praze",
+      "České vysoké učení technické",
+      "ČVUT",
+      "CVUT",
+      "CTU",
+      "CTU Prague",
+      "CTU in Prague",
+      "ЧВУТ",
+      "Чешский технический университет",
+      "Чешский технический университет в Праге",
+      "Chexiya texnika universiteti"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.cvut.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-cvut-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет электротехники (FEL), программы на английском, набор 2027/28: до 31 марта 2027 заполнить электронную заявку на prihlaska.cvut.cz и оплатить сбор 1050 CZK.",
+        "source_url": "https://fel.cvut.cz/dokumenty/ke-stazeni/conditions-for-admission-to-the-bachelors-and-masters-programs-for-the-academic-year-2027_2028.pdf",
+        "excerpt": "The Applicant applies to the study programs in English by completing the following three steps no later than March 31, 2027: a) Fill out and submit an electronic application form at https://www.prihlaska.cvut.cz. … b) Pay the admission processing fee (1050 CZK)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет электротехники: срок подачи заявки вместе со всеми документами на 2027/2028 учебный год — 31 марта 2027.",
+        "source_url": "https://fel.cvut.cz/en/admissions/admission-procedures/step-by-step",
+        "excerpt": "The deadline for enrolment (the application form together with all required documents) for the academic year 2027/2028 is 31st of March 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Факультет электротехники: английский подтверждают сертификатом, например TOEFL iBT 70, IELTS 6 или TOEIC 800; устный английский проверяют на онлайн-собеседовании с приёмной комиссией.",
+        "source_url": "https://fel.cvut.cz/en/admissions/admission-procedures/step-by-step",
+        "excerpt": "This can be proven either by certificates such as TOEFL iBT 70 / IELTS 6 / TOEIC 800. … The knowledge of spoken English is assessed during online interviews with the members of the admission committee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Факультет электротехники (2027/28): отбор — онлайн-собеседование и, если приёмная комиссия решит, тест; тему и время присылают по почте после подачи.",
+        "source_url": "https://fel.cvut.cz/dokumenty/ke-stazeni/conditions-for-admission-to-the-bachelors-and-masters-programs-for-the-academic-year-2027_2028.pdf",
+        "excerpt": "The assessment consists of an online interview and a test if the Admission Committee decides to request it. The scope, topics, and time of the admission interview (and test if required) will be sent to the Applicant by e-mail upon completing the submission step.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Факультет электротехники: признание иностранного аттестата (нострификацию) нужно сдать до зачисления; подать на неё советуют сразу после заявки, не позже конца августа 2027, иначе учёбу прекратят.",
+        "source_url": "https://fel.cvut.cz/en/admissions/admission-procedures/step-by-step",
+        "excerpt": "We recommend filling out the application for nostrification immediately after submitting your application for study, but no later than by the end of August, 2027. … If you won’t be able to complete the recognition process on time, you cannot continue your studies, and the university enrolment will be terminated.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Факультет электротехники: к документам не на чешском, словацком или английском нужен заверенный перевод на чешский или английский.",
+        "source_url": "https://fel.cvut.cz/dokumenty/ke-stazeni/conditions-for-admission-to-the-bachelors-and-masters-programs-for-the-academic-year-2027_2028.pdf",
+        "excerpt": "A certified translation into Czech or English should accompany all documents not in Czech, Slovak, or English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-cvut-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Факультет электротехники: бакалавриат на английском — 110 000 CZK в год (55 000 CZK за семестр).",
+        "source_url": "https://fel.cvut.cz/en/admissions/admission-procedures/tuition-fees",
+        "excerpt": "Bachelor’s programmes is 110 000 CZK per one academic year (55 000 CZK per semester)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-vut-brno",
+    "name": "Brno University of Technology (VUT)",
+    "aliases": [
+      "Brno University of Technology",
+      "Vysoké učení technické v Brně",
+      "Vysoke uceni technicke v Brne",
+      "VUT",
+      "VUT Brno",
+      "VUT v Brně",
+      "BUT Brno",
+      "Брненский технический университет",
+      "Брненский технологический университет",
+      "Технический университет Брно",
+      "Технический университет в Брно",
+      "VUT Брно",
+      "Brno texnika universiteti"
+    ],
+    "country": "CZ",
+    "city": "Брно",
+    "site": "https://www.vut.cz",
+    "domains": [
+      "vutbr.cz"
+    ],
+    "facts": [
+      {
+        "id": "cz-vut-brno-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет машиностроения (FME/FSI), программы на английском: онлайн-заявка с 1 ноября 2026 по 31 марта 2027, сбор за заявку 28 евро — до 5 апреля 2027.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "How to Apply You may apply online from November 1, 2026 to March 31, 2027. Electronic application Admission Fee The deadline for an admission fee EUR 28 is April 5, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Факультет машиностроения: абитуриенты не из ЕС присылают документы до 14 мая 2027; для бакалавриата нужен оригинал заверенной переводной копии школьного аттестата.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "These required documents must be sent to the address of FME – deadline for non EU applicants in on May 14, 2027, deadline for applicants from EU is on August 16, 2027: To start bachelor's degree program is required to send the originals of certified translation copy of the secondary school diploma.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Факультет машиностроения: английский не ниже B1 (CEFR); подходят Cambridge B1 Preliminary или B2 First, IELTS 5 или 6, TOEFL 42–71 или 72–94.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "Another condition for admission to study is to achieve knowledge of English at the level of at least B1 according to the Common European Framework of Reference (CEFR). Applicant provides an international certificate as Cambridge B1 Preliminary, Cambridge B2 First, EILTS level 5 or 6, TOEFL 42–71 or 72–94.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет машиностроения: вступительный экзамен 27 апреля 2027 — математика и физика для бакалавриата; его могут отменить по заявлению, например, за результат в верхних 50% национального теста SCIO (ОСП или математика) 2026 или 2027 года.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "The entrance exam will take place on April 27, 2027 and consists of Mathematics and Physics to Bachelor's degree programmes … the applicant ranked among the top 50 % (see https://www.scioexams.com/dates-and-registration ) in the 2026 or 2027 national comparative examination in General Academic Prerequisites (GAP) or in Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Факультет машиностроения: обучение на английском — 3000 евро за учебный год, оплата после зачисления.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "Tuition fees are EUR 3 000 per academic year and are to be paid into the bank account of the FME after enrollment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Факультет машиностроения: отличникам со второго года учёбы платят стипендию за успеваемость 1000–3000 CZK (40–120 евро) в месяц.",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-en/informace",
+        "excerpt": "Students with excellent study results are awarded a scholarship for study results in the range CZK 1 000 – CZK 3 000 (EUR 40 – EUR 120) per month as early as in the second year of the study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Иностранцы могут учиться в VUT на чешском без платы за обучение, но должны подтвердить чешский уровня B2 или выше (бакалавриат и магистратура, факультет машиностроения).",
+        "source_url": "https://www.fsi.vut.cz/en/studuj/studia-cs/informace",
+        "excerpt": "This means that you will not need to pay any study fees, however you will have to prove your knowledge of the Czech language. … Czech language competence at level B2 or higher for bachelor's and master's degree program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет предпринимательства и менеджмента (FBM), бакалавриат Entrepreneurship and Small Business Development на английском, набор 2027/28: первый тур — с 1 ноября 2026 по 31 марта 2027, второй — с 1 июля по 2 августа 2027.",
+        "source_url": "https://www.vut.cz/en/board/internal-legislation-fbm/-d373912/admissions-rules-and-requirements-of-admission-to-studies-in-bachelor-and-master-programmes-taught-in-english-for-the-academic-year-2027-2028-p398925",
+        "excerpt": "a) from 1st November 2026 to 31st March 2027 for the first round of admissions, 2 b) from 1st July 2027 to 2nd August 2027 for the second round of admissions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vut-brno-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет предпринимательства и менеджмента: на бакалавриат на английском — устный вступительный экзамен перед комиссией; максимум 100 баллов, сдан при 30 баллах и выше; английский — не ниже B1.",
+        "source_url": "https://www.vut.cz/en/board/internal-legislation-fbm/-d373912/admissions-rules-and-requirements-of-admission-to-studies-in-bachelor-and-master-programmes-taught-in-english-for-the-academic-year-2027-2028-p398925",
+        "excerpt": "The programmes require English proficiency at the B1 level of the common European language framework. … An entrance exam is oral taking place before an examination commission. … The maximum points obtained is 100. The exam is graded “passed” if the at least 30 points have been obtained .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-masaryk",
+    "name": "Masaryk University (MUNI)",
+    "aliases": [
+      "Masaryk University",
+      "Masarykova univerzita",
+      "MUNI",
+      "Masaryk University Brno",
+      "Масариков университет",
+      "Университет Масарика",
+      "Масариков университет в Брно",
+      "Университет имени Масарика",
+      "Masaryk universiteti"
+    ],
+    "country": "CZ",
+    "city": "Брно",
+    "site": "https://www.muni.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-masaryk-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся электронно, её статус можно отслеживать. На бакалавриат факультета искусств (Faculty of Arts) смотрят документы: мотивационное письмо на английском, подтверждение английского, оценки и аттестат; прошедших первый тур приглашают на онлайн-собеседование.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
+        "excerpt": "The result of the admission process depends on the quality of the provided documents: statement of purpose in English a document demonstrating English-language skills transcript of secondary school studies secondary school certificate ID or passport copy … The application is submitted electronically .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Сроки подачи (на сентябрьский набор) зависят от факультета: естественных наук — 28 февраля, педагогический — 31 марта, искусств и информатики — 30 апреля, социальных наук — 15 мая, медицинский — 31 июля.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
+        "excerpt": "Faculty of Medicine 31 July Faculty of Science 28 February Faculty of Arts September intake: 30 April … Faculty of Education BA: 31 March … Faculty of Informatics September intake: 30 April February intake: 30 October Faculty of Social Studies September intake: 15 May",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Факультет социальных наук, бакалавриат: нужны аттестат (или справка об учёбе), сертификат английского уровня B2 и копия паспорта; дальше — вступительный экзамен или онлайн-собеседование в зависимости от программы.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
+        "excerpt": "Applicants must submit the following documents: e-application secondary school certificate or proof of current studies B2 English certificate ID or passport copy International Relations and European Politics: + motivation letter and transcript of records Students must also take an entrance exam or are invited to an online interview based on the programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Медицинский факультет (General Medicine, Dentistry на английском): письменный вступительный экзамен — отдельные тесты по химии, биологии и физике.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
+        "excerpt": "Applicants are admitted on the basis of a written entrance examination which consists of: separate tests of chemistry, biology, and physics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-school",
+        "field": "school",
+        "level": "all",
+        "text": "Для бакалавриата и магистратуры нужно законченное среднее образование с выпускным экзаменом; окончившие школу за рубежом тоже должны подтвердить его завершение.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/how-to-apply",
+        "excerpt": "Applicants for study in Bachelor's and Master’s degree programmes must prove they completed secondary education with a school-leaving examination. … In case you completed secondary education abroad , you will have to prove its completion, too.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата за программы на английском — за учебный год и зависит от факультета: естественных наук — 3200 евро (большинство программ), искусств — 76 000 CZK (все бакалаврские), информатики — 4500 евро, социальных наук — 3000 евро (начало в сентябре 2026).",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/tuition-fees-and-financial-aid",
+        "excerpt": "Tuition fees are paid per academic year and vary depending on the faculty and the degree programme. … Faculty of Science 3,200 EUR (programmes unlisted below) … Faculty of Arts 76,000 CZK ( all Bachelor's programmes; … Faculty of Informatics 4,500 EUR Faculty of Social Studies 3,000 EUR (studies starting in Sep 2026)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-language",
+        "field": "language",
+        "level": "all",
+        "text": "Программы на чешском полностью бесплатны, но нужен серьёзный рабочий уровень чешского.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/tuition-fees-and-financial-aid",
+        "excerpt": "Programmes taught in Czech Whereas students in programmes taught in English are charged very affordable fees, programmes taught in Czech are completely tuition free , but a serious working knowledge of Czech is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-masaryk-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Кроме гранта на проживание от университета, можно подать на финпомощь своего факультета; министерство образования Чехии ежегодно предлагает стипендии иностранным студентам.",
+        "source_url": "https://www.muni.cz/en/admissions/bachelors-and-masters-studies/tuition-fees-and-financial-aid",
+        "excerpt": "Apart from the Accommodation grant provided by Masaryk University, you can apply for other financial aid organised specifically by your faculty. … The Ministry of Education, Youth and Sport of the Czech Republic annually offers scholarships designed for university students or graduates",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-vse",
+    "name": "Prague University of Economics and Business (VŠE)",
+    "aliases": [
+      "Prague University of Economics and Business",
+      "Vysoká škola ekonomická v Praze",
+      "Vysoka skola ekonomicka v Praze",
+      "VSE",
+      "VŠE Praha",
+      "VŠE v Praze",
+      "VŠE Prague",
+      "VSE Prague",
+      "University of Economics, Prague",
+      "University of Economics in Prague",
+      "Пражский экономический университет",
+      "Экономический университет в Праге",
+      "Пражский университет экономики и бизнеса",
+      "Praga iqtisodiyot universiteti"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.vse.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-vse-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Приём на 2027/28 учебный год открылся 1 ноября 2026; сбор за заявку на все бакалаврские и магистерские программы — 100 евро, оплата в информационной системе после регистрации электронной заявки.",
+        "source_url": "https://admissions.vse.cz/admission-procedure/",
+        "excerpt": "The application process’s starting date for the Academic year 2027/28 is 1st November 2026 … The application fee for all bachelor and master programmes is 100 EUR and has to be paid through the Information System after registering the E-application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат International and Diplomatic Studies, набор сентябрь 2027: первый тур закрывается 28 февраля 2027, второй — 30 апреля 2027; абитуриентам не из ЕС советуют первый тур, чтобы успеть с визой.",
+        "source_url": "https://ids.vse.cz/admissions/bachelor-program/",
+        "excerpt": "Applications for September 2027 open on 1 November 2026. Round I closes on 28 February 2027, Round II on 30 April 2027. Non-EU applicants: apply in Round I to leave enough time for your visa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат International and Diplomatic Studies: английский уровня B2, сертификат не нужен — уровень проверяют на собеседовании.",
+        "source_url": "https://ids.vse.cz/admissions/bachelor-program/",
+        "excerpt": "English at B2 level. No certificate needed — we assess it in the interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Бакалавриат International and Diplomatic Studies: без вступительного теста, эссе и мотивационного письма — решение принимают по онлайн-собеседованию на английском (около 10 минут).",
+        "source_url": "https://ids.vse.cz/admissions/bachelor-program/",
+        "excerpt": "No entrance test, essay or motivation letter. Admission is decided by an online interview. … The admission interview An online interview of about 10 minutes, in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Если школа окончена не в Чехии и не в Словакии, аттестат нужно признать до зачисления.",
+        "source_url": "https://ids.vse.cz/admissions/bachelor-program/",
+        "excerpt": "If you studied outside Czechia or Slovakia, your diploma has to be recognised before you can enrol.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет информатики и статистики (бакалавриат на английском, 2027/28): приём по онлайн-тесту SCIO «General Academic Prerequisites» (80% оценки) и CV (20%); даты теста первого тура — 20 февраля или 20 марта 2027.",
+        "source_url": "https://fis.vse.cz/english/admissions/admissions/bc/",
+        "excerpt": "Admission to all bachelor’s degree study programmes taught in English at the Faculty ofInformatics and Statistics is based on the results of the General Academic Prerequisites(GAP) test organised by SCIO. … Aptitude for study (review of the CV) 20 % GAP test 80 % … Test dates: 20 February or 20 March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Bachelor of Business Administration: электронная заявка с документами и сбор 100 евро (2450 CZK) до 28 февраля, 30 апреля или 10 июня (три набора); нужны эссе и мотивационное видео, затем короткое собеседование.",
+        "source_url": "https://bba.vse.cz/news/applications-are-now-open/",
+        "excerpt": "pay the application fee of 100 EUR (or 2,450 CZK ) by February 28 (1st intake) / by April 30 (2nd intake) / by June 10 (3rd intake) . Upload your essay + motivational video … All applicants who have successfully completed the first round by submitting all required documents and the essay are invited to a brief interview .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском — 6000 евро за учебный год (3000 евро за семестр).",
+        "source_url": "https://admissions.vse.cz/admission-procedure/",
+        "excerpt": "Bachelor programmes – 6,000 EUR/academic year (3,000 EUR/semester)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vse-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "VŠE не даёт стипендий и финансовой помощи, кроме стипендий за успеваемость.",
+        "source_url": "https://admissions.vse.cz/admission-procedure/",
+        "excerpt": "VŠE does not offer any scholarships nor financial assistance – apart from merit-based scholarships .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-vscht",
+    "name": "University of Chemistry and Technology, Prague (VŠCHT / UCT Prague)",
+    "aliases": [
+      "University of Chemistry and Technology Prague",
+      "University of Chemistry and Technology, Prague",
+      "UCT Prague",
+      "Vysoká škola chemicko-technologická v Praze",
+      "Vysoka skola chemicko-technologicka v Praze",
+      "VŠCHT",
+      "VSCHT",
+      "VŠCHT Praha",
+      "ВШХТ",
+      "Химико-технологический университет в Праге",
+      "Пражский химико-технологический университет",
+      "Химико-технологический университет Праги"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.vscht.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-vscht-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат и магистратура по химии на английском: приём заявок с 1 декабря по 31 января (портал закрывается 31 января в 23:59 CET); решения сообщают до 15 марта.",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "Science & Technology Bachelor & Master Chemistry Programmes Application Period: December 1 – January 31 The portal opens on December 1 at 0:00 and closes on January 31 at 23:59 CET. … All applicants will be informed of their admission decision – acceptance or non-acceptance – by March 15.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для неносителей английского нужен уровень B2+: например, TOEFL iBT от 80, IELTS от 6.0, PTE от 60 или Duolingo от 110.",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "Non-native speakers are required to prove the language competence of B2+ … TOEFL iBT: minimum score 80, IELTS: minimum overall band score 6.0 PTE Academics: minimum score 60, Duolingo English Test : minimum score 110",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском: онлайн-экзамен по математике и химии, затем онлайн-собеседование (в цикле 2026 экзамен был 16 февраля 2026).",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "Applicants to the Bachelor’s programme are required to take an online Entrance Exam in Mathematics and Chemistry, followed by an online Selection Interview. … The Entrance Exam will take place on Monday, February 16, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-school",
+        "field": "school",
+        "level": "all",
+        "text": "Если нострификации в Чехии ещё нет, можно пройти упрощённое признание иностранного образования в самом VŠCHT в рамках приёма; абитуриенты на бакалавриат Chemistry and Technology должны достичь 18 лет к середине февраля первого года учёбы.",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "Applicants applying to the Bachelor programme Chemistry and Technology must be 18 years old by the end of the winter semester of the 1st year of study (mid-February). … If you haven't undergone the Nostrification process in the Czech Republic yet, you can undergo a simple process of Recognition of previous foreign education at UCT Prague as a part of the admission process.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужна заверенная копия аттестата и выписки оценок с апостилем/суперлегализацией и переводом; бумажные документы для граждан не из ЕС — до 15 июня, срок не продлевается.",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "Arrange a true copy of the Diploma/Graduation certificate and the Transcript of Records with Apostille/Superlegalization and translation for the process of Recognition of the previous foreign education … Non-EU Nationals: 15 June – The deadline cannot be extended",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Сбор за заявку на 2026/2027 учебный год — 3000 CZK, можно оплатить в евро или долларах США.",
+        "source_url": "https://study.vscht.cz/admission-proceedings",
+        "excerpt": "The application fee for the academic year 2026/2027 is 3 000,- CZK . The application fee may be paid in Euros or in US dollars.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Обучение на английском платное независимо от гражданства; в 2026/27 бакалавриат и магистратура по химии — 84 500 CZK в год (около 3500 евро); плата, действующая в год поступления, сохраняется на весь срок учёбы.",
+        "source_url": "https://study.vscht.cz/studying-at-uct/tuition-fees?jazyk=en&lang=en",
+        "excerpt": "The tuition fee valid in the academic year in which the student begins their studies remains the same throughout the entire duration of the programme. … Bachelor and Master degree programmes – Chemistry 84 500,- CZK / year (approx. 3 500,- EUR / year)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vscht-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Очные студенты программ на английском могут подать на стипендию за успеваемость: по 20 стипендий в семестр по 17 500 CZK.",
+        "source_url": "https://study.vscht.cz/studying-at-uct/scholarship",
+        "excerpt": "Full-time students enrolled in degree study programmes taught in the English language can apply for the merit-based scholarship. … Number of scholarships available Amount Application deadline Winter semester 20 17,500 CZK March 3 Summer semester 20 17,500 CZK September 7",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-czu",
+    "name": "Czech University of Life Sciences Prague (ČZU)",
+    "aliases": [
+      "Czech University of Life Sciences Prague",
+      "Czech University of Life Sciences",
+      "Česká zemědělská univerzita v Praze",
+      "Česká zemědělská univerzita",
+      "Ceska zemedelska univerzita",
+      "ČZU",
+      "CZU",
+      "CZU Prague",
+      "CULS",
+      "CULS Prague",
+      "Чешский аграрный университет",
+      "Чешский сельскохозяйственный университет",
+      "Чешский университет естественных наук",
+      "Чешский университет естественных наук в Праге",
+      "Аграрный университет в Праге"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.czu.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-czu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Economics and Management на английском (факультет экономики и менеджмента): приём заявок с 15 сентября 2026 по 31 марта 2027, начало учёбы — 27 сентября 2027.",
+        "source_url": "https://study.czu.cz/programmes/economics-and-management/",
+        "excerpt": "Applications start 15 September, 2026 Applications end 31 March, 2027 Start of study 27 September, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет экономики и менеджмента, бакалавриат на английском (2027/28): условие приёма — законченная школа и тест SCIO «General Academic Prerequisites» (GAP); абитуриентов ранжируют по баллам теста (0–100), проходной порог задаёт комиссия.",
+        "source_url": "https://www.pef.czu.cz/dl/112858?lang=en",
+        "excerpt": "The basic condition for admission to the Bachelor's degree programme is the successful completion of secondary school studies and the successful completion of the General Academic Prerequisites test (GAP test). … The admission procedure will result in a descending order of applicants based on the points awarded for the GAP test [0-100 points].",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат Economics and Management: вступительный экзамен — онлайн-тест General Academic Prerequisites по математике и английскому (с января до середины апреля); нужен школьный аттестат или эквивалент.",
+        "source_url": "https://study.czu.cz/programmes/economics-and-management/",
+        "excerpt": "Entrance exam: Online General Academic Prerequisites Test from Mathematics and English language (between January and mid-April) Required document: High-school leaving certificate or equivalent",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Факультет экологических наук (бакалавриат): сертификат английского (например, IELTS) подавать не нужно; собеседование проходит онлайн на английском.",
+        "source_url": "https://www.fzp.czu.cz/en/r-20074-applicants/r-9792-admission-procedures/r-14065-bachelor-s-study-programmes/r-18875-faq/faq.html",
+        "excerpt": "Do I need an English language certificate (e.g. IELTS)? You do not need to submit your English language proficiency to Admissions. … How is the interview conducted? The interview is always conducted online. In rare cases, we offer a face to face meeting. The interview is in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Окончившие школу за рубежом подают нострифицированный аттестат или просят оценить иностранное среднее образование в ходе приёма; без этого зачислить нельзя.",
+        "source_url": "https://www.pef.czu.cz/dl/112858?lang=en",
+        "excerpt": "Applicants who completed high school abroad must submit a nostrified certificate of the graduation exam or may request an evaluation of foreign secondary education as part of the admission process (Rector's Directive 2/2021). Without the submission of these documents, the student cannot be enrolled in the regular study programme under any circumstances.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет экономики и менеджмента: заявку можно подать только после оплаты сбора — 850 CZK или 35 евро за каждую заявку (не возвращается), оплата картой в электронной заявке.",
+        "source_url": "https://www.pef.czu.cz/dl/112858?lang=en",
+        "excerpt": "The fee can be paid online using a credit card through the payment gateway in the electronic application. The fee is due on the date of the applications submission and is non-refundable at any stage of the admission process. … In the case of submitting multiple applications for various programmes at FEM, a separate fee of 850 CZK or €35 must be paid for each application number",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Факультет экономики и менеджмента, начало учёбы в 2027/28: плата за год для граждан не из ЕС — Business Administration 65 000 CZK, Economics and Management 50 000 CZK, Informatics 80 000 CZK (для граждан ЕС — 12 500 CZK).",
+        "source_url": "https://www.pef.czu.cz/dl/112858?lang=en",
+        "excerpt": "for students starting their studies in the academic year 2027/2028, the study fees for Bachelor's programmes taught in English will be as follows: … Business Administration 12 500 Kč 65 000 Kč Economics and Management 12 500 Kč 50 000 Kč Informatics 12 500 Kč 80 000 Kč",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-czu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском платный; на программах на чешском платы за обучение нет.",
+        "source_url": "https://www.czu.cz/en/r-9190-international-relations/r-9285-info-contacts/r-9292-admission-procedures",
+        "excerpt": "Studies in bachelor programmes taught in English are subjected to the payment of a tuition fee. Tuition is not required for study programmes taught in the Czech language.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-mendelu",
+    "name": "Mendel University in Brno (MENDELU)",
+    "aliases": [
+      "Mendel University in Brno",
+      "Mendel University",
+      "Mendelova univerzita v Brně",
+      "Mendelova univerzita",
+      "MENDELU",
+      "Менделев университет",
+      "Университет Менделя",
+      "Университет имени Менделя",
+      "Менделевский университет",
+      "Mendel universiteti"
+    ],
+    "country": "CZ",
+    "city": "Брно",
+    "site": "https://mendelu.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-mendelu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет бизнеса и экономики (PEF): приём на 2027/2028 учебный год открылся 15 октября 2026 с новыми условиями; онлайн-заявка, мотивационное письмо и сбор 1000 CZK (не возвращается) до отправки.",
+        "source_url": "https://pef.mendelu.cz/en/faculty-of-business-and-economics/admissions/admission-process/",
+        "excerpt": "The admission process for the 2027/2028 academic year opens on 15 October 2026, with updated admission requirements for Bachelor’s and Master’s degree programmes taught in English. What has changed? An application fee of 1,000 CZK per application (non-refundable).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет бизнеса и экономики: вступительные экзамены проходят онлайн пять раз в год; заявки подают до 31 января, 31 марта, 31 мая, 30 сентября или 30 ноября (экзамен — в следующем месяце); в июле и августе портал закрыт.",
+        "source_url": "https://pef.mendelu.cz/en/faculty-of-business-and-economics/admissions/admission-process/",
+        "excerpt": "The application portal is closed in July and August … University entrance exams take place online five times a year. Applications for each examination period must be submitted by the deadline shown below. Application deadline Entrance examination 31 January February March 31 April May 31 June September 30 October November 30 December",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат Economics and Management: экзамен вуза (не меньше 60 из 100) или тест SCIO GAP (достаточно версии mini); нужно набрать не меньше 120 баллов за экзамен и мотивационное письмо, минимум по 60 за каждое.",
+        "source_url": "https://pef.mendelu.cz/en/faculty-of-business-and-economics/admissions/admission-process/",
+        "excerpt": "University entrance examination: Score at least 60 out of 100 points. SCIO exam: Pass the required SCIO exam- GAP (General Academic Prerequisites). … Minimum admission score You must achieve at least 120 points in total from the entrance examination (or SCIO test) and motivation letter, with a minimum of 60 points in each component.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Факультет бизнеса и экономики: часть абитуриентов приглашают на индивидуальное онлайн-собеседование.",
+        "source_url": "https://pef.mendelu.cz/en/faculty-of-business-and-economics/admissions/admission-process/",
+        "excerpt": "Individual online interview (selected applicants only) Some applicants might be invited to an individual online interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Факультет бизнеса и экономики: с 2024/2025 учебного года плата за обучение — 80 000 CZK (около 3200 евро) за учебный год.",
+        "source_url": "https://pef.mendelu.cz/en/tuition-fee/",
+        "excerpt": "Effective from the academic year 2024/2025 onwards, the tuition fee for one academic year at the Faculty of Business and Economics will be adjusted to 80,000 CZK (approximately 3,200 EUR).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны заверенные копии аттестатов и выписок оценок, подтверждение английского и копия паспорта; сбор за заявку не возвращается.",
+        "source_url": "https://mendelu.cz/en/admissions/degree-programmes/",
+        "excerpt": "Provide certified documents: certified copies of original certificates and transcript of records, proof of English proficiency, copy of passport. Pay a non-refundable application fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-mendelu-language",
+        "field": "language",
+        "level": "all",
+        "text": "Все программы на чешском (в пределах стандартного срока) бесплатны для всех принятых; единственное условие — сдать вступительный экзамен на чешском; университет предлагает интенсивный подготовительный курс чешского для иностранцев.",
+        "source_url": "https://mendelu.cz/en/admissions/degree-programmes/",
+        "excerpt": "All degree programmes taught in Czech and completed within the standard length of study are free of charge for all accepted students. The only condition is passing the entrance exam in the Czech language. The Institute of Lifelong Learning of MENDELU offers preparatory intensive Czech language course for foreigners .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-vsb-tuo",
+    "name": "VŠB – Technical University of Ostrava (VSB-TUO)",
+    "aliases": [
+      "VSB - Technical University of Ostrava",
+      "VŠB – Technical University of Ostrava",
+      "VSB Technical University of Ostrava",
+      "Technical University of Ostrava",
+      "Vysoká škola báňská – Technická univerzita Ostrava",
+      "Vysoka skola banska - Technicka univerzita Ostrava",
+      "VŠB-TUO",
+      "VSB-TUO",
+      "VŠB Ostrava",
+      "VSB Ostrava",
+      "Технический университет Остравы",
+      "Остравский технический университет",
+      "ВШБ Острава",
+      "Горный институт Остравы",
+      "Ostrava texnika universiteti"
+    ],
+    "country": "CZ",
+    "city": "Острава",
+    "site": "https://www.vsb.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-vsb-tuo-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет электротехники и информатики, набор 2027/2028: бакалавриат на английском — заявки с 1 октября 2026 по 31 января 2027 (на чешском — с 1 декабря 2026 по 31 марта 2027).",
+        "source_url": "https://www.vsb.cz/en/study/admissions/application-dates/",
+        "excerpt": "Faculty of Electrical Engineering and Computer Science Type of study Language Academic year Dates Admission procedure Bachelor Czech 2027/2028 01. 12. 2026 - 31. 03. 2027 1 st round Bachelor English 2027/2028 01. 10. 2026 - 31. 01. 2027 1 st round",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет электротехники и информатики (2027/28): документы для нострификации — до 31 января 2027; вступительные испытания — тест по английскому 15–19 февраля 2027 и национальный сравнительный экзамен по математике (SCIO) 30 января или 20 февраля 2027.",
+        "source_url": "https://www.vsb.cz/en/study/admissions/application-dates/",
+        "excerpt": "Deadline for delivery of academic documents for nostrification : 31. 01. 2027 Nostrification deadline: 31. 01. 2027 Entrance exam period : English language test: 15. – 19. 02. 2027, National Comparative Examination in Mathematics: 30. 01. 2027 or 20. 02. 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Экономический факультет, бакалавриат на английском (2027/28): заявки с 1 октября 2026 по 31 января 2027; вступительные — тест SCIO General Academic Prerequisites (даты до 20 февраля 2027) и тест по английскому 15–19 февраля 2027.",
+        "source_url": "https://www.ekf.vsb.cz/en/applicant/admission-procedure/",
+        "excerpt": "Bachelor English 2027/2028 01. 10. 2026 - 31. 01. 2027 1 st round … General Academic Prerequisites (GAP) test : October 22, 2026 November, 2026 January 30, 2027 February 20, 2027 English proficiency test : February 15–19, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-school",
+        "field": "school",
+        "level": "all",
+        "text": "Образование, полученное за рубежом, должно быть признано — это одна из важнейших частей приёма; сбор за оценку иностранного образования — 800 CZK.",
+        "source_url": "https://www.ekf.vsb.cz/en/applicant/admission-procedure/",
+        "excerpt": "Your prior education must be recognized. Recognition process of prior education is one of the most important part of admission procedure. … Fee related with assessment of foreign education The assessment fee is CZK 800.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Приём начинается с электронной заявки и оплаты сбора 700 CZK — не позже 3 дней после подачи.",
+        "source_url": "https://www.ekf.vsb.cz/en/applicant/admission-procedure/",
+        "excerpt": "The admission procedure starts with the submission of E-application and the payment of the admission fee by deadline. … The admission fee is CZK 700 and is payable no later than 3 days after submitting the application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском — 50 000 CZK за семестр.",
+        "source_url": "https://www.ekf.vsb.cz/en/applicant/admission-procedure/",
+        "excerpt": "CZK 50,000 per semester in a Bachelor’s degree programme",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-vsb-tuo-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы об образовании должны быть легализованы способом, принятым для страны выдачи, иметь официальный перевод на чешский или английский и отправляются с оригинальными печатями на факультет.",
+        "source_url": "https://www.vsb.cz/en/study/degree-students/faqs/",
+        "excerpt": "The documents have to: be legalized by a required method according to the country in which the documents were issued. List of countries and a method of legalization is available here . include the official translation to Czech or English be sent with the ORIGINAL stamp/s to the Study office of the faculty",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-zcu",
+    "name": "University of West Bohemia (ZČU)",
+    "aliases": [
+      "University of West Bohemia",
+      "University of West Bohemia in Pilsen",
+      "Západočeská univerzita v Plzni",
+      "Zapadoceska univerzita v Plzni",
+      "Západočeská univerzita",
+      "ZČU",
+      "ZCU",
+      "UWB",
+      "UWB Pilsen",
+      "Западночешский университет",
+      "Западночешский университет в Пльзене",
+      "Университет Западной Богемии"
+    ],
+    "country": "CZ",
+    "city": "Пльзень",
+    "site": "https://www.zcu.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-zcu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Из бакалаврских программ на английском указана Management and Digital Technology (экономический факультет) — программа двойного диплома на 4 года, только на английском.",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/study_in_english.html",
+        "excerpt": "BACHELOR'S STUDY PROGRAMMES FACULTY OF ECONOMICS Management and Digital Technology - The programme is designed as a double degree programme (4 years). The programme is offered only in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-zcu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны онлайн-заявка (не позже чем за 8 месяцев до начала учёбы), CV, мотивационное письмо, заверенная копия школьного аттестата и подтверждение английского; документы — на английском или с заверенным переводом на чешский.",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/study_in_english.html",
+        "excerpt": "filled on-line application form completed at least 8 months before the beginning of their study (January-February) curriculum vitae (CV) motivation letter verified copy of secondary school-leaving certificate/s (for study in Bachelor study programmes) … All documents must be submitted in English or as a verified translation into Czech.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-zcu-english",
+        "field": "english",
+        "level": "all",
+        "text": "Подтверждение английского — например, IELTS 6–6.5, FCE или TOEFL от 200 (старая шкала).",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/study_in_english.html",
+        "excerpt": "TOEFL certificate - score at least 200, FCE certificate, IELTS certificate - score 6 - 6.5)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-zcu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Документы нужно доставить в учебный отдел факультета к сроку подачи заявок — обычно 31 марта.",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/study_in_english.html",
+        "excerpt": "It is necessary to deliver these materials to the Students Affairs Office of appropriate faculty of the University of West Bohemia by deadline for submission of applications (usually March 31st).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-zcu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Обучение на английском — 3000–4000 евро за учебный год в зависимости от факультета; платят до зачисления, в начале учебного года.",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/study_in_english.html",
+        "excerpt": "The tuition fee is 3,000 – 4,000 EURO per academic year (according to the faculty). … The tuition fee is paid before your enrolment to the university at the beginning of the academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-zcu-language",
+        "field": "language",
+        "level": "all",
+        "text": "Иностранцы, которые учатся на чешском, поступают на тех же условиях, что и чехи, и не платят за обучение (кроме уже окончивших чешский вуз); программы на английском платные.",
+        "source_url": "https://www.international.zcu.cz/en/Full_Time_Student/full_time.html",
+        "excerpt": "Students who would like to study in the Czech language have the same conditions as Czech students and are not required to pay the tuition fee (does not apply for students who already graduated from the Czech university!). Study Programmes in a foreign language (English, paid programs).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-utb",
+    "name": "Tomas Bata University in Zlín (UTB)",
+    "aliases": [
+      "Tomas Bata University in Zlín",
+      "Tomas Bata University in Zlin",
+      "Tomas Bata University",
+      "Univerzita Tomáše Bati ve Zlíně",
+      "Univerzita Tomase Bati ve Zline",
+      "UTB",
+      "UTB Zlín",
+      "UTB Zlin",
+      "TBU",
+      "TBU Zlín",
+      "Университет Томаша Бати",
+      "Университет Томаша Бати в Злине",
+      "Университет Бати",
+      "Злинский университет Томаша Бати"
+    ],
+    "country": "CZ",
+    "city": "Злин",
+    "site": "https://www.utb.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-utb-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет прикладной информатики, бакалавриат Applied Informatics in Industrial Automation на английском: срок подачи — 31 марта 2027; нужны CV, аттестат, мотивационное письмо и сертификат английского; начало учёбы — около середины сентября 2027.",
+        "source_url": "https://fai.utb.cz/en/study/how-to-study/degree-studies/bachelors-degree-studies/",
+        "excerpt": "Application submission deadline: 31/03/2027 Required documents: CV, Secondary School Certificate, Motivation Letter, English Certificate … Studies begin approximately in mid-September 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет прикладной информатики: на бакалавриате проводят экзамен по математике (школьный уровень) и онлайн-собеседования на английском; строго определённый сертификат английского не требуется — подходит имеющийся или справка о преподавании английского в школе.",
+        "source_url": "https://fai.utb.cz/en/study/how-to-study/degree-studies/bachelors-degree-studies/",
+        "excerpt": "Your eligibility will be proven during the admission process for a bachelor’s program by a mathematics exam (high school level) and online interviews in English provided by experts from our faculty (we do not require strictly on the prescribed English language certificate, please provide a certificate you have or a confirmation of English teaching from high school).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат Applied Informatics in Industrial Automation: 60 000 CZK (2400 евро) за учебный год; к приёму допускают после загрузки документов и оплаты сбора 790 CZK (около 32 евро).",
+        "source_url": "https://fai.utb.cz/en/study/how-to-study/degree-studies/bachelors-degree-studies/",
+        "excerpt": "Tuition fee: CZK 60 000 / EUR 2,400 per academic year … You will be included in the admissions process after the required documents have been delivered (uploaded to the e-application) and an administrative fee of CZK 790 (approx. EUR 32) has been paid.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет менеджмента и экономики, бакалавриат Economics and Management на английском (2027/28): приём с ноября 2026, срок подачи — 30 апреля 2027; комиссия рассматривает заявки постоянно.",
+        "source_url": "https://fame.utb.cz/en/study/admission-requirements/deadlines/",
+        "excerpt": "Commencement of admissions procedure: November 2026 Deadline for applications: 30 April 2027 Payment details ( Application fee ) for studies in English : available here Dates of the admission committee sessions: the admission committee will sit continuously",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет менеджмента и экономики: абитуриент бакалавриата подаёт эссе на английском объёмом около 2500–3000 слов на одну из заданных тем.",
+        "source_url": "https://fame.utb.cz/en/study/admission-requirements/deadlines/",
+        "excerpt": "An applicant submits a processed essay approximately 2 500 – 3 000 words long in the English language written on one of the following topics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат Economics and Management на английском — 54 000 CZK за учебный год.",
+        "source_url": "https://www.utb.cz/en/vyhledavac-oboru/economics-and-management-bc-en2/",
+        "excerpt": "Programme: Economics and Management Mode: Full time Type: Bachelor's Language: English Fee: CZK 54,000 / academic year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-utb-school",
+        "field": "school",
+        "level": "all",
+        "text": "Чтобы поступить, образование, полученное за рубежом, нужно оценить по чешским стандартам; кроме сбора за заявку, окончившим учёбу за рубежом может понадобиться оплатить сбор за признание.",
+        "source_url": "https://www.utb.cz/en/university/international/students/degree-studies/degree-studies-in-english/",
+        "excerpt": "Apart from the application fee, you might also pay the recognition fee if you graduated abroad – see more details below. … To be accepted to study in the Czech Republic, your previous level of education acquired abroad needs to be evaluated against the Czech standards and degree structure",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-jcu",
+    "name": "University of South Bohemia in České Budějovice (JU)",
+    "aliases": [
+      "University of South Bohemia",
+      "University of South Bohemia in České Budějovice",
+      "University of South Bohemia in Ceske Budejovice",
+      "Jihočeská univerzita v Českých Budějovicích",
+      "Jihoceska univerzita v Ceskych Budejovicich",
+      "Jihočeská univerzita",
+      "JCU",
+      "USB Ceske Budejovice",
+      "Южночешский университет",
+      "Южночешский университет в Ческе-Будеёвице",
+      "Университет Южной Богемии"
+    ],
+    "country": "CZ",
+    "city": "Ческе-Будеёвице",
+    "site": "https://www.jcu.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-jcu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Biological Chemistry на английском (факультет естественных наук, совместно с университетом Линца): заявки обычно принимают до конца марта каждого года, позже не принимают.",
+        "source_url": "https://www.prf.jcu.cz/en/?view=article&id=1756&catid=66",
+        "excerpt": "Bachelor study programmes Applications are usually accepted until the end of March each year; applications outside this period are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-jcu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Biological Chemistry: нужно законченное среднее образование; у иностранцев факультет может потребовать более строгое заверение документов или нострификацию, особенно из-за продолжительности прошлого обучения.",
+        "source_url": "https://www.prf.jcu.cz/en/?view=article&id=1756&catid=66",
+        "excerpt": "Applicants must demonstrate completion of secondary education. For foreign applicants, validated documents proving the completed level of education and completed courses, the faculty reserves the right to request higher forms of verification or nostrification … especially regarding the length of previous studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-jcu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Biological Chemistry: к вступительному экзамену допускают только с хорошим средним баллом по естественно-математическим предметам (MINT); сейчас принимают средний балл 2.0 или лучше.",
+        "source_url": "https://www.prf.jcu.cz/en/?view=article&id=1756&catid=66",
+        "excerpt": "We also included a check of the grades from the MINT courses, and only applicants with a good average grade from these courses will be allowed to participate in the entrance examination; currently, an average of 2.0 or better is accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-jcu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Biological Chemistry: вступительный экзамен обязателен (с объявленными исключениями); его можно сдать очно в Ческе-Будеёвице или онлайн.",
+        "source_url": "https://www.prf.jcu.cz/en/?view=article&id=1756&catid=66",
+        "excerpt": "Every applicant must pass an entrance exam with some exceptions as announced … you can pass the entrance exam either in person in Ceske Budejovice ( Topics for entrance examination ) or you can participate in online testing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-jcu-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Biological Chemistry: через Южночешский университет принимают 20 студентов бакалавриата (лимит включает иностранцев); результаты сообщают в конце июня или начале июля.",
+        "source_url": "https://www.prf.jcu.cz/en/?view=article&id=1756&catid=66",
+        "excerpt": "Applicants are notified of the result by e-mail and in paper form in late June or early July. 20 BSc students are accepted via the University of South Bohemia, the limit is for all students including international students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-jcu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Biological Chemistry (бакалавриат на английском, 3 года): плата за обучение — 500 CZK или эквивалент в евро в год.",
+        "source_url": "https://www.prf.jcu.cz/en/admissions/degree-programmes/study-programme?programme=2666",
+        "excerpt": "Type of study: bachelor Length of study: 3 years Language of instruction: English Form of study: full-time Tuition fee: CZK 500 or equivalent in EURO per year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-ostrava-uni",
+    "name": "University of Ostrava (Ostravská univerzita)",
+    "aliases": [
+      "University of Ostrava",
+      "Ostravská univerzita",
+      "Ostravska univerzita",
+      "Ostravská univerzita v Ostravě",
+      "Остравский университет",
+      "Университет Остравы",
+      "Ostrava universiteti"
+    ],
+    "country": "CZ",
+    "city": "Острава",
+    "site": "https://www.osu.cz",
+    "domains": [
+      "osu.eu"
+    ],
+    "facts": [
+      {
+        "id": "cz-ostrava-uni-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Mathematics на английском (факультет естественных наук): заявки с 8 октября 2026 по 16 апреля 2027; плата — 67 000 CZK за учебный год.",
+        "source_url": "https://www.osu.eu/degree-programmes/?specializaceid=2802",
+        "excerpt": "Language of study English Application from-to 08. 10. 2026 - 16. 04. 2027 Start of studies September Tuition fee The tuition fee is 67,000 CZK per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат Mathematics на английском: нужна успешная учёба в школе; рекомендуют английский уровня B1/B2 (IELTS от 5.5, TOEFL от 42).",
+        "source_url": "https://www.osu.eu/degree-programmes/?specializaceid=2802",
+        "excerpt": "What do we expect from you? Successful high school studies. We recommend that you have reached the B1/B2 English language level (IELTS 5.5 and higher, TOEFL 42 and higher) so that you are not limited in lectures and seminars.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат English Philology (факультет искусств): вступительного экзамена нет; нужен сертификат IELTS Academic, TOEFL iBT или Duolingo не ниже B2, загрузить его — до 15 мая 2027.",
+        "source_url": "https://www.osu.eu/degree-programmes/?specializaceid=2688",
+        "excerpt": "The admissions procedure does not include an entrance examination. … IELTS Academic or ToEFL iBT or Duolingo English test (DET) language proficiency certificate proving that their proficiency in the English language reaches at least level B2 … by May 15, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат English Philology на английском: заявки с 15 ноября 2026 по 15 мая 2027, начало учёбы в сентябре 2027; плата — 65 000 CZK (около 2600 евро) в год.",
+        "source_url": "https://www.osu.eu/degree-programmes/?specializaceid=2688",
+        "excerpt": "Language of study English Application from-to 15. 11. 2026 - 15. 05. 2027 Start of studies September 2027 Tuition fee 65 000 CZK (approx. EUR 2,600) per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "General Medicine на английском (6 лет, факультет медицины): заявки с 15 ноября 2026 по 7 июня 2027; плата — 12 000 евро за учебный год.",
+        "source_url": "https://www.osu.eu/degree-programmes/?specializaceid=3473",
+        "excerpt": "Language of study English Application from-to 15. 11. 2026 - 07. 06. 2027 Tuition fee 12,000 EUR per academic year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-school",
+        "field": "school",
+        "level": "all",
+        "text": "Законченное иностранное среднее образование можно подтвердить, например, заверенной копией документа о признании (нострификации) от краевого управления; за оценку иностранного образования в вузе — сбор 800 CZK.",
+        "source_url": "https://www.osu.eu/foreign-transcripts/",
+        "excerpt": "Completed foreign secondary education may be demonstrated by one of the following documents: a certified copy of a document recognizing foreign secondary education … nostrification) issued by the competent Regional Authority. … the applicant is required to pay a fee of CZK 800",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ostrava-uni-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы для признания иностранного образования проверяют: принимают только официальные документы (простые копии — нет) с действительной легализацией.",
+        "source_url": "https://www.osu.eu/foreign-transcripts/",
+        "excerpt": "The documents submitted for the recognition of foreign education are subject to assessment, in particular with regard to whether: the submitted documents are official documents (ordinary copies are not accepted); the documents have been duly legalized and the legalization is valid in the country of origin;",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-aau",
+    "name": "Anglo-American University (AAU), Prague",
+    "aliases": [
+      "Anglo-American University",
+      "Anglo-American University in Prague",
+      "Anglo American University Prague",
+      "Anglo-americká vysoká škola",
+      "AAU Prague",
+      "Англо-американский университет",
+      "Англо-американский университет в Праге",
+      "Англо американский университет"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.aauni.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-aau-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём на бакалавриат скользящий — заявку можно подать в любое время года.",
+        "source_url": "https://www.aauni.edu/admissions/undergraduate-admission/",
+        "excerpt": "We have rolling admissions, therefore, you can submit your applications all year round.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен школьный аттестат или эквивалент: AAU может признать любой документ, который даёт право поступать на бакалавриат в стране выдачи; принимаются также IB (от 24 баллов), A-levels (3 предмета на C и выше), национальный аттестат и GED.",
+        "source_url": "https://www.aauni.edu/admissions/undergraduate-admission/",
+        "excerpt": "AAU may recognize as an equivalent any certificate which qualifies you for enrolling in a bachelor’s program in the country under whose jurisdiction the certificate was issued. AAU recognizes IB diplomas (min. 24 points with CAS, TOK, and Extended Essay passed), A levels certificates (3 A levels with a grade C or above), National High School Diploma, and GED certificates.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для неносителей нужен английский B2: например, TOEFL iBT от 72 (тест до 21 января 2026) или от 4 (после этой даты), IELTS от 6 (не ниже 5.5 по каждой части), FCE от C; Duolingo не принимается.",
+        "source_url": "https://www.aauni.edu/admissions/undergraduate-admission/",
+        "excerpt": "TOEFL iBT (taken before Jan 21, 2026 – min. 72, taken after Jan 21, 2026 – min. 4) IELTS (min. 6 – minimum of 5.5 in each subtest) FCE (min. C) … **Duolingo is not one of our accepted English Language Exams**",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "После рассмотрения заявки проводится собеседование с деканатом школы, куда подаёт абитуриент; мотивационное эссе — одна из главных тем разговора.",
+        "source_url": "https://www.aauni.edu/admissions/undergraduate-admission/",
+        "excerpt": "Please note that your personal statement will be one of the key topics of discussion during your interview … Once your application is reviewed by an Admissions Counselor, an interview with the Dean’s Office of the school you are applying to will be conducted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Сбор за заявку — 1000 CZK, не возвращается, оплачивается онлайн через портал.",
+        "source_url": "https://www.aauni.edu/admissions/undergraduate-admission/",
+        "excerpt": "There is a non-refundable CZK 1,000 application fee which can be submitted online through the portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027/28: бакалавриат для студентов не из ЕС/ЕАСТ — 150 913 CZK за семестр (около 6160 евро), 905 478 CZK за всю программу; цены действуют с осеннего семестра 2027.",
+        "source_url": "https://www.aauni.edu/admissions/tuition-payment/",
+        "excerpt": "Undergraduate (BA) non-EU / non-EFTA students 150 913 CZK / 6 987 USD / 6 160 EUR 905 478 CZK / 41 920 USD / 36 960 EUR … * The above prices apply from the Fall Semester 2027 and for payments made after January 1, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-aau-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "AAU даёт стипендии, скидки и финпомощь; для первокурсников бакалавриата есть First-Year Honors Scholarship — по прошлой успеваемости и уровню английского.",
+        "source_url": "https://www.aauni.edu/admissions/financial-aid-scholarships/",
+        "excerpt": "We provide a wide range of scholarships, tuition discounts, and financial aid options to help make quality education more accessible … The First-Year Honors Scholarship is designed to support outstanding undergraduate students entering their first year at AAU, based on prior academic achievement and English language proficiency.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-uhk",
+    "name": "University of Hradec Králové (UHK)",
+    "aliases": [
+      "University of Hradec Králové",
+      "University of Hradec Kralove",
+      "Univerzita Hradec Králové",
+      "Univerzita Hradec Kralove",
+      "UHK",
+      "Университет Градец-Кралове",
+      "Университет Градец Кралове",
+      "Градец-Králové университет"
+    ],
+    "country": "CZ",
+    "city": "Градец-Кралове",
+    "site": "https://www.uhk.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-uhk-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Факультет информатики и менеджмента, программы на английском, 2027/2028: приём заявок с 28 ноября 2026 по 31 марта 2027; все документы — не позже 31 марта 2027; сбор за заявку 40 евро.",
+        "source_url": "https://www.uhk.cz/en/faculty-of-informatics-and-management/study/admissions",
+        "excerpt": "The application fee is EUR 40 ( 2026_8_Dean´s Decree ), payable online or via bank transfer (include your name in the message for the recipient). The application period is from 28 November 2026 to 31 March 2027 . … All the above-mentioned documents must be submitted by 31 March 2027 at the latest.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Факультет информатики и менеджмента: английский не ниже B2 (сертификат или подтверждение учёбы на английском); онлайн-тесты вроде Duolingo не принимаются.",
+        "source_url": "https://www.uhk.cz/en/faculty-of-informatics-and-management/study/admissions",
+        "excerpt": "English language proficiency at a minimum level of B2 CEFR, demonstrated by a language certificate or other proof of studying in English in accordance with Article 4 of this Annex. … Please note that we do not accept online English language tests (e.g. Duolingo).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Факультет информатики и менеджмента: нужно мотивационное видео на 2–3 минуты; его оценивают по языку, искренности и содержанию (по 0–5 баллов); минимум для приёма — 8 баллов в сумме.",
+        "source_url": "https://www.uhk.cz/en/faculty-of-informatics-and-management/study/admissions",
+        "excerpt": "Motivation video is evaluated according to the following criteria : a. Language proficiency (0–5 points). b. Authenticity of presentation (0–5 points). c. Content including relevance to the field of study (0–5 points). … The minimum number of points required for admission as a sum of the parts according to Article 2, paragraphs (2) and (3) is 8.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат Political Science на английском (философский факультет): набор сентябрь 2027, срок подачи — 31 марта 2027; плата 1500 евро за семестр, то есть 3000 евро в год.",
+        "source_url": "https://www.uhk.cz/en/philosophical-faculty/study/study-programs/1",
+        "excerpt": "Intake: September 2027 Application deadline: March 31, 2027 Tuition fees: € 1500 per semester, i.e. € 3000 per academic year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Political Science: нужен английский не ниже B2 (сертификат не нужен, если школа была на английском) и устное собеседование о знаниях и интересе к программе.",
+        "source_url": "https://www.uhk.cz/en/philosophical-faculty/study/study-programs/1",
+        "excerpt": "If the applicant completed secondary education in the English language, no confirmation is required. The minimum level of CEFR B2 is required. An oral interview to check the applicant's knowledge and interest in studying the given study programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Получившие аттестат за рубежом должны до зачисления на бакалавриат признать его в Чехии через краевое управление; если программа обучения отличается, назначают нострификационный экзамен; сбор — 1000 CZK.",
+        "source_url": "https://www.uhk.cz/en/university-of-hradec-kralove/applicant/how-to-apply",
+        "excerpt": "Under Czech law, students who have obtained their secondary school certificates abroad are required to obtain an official document to say that their education is recognised in the Czech Republic before they can register for a Bachelor's degree program … the Regional Authority will order the applicant to take a nostrification examination. There is a fee of CZK 1,000.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-uhk-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Программы на английском платные — от 100 до 4000 евро за учебный год в зависимости от программы; индивидуальные стипендии возможны по успеваемости и результатам экзаменов.",
+        "source_url": "https://www.uhk.cz/en/university-of-hradec-kralove/applicant/tuition-fees-scholarships",
+        "excerpt": "The fees vary from €100 to €4000 per academic year (approximately USD103 to USD4120) and depend on the particular study programme you choose to apply for. … Scholarships Individual scholarships may apply depending on academic records and exam results.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-upol",
+    "name": "Palacký University Olomouc (UP)",
+    "aliases": [
+      "Palacký University Olomouc",
+      "Palacky University Olomouc",
+      "Palacký University",
+      "Palacky University",
+      "Univerzita Palackého v Olomouci",
+      "Univerzita Palackeho v Olomouci",
+      "Univerzita Palackého",
+      "UPOL",
+      "Университет Палацкого",
+      "Университет Палацкого в Оломоуце",
+      "Оломоуцкий университет",
+      "Palacky universiteti"
+    ],
+    "country": "CZ",
+    "city": "Оломоуц",
+    "site": "https://www.upol.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-upol-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Все программы на английском платные — от 2000 до 15 000 евро за учебный год в зависимости от затрат программы; все программы на чешском полностью бесплатны.",
+        "source_url": "https://www.upol.cz/en/welcome-office/before-arrival/",
+        "excerpt": "All English-taught programmes are subject to tuition fees ranging from EUR 2,000 to EUR 15,000 per academic year, depending on the costs associated with the programme. However, all programmes taught in Czech are completely free of tuition fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на чешском нужно выучить чешский; университет предлагает подготовительный курс чешского языка.",
+        "source_url": "https://www.upol.cz/en/welcome-office/before-arrival/",
+        "excerpt": "If you are considering applying for a Czech-taught programme, learning Czech is essential. We therefore offer a Czech language preparatory course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Physiotherapy на английском (факультет медицинских наук, 4 года), набор 2027–2028: заявки с 1 ноября 2026 по 31 июля 2027 на admission.upol.cz; принимают 12–18 студентов; плата 8000 евро в год; сбор за заявку 60 евро.",
+        "source_url": "https://www.fzv.upol.cz/en/admissions/bachelor-programmes/",
+        "excerpt": "Information on admissions for the academic year 2027 - 2028 Application deadline: 01.11.2026 – 31.07.2027 Number of students admitted: 12-18 students Tuition fee: 8,000 EUR / academic year Start of the academic year: 01.09.2027 How to apply Deadline for electronic application: 01.11.2026 – 31.07.2027 Administrative fee: 60 EUR / application",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Physiotherapy: неносителям нужен английский не ниже B1 — например, PET/FCE, IELTS 5 (не ниже 4 по каждой части) или TOEFL iBT 40; без сертификата сдают языковой тест университета; учившиеся на английском освобождены.",
+        "source_url": "https://www.fzv.upol.cz/en/admissions/bachelor-programmes/",
+        "excerpt": "a proof of English language competence from non-native English speakers, minimum of B1 according to CEFR (PET/FCE Cambridge exam, BULATS score 60, IELTS score 5 with a minimum of 4 points from each part) or TOEFL iBT score 40). Prospective students without a certificate must complete the English language test provided by Palacký University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Physiotherapy: письменный вступительный тест по биологии человека и естественным наукам с выбором ответа.",
+        "source_url": "https://www.fzv.upol.cz/en/admissions/bachelor-programmes/",
+        "excerpt": "Applicants are required to take a written test on human biology and natural science, which consists of multiple-choice questions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Философский факультет, бакалавриат на иностранном языке: онлайн-заявка и сбор до 31 марта; до 31 мая прислать заверенную копию документа об образовании, мотивационное письмо, CV и сертификат английского не ниже B2.",
+        "source_url": "https://www.ff.upol.cz/en/degree-programmes/registration-and-admission/",
+        "excerpt": "Bachelor's degree programmes A. Complete the online application and pay the fee of … Send us the following documents by 31 May certified copy of the document certifying your education motivation letter CV certificate documenting a knowledge of the English language on a minimum level of B2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upol-school",
+        "field": "school",
+        "level": "all",
+        "text": "Окончившие школу или вуз вне Чехии подтверждают образование, например, признанием в рамках приёма в самом университете (действует только для поступления в UP) или общей нострификацией.",
+        "source_url": "https://www.upol.cz/en/students/degree-students/assessment-of-prior-foreign-education-for-admission-to-study-at-up/",
+        "excerpt": "you have completed your prior secondary or higher education outside of the Czech Republic, you may substantiate your study abroad by one of the following ways: 1) Recognition of education earned abroad for admission to study … is intended only for applicants for study at UP. … of the Higher Education Act (\"Nostrification\")",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-upce",
+    "name": "University of Pardubice (Univerzita Pardubice)",
+    "aliases": [
+      "University of Pardubice",
+      "Univerzita Pardubice",
+      "UPCE",
+      "Пардубицкий университет",
+      "Университет Пардубице",
+      "Pardubice universiteti"
+    ],
+    "country": "CZ",
+    "city": "Пардубице",
+    "site": "https://www.upce.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-upce-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата за обучение на английском зависит от программы; стандартно — 2500–3500 евро за учебный год.",
+        "source_url": "https://www.upce.cz/en/tuition-fee",
+        "excerpt": "The tuition fee for studying in English varies by study programme. Standard prices range between 2,500 - 3,500 euro per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upce-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Бакалавриат на чешском (факультет экономики и управления, напр. Business Economics and Management): иностранцы, кроме граждан Словакии, подтверждают чешский сертифицированным экзаменом CCE (UJOP, Карлов университет) не ниже B2, сданным за последние 5 лет.",
+        "source_url": "https://studuj.upce.cz/en/business-economics-and-management",
+        "excerpt": "Uchazeči se státním občanstvím jiným než České republiky nebo Slovenské republiky musí doložit jazykovou způsobilost Certifikovanou zkouškou z češtiny pro cizince (CCE, pořádá UJOP, Univerzita Karlova) minimálně na úrovni B2 podle Společného evropského referenčního rámce pro jazyky, vykonanou v posledních 5 letech.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upce-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат Business Economics and Management (на чешском), набор 2027: заявки с 1 ноября 2026 по 31 марта 2027, сбор 650 CZK до 31 марта 2027; заверенную копию аттестата — до 12 июня 2027.",
+        "source_url": "https://studuj.upce.cz/en/business-economics-and-management",
+        "excerpt": "Application deadlines: Podávání přihlášek Od 1. 11. 2026 do 31. 3. 2027 Pay the administrative fee Fee amount: 650 Kč Payment deadline: 31. 3. 2027 Deadlines for submitting documents: Ověřená kopie maturitního vysvědčení 12. 6. 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-upce-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат Finance и др. (на чешском): нужно сдать тест SCIO — общие учебные предпосылки (OSP) или математику — с 1 декабря 2026 по 31 мая 2027, порог — 20-й процентиль.",
+        "source_url": "https://studuj.upce.cz/en/business-economics-and-management",
+        "excerpt": "Uchazeč musí úspěšně absolvovat přijímací zkoušky z testu Obecných studijních předpokladů (OSP) nebo z testu Matematiky v rámci Národní srovnávací zkoušky (NSZ, Scio) v termínu od 1. 12. 2026 do 31. 5. 2027. Podmínkou pro úspěšné složení přijímací zkoušky je dosažení percentilové hranice 20.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-tul",
+    "name": "Technical University of Liberec (TUL)",
+    "aliases": [
+      "Technical University of Liberec",
+      "Technická univerzita v Liberci",
+      "Technicka univerzita v Liberci",
+      "TUL",
+      "TU Liberec",
+      "TUL Liberec",
+      "Технический университет Либерца",
+      "Технический университет в Либереце",
+      "Либерецкий технический университет",
+      "Liberec texnika universiteti"
+    ],
+    "country": "CZ",
+    "city": "Либерец",
+    "site": "https://www.tul.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-tul-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат European Business на английском (экономический факультет, совместно с Hochschule Zittau/Görlitz, 3 года): срок подачи — 30 апреля 2027.",
+        "source_url": "https://www.tul.cz/en/admissions/study-programmes/detailed-information-for-english-programmes/undergraduate-programmes/bachelor-business-administration/",
+        "excerpt": "APPLICATION DEADLINE April 30, 2027 … The European Business programme is a bachelor’s degree programme offered in cooperation with the Hochschule Zittau/Görlitz.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-tul-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "European Business: нужен свободный английский уровня B2, официальный сертификат не требуется; отбор — мотивационное онлайн-собеседование (комиссия оценивает прошлую учёбу, её результаты, язык и знания).",
+        "source_url": "https://www.tul.cz/en/admissions/study-programmes/detailed-information-for-english-programmes/undergraduate-programmes/bachelor-business-administration/",
+        "excerpt": "Fluent English skills – level B2, no official certificate required. Motivation on-line interview (a commission assesses the candidate’s qualifications and abilities – specialization of previous studies, study results of previous studies, language skills and expertise).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-tul-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "European Business: 5000 долларов США в год для студентов не из ЕС; сбор за заявку 2000 CZK/100 USD и за оценку образования 700 CZK/35 USD.",
+        "source_url": "https://www.tul.cz/en/admissions/study-programmes/detailed-information-for-english-programmes/undergraduate-programmes/bachelor-business-administration/",
+        "excerpt": "FEE / ACADEMIC YEAR USD 5000, for non-EU students. APPLICATION FEE CZK 2000/USD 100 (application), CZK 700/USD 35 (assessment)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-tul-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат Mechanical Engineering на английском: условия — онлайн-экзамен по математике (scioexams.com), оценка прошлого образования, английский B2; на 2027/2028 учебный год программа не открывается.",
+        "source_url": "https://www.tul.cz/en/admissions/study-programmes/detailed-information-for-english-programmes/undergraduate-programmes/bachelor-mechanical-engineering/",
+        "excerpt": "ELIGIBILITY Entrance Exam – Mathematics (online www.scioexams.com ), Assessment of previous education, English level B2 … APPLICATION DEADLINE This programme WILL NOT be open in the academic year 2027/2028.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-tul-school",
+        "field": "school",
+        "level": "all",
+        "text": "Оценка иностранного образования в TUL действует только для учёбы в TUL и только на год поступления; в отдельных случаях факультет может потребовать общую нострификацию среднего или высшего образования.",
+        "source_url": "https://www.tul.cz/en/admissions/assessment-of-foreign-education/",
+        "excerpt": "In extreme cases, the applicant may be asked by the faculty(ies) to submit general nostrification of secondary or higher (university) education. … The assessment of previous foreign education completed at TUL is valid only for studies at TUL for the academic year for which the applicant is applying to study.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-unicorn",
+    "name": "Unicorn University, Prague",
+    "aliases": [
+      "Unicorn University",
+      "Unicorn University Prague",
+      "Unicorn College",
+      "Unicorn Univerzita",
+      "Юникорн университет",
+      "Университет Юникорн",
+      "Unicorn universiteti"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://unicornuniversity.net",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-unicorn-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Чтобы поступить, достаточно подать электронную заявку и пройти мотивационное собеседование; на собеседовании оценивают английский и мотивацию.",
+        "source_url": "https://unicornuniversity.net/en/home",
+        "excerpt": "Admission interview Admission takes the form of an interview in which we assess your knowledge of English and your motivation to study. … All you need to do to study at Unicorn University is to submit an E-application form and undergo a motivational interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unicorn-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Очное обучение: нужен школьный аттестат или нострификация иностранного среднего образования; собеседование проходит по Skype или WhatsApp.",
+        "source_url": "https://unicornuniversity.net/en/study-fulltime",
+        "excerpt": "Documents High school leaving certificate or nostrification clause of secondary education. Admission interview It takes place via Skype or WhatsApp.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unicorn-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат, очно: на английском — 1975 евро за семестр, на чешском — 37 500 CZK за семестр; онлайн на английском — 1875 евро за семестр; оплата всегда за весь учебный год.",
+        "source_url": "https://unicornuniversity.net/en/bachelor-study",
+        "excerpt": "Tuition fees are paid for the whole academic year (so for 2 semesters). … Full-time form of study Study in Czech 37 500 CZK /semester Study in English 1 975 EUR /semester … Online form of study Study in Czech 32 500 CZK /semester Study in English 1 875 EUR /semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unicorn-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "На собеседовании нужен хотя бы базовый английский — это базовая проверка.",
+        "source_url": "https://unicornuniversity.net/en/blog-podminky-prijeti-unicorn-university",
+        "excerpt": "She adds that it is also necessary to have at least a basic knowledge of the English language, which she also checks during the interview. \"It is a basic screening and it always depends on how much you want to work on yourself if you are not confident in English,\" she says.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-unyp",
+    "name": "University of New York in Prague (UNYP)",
+    "aliases": [
+      "University of New York in Prague",
+      "University of New York Prague",
+      "UNYP",
+      "Нью-Йоркский университет в Праге",
+      "Университет Нью-Йорка в Праге",
+      "Университет Нью-Йорка в Праге (UNYP)"
+    ],
+    "country": "CZ",
+    "city": "Прага",
+    "site": "https://www.unyp.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-unyp-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Бакалавриат: нужно среднее образование, равноценное чешскому аттестату (maturita); признание аттестата в Чехии — нострификация, и UNYP предлагает упрощённую внутреннюю нострификацию; выпускники этого года могут получить условное зачисление до итоговых результатов.",
+        "source_url": "https://www.unyp.cz/admissions-requirements/",
+        "excerpt": "Have completed secondary education equivalent to a Czech maturita … This process, known as nostrification , confirms that your high school diploma meets Czech academic standards. UNYP offers a simplified internal nostrification process for applicants … Final-year students may apply and receive conditional admission pending final results.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unyp-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат: минимум TOEFL iBT 72, IELTS Academic 6.0, Duolingo 105 или PTE 50; без официального теста по решению приёмной комиссии можно пройти внутреннюю оценку английского UNYP.",
+        "source_url": "https://www.unyp.cz/admissions-requirements/",
+        "excerpt": "Bachelor’s Programs Minimum scores: TOEFL iBT: 72+ IELTS Academic: 6.0+ Duolingo: 105+ Pearson PTE: 50+ … Applicants without an official test score may be eligible for an internal UNYP English assessment, subject to Admissions approval.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unyp-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны заявка, личное эссе (personal statement), одно рекомендательное письмо, заверенные копии аттестата (можно до сентября, если ещё не выдан) и выписки оценок, копия паспорта; документы не на английском — с заверенным переводом на английский.",
+        "source_url": "https://www.unyp.cz/admissions-requirements/",
+        "excerpt": "Provide a personal statement and one recommendation letter … Certified copy of high school diploma May be submitted by September if not yet issued Certified copy of official transcripts … Documents not issued in English must include a certified English translation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unyp-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Все абитуриенты проходят собеседование — очно или дистанционно.",
+        "source_url": "https://www.unyp.cz/admissions-requirements/",
+        "excerpt": "Interview All applicants must complete an admissions interview (in person or remotely).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unyp-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027–2028, бакалавриат для иностранцев (не из ЕС/ЕАСТ): американские программы — 316 500 CZK в год (около 12 909 евро), европейские — 309 000 CZK (около 12 604 евро); сумма зависит от числа курсов.",
+        "source_url": "https://www.unyp.cz/tuition-fees/",
+        "excerpt": "Tuition and Fee Overview 2027-2028 Bachelor’s Programs … International Students (non-EU/EFTA) in CZK in EUR i n USD 316,500 12,909 13,889 … International Students (non-EU/EFTA) in CZK in EUR i n USD 309,000 12,604 13,563",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-unyp-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "UNYP предлагает стипендии, скидки и финансовые льготы на бакалавриате и других уровнях; на стипендии за успеваемость и скидки нужно подать и получить одобрение до начала учёбы.",
+        "source_url": "https://www.unyp.cz/scholarships-financial-aid/",
+        "excerpt": "We offer a range of scholarships, tuition discounts, and financial incentives for students pursuing bachelor’s, master’s, MBA, and Ph.D. … Applicants must apply for and receive approval for all merit scholarships, awards, and tuition discounts before starting their accepted program.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "cz-ujep",
+    "name": "Jan Evangelista Purkyně University in Ústí nad Labem (UJEP)",
+    "aliases": [
+      "Jan Evangelista Purkyně University",
+      "Jan Evangelista Purkyne University",
+      "Jan Evangelista Purkyně University in Ústí nad Labem",
+      "Univerzita Jana Evangelisty Purkyně v Ústí nad Labem",
+      "Univerzita J. E. Purkyně",
+      "UJEP",
+      "Университет Яна Евангелисты Пуркине",
+      "Университет Пуркине",
+      "Университет имени Пуркине"
+    ],
+    "country": "CZ",
+    "city": "Усти-над-Лабем",
+    "site": "https://www.ujep.cz",
+    "domains": [],
+    "facts": [
+      {
+        "id": "cz-ujep-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Философский факультет: электронная заявка и сбор 500 CZK в срок; на каждую специальность — отдельная заявка; нужна копия школьного аттестата, а окончившие школу за рубежом подтверждают образование по правилам университета.",
+        "source_url": "https://en.ff.ujep.cz/study/admission-procedure",
+        "excerpt": "sending an electronic application form and paying an administrative fee of CZK 500 in due time … It is necessary to fill in a separate application form for each field of study. bringing /sending a copy of the school-leaving certificate or proof of completion of a university degree. Applicants who have completed secondary or higher education abroad are required to prove their achievement",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ujep-language",
+        "field": "language",
+        "level": "all",
+        "text": "Философский факультет: на программах на чешском у иностранца в рамках вступительного экзамена могут проверить чешский — не ниже B1; экзамен проводит языковой центр факультета.",
+        "source_url": "https://en.ff.ujep.cz/study/admission-procedure",
+        "excerpt": "In case the study programme is conducted in the Czech language, another condition for admission of a foreign student may be established as part of the entrance examination, consisting in demonstrating knowledge of the Czech language: at least B1 level according to the Common European Framework of Reference. The examination in the Czech language is provided by the Language Centre of the Faculty",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "cz-ujep-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Поступающий на бакалавриат с иностранным средним образованием обязан подтвердить его школьным аттестатом в порядке, установленном законом о вузах; сбор за оценку платится один раз и не возвращается.",
+        "source_url": "https://www.ujep.cz/en/recognition-of-foreign-education",
+        "excerpt": "An applicant to study at UJEP who has applied to study in a bachelor’s study program or a master’s study program (non-follow-up) and achieved foreign secondary education , is obliged in the admission procedure to prove the achievement of secondary education with a school leaving certificate … However, the applicable fee shall be paid only once and is non-refundable at any stage of the admission process.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1737 @@
+[
+  {
+    "key": "ca-utoronto",
+    "name": "University of Toronto",
+    "aliases": [
+      "U of T",
+      "UofT",
+      "U of Toronto",
+      "Toronto University",
+      "University of Toronto St. George",
+      "Торонтский университет",
+      "Университет Торонто",
+      "Университет Торонто (UofT)",
+      "Toronto universiteti"
+    ],
+    "country": "CA",
+    "city": "Торонто",
+    "site": "https://www.utoronto.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-utoronto-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для поступающих из Узбекистана минимальное требование на бакалавриат — диплом академического лицея (Akademik Litsey Diplomi) или аттестат о полном среднем образовании (Certificate of General Secondary Education); год вуза не требуется.",
+        "source_url": "https://future.utoronto.ca/international-high-school-requirements-country?page=7",
+        "excerpt": "Uzbekistan Minimum Admission Requirements: Akademik Lits/ey Diplomi (Diploma of Academic Lyceum) or Certificate of General Secondary Education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому для бакалавриата: IELTS Academic 6.5, ни один модуль ниже 6.0; Duolingo — 120 в целом и 120 в Production.",
+        "source_url": "https://future.utoronto.ca/english-language-requirements",
+        "excerpt": "IELTS Academic (including IELTS Online) Requirements The minimum requirement is an overall band of 6.5, with no band below 6.0. … Duolingo English Test Requirements The minimum requirement for tests completed on or after July 1st, 2024 is an overall score of 120 with a score of 120 in Production.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка на бакалавриат подаётся через OUAC (Ontario Universities' Application Centre); затем приходит письмо с доступом в портал Join U of T (для инженерии — Engineering Applicant Portal), куда загружают документы.",
+        "source_url": "https://future.utoronto.ca/how-to-apply",
+        "excerpt": "All applications to U of T start with the Ontario Universities' Application Centre (OUAC). … About a week after we receive your application from the OUAC, you'll receive an email from us with instructions on how to log into the Join U of T applicant portal , or the Engineering Applicant Portal .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок подачи для иностранцев на большинство программ (в т. ч. Applied Science & Engineering) — January 15, рекомендуемая ранняя подача — до November 7.",
+        "source_url": "https://future.utoronto.ca/deadlines",
+        "excerpt": "2027 admissions Deadlines to apply Expand All Full-time studies Undergraduate, International and Internal applications Faculty/program Recommended early application date Deadline Applied Science & Engineering November 7 January 15",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT/ACT не обязательны: их можно отправить по желанию, если хочешь, чтобы их учли при рассмотрении.",
+        "source_url": "https://future.utoronto.ca/requirements-international-high-schools",
+        "excerpt": "Students who have written SAT or ACT tests, and wish to have these considered in their assessment, may submit their scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Faculty of Arts & Science, иностранные студенты на полной нагрузке (от 4.0 кредитов), поступившие в 2025-26: плата за программу $63,570 за учебный год (осень–зима), всего со сборами и страховкой UHIP — $66,375.22 (цикл 2025-26, CAD).",
+        "source_url": "https://www.registrar.utoronto.ca/wp-content/uploads/2025/06/25-26-FAS-NEW-INT.pdf",
+        "excerpt": "Table 1A: Program Fee – Full-Time International Students enrolled in 4.0 credits or more in the Fall-Winter Session … 2025 Summer or 2025-26 Fall-Winter … $63,570.00 $2,013.22 $792.00 $66,375.22",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Lester B. Pearson International Scholarship покрывает обучение, книги, сборы и проживание на 4 года; около 37 стипендиатов в год; кандидата выдвигает школа, срок выдвижения — October 9, 2026.",
+        "source_url": "https://future.utoronto.ca/pearson-scholarships",
+        "excerpt": "Full 4-year scholarship for international students One of our most competitive scholarships, the Pearson Scholarships cover tuition, books, incidental fees, and full residence support for four years. … Each year approximately 37 students will be named Pearson Scholars. … The deadline to nominate a student is October 9, 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-utoronto-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "U of T как государственный вуз не даёт иностранным студентам финансовую помощь (financial aid).",
+        "source_url": "https://future.utoronto.ca/fees",
+        "excerpt": "The University of Toronto is a publicly-funded institution and cannot offer financial aid to international students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-ubc",
+    "name": "University of British Columbia",
+    "aliases": [
+      "UBC",
+      "UBC Vancouver",
+      "UBC Okanagan",
+      "Univ. of British Columbia",
+      "Университет Британской Колумбии",
+      "Британская Колумбия университет",
+      "Universitet Britanskoy Kolumbii",
+      "British Columbia universiteti"
+    ],
+    "country": "CA",
+    "city": "Ванкувер",
+    "site": "https://www.ubc.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-ubc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому для бакалавриата: IELTS Academic 6.5, ни одна часть ниже 6.0; TOEFL iBT (шкала 1-120) — 90 (Reading 22, Listening 22, Writing 21, Speaking 21); Duolingo — 125.",
+        "source_url": "https://you.ubc.ca/applying-ubc/requirements/english-language-competency/",
+        "excerpt": "International English Language Testing System (Academic) 6.5, with no part less than 6.0 … Internet based test (1-120): Overall score: 90 Reading: 22 Listening: 22 Writing: 21 Speaking: 21 … DET Duolingo English Test Overall: 125 Reading: 115 Listening: 115 Writing: 120 Speaking: 120",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — через онлайн-заявку UBC; приём заявок на сентябрь 2027 (Winter Session, September 2027 to April 2028) открылся в начале октября 2026.",
+        "source_url": "https://you.ubc.ca/applying-ubc/dates-deadlines/",
+        "excerpt": "Early October 2026 Application opens Online application opens for Winter Session (September 2027 to April 2028) and Summer Session (May to August 2027).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Школьник, поступающий на любую бакалаврскую программу (кроме Design in Architecture, Dental Hygiene и Music), обязан заполнить в онлайн-заявке personal profile.",
+        "source_url": "https://you.ubc.ca/applying-ubc/how-to-apply/personal-profile/",
+        "excerpt": "Who must write a personal profile You must complete a personal profile as part of your online application if: You’re a high school student applying to any degree on UBC’s Okanagan or Vancouver campuses (except for the Bachelor of Design in Architecture, Landscape Architecture, and Urbanism , Dental Hygiene , and Music ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок подачи на бакалавриат (Winter Session, сентябрь 2027) — January 15, 2027.",
+        "source_url": "https://you.ubc.ca/applying-ubc/dates-deadlines/",
+        "excerpt": "January 15, 2027 (11:59PM PCT) Applications due Deadline to apply for Winter Session (September 2027 to April 2028).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Чтобы претендовать на International Scholars Program, иностранцу нужно было подать заявку в UBC и заявку на стипендию до December 2, 2026 (срок продлён).",
+        "source_url": "https://you.ubc.ca/applying-ubc/dates-deadlines/",
+        "excerpt": "December 2, 2026 12:00PM PCT (deadline extended) Scholarships and awards International applicants: Deadline to apply to UBC and submit an award application if you’re an international student and you wish to be considered for the UBC International Scholars Program awards .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев, начинающих учёбу с 2027 Summer Session и позже, за полную нагрузку первого года (CAD): Engineering — $68,847.38, Arts — $53,591.40, Commerce (Sauder) — $69,345.30, Computer Science — $55,205.10.",
+        "source_url": "https://students.ubc.ca/finances/tuition-fees/undergraduate-tuition-fees/",
+        "excerpt": "The tuition fees below shown are for international students starting in 2027 Summer Session or later. … Applied Science (Engineering) $1,860.74 37 $68,847.38 Arts $1,786.38 30 $53,591.40 Commerce (Sauder School of Business) $2,311.51 30 $69,345.30 Computer Science $1,840.17 30 $55,205.10",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранцев, начинающих бакалавриат в 2026/27, плата растёт не больше чем на 3% в год в течение следующих 4 лет или до выпуска.",
+        "source_url": "https://students.ubc.ca/finances/tuition-fees/undergraduate-tuition-fees/",
+        "excerpt": "For international undergraduate students starting their degree programs in the 2026/27 academic year, tuition will increase by no more than 3% each year for the subsequent 4 years or until graduation from their current degree program, whichever comes first.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "UBC International Scholars Program — для иностранцев с лидерскими качествами, вкладом в сообщество, отличной учёбой и значительной финансовой потребностью; потребность нужно подтвердить официальными документами.",
+        "source_url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+        "excerpt": "The UBC International Scholars Program is for international students who have demonstrated leadership qualities, exceptional contributions to their communities, have outstanding academic performance, and require meaningful financial support to attend UBC. … You will be required to submit official documents that demonstrate your financial need.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ubc-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "В конкурсе International Scholars есть этап видеоинтервью, где кандидат рассказывает о себе, учёбе и опыте лидерства.",
+        "source_url": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/international-scholars/",
+        "excerpt": "The video interview stage will provide you with the opportunity to share more about who you are as a student and reflect on past educational and leadership experiences beyond the information provided in your written application.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-mcgill",
+    "name": "McGill University",
+    "aliases": [
+      "McGill",
+      "Mc Gill",
+      "MacGill",
+      "Université McGill",
+      "Макгилл",
+      "Университет Макгилла",
+      "Макгилльский университет",
+      "Mcgill universiteti"
+    ],
+    "country": "CA",
+    "city": "Монреаль",
+    "site": "https://www.mcgill.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-mcgill-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриент со школой вне Канады и США должен до начала занятий получить признанный академический документ о среднем образовании, дающий право поступать в вуз в своей стране. Узбекистана нет в списке стран на странице — рассматривают по общим правилам.",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/other",
+        "excerpt": "Applicants must have obtained, prior to the start of classes, a recognized, academic, pre-university diploma leading to university studies in their country.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Минимум — средний балл, эквивалентный B+, но на большинстве программ требования выше; смотрят на годовые средние и профильные предметы последних двух лет школы.",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/other",
+        "excerpt": "Applicants are reviewed on their high school transcript with particular emphasis on yearly averages and results in prerequisite subjects (prerequisite subjects must have been completed during the last two years of high school). … While the minimum requirements is the equivalent of a B+ average, most programs will have higher requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — от 6.5, каждая часть от 6.0; Duolingo — от 125 (для B.Ed. — 130).",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply/english-proficiency",
+        "excerpt": "Duolingo English Test (DET) Score of 125 or better (130 for B.Ed. … IELTS (International English Language Testing System) – Academic version A band score of 6.5 or better; individual component scores of 6.0 or better.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "TOEFL iBT для Arts, Science, Engineering, Nursing и др.: 90 по прежней шкале (каждая часть от 21) или 4.5 по новой шкале 1-6 (для тестов с January 21, 2026); для Management и Education (TESL) — 100 / 5.0.",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply/english-proficiency",
+        "excerpt": "TOEFL: 6-point scale (for tests as of January 21, 2026) Education (TESL), Management 100* 5.0* … & Sc., Education, Engineering, Nursing, Physical & Occupational Therapy, Religious Studies, Science, Social Work 90* 4.5* * Minimum component scores: Reading: 21 Listening: 21 Writing: 21 Speaking: 21",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Онлайн-заявка McGill открывается с October 1; сбор за подачу — $140.16 CAD (не возвращается); вторая заявка на другую программу — без доплаты.",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply",
+        "excerpt": "As of October 1, you can apply online . … Submit your application Application fee: $140.16 CAD (non-refundable). … Once you have submitted your first application and paid the application fee, you can submit a second application at no extra cost.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для школ вне Канады и США: заявка — до January 15, документы — до March 1, заявка на Major Entrance Scholarship — до January 21; заявка на финпомощь McGill — в течение 30 дней после зачисления.",
+        "source_url": "https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/other",
+        "excerpt": "Deadlines for admission DEADLINES Application for admission January 15 Supporting documents March 1 Major Entrance Scholarship application & documents January 21 McGill Financial Aid application 30 days from acceptance date",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Вступительные стипендии: разовая $3,000 (не продлевается) и Major Entrance Scholarships от $12,000 до $48,000 ($3,000–$12,000 в год до 4 лет при выполнении условий продления); $12,000 в год — только для граждан и постоянных жителей Канады.",
+        "source_url": "https://www.mcgill.ca/studentaid/scholarships-aid/future-undergrads/entrance-scholarships",
+        "excerpt": "One-year Scholarships , valued at $3,000 (non-renewable) Major Entrance Scholarships , valued between $12,000 and $48,000 ($3,000 to $12,000 per annum renewable for up to 4 years provided criteria for renewal are met) … $12,000 scholarships are only available to Canadian citizens or legal permanent residents of Canada.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcgill-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "McGill предлагает need-based финпомощь (займы и безвозвратные bursaries) будущим и текущим бакалаврам, в том числе из-за рубежа.",
+        "source_url": "https://www.mcgill.ca/studentaid/scholarships-aid/international-students",
+        "excerpt": "McGill Financial Aid Scholarships and Student Aid administers need-based Financial Aid Programs for future and current undergraduates from Canada, US, and abroad. … Our programs offer loans and bursaries to students in need of supplemental financial assistance and to those who are experiencing financial hardship.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-waterloo",
+    "name": "University of Waterloo",
+    "aliases": [
+      "UWaterloo",
+      "U Waterloo",
+      "UW Waterloo",
+      "Waterloo University",
+      "Ватерлоо",
+      "Университет Ватерлоо",
+      "Ватерлоосский университет",
+      "Vaterloo universiteti"
+    ],
+    "country": "CA",
+    "city": "Ватерлоо (Онтарио)",
+    "site": "https://uwaterloo.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-waterloo-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На очный бакалавриат подают через OUAC (Ontario Universities' Application Centre).",
+        "source_url": "https://uwaterloo.ca/future-students/admissions/how-to-apply",
+        "excerpt": "If you plan to be a full-time student, you'll apply to Waterloo through the Ontario Universities' Application Centre (OUAC).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-waterloo-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: инженерия (кроме Architecture) — заявка до January 15, 2027, документы до February 1, 2027; остальные программы — заявка до February 1, 2027, документы до February 15, 2027. Для иностранцев сроки те же.",
+        "source_url": "https://uwaterloo.ca/future-students/admissions/deadlines",
+        "excerpt": "Programs other than Engineering February 1, 2027 February 15, 2027 … Engineering programs (other than Architecture) January 15, 2027 February 1, 2027 … International students have the same deadlines as those listed above.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-waterloo-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Онлайн-интервью обязательно для поступления на все инженерные программы (кроме Architecture); также подаются дополнительные формы, включая Admission Information Form.",
+        "source_url": "https://uwaterloo.ca/future-students/admissions/deadlines",
+        "excerpt": "Supplementary information forms, including the Admission Information Form Online interviews : required for admission to all Engineering programs (excluding Architecture)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-waterloo-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic: 6.5 в целом, writing и speaking от 6.5, reading и listening от 6.0; TOEFL iBT (тесты с January 21, 2026) — 4.5 в целом, writing и speaking от 5; Duolingo — 120 в целом, Literacy и Production от 125.",
+        "source_url": "https://uwaterloo.ca/future-students/admissions/english-language-requirements",
+        "excerpt": "6.5 overall 6.5 writing, 6.5 speaking, 6.0 reading, 6.0 listening … Tests completed as of January 21, 2026 require 4.5 overall 5 in writing, 5 in speaking. … Duolingo English test Tests completed after July 1, 2024 require an overall of 120 with Literacy and Production scores of 125",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-waterloo-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка платы и сборов для иностранцев за первый год (два семестра, по ставкам для начавших в September 2026): Computer Science — $73,000, Engineering и Software Engineering — $75,000, Arts — $58,000, Science — $54,000; книги — $1,500.",
+        "source_url": "https://uwaterloo.ca/future-students/financing/tuition",
+        "excerpt": "Computer Science $73,000 $1,500 Computing and Financial Management* $64,000 $1,500 Faculty of Arts $58,000 $1,500 Faculty of Engineering, Software Engineering $75,000 $1,500 Faculty of Environment $51,000 $1,500 Faculty of Health $54,000 $1,500 Faculty of Science $54,000 $1,500 … based on fees for students starting in September 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-waterloo-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Student Entrance Scholarship: все иностранцы, зачисленные на очный первый курс, получают $10,000 на первый год; подавать заявку не нужно.",
+        "source_url": "https://uwaterloo.ca/future-students/financing/international-scholarships",
+        "excerpt": "$10,000 International Student Entrance Scholarship International fee-paying students admitted to full-time, first-year degree studies will receive $10,000 for their first-year studies. … Do I need to apply for this scholarship? No, you don't need to apply.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-mcmaster",
+    "name": "McMaster University",
+    "aliases": [
+      "McMaster",
+      "Mac Master",
+      "MacMaster",
+      "Макмастер",
+      "Университет Макмастера",
+      "Макмастерский университет",
+      "Makmaster universiteti"
+    ],
+    "country": "CA",
+    "city": "Гамильтон (Онтарио)",
+    "site": "https://www.mcmaster.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-mcmaster-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на бакалавриат подают через OUAC (Ontario Universities' Application Centre).",
+        "source_url": "https://future.mcmaster.ca/apply/",
+        "excerpt": "2.2 Submit application on OUAC To apply, you'll need to visit the Ontario Universities' Application Centre (OUAC).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcmaster-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5 в целом, каждая часть от 6.0; TOEFL iBT (тесты с January 21, 2026) — 4.5 в целом, Reading/Writing/Speaking от 4.0, Listening от 4.5; Duolingo — 120 в целом для прямого зачисления.",
+        "source_url": "https://future.mcmaster.ca/apply/requirements/english-proficiency/",
+        "excerpt": "6.5 overall with a minimum of 6.0 in each of the four components … Tests completed on or after January 21, 2026 IBT: 4.5 overall with a minimum score of 4.0 in the Reading, Writing, Speaking components and a 4.5 Listening. … Duolingo English Test 120 overall for all direct-entry undergraduate programs",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcmaster-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском или французском нужно подать с официальным переводом на английский (сертифицированный переводчик или нотариус) вместе с оригиналом; McMaster может потребовать подтвердить документы школ вне Северной Америки через WES.",
+        "source_url": "https://future.mcmaster.ca/apply/documents/",
+        "excerpt": "McMaster University may require students presenting documents that will form the basis of their admission to the university, from schools outside of North America, to have those documents authenticated via WES. If your documents (transcripts, diplomas) are in a language other than English or French , you will need an official translation into English .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcmaster-documents-2",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для оценки достаточно загрузить в портал неофициальную выписку оценок; официальный транскрипт школы нужен только в конце года для снятия условий зачисления.",
+        "source_url": "https://future.mcmaster.ca/apply/documents/",
+        "excerpt": "you can upload your own unofficial transcripts/report cards on the applicant portal. … We will only require an official transcript from your school at the end of the year to clear your offer conditions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-mcmaster-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "McMaster University Award of Excellence для иностранцев — до $200,000 на четыре года; факультеты Business, Engineering, Humanities, Science, Social Sciences; заявка с November 15th, 2026 до February 19, 2027; оффер о зачислении для подачи не нужен.",
+        "source_url": "https://future.mcmaster.ca/internationalawards/",
+        "excerpt": "Award value: Up to $200,000* over four years. … Eligible faculties: Business, Engineering, Humanities, Science and Social Sciences Application opens: November 15th, 2026 Application deadline: February 19, 2027 at 11:59 p.m. … An offer admission is not required to apply for entrance awards",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-ualberta",
+    "name": "University of Alberta",
+    "aliases": [
+      "U of A",
+      "UAlberta",
+      "U Alberta",
+      "Alberta University",
+      "Университет Альберты",
+      "Альбертский университет",
+      "Alberta universiteti"
+    ],
+    "country": "CA",
+    "city": "Эдмонтон",
+    "site": "https://www.ualberta.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-ualberta-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана для поступления на бакалавриат подают аттестат о полном среднем образовании (Certificate of Completed Upper Secondary Education) и выписку оценок; год вуза не требуется.",
+        "source_url": "https://www.ualberta.ca/en/admissions/how-to-apply/international-admission-requirements/international-curricula/index.html",
+        "excerpt": "Uzbekistan Certificate of Completed Upper Secondary Education and Transcript of marks",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Зачисление зависит от трёх вещей: обязательные предметы, английский и оценки; выпускник школы должен показать пять академических предметов, набор обязательных предметов у каждой программы свой.",
+        "source_url": "https://www.ualberta.ca/en/admissions/how-to-apply/international-admission-requirements/index.html",
+        "excerpt": "Admission is based on your complete academic history and achievement in three main areas: completion of required subjects, your English proficiency, and your grades. … Students applying for admission from high school must show that they have or will have successfully completed five academic subjects.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — от 6.5, ни одна часть ниже 6.0; TOEFL iBT (тесты с January 21, 2026) — от 4.5; Duolingo — от 120, подбаллы от 100.",
+        "source_url": "https://www.ualberta.ca/en/admissions/how-to-apply/admission-requirements/language-requirements/index.html",
+        "excerpt": "For tests taken on or after January 21, 2026, only the 1-6 score scale is considered: Overall score of at least 4.5 … A score of at least 6.5 on the IELTS Academic … with no band less than 6.0. … At least 120 for English Language Proficiency, with no integrated subscore below 100.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "В Campus Saint-Jean обучение на французском: все поступающие туда должны подтвердить письменный и устный французский.",
+        "source_url": "https://www.ualberta.ca/en/admissions/how-to-apply/admission-requirements/language-requirements/index.html",
+        "excerpt": "French Language Proficiency (FLP) French is the primary language of instruction at Campus Saint-Jean . … All applicants to Campus Saint-Jean must demonstrate proficiency in both written and spoken French (Compétence dans la langue française).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор Fall 2027: заявка на большинство программ — до March 1, 2027; заявка на вступительные стипендии — до January 10, 2027.",
+        "source_url": "https://www.ualberta.ca/en/admissions/how-to-apply/dates-deadlines/index.html",
+        "excerpt": "January 10, 2027 Entrance Award Application Deadline February 15, 2027 Deadline to submit Program Change Request form February 19, 2027 Eligible students can submit new final high school marks from first semester in application March 1, 2027 Deadline to submit application for admission for most programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Иностранцам гарантируется плата (за год и за всю программу) на весь срок учёбы; сбор за подачу — $150, депозит за обучение для принятия оффера — $5,000.",
+        "source_url": "https://www.ualberta.ca/en/admissions/tuition-and-scholarships/international-tuition-and-fees.html",
+        "excerpt": "International undergraduate students will receive a tuition guarantee (annual and program total) for the duration of their program. … The $150 or $100 (for current or former students) non-refundable application fee … the $5,000 tuition deposit is required in order to accept the admission offer",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ualberta-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Admission Scholarship — до CAN $10,000 по среднему баллу при поступлении; President’s International Distinction Scholarship — 25 первокурсникам на студенческой визе с высоким баллом и лидерством до CAN $120,000 за 4 года.",
+        "source_url": "https://www.ualberta.ca/en/admissions/tuition-and-scholarships/international-entrance-scholarships/index.html",
+        "excerpt": "International Admission Scholarship Top students could receive up to CAN $10,000 based on admission average. … Each year 25 students with a superior admission average and demonstrated leadership qualities entering their first year of an undergraduate degree on a student visa permit receive up to CAN $120,000 (payable over 4 years).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-western",
+    "name": "Western University",
+    "aliases": [
+      "University of Western Ontario",
+      "Western Ontario University",
+      "UWO",
+      "Western University Canada",
+      "Western University London Ontario",
+      "Университет Западного Онтарио",
+      "Западный университет Онтарио"
+    ],
+    "country": "CA",
+    "city": "Лондон (Онтарио)",
+    "site": "https://www.uwo.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-western-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана нужен диплом академического лицея (Akademik Litsey Diplomi) со всеми предметами и оценками; аттестат (O'rta Ma'lumot To'g'risida Shahodatnoma) — если выпуск до 2005; плюс подтверждение английского.",
+        "source_url": "https://welcome.uwo.ca/next-steps/requirements/international-high-school/uzbekistan.html",
+        "excerpt": "You'll need: Diploma of Academic Lyceum: Akademik Litsey Diplomi The diploma must list all subjects you studied and grades you earned Certificate of Completed Secondary Education: O'rta Ma'lumot To'g'risida Shahodatnoma, if you graduated before 2005 Proof of English Language Proficiency if English isn't your first language",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для поступающих из Узбекистана: на инженерию обязательны химия, физика и математика; на Computer Science — математика и любой естественнонаучный предмет; все обязательные предметы — старших классов.",
+        "source_url": "https://welcome.uwo.ca/next-steps/requirements/international-high-school/uzbekistan.html",
+        "excerpt": "All required and recommended courses must be senior level … Computer Science Required Courses Math Science (Any) … Engineering Required Courses Chemistry Physics Math",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на очный бакалавриат подают через OUAC; после подачи приходит письмо для создания аккаунта Western Student Center, куда загружают копии документов.",
+        "source_url": "https://welcome.uwo.ca/next-steps/requirements/international-high-school/uzbekistan.html",
+        "excerpt": "After you apply on the Ontario Universities' Application Centre (OUAC) , you'll get an email with instructions to create a Western Student Center account within 10 business days of applying. … In most cases, we won't need originals yet—all you'll need to do is upload a copy to your Student Center.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: подать заявку через OUAC для равного рассмотрения на очный бакалавриат — до January 15, 2027; National Scholarship — до February 14; последняя дата теста Casper для инженерии — March 2.",
+        "source_url": "https://welcome.uwo.ca/next-steps/apply/admission-deadlines.html",
+        "excerpt": "January 2027 ❗️Deadline to submit OUAC application for equal consideration to full-time undergraduate studies January 15 … National Scholarship application deadline February 14 … Last Casper test date (Engineering) March 2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для прямого поступления на бакалавриат: IELTS Academic — от 6.5, каждая часть от 6.0; Duolingo — от 115, каждый подбалл от 100.",
+        "source_url": "https://welcome.uwo.ca/next-steps/requirements/english-language-proficiency.html",
+        "excerpt": "A minimum overall band score of 6.5 A minimum of 6.0 in each section … A minimum of 115 overall A minimum of 100 for each subscore",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка платы и сборов за первый год для иностранцев — $48,000–$64,400 (CAD); после первого года плата для иностранных бакалавров растёт не больше чем на 4% в год.",
+        "source_url": "https://welcome.uwo.ca/next-steps/finances/index.html",
+        "excerpt": "Estimated year 1 international tuition and fees: $48,000 to $64,400 Tuition Estimator International Students: Tuition Fee Guarantee Starting September 2021, tuition rates for undergraduate international students will not increase more than 4% per year, after Year 1.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Welcome to Canada Admission Scholarship: $10,000 на первый год и гарантированное общежитие на два года — для иностранцев, начинающих очный бакалавриат в fall 2027 и заканчивающих школу вне Канады; заявка не нужна.",
+        "source_url": "https://welcome.uwo.ca/next-steps/finances/welcome-to-canada-scholarship.html",
+        "excerpt": "$10,000 scholarship Guaranteed on-campus residence in your first two years Who Is This For? You must be starting full-time undergraduate studies at Western in fall 2027 You must be paying international student fees You must be currently completing school outside of Canada … No application needed",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-western-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцам доступны автоматические Admission Scholarships до $8,000 (без заявки) и отдельные награды National Scholarship Program до $100,000 (по заявке).",
+        "source_url": "https://welcome.uwo.ca/next-steps/finances/index.html",
+        "excerpt": "Automatic Admission Scholarships Up to $8,000 No Yes … National Scholarship Program Up to $100,000 Yes (deadline: Februray 14) Yes (select awards)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-queens",
+    "name": "Queen's University",
+    "aliases": [
+      "Queen's University at Kingston",
+      "Queens University Kingston",
+      "Queen's University Canada",
+      "Queen’s University Kingston",
+      "Квинс",
+      "Университет Квинс",
+      "Квинсский университет",
+      "Квинс Кингстон"
+    ],
+    "country": "CA",
+    "city": "Кингстон (Онтарио)",
+    "site": "https://www.queensu.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-queens-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Три способа подать: OUAC (если подаёшь и в другие вузы Онтарио), Common App (для поступающих из-за пределов Канады) или Queen's International Application Portal (если не подаёшь в другие вузы Онтарио).",
+        "source_url": "https://www.queensu.ca/admission/applying/how-to-apply",
+        "excerpt": "Three ways to apply: Ontario Universities' Application Centre (OUAC) … applicants from Outside of Canada if applying to another university in Ontario. … Applicants from the United States or Outside of Canada wanting to use Common App. … International applicants not applying to another Ontario University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-queens-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: Commerce, Health Sciences и Nursing — заявка до February 1, 2027; остальные программы первого курса — до March 1, 2027; все документы, включая результаты теста по английскому, — до March 31, 2027.",
+        "source_url": "https://www.queensu.ca/admission/applying/dates-deadlines",
+        "excerpt": "February 1, 2027 Applications are due for first-year full-time programs in Commerce, Health Science and Nursing. … March 1, 2027 Applications are due for all first-year full-time programs, except Commerce, Health Sciences, and Nursing. … March 31, 2027 Deadline to submit all documents, including transcripts and English test scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-queens-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5, ни одна часть ниже 6.0; TOEFL — 4.5, ни один навык ниже 4.0; Duolingo — минимум 120.",
+        "source_url": "https://www.queensu.ca/admission/applicants/english-proficiency",
+        "excerpt": "International English Language Testing System (IELTS) A score of 6.5 on Academic Module with no band below 6.0 … 4.5 overall with no skill lower than 4.0. … Duolingo English Test Minimum score 120",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-queens-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Минимальные средние для рассмотрения (по профильным предметам, набор прошлого года): Arts — Mid-80s, Computing — High-70s, Engineering — Low-90s; они меняются и могут быть выше опубликованных.",
+        "source_url": "https://www.queensu.ca/admission/applying/competitive-average",
+        "excerpt": "The minimum averages vary from year to year and could be higher than what is published. … Program High School Percentage Grade Arts (QA) Mid-80s Arts - Economics (QAE) Mid-80s Arts/Education (QB) Low-90s French/Education (QBF) High-80s Computing (QD) High-70s Engineering (QE) Low-90s",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-queens-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026-2027, иностранцы: Arts and Science — обучение $44,809.80, всего со сборами и UHIP $47,324.31; Engineering & Applied Science — обучение $59,283.74, всего $61,867.57 (CAD за учебный год).",
+        "source_url": "https://www.queensu.ca/registrar/tuition-fees/undergraduate",
+        "excerpt": "Undergraduate Tuition and Fees 2026-2027 Fall/Winter Tuition and Fees … All degrees (excluding Computing)*-Years 1-6* $1,493.66 30 $44,809.80 $100.00 $1,466.51** $948.00 $47,324.31 … Engineering & Applied Science - Years 1-5 $1,841.11 32.2 $59,283.74 $110.00 $1,525.83** $948.00 $61,867.57",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-queens-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Dean’s International Award Program: все иностранцы, поступающие на бакалавриат, рассматриваются автоматически; награды от $5,000 до $25,000 в год, продлеваемые на 4 года.",
+        "source_url": "https://www.queensu.ca/registrar/financial-aid/specific-students/international",
+        "excerpt": "International students who are entering undergraduate programs at Queen’s University will be considered automatically for the Dean’s International Award program. … Duration: 4 years Annual Value: $5,000 renewable award $10,000 renewable award $15,000 renewable award $20,000 renewable award $25,000 renewable award",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-uottawa",
+    "name": "University of Ottawa",
+    "aliases": [
+      "uOttawa",
+      "U of Ottawa",
+      "Université d'Ottawa",
+      "Universite d'Ottawa",
+      "Ottawa University",
+      "Оттавский университет",
+      "Университет Оттавы",
+      "Ottava universiteti"
+    ],
+    "country": "CA",
+    "city": "Оттава",
+    "site": "https://www.uottawa.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-uottawa-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранный абитуриент на бакалавриат должен иметь академическую подготовку, эквивалентную требуемой от школьников Онтарио, включая языковые требования.",
+        "source_url": "https://www.uottawa.ca/about-us/leadership-governance/policies-regulations/b-3-admission-program",
+        "excerpt": "International applicants who seek admission to an undergraduate program must have an academic record equivalent to that required of Ontario students, including language requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача — только через официальную форму OUAC, там же онлайн оплачиваются сборы.",
+        "source_url": "https://www.uottawa.ca/study/undergraduate-studies/international-applicants",
+        "excerpt": "Students applying to study at the University of Ottawa must use the official OUAC form to submit their application and pay the required fees online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027: заявки принимают с September 17, 2026, подать рекомендуется до January 15, 2027; документы и результаты тестов — до February 15, 2027 или в течение 30 дней после подачи; для иностранцев большинство программ закрываются в мае.",
+        "source_url": "https://www.uottawa.ca/study/undergraduate-studies/application-deadlines",
+        "excerpt": "We start accepting applications for programs that begin in September 2027 on September 17, 2026 . … However, we recommend that you submit your application before January 15, 2027 . … by February 15, 2027 , or 30 days after you apply. … International applicants: Most programs close in May",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском: IELTS Academic — 6.5 в целом и 6.5 по Writing (при 6.0 — прямое зачисление с дополнительными курсами ESL); TOEFL (с January 21, 2026) — 4.5, Writing 4.5; Duolingo — 120, Literacy 120.",
+        "source_url": "https://www.uottawa.ca/study/undergraduate-studies/language-requirements",
+        "excerpt": "IELTS Academic 6.5 6.5 Please note that achieving an overall score of 6.0 on the IELTS allows you to begin your program of study directly, with extra ESL courses. … TOEFL ( for tests taken after January 21, 2026 ) 4.5 4.5 … Test Overall score Literacy Duolingo 120 120",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение на английском, французском или на обоих языках. Для франкоязычных программ нужен тест: DALF C1/C2, DELF B2 (Production écrite от 16/25), TCF или TEF уровня B2.",
+        "source_url": "https://www.uottawa.ca/study/undergraduate-studies/language-requirements",
+        "excerpt": "Courses at the University of Ottawa are given in English, French or both languages. … DALF (Diplôme approfondi de langue française) C1 or C2 DELF (Diplôme d’études en langue française) B2 (A score of 16/25 is required in Production écrite) TCF (Test de connaissance du français) … B2* TEF – Autres usage, avec 5 épreuves B2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы на программах на английском автоматически рассматриваются на стипендию: $7,500 за семестр ($60,000 за четырёхлетний бакалавриат), всего до $70,000.",
+        "source_url": "https://www.uottawa.ca/study/fees-financial-support/international-english-scholarship",
+        "excerpt": "International students studying in English can receive up to $70,000 in scholarships, offering a significant reduction in their tuition. … This is an automatic scholarship. … Value of award: $7,500 per term ($60,000 over the course of a four-year degree)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uottawa-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Differential Tuition Fee Exemption Scholarship — для иностранцев, обучающихся на французском; например, на Faculty of Arts при плате $21,667.54 за осенний семестр (2024–2025) стипендия $12,500 и к оплате $9,167.54.",
+        "source_url": "https://www.uottawa.ca/study/fees-financial-support/differential-tuition-fee-exemption-scholarship",
+        "excerpt": "This scholarship is for international students studying in French. … For example, if you enrol in the Faculty of Arts and tuition fees for international students are $21,667.54 for the Fall term (as in 2024–2025), you’ll receive a scholarship of $12,500. … This means you pay $9,167.54 in tuition fees.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-ucalgary",
+    "name": "University of Calgary",
+    "aliases": [
+      "UCalgary",
+      "U of Calgary",
+      "Calgary University",
+      "Университет Калгари",
+      "Калгарийский университет",
+      "Kalgari universiteti"
+    ],
+    "country": "CA",
+    "city": "Калгари",
+    "site": "https://www.ucalgary.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-ucalgary-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана документ — аттестат о среднем (полном) общем образовании; проходной средний балл конкурсный, его считают по одобренным предметам программы (4 предмета при раннем рассмотрении, 5 — при обычном).",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/requirements?field_ugrad_student_types=1335&field_ugrad_education_systems=1836&field_ugrad_reqs_programs=1902",
+        "excerpt": "Curriculum (education system) Attestat o Srednem (Polnom) Obshchem Obrazovanii Estimated competitive admission average Admission averages are competitive. … Admitting average will be calculated using program specific approved courses; 4 courses will be used for early admissions and 5 courses will be used for standard admissions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Обязательные предметы для поступающих с узбекским аттестатом: Computer Science — английский, математика (уровня Alberta Math 30-1), два из биологии, математического анализа (Calculus), химии, физики или информатики и один одобренный предмет.",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/requirements?field_ugrad_student_types=1335&field_ugrad_education_systems=1836&field_ugrad_reqs_programs=1902",
+        "excerpt": "Required courses for admission English Alberta Math 30-1 or equivalent Two of: Biology, Calculus, Chemistry, Physics, or Computer Science One approved course or option Additional admission details All applicants must meet the English language requirement to be considered for admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-school-3",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Engineering (общий первый курс) для поступающих с узбекским аттестатом: английский, математика, математический анализ (Calculus), химия и физика или биология.",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/requirements?field_ugrad_student_types=1335&field_ugrad_education_systems=1836&field_ugrad_reqs_programs=80115",
+        "excerpt": "Required courses for admission English Mathematics Calculus Chemistry Physics or Biology* Additional admission details * Students can be admitted to Engineering using either Physics or Biology final marks.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: Duolingo — 120, IELTS Academic — 6.5, TOEFL iBT — 86 (до January 21, 2026) или 4.5 (с January 21, 2026).",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/how-to-apply/english-language-requirements",
+        "excerpt": "Present the minimum required score from an accepted test: Duolingo – 120 IELTS (academic) – 6.5 TOEFL (internet-based) Tests taken before January 21, 2026: 86 Tests taken on or after January 21, 2026: 4.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "При подаче заявки оплачивается невозвратный сбор: $145 при иностранном образовании ($125 — при канадском).",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/how-to-apply",
+        "excerpt": "Step 3 - Submit your application and pay the application fee Select a way to pay your $125 (Canadian education only) or $145 (any international education) application fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний набор: заявка с оплатой сбора — до March 1, неофициальные транскрипты и документы — до March 15.",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/admissions/dates",
+        "excerpt": "March 1 Application deadline: Fall undergraduate admission Deadline to submit your application, including paying your non-refundable application fee. … March 15 Document deadline: Fall undergraduate admission Deadline to submit unofficial transcripts and supporting documents required for admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ucalgary-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Вступительные награды доступны и иностранцам: $5,000 — любому студенту со средним баллом при поступлении 95% и выше; Prestige Awards — от $20,000 до $100,000.",
+        "source_url": "https://www.ucalgary.ca/future-students/undergraduate/fees-finances",
+        "excerpt": "Please note that our Entrance Award program is available for both Canadian and international applicants. … $20,000 to $100,000 Value of Prestige Awards … This award is valued at $5,000 and is given to any student with an admission average of 95% or higher.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-dalhousie",
+    "name": "Dalhousie University",
+    "aliases": [
+      "Dalhousie",
+      "Dal University",
+      "Dalhousie University Halifax",
+      "Далхаузи",
+      "Университет Далхаузи",
+      "Далхузи",
+      "Dalxauzi universiteti"
+    ],
+    "country": "CA",
+    "city": "Галифакс",
+    "site": "https://www.dal.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-dalhousie-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана требуется диплом академического лицея (Akademik Litsey Diplomi).",
+        "source_url": "https://www.dal.ca/admissions/how-to-apply/undergraduate-admissions/international-applicants/international-admissions-requirements-by-country.html",
+        "excerpt": "Uzbekistan Akademik Litsey Diplomi (Diploma of Academic Lyceum)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-dalhousie-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS — 6.5 в целом, каждая часть от 6.0; TOEFL — 90 по шкале 1-120 (каждая часть от 20) или 4.5 по шкале 1-6 (Listening 4.5, остальные от 4.0); Duolingo — от 120.",
+        "source_url": "https://www.dal.ca/admissions/how-to-apply/undergraduate-admissions/international-applicants/english-language-requirements.html",
+        "excerpt": "International English Language Testing System (IELTS) Minimum score: Overall: 6.5, Bands: 6.0 … Minimum score: 1-120 scale: Overall: 90, Bands: 20 1-6 scale: Overall: 4.5, Bands: 4.5 in Listening and 4.0 in Reading, Speaking, and Writing … Duolingo Test: Duolingo English Test Minimum score: Overall: 120",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-dalhousie-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027: для большинства программ, не названных отдельно, заявки рассматриваются до начала занятий при наличии мест; школьникам советуют подать рано, чтобы успеть к February 15 (общие вступительные награды) и May 15 (гарантированное общежитие).",
+        "source_url": "https://www.dal.ca/admissions/dates-and-deadlines.html",
+        "excerpt": "September 2027 entry - Program specific deadlines … For undergraduate programs not listed above , where space is available, applications can be considered before the start of classes in September. … apply early to meet the February 15 deadline for general entrance awards and May 15 guaranteed residence application deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-dalhousie-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка платы и сборов за осенний и зимний семестры (учебный год) для иностранных бакалавров — CAD $33,091 – $51,503 (по ставкам 2026–2027).",
+        "source_url": "https://www.dal.ca/admissions/cost-and-payment/tuition/undergraduate-program-tuition.html",
+        "excerpt": "*These estimates are based on approved 2026–2027 rates and may change. … International undergraduate students Fall and winter term tuition and fees CAD $33,091 – $51,503 (estimated range)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-dalhousie-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Tuition Guarantee: иностранцу, начавшему бакалавриат с осени 2023 или позже, ставка платы может быть зафиксирована на весь срок обучения.",
+        "source_url": "https://www.dal.ca/admissions/cost-and-payment/tuition.html",
+        "excerpt": "If you are an international student beginning an undergraduate program in fall 2023 or later, you may be eligible for Dalhousie’s International Tuition Guarantee. … This program: Locks in your tuition rate for the duration of your degree",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-sfu",
+    "name": "Simon Fraser University",
+    "aliases": [
+      "SFU",
+      "Simon Fraser",
+      "Simon Fraser University Vancouver",
+      "Университет Саймона Фрейзера",
+      "Саймон Фрейзер",
+      "Simon Freyzer universiteti"
+    ],
+    "country": "CA",
+    "city": "Бернаби (Ванкувер)",
+    "site": "https://www.sfu.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-sfu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана нет в списке стран SFU — действуют базовые требования: окончание университетско-подготовительной программы старшей школы; подают выписку со всеми оценками и итогами первого полугодия выпускного класса, средний балл считают по итогам последнего года.",
+        "source_url": "https://www.sfu.ca/students/admission/admission-requirements/international-highschool/country/basic-requirements.html",
+        "excerpt": "General admission requirements Graduation from a university-preparatory program at a senior high school Submit a transcript which includes grades for all courses completed and final grades for the first semester of Senior Year. … (An admission average is calculated on final year results.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-sfu-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Faculty of Applied Sciences: Computing Science и Software Systems — математика старших классов и одна из биологии/химии/физики; инженерные программы (Engineering Science, Mechatronic Systems, Sustainable Energy) — математика, химия и физика старших классов.",
+        "source_url": "https://www.sfu.ca/students/admission/admission-requirements/international-highschool/country/basic-requirements.html",
+        "excerpt": "Faculty of Applied Sciences Computing Science, Software Systems Senior level Math One of senior level Biology/Chemistry/Physics Engineering Science, Mechatronic Systems Engineering, Sustainable Energy Engineering* Senior level Math Senior level Chemistry Senior level Physics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-sfu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявки во все вузы Британской Колумбии подаются через портал EducationPlannerBC; невозвратный сбор для иностранцев — $130.",
+        "source_url": "https://www.sfu.ca/students/admission/apply.html",
+        "excerpt": "The non-refundable application fee is payable online by credit card : Domestic students: $86 International students: $130 Apply to SFU now info EducationPlannerBC All applications to post-secondary institutions in British Columbia are submitted through this application portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-sfu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5 в целом, ни одна часть ниже 6.0; Duolingo — от 125.",
+        "source_url": "https://www.sfu.ca/students/admission/admission-requirements/english-language-requirement.html",
+        "excerpt": "Minimum score: Overall 6.5 with no part less than 6.0 … Requirement type: Duolingo English Test (DET) Minimum score: Overall score of 125",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-sfu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка на 2026/27 (типовая программа Arts and Social Sciences или Science): для иностранцев плата и сборы $38,944 за учебный год, всего с учебниками, общежитием с питанием и страховкой — $57,303 (CDN$).",
+        "source_url": "https://www.sfu.ca/students/admission/fees-scholarships.html",
+        "excerpt": "This estimate is based on a typical program, with regular fees, in the Faculty of Arts and Social Sciences or Faculty of Science in 2026/27. … Cost Canadian International Tuition and fees (includes public transit pass) $7,675 $38,944 … Total (CDN$) $25,454 $57,303",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-sfu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Undergraduate Scholars Entrance Scholarships (USES) доступны канадским и иностранным школьникам; размер — от CAD $20,000 до $140,000.",
+        "source_url": "https://www.sfu.ca/students/admission/fees-scholarships.html",
+        "excerpt": "The Undergraduate Scholars Entrance Scholarships (USES) are available to Canadian and international high school applicants who possess the potential to enrich the SFU community through ongoing academic and community contributions. … which range in value from CAD $20,000 to $140,000.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-uvic",
+    "name": "University of Victoria",
+    "aliases": [
+      "UVic",
+      "U Vic",
+      "Victoria University Canada",
+      "University of Victoria BC",
+      "Университет Виктории",
+      "Университет Виктории (Канада)",
+      "Viktoriya universiteti Kanada"
+    ],
+    "country": "CA",
+    "city": "Виктория (Британская Колумбия)",
+    "site": "https://www.uvic.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-uvic-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся через EducationPlannerBC, там же оплачивается сбор; если хоть один документ об образовании из-за пределов Канады — сбор $184.00.",
+        "source_url": "https://www.uvic.ca/undergraduate/admissions/how-to-apply/index.php",
+        "excerpt": "Use the EducationPlannerBC service to submit your application and pay the application fee. … Application fee if any transcripts come from institutions outside Canada: $184.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uvic-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор в сентябре: срок подачи на большинство бакалаврских программ — January 31.",
+        "source_url": "https://www.uvic.ca/undergraduate/admissions/application-deadlines/index.php",
+        "excerpt": "Degree programs Most degree programs: January 31",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uvic-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум для зачисления: Duolingo — 120 (подбаллы от 110), IELTS Academic — 6.5 (ни одна часть ниже 6.0).",
+        "source_url": "https://www.uvic.ca/undergraduate/admissions/language-requirements/index.php",
+        "excerpt": "Minimum scores on accepted language tests Test Minimum score CAEL 70 (no section less than 60) Cambridge C1 Advanced or C2 Proficiency 180 (no skill less than 170) DET (Duolingo) 120 (no subscore below 110) IELTS Academic ( including results from IELTS One Skill Retake ) 6.5 (no component less than 6.0)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uvic-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Условное зачисление возможно с более низкими баллами: Duolingo 110 (подбаллы от 100), IELTS Academic 6.0 (ни одна часть ниже 5.5).",
+        "source_url": "https://www.uvic.ca/undergraduate/admissions/language-requirements/index.php",
+        "excerpt": "Minimum scores on accepted language tests for conditional admission Test Minimum score CAEL 60 (no section less than 50) DET (Duolingo) 110 (no subscore below 100) IELTS Academic ( including results from IELTS One Skill Retake ) 6.0 (no component less than 5.5)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uvic-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Вступительные стипендии двух видов: автоматические по среднему баллу при поступлении (без заявки) и по баллу и другим критериям (по заявке); need-based bursaries — только для граждан и постоянных жителей Канады.",
+        "source_url": "https://www.uvic.ca/undergraduate/finances/scholarships-funding/index.php",
+        "excerpt": "Automatic scholarships based on admission average (no application required). Scholarships based on admission average and other criteria (application required). … They're available to Canadian citizen and permanent residents who meet the eligibility requirements.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-york",
+    "name": "York University",
+    "aliases": [
+      "York University Toronto",
+      "York University Canada",
+      "YorkU",
+      "York U",
+      "Йоркский университет",
+      "Университет Йорк",
+      "Йорк Торонто",
+      "York universiteti"
+    ],
+    "country": "CA",
+    "city": "Торонто",
+    "site": "https://www.yorku.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-york-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимальный документ для поступающих из Узбекистана — Attestat o Srednem Obrazovanii (аттестат о среднем образовании); год вуза не требуется.",
+        "source_url": "https://futurestudents.yorku.ca/requirements/hs-international-countries",
+        "excerpt": "UZBEKISTAN Attestat o Srednem Obrazovanii/Certificate of Secondary Education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-york-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: TOEFL iBT — 88 (тесты до January 2026) или 4.5 (с January 2026); IELTS Academic — 6.5.",
+        "source_url": "https://futurestudents.yorku.ca/requirements/language-tests",
+        "excerpt": "TOEFL Test of English as a Foreign Language York's TOEFL code is 0894 iBT: 88 for tests taken prior to January 2026 iBT: 4.5 for tests taken January 2026 and after IELTS * International English Language Testing Service (Academic Module) 6.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-york-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Fall 2027 (сентябрь): для иностранцев срок подачи на большинство программ — March 24, 2027 (для школьников Онтарио — January 15, 2027); заявки принимают, пока есть места. Schulich BBA после January 15 заявки не принимает.",
+        "source_url": "https://futurestudents.yorku.ca/requirements/deadlines",
+        "excerpt": "Fall 2027 (September) January 15, 2027 March 24, 2027 March 24, 2027 March 24, 2027 *Please note that we will continue to accept and assess applications until each program is full. … Schulich School of Business (BBA) will not accept applications after the January 15 deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-york-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Примерная плата за обучение для иностранцев за год: большинство программ (Arts and Sciences) — $40,000, бизнес — $40,000–$44,000, Computer Science — $38,000, Engineering — $47,000 (из расчёта 30 кредитов, у инженерии — 36).",
+        "source_url": "https://futurestudents.yorku.ca/financing-your-degree/tuition-fees",
+        "excerpt": "Most programs (Arts and Sciences) $6,200 $40,000 Business programs $8,000 - $11,000 $40,000 - $44,000 Computer Science $8,800 $38,000 Design $9,200 $40,000 Engineering $10,600 $47,000 Fees shown are based on 30 credits or 5 courses per term, except for Engineering, where approximate tuition is based on 36 credi",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-york-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Automatic Entrance Scholarships (Fall 2027): иностранцы автоматически рассматриваются по итоговому среднему баллу; от $2,500 до $37,500 (максимум — $15,000 за первый год и по $7,500 за 2–4 годы), заявка не нужна.",
+        "source_url": "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+        "excerpt": "When you apply to York University as an International Student for Fall 2027 admission, you’ll automatically be considered for an entrance scholarship on the basis of your final admission average. … range from $2,500 to $37,500. … Year 1 = $15,000 Years 2,3,4 = $7,500 Total Maximum = $37,500 No application necessary.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-york-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "President's International Scholarship of Excellence — $180,000 ($45,000 в год на 4 года); заявка студента — до January 27, 2027, от номинирующего — до February 4, 2027.",
+        "source_url": "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+        "excerpt": "President's International Scholarship of Excellence (PISE) International award valued at $180,000 ($45,000 x 4 years) … Student Application Deadline: January 27, 2027 Nominee’s Deadline: February 4, 2027",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-concordia",
+    "name": "Concordia University",
+    "aliases": [
+      "Concordia University Montreal",
+      "Concordia Montreal",
+      "Université Concordia",
+      "Конкордия",
+      "Университет Конкордия",
+      "Конкордия Монреаль",
+      "Konkordiya universiteti"
+    ],
+    "country": "CA",
+    "city": "Монреаль",
+    "site": "https://www.concordia.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-concordia-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимальный документ для поступающих из Узбекистана — аттестат о среднем образовании (O'rta Ma'lumot To'g'risida Shahodatnoma / Attestat o Srednem Obrazovanii) или Certificate of General Secondary Education (Umumiy O’rta Ta’lim To’g’risida).",
+        "source_url": "https://www.concordia.ca/admissions/undergraduate/requirements/international.html",
+        "excerpt": "Uzbekistan Certificate of Secondary Education O'rta Ma'lumot To'g'risida Shahodatnoma (Russian: Аттестат о Среднем Образовании/Attestat o Srednem Obrazovanii) or Certificate of General Secondary Education - Umumiy O’rta Ta’lim To’g’risida",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-concordia-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Общее правило: если ты получил образование, нужное для поступления в вуз в своей стране, и у тебя хорошие оценки, ты можешь подавать в Concordia.",
+        "source_url": "https://www.concordia.ca/admissions/undergraduate/requirements/international.html",
+        "excerpt": "In general, if you have completed the level of education required to be admitted to a university in your home province, state or country — and you have achieved good grades — then you should be eligible to apply for admission to Concordia.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-concordia-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: TOEFL iBT — 70 (с January 2026 по новой шкале — 4.0, ни одна часть ниже 3.5); IELTS Academic — 6, ни одна часть ниже 5.5; Duolingo — 105, подбаллы от 90.",
+        "source_url": "https://www.concordia.ca/admissions/undergraduate/requirements/english-language-proficiency.html",
+        "excerpt": "TOEFL iBT or TOEFL iBT Special home edition: 70 Tests taken January 2026 or later (new TOEFL score scale): 4.0 with no section below 3.5 … IELTS International English Language Testing System 6 with no component under 5.5 … DET Duolingo English Test 105 with no subscore under 90",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-concordia-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний набор (сентябрь): официальный срок — March 1; иностранцам советуют подать не позже February 1, чтобы успеть оформить иммиграционные документы.",
+        "source_url": "https://www.concordia.ca/admissions/undergraduate/apply.html",
+        "excerpt": "Official application deadlines FALL ENTRY (September) Deadline: March 1 U.S. … and international applicants: Apply no later than February 1 to allow time for immigration document processing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-concordia-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "В заявке можно указать три программы; без результатов теста по английскому рассмотрение заявки не завершают.",
+        "source_url": "https://www.concordia.ca/admissions/undergraduate/apply.html",
+        "excerpt": "You can put three program choices on your application . … Please keep in mind that we cannot complete the assessment of your application until we receive your English proficiency test scores.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-umontreal",
+    "name": "Université de Montréal",
+    "aliases": [
+      "University of Montreal",
+      "Universite de Montreal",
+      "UdeM",
+      "Монреальский университет",
+      "Университет Монреаля",
+      "Monreal universiteti"
+    ],
+    "country": "CA",
+    "city": "Монреаль",
+    "site": "https://www.umontreal.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-umontreal-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана: узбекский аттестат (O’Rta Ma’lumot To’G’Risida Shahodatnoma) считается предуниверситетским документом — на бакалавриат нужен ещё успешно оконченный год вуза, либо подготовительный год UdeM, первый год 4-летнего бакалавриата UdeM или программа ACCÈS - FAC (есть не для всех программ); плюс знание французского.",
+        "source_url": "https://admission.umontreal.ca/admission/preparation-de-la-demande/verifier-les-conditions-dadmissibilite/par-pays-ou-diplome/equivalence-pays.html?tx_lboudemprogrammes_equivalencespays%5Baction%5D=show&tx_lboudemprogrammes_equivalencespays%5Bcontroller%5D=PaysEquivalence&tx_lboudemprogrammes_equivalencespays%5Bpays%5D=146&cHash=6a3234dd0be589374a08aa4d7413d72c",
+        "excerpt": "Diplôme requis O’Rta Ma’lumot To’G’Risida Shahodatnoma : Certificat préuniversitaire Et une année d’études universitaires réussie Oui, ou l' année préparatoire UdeM , la première année d’un Baccalauréat 4 ans UdeM (offert pour certains programmes) ou le programme ACCÈS - FAC (offert pour certains programmes) … Et connaissance du français",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umontreal-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение на французском: нужно подтвердить устный и письменный французский на уровне требований выбранной программы — например, результатом принятого теста или диплома по французскому либо окончанием интенсивной программы франкизации UdeM.",
+        "source_url": "https://francais.umontreal.ca/etudier-en-francais/exigence-a-ladmission/",
+        "excerpt": "vous devez démontrer que votre connaissance du français oral et écrit satisfait aux exigences du ou des programmes d’études choisis. … une attestation de résultats à un test ou diplôme de français accepté par l’UdeM ; la réussite du Programme intensif de francisation universitaire",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umontreal-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Принимаются, среди прочего, TEF (Études, Canada, TEFaQ), TCF и DALF; DALF C1 годится для программ с требованием B1, B2 или C1, DALF C2 — для всех программ. Для TEF и TCF смотрят среднее по устному и письменному пониманию.",
+        "source_url": "https://francais.umontreal.ca/etudier-en-francais/tests-diplomes-formations-francais-acceptes/",
+        "excerpt": "La moyenne des notes obtenues en compréhension orale et écrite (si vous passez un TEF ou un TCF). … Le DALF C1 est valide seulement pour les programmes demandant un minimum de B1, de B2 ou de C1 en compréhension orale et en compréhension écrite. … Le DALF C2 est valide pour tous les programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umontreal-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний семестр, бакалавриат (кроме Faculté de Musique — там 15 января): для кандидатов с образованием вне Квебека или с учёбой в вузе срок подачи — 1 февраля.",
+        "source_url": "https://admission.umontreal.ca/admission/preparation-de-la-demande/respecter-les-dates-limites-de-depot/",
+        "excerpt": "Faculté de Musique Tous les candidats : 15 janvier Baccalauréats, majeures, mineures, certificats (autres facultés) Candidats avec uniquement des études collégiales au Québec : 1 er mars Candidats inscrits (ou ayant été inscrits) dans une université OU avec des études hors Québec : 1 er février",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umontreal-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Bourse d'exemption UdeM снижает плату иностранцев; единственный критерий — академическое превосходство; при полной нагрузке уровень A — 14 436,00 $ в год, уровень B — 6 879,60 $ в год; все новые кандидаты оцениваются автоматически.",
+        "source_url": "https://admission.umontreal.ca/bourses-pour-etudiants-internationaux/",
+        "excerpt": "L’excellence de votre dossier académique est le seul critère d’évaluation pour déterminer la valeur de la bourse. … A 481,20 $ 7 218,00 $ 14 436,00 $ B 229,32 $ 3 439,80 $ 6 879,60 $ … Tous les dossiers des nouveaux candidats et candidates sont évalués pour déterminer leur admissibilité et le montant de leur bourse d'exemption.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-ulaval",
+    "name": "Université Laval",
+    "aliases": [
+      "Laval University",
+      "Universite Laval",
+      "ULaval",
+      "Université Laval Québec",
+      "Университет Лаваль",
+      "Университет Лаваля",
+      "Laval universiteti"
+    ],
+    "country": "CA",
+    "city": "Квебек",
+    "site": "https://www.ulaval.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-ulaval-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана: на бакалавриат нужен предуниверситетский документ об 11 годах обучения и 2 оконченных года вуза; подготовительный год в Laval (qualifying year) есть только для программ без ограниченного набора.",
+        "source_url": "https://www.ulaval.ca/en/ulaval-experience/international-applicants/academic-equivalence",
+        "excerpt": "Uzbekistan Admission requirements Undergraduate programs To be admitted to an undergraduate program at Université Laval, you must hold a pre-university diploma attesting to 11 years of education and have completed 2 years of postsecondary studies. … The qualifying year is available for unlimited enrolment programs only.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ulaval-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обучение на французском: если школа окончена не на французском, после подачи нужно сдать TCF tout public; в зависимости от программы это условие зачисления или выпуска.",
+        "source_url": "https://www.ulaval.ca/en/admission/prepare-your-application/french-proficiency",
+        "excerpt": "After submitting your admission application, if you did not complete your primary or secondary education in French, you will have to take the Test de connaissance du français (TCF tout public) … Depending on your program, passing the TCF tout public may be a condition of admission or graduation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ulaval-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Иностранцы, осенний семестр: онлайн-форма открывается August 15 предыдущего года, срок для бакалаврских программ без ограничения набора — February 1; оформление документов и иммиграции занимает 4–6 месяцев.",
+        "source_url": "https://www.ulaval.ca/en/admission/apply-for-admission/admission-application-deadlines",
+        "excerpt": "International applicants Fall Opening of the online application form August 15 of the previous year … Unlimited enrolment undergraduate programs Deadline: February 1 … the administrative and immigration procedures for international applicants to study in Canada can take from 4 to 6 months.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ulaval-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Иностранцы, бакалавриат, 2026-2027: $2,800.59 за курс (3 кредита), $14,116.48 за семестр, $28,232.96 за учебный год (30 кредитов); все расходы за год — от $46,863 до $51,103; сбор за подачу — $475.",
+        "source_url": "https://www.ulaval.ca/en/ulaval-experience/plan-your-studies/fees-and-budgeting",
+        "excerpt": "2026-2027 tuition fees One course (3 credits) $2,800.59 One full-time semester (15 credits) $14,116.48 … Tuition (30 credits per year) Includes the $1000 tuition deposit paid on acceptance of the offer of admission. $28,232.96 … Total annual expenses From $46,863 to $51,103 One-time expenses – First year Application fee $475",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-ulaval-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Есть стипендии и программы освобождения от дополнительной платы для иностранцев (политика Квебека — 9 категорий освобождений), с которыми платят столько же, сколько студенты из Квебека.",
+        "source_url": "https://www.ulaval.ca/en/academics/tuition/international-students",
+        "excerpt": "The government has a number of supplemental tuition fee exemption scholarships and programs that make it possible for international students to pay the same tuition fees as Québec students. … The policy on tuition fees for international students at Québec universities has 9 exemption categories.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-umanitoba",
+    "name": "University of Manitoba",
+    "aliases": [
+      "UManitoba",
+      "U of Manitoba",
+      "Manitoba University",
+      "Университет Манитобы",
+      "Манитобский университет",
+      "Manitoba universiteti"
+    ],
+    "country": "CA",
+    "city": "Виннипег",
+    "site": "https://umanitoba.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-umanitoba-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана общий входной документ — аттестат о среднем образовании (O'rta Ma'lumot To'g'risida Shahodatnoma / Attestat o Srednem Obrazovanii) с 5 предметами старших классов; для University 1 (первый год) — средний не ниже 3 (70%) по нужным предметам, каждый не ниже 2 (60%).",
+        "source_url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/international-admission-requirements",
+        "excerpt": "O'rta Ma'lumot To'g'risida Shahodatnoma/Attestat o Srednem Obrazovanii (Certificate of Secondary Education) High school diploma with 5 courses at the senior level. … University 1 An equivalent minimum average of 3 (70%) over the following senior level courses, with no less than 2 (60%) in each course",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umanitoba-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Прямое поступление на Engineering (требования для Узбекистана): средний 4 (80%) по английскому, Pre-Calculus Mathematics, химии и физике, каждый предмет не ниже 3 (70%).",
+        "source_url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/international-admission-requirements",
+        "excerpt": "Engineering An equivalent minimum average of 4 (80%) over the following senior level courses, with no less than 3 (70%) in each course: English Pre-Calculus Mathematics Chemistry Physics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umanitoba-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5 в целом, каждый модуль от 6.0; Duolingo — 120 в целом, Literacy, Comprehension, Production и Conversation — от 105.",
+        "source_url": "https://umanitoba.ca/explore/undergraduate-admissions/requirements/english-language-proficiency-requirements",
+        "excerpt": "Minimum score required: 6.5 overall Minimum score of 6.0 in each of the four modules (listening, reading, speaking, writing) … Duolingo English Test 1, 2 Minimum overall score of 120, and Minimum component scores: 105 in Literacy 105 in Comprehension 105 in Production 105 in Conversation",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umanitoba-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся онлайн; сбор за каждую заявку для иностранцев — $130 (не возвращается); форма и оплата должны поступить до срока.",
+        "source_url": "https://umanitoba.ca/explore/undergraduate-admissions/learn-how-apply",
+        "excerpt": "Undergraduate applications are completed online. … Both the application form and the application fee must be received in our office by the application deadline date in order to be considered. … The application fee is: $100 for Canadian Citizens, permanent residents and refugees $130 for international students The application fee is non-refundable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umanitoba-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для иностранцев срок подачи на University 1 (первый год) — May 1 (для граждан Канады — August 1).",
+        "source_url": "https://umanitoba.ca/explore/sites/explore/files/2026-09/um-viewbook.pdf",
+        "excerpt": "Deadline to apply for University 1: May 1 for international applicants and August 1 for Canadian citizens and permanent residents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-umanitoba-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "С 2027 года — International Excellence Entrance Scholarship от $10,000 до $25,000 на первый год.",
+        "source_url": "https://umanitoba.ca/explore/sites/explore/files/2026-09/um-viewbook.pdf",
+        "excerpt": "New in 2027, UM’s International Excellence Entrance Scholarship valued at $10,000 to $25,000 for your first year!",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-usask",
+    "name": "University of Saskatchewan",
+    "aliases": [
+      "USask",
+      "U of Saskatchewan",
+      "Saskatchewan University",
+      "Университет Саскачевана",
+      "Саскачеванский университет",
+      "Saskachevan universiteti"
+    ],
+    "country": "CA",
+    "city": "Саскатун",
+    "site": "https://www.usask.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-usask-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5, каждая часть от 6; TOEFL iBT — 4.5 (по прежней шкале 0–120 — 86, каждая часть от 19); Duolingo — 120, подбаллы от 100.",
+        "source_url": "https://admissions.usask.ca/requirements/english-language-proficiency.php",
+        "excerpt": "IELTS (Academic) International English Language Testing System Overall Band Score: 6.5 With minimum individual scores of Reading: 6 Listening: 6 Speaking: 6 Writing: 6 … Internet Based : 4.5 … Duolingo English Test (DET) … 120 With minimum individual scores of: Literacy: 100 … (86 overall with 19 per component)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-usask-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка платы для иностранцев на 2026-2027 (CAD за год): Arts — $39,007, Science — $40,894, Edwards School of Business — $48,932, Engineering — $59,383.",
+        "source_url": "https://admissions.usask.ca/money/tuition.php",
+        "excerpt": "2026-2027 tuition estimates … Arts and Science – Arts $8,059 CAD $39,007 CAD Arts and Science – Science $8,449 CAD $40,894 CAD Education $8,090 CAD $39,156 CAD Edwards School of Business $10,110 CAD $48,932 CAD Engineering $12,269 CAD $59,383 CAD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-usask-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев — University of Saskatchewan International Excellence Award $10,000 (1 награда), рассматривают автоматически по успеваемости; чтобы участвовать, заявку на поступление нужно подать до February 15.",
+        "source_url": "https://admissions.usask.ca/money/scholarships.php",
+        "excerpt": "February 15 is the deadline to apply for admission to be eligible for consideration for these awards: University of Saskatchewan International Excellence Award Value: $10,000 Number offered: 1 International students will be considered automatically for this award based on academic achievement upon admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-usask-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "USask Entrance Scholarships по $5,000 получают 600 первокурсников в год; поступающих на программы прямого зачисления рассматривают автоматически по среднему баллу.",
+        "source_url": "https://admissions.usask.ca/money/scholarships.php",
+        "excerpt": "The University of Saskatchewan (USask) recognizes 600 high-achieving entering students each year with USask Entrance Scholarships valued at $5,000 . … Students entering direct-entry degree programs will be considered automatically for these awards",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-carleton",
+    "name": "Carleton University",
+    "aliases": [
+      "Carleton",
+      "Carleton University Ottawa",
+      "Карлтон",
+      "Университет Карлтон",
+      "Карлтонский университет",
+      "Karlton universiteti"
+    ],
+    "country": "CA",
+    "city": "Оттава",
+    "site": "https://carleton.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-carleton-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Для иностранцев открыта прямая подача заявки через Carleton360 (учебный цикл 2026-2027).",
+        "source_url": "https://admissions.carleton.ca/deadlines/",
+        "excerpt": "This timeline is based on the 2026-2027 academic year. … The direct application for international students opens (via Carleton360 ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-carleton-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осень 2027: основной срок для иностранцев (документы об образовании не из Канады и США) — April 1, 2027; программы со своими сроками и заявка на Prestige Scholarship — до March 1, 2027.",
+        "source_url": "https://admissions.carleton.ca/deadlines/",
+        "excerpt": "March 1, 2027 – Deadline to apply for a Prestige Scholarship . … March 1, 2027 – Program specific application deadlines*. … April 1, 2027 – Main deadline to apply for international students (whose transcripts originate outside Canada or the US)*.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-carleton-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "TOEFL iBT — 86 (до Jan 21, 2026; writing и speaking от 22, reading и listening от 20) или 4.5 (после Jan 21, 2026; каждая часть от 4.0); IELTS Academic — 6.5, каждая часть от 6.0; Duolingo — 120 (writing, reading, speaking от 110, listening от 105).",
+        "source_url": "https://admissions.carleton.ca/esl/",
+        "excerpt": "TOEFL Tests taken before Jan 21, 2026 : 86 (minimum 22 in writing and speaking, 20 reading and listening) Tests taken after Jan 21, 2026 : 4.5 (minimum 4.0 in each band) IELTS (Academic) 6.5 IELTS (minimum 6.0 in each band) … Duolingo English Test (DET) 120 (minimum 110 in writing, 110 in reading, 110 in speaking, 105 in listening)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-carleton-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев за учебный год (CAD), зафиксирована на 2026/2027, 2027/2028 и 2028/2029: группа программ BA (в т. ч. Public Affairs and Policy Management) — $39,000, группа с Media Production and Design (и бизнес-программами) — $45,000, Engineering, Industrial Design, Information Technology и др. — $55,000; плюс сборы около $2,500.",
+        "source_url": "https://admissions.carleton.ca/scholarships/usa-and-international-costs/",
+        "excerpt": "Bachelor of Public Affairs and Policy Management $39,000 $2,500 … Bachelor of Media Production and Design $45,000 $2,500 … Bachelor of Engineering Bachelor of Industrial Design Bachelor of Information Technology $55,000 $2,500 … *Tuition fees are frozen in the following academic years: 2026/2027, 2027/2028, 2028/2029.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-carleton-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "President’s Welcome Award for International Students: иностранные абитуриенты бакалавриата на сентябрь 2027 автоматически рассматриваются на награду $2,000–$5,000 CAD в зависимости от оценок при поступлении.",
+        "source_url": "https://admissions.carleton.ca/scholarships/",
+        "excerpt": "International undergraduate students applying for September 2027 will be automatically considered for the President’s Welcome Award for International Students, a value of $2,000 – $5,000 CAD, depending on their grades at the time of admission.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-tmu",
+    "name": "Toronto Metropolitan University",
+    "aliases": [
+      "Ryerson University",
+      "Ryerson",
+      "Toronto Metropolitan",
+      "Toronto Met University",
+      "Торонто Метрополитен",
+      "Университет Торонто Метрополитен",
+      "Райерсон",
+      "Университет Райерсона"
+    ],
+    "country": "CA",
+    "city": "Торонто",
+    "site": "https://www.torontomu.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-tmu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана требуется Attestat o Srednem Obrazovanii (аттестат о среднем образовании, 11 класс); год вуза не требуется.",
+        "source_url": "https://www.torontomu.ca/admissions/undergraduate/requirements/international/country-specific/",
+        "excerpt": "Uzbekistan Attestat o Srednem Obrazovanii (Certificate of Secondary Education-Grade 11)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-tmu-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранец должен представить эквивалент OSSD с 6 предметами Grade 12 U/M; приём по конкурсному среднему баллу и оценкам по обязательным предметам; английский старших классов нужен всем, математический анализ (Calculus) — для всех инженерных программ, Accounting & Finance и части программ Faculty of Science.",
+        "source_url": "https://www.torontomu.ca/admissions/undergraduate/requirements/international/",
+        "excerpt": "You must present the equivalent of the Ontario Secondary School Diploma (OSSD) with 6 Grade 12 U or M courses. … Admission is based on competitive overall averages and grades in subject requirements. … Calculus is required for all Engineering programs, the Accounting & Finance program, and select programs in the Faculty of Science",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-tmu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5; Duolingo — 120; TOEFL iBT — минимум 83 (тесты до January 21, 2026) или 4.5 (с January 21, 2026).",
+        "source_url": "https://www.torontomu.ca/admissions/undergraduate/requirements/english-language/",
+        "excerpt": "Duolingo English Test 120 120 Official results must be sent to us electronically by Duolingo. … International English Language Testing System (IELTS) Academic 6.5 6.5 … Tests taken before January 21, 2026: A minimum overall score of 83 iBT Tests taken on or after January 21, 2026: A minimum overall score of 4.5 iBT",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-tmu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев в 2026-2027 (CAD за год): Arts — $38,706–$38,731, Engineering and Architectural Science — $44,375–$44,675, Science — $38,702–$38,762, Ted Rogers School of Management — $44,476–$44,532.",
+        "source_url": "https://www.torontomu.ca/admissions/undergraduate/fees-funding/tuition-fees/",
+        "excerpt": "International students (2026-2027) … Faculty Fee range Arts $38,706 - $38,731 Community Services $38,693 - $41,506 Engineering and Architectural Science $44,375 - $44,675 Science $38,702 - $38,762 Ted Rogers School of Management $44,476 - $44,532",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-tmu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Вступительные стипендии по итоговому среднему баллу доступны и иностранцам: 95%+ — $3,000 в год (до $12,000 всего), 90–94.99% — $1,500 (до $6,000), 86–89.99% — $750 (до $3,000).",
+        "source_url": "https://www.torontomu.ca/admissions/undergraduate/fees-funding/scholarships-awards/",
+        "excerpt": "Final admission average Awarded in year one* Potential annual renewable amount** Potential total scholarship value** 95%+ $3,000 $3,000 $12,000 90-94.99% $1,500 $1,500 $6,000 86-89.99% $750 $750 $3,000 … Canadian citizens, permanent residents of Canada, protected persons in Canada and international students are eligible for this award",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-guelph",
+    "name": "University of Guelph",
+    "aliases": [
+      "UoGuelph",
+      "Guelph University",
+      "Университет Гуэлфа",
+      "Университет Гелфа",
+      "Гуэлфский университет",
+      "Guelf universiteti"
+    ],
+    "country": "CA",
+    "city": "Гуэлф (Онтарио)",
+    "site": "https://www.uoguelph.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-guelph-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — 6.5, ни одна часть ниже 6; TOEFL iBT — 89, каждая часть от 21; Duolingo — от 110.",
+        "source_url": "https://www.uoguelph.ca/admission/undergraduate/international/english-proficiency",
+        "excerpt": "Duolingo English Test Minimum overall score of 110. … Paper and Computer-based: Minimum overall score of 6.5 with no band less than 6. … For both internet-based and home-edition tests: Minimum total score of 89 with no individual score less than 21.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-guelph-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осень 2027, школьники, обучающиеся вне Канады: заявка — до May 15, документы — до May 22; подтверждение английского для поступающих из-за рубежа — до March 1 (мягкий срок).",
+        "source_url": "https://www.uoguelph.ca/admission/undergraduate/apply/deadlines",
+        "excerpt": "March 1 Deadline for out-of-country applicants to provide proof of English proficiency (soft deadline) … May 15 Deadline for high school students studying outside of Canada to apply for fall 2027 entry … May 22 Deadline for high school students studying outside of Canada to submit documents for fall 2027 applications",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-guelph-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев за год (ставки 2027/2028, CAD): Applied Science — $46,780, Commerce — $57,112, Computing — $58,807, Engineering — $66,099; все расходы за год — $67,513–$92,836.",
+        "source_url": "https://www.uoguelph.ca/admission/undergraduate/international/funding",
+        "excerpt": "Full-time Tuition* Bachelor of Applied Science: $46,780 CAD … Bachelor of Commerce (Business): $57,112 CAD Bachelor of Computing: $58,807 CAD … Bachelor of Engineering: $66,099 CAD … Total $67,513 - $92,836 CAD Notes *Tuition Costs are for 2027/2028.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-guelph-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "President's International Entrance Scholarships — гарантированная стипендия по среднему баллу при поступлении на 4 года: 95%+ — $42,500, 90–94.9% — $38,500, 85–89.9% — $35,500, 70–84.9% — $32,500 (первый год $10,000–$20,000, далее по $7,500).",
+        "source_url": "https://www.uoguelph.ca/admission/undergraduate/international/funding",
+        "excerpt": "Receive a guaranteed entrance scholarship based on your admission average, payable over four years. … Admission Average* Year 1 Years 2 - 4** Total 95.0%+ $20,000 $7,500 $42,500 90.0 - 94.9% $16,000 $7,500 $38,500 85.0 - 89.9% $13,000 $7,500 $35,500 70.0 - 84.9% $10,000 $7,500 $32,500",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-uwindsor",
+    "name": "University of Windsor",
+    "aliases": [
+      "UWindsor",
+      "U Windsor",
+      "Windsor University",
+      "Университет Виндзора",
+      "Виндзорский университет",
+      "Vindzor universiteti"
+    ],
+    "country": "CA",
+    "city": "Виндзор (Онтарио)",
+    "site": "https://www.uwindsor.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-uwindsor-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Если UWindsor — единственный вуз Онтарио, куда подаёшь, можно подать напрямую онлайн; если не учишься в школе Онтарио и подаёшь в несколько вузов Онтарио — через OUAC.",
+        "source_url": "https://future.uwindsor.ca/apply-international",
+        "excerpt": "The only Ontario university to which you are applying is UWindsor Start your application now online Apply via the Ontario Universities’ Application Centre (OUAC) Use this application if: You are NOT currently attending an Ontario secondary school You are planning to apply to more than one Ontario university",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uwindsor-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Рекомендуемый срок подачи на сентябрьский набор — May 1; после срока принимают, если на программе есть места.",
+        "source_url": "https://future.uwindsor.ca/apply-international",
+        "excerpt": "Recommended application deadlines for UWindsor’s undergraduate programs are: May 1 for September admissions (Fall) … UWindsor does, however, admit qualified students after the deadlines listed above, if the program has available space.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uwindsor-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После подачи в портал UWinsite Student загружают официальный документ о среднем образовании, официальную выписку оценок и, если есть, документы вуза.",
+        "source_url": "https://future.uwindsor.ca/apply-international",
+        "excerpt": "Once you have accessed UWinsite Student, you will need to respond to the items in your To Do List, including uploading the following documents: Your official senior secondary education diploma * Your official senior secondary education transcripts * Your official post-secondary education diploma (required, if applicable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-uwindsor-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому (политика Сената): IELTS Academic — 6.5; TOEFL iBT — 83, Writing от 20; отдельные программы могут требовать больше.",
+        "source_url": "https://images.e.uwindsor.ca/Web/UniversityofWindsor/%7Bb8e808b0-fabe-43af-828a-0a549a702830%7D_English_Language_Proficiency_Requirements.pdf",
+        "excerpt": "1) A minimum score of 6.5 on the International English Language Testing System (IELTS) – Academic or IELTS Online. 2) A minimum score of 83 with a writing score of 20 on the Internet-based Test (IBT®) of English as a Foreign Language (TOEFL) … where specific undergraduate and graduate programs may require a higher overall score",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ca-memorial",
+    "name": "Memorial University of Newfoundland",
+    "aliases": [
+      "Memorial University",
+      "MUN",
+      "Memorial University Newfoundland",
+      "Мемориальный университет Ньюфаундленда",
+      "Мемориал Ньюфаундленд",
+      "Мемориальный университет",
+      "Memorial universiteti"
+    ],
+    "country": "CA",
+    "city": "Сент-Джонс (Ньюфаундленд)",
+    "site": "https://www.mun.ca",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ca-memorial-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана принимаются диплом академического лицея или аттестат об общем среднем образовании; обязательные предметы — английский, математика, лабораторная наука (биология, химия или физика), обществознание или иностранный язык и один предмет по выбору.",
+        "source_url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/uzbekistan/",
+        "excerpt": "Uzbekistan General admission requirements Credential Diploma of Academic Lyceum or Certificate of General Secondary Education Required subject areas English Mathematics * Laboratory Science * (Biology, Chemistry, or Physics) Social Studies or Modern/Classical Language * Elective",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-memorial-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Минимум для Узбекистана — средняя оценка 4 по обязательным предметам старших классов, каждый сдан; на отдельных факультетах может требоваться выше.",
+        "source_url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/uzbekistan/",
+        "excerpt": "Grade requirement Minimum average of 4 in the required subject areas at the senior level, with a passing grade in each subject. … A higher admission average and/or supplementary information may be required as part of the faculty-specific admissions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-memorial-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "После экзаменов нужно прислать почтой или курьером в Office of the Registrar заверенный перевод итогового аттестата с оценками и заверенную копию оригинала; также — официальный результат теста по английскому.",
+        "source_url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/international-high-school-curriculum-requirements/uzbekistan/",
+        "excerpt": "Certified translation of your official final diploma/certificate, including grades, and a certified copy of the document in its original language sent by post or courier to the Office of the Registrar . … Official English proficiency test result.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-memorial-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — от 6.5, reading и writing не ниже 6; TOEFL iBT — от 4.5, reading и writing от 4.0; Duolingo — от 115.",
+        "source_url": "https://www.mun.ca/undergrad/admissions/i-want-to-apply/english-proficiency-tests/",
+        "excerpt": "Duolingo English Test (DET) Requirement: A minimum overall score of 115. … A minimum overall band score of 6.5 on the IELTS Academic or IELTS Academic for UKVI, with at least a band 6 in reading and writing. … A minimum score of 4.5 overall on the TOEFL iBT or TOEFL iBT Home Edition, with a minimum of 4.0 in reading and writing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-memorial-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Школьникам на осенний семестр нужно подать до March 1, чтобы участвовать в ранних вступительных стипендиях; иностранцам советуют подавать минимум за 12 недель до начала семестра.",
+        "source_url": "https://www.mun.ca/undergrad/admissions/admission-deadlines/",
+        "excerpt": "High school students applying for the fall semester must apply by March 1 to be considered for early entrance scholarships. … International applicants are advised to apply at least 12 weeks before the start of their intended semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ca-memorial-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение для новых иностранных студентов с осени 2026 — $22,500 (для канадцев — $6,750); медстраховка для иностранцев — $548.",
+        "source_url": "https://www.mun.ca/undergrad/money-matters/",
+        "excerpt": "International Students New students as of fall 2026 $6,750 $6,750 $22,500 … Health Insurance $525 (Canadian students, includes dental) 1 $548 (international students)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

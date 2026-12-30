@@ -1,0 +1,2462 @@
+[
+  {
+    "key": "jp-utokyo",
+    "name": "University of Tokyo",
+    "aliases": [
+      "The University of Tokyo",
+      "UTokyo",
+      "Todai",
+      "Tokyo University",
+      "東京大学",
+      "東大",
+      "Токийский университет",
+      "Тодай",
+      "Токийский государственный университет",
+      "Tokio universiteti",
+      "UTokyo College of Design",
+      "College of Design UTokyo"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.u-tokyo.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-utokyo-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Новый англоязычный колледж UTokyo College of Design (набор 2027): Route B — для поступающих с IB, International A-Levels или другими стандартными тестами своей страны; ограничений по гражданству нет ни на одном пути.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/admissions/",
+        "excerpt": "Route B – is for people who wish to use other standardized tests and qualifications designated by the University of Tokyo (e.g. International Baccalaureate, International A-Levels, or other tests that are standard in your country) There are no nationality restrictions for either route.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "College of Design, набор 2027, Route B: подача онлайн с 15 октября по 5 ноября 2026 года (17:00 по Японии); решения о зачислении — 20 февраля 2027 года. Подача на 2027 год закрыта.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "Application Period: From October 15 at 9:00 AM to November 5 at 5:00 PM, 2026 (JST) … February 20, 2027 ▼ Admission Decisions",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "College of Design (Route B): ожидаемый уровень английского — TOEFL iBT выше 80 (для тестов до 21 января 2026; по новой шкале — выше 4), IELTS Academic выше 6.0, Duolingo выше 110.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "TOEFL (Test of English as a Foreign Language) Greater than 80 iBT® test, including Home Edition (tests taken before January 21,2026) Greater than 4 (tests taken on and after January 21,2026) IELTS (International English Language Test Greater than 6.0 System) Academic Module, including IELTS online … Duolingo English Test Greater than 110",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "College of Design (Route B): из стандартизированных тестов ожидается SAT (RW+Math) 1480 или выше; суперскор не принимается.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "An ERW -M test score or a digital We do not accept Superscore. … SAT: SAT RW-M test score of 1480 or",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно 12 лет школьного образования; при системе короче 12 лет — плюс подготовительный курс в Японии, назначенный MEXT. Отдельно указано, что MEXT признаёт некоторые 11-летние школьные системы отдельных стран достаточными для поступления в вузы Японии.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "Completed an education system less than 12 years in length and a Japanese preparatory education course designated by the Minister of Education, Culture, Sports, Science and Technology (MEXT). … Note: MEXT approves some 11 -year formal school education systems in specific countries as eligible for admission to universities in Japan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "College of Design: второй этап — индивидуальное онлайн-интервью на английском, около 30 минут; для набора 2027 — один день с 13 по 22 января 2027 года.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": " Second Screening: Interview in English ➢ Interviews will be conducted online. … They will be given an individual online interview of approximately 30 minutes. Each applicant will be assigned one date between January 13 to January 22, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "College of Design: плата за обучение — 642 960 иен в год (на 2026 год, двумя платежами).",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "2) Annual tuition fee (as of 2026): JPY 642,960 (in two installments)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "College of Design: стипендия по нужде (Needs-Based Scholarship) — 2 400 000 иен в год плюс сумма вступительного взноса и перелёт в Японию в одну сторону, до пяти лет; подать могут все, независимо от пути и гражданства.",
+        "source_url": "https://design.adm.u-tokyo.ac.jp/wp-content/themes/u-tokyo-design/assets/documents/Application_Guidelines_2027_Route_B.pdf",
+        "excerpt": "JPY 2,400,000 per year ⚫ Amount equivalent to the admission fee (1st year only) ⚫ One -way travel expenses to Japan (*only for residents from overseas) … ⚫ Maximum of five years ⚫ All applicants may apply for this scholarship regardless of the Route or nationality",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Японоязычные программы, особый отбор для иностранцев на свои средства (第1種), набор апреля 2027: нужно сдать все нужные предметы EJU (июнь или ноябрь 2026), на японском или английском языке экзамена.",
+        "source_url": "https://www.u-tokyo.ac.jp/content/400291798.pdf",
+        "excerpt": "② 独立行政法人日本学生支援機構が実施する日本留学試験（2026年6月、2026 年11月実施のいずれか）の所定の科目を全て受験していること（日本語・英語 いずれの出題言語でも受験可）。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Японоязычные программы, отбор для иностранцев на свои средства (第1種), набор 2027: подача 1–7 декабря 2026 года, экзамены 25 февраля и 4 марта 2027 года.",
+        "source_url": "https://www.u-tokyo.ac.jp/content/400291798.pdf",
+        "excerpt": "3 出願期間 2026年12月1日(火)から12月7日(月)まで 12月7日(月)17時必着。(日本時間) … 第1種 (私費留学生) 試験期日 2027 年 2 月 25 日(木)、3 月 4 日(木)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-utokyo-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Японоязычные программы (отбор 第1種, набор 2027): нужен TOEFL iBT или IELTS Academic, сданный за 2 года до начала подачи (с 1 декабря 2024 по 30 ноября 2026).",
+        "source_url": "https://www.u-tokyo.ac.jp/content/400291798.pdf",
+        "excerpt": "※１ TOEFL iBT又はIELTS（国際英語能力テスト。アカデミックモ ジュール）を出願開始日前2年以内（2024年12月1日～2026年11 月30日）に受験すること。",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-kyoto",
+    "name": "Kyoto University",
+    "aliases": [
+      "Kyoto iUP",
+      "Kyoto University International Undergraduate Program",
+      "KyotoU",
+      "Kyodai",
+      "京都大学",
+      "京大",
+      "Киотский университет",
+      "Университет Киото",
+      "Киото университет",
+      "Kioto universiteti",
+      "Kyoto universiteti"
+    ],
+    "country": "JP",
+    "city": "Киото",
+    "site": "https://www.kyoto-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-kyoto-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Kyoto iUP (бакалавриат для иностранцев, набор октября 2027): подача только через онлайн-систему Kyoto iUP, с 2 ноября по 3 декабря 2026 года (17:00 по Японии). Приём на 2027 год закрыт.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/apply/",
+        "excerpt": "Applications must be submitted through the Online Application System . … Online Application System ( Only available during the application period : from November 2 until December 3, 2026 (5 p.m.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Kyoto iUP, набор 2027: результаты первого этапа — 5 февраля 2027, итоги после интервью — 6 апреля 2027 года.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Notification of the First Screening Result February 5, 2027 … Notification of the Second Screening Result April 6, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Kyoto iUP: если школьная программа короче 12 лет, подать можно, только если MEXT признаёт её равной 12-летнему образованию.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/faq/eligibility/",
+        "excerpt": "I completed a school curriculum lasting less than 12 years in my home country. Am I eligible to apply? A If the curriculum is recognized as equivalent to 12-year formal education by the Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT), you are eligible to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Kyoto iUP: минимального балла по английскому нет; типичные баллы принятых — TOEFL iBT 90 (4.5 по шкале 1–6) или IELTS 6.5.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Although there is no specific minimum score for the English proficiency requirement, the following are typical scores of successful candidates: TOEFL iBT: 4.5 (1–6 scale) / 90 (0–120 scale) IELTS: 6.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Kyoto iUP: результат хотя бы одного стандартизированного теста из списка вуза обязателен для всех; SAT и EJU принимаются, если сданы не позже 7 ноября 2026 года (набор 2027).",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Submission of official score/grade reports for one or more of the standardized tests is mandatory for all applicants. … SAT (Scholastic Assessment Test) EJU (Examination for Japanese University Admission for International Students) Requirements The results of tests taken on or before November 7, 2026, are acceptable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Kyoto iUP: японский при подаче не нужен; за время программы студенты должны выучить японский до уровня, достаточного для профильных занятий на японском в последние два года.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "No Japanese Language Proficiency Required Japanese language proficiency is not required at the time of application. … acquire sufficient Japanese language proficiency to attend specialized lectures and pursue advanced studies in Japanese in their final two years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Kyoto iUP, набор 2027: второй этап — онлайн-интервью на английском с 1 по 16 марта 2027 года для прошедших отбор документов.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Second Screening: Interview (March 1–March 16, 2027) Shortlisted applicants will be interviewed online. … The interview is conducted in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Kyoto iUP: на бакалавриате вступительный взнос 282 000 иен и плата 535 800 иен в год; для вступительного взноса доступно полное освобождение, для платы — полное или частичное.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Undergraduate Course JPY 282,000 Full waiver available JPY 535,800 (Annual) Full or partial waivers available",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Kyoto iUP: всем студентам доступны стипендии с полным освобождением от вступительного взноса и полным или частичным освобождением от платы на 4,5 года; на подготовительном курсе — пособие до 120 000 иен в месяц.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Scholarships that include full admission fee waivers and full or partial tuition fee waivers for four-and-a-half years are available for all Kyoto iUP students. … Additionally, a monthly allowance of up to JPY 120,000 per month is provided to all Kyoto iUP students during the six-month preparatory course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyoto-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Kyoto iUP: в октябре 2027 года будет принято 40 студентов.",
+        "source_url": "https://www.iup.kyoto-u.ac.jp/Application_Guidelines_for_October_2027_Enrollment.pdf",
+        "excerpt": "Number of Places 40 students will be admitted in October 2027.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-osaka",
+    "name": "The University of Osaka",
+    "aliases": [
+      "Osaka University",
+      "University of Osaka",
+      "Handai",
+      "大阪大学",
+      "阪大",
+      "Осакский университет",
+      "Университет Осаки",
+      "Осака университет",
+      "Osaka universiteti",
+      "HUS International Undergraduate Degree Program",
+      "Human Sciences International Undergraduate Degree Program"
+    ],
+    "country": "JP",
+    "city": "Осака",
+    "site": "https://www.osaka-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-osaka-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычная программа Human Sciences (HUS), набор октября 2027: онлайн-регистрация с 1 декабря 2026 по 5 января 2027 года, документы почтой — до 8 января 2027 года.",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "We will be accepting online registrations from December 1, 2026 through January 5, 2027. … All application documents must arrive by January 8, 2027 by post.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Программа HUS: нужно 12 лет школы; если стандартная школьная программа страны короче 12 лет, нужен подготовительный курс, назначенный MEXT. В списке квалификаций по странам для Узбекистана указан аттестат «O'rta Ma'lumot To'g'risida Shahodatnoma».",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "because the standard school education curriculum of that country consists of less than 12 years, applicants need to have completed a pre- university preparatory education course required for admission to Japanese universities as designated by MEXT. … Uzbekistan ・O'rta Ma'lumot To'g'risida Shahodatnoma (Certificate of Completed Secondary Education)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Программа HUS: минимум TOEFL iBT 4.5 (или 85, если тест сдан до 20 января 2026) или IELTS Academic 6.5 (как правило, ни одна часть ниже 6.0).",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "TOEFL iBT A minimum score of 4.5 (or 85 if you took the test on or before January 20, 2026) … IELTS Academic A minimum score of 6.5 is required (generally no component score below 6.0).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Программа HUS: нужно подать официальные результаты любых сданных стандартизированных вступительных тестов для поступления в вуз.",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "4) Results of standardized tests for university admission Submit official scores of any standardized academic test for university entrance that you have taken.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Программа HUS: часть поступающих могут пригласить на интервью — очно или через интернет; результаты отбора — 26 марта.",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "Some applicants may be invited for an interview if we want more information or clarification. … The interview can be face-to-face or via an internet interface. … The result of the screening (and the interview for interviewed applicants) will be announced on March 26.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат: плата 535 800 иен в год (267 900 за полугодие), вступительный взнос 282 000 иен, экзаменационный сбор 17 000 иен.",
+        "source_url": "https://www.osaka-u.ac.jp/en/campus/tuition/tuition.html",
+        "excerpt": "Category Tuition Fee per year Tuition Fee per half year … Undergraduate Student ¥535,800 ¥267,900 ¥282,000 ¥17,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Программа HUS: для иностранцев ожидаются конкурсные стипендии до и после зачисления; после поступления можно подать на освобождение от платы.",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "We expect a number of competitive scholarship opportunities to become available for international students both before and after enrollment. … Students can also apply for tuition waivers after joining the program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-osaka-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Программа HUS набирает лишь небольшое число студентов.",
+        "source_url": "https://iudp.hus.osaka-u.ac.jp/wp-content/uploads/2026/07/2027-HUS-Application-Guidelines.pdf",
+        "excerpt": "This program currently enrolls only a small number of students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-tohoku",
+    "name": "Tohoku University",
+    "aliases": [
+      "Tohoku Gateway College",
+      "Gateway College Tohoku",
+      "Tohoku FGL",
+      "Future Global Leadership Program",
+      "東北大学",
+      "Университет Тохоку",
+      "Тохоку",
+      "Тохоку университет",
+      "Университет Тохоку в Сендае",
+      "Tohoku universiteti"
+    ],
+    "country": "JP",
+    "city": "Сендай",
+    "site": "https://www.tohoku.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-tohoku-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Gateway College (новый англоязычный бакалавриат, набор осени 2027, для иностранцев): подача через систему TAO с 15 декабря 2026 (полдень по Японии) до 14 января 2027 (полдень).",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "(2) Application Period Noon (JST), 2026.12.15 (Tue) ～ Noon (JST), 2027.01.14 (Thu) Applications must be submitted through TAO during the application submission period.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Gateway College (осень 2027): нужно 12 лет школьного образования вне Японии или квалификация, признанная MEXT равной; тем, кто прошёл 12-летнюю программу за 11 лет или меньше (по любой причине), нужно до подачи связаться с приёмной комиссией.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "(A) You have completed a 12-year curriculum of school education outside Japan, or have an academic qualification recognized as equivalent by the Minister of Education, Culture, Sports, Science and Technology of Japan. … in 11 years or less, due to a skipped grade, early graduation, or any other reason, you must contact the Admissions Division",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Gateway College (осень 2027): минимум IELTS Academic 6.0, TOEFL iBT 80 (4.0 для тестов с января 2026), Duolingo 110.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "IELTS Academic (Including IELTS Online) Overall Band 6.0 We do not accept IELTS Indicator and IELTS One Skill Retake scores. TOEFL iBT® TEST (Including Home Edition) 80 *4.0 for tests conducted in January 2026 or later … Duolingo English Test 110",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Gateway College (осень 2027): нужны результаты одной академической системы (IB, A Level, AP, SAT, ACT или EJU); для SAT рекомендуемый итог — 1400 и выше, суперскор не принимается.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "Applicants must submit results from only one academic qualification system (e.g., IB, A Level, AP, SAT, ACT, or EJU). … ⮚ Option 1: Standardized Tests Examination Recommended Scores/Grades Remarks SAT, Digital SAT Total score of 1,400 or higher We do not accept Superscores",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Gateway College, трек Humanities & Social Sciences: от поступающих с иностранным образованием ожидается японский на уровне CEFR B1 или выше.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "International and Japanese students with educational backgrounds outside of Japan who wish to apply for Humanities & Social Sciences Track are expected to demonstrate Japanese language proficiency at CEFR B1 level or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Gateway College (осенний набор, для иностранцев): второй этап — письменный экзамен и интервью полностью на английском и онлайн; набор октября 2027 — подача 15 декабря – 14 января, второй этап 21–22 февраля, итоги 24 марта 2027.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/",
+        "excerpt": "2nd Stage Screening (Written Exam + Interview) entirely in English, all online … December 15-January 14 APPLY ↓ February 5 1st Stage Screening ↓ February 21-22 2nd Stage Screening ↓ March 24 Announcement of successful applicants ↓ October 2027 ENROLLMENT",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Gateway College: плата для иностранных студентов — 450 000 иен за семестр (900 000 иен в год), сумма может измениться.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "International Students: 450,000 JPY / semester (900,000 JPY / year) *subject to change",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "С 2027 года — новая стипендия для иностранцев: сумма, равная полной или половине платы, для лучшей трети студентов по итогам второго этапа отбора или учёбы.",
+        "source_url": "https://admissions.tohoku.ac.jp/en/adcms/wp-content/uploads/2026/08/ApplicationGuideGWC2027Fall.pdf",
+        "excerpt": "(3) New Financial Support System for International Students A new scholarship system will be established from 2027, offering an equivalent to full or half tuition fees to the top one-third students selected based on their 2nd stage screening performance or academic achievements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tohoku-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Gateway College: квота осеннего набора для иностранных студентов — 90 мест (весенний набор для выпускников японских школ — 88).",
+        "source_url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/",
+        "excerpt": "Quota 88 students 90 students Intended for Domestic students (Japanese secondary school curriculum) International students",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-nagoya",
+    "name": "Nagoya University",
+    "aliases": [
+      "Nagoya University G30",
+      "Nagoya G30",
+      "Nagoya University Global 30",
+      "Meidai",
+      "名古屋大学",
+      "名大",
+      "Нагойский университет",
+      "Университет Нагои",
+      "Нагоя университет",
+      "Nagoya universiteti"
+    ],
+    "country": "JP",
+    "city": "Нагоя",
+    "site": "https://www.nagoya-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-nagoya-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "G30 (англоязычный бакалавриат, набор октября 2027): первый раунд — 2–19 ноября 2026; второй раунд (для открытых в нём программ) — с 5 января до 21 января 2027 года (полдень по Японии).",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "Admission Round Starts Deadline First Round November 2, 2026, 9:00 (JST or UTC +9) November 19, 2026, 12:00 noon (JST or UTC +9) January 5, 2027, 9:00 January 21, 2027, 12:00 noon Second Round … January 5, 2027, 9:00 to All Available Programs January 21, 2027, 12:00 noon",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "G30: нужна 12-летняя школьная программа или программа, признанная MEXT; к признанным относится среднее образование не короче 11 лет, приравненное MEXT к японской старшей школе.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "a 12-year curriculum by September 30, 2027, in an education institution located in a foreign country*1 … which is equivalent to a Japanese high school education designated by MEXT and meet the following criteria: (1) The applicant must complete an 11-year (or more) curriculum.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "G30: минимум IELTS Academic 6.0, TOEFL iBT 80 (4.0 по шкале с января 2026), Duolingo 110.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "IELTS (Academic Module) Overall band score of 6.0 One Skill Retake is acceptable … TOEFL iBT: Overall score of 80 (PreJanuary 2026 scoring system) or 4.0 (Post-January 2026 scoring system) … Duolingo English Test (DET) 110 and above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "G30: SAT, ACT, EJU или другие стандартизированные тесты не обязательны, но настоятельно рекомендуются.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "Although not compulsory, applicants are highly recommended to submit SAT, ACT, EJU or some other standardized tests scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "G30: все документы — на английском или с заверенной копией английского перевода и оригиналом; перевод заверяет нотариус.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "All application documents must be in English or submitted together with a certified true copy of English translation and the original document. Those documents must be translated and verified by a notary and attest the quality or accuracy of the translation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "G30: на интервью (через Zoom) приглашают только прошедших отбор документов; на естественно-научных и инженерных программах — интервью и устный экзамен.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/upload/2027_admission_requirements_en.pdf",
+        "excerpt": "Only shortlisted applicants will be invited for an interview / oral examination via Zoom. … For science and engineering programs, the interview will consist of a personal interview and an oral examination.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата — 535 800 иен в год независимо от гражданства; регистрационный взнос при зачислении — 282 000 иен.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/tuition/",
+        "excerpt": "Tuition fee, regardless the nationality of students, is JPY535,800 per academic year … Annual Tuition Fee JPY 535,800 Non-Refundable Registration Fee One time payment at admission JPY 282,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-nagoya-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "G30 Undergraduate Scholarship: полное покрытие платы на 4 года и 500 000 иен в сумме за 4 года.",
+        "source_url": "https://admissions.g30.nagoya-u.ac.jp/studentlife/scholarships/",
+        "excerpt": "G30 Undergraduate Scholarship Scholarship Tuition The tuition will be fully covered for 4 years. … Annual Stipend The total of 500,000 yen will be provided for 4 years.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-kyushu",
+    "name": "Kyushu University",
+    "aliases": [
+      "Kyushu University International Undergraduate Programs",
+      "Kyudai",
+      "九州大学",
+      "九大",
+      "Университет Кюсю",
+      "Кюсю",
+      "Кюсюский университет",
+      "Kyushu universiteti"
+    ],
+    "country": "JP",
+    "city": "Фукуока",
+    "site": "https://www.kyushu-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-kyushu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычные инженерные программы (набор октября 2027): онлайн-заявка открывалась 7 декабря 2026 года, документы должны были прийти почтой до 17:00 17 декабря 2026 года. Приём на 2027 год закрыт.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "You can access the online application system from 10 a.m., December 7, 2026, until 5 p.m. … The application documents must be received by the Admission Division of the Student Affairs Department at Kyushu University by 5 p.m., December 17, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно 12 лет школы вне Японии (или эквивалент, признанный MEXT); при школьном образовании короче 12 лет — плюс подготовительный курс в Японии, признанный MEXT.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "Completed or expected to complete 12 years of schooling outside Japan by September 30, 2027 (*1) (or equivalent, as recognized by the Japanese Minister of Education, Culture, Sports, Science and Technology). … completed in less than 12 years, and also have completed or are expected to complete a Japanese preparatory course",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные инженерные программы: минимум TOEFL iBT 4.0 (новая шкала) или IELTS Academic 6.5; от теста освобождают при 4 и более годах обучения на английском в средней школе.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "TOEFL iBT : the minimum overall score is 4.0. … (B) IELTS * Submit your official IELTS (Academic Module) test report or IELTS online. … The minimum overall band requirement for application is as follows: 6.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Инженерные программы: минимальные требования к профильным экзаменам — для Electrical Engineering and Computer Science SAT Math 710 (или ACT Math 31); в других программах встречается SAT Math 740.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "Program Electrical Engineering and Computer Science Examination Minimum Requirement Required Subjects EJU Mathematics (Course2) and Physics Both minimum scores must be above average SAT Reasoning Test/Digital SAT Mathematics 710 ACT (with/without writing) Mathematics 31 … SAT Reasoning Test/Digital SAT Mathematics 740",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Второй этап — онлайн-интервью в Zoom с академическими вопросами по выбранной программе; для набора 2027 — один из дней с 24 февраля по 4 марта 2027 года.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "Academic questions related to the program for which the applicant has applied will be asked during the interview. … The interview will be conducted online using the Zoom meeting system. … Tentative schedule for the interview: One of the days between February 24, 2027 and March 4, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата — 267 900 иен за семестр, вступительный взнос — 282 000 иен; иностранцам при выполнении условий в первый год даётся освобождение от половины платы (133 950 иен за семестр).",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "Enrollment Fee 282,000 JPY … Exemption of Half Tuition You are entitled to receive an exemption of half tuition for the first year (two semesters) if you hold a foreign nationality only and meet ALL of the following four conditions … Tuition 1st year (per semester) Original Amount After Exemption 267,900 JPY 133,950 JPY",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kyushu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Kyushu University International Undergraduate Scholarship: до десяти принятых на октябрьский набор (кроме стипендиатов MEXT) могут получать 60 000 иен в месяц.",
+        "source_url": "https://www.kyushu-u.ac.jp/f/66827/ENG_2027_Application%20Instruction.pdf",
+        "excerpt": "Kyushu University International Undergraduate Scholarship Up to ten successful applicants in our undergraduate programs for the October admission (excluding MEXT Scholarship recipients) may receive this scholarship. … (b) Amount of monthly allowance: 60,000 JPY per month",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-hokkaido",
+    "name": "Hokkaido University",
+    "aliases": [
+      "Hokkaido University ISP",
+      "Integrated Science Program Hokkaido",
+      "Hokudai",
+      "北海道大学",
+      "Университет Хоккайдо",
+      "Хоккайдский университет",
+      "Хоккайдо университет",
+      "Hokkaido universiteti"
+    ],
+    "country": "JP",
+    "city": "Саппоро",
+    "site": "https://www.hokudai.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-hokkaido-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Integrated Science Program (ISP, англоязычная программа для иностранцев на свои средства, набор октября 2027): онлайн-регистрация с 12 по 20 ноября 2026 года. Приём на 2027 год закрыт; итоги — 23 марта 2027.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "1. Online Registration Period: November 12, 2026 (Thu.) at 10:00 a.m. – November 20, 2026 (Fri.) at 5:00 p.m. (JST) … 12. Notification of Successful Applicants (1) Schedule March 23, 2027 (Tue.) at 3:00 p.m. (JST) (expected)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "ISP: нужно 12 лет школы вне Японии; допускается и школьное образование, приравненное к японской старшей школе, продолжительностью 11 лет и больше, если оно отвечает требованиям MEXT.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "12 years of school education in a country other than Japan by September 30, 2027 (see Note 1 on page 4). … (and deemed to be equivalent to 11 years or more of school education completed in that country and which fulfill the requirements designated by the Japanese Minister of Education, Culture, Sports, Science and Technology)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "ISP: если не было 4 и более лет обучения на английском — TOEFL iBT от 4 (или от 79 по шкале 0–120), IELTS Academic от 6.0 или Duolingo от 110.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "・ TOEFL-iBT (including Home Edition): Band Score 4 or higher, or 79 or higher on a scoring scale of 0-120 … ・ IELTS (Academic Module): 6.0 or higher … ・ Duolingo English Test: 110 or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "ISP: на первом этапе оценивают школьные оценки, баллы стандартизированных тестов и рекомендательное письмо; требований к предметам и оценкам для подачи нет.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "In the First Stage Selection, knowledge and comprehension in subjects offered in secondary education are reviewed through grades in secondary school, standardized test scores and a Letter of Recommendation. … There are no subject and grade requirements for application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "ISP: второй этап — онлайн-интервью (для набора 2027 — с 16 февраля по 2 марта 2027), где проверяют английский, мышление и базовые знания математики и естественных наук.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "In the Second Stage Selection, thinking and self-expression skills, communication skills in English, initiative as well as basic knowledge and comprehension in mathematics and natural sciences are reviewed through an interview. … between February 16, 2027 (Tue.) – March 2, 2027 (Tue.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "ISP (бакалавриат): вступительный взнос 282 000 иен, плата 535 800 иен в год (суммы могут измениться).",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "15. Enrollment and Tuition Fees Enrollment fee Tuition fees Integrated Science Program (Bachelor’s Degree) ¥282,000 ¥535,800 (per year)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "ISP: всем студентам — полное освобождение от вступительного взноса и платы за первый семестр; дальше освобождение от платы на год или полгода по ежегодному отбору.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "The full waiver of the enrollment fee and tuition fee for the first semester is available to all ISP students … (ii) After the first semester, selection will be made on an annual basis, and tuition fees for one year or half a year will be waived.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hokkaido-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "ISP: документы на других языках (не английском и не японском) подаются с переводом на английский или японский от школы, посольства или другого госоргана.",
+        "source_url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf",
+        "excerpt": "Application Documents in any other language must be accompanied by an English or Japanese translation prepared by your school (including Japanese language schools), an embassy or other government agency.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-science-tokyo",
+    "name": "Institute of Science Tokyo",
+    "aliases": [
+      "Science Tokyo",
+      "Tokyo Institute of Technology",
+      "Tokyo Tech",
+      "Titech",
+      "ISCT",
+      "GSEP",
+      "Global Scientists and Engineers Program",
+      "東京科学大学",
+      "東京工業大学",
+      "東工大",
+      "Токийский технологический институт",
+      "Токийский институт науки",
+      "Tokyo Tech universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.isct.ac.jp",
+    "domains": [
+      "titech.ac.jp"
+    ],
+    "facts": [
+      {
+        "id": "jp-science-tokyo-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "GSEP (англоязычный инженерный бакалавриат, начало в апреле): подача — середина–конец августа; для набора апреля 2027 подача шла 12–21 августа 2026 года и уже закрыта.",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "Application period Mid to late August … Application period August 12 – August 21, 2026 Preliminary screening results September 16, 2026 Secondary screening September 28 – October 23, 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "GSEP: нужно 12 лет школы или окончание эквивалента японской старшей школы; подходит и признанный MEXT курс не короче 11 лет из списка MEXT.",
+        "source_url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=6186&contentsId=&contentsDataId=&prevId=&key=eecb10fc949e11a6165f52adba5dae93.pdf&fileName=gsep2027-applicationguide",
+        "excerpt": "(4) Applicants must have either completed (or be expected to complete) 12 years of primary education or graduated from the equivalent of Japanese high school prior to their arrival in Japan. … Are regarded as having completed a designated course of not less than 11 years as well as a course of a school corresponding to an upper secondary school",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "GSEP: нужен результат TOEFL iBT, TOEIC L&R или IELTS Academic, сданного не раньше чем за два года до последнего дня подачи.",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "A score report is considered valid only if the test is taken within two years prior to the last day of the application period. … TOEFL iBT (including TOEFL iBT Home Edition) *1 TOEIC L&R IELTS Academic (paper test) *2 IELTS Academic (computer-delivered test) *2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "GSEP с набора 2028 (отбор в 2027 году, предварительное объявление): SAT — вместе с AP по физике и химии, итог от 1480 и Math от 750; IB — диплом от 40 баллов; EJU на английском — Math Course 2 от 180.",
+        "source_url": "https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&pageId=6186&contentsId=&contentsDataId=&prevId=&key=2a1e1a863873f886b1a44e3807f2db92.pdf&fileName=announcement-admissionchangesAY2028",
+        "excerpt": "■ SAT ・Must be submitted together with physics and chemistry scores in AP or other tests. ・Total score of at least 1480 and at least 750 in Math. … ■ International Baccalaureate (IB) ・Hold an IB Diploma with an overall score of at least 40. … a score of at least 180 in Mathematics Course 2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "GSEP (набор апреля 2027): прошедших первый этап собеседует профессор GSEP, плюс письменный экзамен по школьной математике, физике и химии.",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "Applicants who pass the preliminary screening will be interviewed by a GSEP professor and take a written exam covering high school mathematics, physics, and chemistry.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "GSEP: экзаменационный сбор 17 000 иен, вступительный взнос 282 000 иен, плата 635 400 иен в год (суммы могут измениться).",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "Application Fee JPY 17,000 Enrollment Fee JPY 282,000 Annual Tuition JPY 635,400",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "GSEP: стипендиаты MEXT (по рекомендации вуза) не платят вступительный взнос и обучение и получают 120 000 иен в месяц четыре года.",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "Students who have been accepted for a MEXT scholarship will not be required to pay the enrollment fee or tuition. … Undergraduate MEXT scholarship recipients will receive a monthly stipend of JPY 120,000 for four (4) years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-science-tokyo-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "GSEP принимает 8 стипендиатов MEXT (до четырёх лет) и 10 иностранцев на свои средства.",
+        "source_url": "https://admissions.isct.ac.jp/en/013/undergraduate/programs/gsep",
+        "excerpt": "This program admits 8 Ministry of Education, Culture, Sports, Science and Technology (MEXT) scholarship recipients for up to four years, and 10 privately funded international students",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-waseda",
+    "name": "Waseda University",
+    "aliases": [
+      "Waseda",
+      "SILS Waseda",
+      "Waseda SILS",
+      "早稲田大学",
+      "早稲田",
+      "早大",
+      "Васэда",
+      "Васеда",
+      "Университет Васэда",
+      "Университет Васеда",
+      "Васеда университет",
+      "Vaseda",
+      "Vaseda universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.waseda.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-waseda-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Англоязычные бакалаврские программы есть на шести факультетах Васэды; заявление заполняется в онлайн-системе подачи.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/english/",
+        "excerpt": "Waseda University offers English-based degree programs at six undergraduate schools. … Create Application Form through the Online Application System",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычные программы, набор сентября 2027: подача с 10:00 7 января до 17:00 28 января 2027 года (по Японии).",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/english/",
+        "excerpt": "Application Period for 2027 September Entry 10:00 AM, Jan 7 , 2027 ～ 5:00 PM, Jan 28, 2027 (JST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычные программы: минимальный балл по английскому установлен только на School of Culture, Media and Society (JCulP); домашние версии тестов, например TOEFL Home Edition, не принимаются.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "Is there a minimum score requirement for the English proficiency test? Only the School of Culture, Media and Society (JCulP) sets a minimum score requirement for English proficiency tests. … English proficiency tests taken at home, such as TOEFL Home Edition, are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Нужен хотя бы один стандартизированный тест (SAT, ACT, IB, A-Level, национальные экзамены разных стран и др.); на инженерно-научные направления — SAT вместе с AP.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "Applicants need to submit at least one standardized test score. (Exception: SAT + AP for applicants to the Science and Engineering majors.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для англоязычных программ японский при подаче не нужен; для японоязычных программ (отбор для иностранцев) нужен высокий уровень японского, экзамены — на японском.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/japanese/",
+        "excerpt": "Applicants for the Japanese programs require high Japanese language proficiency to be able to read and understand application guidelines and take entrance examinations in Japanese.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Англоязычные программы: приезжать в Японию не нужно — отбор по документам и, если нужно, онлайн-интервью.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "For English-based undergraduate degree programs, applicants are not required to come to Japan as the assessment is based on document screening and, if applicable, online interviews.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за бакалавриат зависит от факультета — примерно 1,2–1,8 млн иен в год.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "Tuition fees vary by school and are approximately 1.2 to 1.8 million JPY per year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Все стипендии самой Васэды частичные, в основном за успехи; какую-либо стипендию получает примерно каждый четвёртый иностранный студент.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "All scholarships funded by Waseda University are partial, and most are merit-based. Approximately one in four of our international students receive some form of scholarship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Англоязычные программы: доля принятых — примерно от 20 до 45%, зависит от года и факультета.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/faq/",
+        "excerpt": "What is the acceptance rate? The acceptance rate is approximately 20% to 45%. It varies from year to year and from school to school.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-waseda-stats-2",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Средние баллы принятых на англоязычные программы: SAT — 1490.8 на School of Political Science and Economics, 1452 на SILS, 1432 на School of Social Sciences; IB — 38.9, 37.5 и 36.8 из 42 соответственно.",
+        "source_url": "https://www.waseda.jp/inst/admission/en/undergraduate/english/",
+        "excerpt": "Average Scores of Successful Applicants (SAT, ACT, IB) School Name SAT ACT (Composite) IB Diploma Program (including predicted grades) School of Political Science and Economics 1490.8 34.2 38.9/42 School of Social Sciences 1432 32.0 36.8/42 School of International Liberal Studies (SILS) 1452 33.2 37.5/42",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-keio",
+    "name": "Keio University",
+    "aliases": [
+      "Keio",
+      "Keio PEARL",
+      "PEARL Keio",
+      "Keio GIGA",
+      "慶應義塾大学",
+      "慶應",
+      "慶応",
+      "Кэйо",
+      "Кейо",
+      "Университет Кэйо",
+      "Университет Кейо",
+      "Университет Кэйо Гидзюку",
+      "Keio universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.keio.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-keio-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "PEARL (англоязычная экономика, набор сентября 2027): три периода подачи; период II — с 4 декабря 2026 до 15:00 27 января 2027 (итоги 4 марта 2027), период III — с 24 февраля до 7 апреля 2027 (по Японии).",
+        "source_url": "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
+        "excerpt": "II 10:00 a.m. on December 4, 2026 - 3:00 p.m. on January 27, 2027 (JST) 10:00 a.m. on March 4, 2027 (JST) III 10:00 a.m. on February 24, 2027 - 3:00 p.m. on April 7, 2027 (JST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "PEARL (набор 2027): прямо допускаются окончившие 11 и более лет обучения по школьной системе Узбекистана (а также Беларуси, Казахстана, России, Украины и др.) к 21 сентября 2027 года.",
+        "source_url": "https://www.keio.ac.jp/fixed-files/PEARL_ApplicationGuidebook_2027.pdf",
+        "excerpt": "(3) Those who, by September 21, 2027, have completed, or are expected to complete, 11 years or more of formal education in which the school curriculum is based on the system of Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, or Uzbekistan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "PEARL: результаты TOEFL iBT Home Edition и IELTS Online не принимаются.",
+        "source_url": "https://www.keio.ac.jp/fixed-files/PEARL_ApplicationGuidebook_2027.pdf",
+        "excerpt": "・ Results of TOEFL iBT® Home Edition and IELTS Online are NOT accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "PEARL: минимальных баллов IB, SAT, TOEFL и IELTS нет.",
+        "source_url": "https://www.keio.ac.jp/en/admissions/faculty/faq/pearl/",
+        "excerpt": "Are there minimum required IB, SAT, TOEFL®, and/or IELTS scores? No.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "PEARL: обязателен диплом IB (или прогноз) или SAT, плюс TOEFL iBT и/или IELTS Academic.",
+        "source_url": "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
+        "excerpt": "All applicants must submit one (or more) of the following: a. International Baccalaureate (IB) Diploma (or predicted grades) b. SAT scores … All applicants must submit either (or both) of the following as well: d. TOEFL iBT® scores e. IELTS Academic Module scores",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "PEARL: отбор только по документам, интервью нет; набирают около 100 студентов за три периода подачи.",
+        "source_url": "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
+        "excerpt": "(6) Admission quota Approximately 100 students through all three application periods (7) Screening Method Based solely on an evaluation of submitted materials. No interview is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "PEARL: вступительный взнос 200 000 иен; годовые академические платежи в 2027 учебном году — 1 358 350 иен.",
+        "source_url": "https://www.keio.ac.jp/fixed-files/PEARL_ApplicationGuidebook_2027.pdf",
+        "excerpt": "Admission fee 200,000 JPY … ・ The annual academic fees and expenses (for 2 semesters) for the PEARL in AY 2027 is 1,358,350 JPY.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-keio-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "PEARL: стипендии правительства Японии (MEXT) студентам PEARL не предоставляются; Кэйо предлагает свои стипендии студентам.",
+        "source_url": "https://www.keio.ac.jp/en/admissions/faculty/faq/pearl/",
+        "excerpt": "Are there any scholarships available for the PEARL students? Keio introduces a number of scholarships for its students. … *Japanese Government (MONBUKAGAKUSHO: MEXT) Scholarships are not available for the PEARL students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-apu",
+    "name": "Ritsumeikan Asia Pacific University",
+    "aliases": [
+      "APU",
+      "Ritsumeikan APU",
+      "APU Beppu",
+      "立命館アジア太平洋大学",
+      "Рицумейкан APU",
+      "Рицумэйкан APU",
+      "Азиатско-Тихоокеанский университет Рицумейкан",
+      "Азиатско-Тихоокеанский университет Рицумэйкан",
+      "Рицумейкан Азиатско-Тихоокеанский университет"
+    ],
+    "country": "JP",
+    "city": "Беппу",
+    "site": "https://www.apu.ac.jp",
+    "domains": [
+      "apu-admissions.jp"
+    ],
+    "facts": [
+      {
+        "id": "jp-apu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Бакалавриат: сведения для стипендии, эссе и рекомендацию нужно подать к сроку подачи заявления.",
+        "source_url": "https://apu-admissions.jp/en/faq/",
+        "excerpt": "For undergraduate consideration, submit the scholarship information, essay and recommendation by the application deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Набор 2027 (первый курс): нужна стандартная 12-летняя школа или альтернативный путь; прямо указана назначенная 11-летняя школьная программа Узбекистана (а также России, Казахстана и др.) — APU нужно подтвердить обстоятельства до подачи.",
+        "source_url": "https://apu-admissions.jp/en/",
+        "excerpt": "Complete a standard 12-year school curriculum or qualify through an alternative route before enrollment (April 1 or September 21, 2027). … Will you complete a designated 11-year standard curriculum in Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine or Uzbekistan? APU must confirm individual circumstances before you apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Первый курс на английской основе: минимум IELTS 6.0 (каждая часть от 5.5), TOEFL iBT 75 (или 4.0 по новой шкале), Duolingo 110.",
+        "source_url": "https://apu-admissions.jp/en/",
+        "excerpt": "English basis: minimum scores IELTS / IELTS Online: 6.0 (5.5) TOEFL iBT: 75 / 4.0 TOEIC L&R + S&W: 1540 Duolingo English Test: 110",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Первый курс на японской основе: минимум JLPT N1 — 100 баллов или N2 — 120, либо EJU «Японский язык»: чтение и аудирование 250 и письмо 30. Учиться можно на английской или японской основе.",
+        "source_url": "https://apu-admissions.jp/en/",
+        "excerpt": "Japanese basis: minimum scores JLPT N1: 100 / N2: 120; or EJU Japanese: reading plus listening/listening-reading 250 and writing 30. … Undergraduate students can study on an English or Japanese basis while learning the other language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Нужно пройти записанное (видео) интервью до срока подачи.",
+        "source_url": "https://apu-admissions.jp/en/faq/",
+        "excerpt": "You must also complete the recorded interview by the application deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027 на первый курс: плата 1 455 000 иен за первый год и 1 655 000 иен в год за 2–4 годы (до скидок).",
+        "source_url": "https://apu-admissions.jp/en/costs/",
+        "excerpt": "First year enrollment: year 1 1,455,000 First year enrollment: years 2–4 1,655,000 each year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-apu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "APU Tuition Reduction Scholarship для иностранцев: скидка на обучение 30, 50, 65, 80 или 100%; покрывает только плату за обучение, не вступительный взнос и не проживание.",
+        "source_url": "https://apu-admissions.jp/en/costs/",
+        "excerpt": "APU Tuition Reduction Scholarship for International Students Eligible applicants may receive a 30%, 50%, 65%, 80%, or 100% tuition reduction . … This covers tuition only, not the admission fee or living expenses.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-tiu",
+    "name": "Tokyo International University",
+    "aliases": [
+      "TIU",
+      "TIU E-Track",
+      "Tokyo International University E-Track",
+      "東京国際大学",
+      "Токийский международный университет",
+      "Tokio xalqaro universiteti",
+      "Tokyo xalqaro universiteti"
+    ],
+    "country": "JP",
+    "city": "Кавагоэ (префектура Сайтама)",
+    "site": "https://www.tiu.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-tiu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "E-Track (англоязычный бакалавриат), набор сентября 2027: раунд 1 — 18 ноября – 9 декабря 2026, раунд 2 — 27 января – 17 февраля 2027, раунд 3 — 17 марта – 7 апреля 2027 года.",
+        "source_url": "https://www.tiu.ac.jp/etrack/admissions/admissionschedule/",
+        "excerpt": "September 2027 Intake Application Period Payment of Enrollment Fee Payment of Tuition and Fees 1 Nov 18 – Dec 9, 2026 Feb 19, 2027 Feb 26, 2027 2 Jan 27 – Feb 17, 2027 Apr 16, 2027 Apr 23, 2027 3 Mar 17 – Apr 7, 2027 Jun 1, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "E-Track: подходит образование в стране с 11-летней программой, одобренной MEXT; в списке одобренных — Узбекистан (а также Россия, Казахстан, Беларусь, Украина и др., по состоянию на 21 августа 2023).",
+        "source_url": "https://www.tiu.ac.jp/etrack/wp-content/uploads/application_guideline_for_first_year.pdf",
+        "excerpt": "2. Complete an education in a country with an 11-year curriculum which has been approved by the Ministry of Education, Culture, Sports, Science and Technology (MEXT) of Japan. The standard curricula of the following countries have been approved: Belarus, Myanmar, Peru, Russia, Sudan, Uzbekistan, Ukraine and Kazakhstan (As of August 21, 2023).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "E-Track (первый курс): минимум IELTS Academic 6.0 (IELTS Indicator принимается, One Skill Retake — нет) или Duolingo 115.",
+        "source_url": "https://www.tiu.ac.jp/etrack/wp-content/uploads/application_guideline_for_first_year.pdf",
+        "excerpt": "Test 1 IELTS Academic Module (IELTS Indicator accepted) (IELTS One Skill Retake not accepted) Minimum Requirement Overall 6.0 … 6 Duolingo English Test 115",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Отбор на зачисление и стипендию идёт одновременно по документам; интервью не нужно, если TIU его отдельно не запросит.",
+        "source_url": "https://www.tiu.ac.jp/etrack/wp-content/uploads/application_guideline_for_first_year.pdf",
+        "excerpt": "Screening is performed both for admissions and scholarships simultaneously. There is no need for an interview unless otherwise requested by TIU.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027: вступительный взнос 250 000 иен; полная стоимость 4 лет (обучение и сборы) на BE/IR — 6 530 000 иен без скидки и до 1 530 000 иен при скидке 100%.",
+        "source_url": "https://www.tiu.ac.jp/etrack/wp-content/uploads/application_guideline_for_first_year.pdf",
+        "excerpt": "TIU Tuition and Fees for 1st Year Students Enrolling in 2027 ¥250,000 1 Enrollment Fee (one time) … 4-Year Total Tuition and Fees (1+2+3 combined) Major 0% 30% BE / IR ¥6,530,000 ¥5,030,000 ¥4,030,000 ¥2,530,000 ¥1,530,000 … - 21 - 50% 80% 100%",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "TIU tuition reduction scholarship: при подаче нужно указать «YES», чтобы участвовать; это единственная возможность подать на эту скидку.",
+        "source_url": "https://www.tiu.ac.jp/etrack/wp-content/uploads/application_guideline_for_first_year.pdf",
+        "excerpt": "All applicants are required to declare if they wish to apply for the TIU tuition reduction scholarship by selecting ‘YES’ or ‘NO’. … This is your only opportunity to apply for this scholarship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tiu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Поступающие из Узбекистана (а также Бангладеш, Мьянмы, Непала, Шри-Ланки, Пакистана) должны оплатить полную стоимость обучения и сборов за весь первый год до запроса COE (сертификата для визы).",
+        "source_url": "https://www.tiu.ac.jp/etrack/admissions/admissionschedule/",
+        "excerpt": "Alternative Payment Schedule for Applicants from Bangladesh, Myanmar, Nepal, Uzbekistan, Sri Lanka and Pakistan … Applicants of the above nationalities must pay the full amount of tuition and fees for the entire first year of study before applying for a COE.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-icu",
+    "name": "International Christian University",
+    "aliases": [
+      "ICU",
+      "ICU Tokyo",
+      "ICU Japan",
+      "国際基督教大学",
+      "Международный христианский университет",
+      "Международный христианский университет Японии",
+      "Xalqaro xristian universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио (Митака)",
+    "site": "https://www.icu.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-icu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём на английском (ELBA), набор сентября 2027: первый период (только Type A) — 6–14 января 2027; второй период (Type A и Type B) — 15–25 февраля 2027 года.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "Application Period Sept. 2027 1st Appl. Period Type A Sept. 2027 2 Appl. Period nd Type A Type B Start Deadline 10:00 on Jan. 6, 2027 23:59 on Jan. 14, 2027 10:00 on Feb. 15, 2027 23:59 on Feb. 25, 2027 … The first application period is only available for Type A applicants not for Type B applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "ICU прямо допускает окончивших 11 и более лет обучения по школьной системе Узбекистана (а также России, Казахстана, Беларуси, Украины и др.) — MEXT признаёт эти 11-летние системы равными японской старшей школе.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "(6) Have completed 11 years or more of formal education in which the high school curriculum is based on the system of Uzbekistan, Sudan, Belarus, Peru, Russia, Myanmar, Ukraine, or Kazakhstan. … whose 11-year education systems are officially recognized by the Ministry of Education, Culture, Sports, Science and Technology in Japan (MEXT)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Приём на английском (ELBA): минимум IELTS 6.5 или TOEFL iBT 79 (4.5 для тестов с 21 января 2026); с цикла 2028 минимумы планируют повысить.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/",
+        "excerpt": "◼ Minimum Requirements: IELTS TOEFL iBT Tests taken before January 20, 2026 Tests taken on or after January 21, 2026 6.5 79 4.5 … The minimum score requirements are scheduled to be raised starting with the 2028 admissions cycle.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "ELBA: поступающие с национальным аттестатом идут по Type B (документы + онлайн-интервью); можно вместо этого пойти по Type A, подав SAT или «ACT Plus Science and Writing» за последние пять лет — тогда отбор только по документам, без интервью.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "Applicants who would otherwise fall under Type B may choose to apply under Type A by submitting valid “SAT” or “ACT Plus Science and Writing” scores taken within the past five years, in which selection is conducted solely by documentary screening, without an interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "ELBA: Type B — для тех, кто не подходит под Type A, но окончил школу с правом поступления в вуз своей страны; Type B обязательно проходят онлайн-интервью.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "Type B: Applicants who do not meet the Type A criteria but have completed senior secondary education with qualifications for university entrance in their respective educational system must apply under Type B. … Type B applicants must be interviewed online in addition to documentary screening.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "ELBA: японский при подаче не нужен, но для выпуска обязательно пройти Japanese Language Program (JLP).",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/engdoc/",
+        "excerpt": "No Japanese language proficiency is required at the time of application; however, students admitted via the ELBA route must complete the Japanese Language Program (JLP) as part of graduation requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027–2028 учебный год: вступительный взнос 300 000 иен (только первый год), обучение 1 203 000 иен, сбор за помещения 354 000 иен; итого 1 857 000 иен за год.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "Matriculation fee (first year only) ¥300,000 Tuition (¥401,000 per term) ¥1,203,000 Facilities Fee (¥118,000 per term) ¥354,000 Annual Total: ¥1,857,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-icu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "ICU Peace Bell Scholarship (для выбравших ICU первым выбором, с высокими академическими перспективами и финансовой нуждой): покрывает вступительный взнос, взнос за общежитие, ежегодную плату за обучение и сбор за помещения.",
+        "source_url": "https://www.icu.ac.jp/en/admissions/undergraduate/images/UndergraduateAdmissionsGuide2027_Regular.pdf",
+        "excerpt": "ICU Peace Bell Scholarship Eligibility: Students applying to ICU as their first-choice university as First Year “Regular” Students who can demonstrate excellent personal character and high academic promise, and also financial need. Award amount: Matriculation Fee, On-Campus Dormitory Entrance Fee, annual Tuition and Facilities Fee",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-sophia",
+    "name": "Sophia University",
+    "aliases": [
+      "Sophia University Tokyo",
+      "Sophia FLA",
+      "Sophia University Faculty of Liberal Arts",
+      "Jochi Daigaku",
+      "上智大学",
+      "Университет София",
+      "Университет Софии",
+      "София университет",
+      "Университет София в Токио",
+      "Sophia universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.sophia.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-sophia-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts (англоязычная, набор осени 2027): второй период подачи — с 10 по 31 марта 2027 года через MyPage, документы — до 23:59 7 апреля 2027 года (по Японии).",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/",
+        "excerpt": "Second Application Period (For Both First-year Entry and Third-year Transfer Entry) Application Period (via MyPage) March 10, 2027, 10:00 a.m. ~ March 31, 2027, 11:59 p.m. (JST) Application Documents Submission Deadline April 7, 2027, 11:59 p.m. (JST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts: нужно 12 и более лет формального образования вне Японии, IB/A-Levels и т. п.; другие квалификации университет может признать индивидуально, если поступающему к зачислению исполнится 18 лет.",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/qual/",
+        "excerpt": "(2) Those who have completed, or are expected to complete, 12 years or more of formal education outside Japan … (5) Those who have been recognized individually by Sophia University as having qualifications equivalent to (1), (2), (3) or (4) and will reach the age of 18 at the time of entrance to Sophia University",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts: нужен TOEFL iBT или IELTS Academic; TOEFL Home Edition, TOEFL ITP и TOEFL Essentials не принимаются.",
+        "source_url": "https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/11/4de4503773d1148746c9094d456b1231.pdf",
+        "excerpt": "Applicants must prove their English proficiency by taking the TOEFL® iBT or the IELTS (Academic). … - TOEFL® Home Edition, TOEFL ITP® and TOEFL® Essentials™ are NOT accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts: все поступающие на первый курс подают SAT или ACT, кроме имеющих (или ожидающих) диплом IB или A Levels по трём предметам; минимального балла нет.",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/qual/",
+        "excerpt": "Important: All first-year applicants must submit either SAT or ACT scores (including the writing section), unless they have obtained (or are expected to obtain) an IB Diploma or UK GCE/International A Levels (three subjects), or have been pursuing a career for at least two years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Англоязычные программы: минимального GPA и минимальных баллов стандартизированных тестов для подачи нет.",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/faq/",
+        "excerpt": "Q4: Is there a minimum GPA to get accepted? A4: Having applicants coming from different regions and educational systems around the world, we do not require a minimum GPA. … A1: There is no minimum standardized test score requirements for application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts: решение о зачислении принимается по документам, поданным абитуриентом.",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/",
+        "excerpt": "Screening Decision on acceptance or rejection will be made based on screening of documents submitted by the applicant.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts (суммы 2026 учебного года): вступительный взнос 200 000 иен, плата за обучение 586 000 иен за семестр, плюс 30 000 и 129 000 иен сборов за семестр.",
+        "source_url": "https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/11/4de4503773d1148746c9094d456b1231.pdf",
+        "excerpt": "Entrance Fee 200,000 yen (once at matriculation) Semester Enrollment Fee 30,000 yen (Per semester) Tuition Fee 586,000 yen (Per semester) Education Enhancement Fee 129,000 yen (Per semester)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "До поступления можно подать на Sophia University New Student Scholarship (для всех гражданств).",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/pay_aid/",
+        "excerpt": "Scholarships that Students may apply for before entering Sophia University – Sophia University New Student Scholarship (For all nationalities)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-sophia-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Faculty of Liberal Arts: план набора на первый курс — 60 студентов на весенний набор, 80 на осенний, всего 140.",
+        "source_url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/number/",
+        "excerpt": "Number of Students to be Admitted First year Entry Spring Intake 60 students *Totaled across the First and Second Application Periods Autumn Intake 80 students Total 140 students",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-ritsumeikan",
+    "name": "Ritsumeikan University",
+    "aliases": [
+      "Ritsumeikan",
+      "Ritsumei",
+      "立命館大学",
+      "立命館",
+      "Рицумейкан",
+      "Рицумэйкан",
+      "Университет Рицумейкан",
+      "Университет Рицумэйкан",
+      "Ritsumeikan universiteti"
+    ],
+    "country": "JP",
+    "city": "Киото",
+    "site": "https://www.ritsumei.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-ritsumeikan-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Global Studies (GS) Major, набор сентября 2027: первый период подачи — 2 декабря 2026 – 12 января 2027, второй — 17 февраля – 9 марта 2027 года (те же даты у CRPS Major).",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/howto.html/?version=English",
+        "excerpt": "GS Major Enrollment Period Dates April 2027 1 2026/8/19 Wed - 2026/9/8 Tue September 2027 1 2026/12/2 Wed - 2027/1/12 Tue 2 2027/2/17 Wed - 2027/3/9 Tue … CRPS Major Enrollment Period Dates September 2027 1 2026/12/2 Wed - 2027/1/12 Tue 2 2027/2/17 Wed - 2027/3/9 Tue",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Англоязычные программы (набор 2027): подходит стандартное 11-летнее образование по программам стран, назначенных MEXT, — в списке прямо указан Узбекистан.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/aohb27.pdf",
+        "excerpt": "Have completed a standard 11-year education in one of the designated curriculums of countries specified by MEXT e.g., Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, Uzbekistan",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому зависит от программы: Global Studies (GS) — TOEFL iBT 76 (или 4 по новой шкале), IELTS Academic 6.0, Duolingo 110; CRPS — TOEFL iBT 72; GLA — IELTS 6.5 (каждая часть от 6.0).",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/howto.html/?version=English",
+        "excerpt": "IELTS Academic Module 6.5 with 6.0 in each component … GS Major TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 76 TOEFL iBT®Test 1-6 scale (Test taken from Jan. 21, 2026) 4 IELTS Academic Module 6.0 Duolingo English Test 110 CRPS Major TOEFL iBT®Test 0-120 scale (Test taken before Jan. 21, 2026) 72",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Англоязычные программы: результаты стандартизированных тестов (SAT, ACT и др.) или национальных вступительных экзаменов подавать не обязательно.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/aohb27.pdf",
+        "excerpt": "Submission of standardized test scores / national university entrance exam results is optional.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью (для прошедших отбор документов) проводится онлайн или по телефону; приезжать в университет не нужно.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/aohb27.pdf",
+        "excerpt": "Interviews will be either a web-based interview or a telephone interview. … Applicants do not need to come to Ritsumeikan University for the interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор 2027, Global Studies (GS) Major: вступительный взнос 200 000 иен, обучение 734 600 иен за семестр (1 469 200 в год со второго года); CRPS Major — 680 800 иен за семестр.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/financial_info/fees.html/",
+        "excerpt": "Fees for students enrolled in 2027 (UNIT: JPY) … GS Major 200,000 734,600 734,600 1,669,200 734,600 1,469,200 CRPS Major 200,000 680,800 680,800 1,561,600 680,800 1,361,600",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Tuition Reduction Scholarship для иностранцев: как правило, скидка не меньше 20%, лучшим — 50% или 100%; схема с 2028 учебного года пока не определена.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/aohb27.pdf",
+        "excerpt": "In principle, a tuition reduction of at least 20% is awarded, with 50% and 100% offered to the most outstanding applicants. … The Tuition Reduction scheme from the 2028 academic year onward is currently undecided.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-ritsumeikan-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Англоязычные программы (AO, набор 2027), всего мест на все периоды подачи: Global Studies — 12 на апрель и 34 на сентябрь, CRPS — 35 на сентябрь, GLA — 17 и 30.",
+        "source_url": "https://en.ritsumei.ac.jp/e-ug/apply/aohb27.pdf",
+        "excerpt": "Program GLA April 2027 Enrollment September 2027 Enrollment 17 30 JD Program 4 - GS Major 12 34 CRPS Major - 35 ISSE Course 24 - NOTES • • Numbers indicated are total places available for all application periods for 2027 enrollment",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-tsukuba",
+    "name": "University of Tsukuba",
+    "aliases": [
+      "Tsukuba University",
+      "UTsukuba",
+      "Tsukuba International Social Studies",
+      "筑波大学",
+      "筑波",
+      "Университет Цукубы",
+      "Цукубский университет",
+      "Университет Цукуба",
+      "Цукуба университет",
+      "Tsukuba universiteti"
+    ],
+    "country": "JP",
+    "city": "Цукуба",
+    "site": "https://www.tsukuba.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-tsukuba-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычная программа International Social Studies (набор сентября 2027): онлайн-подача была открыта с 21 октября по 19 ноября 2026 года (до 17:00 по Японии); зачисление — 1 сентября 2027.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "Online application is available from October 21 to November 19 (5:00 pm), 2026. … Enrollment Date September 1, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "International Social Studies: нужно 12 лет школы вне Японии к 31 августа 2027 года (или IB, A-Level и т. п.); не подходящие под эти категории могут пройти индивидуальную проверку права на подачу.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "1. Persons who have completed or are expected to complete a 12-year curriculum of formal school education (*1) in a country other than Japan by August 31, 2027 … those who take the individual eligibility screening conducted by the university and are regarded as eligible to apply for the program",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Social Studies, набор 2027: TOEFL iBT от 61 (тесты до 20 января 2026) или от 3.5 (с 21 января 2026), TOEIC L&R от 600, IELTS Academic от 5.0; с набора сентября 2028 требования к английскому планируют изменить.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "- TOEFL (iBT): [For tests taken before January 20, 2026] 61 or higher; [For tests taken on or after January 21, 2026] 3.5 or higher - TOEIC (Listening & Reading): 600 or higher - IELTS (Academic): 5.0 or higher … For enrollment from September 2028 onward, the required English proficiency levels are scheduled to be changed",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "International Social Studies: SAT, EJU и награды можно загрузить как дополнительные документы, показывающие сильные стороны.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "- You can upload other documents that show your strengths as a to Support Your candidate (SAT, EJU, awards, etc.) in PDF format.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Второй этап — индивидуальное интервью через Zoom для прошедших первый этап (для набора 2027 — с 26 февраля по 8 марта 2027 года); итоги — 25 марта 2027.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "Individual interviews will be conducted via Zoom or other teleconferencing system for applicants who have passed the first-stage screening. … Second-Stage Screening (Individual Interviews) February 26 to March 8, 2027 ▼ Announcement of Final Successful Applicants 10:00 am, March 25, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Вступительный взнос 282 000 иен; плата для иностранных студентов — 304 400 иен за семестр (608 800 иен в год).",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "The admission fee is JPY282,000. … ・Tuition fee (For international students) -Fall Semester (October – March): JPY 304,400 -Spring Semester (April – September): JPY 304,400 (Annual: JPY 608,800)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tsukuba-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Tsukuba Scholarship для студентов англоязычных программ с отличной успеваемостью — 60 000 иен в месяц (с сентября 2027 по март 2028); также есть полное или частичное освобождение от платы при финансовых трудностях.",
+        "source_url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/01_TISS_Application-guidelines-2027.pdf",
+        "excerpt": "A living allowance of ¥60,000 per month (From September 2027 to March 2028) … The university offers a full or partial tuition fee waiver for those students who are deemed to find it difficult to pay the tuition for financial reasons or who are in other unavoidable circumstances.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-hiroshima",
+    "name": "Hiroshima University",
+    "aliases": [
+      "Hiroshima University IGS",
+      "Integrated Global Studies Hiroshima",
+      "Hirodai",
+      "広島大学",
+      "広大",
+      "Университет Хиросимы",
+      "Хиросимский университет",
+      "Хиросима университет",
+      "Hiroshima universiteti"
+    ],
+    "country": "JP",
+    "city": "Хигаси-Хиросима",
+    "site": "https://www.hiroshima-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-hiroshima-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Англоязычная программа Integrated Global Studies (IGS): зачисление только в апреле (1 апреля 2027), осеннего набора нет; для поступающих из своей страны — системы A и B с онлайн-интервью (система B — 10 мест, подача в октябре).",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027",
+        "excerpt": "Date of Admission: April 1, 2027 IGS does not have September/October admission. … B Overseas Entrance Interview Examination for International and Japanese Applicants in November Application Guide and Application Forms 10 Applicants of all nationalities who take the examination within their own country Application: October",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "IGS, набор апреля 2027: последний открытый отбор — очное интервью в Хиросиме в феврале (система D), подача с 21 декабря 2026 до 17:00 6 января 2027 года.",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/news/102127",
+        "excerpt": "The application period for \"On Campus Entrance Interview Examination for International Applicants in February\" has started. … 【Application Period】 From: December 21 (Mon), 2026 To: January 6 (Wed), 2027, No later than 5 p.m.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "IGS: нужно 12 лет школы вне Японии к 31 марта 2027 года или квалификация, приравненная министром MEXT.",
+        "source_url": "https://www.hiroshima-u.ac.jp/system/files/281126/Main%20points%20of%20application%20guide_2027.pdf",
+        "excerpt": "(1) Persons who have completed, or who are expected to complete 12 years of school education in a country other than Japan by March 31, 2027, or those possessing equivalent academic qualifications specified by the Minister of Education, Culture, Sports, Science and Technology (Note 1).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IGS (системы A, B и D): минимум IELTS Academic 5.5 или TOEFL iBT 72 (4 по шкале 1–6).",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027",
+        "excerpt": "Selection System A, B and D Selection System C … 4) IELTS TM (Academic Module) 5.5 or above 4.0 or above … 6) TOEFL iBT® 72 or above (0-120 scale) 4 or above (1-6 scale)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "IGS: в системах A и B приезжать в Японию не нужно — интервью онлайн на английском.",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027",
+        "excerpt": "In the selection system A and B, applicants are not required to come to Japan for their interview. … The applicants are requested to take the online interview in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "IGS (бакалавриат): экзаменационный сбор 17 000 иен, вступительный взнос 282 000 иен, плата 535 800 иен в год.",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/fees-scholarships",
+        "excerpt": "Undergraduate students must pay the following application, enrollment, and tuition charges: Application Fee Enrollment Fee Tuition Fee JPY 17,000 JPY 282,000 JPY 535,800 (per year)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "IGS Scholarship: принятые иностранцы со студенческой визой (в том числе оформляющие её) получают в первый год стипендию — единовременно 300 000 иен.",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/fees-scholarships",
+        "excerpt": "Successful applicants who possess a nationality other than Japanese and have Ryugaku student visas, including those who have initiated the application process, are eligible for the first-year IGS Scholarship. … The scholarship amount is JPY 300,000 (one-time award).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hiroshima-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "IGS: несколько лучших поступающих рекомендуют на стипендию правительства Японии MEXT (по рекомендации университета).",
+        "source_url": "https://www.hiroshima-u.ac.jp/en/igs/fees-scholarships",
+        "excerpt": "A few selected outstanding applicants will be recommended for the Japanese Government (MEXT*) scholarship (University Recommendation).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-hitotsubashi",
+    "name": "Hitotsubashi University",
+    "aliases": [
+      "Hitotsubashi",
+      "Hitotsubashi Daigaku",
+      "一橋大学",
+      "一橋",
+      "Хитоцубаси",
+      "Университет Хитоцубаси",
+      "Хитоцубаши",
+      "Университет Хитоцубаши",
+      "Hitotsubashi universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио (Кунитати)",
+    "site": "https://www.hit-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-hitotsubashi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Отбор для иностранцев на свои средства (японоязычные программы, набор апреля 2027): документы принимались с 9 по 18 ноября 2026 года; на 2027 год подача закрыта.",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "（1）出願期間 2026 年 11 月 9 日(月) ～ 2026 年 11 月 18 日(水) 必着",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно окончить 12 лет школы за рубежом к 31 марта 2027 года или иметь приравненное к этому образование, назначенное министром MEXT.",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "ア 外国において学校教育における 12 年の課程を 2027 年 3 月 31 日までに修了した者及び修了見込み の者又はこれらに準ずる者で文部科学大臣の指定し",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Обязателен EJU (японский, «Япония и мир», математика Course 1), сданный с 1-й сессии 2025 по 1-ю сессию 2026 года на японском или английском, с суммой не ниже 680 баллов (без письменной части японского).",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "(3) 独立行政法人日本学生支援機構が実施する「日本留学試験（日本語、総合科目、数学（コース 1））」 を、2025 年度第 1 回から 2026 年度第 1 回までに日本語又は英語いずれかの言語により受験し、日本語 （記述を除く）、総合科目、数学（コース 1）の合計点が 680 点以上である者",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен TOEFL iBT, сданный с 1 февраля 2025 по 31 октября 2026: не ниже 48 баллов (тесты до 20 января 2026) или band 3 и выше (тесты с 21 января 2026).",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "(2) 2025年2月1日から2026年10月31日にTOEFL（iBT）を受験しており、2026年1月20日以前の試験で 48点以上、2026年1月21日以降の試験でバンドスコア3以上の成績を修め",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Итог — по собственному экзамену вуза по японскому (текст об обществе и культуре: письмо и понимание прочитанного) и поданным документам в совокупности.",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "学力試験〔日本語（※）〕の成績及び提出書類により総合的に判断して行います。 ※ 日本語は、社会・文化に関する論文等を示して、日本語の作文力、読解力などをみます。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение в 2027 учебном году — 321 480 иен за полугодие (весенний и осенний семестры); есть освобождение и отсрочка вступительного взноса и платы.",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "授業料の額 (入学後に納入) (注 1) 【2027 年度 前期分】 【2027 年度 後期分】 321,480 円 321,480 円 … なお、本学には、入学料及び授業料の免除・徴収猶予制度があります。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Отбор иностранцев на свои средства, 2026 год: 70 заявлений, 56 сдавали экзамен, приняты 22 (по факультетам коммерции, экономики, права и социологии; план — «несколько человек»).",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "(1) 2026年度 学部 商学部 経済学部 法学部 社会学部 合計 募集人員 若干名 若干名 若干名 若干名 若干名 志願者数(人) 23 22 6 19 70 受験者数(人) 20 15 5 16 56 合格者数(人) 8 6 2 6 22",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-hitotsubashi-stats-2",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Отбор иностранцев 2026 года: у принятых TOEFL iBT от 99 до 113 (коммерция), от 97 до 112 (экономика), от 96 до 110 (социология); EJU — от 701 до 765 (коммерция), от 711 до 762 (экономика), от 710 до 765 (социология). Для права баллы не раскрыты.",
+        "source_url": "https://juken.hit-u.ac.jp/admission/info/guidelines/files/R9ryuugaku_youkou.pdf",
+        "excerpt": "(3)2026年度 合格者のTOEFL(iBT)の最高点・最低点(素点) 学部 商学部 経済学部 法学部 社会学部 最高点 113 112 非公開 110 最低点 99 97 非公開 96 … (4) 2026年度 合格者の日本留学試験の最高点・最低点(素点) 学部 商学部 経済学部 法学部 社会学部 最高点 765 762 非公開 765 最低点 701 711 非公開 710",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-okayama",
+    "name": "Okayama University",
+    "aliases": [
+      "Okayama University Discovery Program",
+      "Discovery Program for Global Learners",
+      "Okadai",
+      "岡山大学",
+      "Университет Окаямы",
+      "Университет Окаяма",
+      "Окаямский университет",
+      "Окаяма университет",
+      "Okayama universiteti"
+    ],
+    "country": "JP",
+    "city": "Окаяма",
+    "site": "https://www.okayama-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-okayama-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Discovery Program for Global Learners (англоязычный бакалавриат), набор октября 2027, период 2: подача с 21 декабря 2026 по 8 января 2027 года (17:00 по Японии); 20 мест, японский не нужен.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "2027 October Intake only (PERIOD 2) Application period: December 21, 2026 – January 8, 2027 … Number of seats available for 2027 Admission April 2027 Intake* October 2027 Intake 25 students Application Period 1 15 students - Application Period 2 20 students *Japanese language proficiency is not required",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно 12 лет школы за рубежом или квалификация, признанная MEXT; окончившие меньше 12 лет должны также пройти официально назначенную подготовительную программу или курс.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "or be otherwise recognized as having equivalent qualifications as designated by the Ministry of Education, Culture, Sports, Science and Technology of Japan (hereafter, MEXT). … Applicants who have completed fewer than 12 years must also have completed an officially designated preparatory education program or training course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимальных баллов нет; нужно подать результат хотя бы одного теста английского (Cambridge, EIKEN, GTEC, IELTS, TEAP, TOEFL iBT, TOEIC и др.).",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "The Discovery Program does not have minimum requirement scores. … Applicants must submit scores from one or more of the following tests: Cambridge English/The EIKEN Test in Practical English Proficiency ( )/GTEC Advanced or GTEC Basic or GTEC CBT/IELTS/TEAP/TOEFL iBT/TOEIC Listening & Reading Test",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Если сдавали стандартные для своей страны вступительные тесты (например, SAT или ACT), нужно приложить копии официальных результатов.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "Applicants who have taken standardized exams typically used for university admissions in their country, such as the SAT or ACT, please submit photocopies of official results.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Вместо письменного экзамена — онлайн-интервью на английском (Microsoft Teams и т. п.), около 20–30 минут.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "The Discovery Program conducts interviews in English (and Japanese where applicable) in lieu of a written entrance examination. … Interviews will be conducted online via Microsoft Teams (an online meeting tool) or a similar application. … Interviews will take approximately 20-30 minutes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранных студентов — 1 339 500 иен в год (ожидаемо), но всем иностранцам Discovery Program её снижают до уровня японских студентов.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "For International Students* Annual Tuition Fee : ¥1,339,500 (expected) … For all international students in the Discovery Program for Global Learners, tuition reductions will be provided to bring their tuition to the same level as Japanese students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-okayama-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Полное освобождение от платы или стипендии запланированы только для студентов с особо выдающейся успеваемостью; стипендий на вступительный взнос университет не даёт.",
+        "source_url": "https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/bosyuyoko/gdpenglish2027.pdf",
+        "excerpt": "In addition, only students with particularly outstanding academic performance will be eligible for planned full tuition waivers or scholarships. … The university does not offer scholarships to cover the admission fee.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-kuas",
+    "name": "Kyoto University of Advanced Science",
+    "aliases": [
+      "KUAS",
+      "KUAS Kyoto",
+      "Kyoto University of Advanced Science KUAS",
+      "京都先端科学大学",
+      "Киотский университет передовых наук",
+      "Университет передовых наук Киото",
+      "Kioto ilg'or fanlar universiteti"
+    ],
+    "country": "JP",
+    "city": "Киото",
+    "site": "https://www.kuas.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-kuas-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычные программы (инженерия, биоэкология, бизнес), набор сентября 2027: подача с 1 октября 2026 до полудня 26 февраля 2027 года (по Японии); результат — через 1–4 недели после подачи.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/ug-timeline/",
+        "excerpt": "Dates and Deadlines for September 2027 Enrollment Application Application Open October 1, 2026, 12:00 a.m. (JST) Application Close February 26, 2027, 12:00 p.m. (JST) Results One to four weeks after application submission",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kuas-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Окончившие 11-летнюю программу, признанную MEXT, могут подавать; по данным на 21 августа 2023 MEXT признаёт 11-летние программы Узбекистана, Казахстана, России, Беларуси, Украины и др.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/ug-faq/",
+        "excerpt": "Applicants who have completed an 11-year curriculum recognized by the Japanese Ministry of Education, Culture, Sports, Science, and Technology (MEXT) are eligible to apply. As of August 21, 2023, MEXT recognizes 11-year national education curricula in Belarus, Kazakhstan, Myanmar, Peru, Russia, Sudan, Ukraine, and Uzbekistan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kuas-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум TOEFL iBT 80 (4 по новой шкале; MyBest принимается), IELTS Academic 6.0 или Duolingo 120.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/",
+        "excerpt": "Internet-based (iBT): 80 (4 on new scale) KUAS accepts MyBest™. … International English Language Testing System (IELTS) Academic overall band score: 6.0 … Duolingo English Test Total: 120",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kuas-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Все поступающие подают хотя бы один стандартизированный тест; суперскор SAT/ACT принимается.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/ug-faq/",
+        "excerpt": "Do I need to take any standardized test to apply to KUAS? Yes. All applicants are required to submit at least one standardized test score. … Are ACT/SAT Superscores accepted? Yes, Superscores are accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kuas-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Инженерия, первый год: вступительный взнос 200 000 иен, плата за каждый семестр 1 022 500 иен, членские сборы 49 500 иен; итого 2 294 500 иен.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/tuition/",
+        "excerpt": "Undergraduate Programs Engineering First-Year Tuition and Fees Breakdown … Admission Fee School Fees for the First Semester Association Fees School Fees for the Second Semester 200,000 JPY 1,022,500 JPY 49,500 JPY 1,022,500 JPY Total: 2,294,500 JPY",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kuas-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Super KUAS-E Scholarship для бакалавриата: стипендия 1 200 000 иен в год плюс полное освобождение от платы за обучение и вступительного взноса; подача — в тот же период, что и заявление.",
+        "source_url": "https://www.kuas.ac.jp/en/admission/scholarship/",
+        "excerpt": "For Undergraduate Applicants Super KUAS-E Scholarship KUAS Academic Excellence Scholarship (formerly KUAS-E Scholarship) I II IV Stipend (for personal expenses) 1,200,000 JPY/year + School fees exemption 100% + Admission fee exemption 100% … Application Period Same as the admission application period",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-doshisha",
+    "name": "Doshisha University",
+    "aliases": [
+      "Doshisha",
+      "Doshisha ILA",
+      "Institute for the Liberal Arts Doshisha",
+      "同志社大学",
+      "同志社",
+      "Университет Досися",
+      "Досися",
+      "Университет Дошиша",
+      "Дошиша",
+      "Doshisha universiteti"
+    ],
+    "country": "JP",
+    "city": "Киото",
+    "site": "https://www.doshisha.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-doshisha-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Institute for the Liberal Arts (ILA, англоязычный бакалавриат), набор сентября 2027: подача с 12 января по 9 февраля 2027 года, результаты — 21 апреля 2027.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/application.html",
+        "excerpt": "September 2027 Entry Application period: January 12 - February 9, 2027 Notification of Results: April 21, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "ILA: нужно 12 лет школы вне Японии; 11 лет школьного образования принимаются только для стран, назначенных MEXT.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/requirements.html",
+        "excerpt": "Applicants should have completed twelve (12) years of school education (including successful graduation from an accredited high school) outside Japan … Formal primary and secondary school education for a total of eleven (11) years is acceptable only in those countries designated by the Japanese Ministry of Education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "ILA: минимум TOEFL iBT 85 (тесты до 20 января 2026) или 4.5 (после 21 января 2026), IELTS Academic 6.5 или Duolingo 120.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/requirements.html",
+        "excerpt": "・Applicants who took the test before January 20, 2026, must have achieved a total score of at least 85. ・Applicants who took the test after January 21, 2026, must have achieved a total score of at least 4.5. … IELTS (Academic Module) 6.5 or above. … Duolingo English Test (overall score) 120 or above.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "ILA: обычно у принятых IB от 32, SAT от 1300, ACT от 25 или три GCE A level.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/index.html",
+        "excerpt": "(typically students accepted to the ILA have an IB score of 32 or above, a SAT score of 1300 or above, an ACT score of 25 or above, or three GCE A levels)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "ILA: после подачи документов нужно в течение нескольких дней записать серию коротких видео-интервью.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/index.html",
+        "excerpt": "Immediately after receiving your application and supporting documents, you will be asked to submit a series of short, recorded videos within a period of a few days.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "ILA, набор 2027: вступительный взнос 200 000 иен; обучение 824 000 иен в первый год и 1 024 000 иен со второго; сбор за помещения 170 000 иен в год; итого 1 194 000 иен в год.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/fees_scholarships.html",
+        "excerpt": "Undergraduate First Year Students (2027 Entry) 1st year 2nd year 3rd year 4th year Admission Fee 200,000 - - - Tuition 824,000 1,024,000 1,024,000 1,024,000 Facilities Fee 170,000 170,000 170,000 170,000 Total 1,194,000 1,194,000 1,194,000 1,194,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-doshisha-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Doshisha Merit Scholarship: студенты со студенческой визой могут получить скидку на обучение (категории S, A или C); все поступающие рассматриваются автоматически.",
+        "source_url": "https://ila.doshisha.ac.jp/ila/en/admissions/fees_scholarships.html",
+        "excerpt": "Students with a “Student Visa” may receive a tuition reduction (Category S,Category A or Category C). All applicants are automatically considered for these scholarships.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-aiu",
+    "name": "Akita International University",
+    "aliases": [
+      "AIU",
+      "AIU Akita",
+      "Akita International",
+      "国際教養大学",
+      "Международный университет Акиты",
+      "Международный университет Акита",
+      "Университет Акита",
+      "Akita xalqaro universiteti"
+    ],
+    "country": "JP",
+    "city": "Акита",
+    "site": "https://web.aiu.ac.jp",
+    "domains": [
+      "aiu.ac.jp"
+    ],
+    "facts": [
+      {
+        "id": "jp-aiu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "International Examination (набор сентября 2027): 5 мест, обязательство зачислиться при приёме (binding); подача документов — с 1 по 26 октября 2026 года, приём на 2027 год закрыт.",
+        "source_url": "https://admission.aiu.ac.jp/wp/wp-content/uploads/2026/08/2027-International-Admissions-Examination-Guide.pdf",
+        "excerpt": "Exam Name International Examination Enrollment Date September 2027 Number of Seats Available 5 Binding Commitment Application Commitment Type (Accepted applications agree to cancel all other applications and enroll at AIU) … Deadline for submission of October 1, 2026 required documents – October 26, 2026 (*Must arrive by the deadline)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "International Examination: если стандартная школьная программа страны короче 12 лет, нужно добрать до 12 лет общего образования учёбой в вузе (к 31 августа 2027 года).",
+        "source_url": "https://admission.aiu.ac.jp/wp/wp-content/uploads/2026/08/2027-International-Admissions-Examination-Guide.pdf",
+        "excerpt": "3) Completed a total of 12 years of school education in a country or region where the standard school curriculum consists of fewer than 12 years by subsequently completing additional education at a higher educational institution",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Examination: минимальный уровень английского — например, TOEFL iBT 61 (3.5 по шкале 1–6) или IELTS 6.0.",
+        "source_url": "https://admission.aiu.ac.jp/wp/wp-content/uploads/2026/08/2027-International-Admissions-Examination-Guide.pdf",
+        "excerpt": "TOEFL iBT® (※1 ※4) Minimum English Proficiency Requirements Total Score (0-120) Band Score (1-6) Submission Method 61 Photocopies are acceptable 3.5 … IELTSTM(※2 ※4) 6.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "International Examination: отбор — индивидуальное онлайн-интервью на английском через Zoom по мотивационному письму и другим документам.",
+        "source_url": "https://admission.aiu.ac.jp/wp/wp-content/uploads/2026/08/2027-International-Admissions-Examination-Guide.pdf",
+        "excerpt": "The selection process will consist of an individual interview conducted online in English via Zoom. … The interview will be based on the applicant’s Statement of Purpose and other submitted materials.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Вступительный взнос 423 000 иен (282 000 для жителей префектуры Акита), плата за обучение 896 000 иен в год.",
+        "source_url": "https://web.aiu.ac.jp/en/undergraduate/tuition/",
+        "excerpt": "Matriculation Fee (One-time Payment) Students from Akita Prefecture: 282,000 yen Other students: 423,000 yen Annual Tuition 896,000 yen",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "В AIU есть программа освобождения от платы для студентов с финансовыми трудностями.",
+        "source_url": "https://web.aiu.ac.jp/en/undergraduate/tuition/",
+        "excerpt": "AIU has a tuition waiver program for students who encounter difficulties affording tuition fees because of financial situations, natural disasters, etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-aiu-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Examination: нужно быть готовым зачислиться в случае приёма и иметь сертификат английского не ниже уровня Eiken Pre-1.",
+        "source_url": "https://admission.aiu.ac.jp/en/ug/international/",
+        "excerpt": "Applicants must be able to commit to enrolling if admitted and must hold an English proficiency certification equivalent to Eiken Pre-1 or higher.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-meiji",
+    "name": "Meiji University",
+    "aliases": [
+      "Meiji",
+      "Meiji University SGJS",
+      "School of Global Japanese Studies Meiji",
+      "明治大学",
+      "明大",
+      "Университет Мэйдзи",
+      "Университет Мейдзи",
+      "Мэйдзи университет",
+      "Мейдзи университет",
+      "Meiji universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио",
+    "site": "https://www.meiji.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-meiji-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "English Track факультета School of Global Japanese Studies, набор сентября 2027: онлайн-подача с 4 по 17 февраля 2027 года, документы — до 24 февраля 2027 (16:59 по Японии); интервью — 22 мая 2027.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/admissions.html",
+        "excerpt": "February 4, 2027, 3:00 pm to February 17, 2027, 2:59 pm (JST) … Deadline for Application Documents, Including English Proficiency Test and Standardized Test Official Score Reports February 24, 2027, 4:59 pm (JST) … 2nd Screening Interview May 22, 2027 (JST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "SGJS English Track: если школьное образование страны короче 12 лет, после него нужно окончить подготовительный курс в Японии, признанный MEXT (к 19 сентября 2027).",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "(h) If the duration of the country's formal education (primary and secondary education) is less than 12 years, the applicant must complete a university preparatory course authorized by the Ministry of Education, Culture, Sports, Science and Technology, Japan, after completing formal education in their country, by September 19, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "SGJS English Track: TOEFL iBT от 80 (тесты до 21 января 2026) или от 4 (новая шкала), IELTS от 6.0; TOEFL Home Edition и IELTS Online не принимаются.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "Approved Tests Required Score(s) 80 or above TOEFL iBT 1 *Home Edition NOT accepted. before January 21, 2026 or 4 or above 6.0 or above *IELTS Online NOT accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "SGJS English Track: второй этап — онлайн-интервью для прошедших отбор документов.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "Interview Screening (online) *Interviews will be offered to applicants who pass the 1st Screening.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "SGJS English Track: план набора — 10 студентов.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "School Department Enrollment capacity School of Global Japanese Studies Department of Global Japanese Studies 10 students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "SGJS, набор 2027: вступительный взнос 200 000 иен; обучение 544 000 иен за осень 2027, затем 1 090 500 иен (2028), 1 095 500 (2029), 1 100 500 (2030), плюс сборы.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "Academic year Fall 2027 2028 2029 2030 Item ― Admission fee ― ― 200,000 Tuition fee 1,090,500 1,095,500 1,100,500 544,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-meiji-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Программа снижения платы (Tuition Assistance (Reduction) Program) доступна только при статусе «Student»; граждане Японии и люди с другим статусом пребывания подать на неё не могут.",
+        "source_url": "https://www.meiji.ac.jp/cip/english/undergraduate/nippon/englishtrack/glqts00000002hta-att/a1793259032270.pdf",
+        "excerpt": "Successful applicants who have Japanese nationality, any dual nationality which includes Japanese, or Japanese residence status other than \"Student\" cannot apply for the \"Tuition Assistance (Reduction) Program.\"",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-kobe",
+    "name": "Kobe University",
+    "aliases": [
+      "Kobe Daigaku",
+      "神戸大学",
+      "Университет Кобе",
+      "Кобе университет",
+      "Кобэ университет",
+      "Университет Кобэ",
+      "Kobe universiteti"
+    ],
+    "country": "JP",
+    "city": "Кобе",
+    "site": "https://www.kobe-u.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-kobe-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Юридический факультет, особый отбор иностранцев на свои средства (обучение на японском, набор апреля 2027): документы принимаются только почтой с 21 декабря 2026 по 6 января 2027 года (17:00, должны прийти к сроку).",
+        "source_url": "https://www.law.kobe-u.ac.jp/pdf/undergraduate/exam/gaikokujin_yoko_2027.pdf",
+        "excerpt": "２．出 願 期 間 令 和 8 年 12 月 21 日 (月 )～ 令 和 9 年 1 月 6 日 (水 )17 時 （ 必 着 ） 出願書類の受付は，郵送によるもののみとし，直接持参しても受理しません。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kobe-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Юридический факультет (отбор иностранцев): нужно 12 лет школы за рубежом (с окончанием до 31 марта 2027) или приравненное образование, назначенное министром MEXT.",
+        "source_url": "https://www.law.kobe-u.ac.jp/pdf/undergraduate/exam/gaikokujin_yoko_2027.pdf",
+        "excerpt": "① 外 国 に お い て 学 校 教 育 に お け る 12 年 の 課 程 を 修 了 し た 者 （ 令 和 9 年 3 月 31 日 ま で に 修 了 見 込 みの者を含む） ②①に準ずる者で文部科学大臣の指定したもの",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kobe-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kobe-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Юридический факультет (отбор иностранцев, набор 2027): EJU 2026 года на японском — японский язык не ниже 360 баллов и сумма «Япония и мир» + математика (Course 1 или 2) не ниже 280.",
+        "source_url": "https://www.law.kobe-u.ac.jp/pdf/undergraduate/exam/gaikokujin_yoko_2027.pdf",
+        "excerpt": "日 本 語 （ 記 述 ， 読 解 ， 聴 解 ・ 聴 読 解 ） 360 点 以 上 ， か つ ， 総 合 科 目 及 び 数 学 （ コ － ス 1 又 は コ － ス 2） の 合 計 点 280 点 以 上 の 成 績 の 者",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kobe-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Юридический факультет (отбор иностранцев): отбор по письменному экзамену по японскому (сочинение), собеседованию, аттестату, баллу TOEFL iBT и результатам EJU; сочинение — 25 февраля 2027 года.",
+        "source_url": "https://www.law.kobe-u.ac.jp/pdf/undergraduate/exam/gaikokujin_yoko_2027.pdf",
+        "excerpt": "本 学 部 が 実 施 す る 日 本 語 能 力 を 試 す 筆 答 試 験 （ 作 文 ） と 面 接 ， 成 績 証 明 書 ， TOEFL-iBT の ス コ ア 及び日本留学試験成績を総合して選考を行います。 … 筆答試験（作文） 令 和 9 年 2 月 25 日 （ 木 ）",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-kobe-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат: экзаменационный сбор 17 000 иен, вступительный взнос 282 000 иен, плата 535 800 иен в год.",
+        "source_url": "https://www.kobe-u.ac.jp/en/campus-life/tuition/about/",
+        "excerpt": "Entrance Examination Fee Admission Fee Tuition Fees Undergraduates ￥17,000 ￥282,000 ￥535,800 / year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "jp-tufs",
+    "name": "Tokyo University of Foreign Studies",
+    "aliases": [
+      "TUFS",
+      "Tokyo University of Foreign Studies TUFS",
+      "東京外国語大学",
+      "東京外大",
+      "Токийский университет иностранных языков",
+      "Токийский университет иностранных исследований",
+      "Tokio xorijiy tillar universiteti"
+    ],
+    "country": "JP",
+    "city": "Токио (Футю)",
+    "site": "https://www.tufs.ac.jp",
+    "domains": [],
+    "facts": [
+      {
+        "id": "jp-tufs-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "School of Japan Studies, English-Speaker Track (набор апреля 2027, с возможностью стипендии MEXT): подача через онлайн-форму с 31 августа по 4 сентября 2026 года (15:59 по Японии); на 2027 год закрыта.",
+        "source_url": "https://www.tufs.ac.jp/english/admission/degree/undergraduate_program/sjsj3.html",
+        "excerpt": "The Applicant must upload the application materials via the \"Online Application Form\" during the Application Period from 12:00AM on August 31, 2026 to 3:59PM on September 4, 2026 (Japan Standard Time).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "English-Speaker Track School of Japan Studies: обучение на английском и японском, набор — 10 студентов; есть возможность стипендии правительства Японии (MEXT).",
+        "source_url": "https://www.tufs.ac.jp/documents/english/admission/degree/undergraduate_program/1_1_J3_Admission_Information_2027.pdf?ver=26062301",
+        "excerpt": "School of Japan Studies Entrance Examination (English-Speaker Track) <with Japanese Government (MEXT) scholarship opportunity> … Language of Instruction English and Japanese Intake 10 Students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "English-Speaker Track: нужен сертификат английского не ниже CEFR B2.",
+        "source_url": "https://www.tufs.ac.jp/documents/english/admission/degree/undergraduate_program/1_1_J3_Admission_Information_2027.pdf?ver=26062301",
+        "excerpt": "applicants must submit proof that they possess at least a B2 level of English proficiency, as defined by the CEFR (Common European Framework of Reference for Language).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-school-3",
+        "field": "school",
+        "level": "bachelor",
+        "text": "English-Speaker Track: при школе короче 12 лет подходят только окончившие не меньше 11 лет обучения и выполнившие другие условия MEXT (курс, назначенный MEXT).",
+        "source_url": "https://www.tufs.ac.jp/documents/english/admission/degree/undergraduate_program/1_1_J3_Admission_Information_2027.pdf?ver=26062301",
+        "excerpt": "This restriction applies only to individuals who have completed an education of at least 11 years in a country in which high school requires less than 12 years to complete and who have satisfied other conditions set by MEXT.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-interview-2",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "English-Speaker Track: прошедшие отбор документов проходят онлайн-интервью.",
+        "source_url": "https://www.tufs.ac.jp/documents/english/admission/degree/undergraduate_program/1_1_J3_Admission_Information_2027.pdf?ver=26062301",
+        "excerpt": "Those who pass the initial screening will advance to the second screening, which is carried out in the form of an online interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Экзаменационный сбор 17 000 иен, вступительный взнос 282 000 иен, плата 535 800 иен в год (суммы 2026 учебного года).",
+        "source_url": "https://www.tufs.ac.jp/documents/english/admission/degree/undergraduate_program/1_1_J3_Admission_Information_2027.pdf?ver=26062301",
+        "excerpt": "Study Period April 2027 – March 2031 Application Fee JPY 17,000 Admission Fee JPY 282,000 (as of 2026 Academic Year) Tuition JPY 535,800 per year (as of 2026 Academic Year)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Отбор иностранцев на свои средства (факультеты языка и культуры и международного общества, набор 2027): подача шла с 8 по 16 октября 2026 года; на 2027 год закрыта.",
+        "source_url": "https://www.tufs.ac.jp/documents/admission/exam/01_2027_shihiryu_yoko.pdf",
+        "excerpt": "【私費外国人留学生選抜】 出願期間 2026 年(令和8年)10 月8日(木)~10 月 16 日(金)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Отбор рассчитан на иностранцев, уже владеющих японским на высоком уровне и знающих основы о Японии; нужны результаты EJU (японский язык и «Япония и мир»).",
+        "source_url": "https://www.tufs.ac.jp/documents/admission/exam/01_2027_shihiryu_yoko.pdf",
+        "excerpt": "・本試験は、外国の学校等で教育を受け、すでに高度な日本語運用能力と日本についての基礎知識を備えた外国の 国籍をもつ学生(日本国の永住許可を得ていないもの)を対象とします。 ・出願に際し、日本学生支援機構が実施する日本留学試験(日本語及び総合科目)の成績が必要です。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен результат одного из тестов английского по четырём навыкам (Cambridge, Eiken, GTEC, IELTS, TEAP, TOEFL iBT, TOEIC L&R/S&W) на момент подачи.",
+        "source_url": "https://www.tufs.ac.jp/documents/admission/exam/01_2027_shihiryu_yoko.pdf",
+        "excerpt": "(2) 英語4技能の資格・検定試験である、ケンブリッジ英語検定、実用英語技能検定、GTEC、IELTS、TEAP、TOEFL iBT、TOEIC L&R/TOEIC S&W(※)のいずれかを受験し、出願時にそのスコアを提出できること。",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно 12 лет школы за рубежом (с окончанием до 31 марта 2027) или приравненное образование, назначенное министром MEXT.",
+        "source_url": "https://www.tufs.ac.jp/documents/admission/exam/01_2027_shihiryu_yoko.pdf",
+        "excerpt": "(1) 外国において学校教育における 12 年の課程を修了した者及び 2027 年(令和9年)3月 31 日までに修了見込 みの者(注1)、又はこれに準ずる者で文部科学大臣の指定し",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-school-2",
+        "field": "school",
+        "level": "all",
+        "text": "Список MEXT иностранных школьных программ, приравненных к японской старшей школе, включает среднее образование Узбекистана (дата начала — 15 марта 2017 года); он распространяется на окончивших курс с этой даты.",
+        "source_url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1395423.html",
+        "excerpt": "Foreign school's course name Date to start application … Courses of \" Shikora Suredoneva Oburazovanya \" (secondary education) in the Republic of Uzbekistan March 15, 2017 … (Those who completed the relevant courses on or after the above dates are covered.)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "jp-tufs-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Факультет языка и культуры: сочинение на тему, данную на экзамене, и собеседование по мотивационному письму и отчёту о деятельности.",
+        "source_url": "https://www.tufs.ac.jp/documents/admission/exam/01_2027_shihiryu_yoko.pdf",
+        "excerpt": "・言語文化学部では、その場で与えられた課題について小論文を書きます。面接では、大学入学志望理由書、活動 報告書などをもとにした質疑を行います。",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

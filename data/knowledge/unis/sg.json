@@ -1,0 +1,906 @@
+[
+  {
+    "key": "sg-nus",
+    "name": "National University of Singapore (NUS)",
+    "aliases": [
+      "NUS",
+      "National University of Singapore",
+      "NUS Singapore",
+      "Национальный университет Сингапура",
+      "Сингапурский национальный университет",
+      "Нац университет Сингапура",
+      "Singapur Milliy Universiteti",
+      "Singapur milliy universiteti"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.nus.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-nus-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Минимальные баллы (обновлено в декабре 2026): SAT — не ниже 1450 в сумме; каждый экзамен AP — не ниже 4; ACT — Composite 33 и Writing 8.",
+        "source_url": "https://nus.edu.sg/oam/docs/default-source/international-qualifications/academic-tests.pdf",
+        "excerpt": "Academic Tests Requirements Updated as of December 2026 … SAT Minimum Scores Validity: 5 Years … 1450 Reading and Writing … AP Minimum Scores 4 … The minimum scores are 33 for ACT Composite and 8 for ACT Writing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nus-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если для школьного документа нужен тест по английскому: IELTS Academic — не ниже 6.5 в целом и по Reading и Writing (IELTS Indicator не принимают); TOEFL iBT — не ниже 4.5 (новая шкала) в целом и по Reading и Writing.",
+        "source_url": "https://www.nus.edu.sg/oam/docs/default-source/international-qualifications/english-tests.pdf",
+        "excerpt": "Depending on their high school qualification, applicants may be required to submit English language proficiency test scores as part of their admission application. … Overall, Reading and Writing: … At least 6.5 each … IELTS Indicator and One Skill Retake not accepted. … At least 4.5 each",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nus-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для поступивших в 2026/2027 (S$ в год, с GST): Computing — 18 050 для иностранцев с MOE Tuition Grant и 39 700 для иностранцев не из АСЕАН без гранта; Business — 21 150 и 33 400; Humanities and Sciences — 18 050 и 36 650.",
+        "source_url": "https://www.nus.edu.sg/registrar/docs/default-source/administrative-policies-procedures/ugtuitioncurrent.pdf",
+        "excerpt": "Business7,8 9,700 13,550 21,150 22,200 33,400 Computing 8,300 11,600 18,050 21,400 39,700 … Humanities and Sciences 8,300 11,600 18,050 21,400 36,650",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nus-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "MOE Tuition Grant (снижает плату в NUS и других университетах Сингапура) доступен и иностранцам, но иностранные получатели обязаны после выпуска отработать 3 года по обязательству (bond).",
+        "source_url": "https://www.moe.gov.sg/financial-matters/tuition-grant-scheme",
+        "excerpt": "Eligible Singapore Citizens, Singapore Permanent Residents and international students can receive a Tuition Grant for selected full-time diploma and undergraduate courses at the Institutes of Higher Learning. … Tuition Grant recipients who are Singapore Permanent Residents or international students must serve a 3-year bond after graduation.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-ntu",
+    "name": "Nanyang Technological University (NTU)",
+    "aliases": [
+      "NTU",
+      "Nanyang Technological University",
+      "NTU Singapore",
+      "Nanyang Tech",
+      "Наньянский технологический университет",
+      "Наньянгский технологический университет",
+      "Технологический университет Наньян",
+      "Nanyang texnologik universiteti"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.ntu.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-ntu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: для «всех прочих» иностранных квалификаций (не из списка NTU) окно подачи — 15 октября 2026 – 20 января 2027.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements",
+        "excerpt": "International qualifications/admission requirements Application status Application window All other international qualifications not listed below (including German Abitur, Turkish High School, New Zealand NCEA, Bangladesh HSC, Pakistan HSC, Iran High School Diploma etc.) Open 15 Oct 2026 - 20 Jan 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат Узбекистана (High School Certificate) не даёт прямого приёма: нужны оценки 4 и 5 по всем предметам и дополнительная квалификация.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "excerpt": "High School Certificate (Uzbekistan) No, required additional qualification (see below) Scores of 4 and 5 in all subjects in Certificate of Secondary Education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Дополнительная квалификация: оценки 4 и 5 минимум по 3 экзаменам AP (College Board), баллы AP должны прийти до 15 июля 2027; или не меньше 3 предметов GCE A-Level (UK).",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "excerpt": "Additional Qualification Applicants must attain a combination of grades 4 and 5 in at least 3 Advanced Placement (AP) Tests administered by the College Board . … IMPORTANT : The AP score must reach our office by 15 July 2027. … OR At least 3 GCE Advanced Level (UK) subjects with good passes",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Медалисты международных олимпиад (IMO, IPhO, IChO, IBO, IOI и др.) рассматриваются для прямого приёма более благоприятно на программы по профилю олимпиады.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "excerpt": "Direct Admission Medallists (Gold, Silver or Bronze) of International Science Olympiads Competitions in Biology (IBO), Chemistry (IChO), Physics (IPhO), Mathematics (IMO), Informatics (IOI), Astronomy (IAO), Astronomy and Astrophysics (IOAA), Artificial Intelligence (IOAI) and Nuclear Science (INSO) will be considered for admission more favourably",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Тест по английскому нужен, если школа не на английском: IELTS Academic — 6.5 в целом, Writing и Speaking по 6.5; TOEFL iBT — 90 (или 4.5 по новой шкале); SAT — 1250 (Reading and Writing 600).",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements/international-qualifications/other-international-qualifications",
+        "excerpt": "Applicants must submit one of the following English language proficiency tests if English is not the medium of instruction in their high school studies … IELTS Academic; IELTS UKAI Academic Overall score - 6.5 Writing - 6.5, Speaking - 6.5 TOEFL / TOEFL iBT Home Edition Total Score - 90 or 4.5 … SAT Total score – 1250 Reading and Writing – 600",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "При рассмотрении учитывают и внеучебные достижения; в зависимости от программы могут пригласить на интервью или тест.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements",
+        "excerpt": "When assessing your application, we will also consider your non-academic achievements and may call you for interviews or tests, depending on the programmes you apply for.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за 2026/2027 (S$ в год, с GST) для большинства программ: 18 050 — иностранцам с MOE Tuition Grant; без гранта иностранцам не из АСЕАН — 40 600 (лабораторные программы) или 36 350 (нелабораторные).",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/fees-and-funding/tuition-fees",
+        "excerpt": "Tuition fees for Academic Year 2026/2027 Programme of Study Subsidised Students Non-Subsidised Students 2 (not receiving tuition grant) … All Other IS 2 (inclusive of GST) Lab Based Non-Lab Based All Programmes (except for those listed below) $ 8,300 $ 11,600 $ 18,050 $ 21,400 $ 40,600 $ 36,350",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранец, принявший MOE Tuition Grant, подписывает соглашение и обязан 3 года проработать в сингапурской организации после выпуска.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/fees-and-funding/tuition-fees",
+        "excerpt": "Permanent Residents and international students who accept the MOE tuition grant are required to sign the Tuition Grant Agreement, which obliges you to work for a Singapore entity for three (3) years upon graduation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранец сохраняет стипендию NTU, только если принял MOE Tuition Grant.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/important-links/faqs/scholarships",
+        "excerpt": "I am an international student/Singapore Permanent Resident. If I do not take up the Ministry of Education tuition grant, will I be able to retain the scholarship? Your scholarship is only valid if you take up the Ministry of Education tuition grant.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-ntu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на стипендию подают онлайн сразу после заявки на поступление, срок тот же; в заявке — 3 главных достижения и эссе на 250 слов.",
+        "source_url": "https://www.ntu.edu.sg/admissions/undergraduate/scholarships-and-awards/scholarship-application-process",
+        "excerpt": "If you wish to be considered for a scholarship, you should submit your online scholarship application immediately after you’ve completed their your admission application. The scholarship application deadline is the same as the admission deadline. … List your top 3 achievements Upload a 250-word essay",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-digipen",
+    "name": "DigiPen Institute of Technology Singapore",
+    "aliases": [
+      "DigiPen Singapore",
+      "DigiPen (Singapore)",
+      "DigiPen Institute of Technology Singapore",
+      "SIT-DigiPen",
+      "Диджипен Сингапур",
+      "ДигиПен Сингапур"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.digipen.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-digipen-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на бакалавриат подают через портал Singapore Institute of Technology (SIT) — DigiPen работает в партнёрстве с SIT.",
+        "source_url": "https://www.digipen.edu.sg/admissions/undergraduate-degree-programs",
+        "excerpt": "As part of our partnership with Singapore Institute of Technology, our admissions process for undergraduate programs is initiated through the SIT application portal .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-digipen-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "SIT-DigiPen принимает ограниченное число абитуриентов с иностранными квалификациями: нужно не меньше 12 лет формального образования, решение индивидуальное.",
+        "source_url": "https://www.digipen.edu.sg/admissions/undergraduate-degree-programs/admissions-requirements/bachelor-of-science-degrees",
+        "excerpt": "International Qualifications SIT-DigiPen (Singapore) accepts a limited number of applicants holding international qualifications. … or other qualifications not stated in the preceding groups above, should have completed at least 12 years of formal education and may be considered for admission on a case-by-case basis.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-digipen-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Результаты SAT учитываются при поступлении, если есть.",
+        "source_url": "https://www.digipen.edu.sg/admissions/undergraduate-degree-programs/admissions-requirements/bachelor-of-science-degrees",
+        "excerpt": "SAT I and SAT II will be taken into account for admission purposes, when applicable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-digipen-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если школа не на английском: TOEFL — не ниже 90 или IELTS — не ниже 6.5.",
+        "source_url": "https://www.digipen.edu.sg/admissions/undergraduate-degree-programs/admissions-requirements/bachelor-of-science-degrees",
+        "excerpt": "In particular, applicants presenting an international qualification where the main language of instruction is not English are required to submit a Test of English as a Foreign Language (TOEFL) or International English Language Testing System (IELTS) or its equivalent. The minimum scores required are either TOEFL 90 or IELTS 6.5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-digipen-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Приёмная комиссия SIT рассматривает заявки и приглашает прошедших отбор на интервью.",
+        "source_url": "https://www.digipen.edu.sg/admissions/undergraduate-degree-programs/application-process",
+        "excerpt": "SIT Admissions will review all applications and invite shortlisted applicants for an interview assessment.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-curtin",
+    "name": "Curtin University Singapore (Curtin Singapore)",
+    "aliases": [
+      "Curtin Singapore",
+      "Curtin University Singapore",
+      "Curtin Singapore campus",
+      "Кёртин Сингапур",
+      "Куртин Сингапур",
+      "Университет Кёртин в Сингапуре"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.curtin.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-curtin-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана (и России, Казахстана и др.): со школьным аттестатом — Diploma (Stage 1); с аттестатом со средним баллом 3.5 — Diploma (Stage 2); на бакалавриат — после окончания одного года четырёхлетнего бакалавриата в государственном или аккредитованном частном вузе.",
+        "source_url": "https://www.curtin.edu.sg/how-to-apply/admission-criteria/academic-requirements/",
+        "excerpt": "Russia, Kazakhstan, Turkmenistan, Uzbekistan, Tajikistan, Kyrgyzstan Completion of Svidetel stvo o Srednem Obschchem Obrazovanii (Certificate of Secondary Education) Completion of Svidetel stvo o Srednem Obschchem Obrazovanii (Certificate of Secondary Education) with GPA of 3.5 Successful completion of one year of a four years full-time Bakalavr",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для Bachelor of Commerce (Accounting) проходные: SAT — 1000, IB Diploma — 24.",
+        "source_url": "https://www.curtin.edu.sg/courses/undergraduate/bachelor-of-commerce/accounting/",
+        "excerpt": "Admission criteria Cut-off scores … 8 IB Diploma 24 9 SAT 1000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor of Commerce (Accounting): IELTS Academic — 6.0 в целом и не ниже 6.0 по каждой части.",
+        "source_url": "https://www.curtin.edu.sg/courses/undergraduate/bachelor-of-commerce/accounting/",
+        "excerpt": "IELTS Academic (International English Language Testing System) Score 1 Writing 6.0 2 Speaking 6.0 3 Reading 6.0 4 Listening 6.0 5 Overall band score 6.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Bachelor of Commerce (Accounting): наборы в феврале, июле и ноябре; 2 года очно (6 триместров).",
+        "source_url": "https://www.curtin.edu.sg/courses/undergraduate/bachelor-of-commerce/accounting/",
+        "excerpt": "Intake February, July, November 4 Duration 2 years full-time (6 trimesters) or part-time equivalent",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Commerce (Accounting) для иностранцев: S$64,800 за весь курс без GST, S$70,632 с GST 9%; оплата по триместрам.",
+        "source_url": "https://www.curtin.edu.sg/courses/undergraduate/bachelor-of-commerce/accounting/",
+        "excerpt": "Tuition fee for international students Fee before 9% GST Fee including 9% GST 1 carmenwong 16/12/2026 12:41 PM carmenwong 16/12/2026 12:41 PM Total tuition fee S$64,800 S$70,632 Tuition fee is payable in trimester instalments.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев есть 25% Academic Scholarship — скидка 25% на диплом, бакалавриат и магистратуру, если выполнены требования к поступлению.",
+        "source_url": "https://www.curtin.edu.sg/scholarships/",
+        "excerpt": "25% Academic Scholarship (International) The Curtin Singapore 25% Academic Scholarship program awards eligible students a scholarship for the following programs: Diploma pathway programs Bachelor degree programs",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-curtin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся онлайн со страницы выбранного курса; нужны электронные копии аттестата, выписки оценок с описанием системы оценивания и документа личности.",
+        "source_url": "https://www.curtin.edu.sg/how-to-apply/international-applicants/",
+        "excerpt": "simply collect electronic copies of your academic certificates and transcripts, with grading system descriptions, and identification documents (e.g. … Step 3: Apply Click the ‘Apply – find out how’ button on your chosen course page and follow the steps to lodge your online application.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-sim",
+    "name": "Singapore Institute of Management (SIM Global Education)",
+    "aliases": [
+      "SIM Global Education",
+      "SIM GE",
+      "SIM Singapore",
+      "Singapore Institute of Management",
+      "Сингапурский институт менеджмента",
+      "Институт менеджмента Сингапура"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.sim.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-sim-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка — через SIM Application Portal: загрузить документы и оплатить сбор (для иностранцев S$545.00 с GST); иностранцы на очную форму подают и на Student's Pass.",
+        "source_url": "https://www.sim.edu.sg/degrees-diplomas/admissions/application-process",
+        "excerpt": "International applicants: S$545.00 (inclusive of 9% GST, does not include all fees related to Student's Pass application) … International applicants applying to a full-time programme must also apply for a Student's Pass (STP) online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sim-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском — переведённые и нотариально заверенные копии; проверка документов обязательна; решение приходит в течение месяца или раньше до начала программы.",
+        "source_url": "https://www.sim.edu.sg/degrees-diplomas/admissions/application-process",
+        "excerpt": "Translated and notarised copies are required if these documents are not in English. … 3 Verification (compulsory) … Receive an application outcome within one month or earlier before programme commencement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sim-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (двойная специальность, диплом University of Wollongong): набор апреля 2027 — заявки с 9 ноября 2026 по 18 января 2027; 3 года очно.",
+        "source_url": "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-computer-science-double-major",
+        "excerpt": "Awarded by University of Wollongong, Australia Programme type Full-time, 3 years Campus location SIM Campus Application Dates April 2027 Intake: 9 Nov 2026 to 18 Jan 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sim-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (University of Wollongong) с иностранными документами: IELTS Academic 6.0, ни одна часть не ниже 6.0, или TOEFL iBT 70.",
+        "source_url": "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-computer-science-double-major",
+        "excerpt": "Applicants with international qualification must meet the University's English requirement: IELTS (Academic) overall score of 6.0 with no band less than 6.0; or TOEFL (iBT) overall score of 70",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sim-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (University of Wollongong) без зачёта кредитов: S$44,450.20 за всю программу (23 модуля, 12 триместров) для иностранцев.",
+        "source_url": "https://www.sim.edu.sg/degrees-diplomas/programmes/programme-listing/bachelor-of-computer-science-double-major",
+        "excerpt": "No credit exemption (Full Programme Fees) For 23 modules, payable over 12 terms S$44,450.20 For Singaporeans & PRs: S$42,183.00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-nafa",
+    "name": "Nanyang Academy of Fine Arts (NAFA)",
+    "aliases": [
+      "NAFA",
+      "Nanyang Academy of Fine Arts",
+      "NAFA Singapore",
+      "Наньянская академия изящных искусств",
+      "Академия изящных искусств Наньян"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.nafa.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-nafa-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцам, живущим за рубежом, советуют подавать заявку уже с августа на набор следующего года — через назначенных образовательных консультантов (где они есть).",
+        "source_url": "https://www.nafa.edu.sg/admissions/bachelors-degree-admissions",
+        "excerpt": "International students residing overseas are encouraged to apply as early in August for the following year’s intake for admission to NAFA through the appointed education counsellors, where applicable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nafa-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BA (Hons) Biophilic Design (диплом University of the Arts Singapore): принимают с A-Level, IB Diploma, диплом политехникума или с квалификацией, эквивалентной 12 годам обучения (Year 12).",
+        "source_url": "https://www.nafa.edu.sg/admissions/bachelors-degree-admissions/faculty-of-art-design",
+        "excerpt": "BACHELOR OF ARTS (HONS) BIOPHILIC DESIGN Conferred by University of the Arts Singapore (UAS) … ITE Work-Study Diploma (WSDip) NUS High School Diploma Equivalent of Year 12 qualification",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nafa-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA (Hons) Biophilic Design: нужно мотивационное эссе 250–300 слов, портфолио из 10–15 лучших работ и групповое интервью.",
+        "source_url": "https://www.nafa.edu.sg/admissions/bachelors-degree-admissions/faculty-of-art-design",
+        "excerpt": "A Statement of Intent (250 - 300 words) which communicate your purpose in pursuing the BA (Hons) in Biophilic Design. … A Portfolio which consists of 10-15 pieces of your best works. … You are to attend a group interview session",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nafa-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA (Hons) Biophilic Design: если не сдан General Paper (A-Level), нужен документ об английском, например IELTS 6.0.",
+        "source_url": "https://www.nafa.edu.sg/admissions/bachelors-degree-admissions/faculty-of-art-design",
+        "excerpt": "If General Paper is not passed, an English proficiency qualification (e.g. … IELTS Band 6.0 or equivalent) will be required.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-kaplan",
+    "name": "Kaplan Singapore (Kaplan Higher Education Academy)",
+    "aliases": [
+      "Kaplan Singapore",
+      "Kaplan Higher Education Academy",
+      "Kaplan Higher Education Singapore",
+      "Каплан Сингапур",
+      "Kaplan Singapur"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.kaplan.com.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-kaplan-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат принимают с 18 лет после диплома Kaplan или политехникума; на Diploma — с 16 лет после окончания школы в своей стране (иностранные документы оценивают индивидуально).",
+        "source_url": "https://www.kaplan.com.sg/international-applicants-admission-criteria",
+        "excerpt": "Minimum Age: 16 years old Minimum 1 GCE A-Level pass; OR Kaplan Foundation Diploma; OR Completion of Year 12; OR Completed High School education in their home country … Minimum Age: 18 years old Kaplan Diploma; OR Polytechnic Diploma; OR Other Diploma qualifications, to be assessed on a case-by-case basis.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-kaplan-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат: IELTS 6.0–6.5 (решает вуз-партнёр) или эквивалент; Diploma: IELTS 6.0 или тест Kaplan.",
+        "source_url": "https://www.kaplan.com.sg/international-applicants-admission-criteria",
+        "excerpt": "English Language Requirement IELTS 6.0 or equivalent; OR At least C6 in GCE O-Level English; OR Pass for Kaplan English Placement Test … English Language Requirement IELTS 6.0 to 6.5 (to be assessed by the university); OR A recognised equivalent",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-kaplan-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают не позже чем за 6 недель до начала набора через представителя; Kaplan сам подаёт за студента заявку на Student’s Pass в ICA; рассмотрение — около 3 недель.",
+        "source_url": "https://www.kaplan.com.sg/international-applicants-how-to-apply",
+        "excerpt": "they usually take about 3 weeks to process each application. … All applications must be submitted to Kaplan Higher Education Academy at least 6 weeks before the start of each intake. … The Student’s Pass is applied for by Kaplan Higher Education Academy on behalf of the international applicant.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-kaplan-apply-2",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Решение о приёме на бакалавриат принимает вуз-партнёр, окончательное слово за ним.",
+        "source_url": "https://www.kaplan.com.sg/international-applicants-admission-criteria",
+        "excerpt": "Decision for the admission is subject to the university’s approval and the final decision rests with the university.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-mdis",
+    "name": "Management Development Institute of Singapore (MDIS)",
+    "aliases": [
+      "MDIS Singapore",
+      "MDIS Сингапур",
+      "Management Development Institute of Singapore",
+      "MDIS в Сингапуре"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.mdis.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-mdis-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BA (Hons) Business and Marketing Management (диплом University of Sunderland, UK): с 17 лет; на 1-й курс — 2 A-Level (112 UCAS points), диплом политехникума или подготовительная программа частного вуза (с требованием 10 лет иностранного образования), либо MDIS International Foundation Diploma.",
+        "source_url": "https://www.mdis.edu.sg/bachelor-of-arts-hons-business-and-marketing-management",
+        "excerpt": "Applicants must be age 17 and above … For Year 1 Entry: At least two (2) GCE 'A' Levels (minimum of 112 UCAS Points) OR Non business-related diplomas from local polytechnics OR Other PEl's qualifications … with entry requirement of 10 years of formal foreign education OR MDIS International Foundation Diploma",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-mdis-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA (Hons) Business and Marketing Management: IELTS 6.0 (ни одна часть не ниже 5.5), PTE или тест MDIS.",
+        "source_url": "https://www.mdis.edu.sg/bachelor-of-arts-hons-business-and-marketing-management",
+        "excerpt": "English Language Requirements Applicants are required to possess one of the following: Possess a minimum C6 grade in English at GCE 'O' Level OR OR IELTS 6.0 (with no element below 5.5)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-mdis-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BA (Hons) Business and Marketing Management для иностранцев (с GST): при поступлении на 1-й курс — $34,500, на 2-й — $27,795, на 3-й — $20,710; сбор за заявку — S$490.50.",
+        "source_url": "https://www.mdis.edu.sg/bachelor-of-arts-hons-business-and-marketing-management",
+        "excerpt": "International Application Duration & Intakes … Fees & Structure Structure Year of Entry Tuition Fees (inclusive of 9% GST) Non-Tuition Fees (inclusive of 9% GST) Full-time Year 1 $34,500.00 S$1,290.00 - S$2,800.00 Year 2 $27,795.00 Year 3 $20,710.00 Application Fees: S$490.50",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-mdis-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BA (Hons) Business and Marketing Management: набор на 2-й и 3-й курс — февраль 2027; на 1-й курс (32 месяца) — «скоро».",
+        "source_url": "https://www.mdis.edu.sg/bachelor-of-arts-hons-business-and-marketing-management",
+        "excerpt": "Full-time Duration Commencement Completion Year 1 (32 months) Expected to commence soon Year 2 (20 months) February 2027 October 2028 Year 3 (9 months) February 2027 November 2027",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-psb",
+    "name": "PSB Academy",
+    "aliases": [
+      "PSB Academy",
+      "PSB Academy Singapore",
+      "PSB Сингапур",
+      "ПСБ Академия"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.psb-academy.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-psb-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Для Узбекистана: на Diploma in Business Administration (ступень перед бакалавриатом) нужно окончить 11 классов со средним баллом от 55%.",
+        "source_url": "https://www.psb-academy.edu.sg/resources/others/common/Entry-Requirement-Uzbekistan-2026.pdf",
+        "excerpt": "Diploma in Business Administration … Completion of High School Year 11 with … the average score of 55% and above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-psb-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BSc (Hons) Business and Finance (Coventry University): на 1-й курс — три GCE A-Level, включая бизнес-предмет, или эквивалент; нестандартные квалификации рассматривают индивидуально; минимальный возраст — 16 лет.",
+        "source_url": "https://www.psb-academy.edu.sg/coventry-university/bachelor-of-science-with-honours-in-business-and-finance",
+        "excerpt": "Applicants with any other non-standard qualifications may apply but will be assessed on a case-by-case basis … Minimum Age: 16 years old … Entry into Year 1 Obtained at least three GCE A-Level subjects which must include a business-related subject such as Business, Economics, Mathematics or similar; or equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-psb-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc (Hons) Business and Finance (Coventry University): IELTS 6.0, ни одна часть не ниже 5.5 (или эквивалент).",
+        "source_url": "https://www.psb-academy.edu.sg/coventry-university/bachelor-of-science-with-honours-in-business-and-finance",
+        "excerpt": "IELTS score of 6.0 with no component lower than 5.5 (or equivalent)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-psb-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc (Hons) Business and Finance (Coventry University) для иностранцев: S$35,708.40 при поступлении на 1-й курс, S$23,805.60 — на 2-й; сбор за заявку — S$490.",
+        "source_url": "https://www.psb-academy.edu.sg/coventry-university/bachelor-of-science-with-honours-in-business-and-finance",
+        "excerpt": "International Students Course Fee: S$35,708.40 (Academic Year 1 Entry) Course Fee: S$23,805.60 (Academic Year 2 Entry) … International Students Application Fee: New Students: S$490.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-psb-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc (Hons) Business and Finance (Coventry University): наборы в марте, июле и ноябре; очно — 24 месяца.",
+        "source_url": "https://www.psb-academy.edu.sg/coventry-university/bachelor-of-science-with-honours-in-business-and-finance",
+        "excerpt": "Intake months March, July and November Course Duration Full-Time: 24 Months* Part-Time: 24 Months*",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-psb-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Принятому иностранцу нужен Student's Pass; PSB может подать заявку на него за студента, оформление занимает около 4 недель.",
+        "source_url": "https://www.psb-academy.edu.sg/apply-now/international-students",
+        "excerpt": "We offer an option to apply for the student's pass on your behalf. It takes approximately 4 weeks for a new student's pass to be processed.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-raffles",
+    "name": "Raffles College of Higher Education",
+    "aliases": [
+      "Raffles College of Higher Education",
+      "Raffles College Singapore",
+      "Raffles Design Institute",
+      "RCHE",
+      "Колледж Раффлз",
+      "Раффлз колледж Сингапур"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://raffles-college.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-raffles-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Diploma in Game Design (6 месяцев): после 10 классов (национальный аттестат), с 16 лет; бакалавриат Top-Up BA (Hons) Games Design (University of Northampton, 1 год) — после Advanced Diploma Raffles или политехникума, с 18 лет.",
+        "source_url": "https://raffles-college.edu.sg/programme/game-design-2/",
+        "excerpt": "Minimum Entry Requirements IELTS 5.5 or equivalent. National Certificate after Year 10. The minimum age requirement is 16-years of age. … Completion of Raffles Singapore Advanced Diploma in relevant discipline; or Completion of Polytechnic/PEI qualification in relevant field (or its equivalent). · The minimum age requirement is 18-years of age.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-raffles-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Top-Up BA (Hons) Games Design (University of Northampton): IELTS 6.0, по каждой части не ниже 5.5; для дипломов — IELTS 5.5.",
+        "source_url": "https://raffles-college.edu.sg/programme/game-design-2/",
+        "excerpt": "IELTS 6.0 (or equivalent) with a minimum of 5.5 in all bands; or Completion of Raffles Singapore Certificate of Achievement in English - Advanced.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-raffles-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Дипломы по Game Design начинаются в январе, апреле, июле и октябре; Top-Up BA (Hons) — в январе и июле. Иностранцам советуют подавать заявку за 3 месяца до начала, чтобы успеть получить Student Pass.",
+        "source_url": "https://raffles-college.edu.sg/programme/game-design-2/",
+        "excerpt": "Intake: January, April, July and October … Awarded by: University of Northampton , UK Intake: January and July Duration: 1 Year (Full-time)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-raffles-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцам — подавать заявку за 3 месяца до начала семестра; сбор за заявку S$1,090.00 (с GST), нужны заверенные копии документов об образовании; Student Pass оформляется минимум 4 недели.",
+        "source_url": "https://raffles-college.edu.sg/admissions-policies/",
+        "excerpt": "International students are advised to submit their applications three months before commencement of the term to ensure sufficient time to apply for a Student Pass. … Application Fee of S$1,090.00 (inclusive of GST) Certified True Copy of latest educational certificates and transcripts",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-sp",
+    "name": "Singapore Polytechnic",
+    "aliases": [
+      "Singapore Polytechnic",
+      "SP Singapore",
+      "Сингапурский политехникум",
+      "Сингапурский политехнический институт",
+      "Singapur politexnikumi"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.sp.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-sp-school",
+        "field": "school",
+        "level": "all",
+        "text": "Дипломы политехникума (не бакалавриат): для квалификаций не из списка — законченная школа (Year 12), оценки не ниже B по английскому, математике, профильному и ещё 2 предметам; решение индивидуальное.",
+        "source_url": "https://www.sp.edu.sg/admissions/guides/direct-admissions-exercise",
+        "excerpt": "Other Qualifications not listed above Other qualifications will be assessed on a case-by-case basis, but should generally have the following: Completed High School (Year 12) Minimum grade B for English Minimum grade B for Mathematics Minimum grade B for the relevant subject Minimum grade B for 2 other subjects",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sp-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Прошедших по требованиям могут пригласить на вступительный тест по английскому, математике и естественным наукам.",
+        "source_url": "https://www.sp.edu.sg/admissions/guides/direct-admissions-exercise",
+        "excerpt": "Applicants fulfilling the above criteria may be shortlisted to sit for an Entrance Test in English, Mathematics and Science.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sp-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Direct Admissions Exercise для иностранных квалификаций: приём заявок был 19–30 октября 2026 (срок прошёл).",
+        "source_url": "https://www.sp.edu.sg/admissions/guides/direct-admissions-exercise",
+        "excerpt": "International Qualifications 19 to 30 October 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sp-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "AY2027, очные дипломы, с MOE Tuition Grant: плата для иностранцев не из АСЕАН — $14,800 в год, к оплате всего $14,959.81; без Tuition Grant платят полную (несубсидированную) сумму.",
+        "source_url": "https://www.sp.edu.sg/admissions/course-fees/full-time-diploma",
+        "excerpt": "Table 1: Course Fees for Full-Time Diploma Courses - New students enrolling in AY2027 … Tuition Fee (TF) $3,100.00 $2,100.00 $6,400.00 $12,400.00 $14,800.00 … FEES PAYABLE $3,169.34 $2,169.34 $6,499.34 $12,559.81 $14,959.81",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-sp-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы и PR, отказавшиеся подписать соглашение о Tuition Grant, платят полную несубсидированную стоимость.",
+        "source_url": "https://www.sp.edu.sg/admissions/course-fees/full-time-diploma",
+        "excerpt": "PR and International Students who reject or fail to sign the Tuition Grant (TG) Deed must pay full (non subsidized) fees, including 9% GST on the TG amount.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-np",
+    "name": "Ngee Ann Polytechnic",
+    "aliases": [
+      "Ngee Ann Polytechnic",
+      "Ngee Ann Poly",
+      "Нги Ан политехникум",
+      "Политехникум Нги Ан",
+      "Ngee Ann politexnikumi"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.np.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-np-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Дипломы политехникума: обладатели иностранных квалификаций подают через Direct Admissions Exercise (портал DAE); документы не на английском — с нотариально заверенным переводом.",
+        "source_url": "https://www.np.edu.sg/admissions-enrolment/guide-for-prospective-students/international-qualification-holder",
+        "excerpt": "International qualification holders, including Returning Singaporeans, can apply for admission under the DAE. … Apply via the Direct Admissions Exercise (DAE) Portal . … Please include a notarized English translation should your qualification be printed in a language other than English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-np-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "DAE для иностранных квалификаций (кроме IB, Year 12, малайзийских и IGCSE): 19–30 октября 2026, решение — до 31 марта 2027.",
+        "source_url": "https://www.np.edu.sg/admissions-enrolment/guide-for-prospective-students/international-qualification-holder",
+        "excerpt": "International Qualifications excluding: IB Diploma Year 12 Malaysia Qualifications (UEC, SPM and STPM) IGCSE (both Singapore and overseas schools) 19 October 2026 30 October 2026 By 31 March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-np-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Прошедших отбор приглашают на вступительный тест в конце января – начале февраля 2027 (английский, математика, биология, химия, физика по курсу).",
+        "source_url": "https://www.np.edu.sg/admissions-enrolment/guide-for-prospective-students/international-qualification-holder",
+        "excerpt": "Shortlisted candidates will receive an email invitation to sit for the entrance test held in end January 2027 / early February 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-np-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "AY2027, очные дипломы (кроме Nursing), с Tuition Grant: S$14,800 в год для иностранцев не из АСЕАН, к оплате S$14,958.",
+        "source_url": "https://www.np.edu.sg/admissions-enrolment/academic-matters/course-fees",
+        "excerpt": "All other International Students (IS) Full-Time Diploma Non-Nursing Programmes S$2,100 S$3,100 S$6,400 S$12,400 S$14,800 Other fees S$67.50 S$67.50 S$97.50 S$158.00 S$158.00 Fees Payable for the Academic Year 2027 S$2,167.50 S$3,167.50 S$6,497.50 S$12,558.00 S$14,958.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-np-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы, принявшие Tuition Grant, подписывают обязательство отработать в Сингапуре 3 года после выпуска.",
+        "source_url": "https://www.np.edu.sg/admissions-enrolment/academic-matters/course-fees",
+        "excerpt": "Permanent residents and foreigners who accept the tuition grant must sign a bond to work in Singapore for 3 years upon graduation.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-tp",
+    "name": "Temasek Polytechnic",
+    "aliases": [
+      "Temasek Polytechnic",
+      "Temasek Poly",
+      "Политехникум Темасек",
+      "Темасек политехникум",
+      "Temasek politexnikumi"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.tp.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-tp-school",
+        "field": "school",
+        "level": "all",
+        "text": "Дипломы политехникума: для прочих иностранных квалификаций — законченные 12 классов (Year 12), оценки не ниже B по английскому, математике, профильному и 2 лучшим предметам; решение индивидуальное.",
+        "source_url": "https://www.tp.edu.sg/admissions-and-finance/application-guide-for-prospective-students/foreign-international-qualifications-dae.html",
+        "excerpt": "Completed Year 12 of High School English: Min. grade B Mathematics: Min. grade B 1 relevant and 2 best subjects ^ : Min. grade B Assessed on a case-by-case basis, but should have completed Year 12 of High School",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-tp-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "DAE-Foreign для иностранных студентов: заявки 19–30 октября 2026 через Applicant Portal, решение — до 31 марта 2027; до 3 курсов на выбор.",
+        "source_url": "https://www.tp.edu.sg/admissions-and-finance/application-guide-for-prospective-students/foreign-international-qualifications-dae.html",
+        "excerpt": "19 Oct 2026 to 30 Oct 2026 Apply at Applicant Portal during the application period By 31 Mar 2027 … Note: Applicants may apply up to 3 course choices and will only receive 1 offer if the application is successful.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-tp-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Общие вступительные тесты пяти политехникумов (английский, математика, естественные науки) — онлайн 27 января 2027; приглашения — до 30 ноября 2026.",
+        "source_url": "https://www.tp.edu.sg/admissions-and-finance/application-guide-for-prospective-students/foreign-international-qualifications-dae.html",
+        "excerpt": "The harmonised entrance tests are jointly organised by the five Polytechnics in Singapore. … Shortlisted applicants will receive an email invitation for Entrance Tests by 30 November 2026. The Online Entrance Tests will be held on 27 January 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-tp-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Результаты подают с максимальным баллом и шкалой оценок; если документ не на английском — нужен нотариально заверенный перевод.",
+        "source_url": "https://www.tp.edu.sg/admissions-and-finance/application-guide-for-prospective-students/foreign-international-qualifications-dae.html",
+        "excerpt": "Results should be submitted with information of the subject maximum score and grading scheme/scale. A notarized English translation is required if the qualification/ results is printed in a language other than English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-tp-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "AY2026/2027 (апрельский набор), с Tuition Grant: для иностранцев не из АСЕАН — S$13,600 за обучение, всего S$13,773.65 в год.",
+        "source_url": "https://www.tp.edu.sg/admissions-and-finance/fees-financial-matters.html",
+        "excerpt": "Breakdown of subsidised fees payable by new student (International Student - Non-ASEAN ) enrolled in AY2026/2027 April Intake and granted Tuition Grant: Fee Type Item Total Fees Semester 1 (S$) Semester 2 (S$) Subsidised Tuition Fees Payable S$13,600.00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "sg-nyp",
+    "name": "Nanyang Polytechnic (NYP)",
+    "aliases": [
+      "Nanyang Polytechnic",
+      "NYP",
+      "NYP Singapore",
+      "Наньянский политехникум",
+      "Политехникум Наньян",
+      "Nanyang politexnikumi"
+    ],
+    "country": "SG",
+    "city": "Сингапур",
+    "site": "https://www.nyp.edu.sg",
+    "domains": [],
+    "facts": [
+      {
+        "id": "sg-nyp-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Дипломы политехникума: с иностранной квалификацией подают через Direct Admissions Exercise (DAE), нужно выполнить минимальные требования курса; выписка не на английском — с заверенным переводом.",
+        "source_url": "https://www.nyp.edu.sg/student/study/admissions/international-qualification/dae/apply",
+        "excerpt": "To apply for a course through the Direct Admissions Exercise (DAE), you must meet the relevant eligibility criteria and minimum entry requirements (MER). … If your result slip or academic transcript is printed in a language other than English, it must be accompanied by a certified English translated copy.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nyp-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Прошедших отбор приглашают на онлайн-тест по английскому, математике или естественным наукам; вместо теста по английскому можно подать действующий IELTS или TOEFL.",
+        "source_url": "https://www.nyp.edu.sg/student/study/admissions/international-qualification/dae/apply",
+        "excerpt": "Shortlisted applicants will be invited to sit for an online English / Mathematics / Science Entrance Test (where applicable) . … You can also submit valid IELTS or TOEFL results in lieu of taking the English Entrance Test.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nyp-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Прошедших отбор могут пригласить на интервью; выполнение минимальных требований не гарантирует отбор.",
+        "source_url": "https://www.nyp.edu.sg/student/study/admissions/international-qualification/dae/apply",
+        "excerpt": "Shortlisted applicants may be required to go through an interview. … Note that meeting the MER is not a guarantee that you will be shortlisted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nyp-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "AY2027, очные дипломы, с Tuition Grant: плата за обучение для иностранцев не из АСЕАН — S$14,800 в год (с GST).",
+        "source_url": "https://www.nyp.edu.sg/student/study/financial-matters/annual-course-fees",
+        "excerpt": "Table: AY2027 annual fee payable by students enrolling in a full-time diploma course, who have opted for the Tuition Grant (TG) Scheme … Year 2027 Subsidised Tuition Fee (TF) 2,100.00 3,100.00 6,400.00 12,400.00 14,800.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "sg-nyp-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Иностранцы — получатели Tuition Grant обязаны 3 года работать полный день в сингапурской организации после выпуска.",
+        "source_url": "https://www.nyp.edu.sg/student/study/financial-matters/annual-course-fees",
+        "excerpt": "Students (Singapore Permanent Residents or International Students) who are Tuition Grant recipients, must be employed full-time in a Singapore entity for 3 years upon graduation to fulfill the bond obligation.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

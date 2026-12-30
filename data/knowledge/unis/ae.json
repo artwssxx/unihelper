@@ -1,0 +1,1489 @@
+[
+  {
+    "key": "ae-khalifa",
+    "name": "Khalifa University",
+    "aliases": [
+      "Khalifa University of Science and Technology",
+      "Khalifa Uni",
+      "Университет Халифа",
+      "Университет Халифы",
+      "Халифа университет",
+      "Khalifa universiteti",
+      "Xalifa universiteti"
+    ],
+    "country": "AE",
+    "city": "Абу-Даби",
+    "site": "https://www.ku.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-khalifa-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для школьной системы русского типа (или эквивалентной) последний год — 11 класс: нужны математика и одна естественная наука (физика, биология или химия) и минимальный балл 4.0 в выпускном 11 классе.",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "Russian or equivalent *Applicants must complete Mathematics as a mandatory subject, along with one science subject (Physics, Biology, or Chemistry) * in the final year (grade 11). … *Applicants must achieve a minimum score of 4.0 in the final year (grade 11).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для бакалавриата обязателен тест по английскому: IELTS Academic 6.0 или TOEFL iBT 79; SAT Math 700 — желательный тест, усиливающий заявку.",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "Mandatory English Proficiency Test Score IELTS Academic 6.0 OR TOEFL iBT 79 Preferable Test (Strengthens Application) Score Math SAT 700",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Абитуриенты, прошедшие отбор (shortlisted), сдают вступительные тесты Khalifa University (KU Entrance Tests).",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "KU Entrance Tests: Shortlisted applicants will be required to take KU Entrance Tests .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужна заверенная копия школьного аттестата; все иностранные аттестаты должны пройти приравнивание (equivalency) и заверение в Министерстве образования ОАЭ.",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "An attested copy of High School certificate. … All foreign and private school certificates must be equated and attested by the Ministry of Education in UAE.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Вместо очного собеседования все абитуриенты отправляют видеозапись (записанное видеоинтервью) вместе с документами.",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "Personal Interview All students aree required to submit a video recording as part of the application documents, replacing the traditional in-person interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы из ОАЭ и из-за рубежа подают через онлайн-заявку Khalifa University; график подачи на осень 2027 (Fall 2027) пока не опубликован.",
+        "source_url": "https://www.ku.ac.ae/undergraduate-admissions",
+        "excerpt": "Stay tuned for the Fall 2027 application timeline … International students inside and outside the UAE should also use the Khalifa University online application to submit their admission applications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат (BSc): AED 2,500 за кредитный час, примерно 81,250 AED в год при обычной продолжительности 4 года.",
+        "source_url": "https://www.ku.ac.ae/fee-and-payment-guidelines",
+        "excerpt": "Bachelor of Science (BSc): AED 2,500 per credit hour Master's (MSc): AED 5,000 per credit hour Doctor of Philosophy (PhD): AED 6,666 per credit hour Estimated Cost Per Year Level Cost Per Year Normal Duration of Study Bachelor of Science (BSc) 81,250 AED 4 Years",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-khalifa-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии для иностранцев на бакалавриате по уровням (Tier): Tier I — полное покрытие платы за обучение, Tier II — скидка 75%, Tier III — 50%, Tier IV — 25% (у всех — учебники от вуза); уровень назначают по академическим заслугам.",
+        "source_url": "https://www.ku.ac.ae/scholarships-undergraduate",
+        "excerpt": "Scholarships for International Students Tier I Full coverage of tuition fees. Textbooks provided by the University. Tier II Partial waiver of 75% of tuition fees. Textbooks provided by the University. Tier III Partial waiver of 50% of tuition fees. Textbooks provided by the University. Tier IV Partial waiver of 25% of tuition fees.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-uaeu",
+    "name": "United Arab Emirates University",
+    "aliases": [
+      "UAEU",
+      "UAE University",
+      "UAE Universiteti",
+      "Университет ОАЭ",
+      "Университет Объединённых Арабских Эмиратов",
+      "Университет Объединенных Арабских Эмиратов",
+      "Emirates University Al Ain",
+      "BAA universiteti",
+      "Birlashgan Arab Amirliklari universiteti"
+    ],
+    "country": "AE",
+    "city": "Эль-Айн",
+    "site": "https://www.uaeu.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-uaeu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают на бакалавриат через официальный сайт UAEU в объявленные периоды приёма.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/international-students-and-children-of-uaeu-employees.shtml",
+        "excerpt": "Admission to bachelor’s degree programs requires the following: Applying for admission through the official website of the United Arab Emirates University during the announced application periods.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат об окончании школы (Grade 12) или эквивалент; для аттестатов не по программе Минобразования ОАЭ нужен сертификат эквивалентности (equivalency) от Министерства образования ОАЭ.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/international-students-and-children-of-uaeu-employees.shtml",
+        "excerpt": "Completion of High School (Grade 12) Certificate, or its equivalent from an accredited educational institution. … Obtaining equivalency certificate issued by the Ministry of Education in the UAE, for all High School Certificates that does not follow the MOE curriculum.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому для бакалавриата: IELTS Academic 5.5, TOEFL ITP 525 (только сданный в ОАЭ), TOEFL iBT 70; Duolingo, IELTS Indicator и TOEFL Home Edition не принимаются.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/international-students-and-children-of-uaeu-employees.shtml",
+        "excerpt": "( Academic ) IELTS ( Local ) TOEFL ITP TOEFL iBT 5.5 525 70 … The following tests are not accepted to fulfill the English language proficiency requirement: IELTS Indicator tests TOEFL Home Edition TOEFL ITP tests taken from outside the UAE Duolingo test",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Минимальный средний балл аттестата: 90% или эквивалент для College of Engineering, Computing and AI, Science; 85% — для бизнеса и экономики, гуманитарных наук, образования и права.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/international-students-and-children-of-uaeu-employees.shtml",
+        "excerpt": "College of Engineering High School Average English Language Proficiency Requirement Mathematics Requirement Science Requirement Other College-Specific Requirements 90% or its equivalent … College of Business and Economics High School Average English Language Proficiency Requirement Mathematics Requirement Science Requirement Other College-Specific Requirements 85% or its equivalent",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Требование по математике можно закрыть школьной оценкой 90% или SAT Math 590 (инженерия, компьютерные науки, естественные науки); для бизнеса и права — 80% или SAT Math 555.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/international-students-and-children-of-uaeu-employees.shtml",
+        "excerpt": "Math : HS 90% or its equivalent: SAT Math: 590 points AP Math: 4 points IB- HL Math: 5 points GCE A-Level: B grade … Math : HS 80% or its equivalent: SAT Math: 555 points AP Math: 3 points IB- HL Math: 4 points GCE A-Level: C grade",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранцев, поступающих с 2026/2027 учебного года: AED 2,661 за кредитный час; например, BSc in Information Technology — 120 кредитов, всего AED 319,320 за программу.",
+        "source_url": "https://www.uaeu.ac.ae/en/dvcsae/student_account_office/program-and-housing-rates-international-students-undergraduate-students.shtml",
+        "excerpt": "Fees for Academic Year 2026/2027 and Onwards … College of Computing and Artificial Intelligence Program Per Cr. Fee Req. Cr. Hrs. Total fees Bachelor of Science in Information Technology 2,661 120 319,320",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Скидки на обучение по стипендиям UAEU действуют и для иностранцев (с 2025/2026 учебного года); Chancellor’s Scholarship for Elite Students — 100% скидка при аттестате (Grade 12) от 98%.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
+        "excerpt": "The discount applies to the categories, effective from the academic year 2025/2026 and onwards: International students (enrolled from inside or outside the UAE). … Achieving a minimum of ( 98% ) in the General Secondary School Certificate (Grade 12)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uaeu-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Вторая ступень Chancellor’s Scholarship for Elite Students — скидка 75% на обучение при аттестате (Grade 12 или эквивалент) от 95%.",
+        "source_url": "https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml",
+        "excerpt": "providing a 75% tuition waiver in accordance with the criteria and conditions specified below. Eligibility Conditions: Achieving a minimum of ( 95% ) in the General Secondary School Certificate (Grade 12) or its equivalent.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-nyuad",
+    "name": "NYU Abu Dhabi",
+    "aliases": [
+      "NYUAD",
+      "New York University Abu Dhabi",
+      "NYU Abu-Dhabi",
+      "Нью-Йоркский университет в Абу-Даби",
+      "NYU Абу-Даби",
+      "НЙУ Абу-Даби",
+      "НЮУ Абу-Даби",
+      "Нью-Йоркский университет Абу-Даби"
+    ],
+    "country": "AE",
+    "city": "Абу-Даби",
+    "site": "https://nyuad.nyu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-nyuad-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка на бакалавриат — через Common Application; в полный пакет входят оценки, одно рекомендательное письмо, STARS (самостоятельно внесённые оценки), анкета NYU Abu Dhabi Applicant Profile и результаты тестов, если применимо.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
+        "excerpt": "Application Requirements A complete application to NYU Abu Dhabi includes: The Common Application Academic records One letter of recommendation STARS (Self-reported Transcript and Academic Record System) The NYU Abu Dhabi Applicant Profile Standardized and/or English Language Proficiency test, if applicable",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Сроки подачи: Early Decision I — 1 ноября (решение 15 декабря), Early Decision II — 1 января (решение 15 февраля), Regular Decision — 5 января (решение 1 апреля); время отсечки — 23:59 по EST.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html",
+        "excerpt": "Application Deadline * Decision Early Decision I November 1 December 15 Early Decision II January 1 February 15 Regular Decision January 5 April 1 * The cut-off time for application submission is 11:59pm, EST.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "NYU остаётся test-optional до цикла 2027–2028 включительно: SAT/ACT подавать не обязательно.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
+        "excerpt": "Standardized Testing NYU will remain test-optional through the 2027–2028 application cycle. Applicants are not required to submit standardized test scores as part of their application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Тест по английскому (сданный за последние два года) обязателен, если английский не родной, — кроме тех, кто три года до подачи учился по программе только на английском.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/entry-requirements.html",
+        "excerpt": "Therefore, applicants whose first language is not English are generally required to submit results from a proficiency exam taken within the last two years. … An English Language Proficiency test is required for students whose native language is not English, unless they have been studying in a curriculum where English is the sole language of instruction for all courses for three years prior to applying.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Финалистов приглашают на Candidate Weekend (последний этап отбора: короткое интервью и дополнительные задания); NYU Abu Dhabi оплачивает перелёт, визу, проживание и питание.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/apply/selection-process/candidate-weekend.html",
+        "excerpt": "During Candidate Weekend, you will hear from campus leadership, attend a sample class, join group activities on and off campus, participate in a brief interview, and complete additional assessments. … NYU Abu Dhabi covers travel, visas (for international travelers who require one), accommodation (for non-local candidates), meals, and activities during Candidate Weekend.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка стоимости на 2027-2028 учебный год (USD): обучение $71,662, проживание $6,000, питание $5,800; полная оценочная стоимость — $93,410.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid/cost-of-attendance.html",
+        "excerpt": "Estimated Cost of Attendance in 2027-2028 Calculations in US dollars Expense Type Estimated Cost Tuition $71,662 Student Health Insurance *^ $2,304 Books and Supplies $1,730 Food* $5,800 Housing $6,000 … Total Estimated Cost of Attendance $93,410",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Финпомощь для не граждан ОАЭ — только по потребности (need-based), её рассчитывают по CSS Profile; заявки на помощь принимают от студентов любого гражданства.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
+        "excerpt": "All Other Applicants (Non-Emirati Citizens) All financial aid grants offered by NYUAD (for non-Emirati citizens) are based on financial need. … NYU Abu Dhabi accepts applications for financial support from all students, regardless of citizenship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-nyuad-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Срок подачи CSS Profile на финпомощь: Early Decision I — 10 ноября, Early Decision II — 22 января, Regular Decision — 1 февраля.",
+        "source_url": "https://nyuad.nyu.edu/en/apply/undergraduate/scholarships-and-financial-aid.html",
+        "excerpt": "Application Type CSS Profile Deadline (for custodial and noncustodial parents) Early Decision I November 10 Early Decision II January 22 Regular Decision February 1",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-aus",
+    "name": "American University of Sharjah",
+    "aliases": [
+      "AUS",
+      "American University Sharjah",
+      "Американский университет Шарджи",
+      "Американский университет в Шардже",
+      "Sharjah Amerika universiteti",
+      "Shorja Amerika universiteti"
+    ],
+    "country": "AE",
+    "city": "Шарджа",
+    "site": "https://www.aus.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-aus-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для программы русского типа (или эквивалентной) нужен средний балл не ниже 4.0 в выпускном 11 классе и в двух предыдущих годах.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "excerpt": "Russian or Equivalent Curriculum Applicants must achieve a minimum average score of 4.0 in their final year (Grade 11) and the two preceding years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Ориентир — средний балл, эквивалентный 85% и выше, в каждом из трёх последних лет школы; фактический порог может быть выше в зависимости от программы.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "excerpt": "To be considered for admission, applicants must have an average equivalent to 85% or higher, depending on the education system, and as calculated by AUS, in each of the last three years of secondary education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: IELTS Academic 6.5, TOEFL iBT 4.5 (раньше 80), TOEFL ITP 550; принимаются только TOEFL и IELTS — IELTS Indicator, TOEFL iBT Home Edition и Linguaskill не принимаются.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "excerpt": "IELTS Academic TOEFL iBT TOEFL iTP 6.5 4.5 (previously 80) 550 Only TOEFL and IELTS are accepted by the American University of Sharjah; other tests, including but not limited to the following, are not accepted: IELTS Indicator TOEFL iBT Home Edition Linguaskill",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT учитывается как дополнительный фактор, если применимо; обязательный SAT Math от 450 — для выпускников с American High School Diploma.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "excerpt": "Additional considerations include SAT scores (if applicable), the number of qualified applicants, seat availability, and English proficiency, which is assessed through TOEFL or IELTS scores. … Admitted applicants completing American High School Diplomas cannot join AUS without submitting a minimum SAT Math score of 450",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Выпускники школ вне ОАЭ заверяют документы в стране выдачи: в уполномоченном органе образования, МИД страны и посольстве ОАЭ.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+        "excerpt": "Applicants graduating from schools outside the UAE are to certify (attest) documents from the country of origin: attestation is required by the authorized educational authority, the country’s ministry of foreign affairs, and the UAE Embassy.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осень 2027 (Fall 2027): приём заявок с 22 октября 2026, раннее завершение пакета документов (Early File Completion) — 5 июля 2027, занятия начинаются 23 августа 2027.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/deadlines-and-important-dates-for-undergraduate-admissions",
+        "excerpt": "October 22, 2026 Accepting applications for Fall 2027 July 5, 2027 Early File Completion for Fall 2027 August 15, 2027 Welcome session for new students and parents August 16, 2027 Fall 2027 Orientation Week August 17-19, 2027 Course registration for new students August 23, 2027 First day of classes",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026-2027 учебный год: обучение на всех бакалаврских программах — AED 110,876 в год (AED 55,438 за семестр); сбор за заявку AED 400 + 5% VAT.",
+        "source_url": "https://www.aus.edu/admissions/bachelors-degrees/undergraduate-tuition-and-fees",
+        "excerpt": "Undergraduate Tuition and Fees for Academic Year 2026-2027* (All fees are in UAE Dirhams.) Tuition for all majors is AED 110,876 per academic year. … AED 55,438 per semester … Application Fee AED 400 + 5% VAT",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "President’s Scholarship для окончивших школу вне ОАЭ: 100% обучения и лабораторных сборов, ежемесячная стипендия, общежитие, три перелёта туда-обратно; срок заявки на Fall 2027 — 1 апреля 2027.",
+        "source_url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+        "excerpt": "The President’s Scholarship is open to applicants who have completed their secondary education outside the UAE and covers 100 percent of tuition and lab fees and an application fee waiver. It also provides a monthly stipend for the duration of the scholarship, on-campus housing, three round-trip tickets … Fall 2027 application deadline: April 01, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aus-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Merit Scholarships покрывают 10–20% платы за обучение и лабораторных сборов и предлагаются автоматически при зачислении, без отдельной заявки.",
+        "source_url": "https://www.aus.edu/admissions/financial-grants-and-scholarships",
+        "excerpt": "Merit Scholarships AUS offers a range of Merit Scholarships (covering 10 to 20 percent of tuition and lab fees) to academically qualified applicants. … Merit Scholarships are automatically offered at the time of admission; no separate application is required.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-uos",
+    "name": "University of Sharjah",
+    "aliases": [
+      "UoS Sharjah",
+      "Sharjah University",
+      "Университет Шарджи",
+      "Шарджинский университет",
+      "Sharjah universiteti",
+      "Shorja universiteti"
+    ],
+    "country": "AE",
+    "city": "Шарджа",
+    "site": "https://www.sharjah.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-uos-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно не меньше 12 лет школьного обучения и аттестат (или принятый эквивалент); оценки других программ переводят в систему ОАЭ по шкале эквивалентности Министерства образования ОАЭ.",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Bachelors-Degree",
+        "excerpt": "Applicants must complete at least 12 years of schooling and hold a secondary-school certificate, or an accepted equivalent, from a recognized institution. … Grades from other curricula are converted to their UAE equivalent using the equivalency framework approved by the UAE Ministry of Education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На медицину (College of Medicine) принимают только тех, кто получил школьный аттестат в ОАЭ.",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Bachelors-Degree",
+        "excerpt": "College of Medicine Eligibility: Admission to the College of Medicine is limited to applicants who obtained their secondary education certificate from the UAE.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для большинства англоязычных программ (инженерия, бизнес, международные отношения и др.) нужен IELTS Academic 5.5, TOEFL iBT 61, TOEFL ITP 500 или PTE Academic 44; TOEFL iBT Home Edition не принимается.",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Bachelors-Degree",
+        "excerpt": "Bachelor of Arts in International Relations Minimum average 70% in all tracks Required school subjects - Required test IELTS Academic: 5.5 TOEFL iBT: 61 TOEFL ITP: 500 PTE Academic: 44 … TOEFL iBT: Accepted, except for the Home Edition.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Пример порогов: Computer Engineering и Cybersecurity Engineering — средний балл 75% (Advanced track) или 85% (General track) и не ниже 80% по математике, физике и одной науке (химия или биология).",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Bachelors-Degree",
+        "excerpt": "Programs Bachelor of Science in Computer Engineering Bachelor of Science in Cybersecurity Engineering Minimum average Advanced track: 75% General track: 85% Applied/Literary: not accepted Required school subjects At least 80% in Mathematics and Physics and in one science subject (Chemistry or Biology).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Вуз может дополнительно назначить собеседование или собственный тест; результаты тестов по английскому действительны два года.",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Bachelors-Degree",
+        "excerpt": "English proficiency test results are valid for two years from the test date. … The University may also require an interview or an additional in-house test.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для поступивших с 2022/2023 (таблица по колледжам: за семестр, за год, за кредитный час): College of Business Administration — 31,870 / 63,740 / 2,656 AED.",
+        "source_url": "https://www.sharjah.ac.ae/-/media/project/uos/sites/uos/admission/tuition-fees/ug--after-w-ch.pdf",
+        "excerpt": "Tuition Fees for Students who have been admitted from Academic Year 2022/2023 … College of Business Administration … 31,870 63,740 2,656",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-uos-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Скидка 50% на плату за первый семестр (кроме медицины и стоматологии) для всех зачисленных с аттестатом от 90%, окончивших школу не более 5 лет назад.",
+        "source_url": "https://www.sharjah.ac.ae/en/Admissions/Scholarship-and-Discounts/Guidelines-for-Discounts",
+        "excerpt": "High School Discount Discount Scope: 50% discount on the first semester tuition fees of all colleges - except medicine and dentistry Eligibility Criteria All admitted students with a high school certificate of 90% and above who: Have been accepted into any undergraduate program or IEP – Intensive English Program - only Have graduated from High school within no more than 5 years.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-aud",
+    "name": "American University in Dubai",
+    "aliases": [
+      "American University Dubai",
+      "AUD Dubai",
+      "Американский университет в Дубае",
+      "Американский университет Дубая",
+      "Dubay Amerika universiteti",
+      "Dubaydagi Amerika universiteti"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.aud.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-aud-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На осенний семестр (Fall): ранние заявки — до марта/апреля (приоритет при записи на курсы), поздние — до июля/августа.",
+        "source_url": "https://www.aud.edu/admissions/academic-calendar-and-application-deadlines/",
+        "excerpt": "FALL SEMESTER Submission of early applications up until March/April (will be given preference for early class registration) Submission of late applications through July/August",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aud-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Аттестат и выписки за 12 класс, полученные за рубежом, заверяют в Минобразования и МИД своей страны и в посольстве ОАЭ; затем нужен сертификат эквивалентности (Certificate of Equivalency) от Минобразования ОАЭ.",
+        "source_url": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+        "excerpt": "High school diplomas and grade 12 transcripts obtained abroad must be attested by: 1. Ministry of Education of home country 2. Ministry of Foreign Affairs of home country 3. U.A.E. Embassy in home country … Obtain the Certificate of Equivalency of your high school qualification from the Ministry of Education in the UAE.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aud-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен IELTS Academic 6.5, TOEFL iBT 79 или TOEFL ITP 550; с IELTS 6, TOEFL iBT 68 или ITP 520 зачисляют с обязательным курсом ENGL100 (Developmental English).",
+        "source_url": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+        "excerpt": "IELTS Academic 6.5 or TOEFL iBT 79 or TOEFL ITP 550 Students who achieve a minimum score of 6 on Academic IELTS or 68 on TOEFL iBT or 520 on TOEFL ITP will still be accepted as degree candidates and will be enrolled in ENGL100: Developmental English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aud-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Требование по математике — SAT 590 (инженерия, биология) или 560 (BBA, архитектура, дизайн, международные отношения, психология и др.), либо математический placement-тест в AUD.",
+        "source_url": "https://www.aud.edu/admissions/undergraduate/undergraduate-admissions/",
+        "excerpt": "Students must demonstrate the minimal standards of proficiency in mathematics by submitting any of the below scores (per chosen program of study) or by passing the Math placement test at AUD* Test/Program Engineering, Biology BBA, B.Arch BFA (Interior Design Visual Comm), BA (International Studies, Psychology) BCIS SAT** 590 560 560",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aud-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат: обучение (12–16 кредитов) — AED 53,025 за семестр, AED 106,050 в год; вместе со сбором за сервисы и технологии — AED 108,050 в год.",
+        "source_url": "https://www.aud.edu/university-overview/administrative-offices/office-of-finance/tuition-and-fees/",
+        "excerpt": "Undergraduate Programs Fall & Spring Semesters Per Semester Per Year (Fall & Spring) Tuition (12 - 16 credit) AED 53,025 AED 106,050 Services and Technology Fee AED 1,000 AED 2,000 Total AED 54,025* AED 108,050",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-aud-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия HH. Sheikh Mohammed Bin Rashid Al Maktoum Scholarship открыта для всех национальностей и программ бакалавриата: нужен средний балл от 90% (или эквивалент), учитывается и финансовая потребность; покрытие — частичное или полное освобождение от платы.",
+        "source_url": "https://www.aud.edu/admissions/scholarships/",
+        "excerpt": "Eligibility High school applicants should have at least a 90% grade average (or equivalent). Financial need as demonstrated by insufficiency to fund educational expenses will also be considered. Open to all nationalities Open to all undergraduate programs Coverage/Renewal The Scholarship entitles the recipient to a partial/full tuition waiver",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-zu",
+    "name": "Zayed University",
+    "aliases": [
+      "ZU",
+      "Zayed Uni",
+      "Университет Заида",
+      "Университет имени Заида",
+      "Университет Зайеда",
+      "Zayid universiteti",
+      "Zoyid universiteti"
+    ],
+    "country": "AE",
+    "city": "Абу-Даби и Дубай",
+    "site": "https://www.zu.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-zu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Набор 2027–2028: требования к аттестату расписаны по системам — для программы Минобразования ОАЭ минимального среднего балла нет (но есть требования по предметам), британская — минимум 2 A-Level на C, IB Diploma — минимум 24 балла.",
+        "source_url": "https://www.zu.ac.ae/main/en/undergraduate-programs/admission-criteria",
+        "excerpt": "Undergraduate Admission Requirements - 2027 - 2028 Appendix A: Secondary School Completion Requirements (for all students) Curriculum Requirements UAE Ministry of Education Curriculum No minimum high school overall average required. Subject requirements apply … British Curriculum Minimum 2 A-Levels with a grade C or higher (excluding Arabic and Islamic Studies) International Baccalaureate (IB Diploma) Minimum 24 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-zu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Набор 2027–2028: по английскому — 80% за 12 класс или TOEFL iBT 72 (для Intelligence Systems Engineering — 85% или TOEFL iBT 79); принимается только TOEFL iBT из авторизованного центра, Home Edition — нет.",
+        "source_url": "https://www.zu.ac.ae/main/en/undergraduate-programs/admission-criteria",
+        "excerpt": "Bachelor of Science in Accounting Minimum 80% in English ( Grade 12 ) or TOEFL iBT 72 * … Bachelor of Science in Intelligence Systems Engineering Minimum 85% in English ( Grade 12 ) or TOEFL iBT 79 * … * Only the TOEFL iBT test taken at an authorized test center is accepted. The TOEFL iBT Home Edition is not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-zu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Требование по математике: 80% за 12 класс или SAT Math 530 (например, архитектура, бухучёт); для Intelligence Systems Engineering — 85% или SAT Math 590 плюс 80% по физике и ещё одной науке.",
+        "source_url": "https://www.zu.ac.ae/main/en/undergraduate-programs/admission-criteria",
+        "excerpt": "Bachelor of Architecture Minimum 80% in English ( Grade 12 ) or TOEFL iBT 72 * Minimum 80% in Mathematics ( Grade 12 ) or SAT Math 530 … Minimum 85% in Mathematics ( Grade 12 ) or SAT Math 590 Minimum 80% in Physics ( Grade 12 ) and 80% in one additional Science subject ( Grade 12 )",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-zu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Приём конкурсный: приоритет у абитуриентов с более высокими оценками и недавно окончивших школу; выполнение минимальных требований не гарантирует зачисление.",
+        "source_url": "https://www.zu.ac.ae/main/en/undergraduate-programs/admission-criteria",
+        "excerpt": "Admission to Zayed University is competitive. Priority is given to applicants with higher academic results and those who have graduated from secondary school more recently, based on the available capacity of each academic program. Meeting the minimum admission requirements does not guarantee admission to an academic program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-zu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранных (non-national) студентов бакалавриата: AED 2,500 за кредитный час; сбор за заявку — AED 250 + VAT.",
+        "source_url": "https://www.zu.ac.ae/main/en/undergraduate-programs/tuition-scholarship",
+        "excerpt": "The tuition fees apply to self-funding national students (non-current students) and non-national (international) students who are seeking their first or second undergraduate degree at Zayed University. - Tuition Fee: AED 2,500 per credit hour - Application Fee: AED 250 + VAT",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-adu",
+    "name": "Abu Dhabi University",
+    "aliases": [
+      "ADU",
+      "Abu Dhabi Uni",
+      "Университет Абу-Даби",
+      "Абу-Дабийский университет",
+      "Abu-Dabi universiteti",
+      "Abu Dabi universiteti"
+    ],
+    "country": "AE",
+    "city": "Абу-Даби",
+    "site": "https://www.adu.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-adu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен признанный аттестат или эквивалент, одобренный Министерством образования ОАЭ; для иностранной школьной программы может потребоваться письмо об эквивалентности (Equivalency Letter) Минобразования ОАЭ.",
+        "source_url": "https://www.adu.ac.ae/admissions/eligibility-and-requirements",
+        "excerpt": "Undergraduate Programs Hold a recognized secondary school certificate or equivalent approved by the UAE Ministry of Education. … Applicants following a foreign curriculum may be required to provide a UAE Ministry of Education Equivalency Letter.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-adu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Пример — BSc in Computer Engineering: английский подтверждается IELTS 5.0, TOEFL iBT 61, ITP 500, школьными оценками по английскому или одобренными альтернативами.",
+        "source_url": "https://www.adu.ac.ae/academics/program-finder/programdetail/bachelor-of-science-in-computer-engineering",
+        "excerpt": "Meet English proficiency through IELTS 5.0, TOEFL iBT 61, ITP 500, qualifying school English grades, or approved alternatives.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-adu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "В зависимости от программы могут быть требования по математике и наукам, placement-тест, портфолио, вступительный экзамен или собеседование.",
+        "source_url": "https://www.adu.ac.ae/admissions/eligibility-and-requirements",
+        "excerpt": "Meet any Mathematics, Science, placement-test, portfolio, entry-exam, or interview requirements, depending on the program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-adu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc in Computer Engineering: прямой приём — от 75% (Advanced Track), 80% (General Track) или эквивалент международной программы.",
+        "source_url": "https://www.adu.ac.ae/academics/program-finder/programdetail/bachelor-of-science-in-computer-engineering",
+        "excerpt": "Direct admission: minimum 75% Advanced Track, 80% General Track, or equivalent international qualification.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-adu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для иностранцев: заверенный аттестат, легализованный в органе образования, МИД и посольстве ОАЭ; первоначальный платёж US $5000 (AED 18,500) за регистрацию, визу, Emirates ID, страховку и депозит.",
+        "source_url": "https://www.adu.ac.ae/academics/program-finder/programdetail/bachelor-of-science-in-computer-engineering",
+        "excerpt": "Certificates must be authenticated by the relevant educational authority, Ministry of Foreign Affairs, and UAE Embassy, as applicable. … Initial payment of US $5000/AED 18,500 includes: registration fees, visa fees, emirates id fees, health Insurance, and repatriation deposit.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-adu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc in Computer Engineering, кампус Абу-Даби: AED 2,000 за кредитный час, оценочная общая стоимость программы — AED 270,645 (без VAT).",
+        "source_url": "https://www.adu.ac.ae/academics/program-finder/programdetail/bachelor-of-science-in-computer-engineering",
+        "excerpt": "Abu Dhabi Tuition Fee per Credit Hour – Program Requirements AED 2,000 … Estimated Total Tuition Fee AED 270,645 Please note that all fees are stated exclusive of VAT",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-hw-dubai",
+    "name": "Heriot-Watt University Dubai",
+    "aliases": [
+      "Heriot-Watt Dubai",
+      "Heriot Watt Dubai",
+      "HWU Dubai",
+      "Heriot-Watt University Dubai Campus",
+      "Хериот-Уотт Дубай",
+      "Университет Хериот-Уотт в Дубае",
+      "Хериот Ватт Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.hw.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-hw-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для российского аттестата (раздел Russia): на 1 курс по менеджменту, дизайну и психологии нужны пятёрки в аттестате; на инженерию — пятёрки с математикой и физикой/химией; поступление сразу на 2 курс с аттестатом невозможно; с оценками от 3 — Foundation.",
+        "source_url": "https://www.hw.ac.uk/dubai/study/apply/international-entry-requirements",
+        "excerpt": "Europe Russia Foundation We require minimum grades of 3 in Attestat … Undergraduate Year 1 Management, Design and Psychology We require minimum grades of 5s in Attestat (Аттестат), including relevant subjects. Engineering We require minimum grades of 5s in Attestat (Аттестат), including Mathematics and Physics/Chemistry. … Year 2 Please note that we do not offer year 2 entry for Attestat (Аттестат).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BSc (Hons) Computer Science в Дубае: для аттестата России/Казахстана (Attestat) — пятёрки по всем предметам, обязательно математика, плюс IELTS 6.0.",
+        "source_url": "https://www.hw.ac.uk/dubai/study/undergraduate/computer-science",
+        "excerpt": "Russian/Kazakhstan (Attestat) - Grades of 5 in every subject, Including mandatory subject Math + IELTS 6.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат (Undergraduate Entry): IELTS Academic 6.0 (ни одна часть ниже 5.5), Duolingo 120 (110 в каждой части); для Foundation — IELTS 5.5 (не ниже 5.0), Duolingo 100. TOEFL iBT Home Edition принимается, IELTS Indicator — нет.",
+        "source_url": "https://www.hw.ac.uk/dubai/study/apply/english-language-requirements",
+        "excerpt": "IELTS Academic (Including IELTS Academic Online) 5.5 (with no band below 5.0) 6.0 (with no band below 5.5) … Duolingo 100 overall with 95 in each component 120 overall with 110 in each component … we do accept TOEFL iBT Home Edition … we do not accept the IELTS indicator or general training tests.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc (Hons) Computer Science, набор сентябрь 2027 / январь 2028, очно, для ОАЭ и иностранцев: AED 82,264 (с VAT).",
+        "source_url": "https://www.hw.ac.uk/dubai/study/undergraduate/computer-science",
+        "excerpt": "September 2027 / January 2028 intake tuition fees Status Full Time UAE and International AED 82,264 All tuition fees inclusive of VAT.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "При принятии оффера платят первый взнос (10% платы за первый год) и возвратный депозит AED 1,000; разовый сбор за заявку — AED 500 + VAT.",
+        "source_url": "https://www.hw.ac.uk/dubai/study/fees-and-funding/tuition-fees",
+        "excerpt": "A one-time, non-refundable application fee of AED 500 + VAT (AED 525 including VAT) is charged only when you pay your tuition fee deposit to confirm your place. … All students will need to pay the first instalment (equivalent to 10% of the first year fee along with a refundable security deposit of AED 1,000/-) at the time of accepting the offer",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Undergraduate Merit Scholarship — 30%, 40% или 50% в зависимости от результатов: например, American High School Diploma 85% / 90% / 95%, IB 28–32 / 33–36 / 37+.",
+        "source_url": "https://www.hw.ac.uk/dubai/study/fees-and-funding/scholarships-and-discounts/undergraduate-merit-scholarship",
+        "excerpt": "Type of result 30% scholarship 40% scholarship 50% scholarship … American High School Diploma (AHSD) 85% 90% 95% International Baccalaureate 28–32 33-36 37 and above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-hw-dubai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc (Hons) Computer Science в Дубае: старт в сентябре и январе, срок 3–4 года (есть вариант трёхлетнего honours-диплома).",
+        "source_url": "https://www.hw.ac.uk/dubai/study/undergraduate/computer-science",
+        "excerpt": "Find out more about our 3 year honours degree option. Level Undergraduate Delivery type Full Time Degree qualification BSc (Hons) Mode of delivery On-Campus Duration 3-4 years Location Dubai Start date September, January",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-mdx-dubai",
+    "name": "Middlesex University Dubai",
+    "aliases": [
+      "Middlesex Dubai",
+      "MDX Dubai",
+      "Middlesex University Dubai Campus",
+      "Мидлсекс Дубай",
+      "Университет Мидлсекс в Дубае",
+      "Мидлсекский университет Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.mdx.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-mdx-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С национальным аттестатом стран, включая Узбекистан, Россию и Казахстан, зачисляют не на 1 курс, а на подготовительную программу International Foundation Programme (IFP).",
+        "source_url": "https://www.mdx.ac.ae/courses/bsc-honours-artificial-intelligence-and-data-science",
+        "excerpt": "National Curriculum of the countries of Russia, Azerbaijan, Kazakhstan, Kyrgyzstan, Turkmenistan, Tajikistan, and Uzbekistan: Candidates are admitted to the International Foundation Programme (IFP)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-mdx-dubai-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "На International Foundation Programme принимают с аттестатом (High School Certificate, Attestat) России, Казахстана, Узбекистана и других стран СНГ.",
+        "source_url": "https://www.mdx.ac.ae/admissions/entry-requirements/international-foundation-programme",
+        "excerpt": "National curriculum of the countries of Russia, Azerbaijan, Kazakhstan, Kyrgyzstan, Turkmenistan, Tajikistan, and Uzbekistan: completion of High School Certificate (Attestat).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-mdx-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский для бакалавриата: IELTS Academic 6.0 (не ниже 5.5 в каждой части), TOEFL iBT — 4 (4 во всех частях), PTE Academic 59.",
+        "source_url": "https://www.mdx.ac.ae/courses/bsc-honours-artificial-intelligence-and-data-science",
+        "excerpt": "English Language Test Entry Requirement IELTS Academic 6.0 (minimum 5.5 in each band) TOEFL Internet-based Overall 4, with 4 in all components Pearson PTE Academic 59 (with 59 in all components)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-mdx-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Honours Artificial Intelligence and Data Science: 1-й год — AED 64,557, всего AED 193,671 за 3 года (с VAT).",
+        "source_url": "https://www.mdx.ac.ae/courses/bsc-honours-artificial-intelligence-and-data-science",
+        "excerpt": "Fees (Total) AED 193,671 (3 Years) * ALL TUITION FEES INCLUSIVE OF VAT Fees Breakdown YEAR 1 AED 64,557",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-mdx-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Все студенты бакалавриата могут получить Academic Scholarship не меньше 10%.",
+        "source_url": "https://www.mdx.ac.ae/courses/bsc-honours-artificial-intelligence-and-data-science",
+        "excerpt": "**All students are eligible for a minimum 10% Academic Scholarship. To find out what scholarship you are eligible for visit www.mdx.ac.ae/scholarships-and-grants",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-mdx-dubai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор в сентябре и январе; бакалавриат длится 3 года очно.",
+        "source_url": "https://www.mdx.ac.ae/courses/bsc-honours-artificial-intelligence-and-data-science",
+        "excerpt": "Programme Details INTAKE September, January DURATION This programme is taught over 3 years full-time.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-sorbonne-ad",
+    "name": "Sorbonne University Abu Dhabi",
+    "aliases": [
+      "Sorbonne Abu Dhabi",
+      "Sorbonne Université Abu Dhabi",
+      "Paris-Sorbonne University Abu Dhabi",
+      "Сорбонна Абу-Даби",
+      "Сорбонна в Абу-Даби",
+      "Университет Сорбонна Абу-Даби",
+      "Sorbonna Abu-Dabi"
+    ],
+    "country": "AE",
+    "city": "Абу-Даби",
+    "site": "https://www.sorbonne.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-sorbonne-ad-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027/2028: заявки на любую бакалаврскую программу — до 30 июня 2027.",
+        "source_url": "https://www.sorbonne.ae/education/apply-now/undergraduate",
+        "excerpt": "Application deadlines For the September 2027/2028 intake, students applying to any undergraduate programme must submit their applications by 30 June 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-sorbonne-ad-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Все абитуриенты заверяют (attest) школьный аттестат и выписки; для аттестатов школ вне ОАЭ нужна эквивалентность (equivalency) — её можно донести до конца первого семестра.",
+        "source_url": "https://www.sorbonne.ae/education/apply-now/undergraduate",
+        "excerpt": "All applicants are required to attest their high school final certificates and transcripts. … Equivalency is required for applicants who have earned their High School Diploma from private schools within the UAE or from schools outside the UAE. … Students must submit the equivalency document before the end of the first semester of enrolment.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-sorbonne-ad-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалаврских программ на французском нужен сертификат французского не ниже B2 (DELF или DALF, SELFEE, TCF или TEF — действуют 2 года) или диплом SUAD по французскому языку; выпускники с французским бакалавриатом освобождены.",
+        "source_url": "https://www.sorbonne.ae/education/apply-now/undergraduate",
+        "excerpt": "French Aptitude Certificate for the students applying for the bachelor’s programmes taught in French (minimum score of B2 level (DELF or DALF, SELFEE, TCF with a validity of 2 years, TEF with a validity of 2 years) or completion of SUAD university diploma DU in French language … students with a French Baccalaureate are exempted from the language proficiency exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-sorbonne-ad-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor in Business and Foreign Languages: IELTS Academic от 5 или TOEFL iBT от 64 (действуют 2 года) или эквивалент; экзамен по английскому нужен и на программы по архивному делу, физике и математике.",
+        "source_url": "https://www.sorbonne.ae/education/apply-now/undergraduate",
+        "excerpt": "Valid academic IELTS certificate with minimum overall band of 5 with a validity of 2 years or IBT TOEFL certificate with minimum score of 64 with a validity of 2 years or equivalent. … English Proficiency Exam: For the students applying for the Bachelor in Records Management and Archival science, the Bachelor in Physics, and the Bachelor in Mathematics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-sorbonne-ad-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Все бакалаврские программы (3 года) — 215,100 AED вместе с административным сбором AED 2,700 в год; подготовительный год Foundation Year in Sciences — 71,700 AED, интенсивный французский — 48,700 AED.",
+        "source_url": "https://www.sorbonne.ae/education/fees-scholarships/payment-schedules",
+        "excerpt": "The amounts below include both tuition fees and administrative fees (AED 2,700 per year). … Foundation Year in Intensive French (1 year) 48,700 AED View Schedule Foundation Year in Records Management & Archival Science (1 year) 71,700 AED View Schedule Foundation Year in Sciences (1 year) 71,700 AED View Schedule Bachelor Programme Tuition Fees Payment Schedule All Bachelors Programmes (3 Years) 215,100 AED",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-sorbonne-ad-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Новым студентам с отличными школьными результатами — стипендия 15% на первый семестр (например, американская система — 90% или CGPA 3.6, французский бакалавриат — 14/20); со второго семестра — 25–75% при среднем от 12/20 в SUAD.",
+        "source_url": "https://www.sorbonne.ae/education/fees-scholarships/scholarships/excellence-scholarships",
+        "excerpt": "New students with outstanding academic results in high school may be eligible for a 15% tuition scholarship for the first semester of enrolment … American System: CGPA of 3.6 out of 4.0, or Minimum overall average of 90%. … French Baccalaureate: Minimum overall average of 14 out of 20. … The scholarship is awarded progressively (from 25% to 75%), with a minimum required average grade of 12 out of 20.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-cud",
+    "name": "Canadian University Dubai",
+    "aliases": [
+      "CUD",
+      "Canadian University of Dubai",
+      "Канадский университет Дубая",
+      "Канадский университет в Дубае",
+      "Dubay Kanada universiteti",
+      "Dubaydagi Kanada universiteti"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.cud.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-cud-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат не из ОАЭ рассматривают по правилам Министерства высшего образования ОАЭ: он должен давать право поступать в государственный вуз страны выдачи и быть получен после не менее 12 лет обучения; сертификат эквивалентности выдаёт Минобразования ОАЭ.",
+        "source_url": "https://www.cud.ac.ae/prospective-students/undergraduate",
+        "excerpt": "The High School certificate is valid for admission to a public university of the country in which it was issued. The High School certificate is obtained on completion of at least 12 years of schooling. British System: Completion of Year 13 / Grade 12 of schooling Equivalency Certificate is Issued by Ministry of Education in the UAE.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-cud-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: IELTS Academic 5.0, TOEFL iBT 61 (2.5 по новой шкале с 21 января 2026), TOEFL ITP 500; IELTS Indicator, IELTS online, IELTS UKVI и TOEFL Home Edition не принимаются.",
+        "source_url": "https://www.cud.ac.ae/prospective-students/undergraduate",
+        "excerpt": "IELTS Academic TOEFL iBT (for exams taken before January 21, 2026) TOEFL iBT (for exams taken on or after January 21, 2026) TOEFL ITP 5.0 61 2.5 500 … Note : IELTS Indicator, IELTS online, IELTS UKVI or TOEFL Home Edition are not acceptable for admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-cud-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Математический placement-тест не нужен на BA in Communication, Psychology, Creative Industries и при SAT Math от 450 (или 70% по математике в аттестате ОАЭ).",
+        "source_url": "https://www.cud.ac.ae/prospective-students/undergraduate",
+        "excerpt": "Students are exempted from the Math Placement test if: They are admitted in BA in Communication, BA in Psychology, or BA in Creative Industries They are holders of UAE High School Certificate with a minimum Math score of 70%, holders of SAT Math test with a minimum score of 450.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-cud-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Опубликованы даты прошлого осеннего набора (цикл 2026): приём заявок на Fall 2026-27 с 1 марта 2026, срок для иностранцев — 21 августа 2026.",
+        "source_url": "https://www.cud.ac.ae/prospective-students/deadline-for-admission",
+        "excerpt": "Official Admission dates for Fall 2026 -27 March 1, 2026 Accepting applications for Fall 2026-27 August 21, 2026 Deadline for Fall 2026 applications of international applicants",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-cud-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Пример: BSc in Mechatronics Engineering — AED 2,415.53 за кредитный час с VAT, 34 кредита в год; оценка первого года с сборами — AED 84,364.35.",
+        "source_url": "https://www.cud.ac.ae/fees",
+        "excerpt": "Bachelor of Science in Mechatronics Engineering AED 2,300.50 AED 115.03 AED 2,415.53 AED 7,246.58 34 AED 82,127.85 USD AED 2,236.50 USD AED 84,364.35 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-cud-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Скидки для новых студентов по среднему баллу аттестата (ОАЭ или эквивалент): 79–84.99% — 10%, 85–89.9% — 20%, 90–94.9% — 30%, 95–98.9% — 40%, 99–100% — 50% платы за обучение.",
+        "source_url": "https://www.cud.ac.ae/scholarships",
+        "excerpt": "* UAE Secondary School Certificate or equivalent New Students (1st semester) Returning students (2nd semester and beyond) High school degree Tuition waiver CGPA Tuition waiver 79%–84.99% 10% 3.8 - 3.84 10% 85% - 89.9% 20% 3.85 - 3.89 20% 90% - 94.9% 30% 3.90 - 3.94 30% 95% - 98.9% 40% 3.95 - 3.97 40% 99% - 100% 50%",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-ajman",
+    "name": "Ajman University",
+    "aliases": [
+      "Ajman Uni",
+      "Ajman University of Science and Technology",
+      "Университет Аджмана",
+      "Аджманский университет",
+      "Ajmon universiteti",
+      "Ajman universiteti"
+    ],
+    "country": "AE",
+    "city": "Аджман",
+    "site": "https://www.ajman.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-ajman-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Иностранцы подают школьный аттестат и выписки, заверенные органом образования страны выдачи, МИД страны и посольством ОАЭ; для иностранных аттестатов нужен сертификат эквивалентности Министерства образования ОАЭ.",
+        "source_url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+        "excerpt": "Equivalency Certificate from the Ministry of Education and Scientific Research in the UAE for foreign high school certificates and high school certificates issued by schools outside the UAE. … For International Students: Official secondary school certificate/transcripts certified by the authorized educational authority in the country of origin, the country's Ministry of Foreign Affairs, and the UAE Embassy.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-ajman-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для программ на английском: 80% по английскому в 12 классе или IELTS Academic 5.0, TOEFL ITP 500, iBT 61; для Doctor of Medicine — IELTS 6.0, TOEFL ITP 550, iBT 79.",
+        "source_url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+        "excerpt": "For all programs taught in English: A minimum score of 80% in Grade 12 English subject, or its equivalent (5.0 IELTS Academic, or a TOEFL (ITP) score of 500, IBT 61) For Doctor of Medicine: A score of 6.0 IELTS Academic, a TOEFL (ITP) score of 550, IBT 79, or its equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-ajman-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Требования к оценкам по предметам: медицина и стоматология — от 90% по математике и двум наукам; инженерия и архитектурная инженерия — от 80% по математике, физике и биологии или химии; IT, ИИ и аналитика данных — от 75% по математике.",
+        "source_url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+        "excerpt": "College of Medicine, and College of Dentistry: A minimum score of 90% in Math and two Science subjects (Physics, Chemistry, Biology). … College of Engineering, and Bachelor of Architectural Engineering: A minimum score of 80% in Math and Physics, and a minimum score of 80% in Biology or Chemistry. Information Technology, Bachelor of Science in Artificial Intelligence, and Data Analytics programs: A minimum score of 75% in Math.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-ajman-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Собеседование обязательно на Doctor of Medicine, Bachelor of Dental Surgery и Pharmacy.",
+        "source_url": "https://www.ajman.ac.ae/en/admissions/undergraduate/undergraduate-admission-process",
+        "excerpt": "Applicants must pass the personal interview set by the college for the Doctor of Medicine, Bachelor of Dental Surgery, and Pharmacy programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-ajman-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026/2027 учебный год: например, BSc in Management — AED 1,531 за кредитный час, 120 кредитов в программе; Bachelor of Architecture — AED 1,575 за кредитный час, 156 кредитов.",
+        "source_url": "https://www.ajman.ac.ae/upload/files/financial_documents/2026-27/Graduate_and_Undergraduate_Programs_Fees_Brochure_2026_V02.pdf",
+        "excerpt": "For Academic Year 2026/2027 Fees per Credit Hour for Accredited Degree Programs … AED 1,575 156 Bachelor of Architecture … AED 1,531 120 Bachelor of Science in Management",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-ajman-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Скидка 20% на первый семестр при школьном балле от 90% (кроме медицины и стоматологии); при 99% и выше — 30% на первый семестр (кроме медицины).",
+        "source_url": "https://www.ajman.ac.ae/en/admissions/office-of-scholarship-financial-aid",
+        "excerpt": "Students admitted to any college, except the College of Medicine and College of Dentistry, who achieve a high school score of 90% or higher are eligible for a 20% tuition discount in their first semester of enrollment (Fall or Spring only). … High school students achieving a score of 99% or higher are eligible for a 30% scholarship in all colleges, except the College of Medicine",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-rit-dubai",
+    "name": "Rochester Institute of Technology Dubai",
+    "aliases": [
+      "RIT Dubai",
+      "R.I.T. Dubai",
+      "Rochester Institute of Technology in Dubai",
+      "Рочестерский технологический институт в Дубае",
+      "Рочестерский технологический институт Дубай",
+      "РИТ Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.rit.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-rit-dubai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Осенний семестр: ранний этап — до 15 января, основной — до 31 мая, крайний срок заявки — 22 августа; позже рассматривают при наличии мест. Идёт приём на Spring/Fall 2027.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Accepting Applications for Spring/Fall 2027 … Application Deadline Fall Semester Early Admission Phase: Until January 15 Regular Admission Phase: Until May 31 Application deadline: August 22 Application received after the deadline will be reviewed based on space availability",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Инженерия, школьная программа русского типа: средний балл от 4 из 5 и не ниже 4 по математике, физике и химии или биологии; принимают аттестат о полном среднем образовании (11 лет) или диплом за 12 лет.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Russian Curriculum Minimum overall average: 4 out of 5. Minimum grade of 4 in Mathematics, Physics, and either Chemistry or Biology. Must provide an Attestat / Certificate of Complete Secondary Education (11 years of study) or a High School Diploma (12 years of study).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для других программ (раздел Russian / Central Asia) — средний балл от 3 из 5 и аттестат за 11 лет или диплом за 12 лет.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Russian / Central Asia Minimum overall average: 3 out of 5. Must provide an Attestat / Certificate of Complete Secondary Education (11 years of study) or a High School Diploma (12 years of study).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Полное зачисление: IELTS Academic от 6.5, TOEFL iBT от 79, TOEFL ITP от 550, EmSAT English от 1550; условное — IELTS 5.0–6.0, iBT 61–78. Duolingo, IELTS Indicator, PTE и домашний TOEFL на бакалавриат не принимаются.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Test Type Full Admission Conditional Admission Academic IELTS Overall 6.5 and above Overall 5.0 - 6.0 TOEFL ITP 550 and above 500 - 547 TOEFL IBT 79 and above 61 - 78 EmSAT - English 1550 and above 1100 - 1525 IELTS Indicator Test, Duolingo English Test, IELTS General Training, PTE Academic Test, and Home-Based TOEFL exams are not acceptable for UG Applications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Первокурсники сдают placement-тесты: на инженерии — математика и физика, на бизнесе, компьютерных программах, APR и психологии — математика; уровень курса математики определяют по тесту и SAT.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Engineering programs: Mathematics and Physics placement tests are required. Business, Computing, APR and Psychology programs: Mathematics placement test is required. … Mathematics placement is determined by the placement test score and applicable SAT score criteria.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Выпускники школ вне ОАЭ заверяют диплом, выписки за 3 последних года и результаты госэкзаменов (если есть) в органе образования и МИД страны обучения.",
+        "source_url": "https://www.rit.edu/dubai/undergraduate-admissions",
+        "excerpt": "Students who completed secondary school outside the UAE must have their diploma, final high school transcript (covering the last three years), and state exam result (if applicable) attested through the following channels: Educational Authority: The official educational authority/Ministry of Education in the country of study. Ministry of Foreign Affairs: The Ministry of Foreign Affairs (MOFA) in the country of study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат (общая ставка для программ из списка, для поступивших с Fall 2023): AED 68,000 в год (USD 18,516).",
+        "source_url": "https://www.rit.edu/dubai/tuition-and-fees",
+        "excerpt": "Tuition Fees Students admitted effective Fall 2023 … Tuition Fees AED USD Bachelor Tuition (per year) Bachelor of Science in Cybersecurity … Bachelor of Fine Arts in New Media Design 68,000 18,516",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-rit-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Academic Scholarship по школьному проценту: 80–84.99% — 5%, 85–89.99% — 15%, 90–94.99% — 25%, 95–97.99% — 35%, выше 98% — 45%; Global Tigers Scholarship — 40% на первый год для 10 новых иностранных студентов в год.",
+        "source_url": "https://www.rit.edu/dubai/scholarships",
+        "excerpt": "High School Percentage Scholarship Awarded 80%–84.99% 5% 85%–89.99% 15% 90%–94.99% 25% 95%–97.99% 35% Above 98% 45% … Global Tigers Scholarship 10 seats per academic year New international students may be eligible for a 40% scholarship on first-year tuition fees .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-murdoch-dubai",
+    "name": "Murdoch University Dubai",
+    "aliases": [
+      "Murdoch Dubai",
+      "Murdoch University Dubai Campus",
+      "Мердок Дубай",
+      "Университет Мердока в Дубае",
+      "Мёрдок Дубай",
+      "Мердокский университет Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.murdochuniversitydubai.com",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-murdoch-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана: с аттестатом (O’rta Ma’lumot To’g’risida Shahodatnoma) — на Foundation Program, с аттестатом от 80% — на Diploma (1 год); о прямом приёме на бакалавриат нужно уточнять в приёмной комиссии.",
+        "source_url": "https://www.murdochuniversitydubai.com/apply/academic-entry-requirements-2026/",
+        "excerpt": "Foundation - Successful completion of Certificate of Completed Secondary Education – (Diploma O’rta Ma’lumot To’g’risida Shahodatnoma) Diploma - Successful completion of Certificate of Completed Secondary Education – (Diploma O’rta Ma’lumot To’g’risida Shahodatnoma with 80% or above) Undergraduate - Please contact the Admissions Office for further information",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-murdoch-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат со стандартными требованиями: IELTS Academic 6.0 (ни одной части ниже 6.0), TOEFL iBT 60, Duolingo 115; для Foundation Program — IELTS 5.5 (не ниже 5.0).",
+        "source_url": "https://www.murdochuniversitydubai.com/apply/english-entry-requirements/",
+        "excerpt": "Foundation Program 5.5 overall score (no band less than 5.0) … All undergraduate and postgraduate courses with standard requirements 6.0 overall score (no band less than 6.0) … Overall score of 60 (with a minimum of 13 in Reading, 12 in Listening, 18 in Speaking and 21 in Writing) … Overall score of 115",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-murdoch-dubai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор сентябрь 2027: принять оффер со скидкой 15% на первый триместр — до 23 апреля 2027, 10% — до 9 июля 2027, 5% — до 6 августа 2027.",
+        "source_url": "https://www.murdochuniversitydubai.com/apply/application-deadline/",
+        "excerpt": "September 2027 Intake Description Date Round 1 – Acceptance (15% discount on 1st-trimester fees) Friday, 23 April 2027 Round 2 – Acceptance (10% discount on 1st-trimester fees) Friday, 9 July 2027 Round 3 – Acceptance (5% discount on 1st-trimester fees) Friday, 6 August 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-murdoch-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата 2027: бакалавриат по психологии и бизнесу (финансы, бухучёт, менеджмент, маркетинг, HR) — AED 61,160 в год, AED 183,480 за 3 года; Foundation Program — AED 47,820 за год.",
+        "source_url": "https://www.murdochuniversitydubai.com/study/fees-living-costs/course-fees/",
+        "excerpt": "Tuition fees (2027) Pathway Duration Full Fee (AED) Foundation Program 1 year 47,820 … Undergraduate Course Duration Fee per Year (AED)* Full Fee (AED)** Bachelor of Psychology in Psychological Science 3 years 61,160 183,480 Bachelor of Business Finance Accounting Management Marketing Human Resources Management 3 years 61,160 183,480",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-murdoch-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Academic Merit Scholarships — 15–40% от полной платы на бакалавриате по прошлой успеваемости, назначаются автоматически; на Foundation Program — 50%, на Diploma — 25%.",
+        "source_url": "https://www.murdochuniversitydubai.com/study/scholarships/academic-merit-scholarships/",
+        "excerpt": "No separate scholarship application is necessary. … We offer a 50% scholarship for our Foundation Program and a 25% scholarship for our Diploma. … We offer generous Academic Merit Scholarships ranging from 15% to 40% of the total tuition fees across all our Undergraduate and Postgraduate programs, based on your previous academic performance.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-bits-dubai",
+    "name": "BITS Pilani Dubai Campus",
+    "aliases": [
+      "BITS Pilani Dubai",
+      "BITS Dubai",
+      "Birla Institute of Technology and Science Pilani Dubai",
+      "BPDC",
+      "БИТС Пилани Дубай",
+      "BITS Пилани Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.bits-pilani.ac.in",
+    "domains": [
+      "bits-dubai.ac.ae"
+    ],
+    "facts": [
+      {
+        "id": "ae-bits-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "B.E.: квалификация — 12 класс / A-Level или эквивалент; нужно в среднем от 60% и не меньше 60% в сумме по физике, математике и химии/биологии/информатике, минимум 50% по каждому предмету.",
+        "source_url": "https://www.bits-dubai.ac.ae/admissions/be/",
+        "excerpt": "QUALIFYING EXAMINATION Grade 12 /A-Levels or its Equivalent MINIMUM REQUIREMENTS Overall aggregate of 60% & minimum aggregate of 60% marks in Physics, Mathematics & Chemistry / Biology / Computer Science or any other vocational subject with minimum of 50% marks in each subjects.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bits-dubai-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Экзамен BITSAT для поступления в дубайский кампус не обязателен; TOEFL/IELTS подают только выпускники школ не на английском языке.",
+        "source_url": "https://www.bits-dubai.ac.ae/admissions/be/",
+        "excerpt": "TOEFL/IELTS Score Report (For candidates from Non-English Medium Schools only). Copy of Score Report of BITSAT, if appeared. … Note: BITSAT is not compulsory for Dubai Campus admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bits-dubai-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Опубликованы даты набора 2026-27 (прошлый цикл): заявки на первый семестр — до 18 августа 2026, на второй — до 8 января 2027.",
+        "source_url": "https://www.bits-dubai.ac.ae/admissions/be/",
+        "excerpt": "IMPORTANT DATES FOR FIRST DEGREE ADMISSION 2026-27 Event First Semester Second Semester Last date for receipt of Application* 18-August-26 08-January-27",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bits-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "B.E.: плата за обучение — AED 27,750 за первый и AED 27,750 за второй семестр; разово — admission fee AED 2,000, сбор за заявку AED 220.",
+        "source_url": "https://www.bits-dubai.ac.ae/admissions/be/",
+        "excerpt": "Application Fee** AED. 220/- Admission Fee* AED. 2,000/- … Tuition Fee First Semester (payable in 2 installments)* AED. 27,750/- Second Semester (payable in 2 installments)* AED. 27,750/-",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bits-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Скидка на плату за первый год по среднему баллу 12 класса: от 95% — 40%, 90–94.9% — 25%, 80–89.9% — 15%, 70–79.9% — 10%; первое место на экзамене совета — 50%.",
+        "source_url": "https://www.bits-dubai.ac.ae/admissions/be/",
+        "excerpt": "Board Topper 1st Position in Grade 12 50% of first year fee 2 Merit in Grade 12 Board Exam (Overall Aggregate*) >=95% 40% of first year fee Between 90 to 94.9% 25% of first year fee Between 80 to 89.9% 15% of first year fee Between 70 to 79.9% 10% of first year fee",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-manipal-dubai",
+    "name": "Manipal Academy of Higher Education Dubai",
+    "aliases": [
+      "Manipal Dubai",
+      "MAHE Dubai",
+      "Manipal University Dubai",
+      "Manipal Academy of Higher Education Dubai Campus",
+      "Манипал Дубай",
+      "Университет Манипал в Дубае"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.manipaldubai.com",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-manipal-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Бакалавриат: окончание 12 класса или эквивалент (по другим школьным программам — уточнять у вуза); нужен сертификат эквивалентности Министерства образования ОАЭ. Не прошедшие по требованиям сдают Manipal Enablers Competency Test и/или 6-недельную Bridge Program (от 60%).",
+        "source_url": "https://www.manipaldubai.com/admissions",
+        "excerpt": "Grade 12 pass or equivalent (for other curriculum)—get in touch with us to know more. … Equivalency Certificate from Ministry of Education, UAE … Applicants not meeting the minimum eligibility must pass the Manipal Enablers Competency Test and/or a 6-week Bridge Program with a minimum score of 60%.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-manipal-dubai-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы для бакалавриата: аттестаты за 12 и 10 класс (или эквивалент), справка об окончании школы, характеристика, паспорт; без подтверждения эквивалентности можно учиться условно один семестр.",
+        "source_url": "https://www.manipaldubai.com/how-to-apply",
+        "excerpt": "Documents Required for Undergraduate Programs Grade 12th marksheet / equivalent - Copy Grade 10th marksheet - Copy Transfer / School Leaving certificate - Original Conduct Certificate from School - Original Passport Copy … If a student is unable to provide proof of equivalency due to delays in receiving the final transcripts, the student may be conditionally admitted without equivalency for one semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-manipal-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата в год с VAT: BTech Computer Science Engineering (4 года) — AED 64,050; BBA (3 года) — AED 55,020; сбор за заявку и регистрацию на бакалавриат — AED 3,150.",
+        "source_url": "https://www.manipaldubai.com/fees",
+        "excerpt": "Program Program Duration Annual Tuition fees (Inclusive of 5% VAT) Intake Session … BBA 3 years 55,020 September … BTech - Computer Science Engineering 4 years 64,050 September … All UG programs AED 3,150",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-manipal-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Набор 2026-2027: merit-стипендии на бакалавриат по результатам CBSE/ISC — 30% (выше 95%), 25% (90–95%), 20% (80–89%), 15% (70–79%); есть аналоги для A Level и O Level.",
+        "source_url": "https://www.manipaldubai.com/apply-for-scholarship",
+        "excerpt": "In the Admission Year 2026-2027, Manipal Academy of Higher Education - MAHE, Dubai Campus is offering the following scholarships recognizing the merit of deserving candidates: Merit based Scholarship for Undergraduate Programs UG Scholarship CBSE/ISC A Level O Level 30% Above 95% 2 A Stars 25% 90% - 95% 1 A Stars & 1 A 20% 80% - 89% 2 A 2 A 15% 70% - 79%",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-amity-dubai",
+    "name": "Amity University Dubai",
+    "aliases": [
+      "Amity Dubai",
+      "Amity University Dubai Campus",
+      "Амити Дубай",
+      "Университет Амити в Дубае",
+      "Amiti Dubay"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://amityuniversity.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-amity-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат о полном среднем образовании ОАЭ или эквивалентный иностранный документ, либо 12 лет школьного обучения; средний балл — не ниже 60%.",
+        "source_url": "https://amityuniversity.ae/join-amity/admission-requirements",
+        "excerpt": "All applicants should hold a higher secondary school certificate from UAE or an equivalent foreign qualification or 12 years of school study. … In addition to achieving a minimum high school average of 60%.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-amity-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Выпускники школ не на английском (не по программе Минобразования ОАЭ) подтверждают английский IELTS от 5 или эквивалентом; с IELTS 4.0–4.9 допускают на некредитный курс английского и два общеобразовательных курса.",
+        "source_url": "https://amityuniversity.ae/join-amity/admission-requirements",
+        "excerpt": "-Students from non-MoE curricula taught in a language other than English must demonstrate proficiency through international standardized tests (IELTS 5 and above or its established equivalent). … -Students securing an IELTS score between 4.0 and 4.9 or its established equivalent are permitted to register for the non-credit bearing English remedial course along with two General Education courses.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-amity-dubai-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Математика подтверждается EmSAT Achieve Mathematics от 600, школьной оценкой 60% в системе с централизованными экзаменами или 60% на placement-тесте Amity University Dubai.",
+        "source_url": "https://amityuniversity.ae/join-amity/admission-requirements",
+        "excerpt": "Evidence of Mathematics proficiency in the form of: -‘EmSAT Achieve’ minimum score of 600 in Mathematics, or -Grade 12 subject score in Mathematics that is equivalent to 60% and attained at a school system with centralized examination structure … -A score of 60% on Mathematics on placement tests conducted by Amity University Dubai",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-amity-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оплата за кредитный час: Bachelor of Business Administration — AED 2,100 (USD 580), 123 кредита за 3–4 года; Bachelor of Architecture — AED 2,200 (USD 605), 162 кредита за 5 лет.",
+        "source_url": "https://amityuniversity.ae/join-amity/fees/bachelors-degree",
+        "excerpt": "Degrees Duration Total Credit Hours Fee Per Credit(AED/USD) Bachelor of Architecture 5 Years 162 AED 2,200 / USD 605 Bachelor of Business Administration 3-4 Years 123 AED 2,100 / USD 580",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-amity-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии назначают на год и пересматривают по CGPA; фиксированные 30% — для граждан ОАЭ, о других merit-стипендиях и грантах нужно спрашивать в приёмной комиссии.",
+        "source_url": "https://amityuniversity.ae/join-amity/scholarships",
+        "excerpt": "Our scholarships are granted annually and reassessed for the following years according to academic performance (Merit List based on CGPA). … All UAE Nationals are eligible for a 30% scholarship on selected programmes for the entire duration of the degree. … For other merit scholarships or bursaries, please contact an admissions counsellor at admissions@amityuniversity.ae .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-curtin-dubai",
+    "name": "Curtin University Dubai",
+    "aliases": [
+      "Curtin Dubai",
+      "Curtin University Dubai Campus",
+      "Кёртин Дубай",
+      "Куртин Дубай",
+      "Университет Кёртина в Дубае",
+      "Университет Куртин Дубай"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://curtindubai.ac.ae",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-curtin-dubai-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "В таблице академических требований (PDF) для аттестата России: нужен завершённый первый год четырёхлетнего очного бакалавриата (Bakalavr) в государственном или аккредитованном частном вузе и отдельное подтверждение английского.",
+        "source_url": "https://curtindubai.ac.ae/wp-content/uploads/doc/Academic-Requirements.pdf",
+        "excerpt": "Completion of one year of a four years full-time Bakalavr at a State institution or fully accredited private institution; and separate evidence of English competence",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-curtin-dubai-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor of Science (Cyber Security): английский — IELTS 6.0 (ни одна часть не ниже 6.0) или эквивалент; набор в январе и сентябре, 3 года.",
+        "source_url": "https://curtindubai.ac.ae/it-and-computing/computing-cyber-security/",
+        "excerpt": "Intake January | September Duration 3 years full-time … English language requirements 12th CBSE – 60% | IGCSE English Language and Literature – C | IBDP – 4 | IELTS 6.0, with no band less than 6.0 or equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-curtin-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BBA (3 года) — AED 182,700 за всю программу; подготовительные Pathway-программы (2 триместра, 8 месяцев) — AED 52,500–54,600.",
+        "source_url": "https://curtindubai.ac.ae/tuition-fees/",
+        "excerpt": "Pathway Programs Title Duration (full-time; part-time options available) Program Fee Architecture & Interior Design 2 trimesters (8 months) AED 52,500 … Hard Sciences and Engineering 2 trimesters (8 months) AED 54,600 Undergraduate Programs Title Duration (full-time; part-time options available) Total Program Fee Bachelor of Business Administration – Social Media and Digital Marketing 3 years AED 182,700",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-curtin-dubai-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Science (Cyber Security): AED 60,900 в год, все суммы с VAT.",
+        "source_url": "https://curtindubai.ac.ae/it-and-computing/computing-cyber-security/",
+        "excerpt": "Fees Fees Study mode Full-time Annual fees AED 60,900 All tuition fees are inclusive of VAT.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-curtin-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Academic Excellence Scholarship — merit-стипендия за высокие школьные результаты; Pro-Vice Chancellor’s Scholarship (не больше одного студента) открыта и для иностранцев.",
+        "source_url": "https://curtindubai.ac.ae/scholarships-and-financial-aid/",
+        "excerpt": "Academic Excellence Scholarship Rewarding students who have excelled in their high school examinations. Eligible students can receive a substantial merit-based scholarship toward their tuition. … Pro-Vice Chancellor’s Scholarship (Undergraduate) A maximum of one eligible student may be awarded by the Pro-Vice Chancellor based on a range of criteria, including merit, sports, service to community/industry, etc., and is open to both domestic and international students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "ae-bham-dubai",
+    "name": "University of Birmingham Dubai",
+    "aliases": [
+      "Birmingham Dubai",
+      "University of Birmingham Dubai Campus",
+      "UoB Dubai",
+      "Бирмингем Дубай",
+      "Бирмингемский университет в Дубае",
+      "Университет Бирмингема в Дубае",
+      "Birmingem Dubay"
+    ],
+    "country": "AE",
+    "city": "Дубай",
+    "site": "https://www.birmingham.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "ae-bham-dubai-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "В дубайский кампус подают напрямую через портал вуза, не через UCAS (заявка не занимает один из пяти выборов UCAS); на бакалавриат можно подавать с прогнозными оценками или результатами первого полугодия 12 класса.",
+        "source_url": "https://www.birmingham.ac.uk/dubai/study/apply",
+        "excerpt": "For undergraduate and foundation courses, you can apply using predicted grades or first-term results from Grade 12/Year 13 before your final grades are available. … Can I apply through UCAS? No. Applications to study at our Dubai campus are made directly through our Admissions portal , not through UCAS, and therefore do not count towards one of your five choices.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bham-dubai-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата (и интегрированного foundation-года): школьные выписки, аттестат (если есть), мотивационное письмо, рекомендация и тест по английскому (IELTS/TOEFL/PTE); некоторые документы требуют заверения или эквивалентности.",
+        "source_url": "https://www.birmingham.ac.uk/dubai/study/apply",
+        "excerpt": "Some qualifications may also require attestation or equivalency . … Undergraduate (including integrated foundation year) High school transcripts (first-term or predicted results for the current academic year, plus GCSE certificate or equivalent) High school certificate (if available) Personal statement Recommendation or reference letter English proficiency test (IELTS/TOEFL/PTE)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bham-dubai-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Сбора за заявку нет; при принятии оффера платят невозвратный депозит — AED 7,500 для набора сентябрь 2027 (AED 5,000 для января 2027); плата за первый год не растёт до конца обучения.",
+        "source_url": "https://www.birmingham.ac.uk/dubai/study/fees",
+        "excerpt": "The tuition fees you pay in your first year will remain the same throughout your course, with no increases. … There's no application fee. … The deposit is AED 5,000 for January 2027 entry and AED 7,500 for September 2027 entry.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "ae-bham-dubai-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Undergraduate Academic Merit Scholarship (набор сентябрь 2027) — до 30% платы в год, для всех национальностей, срок подачи открытый; например, IB HL 7,7,6 — 30%, A Levels A*A*A — 30%, AAA — 20%.",
+        "source_url": "https://www.birmingham.ac.uk/dubai/study/fees/scholarships/undergraduate-academic-merit-september-2027",
+        "excerpt": "Award value Up to 30% per year Application deadline Ongoing Study level Undergraduate … Bachelors Curriculum Student grade Scholarship award A Levels A*A*A 30% A*AA 25% AAA 20% … IB HL 7,7,6 30% … This scholarship award is open to all nationalities and domiciles.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

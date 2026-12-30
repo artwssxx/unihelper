@@ -1,0 +1,1439 @@
+[
+  {
+    "key": "my-um",
+    "name": "Universiti Malaya",
+    "aliases": [
+      "University of Malaya",
+      "UM",
+      "Universiti Malaya (UM)",
+      "Университет Малайя",
+      "Университет Малайи",
+      "Малайский университет",
+      "Universiti Malaya Kuala Lumpur",
+      "Malaya universiteti"
+    ],
+    "country": "MY",
+    "city": "Куала-Лумпур",
+    "site": "https://www.um.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-um-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку через International Channel — только онлайн через портал MAYA.",
+        "source_url": "https://study.um.edu.my/faqs",
+        "excerpt": "The International Channel is an admission pathway offered directly by Universiti Malaya, open to international students, with applications submitted exclusively through the MAYA Portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-apply-2",
+        "field": "apply",
+        "level": "all",
+        "text": "Сбор за подачу для иностранцев (очная форма) — 500 MYR за одну заявку (foundation, бакалавриат, магистратура, докторантура).",
+        "source_url": "https://study.um.edu.my/how-to-apply",
+        "excerpt": "Category: International * Full-Time: Conventional Mode: MYR 500.00 per one (1) application - Foundation, Bachelor's Degree, Master's Degree & Doctoral Degree Only",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев, октябрьский набор 2026/2027: заявки принимали с 9 февраля по 30 августа 2026 (медицина MBBS — до 9 июня 2026). Даты набора 2027/2028 на странице ещё не опубликованы.",
+        "source_url": "https://study.um.edu.my/how-to-apply",
+        "excerpt": "UNDERGRADUATE - FOR INTERNATIONAL 09 Feb 2026 30 Aug 2026 except for below programmes: - Bachelor of Medicine and Bachelor of Surgery (9 June 2026)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев, набор семестра II (март) 2026/2027: заявки принимаются с 7 сентября 2026 по 30 января 2027.",
+        "source_url": "https://study.um.edu.my/how-to-apply",
+        "excerpt": "S emester II (March) Inta ke, Academic Session 2026/2027 05 Oct 2026 22 Feb 2027 Mode of Delivery: Universiti Malaya's Open Channel (SATU) Faculty: Selection based on the Programme Selection Mode of Study: Full-Time Level of Study: Undergraduate Mode of Programme: * Coursework * Industrial UNDERGRADUATE - FOR INTERNATIONAL 07 Sept 2026 30 Jan 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимум для бакалавриата иностранцу — законченные 12 лет обучения (STPM/A-Level/IB/High School/Grade 12 или эквивалент) либо признанный вузом диплом с CGPA от 3.00. 11-летнего аттестата по этому правилу недостаточно.",
+        "source_url": "https://aasd.um.edu.my/faq-ug-international-admission",
+        "excerpt": "The minimum undergraduate entry qualification is completed and passed a minimum of twelve (12) years of study and obtained the following qualifications : Passed the Sijil Tinggi Persekolahan Malaysia (STPM)/A-Level/IB/High School/Grade 12/Equivalent; OR Possess a Diploma that is recognized by the University with at least a CGPA of 3.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Общий минимум по английскому для бакалавриата: IELTS Academic 5.0, TOEFL iBT 60, MUET Band 3 или PTE Academic 41.",
+        "source_url": "https://aasd.um.edu.my/faq-ug-international-admission",
+        "excerpt": "Applicant must obtain: Band of 5.0 and above in IELTS (Academic) ; or Score of 500 (PBT), 173 (CBT) or 60 (IBT) and above in TOEFL; or Band of 3 and above in Malaysian University English Test (MUET); or Score 41 and above in Pearson Test of Academic English (PTE Academic)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-english-2",
+        "field": "english",
+        "level": "all",
+        "text": "IELTS UKVI в UM не принимается; IELTS Indicator, TOEFL Home Edition и TOEFL ITP тоже не принимаются.",
+        "source_url": "https://study.um.edu.my/faqs",
+        "excerpt": "IELTS Indicator, TOEFL (Home Edition, and TOEFL ITP are not accepted for admission purposes. … IELTS UKVI is not accepted as an alternative for the IELTS requirement at UM.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны заверенные копии паспорта и аттестата с выпиской оценок; если документы не на английском или малайском — официальный перевод. Заверить может директор школы, госслужащий или Commissioner of Oath.",
+        "source_url": "https://aasd.um.edu.my/faq-ug-international-admission",
+        "excerpt": "Official translation is needed for applicants whose native language is not English or Malay … The documents must be certified by: a) The School Principal, Government Officers or Commissioner of Oath.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "На отдельные программы бакалавриата перед зачислением может быть собеседование.",
+        "source_url": "https://aasd.um.edu.my/faq-ug-international-admission",
+        "excerpt": "Applicant may be required to undergo an interview session for certain selection programme before being accepted by the respective faculty.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-um-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение иностранца за всю программу (2025/2026, за минимальный срок): Computer Science (Artificial Intelligence) — 89 200 MYR, Economics — 77 100 MYR, Civil и Electrical Engineering — 132 100 MYR; общежитие не входит.",
+        "source_url": "https://study.um.edu.my/doc/tution-fee/Fee%20Structure%2C%20UG%2C%20International%20-%20Updated%2022%20Oct%202025.pdf",
+        "excerpt": "Bachelor of Economic 77,100.00 … Bachelor of Civil Engineering 132,100.00 Bachelor of Biomedical Engineering 132,100.00 Bachelor of Electrical Engineering 132,100.00 … Bachelor of Computer Science (Artificial Intelligence) 89,200.00 … 3) Fees structure is based on minimum or common period of study. … 5) Accommodation fee is not included.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-upm",
+    "name": "Universiti Putra Malaysia",
+    "aliases": [
+      "UPM",
+      "Putra University Malaysia",
+      "Universiti Putra Malaysia (UPM)",
+      "Университет Путра Малайзия",
+      "Университет Путра",
+      "Putra universiteti"
+    ],
+    "country": "MY",
+    "city": "Серданг",
+    "site": "https://www.upm.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-upm-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат только онлайн через портал SIMS UPM; сбор за подачу — 100 USD (не возвращается).",
+        "source_url": "https://akademik.upm.edu.my/international_student_admission/bachelor/how_to_apply-66344",
+        "excerpt": "All applications must be submitted online via the Portal SIMS UPM . … A non-refundable USD100.00 application fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-upm-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "По списку квалификаций UPM (декабрь 2025) узбекский аттестат о среднем специальном образовании (O'rta Ma'lumot To'g'risida Shahodatnoma) даёт вход только на foundation или диплом (уровень 3–4 MQF); на бакалавриат (уровень 6 MQF) напрямую принимают с дипломом профессионального колледжа или академического лицея.",
+        "source_url": "https://akademik.upm.edu.my/upload/dokumen/20260421121420The_List_of_Entry_Qualifications_for_International_Student_-_December_2025_(1).pdf",
+        "excerpt": "O'rta Ma'lumot To'g'risida Shahodatnoma Foundation, Level 3 MQF (Certificate) or … Diploma of Professional College Level 6 MQF (Bachelor Degree) Diploma of Academic Lyceum Level 6 MQF (Bachelor Degree)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-upm-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Заявку на бакалавриат можно подать без сертификата по английскому.",
+        "source_url": "https://akademik.upm.edu.my/international_student_admission/bachelor/how_to_apply-66344",
+        "excerpt": "NOTE: An applicant may submit your application of admission without English Language prociciency certificate.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-upm-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев по таблице программ (кампус Серданг, документ 2025): Computer Science — 10 000 MYR за семестр, 20 000 MYR в год (USD 2500/5000); Economics — 8 000/16 000 MYR (USD 2000/4000); Mechanical Engineering — 11 000/22 000 MYR (USD 2750/5500).",
+        "source_url": "https://akademik.upm.edu.my/upload/dokumen/menul320250306085254Registration_Guidelines_2025_(2).pdf",
+        "excerpt": "TUITION FEE PER SEM (MYR) TOTAL FEE PER YEAR (MYR) … 1 UP6314001 Bachelor of Economics with Honours 7 3.5 8,000.00 (USD2000) 16,000.00 (USD4000) … 1 UP6481001 Bachelor of Computer Science with Honours 8 4 10,000.00 (USD2500) 20,000.00 (USD5000) … Bachelor of Mechanical Engineering with Honours# 8 4 11,000.00 (USD2750) 22,000.00 (USD5500)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-upm-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation Studies for Agricultural Science для иностранцев (документ 2025): 10 750 MYR за семестр, 21 500 MYR за год (USD 2700/5400), длится 1 год.",
+        "source_url": "https://akademik.upm.edu.my/upload/dokumen/menul320250306085254Registration_Guidelines_2025_(2).pdf",
+        "excerpt": "TUITION FEE PER SEM (MYR) TOTAL FEE PER YEAR (MYR) UPM MAIN CAMPUS (SERDANG, SELANGOR) FOUNDATION PROGRAMME FOUNDATION STUDIES FOR AGRICULTURAL SCIENCE 1 UP0000001 Foundation Studies for Agricultural Science 2 1 10,750.00 (USD2700) 21,500.00 (USD5400)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-ukm",
+    "name": "Universiti Kebangsaan Malaysia",
+    "aliases": [
+      "UKM",
+      "National University of Malaysia",
+      "Universiti Kebangsaan Malaysia (UKM)",
+      "Национальный университет Малайзии",
+      "Университет Кебангсаан",
+      "Kebangsaan University",
+      "Malayziya milliy universiteti"
+    ],
+    "country": "MY",
+    "city": "Банги",
+    "site": "https://www.ukm.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-ukm-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявки подаются онлайн через систему JOIN UKM; сбор за обработку для иностранцев — 100 MYR (30 USD), не возвращается.",
+        "source_url": "https://join.ukm.my/",
+        "excerpt": "Payment of processing fees: Centre for Academic Management Local: RM 30.00 International: RM 100.00 @ USD30 … Application fees paid are strictly non-refundable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-ukm-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Приём на бакалавриат открывается в апреле на октябрьский набор; подавать нужно минимум за 2 месяца до даты регистрации на семестр.",
+        "source_url": "https://join.ukm.my/",
+        "excerpt": "The intake for undergraduate programmes open in April for October admission. … For applications for undergraduate and postgraduate (coursework/mixed-mode) programmes, candidates must apply at least two (2) months before the registration date for the semester/session intake.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-ukm-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранцу на бакалавриат нужно закончить 12 лет начальной и средней школы и получить аттестат о среднем образовании; 11-летнего аттестата по этому правилу недостаточно.",
+        "source_url": "https://join.ukm.my/",
+        "excerpt": "International Candidate Complete 12 years of Primary and High School education; and Obtain High School Certiﬁcate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-ukm-english",
+        "field": "english",
+        "level": "all",
+        "text": "Минимальный балл IELTS/TOEFL/MUET или другого экзамена по шкале CEFR устанавливает программа. Если английского не хватает, возможен условный оффер: до 2 лет внутреннего подготовительного курса английского с последующей сдачей IELTS, TOEFL или MUET.",
+        "source_url": "https://join.ukm.my/",
+        "excerpt": "An international student who fails to meet the English language competency requirements may be given a conditional offer as follows: students are allowed to attend an internal English Preparatory Course at the University with a time limit of a maximum of two (2) years",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-ukm-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Если программа требует, нужно пройти собеседование UKM, а также выполнить требования факультета к английскому и предметам.",
+        "source_url": "https://join.ukm.my/",
+        "excerpt": "Meet the minimum English requirement set by faculty; and Pass UKM interview (if required); and Meet the faculty speciﬁc requirements",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-ukm-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат UKMi для иностранцев, Bachelor of Computer Science (таблица 2024/2025): первый семестр — 14 920 MYR (с регистрационным сбором 2 520), далее 10 200 MYR за семестр; всего за 7 семестров — 76 120 MYR, оплата только в ринггитах.",
+        "source_url": "https://shape.ukm.my/storage/lampiran/struktur_yuran/FTSM/pra/strukturyuran_FTSM_UKMi_pra_F_int.pdf",
+        "excerpt": "BACHELOR OF COMPUTER SCIENCE YEAR 1 2 3 4 SEMESTER 1 2 1 2 1 2 1 TOTAL 7 SEM (RM) REGISTRATION FEE (RM) 2,520 - TUITION FEE (RM) 12,400 10,200 … TOTAL (RM) 14,920 10,200 10,200 10,200 10,200 10,200 10,200 76,120 … Tuition fees are to be made in Ringgit Malaysia only.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-usm",
+    "name": "Universiti Sains Malaysia",
+    "aliases": [
+      "USM",
+      "Science University of Malaysia",
+      "Universiti Sains Malaysia (USM)",
+      "Научный университет Малайзии",
+      "Университет Сайнс Малайзия",
+      "Университет Сайнс",
+      "Sains University Malaysia"
+    ],
+    "country": "MY",
+    "city": "Пенанг",
+    "site": "https://www.usm.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-usm-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают на бакалавриат напрямую через Pohon@USM — канал International Channel для абитуриентов с признанным аттестатом.",
+        "source_url": "https://admission.usm.my/index.php/main/undergraduate/international",
+        "excerpt": "POHON@USM Applications for direct admission to Universiti Sains Malaysia (USM). Available application channels include: International Channel: Direct admission pathway for international applicants with recognised qualifications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-usm-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2025/2026: на октябрьский набор (63 программы) приём заявок до 15 июня 2025, на мартовский (9 программ) — до 15 января 2026. Даты на 2027 в проспекте ещё не опубликованы.",
+        "source_url": "https://admission.usm.my/images/00uginternational/download_2025/PROSPECTUS_FOR_FIRST_DEGREE_2025-2026.pdf",
+        "excerpt": "SEMESTER I (OCTOBER INTAKE) 63 PROGRAMMES OFFERED (INCLUDING 4 OFFSHORE PROGRAMMES) CUT-OFF DATE FOR APPLICATION: 15th JUNE 2025 SEMESTER II (MARCH INTAKE) 9 PROGRAMMES OFFERED (INCLUDING 3 OFFSHORE PROGRAMMES) CUT-OFF DATE FOR APPLICATION: 15th JANUARY 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-usm-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Общее требование для иностранцев (проспект 2025/2026): законченные 12 лет начальной и средней школы и аттестат (A-Level, IB и т. п.) либо диплом по профилю. 11-летнего аттестата по этому правилу недостаточно.",
+        "source_url": "https://admission.usm.my/images/00uginternational/download_2025/PROSPECTUS_FOR_FIRST_DEGREE_2025-2026.pdf",
+        "excerpt": "Completed 12 years of Primary and High School Education and Obtained High School Certificate (eg. A-Level, HSC, SMU & Matayom Suksa 6 (Thailand), International Baccalaureate etc.) or Diploma in the related field",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-usm-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Общий минимум по английскому для бакалавриата (проспект 2025/2026): IELTS 5.0, TOEFL iBT 40, PTE Academic 47 или MUET Band 3.5; на части программ требования выше — смотреть таблицу программы.",
+        "source_url": "https://admission.usm.my/images/00uginternational/download_2025/PROSPECTUS_FOR_FIRST_DEGREE_2025-2026.pdf",
+        "excerpt": "English Requirement • IELTS / IELTS Online minimum Band 5.0 or • TOEFL iBT minimum score of 40 or … PTE Academic / PTE Academic (Online) minimum score of 47 or … Malaysian University English Test minimum Band 3.5 or",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-usm-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "На программы, отмеченные в проспекте знаком #, проводится собеседование (онлайн), например Doctor of Medicine и Civil Engineering.",
+        "source_url": "https://admission.usm.my/images/00uginternational/download_2025/PROSPECTUS_FOR_FIRST_DEGREE_2025-2026.pdf",
+        "excerpt": "Doctor of Medicine (MD) # … School of Civil Engineering Bachelor of Civil Engineering with Honours # Notes: # - Interview Programme (Online interview will be arranged)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-usm-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за семестр для иностранцев (таблица 2025): Computer Science — 1 875 USD, Economics — 1 875 USD.",
+        "source_url": "https://admission.usm.my/images/00uginternational/fee_2025/UNDERGRADUATE_INTERNATIONAL_TUITION_FEES_PER_SEMESTER.pdf",
+        "excerpt": "UNDERGRADUATE TUITION FEES (PER SEMESTER) NO. PROGRAMME NON-CITIZEN USD … 19 US6314001 - BACHELOR OF ECONOMICS WITH HONOURS 1,875.00 … 38 US6481001 - BACHELOR OF COMPUTER SCIENCE WITH HONOURS (INTELLIGENT COMPUTING/COMPUTING INFRASTRUCTURE) 1,875.00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-utm",
+    "name": "Universiti Teknologi Malaysia",
+    "aliases": [
+      "UTM",
+      "University of Technology Malaysia",
+      "Universiti Teknologi Malaysia (UTM)",
+      "Технологический университет Малайзии",
+      "Университет Текнологи Малайзия",
+      "UTM Johor Bahru",
+      "UTM Kuala Lumpur",
+      "Malayziya texnologiya universiteti"
+    ],
+    "country": "MY",
+    "city": "Джохор-Бару",
+    "site": "https://www.utm.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-utm-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Сбор за подачу заявки для иностранцев — 450 MYR (для малайзийцев 80 MYR).",
+        "source_url": "https://admission.utm.my/faqs/",
+        "excerpt": "The application fee is RM80.00 per application for Malaysian students and RM450.00 for International.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utm-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев, набор февраль 2027: заявки принимаются с 1 ноября по 31 декабря 2026. Требования: аттестат старшей школы или эквивалент, английский по требованиям вуза и, если нужно, собеседование на факультете.",
+        "source_url": "https://admission.utm.my/undergraduate-international/",
+        "excerpt": "February 2027 Intake Date of Application : 1 November 2026 – 31 December 2026 Entry Requirements A Senior High School Certificate or equivalent pre – university qualifications; and Pass the English Proficiency requirements; and Pass the Faculty interview -if appicable",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utm-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана в таблице требований по странам указаны только диплом профессионального колледжа и диплом академического лицея; на инженерные программы нужны оценки не ниже 4 из 5 по математике и физике плюс химия или биология, на Computer Science — не ниже 4/5 по математике и двум предметам из списка.",
+        "source_url": "https://admission.utm.my/entry-requirements-ug-international/",
+        "excerpt": "Uzbekistan • Diploma of Professional College • Diploma of Academic Lyceum Engineering Scores of ≥ 4/5 in Mathematics and Physics and any of the following subjects: ● Chemistry / Biology Computer Science Scores of ≥ 4/5 in Mathematics and any 2 of the following subjects:",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utm-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум для всех программ бакалавриата, кроме TESL: IELTS 5.5 или TOEFL iBT 46; для TESL — IELTS 6.5 или TOEFL iBT 79.",
+        "source_url": "https://admission.utm.my/english-language-requirements-3/",
+        "excerpt": "Required Bands and Score for Entry to ALL Programme EXCEPT TESL Programme … International English Language Testing System (IELTS) Band 5.5 and above Band 6.5 and above Test of English as a Foreign Language (TOEFL) iBT / TOEFL IBT Home Edition Score of 46 and above Score of 79 and above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utm-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Выпускники международных школ, а также абитуриенты с A-level или IB освобождены от требования UTM по английскому.",
+        "source_url": "https://admission.utm.my/english-language-requirements-3/",
+        "excerpt": "Candidates from International Schools, A-level and International Baccalaureate qualifications are exempted from the UTM English language requirement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utm-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев (брошюра для бакалавриата): Accounting — 13 258 MYR за первый семестр, всего 63 000 MYR (≈14 800 USD); пример бюджета семестра — обучение с регистрацией 14 758 MYR, общежитие 2 700 MYR, расходы на жизнь 6 000 MYR.",
+        "source_url": "https://admission.utm.my/wp-content/uploads/sites/461/2025/09/FINAL-APPROVED-NEW-BROCHURE-UG-INTER-8-x-8-in-1.pdf",
+        "excerpt": "PROGRAMME 1ST SEMESTER TOTAL TUITION FEE Accounting RM 13,258 (USD 3,100) RM 63,000 (USD 14,800) … Tuition & Registration Fee RM 14,758 (USD 3,400) Hostel RM 2,700 (USD 600) … Cost of living RM 6,000 (USD 1,400)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-taylors",
+    "name": "Taylor's University",
+    "aliases": [
+      "Taylors University",
+      "Taylor's",
+      "Taylors",
+      "Taylor's University Malaysia",
+      "Taylor's College",
+      "Тейлорс",
+      "Тейлорс университет",
+      "Университет Тейлорс",
+      "Тэйлорс",
+      "Taylors universiteti"
+    ],
+    "country": "MY",
+    "city": "Субанг-Джая",
+    "site": "https://university.taylors.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-taylors-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся онлайн через портал TOPAS; после зачисления вуз сам оформляет иностранцу eVAL (визовое одобрение) через EMGS.",
+        "source_url": "https://university.taylors.edu.my/en/study/how-to-apply/undergraduate-admission.html",
+        "excerpt": "Submit your application online through our application portal called TOPAS. … Once you’ve submitted all the required documents and your application has been accepted, Taylor’s University will apply for your eVAL through Education Malaysia Global Services (EMGS).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Bachelor of Business (информация на 2027): наборы в феврале, апреле и сентябре, обучение 3 года, только очно.",
+        "source_url": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html",
+        "excerpt": "Programme Information for 2027 REQUEST FOR MORE INFO Duration 3 years Study options Full Time Only Intake Month February, April, September",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На Bachelor of Business принимают после Taylor's Foundation (CGPA от 2.00), A Level (минимум DD), IB (от 24 баллов за 6 предметов) и других признанных квалификаций.",
+        "source_url": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html",
+        "excerpt": "Taylor’s Foundation Pass any Taylor's Foundation programme with a minimum CGPA of 2.00 … A Level Minimum DD … International Baccalaureate (IB) Minimum 24 points in 6 subjects",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Foundation in Business (1 год, наборы в феврале, апреле и августе 2027) — для иностранцев 12 731 USD; по английскому достаточно IELTS 4.0, TOEFL iBT 31 или законченной 11-летней школы (Year 11) с обучением на английском.",
+        "source_url": "https://college.taylors.edu.my/en/study/explore-all-programmes/school-of-pre-university-studies/foundation/foundation-in-business.html",
+        "excerpt": "Programme Information for 2027 REQUEST FOR MORE INFO Duration 1 year Study options Full Time Only Intake Month February, April, August … Fees MYR 29,400 (Local) USD 12,731 (International) … IELTS Overall Band 4.0 TOEFL iBT 31 … COMPLETED HIGH SCHOOL (YEAR 11) THAT WAS CONDUCTED IN ENGLISH",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для иностранцев на Bachelor of Business: MUET Band 3, уровень CEFR Low B2 или законченные Pre-U/диплом на английском; не дотягивающие могут пройти подготовительный курс IEN.",
+        "source_url": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html",
+        "excerpt": "INTERNATIONAL STUDENTS MUET Band 3 CEFR Low B2 Pre-U / Diploma Completed Pre-U / Diploma that was conducted in English Cambridge English / ELS the minimum score varies by programme Notes : International students may join IEN preparatory course and achieve the IELTS score.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Business (2027): 43 430 USD для иностранцев за программу (3 года); с 1 июля 2025 для не-граждан Малайзии к платежам добавляется налог 6%.",
+        "source_url": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html",
+        "excerpt": "Duration 3 years … Fees MYR 133,838 (Local) USD 43,430 (International) … Effective 1 July 2025, a 6% Service Tax will be imposed on non-Malaysian citizens",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-taylors-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии бакалавриата (брошюра 2026) — только для малайзийцев и иностранцев, переходящих из учебных заведений Taylor's Education Group; остальным иностранцам советуют уточнять у консультантов.",
+        "source_url": "https://university.taylors.edu.my/content/dam/taylorsrevamp/university/study/scholarships-and-financial-aid/undergraduate-studies/brochures/taylors-scholarships-and-bursaries-UG-brochure-2026-v26112025.pdf",
+        "excerpt": "Scholarships are only available for Malaysian and Taylor’s Education Group (TEG) progression International students. … For International Students, kindly check with the appointed Counsellors on the available scholarships.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-sunway",
+    "name": "Sunway University",
+    "aliases": [
+      "Sunway",
+      "Sunway University Malaysia",
+      "Sunway College",
+      "Санвей",
+      "Санвэй",
+      "Университет Санвей",
+      "Sunvey universiteti"
+    ],
+    "country": "MY",
+    "city": "Бандар-Санвей (Селангор)",
+    "site": "https://sunwayuniversity.edu.my",
+    "domains": [
+      "sunway.edu.my"
+    ],
+    "facts": [
+      {
+        "id": "my-sunway-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы подают документы и первый платёж в International Office минимум за 8 недель до начала набора; сначала советуют написать и подтвердить, что подходишь по требованиям.",
+        "source_url": "https://sunwayuniversity.edu.my/international/how-apply",
+        "excerpt": "Please email us first to confirm your eligibility before applying. … All application documents and initial payment are to be submitted to International Office at least eight (8) weeks before the intake date(s).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "После подтверждения права на поступление платятся 700 MYR (вступительный сбор) и 2 400 MYR за оформление Student Pass через EMGS — оба невозвратные. Паспорт должен быть действителен минимум 18 месяцев от даты начала учёбы.",
+        "source_url": "https://sunwayuniversity.edu.my/international/how-apply",
+        "excerpt": "Passport must be valid for a minimum of 18 months (or 30 Months for Indonesian Passport Holders) from intake date … RM 700 Enrolment Fee (non-refundable, non-transferable) RM 2,400 Student Pass/ Visa processing fee – paid to EMGS (non-refundable).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc (Hons) Computer Science: наборы в феврале, мае и сентябре, обучение 3 года очно.",
+        "source_url": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+        "excerpt": "Intakes February, May, September Duration 3 Years (full-time)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На BSc Computer Science принимают, например, с A-Level (от 12 баллов, минимум D по 2 предметам), IB (от 28 баллов) или после Sunway University Foundation (CGPA от 2.3).",
+        "source_url": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+        "excerpt": "A-Level Minimum 12 points (Minimum Grade D in at least 2 subjects) … Sunway University Foundation (FIA/FIST) CGPA 2.3 … International Baccalaureate (IB) Completed with minimum 28 points (excluding bonus points)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "В таблице стипендий Sunway узбекский 11-летний аттестат (и диплом колледжа/лицея) указан для pre-university программ (A-Level, AUSMAT, CIMP, FIA, FIST, MUFY) с порогом 4.0 балла по 5 предметам; для бакалавриата в таблице для Узбекистана — только диплом профколледжа или академического лицея.",
+        "source_url": "https://scholarship.sunway.edu.my/scholarship/sunway-international-bursaries",
+        "excerpt": "PRE-UNIVERSITY BURSARY FOR OVERSEAS QUALIFICATIONS Programs: A-LEVEL, AUSMAT, CIMP, FIA, FIST, MUFY … Uzbekistan O’rta Ta’’lim To’g’risida Attestat (Certificate of General Secondary Education) … - 11 years Diploma of Professional College / Diploma of Academic Lyceum 4.0 points (5 subjects)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для BSc Computer Science: IELTS 6.0 (или эквивалент) либо MUET Band 4.",
+        "source_url": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+        "excerpt": "English Language Requirements IELTS or equivalent 6.0 MUET Band 4",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science: ориентировочная плата в год (2027) для иностранцев — 10 128 USD; платят в ринггитах по текущему курсу.",
+        "source_url": "https://sunwayuniversity.edu.my/faculty-of-engineering-and-technology/courses/bachelor-of-science-honours-computer-science",
+        "excerpt": "Estimated Annual Course Fee (Year 2027) RM41,300 for Malaysian students USD10,128 for international students International students must pay their fees in RM equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-sunway-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Bursaries для бакалавриата (наборы 2026): абитуриентам из Узбекистана с дипломом профколледжа или академического лицея — 6 000 MYR при среднем 4.0 и 11 000 MYR при среднем 4.5.",
+        "source_url": "https://scholarship.sunway.edu.my/scholarship/sunway-international-bursaries",
+        "excerpt": "BACHELOR DEGREE(SUNWAY UNIVERSITY/LE CORDON BLEU ACCREDITED/LANCASTER VALIDATED) COUNTRY QUALIFICATION SCHOLARSHIP RM6,000 SCHOLARSHIP RM11,000 … Uzbekistan Diploma of Professional College Diploma of Academic Lyceum Average 4.0 points Average of 4.5 points … Applicable for 2026 intakes",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-apu",
+    "name": "Asia Pacific University of Technology & Innovation",
+    "aliases": [
+      "Asia Pacific University",
+      "Asia Pacific University of Technology and Innovation",
+      "APU Malaysia",
+      "APU Kuala Lumpur",
+      "АПУ Малайзия",
+      "Азиатско-Тихоокеанский университет технологий и инноваций",
+      "Asia Pasifik universiteti"
+    ],
+    "country": "MY",
+    "city": "Куала-Лумпур",
+    "site": "https://www.apu.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-apu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку советуют подавать за 6–8 недель до начала набора; на бакалавриат можно подать с прогнозными оценками и получить условный оффер.",
+        "source_url": "https://www.apu.edu.my/international-students-application-procedures",
+        "excerpt": "It is strongly recommended that you do the application 6-8 weeks in advance of the Scheduled Intake. … For undergraduate applications; you may apply with your forecast results if you are still awaiting the final results; we will than make you an conditional offer on you achieving specified grades in your final exams.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc (Hons) Computer Science: наборы 2027 — 25 марта, 6 июля и 28 сентября 2027; обучение 3 года.",
+        "source_url": "https://www.apu.edu.my/course/bsc-hons-in-computer-science",
+        "excerpt": "Full Time Duration 3 years Intake Date 25 March 2027 06 July 2027 28 September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат (BSc Computer Science) принимают зарубежные аттестаты, равные 12-му классу / A Level / HSC; 11-летнего аттестата по этому правилу недостаточно — нужен foundation.",
+        "source_url": "https://www.apu.edu.my/course/bsc-hons-in-computer-science",
+        "excerpt": "*Overseas qualification that are equivalent to 12th Grade/A Level/HSC are accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский для иностранцев на BSc Computer Science: IELTS 5.0, TOEFL iBT 40, PTE 47 или MUET Band 3.5.",
+        "source_url": "https://www.apu.edu.my/course/bsc-hons-in-computer-science",
+        "excerpt": "English Requirements International Students IELTS : 5.0 TOEFL IBT : 40 Pearson (PTE) : 47 MUET : Band 3.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science для иностранцев: 34 900 MYR за 1-й год, 36 100 MYR за 2-й, 37 500 MYR за 3-й, всего 108 500 MYR (≈28 560 USD); депозиты и прочие сборы не включены.",
+        "source_url": "https://www.apu.edu.my/course/bsc-hons-in-computer-science",
+        "excerpt": "International RM34,900 (USD9,115) Year 1 RM36,100 (USD9,495) Year 2 RM37,500 (USD9,950) Year 3 RM108,500 (USD28,560) Total for International … * Fees stated here do not include Deposits and other Miscellaneous Fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation (Computing & Technology), 1 год, наборы 23 марта, 13 мая, 1 июля 2027: для иностранцев 29 600 MYR (≈7 495 USD); английский — IELTS 4.0, TOEFL iBT 30–31, PTE 36 или MUET Band 3.",
+        "source_url": "https://www.apu.edu.my/course/foundation-programme-comp-tech",
+        "excerpt": "Full Time Duration 1 year Intake Date 23 March 2027 13 May 2027 01 July 2027 … International Students English Requirements IELTS : 4.0 TOEFL IBT : 30-31 Pearson (PTE) : 36 MUET : Band 3 … International RM29,600 (USD7,495) Non-Engineering Pathways",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-apu-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "International Merit Awards (2027) для всех стран: скидка 30/20/10% за A-Levels AAA/AAB/ABB; продлевается ежегодно при CGPA от 2.50.",
+        "source_url": "https://www.apu.edu.my/apu-international-students-scholarships-merit-awards",
+        "excerpt": "This Scholarship & Merit awards is applicable to all countries / nationalities. … A-Levels AAA 30% Discount A-Levels AAB 20% Discount A-Levels ABB/AAC 10% Discount … * Merit Awards are awarded on a yearly basis and are renewable upon meeting minimum CGPA 2.50 at the end of each academic year.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-nottingham",
+    "name": "University of Nottingham Malaysia",
+    "aliases": [
+      "Nottingham Malaysia",
+      "UNM",
+      "University of Nottingham Malaysia Campus",
+      "Nottingham University Malaysia",
+      "Ноттингем Малайзия",
+      "Ноттингемский университет в Малайзии",
+      "Ноттингем в Малайзии",
+      "Nottingem Malayziya"
+    ],
+    "country": "MY",
+    "city": "Семеньих (Селангор)",
+    "site": "https://www.nottingham.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-nottingham-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026: на все программы бакалавриата с началом в сентябре 2026 иностранцы подавали до 31 июля 2026 (малайзийцы — до 18 сентября); начало учёбы для иностранцев зависит от одобрения визы. Сроки на 2027 на странице ещё не опубликованы.",
+        "source_url": "https://www.nottingham.edu.my/Study/How-to-apply/When-to-apply.aspx",
+        "excerpt": "International students - joining your chosen intake will be subject to visa approvals. … All Undergraduate Programmes Application deadline: Malaysian: 18 September 2026 International: 31 July 2026 Registration period (including registration deadline): 24 August 2026 - 9 October 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-nottingham-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BSc Computer Science (набор 2027): A Level BBC с математикой на B; после Nottingham's Foundation Programme — средний балл от 50% и не ниже 50% по всем модулям математики.",
+        "source_url": "https://www.nottingham.edu.my/ugstudy/course/computer-science-bsc-hons",
+        "excerpt": "A Level BBC, including Mathematics at grade B, excluding Critical Thinking and General Studies. … Nottingham's Foundation Programme Successful completion is required, with an overall minimum average of 50% and at least 50% in all Mathematics modules.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-nottingham-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Nottingham's Foundation Programme (наборы в апреле и сентябре 2027): нужно минимум 5 оценок «credit» в SPM, O-Level или эквиваленте (на Pharmacy — 5 оценок B); для иностранцев 39 500 MYR плюс налог 6% с 1 июля 2025.",
+        "source_url": "https://www.nottingham.edu.my/ugstudy/course/nottingham-foundation-programme",
+        "excerpt": "Start date: April, September 2027 Malaysian fee: RM36,500 International fee: RM39,500* … You will require a minimum of 5 Credits in SPM, O-Level or equivalent (however entry into our Pharmacy programmes requires 5Bs). … *For International Students, a 6% Sales and Service Tax (SST) will apply to non-Malaysian citizens from 1 July 2025.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-nottingham-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science: IELTS Academic 6.0 (не ниже 5.5 по каждой части), TOEFL iBT 80 (для тестов до января 2026) или PTE Academic 65; онлайн-версии IELTS, TOEFL Home Edition и PTE Online не принимаются.",
+        "source_url": "https://www.nottingham.edu.my/ugstudy/course/computer-science-bsc-hons",
+        "excerpt": "IELTS (Academic): 6.0 (with no less than 5.5 in each element) TOEFL (iBT): For tests taken up to January 2026 80 (minimum 17 in Writing and Listening, 18 in Reading and 20 in Speaking) … PTE (Academic): 65 (with no less than 59 in each element) … IELTS Academic Online, TOEFL iBT Home Edition, and PTE Academic Online are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-nottingham-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science (старт в сентябре 2027, 3 года): 59 000 MYR в год для иностранцев (для малайзийцев 52 000 MYR).",
+        "source_url": "https://www.nottingham.edu.my/ugstudy/course/computer-science-bsc-hons",
+        "excerpt": "BSc (Hons) Computer Science 2027 BSc (Hons) Computer Science UNM/JPT-R3/0613/6/0102(2/31)A10433 Full-time: 3 years Part-time: Not available Start date: September 2027 Malaysian fee: RM52,000 per year International fee: RM59,000 per year*",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-nottingham-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии UNM — скидка на обучение до 25%; стипендий на проживание и выплат нет.",
+        "source_url": "https://www.nottingham.edu.my/Study/Fees-and-Scholarships/Scholarships/Scholarships-financial-assistance.aspx",
+        "excerpt": "offering up to 25% off tuition fees … All our scholarships are applicable for tuition fee reduction only, no allowance or stipend are provided.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-heriot-watt",
+    "name": "Heriot-Watt University Malaysia",
+    "aliases": [
+      "Heriot-Watt Malaysia",
+      "Heriot Watt University Malaysia",
+      "HWUM",
+      "Heriot-Watt Putrajaya",
+      "Хериот-Ватт Малайзия",
+      "Хериот-Уотт Малайзия",
+      "Университет Хериот-Ватт в Малайзии"
+    ],
+    "country": "MY",
+    "city": "Путраджая",
+    "site": "https://www.hw.ac.uk/malaysia",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-heriot-watt-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявка подаётся онлайн; сбор за обработку для иностранцев — 530 MYR за каждую заявку. Визовый сбор (платёж в EMGS) — 3 900 MYR за 1 год для всех стран, кроме Индонезии.",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/apply",
+        "excerpt": "You will be asked to pay an application processing fee of RM 500 (local) or RM 530 (international) for each application form you submit. … All countries except for Indonesia RM3,900 (1 year) Indonesia RM4,600 (2 years) Note : The above fee consists of payment to Education Malaysia Global Services.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-heriot-watt-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 на бакалавриат: на январский набор срок подачи на визу — 7 декабря 2026 (на стипендию — 11 декабря 2026); на сентябрьский набор 2027 — виза до 2 августа 2027, стипендия до 6 августа 2027.",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/apply",
+        "excerpt": "2027 Intake Calendar Academic level Intake Welcome Week Scholarship* application deadline Visa application deadline … Undergraduate January 11 – 15 January 2027 11 December 2026 7 December 2026 Undergraduate September 6 – 10 September 2027 6 August 2027 2 August 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-heriot-watt-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BSc Computing Science, вход на 1 курс: Foundation HWUM в среднем на C (математика на B, английский на C), A-Level BBC (математика B) или IB Diploma от 26 баллов (математика HL на 5).",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/undergraduate/computing-science",
+        "excerpt": "Year 1 Heriot-Watt University Malaysia Foundation in Business or Science : Grace C average including B in Mathematics and C in English A-Level: BBC including B in Mathematics … IB Diploma : 26 points for 6 subjects including 5 in HL Mathematics AA or AI",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-heriot-watt-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата в год для иностранцев (2026/2027): BSc Computing Science — 51 304 MYR, BBA — 51 007,20 MYR, MEng Civil Engineering — 59 529,60 MYR.",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+        "excerpt": "Summary of tuition fees for 2026/2027 … BBA (Hons) Business Administration 39,300 / *51,007.20 … MEng (Hons) Civil Engineering 46,350 / *59,529.60 BSc (Hons) Computing Science 41,160 / *51,304",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-heriot-watt-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation (2026/2027), вся программа для иностранцев: Foundation in Science — 39 718,20 MYR, Foundation in Business — 36 252 MYR.",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/tuition-fees",
+        "excerpt": "Foundation in Science 29,370 / *39,718.20 Foundation in Business 26,490 / *36,252 Local students / *International students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-heriot-watt-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Foundation Excellence Award: выпускникам Foundation HWUM (наборы июль/сентябрь 2026, январь/май 2027) со средним 70%+ — скидка 15 000 MYR в год на бакалавриате, при 60%+ — 9 000 MYR в год.",
+        "source_url": "https://www.hw.ac.uk/malaysia/study/fees-and-funding/scholarships/heriot-watt-university-scholarships",
+        "excerpt": "Foundation students from July and September 2026 and January and May 2027 intakes who have achieved Grade A (i.e. 70% average score and above) in Heriot-Watt University Malaysia's Foundation Programme will be awarded a RM 15,000 scholarship per year … Qualification A/70% B/60% Annual Tuition Fee Waiver RM15,000 RM9,000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-utp",
+    "name": "Universiti Teknologi PETRONAS",
+    "aliases": [
+      "UTP",
+      "Universiti Teknologi Petronas",
+      "PETRONAS University of Technology",
+      "Petronas University",
+      "Технологический университет Петронас",
+      "Университет Петронас",
+      "Petronas universiteti"
+    ],
+    "country": "MY",
+    "city": "Сери-Искандар (Перак)",
+    "site": "https://www.utp.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-utp-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат для иностранцев, наборы 2027: январь — подача 25 августа – 31 октября 2026 (срок прошёл); май — 23 декабря 2026 – 28 февраля 2027; сентябрь — 23 апреля – 30 июня 2027.",
+        "source_url": "https://www.utp.edu.my/admissions/undergraduate/international/how-to-apply/",
+        "excerpt": "Important Dates: Intake Application Open Application Deadline January 2027 25 August 2026 31 October 2026 May 2027 23 December 2026 28 February 2027 September 2027 23 April 2027 30 June 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utp-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Инженерные программы: A-Level или эквивалент с минимум C (60%) по математике, физике и химии, либо Foundation по профилю с CGPA от 3.00, либо IB от 24 баллов (не ниже 4 по математике, физике, химии).",
+        "source_url": "https://www.utp.edu.my/admissions/undergraduate/international/entry-requirements/",
+        "excerpt": "Minimum Grade C OR (60%) in: Mathematics Physics Chemistry Foundation Foundation in relevant field from a recognised institution Minimum final CGPA of 3.00/4.00 … Pass IB with minimum 24 points including at least Point 4 in: Mathematics Physics Chemistry",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utp-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский для иностранцев: IELTS 5.0 / TOEFL iBT 40 (инженерия, науки, технологии, Computer Science), IELTS 5.5 / TOEFL iBT 46 (Business Management), либо официальное письмо, что обучение было на английском.",
+        "source_url": "https://www.utp.edu.my/admissions/undergraduate/international/entry-requirements/",
+        "excerpt": "Additional Requirements English Competency Engineering & Sciences Technology Computer Science Business Management IELTS 5.0 5.0 5.0 5.5 TOEFL iBT 40 40 40 46 OR Official ‘English as the Medium of Instruction’ letter from the previous institution.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utp-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Копии аттестатов и сертификатов должны быть заверены выдавшим учреждением или госорганом; если выписка не на английском — нужен официальный перевод.",
+        "source_url": "https://www.utp.edu.my/admissions/undergraduate/international/how-to-apply/",
+        "excerpt": "Copy of all academic and other related certificates , it must be certified as a true copy by the institution issuing the document or any other authorized government agency. … Official translation in English is required if the transcript is in another language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-utp-cost",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Для иностранцев: Foundation (1 год) — 31 500 MYR; разовый регистрационный сбор — 11 000 MYR, сбор EMGS — около 3 500 MYR в год; ко всем суммам за обучение добавляется налог 6%.",
+        "source_url": "https://www.utp.edu.my/admissions/undergraduate/international/fees/",
+        "excerpt": "Academic Fees Programme Foundation … Total Tuition Fee (RM) 31,500 … Registration Fee (One-Time Payment) EMGS Fee* (Annual Fee, Subject to Country of Origin) Hostel Fee* (Monthly, Subject to Room Type & Availability) RM RM11,000 Est RM3,500/year … All tuition fees are subject to 6% Malaysian Sales and Service Tax (SST)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-inti",
+    "name": "INTI International University",
+    "aliases": [
+      "INTI",
+      "INTI International University & Colleges",
+      "INTI University",
+      "INTI Nilai",
+      "Инти",
+      "Университет INTI",
+      "ИНТИ"
+    ],
+    "country": "MY",
+    "city": "Нилай (Негери-Сембилан)",
+    "site": "https://newinti.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-inti-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку с документами и сбором подают представителю INTI минимум за 2–3 месяца до начала набора; после оффера INTI сам оформляет студенческую визу через EMGS (около 6–8 недель).",
+        "source_url": "https://newinti.edu.my/international-students/how-to-apply/",
+        "excerpt": "Submit your application with the required documents* and application fee to an INTI representative at least 2-3 months before the intake date … INTI will issue an Offer Letter to you and process your student visa at Education Malaysia Global Services (EMGS) on your behalf. … This process takes approximately 6-8 weeks.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-inti-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны две заверенные копии всех документов об образовании в английском переводе; паспорт должен быть действителен минимум 18 месяцев.",
+        "source_url": "https://newinti.edu.my/international-students/how-to-apply/",
+        "excerpt": "(Passport should have at least 18 months validity / Indonesia Student: 30 months validity) … Two (2) Certified true copies of all academic qualifications (in English translation)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-inti-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (Business Analytics): принимают после Foundation с CGPA от 2.0 или после A-Level (минимум две оценки D) с нужными оценками по математике.",
+        "source_url": "https://newinti.edu.my/programme/bachelor-computer-science-hons-business-analytics/",
+        "excerpt": "Foundation Pass in Foundation studies with a minimum CGPA 2.0 … A-Level A minimum of 2 Grade D",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-inti-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (Business Analytics), 3 года, кампус INTI International University: около 89 708 MYR за программу для иностранцев плюс налог 6%.",
+        "source_url": "https://newinti.edu.my/programme/bachelor-computer-science-hons-business-analytics/",
+        "excerpt": "Programme can be completed in 3 Years. … Campus Local Students International Students INTI International University Approx. RM 89,708 Approx. RM 89,708 Note: All published fees are exclusive of Sales and Services Tax (SST). A 6% SST will be applied to international students’ fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-inti-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "INTI International Education Scholarship — только для новых иностранных студентов: скидка до 45% на обучение только за первый год, выдаётся в порядке очереди.",
+        "source_url": "https://newinti.edu.my/international-students/international-scholarship/",
+        "excerpt": "All new international students only ( not applicable to Malaysians ) . … Scholarships Entitlement* Up to a maximum of 45% Note: *The International Education Scholarship is awarded based on a first-come, first-served basis. … INTI International Education Scholarship is only applicable to year one tuition fees",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-mmu",
+    "name": "Multimedia University",
+    "aliases": [
+      "MMU",
+      "Multimedia University Malaysia",
+      "MMU Cyberjaya",
+      "MMU Melaka",
+      "Мультимедийный университет",
+      "Университет Мультимедиа",
+      "Multimedia universiteti"
+    ],
+    "country": "MY",
+    "city": "Сайберджая / Мелака",
+    "site": "https://www.mmu.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-mmu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Мартовский набор 2027: приём заявок открыт с 1 декабря 2026, регистрация закрывается 20 марта 2027, занятия начинаются 29 марта 2027.",
+        "source_url": "https://www.mmu.edu.my/intake_enquiry/",
+        "excerpt": "March Intake Application Open 1 Dec 2026 Class Begin 29 March 2027 Registration Closes by 20 March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-mmu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Bachelor of Computer Science (Artificial Intelligence), 3 года: принимают после Foundation или Matriculation с CGPA от 2.00, после A-Level с минимум D по математике и одному естественнонаучному/ИКТ предмету или с другой квалификацией, признанной правительством Малайзии.",
+        "source_url": "https://www.mmu.edu.my/programmes-by-faculty-all/programmes-by-faculty-fist/bachelor-of-information-technology-hons-artificial-intelligence/",
+        "excerpt": "Entry Requirements Pass Foundation or Matriculation studies from a recognised institution with a minimum CGPA of 2.00 … Pass A-Level with a minimum of Grade D in Mathematics and ONE (1) Science / ICT subject … Other relevant & equivalent qualifications recognised by the Malaysian Government.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-mmu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев (прайс с октября 2026): Bachelor of Computer Science (Software Engineering), 3 года — всего 85 000 MYR, около 28 400 MYR в год; суммы указаны без налога 6% (SST).",
+        "source_url": "https://www.mmu.edu.my/wp-content/uploads/2026/06/October-2026-Pricing-16-JUNE-2026-update-UG-Fee-International-Fee-2026.pdf",
+        "excerpt": "ESTIMATED YEARLY PROGRAMME FEE (RM) … DURATION (YEAR) TOTAL PROGRAMME FEE (RM) … Bachelor of Computer Science (Honours) in Software Engineering 3 years RM 85,000 RM 28,400 … All fees including the one-time payment, program fees and other related charges are currently listed before the 6% Sales & Service Tax (SST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-mmu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "При принятии оффера иностранец платит разово 10 100 MYR (для очных программ), в том числе сбор за оформление студенческой визы — 3 600 MYR, депозит и аванс за обучение.",
+        "source_url": "https://www.mmu.edu.my/wp-content/uploads/2026/06/October-2026-Pricing-16-JUNE-2026-update-UG-Fee-International-Fee-2026.pdf",
+        "excerpt": "One-time Payment (Upon Acceptance) All Programmes RM 2,000 RM 3,600 RM 1,500 … Total RM 10,100 RM 7,000 … International Processing Fee (Student Visa) • Deposit • Advance Programme Fee",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-xmum",
+    "name": "Xiamen University Malaysia",
+    "aliases": [
+      "XMUM",
+      "Xiamen University Malaysia Campus",
+      "Xiamen Malaysia",
+      "Сямэньский университет в Малайзии",
+      "Сямэнь Малайзия",
+      "Университет Сямэнь Малайзия",
+      "Xiamen universiteti Malayziya"
+    ],
+    "country": "MY",
+    "city": "Сепанг (Селангор)",
+    "site": "https://www.xmu.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-xmum-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Сборы для иностранцев на 2027 учебный год: за подачу и регистрацию — 318 MYR (невозвратный), сбор для иностранных студентов — 2 650 MYR в год; к услугам для не-граждан добавляется налог 6%.",
+        "source_url": "https://www.xmu.edu.my/admissions/tuition-fees",
+        "excerpt": "Fees for Academic Year 2027 … Application and Registration Fee 300 318 Non-refundable … International Student Fee* - 2,650/year Non-refundable",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На бакалавриат наборы в феврале, апреле и сентябре.",
+        "source_url": "https://www.xmu.edu.my/admissions/faq",
+        "excerpt": "For undergraduate programmes, the intakes are in February, April and September.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Bachelor of Engineering in Computer Science and Technology: принимают после A-Level (минимум D по 2 предметам), UEC (B по 5 предметам) или Foundation/Matriculation с CGPA от 2.0.",
+        "source_url": "https://www.xmu.edu.my/courses/bachelor-engineering-computer-science-and-technology-honours",
+        "excerpt": "A-Level A pass in A-Level with at least a Grade D in any 2 subjects UEC A pass in UEC with at least a Grade B in 5 subjects Foundation / Matriculation A pass in Foundation / Matriculation with at least a CGPA of 2.0 out of 4.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-language",
+        "field": "language",
+        "level": "all",
+        "text": "Почти все программы на английском; на китайском — часть программ по китаистике и традиционной китайской медицине.",
+        "source_url": "https://www.xmu.edu.my/admissions/faq",
+        "excerpt": "Except for some Chinese Studies and Traditional Chinese Medicine courses conducted in Chinese, all the other programmes will be delivered in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы об образовании — заверенные копии на английском; переводы тоже заверяются (письмо переводчика с датой, ФИО, печатью и подписью). Студенческую визу вуз оформляет через EMGS, это занимает около 6–8 недель.",
+        "source_url": "https://www.xmu.edu.my/admissions/international-students-guidelines",
+        "excerpt": "Translated copies from a foreign language to English must also be certified. … XMUM will submit an application for a student visa / student pass to the Education Malaysia Global Services (EMGS). … The process will take about 6 – 8 weeks .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на 2027 учебный год: Computer Science and Technology (4 года) — 31 000 MYR в год, всего 124 000 MYR; Economics in Finance (3 года) — 29 000 MYR в год, всего 87 000 MYR.",
+        "source_url": "https://www.xmu.edu.my/admissions/tuition-fees",
+        "excerpt": "Bachelor of Economics in Finance (Honours) [R2/0412/6/0057] 12/30 [MQA/FA5486] Malaysian 3 years 28,000 84,000 - - - International 3 years 29,000 87,000 … Bachelor of Engineering in Computer Science and Technology (Honours) [R/0613/6/0037] 11/27 [MQA/FA5711] Malaysian 4 years 30,000 120,000 - - - International 4 years 31,000 124,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-xmum-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation (1 год) для иностранцев на 2027: Foundation in Information Technology — 19 000 MYR, Foundation in Science — 20 000 MYR.",
+        "source_url": "https://www.xmu.edu.my/admissions/tuition-fees",
+        "excerpt": "Foundation in Science [R2/0011/3/0224] 12/30 [MQA/FA8153] Malaysian 1 year 19,000 19,000 - - - International 1 year 20,000 20,000 … Foundation in Information Technology [N/0611/3/0018] 06/29 [MQA/FA17406] Malaysian 1 year 18,000 18,000 - - - International 1 year 19,000 19,000",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-uniten",
+    "name": "Universiti Tenaga Nasional",
+    "aliases": [
+      "UNITEN",
+      "Uniten",
+      "Universiti Tenaga Nasional (UNITEN)",
+      "The Energy University",
+      "Энергетический университет Малайзии",
+      "Университет Тенага Насионал",
+      "Юнитен"
+    ],
+    "country": "MY",
+    "city": "Путраджая",
+    "site": "https://www.uniten.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-uniten-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Январский набор 2027 для иностранцев (foundation, диплом, бакалавриат): приём заявок 5 октября – 14 декабря 2026, до этой же даты — документы и оплата визы (VAL) через EMGS; занятия с 11 января 2027.",
+        "source_url": "https://www.uniten.edu.my/admission/",
+        "excerpt": "January 2027 Intake … Last Date for VAL Payment to EMGS / UNITEN … International / Undergraduate (Foundation, Diploma, Bachelor) International / Postgraduate (Structure B & C) 5 October 2026 14 December 2026 14 December 2026 14 December 2026 14 December 2026 – 10 January 2027 11 January 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uniten-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Bachelor in Computer Science (AI): принимают после Foundation по профилю с CGPA от 2.00 или после A-Level/GCSE с минимум D по математике и одному естественнонаучному/ИКТ предмету.",
+        "source_url": "https://www.uniten.edu.my/programme/undergraduate/bachelor-in-computer-science-artificial-intelligence-honours/",
+        "excerpt": "Pass Foundation in related field with minimum CGPA of 2.00 … A-LEVEL/ GCSE Pass with a minimum of Grade D in :- … Any 1 Science/ ICT subject",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uniten-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor in Computer Science (AI), 3 года, наборы в январе, июне и сентябре: всего 82 500 MYR для иностранцев; регистрационный и визовый сборы, жильё и налог 6% не включены.",
+        "source_url": "https://www.uniten.edu.my/programme/undergraduate/bachelor-in-computer-science-artificial-intelligence-honours/",
+        "excerpt": "Intakes January, June & September 🏫 Campus Putrajaya Campus 🕒 Duration 3 years (full-time) 🪙 Total Tuition Fee * RM75,000 for Malaysian students RM82,500 for International students * Notes: Tuition fee does not include registration fee, visa fee, accommodation fee, semester advance fee, and 6% Sales and Service Tax.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uniten-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужны первая страница паспорта, заверенные копии аттестата/диплома и выписки (с заверенным переводом на английский) и заверенные копии сертификата IELTS/TOEFL.",
+        "source_url": "https://www.uniten.edu.my/apply-now/international-students/",
+        "excerpt": "Undergraduate Applicants First Page of Passport Certified true copies of high school certificates, diploma certificates, and/or transcripts (to be translated into English by a certified translator if not originally in English). Certified true copies of IELTS/TOEFL/other English Language certificates and transcript.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-curtin",
+    "name": "Curtin University Malaysia",
+    "aliases": [
+      "Curtin Malaysia",
+      "Curtin University Sarawak",
+      "Curtin Miri",
+      "Кёртин Малайзия",
+      "Куртин Малайзия",
+      "Университет Кёртин в Малайзии"
+    ],
+    "country": "MY",
+    "city": "Мири (Саравак)",
+    "site": "https://curtin.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-curtin-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат принимают после признанного Foundation или диплома (CGPA от 2.0); прочие квалификации рассматриваются индивидуально.",
+        "source_url": "https://curtin.edu.my/study/admission-requirements/undergraduate-admission-requirements/",
+        "excerpt": "Foundation *Completion of recognized Foundation program Diploma Completion of recognized Diploma program with CGPA 2.0 … Any other qualification will be considered on a case-to-case basis.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-curtin-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "На Foundation иностранцев принимают по O-Level/GCSE/IGCSE, IB и другим квалификациям; не указанные в списке аттестаты оцениваются индивидуально.",
+        "source_url": "https://curtin.edu.my/study/admission-requirements/foundation-admission-requirements/",
+        "excerpt": "International students Non-country specific Accepted qualification GCE O-Level, General Certificate of Secondary Education (GCSE), International General Certificate of Secondary Education (IGCSE) … Any qualifications not listed above will be assessed on a case-by-case basis.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-curtin-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor of Commerce: IELTS 6.0 (каждая часть не ниже 6.0) или TOEFL 79.",
+        "source_url": "https://curtin.edu.my/study/undergraduate/bachelor-of-commerce/",
+        "excerpt": "International English Language Testing System (IELTS): Overall 6.0 (no individual band below 6.0) Test of English as a Foreign Language (TOEFL): 79 (band minimum W-21, L-13, R-13, S-18)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-curtin-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Bachelor of Commerce: 37 800 MYR в год для иностранцев (25 500 MYR для малайзийцев).",
+        "source_url": "https://curtin.edu.my/study/undergraduate/bachelor-of-commerce/",
+        "excerpt": "The course fee for the Bachelor of Commerce is RM25,500 per annum for local students and RM37,800 per annum for international students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-curtin-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Для новых студентов есть Curtin Malaysia Merit Scholarship; стипендии для уже обучающихся дают и иностранцам, и малайзийцам.",
+        "source_url": "https://curtin.edu.my/study/fees-and-scholarships/scholarships/",
+        "excerpt": "Scholarships for new students Curtin Malaysia Merit Scholarship … Curtin Malaysia is also offering scholarships to both current international and Malaysian students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-swinburne",
+    "name": "Swinburne University of Technology Sarawak",
+    "aliases": [
+      "Swinburne Sarawak",
+      "Swinburne Malaysia",
+      "Swinburne University Sarawak",
+      "Swinburne Kuching",
+      "Свинберн Саравак",
+      "Суинберн Малайзия",
+      "Свинберн Малайзия"
+    ],
+    "country": "MY",
+    "city": "Кучинг (Саравак)",
+    "site": "https://www.swinburne.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-swinburne-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат, наборы 2027: старт 1 марта 2027 — иностранцам подать до 15 января 2027; старт 30 августа 2027 — до 16 июля 2027.",
+        "source_url": "https://www.swinburne.edu.my/study/admission/intake-dates/",
+        "excerpt": "2027 Courses Intake Dates Deadline for Local Students Deadline for International Students … Degree 1 March 2027 19 February 2027 15 January 2027 5 March 2027 5 March 2027 30 August 2027 20 August 2027 16 July 2027 3 September 2027 3 September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-swinburne-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы должны принять оффер за 60 дней до начала набора — это нужно для оформления визы.",
+        "source_url": "https://www.swinburne.edu.my/study/admission/intake-dates/",
+        "excerpt": "International students will need to accept their study offer 60 days ahead of the intake date for Visa application purposes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-swinburne-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Ориентировочная плата в год для иностранцев на 2027: Bachelor of Computer Science — 43 400 MYR, Bachelor of Business — 37 800 MYR, Bachelor of Engineering (Civil) — 55 120 MYR.",
+        "source_url": "https://www.swinburne.edu.my/study/admission/fees-3/",
+        "excerpt": "Bachelor of Business RM29,840 RM37,800 … Bachelor of Engineering (Honours) (Civil) RM43,440 RM55,120 … Information Technology and Communication Course Fees* (Annual) Malaysia students International students Bachelor of Computer Science RM33,280 RM43,400 … *2027 indicative course fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-swinburne-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Swinburne Foundation Studies (любое направление) для иностранцев — 29 920 MYR за всю программу (ориентировочно, 2027).",
+        "source_url": "https://www.swinburne.edu.my/study/admission/fees-3/",
+        "excerpt": "Foundation Studies Course Fees* (Total) Malaysia students International students … Swinburne Foundation Studies ( Information Technology / Multimedia) RM21,680 RM29,920 … *2027 indicative course fee.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-southampton",
+    "name": "University of Southampton Malaysia",
+    "aliases": [
+      "Southampton Malaysia",
+      "UoSM",
+      "University of Southampton Malaysia Campus",
+      "Southampton Johor",
+      "Саутгемптон Малайзия",
+      "Университет Саутгемптона в Малайзии",
+      "Саутхэмптон Малайзия"
+    ],
+    "country": "MY",
+    "city": "Искандар-Путери (Джохор)",
+    "site": "https://www.southamptonmalaysia.edu.my",
+    "domains": [
+      "southampton.ac.uk"
+    ],
+    "facts": [
+      {
+        "id": "my-southampton-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: на бакалавриат (сентябрь 2027) иностранцам подать до 4 сентября 2027; на Foundation — до 26 марта (апрельский набор), 12 июня (июльский) или 4 сентября 2027 (сентябрьский). Даты могут измениться.",
+        "source_url": "https://www.southamptonmalaysia.edu.my/apply-now/application",
+        "excerpt": "2027 Intake Malaysian Students* International Students* Foundation April 10 May 2027 26 March 2027 July 26 July 2027 12 June 2027 September 18 October 2027 4 September 2027 Undergraduate/Postgraduate Taught September 18 October 2027 4 September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-southampton-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BSc Computer Science: A-level A*AA или AAAA с математикой, IB от 38 баллов; Foundation других вузов и международные квалификации рассматриваются индивидуально.",
+        "source_url": "https://www.southampton.ac.uk/my/undergraduate/courses/bsc-computer-science.page",
+        "excerpt": "A-level A*AA or AAAA including Mathematics or A*A*B including Mathematics (minimum grade A*) IB Diploma Pass with 38 points overall … Foundation Year programmes from the other institutions will be considered on a case-by-case basis Other equivalent qualifications (including international qualifications) will be considered",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-southampton-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science: IELTS 6.5, каждая часть не ниже 6.0.",
+        "source_url": "https://www.southampton.ac.uk/my/undergraduate/courses/bsc-computer-science.page",
+        "excerpt": "English language requirements IELTS 6.5 overall, minimum 6.0 in all components",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-southampton-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science: на странице курса указана плата для иностранцев за 2023 год — 47 450 MYR (очно); более свежих цифр на странице нет.",
+        "source_url": "https://www.southampton.ac.uk/my/undergraduate/courses/bsc-computer-science.page",
+        "excerpt": "Tuition fees Year of study Mode of study Malaysian International 2023 Full-time RM40,900 RM47,450",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-southampton-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Чтобы закрепить место, нужен невозвратный депозит в счёт обучения: Foundation — 2 000 MYR, бакалавриат — 3 500 MYR; иностранцы дополнительно платят визовый сбор (зависит от гражданства).",
+        "source_url": "https://www.southamptonmalaysia.edu.my/apply-now/payments-refunds",
+        "excerpt": "Programme Deposit amount Foundation Year RM2,000 Undergraduate and Postgraduate Taught RM3,500 Note: Additional Visa application fees apply for international students and vary according to nationality.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-southampton-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Все поступающие могут претендовать на стипендии за академические успехи — и малайзийцы, и иностранцы; стипендии без обязательной отработки.",
+        "source_url": "https://www.southampton.ac.uk/my/undergraduate/ugscholarships.page",
+        "excerpt": "All applicants to the University of Southampton Malaysia will be eligible for scholarships. … These are based on academic excellence and achievement and are open to both Malaysian and international applicants. … All scholarships are bond-free.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-msu",
+    "name": "Management and Science University",
+    "aliases": [
+      "MSU Malaysia",
+      "Management & Science University",
+      "Management and Science University Malaysia",
+      "Университет менеджмента и науки",
+      "Университет MSU в Малайзии"
+    ],
+    "country": "MY",
+    "city": "Шах-Алам (Селангор)",
+    "site": "https://www.msu.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-msu-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявка подаётся через онлайн-форму с приложенными документами; советуют подавать минимум за 2 месяца до выбранного набора.",
+        "source_url": "https://msu.edu.my/international-students/admissions",
+        "excerpt": "Applications can be made through our online application form . … Please submit your application at least 2 months before your intended intake date to avoid delays.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-msu-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны заверенные копии документов об образовании и паспорта (паспорт действителен минимум 1 год от начала учёбы), подтверждение финансирования (или письмо о финансовой гарантии) и английские переводы документов.",
+        "source_url": "https://msu.edu.my/international-students/admissions",
+        "excerpt": "Certified copy of your passport (including blank pages), valid for at least 1 year from intake date … Scholarship/study loan proof (or a financial guarantee letter if self-sponsored) English translations of all documents (where applicable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-msu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Bachelor in Economics and Finance: принимают после Matriculation/Foundation с CGPA от 2.00 или с другой квалификацией, признанной правительством Малайзии.",
+        "source_url": "https://www.msu.edu.my/faculty-business-management-professional-studies/bachelor-in-economic-and-finance",
+        "excerpt": "Matriculation or Foundation with at least CGPA of 2.00 … Other equivalent qualifications recognised by the Malaysian Government.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-msu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor in Economics and Finance: иностранцам нужно IELTS 6.0 или эквивалент.",
+        "source_url": "https://www.msu.edu.my/faculty-business-management-professional-studies/bachelor-in-economic-and-finance",
+        "excerpt": "International Students: Required to achieve a minimum score of 6.0 for IELTS OR its equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-msu-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Bachelor in Bioinformatics: иностранцам нужно IELTS 5.0 или MUET Band 3 (или эквивалент).",
+        "source_url": "https://www.msu.edu.my/faculty-health-life-sciences/bachelor-bioinformatics.php",
+        "excerpt": "International students are required to achieve a minimum score of 5.0 in IELTS OR Band 3 in MUET OR its equivalent.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-msu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "На странице Economics and Finance указана стоимость только для малайзийцев (55 000–60 000 MYR за программу); плату для иностранцев нужно уточнять в MSU.",
+        "source_url": "https://www.msu.edu.my/faculty-business-management-professional-studies/bachelor-in-economic-and-finance",
+        "excerpt": "Fees RM55,000 - RM60,000 *The stated fees are estimation on overall completion of the program. … Kindly refer to MSU regarding the fees for international students",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "my-uthm",
+    "name": "Universiti Tun Hussein Onn Malaysia",
+    "aliases": [
+      "UTHM",
+      "Universiti Tun Hussein Onn",
+      "Tun Hussein Onn University of Malaysia",
+      "Университет Тун Хуссейн Онн",
+      "Университет Тун Хусейн Онн Малайзия"
+    ],
+    "country": "MY",
+    "city": "Бату-Пахат (Джохор)",
+    "site": "https://www.uthm.edu.my",
+    "domains": [],
+    "facts": [
+      {
+        "id": "my-uthm-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат онлайн через wapps.uthm.edu.my/intake; подать нужно до установленного срока — после него программы редко остаются открытыми.",
+        "source_url": "https://www.uthm.edu.my/en/join-us/admission/international-students",
+        "excerpt": "However , all applicants are strongly advised to submit their applications online (by the require d date ). … For undergraduate application, all online application can be submitted here : http://wapps.uthm.edu.my/intake",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uthm-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Общие требования к бакалавриату: минимум три основных предмета A Level или IB (6 предметов за одну сессию); на Civil Engineering нужно 12 лет школы.",
+        "source_url": "https://www.uthm.edu.my/images/intake/4.%20Admission%20Requirements%20Sem%20II%2020262027.pdf",
+        "excerpt": "At least three (3) principal passes in the General Certificate of Education ‘Advanced Level’ (GCE) … International Baccalaureate (IB) with a minimum of six (6) subjects obtained in one sitting … Bachelor of Civil Engineering with Honours (BFF) Applicants must complete 12 years of Primary and High School Education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uthm-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский для бакалавриата: MUET Band 3, IELTS 4.5, TOEFL iBT 33 (тест до 21 января 2026) или 51 / 3.0 (после), PTE 43.",
+        "source_url": "https://www.uthm.edu.my/images/intake/4.%20Admission%20Requirements%20Sem%20II%2020262027.pdf",
+        "excerpt": "ENGLISH LANGUAGE TEST REQUIRED BAND/SCORE MUET Band 3 and above IELTS Band 4.5 and above TOEFL iBT Score of 33 and above TOEFL iBT Score of 51 / 3.0 and above TOEFL Essentials (Online) Score of 6.5 and above Pearson Test of English (PTE) Score of 43 and above … (Test taken before 21st January 2026)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "my-uthm-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Civil Engineering по аттестату: средний балл (CGPA) от 2.50 и не ниже C по математике, физике и химии/биологии.",
+        "source_url": "https://www.uthm.edu.my/images/intake/4.%20Admission%20Requirements%20Sem%20II%2020262027.pdf",
+        "excerpt": "Obtained High School Certificate level or its equivalent with minimum entry qualification of CGPA 2.50, AND 2. A minimum grade C in Mathematics, Physics and Chemistry/Biology.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

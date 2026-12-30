@@ -1,0 +1,2062 @@
+[
+  {
+    "key": "hu-elte",
+    "name": "Eötvös Loránd University (ELTE)",
+    "aliases": [
+      "Eötvös Loránd University",
+      "Eötvös Loránd Tudományegyetem",
+      "ELTE",
+      "Eotvos Lorand University",
+      "Университет Этвёша Лоранда",
+      "Университет Этвеша Лоранда",
+      "ЭЛТЕ",
+      "ЕЛТЕ",
+      "Будапештский университет Этвёша",
+      "ELTE University"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://www.elte.hu",
+    "facts": [
+      {
+        "id": "hu-elte-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Самостоятельно оплачивающие абитуриенты регистрируются в онлайн-системе ELTE, заполняют анкету и загружают документы, затем сдают вступительный экзамен; на большинстве программ он проводится очно (если возможно) или онлайн.",
+        "source_url": "https://www.elte.hu/en/content/for-self-funded-applicants",
+        "excerpt": "Register in the online application system. … Fill in the online application form and upload the required documents. … Take the entrance examination. … For most programs, there is an entrance examination organized in person (if possible) or online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Заявку на Stipendium Hungaricum подают в официальной системе этой стипендии; отдельную заявку в ELTE подавать не нужно.",
+        "source_url": "https://www.elte.hu/en/content/for-stipendium-hungaricum-applicants",
+        "excerpt": "Please also note that if you apply for the Stipendium Hungaricum scholarship program , you do not need to submit a separate application to ELTE and it is enough if you submit your application in the online application system of the Stipendium Hungaricum scholarship program .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science BSc (самостоятельная оплата): начало обучения 1 сентября 2027, срок подачи на сентябрьский набор — 30 апреля 2027.",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Start program 1 September 2027 Deadline for applications – September intake 30 April 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc: обучение 3 200 евро за семестр (одинаково для студентов из ЕС/ЕЭЗ и не из ЕС), сбор за заявку 150 евро (не возвращается).",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Tuition fee/semester 3,200 EUR 3,200 EUR Application fee 150 EUR (non-refundable) 150 EUR (non-refundable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: минимальный уровень английского — B2 устно и B2 письменно.",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Minimum level of language proficiency (oral) (A1-C2): B2 Minimum level of language proficiency (written) (A1-C2): B2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: нужны достаточно хорошие оценки в школьных выпускных документах, особенно по математике.",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Applicants are required to have sufficiently good grades in their secondary school finishing documents, especially from Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Computer Science BSc: вступительный экзамен письменный и устный, онлайн или на факультете.",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Type of entrance examination: both written and oral Place of entrance examination: online / at the Faculty",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-elte-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Computer Science BSc: с заявкой подают оценки за два последних года школы, школьный аттестат, подтверждение оплаты сбора, резюме, мотивационное письмо, копию паспорта, фото, медицинскую справку и языковой сертификат (если есть).",
+        "source_url": "https://www.elte.hu/en/computer-science-bsc",
+        "excerpt": "Record of the final two years in secondary school - Secondary school certificate - Proof of application fee transfer CV - Motivation letter - Copy of the main pages of the passport needs to be valid Passport photo - Medical certificate - Language certificate if available",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-debrecen",
+    "name": "University of Debrecen",
+    "aliases": [
+      "Debreceni Egyetem",
+      "University of Debrecen",
+      "Debrecen University",
+      "UNIDEB",
+      "Дебреценский университет",
+      "Университет Дебрецена",
+      "Университет Дебрецен",
+      "Дебрецен университет",
+      "Debretsen universiteti",
+      "Debrecen universiteti"
+    ],
+    "country": "HU",
+    "city": "Дебрецен",
+    "site": "https://edu.unideb.hu",
+    "domains": [
+      "unideb.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-debrecen-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "У университета есть официальный местный представитель в Узбекистане (Ташкент); список представителей по странам — на странице Representatives.",
+        "source_url": "https://edu.unideb.hu/p/representatives",
+        "excerpt": "Uzbekistan Neo-Consulting Representative: … Address: 1 Katta Darkhon Street, Tashkent, 100052, Uzbekistan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Самостоятельная оплата: срок подачи на набор в январе/феврале 2027 — 1 ноября 2026, на набор в сентябре 2027 (все программы) — 15 мая 2027.",
+        "source_url": "https://edu.unideb.hu/p/application-and-admission",
+        "excerpt": "Application deadlines for January/February 2027 intake (all programs): 1st November 2026 for September 2027 intake (all programs): 15th May 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-english",
+        "field": "english",
+        "level": "all",
+        "text": "Английский подтверждают стандартизированным сертификатом не ниже B2, полученным на экзамене под наблюдением; освобождаются носители языка и окончившие школу или вуз на английском (нужна справка о языке обучения).",
+        "source_url": "https://edu.unideb.hu/p/application-and-admission",
+        "excerpt": "The language proficiency of applicants must be proven with a standardized, at least upper-intermediate (B2) level language certificate, obtained at a proctored exam.Applicants can be exempted from submitting an English proficiency test if they are native speakers of English (first language) or they have completed the secondary or higher education in the English language",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужен школьный аттестат (на английском или с переводом); выпускники этого года подают оценки за последние 2–3 года и прогноз оценок; сбор за заявку — 150 долларов (не возвращается).",
+        "source_url": "https://edu.unideb.hu/p/application-and-admission",
+        "excerpt": "all in English / translated); Students in their final year of education: transcripts (end of year reports) of the last 2-3 academic years , plus predicted grades / expected graduation certificate . … Bank receipt about the transfer of the application fee of 150 USD (non-refundable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат на английском, 2027/28: Computer Science — 7 000 долларов в год, Business Administration and Management — 7 500 долларов в год; сбор за заявку 150 долларов, сбор за вступительный экзамен 350 долларов.",
+        "source_url": "https://edu.unideb.hu/p/tuition-fee-application-entrance-fee",
+        "excerpt": "English non-medical programs offered by the University of Debrecen, Hungary, 2027/28 … Computer Science * 6 semesters 7,000 USD/year Business Administration and Management * 7 semesters 7,500 USD/Year … Application fee: 150 USD Entrance exam fee: 350 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Медицина и стоматология на английском, 2027/28: 19 500 долларов в год (Medicine MD — 12 семестров, Dentistry DMD — 10 семестров).",
+        "source_url": "https://edu.unideb.hu/p/tuition-fee-application-entrance-fee",
+        "excerpt": "English medical and health science programs offered by the University of Debrecen, Hungary, 2027/28 … Dentistry Faculty of Dentistry DMD 10 semesters 19,500 USD /year Biology, Chemistry, Physics (written test and oral exam) Medicine Faculty of Medicine MD 12 semesters 19,500 USD /year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Medicine, Dentistry, Pharmacy и Basic Medicine Course: обязательный вступительный экзамен — письменный тест по биологии (обязательно) и химии или физике (на выбор) и устный экзамен; итог — зачисление на 1 курс, на подготовительный Basic Medicine Course или отказ.",
+        "source_url": "https://edu.unideb.hu/p/entrance-examinationinterview",
+        "excerpt": "The entrance exam consists of two parts: a written test (comprised of multiple-choice questions, definitions, calculations, etc.) in Biology (compulsory for all) and Chemistry or Physics (the applicant's choice). … Possible results of the exam: admitted (to first year) admitted to Basic Medicine Course (preparatory program) rejected",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Есть подготовительная программа International Foundation Year (сентябрь–май, 9 месяцев) — 7 000 долларов.",
+        "source_url": "https://edu.unideb.hu/p/tuition-fee-application-entrance-fee",
+        "excerpt": "Preparatory programs Program Duration Tuition fee/program International Foundation Year (Sept – May) 9 months 7,000 USD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-debrecen-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Stipendium Hungaricum 2027/28: срок продлён Tempus Public Foundation до 1 февраля 2027, 14:00; сборов за заявку и экзамен нет, вуз проводит вступительный экзамен и второй отбор; отдельно в вуз подавать не нужно.",
+        "source_url": "https://edu.unideb.hu/p/stipendium-hungaricum-scholarship-20272028",
+        "excerpt": "Application deadline is now extended by Tempus Public Foundation until 1 February 2027, 2 P.M. … No application or exam fee. … We conduct the entrance exam and do the second selection. … there is no need to apply to the University of Debrecen directly.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-semmelweis",
+    "name": "Semmelweis University",
+    "aliases": [
+      "Semmelweis Egyetem",
+      "Semmelweis University Budapest",
+      "Semmelweis",
+      "Университет Земмельвейса",
+      "Университет Семмельвейса",
+      "Семмельвейс",
+      "Земмельвейс",
+      "Semmelweys",
+      "Semmelveys universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://semmelweis.hu",
+    "facts": [
+      {
+        "id": "hu-semmelweis-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "General Medicine (англоязычная программа, начало в сентябре 2027): приём заявок с 1 декабря 2026, срок подачи — 31 мая 2027.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "Academic Year starts: September 2027 English language 360 credits Faculty of Medicine (ÁOK) Entry requirements: Entrance exam of Biology, Chemistry, English, Biomedical English Application starts: 1 December 2026 Application deadline: 31 May, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "General Medicine: вступительный экзамен по биологии, химии, английскому и биомедицинскому английскому; письменная часть — онлайн-тест, экзамены проходят раз-два в неделю с января до конца июня.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "Exams will be held regularly, once or twice a week from January until the end of June. … The written examination is an online test in Medical Biology, Medical Chemistry, General English and Biomedical English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "General Medicine: после письменных тестов — личное собеседование (мотивация, отношение к медицине, общение на английском) с устным экзаменом по предметам; формат (очно или онлайн) сообщают заранее.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "The interviews including the oral exam will take place after the written tests. … Applicants will be notified in a timely manner of the offline or online nature of each interview so that they can prepare.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-english",
+        "field": "english",
+        "level": "all",
+        "text": "General Medicine: языковой сертификат не обязателен, но ожидается английский на уровне upper intermediate; уровень проверяют письменные тесты и собеседование на английском.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "While obtaining a language certificate is not required, we expect students to speak and understand the English language at an upper intermediate level . … The applicant’s proficiency is gauged through the written tests and an interview in English language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "General Medicine (6 лет): 9340 евро за семестр плюс разовые сборы; сбор за рассмотрение заявки — 250 евро, депозит 2 000 евро засчитывается в плату за первый семестр, сбор за зачисление — 230 евро.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "9340 EUR / semester + one time fees … Admission Procedure Fee: EUR 250 The Admission Procedure Fee is payable upon application. … Deposit: EUR 2 000 - deducted from the first semester’s tuition fee . … Enrollment fee: EUR 230",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-school",
+        "field": "school",
+        "level": "all",
+        "text": "Подавать можно после окончания школы или в выпускном классе; школьный аттестат выпускника нужно загрузить до 21 августа.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "Applicants are requested to either have completed high school/senior secondary school before the time of application, or to currently attend the last year of high school/secondary school. … If the applicant is currently in the final year of secondary school, the certificate must be uploaded by 21 August.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Все документы загружаются в онлайн-систему на английском или на языке оригинала с заверенным переводом на английский; нужны резюме и мотивационное письмо на английском.",
+        "source_url": "https://semmelweis.hu/admission/programs/medicine/",
+        "excerpt": "All required documents must be uploaded to the online application system in English or in the original language accompanied by a certified English translation. … CV (Curriculum Vitae / Resume) in English. … Personal statement / Motivation letter in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-semmelweis-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Stipendium Hungaricum в Semmelweis: бесплатное обучение, ежемесячная стипендия, медицинская страховка и пособие на жильё; подавать можно на бакалавриат, магистратуру, докторантуру и подготовительные курсы.",
+        "source_url": "https://semmelweis.hu/admission/scholarships/",
+        "excerpt": "Apart from the tuition-free education, the Program provides monthly stipend, medical insurance and housing allowance for the scholarship holders. … Students can apply for study programs at bachelor, master and doctoral level, and preparatory courses as well.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-bme",
+    "name": "Budapest University of Technology and Economics (BME)",
+    "aliases": [
+      "Budapest University of Technology and Economics",
+      "Budapesti Műszaki és Gazdaságtudományi Egyetem",
+      "BME",
+      "Budapest University of Technology",
+      "Technical University of Budapest",
+      "BME Budapest",
+      "Будапештский технический университет",
+      "Будапештский университет технологии и экономики",
+      "Будапештский университет технологий и экономики",
+      "Будапештский политех",
+      "Budapesht texnika universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://www.bme.hu",
+    "facts": [
+      {
+        "id": "hu-bme-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Подача — через систему BME e-admission: нужно создать аккаунт и пройти электронный вступительный экзамен или тест на распределение; отдельные факультеты могут добавлять свои условия, например устный экзамен или более высокий языковой балл.",
+        "source_url": "https://xplore.bme.hu/admission/",
+        "excerpt": "When applying to our programmes, you are required to complete an electronic e-admission exam or placement test. … Create an e-admission account. … individual units may establish additional criteria for admission, such as specific academic backgrounds, oral examinations , or minimum language test scores higher than the general BME minimum requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Ближайший опубликованный период подачи для платных студентов — на программы с началом в феврале 2027: 15 октября – 15 ноября 2026.",
+        "source_url": "https://xplore.bme.hu/admission/",
+        "excerpt": "The next application period (for programmes starting in February 2027) for fee-paying students is 15 October – 15 November, 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc и MSc: английский не ниже B2 — IELTS (и IELTS Online) от 5.5, TOEFL iBT от 72, Duolingo от 100 или справка о языке обучения (Medium of Instruction).",
+        "source_url": "https://xplore.bme.hu/admission/",
+        "excerpt": "Students applying for BSc or MSc Programmes are required to submit one of the following documents of English language proficiency (minimum level B2): IELTS & IELTS Online min. 5.5 … TOEFL iBT & TOEFL iBT Home Edition min. 72 … Duolingo English Test min. 100 OR: a Medium of Instruction Certificate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для BSc и одноуровневой магистратуры (OTM): резюме и мотивационное письмо, копия паспорта, школьный аттестат, подтверждение английского и квитанция об оплате сбора 150 евро.",
+        "source_url": "https://xplore.bme.hu/admission/",
+        "excerpt": "BSc, OTM a) CV and motivational letter b) copy of passport c) high School certificate d) proof of English language proficiency e) Receipt of the transfer of EUR 150 application fee",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2026/27: Computer Science Engineering и Electrical Engineering (факультет электротехники и информатики) — 3200 евро за семестр для студентов не из ЕС.",
+        "source_url": "https://xplore.bme.hu/tuition-fees/",
+        "excerpt": "Please see below the tuition fees for academic year 2026/27. … Faculty of Electrical Engineering and Informatics - Computer Science Engineering / Non-EU citizens 3200 EUR/ semester Faculty of Electrical Engineering and Informatics - Electrical Engineering / Non-EU citizens 3200 EUR/ semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Есть подготовительные программы Pre-Engineering; плата на 2026/27 на факультете естественных наук — 3200 евро за семестр для студентов не из ЕС.",
+        "source_url": "https://xplore.bme.hu/tuition-fees/",
+        "excerpt": "Please see below the tuition fees for academic year 2026/27. … Preparatory programmes Faculty of Natural Sciences - Pre-Engineering Programme / Non-EU citizens 3200 EUR/ semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bme-english-2",
+        "field": "english",
+        "level": "foundation",
+        "text": "Подготовительные программы: английский не ниже B1 — IELTS (и IELTS Online) от 4.5, TOEFL iBT от 42, Duolingo от 60, справка о языке обучения или успешный экзамен по английскому в системе BME e-admission.",
+        "source_url": "https://xplore.bme.hu/admission/",
+        "excerpt": "Students applying for Preparatory Programmes are required to prove English language skills at least B1 level by either of the following certificates: IELTS & IELTS Online min. 4.5 … TOEFL iBT & TOEFL iBT Home Edition min. 42 … Duolingo English Test min. 60 OR: a Medium of Instruction Certificate OR: a successful English skills entrance exam in the BME E-admission system",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-corvinus",
+    "name": "Corvinus University of Budapest",
+    "aliases": [
+      "Budapesti Corvinus Egyetem",
+      "Corvinus University",
+      "Corvinus",
+      "Budapest Corvinus University",
+      "BCE Budapest",
+      "Университет Корвина",
+      "Будапештский университет Корвина",
+      "Корвинус",
+      "Университет Корвинус",
+      "Korvinus",
+      "Korvinus universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://www.uni-corvinus.hu",
+    "facts": [
+      {
+        "id": "hu-corvinus-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Самостоятельно оплачивающие иностранцы подают онлайн-заявку в DreamApply и платят сбор 100 евро; затем письменный и устный экзамены (если требуются), решение и оплата; итоговые дипломы и сертификаты — до 1 августа. Приём идёт по мере поступления заявок (rolling).",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en",
+        "excerpt": "We have rolling admissions, so you can start the process as soon as applications open and take the necessary exams as soon as you feel ready. … Step 1 Submit the online application form on DreamApply and pay the application fee (100 Euro). … Step 8 Submit final diplomas and certificates by 1 August",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор в сентябре 2027 (самостоятельная оплата): ранняя подача — до 20 января 2027; окончательный срок для граждан стран, которым нужна виза, — 24 мая 2027, для безвизовых — 12 августа 2027.",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en",
+        "excerpt": "Application Deadlines Early bird applications: 20 January 2027 Visa-bearing nationals final deadline: 24 May 2027 Non-visa bearing nationals final deadline: 12 August 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-english",
+        "field": "english",
+        "level": "all",
+        "text": "Английский не ниже B2, сертификат — до 1 августа: IELTS от 6.0, TOEFL iBT (сданный до 21.01.2026) от 72, Duolingo от 100; указание английского как языка обучения в школе для освобождения недостаточно.",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/admissions-requirements/?lang=en",
+        "excerpt": "Corvinus accepts the following proof of English language proficiency (minimum equivalent B2 level) submitted no later than 1 August: … IELTS language certificate, minimum score: 6.0 … TOEFL iBT language certificate obtained before 21.01.2026 , minimum score: 72 … Duolingo English Test language certificate, minimum score: 100 … Note: English being listed as the language of instruction is not enough to get an exemption.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Бакалавриат Applied Economics, Business Informatics, Business and Management, Data Science in Business, International Business и PPE: требование по математике закрывается, например, SAT Math от 700, ACT Math от 27 или IB Math SL 5 / HL 4; иначе — бесплатный онлайн-экзамен Corvinus по математике (26 вопросов, 60 минут).",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/admissions-requirements/?lang=en",
+        "excerpt": "SAT Mathematics Section, minimum score: 700 … ACT exam (mathematics component), minimum score: 27 International Baccalaureate in Mathematics, minimum result: Standard Level 5 / Higher Level 4 … If you do not or will not have any of these qualifications by the time of enrolment, you can take the Corvinus mathematics entrance exam instead. … The mathematics test consists of 26 questions and is 60 minutes long.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "На собеседовании оценивают знания и навыки, связанные с программой, и мотивацию; на PPE к собеседованию допускают только после сдачи экзамена по математике.",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/admissions-requirements/?lang=en",
+        "excerpt": "The following will be assessed at your interview: Knowledge relevant to your programme Skills relevant to your programme Motivation Note: applicants for BA Philosophy, Politics & Economics (PPE) must first pass the mathematics exam to be invited to the interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат для студентов не из ЕЭЗ: 7 000 евро в год (Applied Economics, Business and Management, Data Science in Business, International Business и др.), 6 600 евро в год (International Relations, Communication and Media Science, PPE); в цикле 2027 года 500 евро из платы — невозвратный регистрационный сбор.",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/fees-and-costs/?lang=en",
+        "excerpt": "BACHELOR’S PROGRAMMES Applied Economics 1 980 000 Ft 7 000 € Business and Management 1 980 000 Ft 7 000 € … International Relations 1 700 000 Ft 6 600 € Philosophy, Politics, Economics 1 700 000 Ft 6 600 € … Please note that for the 2027 admission cycle, €500 of the tuition fee is a non-refundable registration fee",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-corvinus-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Скидка за раннюю подачу: подать до 20 января, сдать вступительные экзамены в феврале и оплатить первый семестр до 31 марта — скидка 10% на плату за первый год (два семестра).",
+        "source_url": "https://www.uni-corvinus.hu/post/landing-page/application/scholarships-and-discounts/?lang=en",
+        "excerpt": "If you apply by 20 January , successfully pass the entrance exams to our Bachelor’s or Master’s programmes in February, and pay the first semester tuition fee by 31 March , you will receive a 10% discount on your first year’s tuition fee (the first two semesters).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-szeged",
+    "name": "University of Szeged",
+    "aliases": [
+      "Szegedi Tudományegyetem",
+      "SZTE",
+      "University of Szeged",
+      "Szeged University",
+      "Сегедский университет",
+      "Университет Сегеда",
+      "Сегед университет",
+      "Segedskiy universitet",
+      "Seged universiteti",
+      "Szeged universiteti",
+      "Albert Szent-Györgyi Medical School"
+    ],
+    "country": "HU",
+    "city": "Сегед",
+    "site": "https://u-szeged.hu",
+    "facts": [
+      {
+        "id": "hu-szeged-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc (самостоятельная оплата): заявки на набор в сентябре 2027 подают онлайн с 4 января до 31 мая 2027 (23:59 по центральноевропейскому времени), начало занятий — 6 сентября 2027.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/230-bsc-business-administration-and-management",
+        "excerpt": "Fall semester 2027/28 Application start 4 Jan 2027 Application deadline 31 May 2027, 23:59:59 Central European Time Studies commence 6 Sept 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc: 2 700 евро за семестр; абитуриенты из стран с визовыми ограничениями платят сразу за 1-й и 2-й семестры; сбор за заявку — 79 евро за каждую программу, экзаменационный сбор — 200 евро.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/230-bsc-business-administration-and-management",
+        "excerpt": "Tuition fee €2,700 per semester … In case of applicants coming from visa restricted countries, payment of the full tuition fee (1st and 2nd semester) is required. … Application fee €79 per programme … Examination fee €200 one-time",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc: английский B2 (intermediate), IELTS или TOEFL; сертификат должен быть выдан аккредитованным центром после экзамена по четырём навыкам.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/230-bsc-business-administration-and-management",
+        "excerpt": "a demonstrated proficiency in English (Intermediate, B2, IELTS or TOEFL ) … The proof of proficiency must be issued by an accredited language center after a successful four-skill examination of English language",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc, набор 2027/2028: онлайн-тест по школьной математике (60 мин) и английскому (60 мин), затем онлайн-собеседование по Skype; экзамены проводят до 30 июня 2027.",
+        "source_url": "https://eco.u-szeged.hu/english/training-programmes/programmes-for-international-students/business-administration-and-management-bsc/admission/admission",
+        "excerpt": "The entrance examination test consists of a test in mathematics (60 min) based on high school mathematics, and a test in English language (60 min). … Entrance examination tests for the academic year of 2027/2028 are organized in the form of an online written test … The written tests are followed by an online oral interview via Skype. … We conduct entrance exams until 30 June 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc: нужны школьный аттестат и оценки за все годы средней школы на английском или с заверенным переводом.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/230-bsc-business-administration-and-management",
+        "excerpt": "- high school diploma; - transcript of grades from all years in secondary school; … Academic Records in English or certified translation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Business Administration and Management BSc: принимают выпускников аккредитованных средних школ с хорошими результатами, изучавших математику, сдавших вступительный экзамен по математике и английскому.",
+        "source_url": "https://eco.u-szeged.hu/english/training-programmes/programmes-for-international-students/business-administration-and-management-bsc/admission/admission",
+        "excerpt": "Applications are accepted from students passed from accredited secondary schools with good results and studied Mathematics. … Successfully passed entrance examination in both Mathematics and English language.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-tests-2",
+        "field": "tests",
+        "level": "all",
+        "text": "General Medicine (MD, на английском): вступительный экзамен по биологии, химии (или физике) и английскому; от экзамена могут освободить при GCE A2 (минимум три предмета, два из них естественные) или IB (оценка 5 по двум естественным предметам Higher Level).",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/218-md-general-medicine",
+        "excerpt": "Applicants are required to sit for an entrance examination in Biology, Chemistry (or Physics) and English Language. … three A2 level courses, including two natural science subjects (Biology, Chemistry, or Physics). … IB Diploma Students are required to achieve grade 5 in two natural science subjects at Higher Level (Biology, Chemistry or Physics)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "General Medicine (MD, 12 семестров): 7 900 евро за семестр (в 1-м семестре включён депозит 1 600 евро); общий сбор за заявку и вступительный экзамен — 300 евро, не возвращается.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/218-md-general-medicine",
+        "excerpt": "Tuition fee €7,900 per semester 1st semester : 7900 EUR (including 1600 EUR deposit) … Application fee €300 one-time The above fee is a combined application and entrance examination / evaluation fee … EUR 300 Application Fee is non-refundable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "General Medicine (MD), осенний семестр 2027/28: срок подачи — 1 июня 2027, 23:59 по центральноевропейскому времени.",
+        "source_url": "https://apply.u-szeged.hu/en_GB/courses/course/218-md-general-medicine",
+        "excerpt": "Fall semester 2027/28 Application deadline 1 Jun 2027, 23:59:59 Central European Time",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-szeged-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Медицинская школа участвует в Stipendium Hungaricum 2027/2028; для стипендиатов 1 курса — письменный и устный экзамен по биологии, химии и английскому, на устный приглашают при не менее 50% в каждом письменном тесте; освобождения по IB/A2 нет, пересдать нельзя.",
+        "source_url": "https://www.med.u-szeged.hu/english/stipendium-hungaricum-programme",
+        "excerpt": "Albert Szent-Györgyi Medical School is participating in the Stipendium Hungaricum Scholarship Program me in the academic year 2027/2028. … Exemption from the entrance examination based on previous studies (IB, GCE A2 level, BSc) is not possible. … who reach at least 50 % at the written examination (in every subject separately). … the entrance examination cannot be repeated .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-pecs",
+    "name": "University of Pécs",
+    "aliases": [
+      "Pécsi Tudományegyetem",
+      "PTE",
+      "University of Pecs",
+      "Pecs University",
+      "UP Medical School",
+      "University of Pécs Medical School",
+      "Печский университет",
+      "Университет Печа",
+      "Университет Печ",
+      "Печ университет",
+      "Pech universiteti",
+      "Pecs universiteti"
+    ],
+    "country": "HU",
+    "city": "Печ",
+    "site": "https://international.pte.hu",
+    "domains": [
+      "pte.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-pecs-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: срок подачи — 31 мая 2027 (05/31/2027), начало обучения — 1 сентября 2027.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "Deadline of Application 05/31/2027 Next Starting Date 09/01/2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: 2 750 евро за семестр для студентов не из ЕС (1150 евро для ЕС), сбор за заявку — 150 евро.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "Fees Tuition fee: EUR 2,750/sem. … (for non-EU students), 1150 EUR (for EU students) Application fee: EUR 150",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: сертификат английского не старше двух лет, не ниже CEFR B2, из международно признанного (аккредитованного) экзаменационного центра.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "a certificate of proficiency in English if no older than two years, and at least a CEFR level B2, obtained at an internationally recognised (accredited) language examination institution.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: школьный аттестат и официальная выписка оценок с заверенным переводом на английский, медицинская справка на английском, резюме и мотивационное письмо; до 18 лет — согласие родителей.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "a high school diploma (baccalaureate) and a certified translation into English, which entitles the applicant to pursue higher education; an official transcript of the results document and a certified English translation thereof; … the official medical certificate in English stating that the applicant has received the required vaccines and is free of infectious diseases; • CV, letter of motivation; • for those noncomplying 18 years of age by the time of application, a declaration is required in which the parents agree",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: заявки ранжируют по 100-балльной системе — школьные результаты до 50 баллов, тест по математике до 20, профессиональное собеседование до 30, дополнительные баллы до 16.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "Applications are ranked in a 100-point system according to the following criteria: a) Learning outcomes: maximum 50 points b) Mathematics test performance: maximum 20 points c) Professional interview: maximum 30 points d) Extra points: maximum 16 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BSc Business Administration and Management: онлайн-собеседование с комиссией около 10 минут — о прошлом опыте, планах и мотивации; перед ним присылают короткую бизнес-статью, которую нужно пересказать.",
+        "source_url": "https://international.pte.hu/study-programs/bsc-business-administration-and-management",
+        "excerpt": "The interview takes approximately 10 minutes, and the committee will ask you about your background, future plans and motivation to choose us. … During the interview, you will be asked to summarize what you read in a few sentences",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "General Medicine (на английском, 12 семестров): 16 750 долларов в год; сбор за заявку 200 долларов, депозит 900 долларов за семестр, регистрационный сбор 220 долларов, экзаменационный сбор 250 долларов.",
+        "source_url": "https://apply.pte.hu/en_GB/courses/course/348-general-medicine",
+        "excerpt": "Tuition fee US$16,750 per year Application fee US$200 one-time Deposit US$900 per semester Registration fee US$220 one-time Examination fee US$250 one-time",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-deadline-2",
+        "field": "deadline",
+        "level": "all",
+        "text": "General Medicine, 2027/28: срок подачи — 30 июня 2027, 23:59 по центральноевропейскому времени, начало занятий — 1 сентября 2027.",
+        "source_url": "https://apply.pte.hu/en_GB/courses/course/348-general-medicine",
+        "excerpt": "Academic year 2027/28 Application deadline 30 Jun 2027, 23:59:59 Central European Time Studies commence 1 Sept 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pecs-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "General Medicine и Dentistry: вступительный экзамен из письменной части (тест: биология — 20 вопросов, химия — 20, общий английский — 40, медицинский английский — 20) и устного собеседования 20–30 минут с профессором; собеседование можно пройти с 3 марта по 14 июля 2027.",
+        "source_url": "https://admissions.medschool.pte.hu/application-about-the-exam",
+        "excerpt": "The entrance exam interview can be taken between 3rd March and 14th July 2027. … The written exam includes multiple choice questions in Biology (20 questions), Chemistry (20 questions), General English (40 questions) and Medical English (20 questions). … The oral part is a 20-30 minute personal interview with a university professor about medicine related questions and motivation by Zoom or MS Teams.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-obuda",
+    "name": "Óbuda University",
+    "aliases": [
+      "Óbudai Egyetem",
+      "Obuda University",
+      "Obudai Egyetem",
+      "Университет Обуда",
+      "Обудский университет",
+      "Обуда университет",
+      "Obuda universiteti",
+      "Обуда"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://uni-obuda.hu",
+    "facts": [
+      {
+        "id": "hu-obuda-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Осенний семестр: срок подачи заявок — 30 апреля 2027.",
+        "source_url": "https://uni-obuda.hu/how-to-apply/",
+        "excerpt": "Fall Semester Application deadline: 30th April, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат (BSc): TOEFL iBT от 72, IELTS от 5.5, Cambridge FCE или B2 (ECL, Euroexam, PTE General, telc); Duolingo English Test не принимается; требование снимается, если аттестат выдан на английском по итогам обучения полностью на английском.",
+        "source_url": "https://uni-obuda.hu/required-documents/",
+        "excerpt": "Required English Language Test Scores: Test Type BSc MSc PhD TOEFL IBT 72 72 95 … IELTS 5.5 6.0 7.0 Cambridge FCE FCE CAE, CPE ECL B2 B2 C1 … NOTE: Obuda University does not accept Duolingo English Test as a proof of English Language Proficiency. … The English language proficiency requirement can be waived in case of previous studies completed fully in English with qualification documents",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для BSc: паспорт, мотивационное письмо, резюме, языковой сертификат, школьный табель с оценками по математике, физике и английскому и аттестат — с нотариально заверенным переводом на английский; нотариальное заверение нужно даже для документов на английском.",
+        "source_url": "https://uni-obuda.hu/required-documents/",
+        "excerpt": "For all applicants Copy of passport Motivation letter CV Certification of English Language Proficiency Only for BSc applicants Secondary High School report card, with reference to Mathematics, Physics and English language (notarized English translation required) … Notarization is necessary for every school leaving document even if the original is in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Подать заявку со справкой об обучении (Certificate of Enrolment) из текущей школы нельзя: она не подтверждает завершение нужного для поступления образования.",
+        "source_url": "https://uni-obuda.hu/faq/",
+        "excerpt": "Can I apply using a “Certificate of Enrolment” from my current school? No. … A Certificate of Enrolment only proves you are a student; it does not prove you have completed the degree required for admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Вступительные экзамены BSc: Computer Science Engineering и Electrical Engineering — письменный экзамен по математике и физике плюс устный; Engineering Management — письменная математика плюс устный.",
+        "source_url": "https://uni-obuda.hu/entrance-tests/",
+        "excerpt": "BSc Computer Science Engineering Cloud Service Technologies IT Security Written exam in Mathematics and Physics, Oral exam BSc Electrical Engineering Applied Electrical Engineering Written exam in Mathematics and Physics, Oral exam BSc Engineering Management Project Management Corporate Management Written exam in Mathematics, Oral exam",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc на факультете информатики им. Яноша фон Неймана (специализации Cloud Service Technologies, IT Security): 3 200 евро за семестр для студентов не из ЕЭЗ; на ряде других BSc на английском — 2 900 евро за семестр.",
+        "source_url": "https://uni-obuda.hu/undergraduate-programs/",
+        "excerpt": "Specialization(s) Cloud Service Technologies IT Security Credits 210 Study Option Full-time Study Type In-person at OU campus Language English Duration 7 semesters Location Budapest, John von Neumann Faculty of Informatics Regular Intake(s) September Tuition Fee Non-EEA 3,200 EUR/semester … Tuition Fee Non-EEA 2,900 EUR/semester EU/EEA 2,000 EUR/semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-obuda-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Тем, кому нужна финансовая помощь, вуз советует подавать на Stipendium Hungaricum; плату за обучение вносят после успешного прохождения отбора факультета и собеседования.",
+        "source_url": "https://uni-obuda.hu/faq/",
+        "excerpt": "For those seeking financial aid, we recommend applying for the Stipendium Hungaricum (SH) scholarship. … The tuition fee is due after you have successfully passed the faculty admission process and the interview.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-mate",
+    "name": "Hungarian University of Agriculture and Life Sciences (MATE)",
+    "aliases": [
+      "Hungarian University of Agriculture and Life Sciences",
+      "Magyar Agrár- és Élettudományi Egyetem",
+      "MATE",
+      "MATE University",
+      "Szent István University",
+      "Szent Istvan University",
+      "Венгерский университет сельского хозяйства и наук о жизни",
+      "Венгерский аграрный университет",
+      "Университет MATE",
+      "Университет имени Святого Иштвана",
+      "Vengriya agrar universiteti"
+    ],
+    "country": "HU",
+    "city": "Гёдёллё",
+    "site": "https://en.uni-mate.hu",
+    "domains": [
+      "uni-mate.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-mate-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Заявки на 2027/28 учебный год принимают с 1 февраля до 30 апреля 2027, 23:59 (CEST); опоздание лишает права подать заявку.",
+        "source_url": "https://ed.uni-mate.hu/en/application-procedure-for-bsc-msc",
+        "excerpt": "Applications for the 2027/28 academic year may be submitted from 1 February 2027 until 30 April 2027 at 23:59 (CEST, UTC+2). … Failure to meet the application deadline shall result in forfeiture of the right to apply!",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-english",
+        "field": "english",
+        "level": "all",
+        "text": "Нужен документ о знании английского; требуемый уровень — B2.",
+        "source_url": "https://ed.uni-mate.hu/en/application-procedure-for-bsc-msc",
+        "excerpt": "Upload a document certifying your English language proficiency. The required level of English language proficiency is B2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата — заверенная копия школьного аттестата; все документы подаются на английском и в заверенном виде, аттестаты и дипломы принимают только с апостилем, документы не на английском — с заверенным переводом на английский.",
+        "source_url": "https://ed.uni-mate.hu/en/application-procedure-for-bsc-msc",
+        "excerpt": "For applicants to bachelor’s programmes (BSc), a certified copy of the secondary school leaving certificate. … All application documents shall be submitted in English and in certified form. … Certificates and diplomas shall only be accepted if authenticated (Apostille) by the ministry responsible for higher education or the competent authority of the country in which the document was issued. … Documents issued in a language other than English shall be accompanied by a certified English translation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "После проверки документов назначают вступительное собеседование (устный экзамен); дополнительно может быть короткое онлайн-интервью. Сбор за заявку — 100 евро, не возвращается.",
+        "source_url": "https://ed.uni-mate.hu/en/application-procedure-for-bsc-msc",
+        "excerpt": "Following the assessment of your complete application documentation, we will contact you to arrange a date and time for the admission interview. … In addition to the oral entrance examination, a brief online interview may also be conducted during the admission procedure. … General application fee: EUR 100 per application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бакалавриат для начинающих в 2027/28: Business Administration and Management (Гёдёллё) — 2300 евро за семестр, Mechanical Engineering — 2500 евро, Agricultural Engineering — 2200 евро; плату за первые два семестра вносят до окончательного решения о зачислении и подачи на визу.",
+        "source_url": "https://ed.uni-mate.hu/tuition-fees",
+        "excerpt": "The tuition fees listed in the table below apply to students beginning their studies in the 2027/28 academic year. … Business Administration and Management Gödöllő 7 Stipendium Hungaricum, Hungarian Diaspora Scholarship yes 2300 Euro/semester … Mechanical Engineering Gödöllő 7 Stipendium Hungaricum, Hungarian Diaspora Scholarship yes 2500 Euro/semester … Payment of the tuition fees for the first two semesters is a prerequisite for the issuance of the final admission decision.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "По таблице вуза Agricultural Engineering, Business Administration and Management и Mechanical Engineering (Гёдёллё) доступны по Stipendium Hungaricum; у Tourism and Catering (Дьёндьёш) стипендий в таблице нет.",
+        "source_url": "https://ed.uni-mate.hu/tuition-fees",
+        "excerpt": "Agricultural Engineering Gödöllő 7 Stipendium Hungaricum, Scholarship for Christian Young People, Hungarian Diaspora Scholarship yes 2200 Euro/semester … Business Administration and Management Gödöllő 7 Stipendium Hungaricum, Hungarian Diaspora Scholarship yes 2300 Euro/semester … Mechanical Engineering Gödöllő 7 Stipendium Hungaricum, Hungarian Diaspora Scholarship yes 2500 Euro/semester … Tourism and Catering Gyöngyös 8 - yes 2300 Euro/semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mate-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Есть подготовительный курс Foundation Course for Studies in English (Дьёндьёш, 2 семестра) — 4100 евро за учебный год.",
+        "source_url": "https://ed.uni-mate.hu/tuition-fees",
+        "excerpt": "Foundation Course for Studies in English Gyöngyös 2 - yes 4100 EUR/Academic year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-sze",
+    "name": "Széchenyi István University",
+    "aliases": [
+      "Széchenyi István Egyetem",
+      "Szechenyi Istvan University",
+      "Széchenyi University",
+      "SZE Győr",
+      "Széchenyi István University Győr",
+      "Университет Сечени Иштвана",
+      "Университет имени Иштвана Сечени",
+      "Университет Сечени",
+      "Дьёрский университет",
+      "Sechenyi Ishtvan universiteti"
+    ],
+    "country": "HU",
+    "city": "Дьёр",
+    "site": "https://admissions.sze.hu",
+    "domains": [
+      "sze.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-sze-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Business Administration and Management (BSc, 7 семестров): 1 700 евро за семестр, сбор за заявку 100 евро; приём заявок — с 1 февраля 2027.",
+        "source_url": "https://admissions.sze.hu/bachelor-of-business-administration-and-management-bsc-",
+        "excerpt": "Economist in Business Administration and Management (BSc) 7 semesters – full time programme 210 credits 1,700 EUR / semester 100 EUR / application … APPLICATION STARTS FROM 1 FEB 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sze-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Vehicle Engineering (BSc, 7 семестров): 2 600 евро за семестр, сбор за заявку 100 евро; приём заявок — с 1 февраля 2027.",
+        "source_url": "https://admissions.sze.hu/bachelor-in-vehicle-engineering-bsc-",
+        "excerpt": "Vehicle Engineer (BSc) 7 semesters – full time programme 210 credits 2,600 EUR / semester 100 EUR / application … APPLICATION STARTS FROM 1 FEB 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sze-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен английский не ниже B2: IELTS Academic от 6.0, TOEFL iBT от 72 или другой сертификат уровня B2; сертификат — не старше двух лет на дату подачи. Вуз может проверить уровень онлайн-собеседованием на английском.",
+        "source_url": "https://admissions.sze.hu/bachelor-of-business-administration-and-management-bsc-",
+        "excerpt": "Applicants must have at least B2-level English language proficiency. Minimum accepted requirements: IELTS Academic: minimum overall score of 6.0 TOEFL iBT: minimum score of 72 … English language examination certificates are accepted if the examination was taken no more than two years prior to the date of application. … The University reserves the right to verify the applicant’s actual English language proficiency through an online language interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sze-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Business Administration and Management: годовые школьные оценки не ниже 70% и по математике, и по английскому; приём конкурсный — выполнение минимальных требований не гарантирует зачисления.",
+        "source_url": "https://admissions.sze.hu/bachelor-of-business-administration-and-management-bsc-",
+        "excerpt": "Business Administration and Management applicants must achieve an annual high school result of at least 70% in both Mathematics and English. … Admission to the Business Administration and Management program at Széchenyi István University is competitive; meeting the minimum requirements does not guarantee acceptance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sze-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата — нотариально заверенная копия школьных итоговых результатов и перечень изученных предметов; для инженерных, аграрных и бизнес-направлений нужно подтвердить изучение математики (итоговые оценки аттестата).",
+        "source_url": "https://admissions.sze.hu/bachelor-of-business-administration-and-management-bsc-",
+        "excerpt": "Bachelor studies: A notarised copy of secondary/high school graduation results, copy of courses studied. … For the fields of engineering, agricultural and business and administration studies, evidence of the study of mathematics is required",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-miskolc",
+    "name": "University of Miskolc",
+    "aliases": [
+      "Miskolci Egyetem",
+      "University of Miskolc",
+      "Miskolc University",
+      "Мишкольцский университет",
+      "Университет Мишкольца",
+      "Мишкольц университет",
+      "Мишкольцкий университет",
+      "Mishkolts universiteti",
+      "Miskolc universiteti"
+    ],
+    "country": "HU",
+    "city": "Мишкольц",
+    "site": "https://www.uni-miskolc.hu",
+    "facts": [
+      {
+        "id": "hu-miskolc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BA in International Relations: приём на осень 2027/28 ещё не открыт — на странице «скоро»; заявка подаётся онлайн.",
+        "source_url": "https://www.uni-miskolc.hu/en/education/undergraduate-programmes/ba-in-international-relations/",
+        "excerpt": "Application period 2027/28 Autumn intake is coming SOON! … Submitting your application is simple and fully online!",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-miskolc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Business Administration and Management (BSc): 2 400 евро за семестр, сбор за заявку 150 евро (не возвращается).",
+        "source_url": "https://apply.uni-miskolc.hu/courses/course/35-bsc-business-administration-and-management",
+        "excerpt": "Tuition fee €2,400 per semester Application fee €150 one-time Application fee is Non-refundable",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-miskolc-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Mechanical Engineering (BSc): 3 000 евро за семестр, сбор за заявку 150 евро; нужны знания математики и физики на школьном уровне.",
+        "source_url": "https://apply.uni-miskolc.hu/courses/course/37-bsc-mechanical-engineering",
+        "excerpt": "Tuition fee €3,000 per semester Application fee €150 one-time Application fee is Non-refundable Entry qualification High school / secondary education (or higher) secondary school level knowledge of mathematics and physics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-miskolc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Business Administration and Management: английский B2 или эквивалент — IELTS 6.0, TOEFL 72, Duolingo 100; носителям и окончившим программу на английском подтверждать не нужно; при недостаточном уровне есть подготовительная языковая программа.",
+        "source_url": "https://apply.uni-miskolc.hu/courses/course/35-bsc-business-administration-and-management",
+        "excerpt": "A demonstrated proficiency in English (B2 level or equivalent: IELTS 6.0, TOEFL 72, GCSE English, Duolingo 100). If English is your native language or you finished an English-speaking study program, you do not have to prove your English skills. If you do not meet the English skills requirements, we offer English Language preparatory program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-miskolc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Business Administration and Management: нужны школьный аттестат, мотивационное письмо и успешный онлайн-вступительный экзамен (общие способности и математика); документы не на английском — с официальным переводом и заверенными копиями оригиналов.",
+        "source_url": "https://apply.uni-miskolc.hu/courses/course/35-bsc-business-administration-and-management",
+        "excerpt": "Secondary school leaving certificate, motivation letter, successful online entry exam (general intelligence and math skills) … The entry qualification documents are accepted in English. … If this is not the case, you will need official translations along with verified copies of the original.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-miskolc-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA in International Relations: онлайн-собеседование 20–30 минут — оценивают знания в общественных науках, интерес к международным отношениям, мотивацию и уровень языка; нужен сертификат английского B2 или выше либо справка об обучении на английском.",
+        "source_url": "https://www.uni-miskolc.hu/en/education/undergraduate-programmes/ba-in-international-relations/",
+        "excerpt": "Good command of English, both written and spoken, proven by a language certificate (B2 or higher) or by a certificate confirming that previous studies were conducted in English … During a 20–30-minute online admission interview, the applicant’s knowledge in social sciences, interest in international relations, motivation, commitment to study and language proficiency are assessed.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-bge",
+    "name": "Budapest University of Economics and Business (BGE)",
+    "aliases": [
+      "Budapest University of Economics and Business",
+      "Budapest Business University",
+      "Budapest Business School",
+      "Budapesti Gazdasági Egyetem",
+      "BGE Budapest",
+      "BUEB",
+      "Будапештский университет экономики и бизнеса",
+      "Будапештский бизнес-университет",
+      "Будапештская школа бизнеса",
+      "Budapesht biznes universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://uni-bge.hu",
+    "facts": [
+      {
+        "id": "hu-bge-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc International Business Economics, 2027/28: срок подачи — 31 мая 2027, 23:59 по центральноевропейскому времени.",
+        "source_url": "https://apply.uni-bge.hu/courses/course/16-bsc-international-business-economics",
+        "excerpt": "Academic year 2027/28 Application deadline 31 May 2027, 23:59:59 Central European Time",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bge-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc International Business Economics (4 года, 240 ECTS): 3 000 евро за семестр, сбор за заявку 150 евро; документы не на английском — с официальным переводом и заверенными копиями.",
+        "source_url": "https://apply.uni-bge.hu/courses/course/16-bsc-international-business-economics",
+        "excerpt": "Tuition fee €3,000 per semester Application fee €150 one-time Entry qualification High school / secondary education (or higher) … The entry qualification documents are accepted in the following languages: English. … If this is not the case, you will need official translations along with verified copies of the original.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bge-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Официальный сертификат английского (IELTS, TOEFL) для поступления не обязателен: уровень можно подтвердить прежним обучением на английском, сертификатом (если есть) или на онлайн-собеседовании.",
+        "source_url": "https://uni-bge.hu/en/news/admission-requirements-and-documents-what-to-pay-attention-to-when-applying-to-bueb",
+        "excerpt": "An official English language certificate (such as IELTS or TOEFL) is not mandatory for admission. English proficiency may be demonstrated through: previous studies completed fully or partially in English internationally recognised language certificates (if available) evaluation during the online admission interview",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bge-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для бакалавриата: паспорт, мотивационное письмо, документ об окончании средней школы и официальные школьные выписки оценок за 3 последних года — на языке оригинала и с переводом.",
+        "source_url": "https://uni-bge.hu/en/news/admission-requirements-and-documents-what-to-pay-attention-to-when-applying-to-bueb",
+        "excerpt": "a valid passport official academic transcripts covering previous studies, in both the original language and translation proof of completed education relevant to the chosen study level a motivation letter … proof of completed secondary education (high school diploma or equivalent) official school transcripts from the 3 final years of secondary education",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-bge-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "Онлайн-собеседование — ключевая часть приёма: комиссия оценивает английский, мотивацию, знания о Венгрии, учебный опыт и готовность учиться в международной среде; ехать в Венгрию не нужно.",
+        "source_url": "https://apply.uni-bge.hu/news/new/61-apply-budapest-university-economics-and-business-international-student",
+        "excerpt": "During the interview, the Admission Committee typically evaluates: • English language proficiency • motivation for the chosen programme • knowledge about Hungary • academic and professional background • readiness for studying in an international academic environment The interview is conducted online and does not require travel to Hungary.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-metu",
+    "name": "Budapest Metropolitan University (METU)",
+    "aliases": [
+      "Budapest Metropolitan University",
+      "Budapesti Metropolitan Egyetem",
+      "METU Budapest",
+      "Metropolitan University Budapest",
+      "BKF University of Applied Sciences",
+      "Будапештский университет Метрополитан",
+      "Университет Метрополитан",
+      "Метрополитан университет Будапешт",
+      "Budapesht Metropolitan universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://metropolitan.hu",
+    "facts": [
+      {
+        "id": "hu-metu-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор осенью 2027: срок подачи для абитуриентов не из ЕС — 30 июня 2027 (для ЕС — 15 августа 2027).",
+        "source_url": "https://metropolitan.hu/en/felveteli",
+        "excerpt": "30th June 2027 2027 FALL INTAKE: Non-EU application deadline 15th August 2027 2027 FALL INTAKE: EU application deadline",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-metu-interview",
+        "field": "interview",
+        "level": "all",
+        "text": "После проверки документов — онлайн-собеседование и тесты по требованиям программы; после их успешной сдачи нужно оплатить обязательные счета (плата за обучение, сбор за зачисление).",
+        "source_url": "https://metropolitan.hu/en/felveteli",
+        "excerpt": "Prepare for the online interview and tests while we check your documents … After the successful interview and tests, you can finalize your application by depositing the fees for all your mandatory invoices (tuition fees, enrollment fee)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-metu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "International Business Economics BSc (8 семестров): 3600 евро за семестр для студентов не из ЕС (3100 для ЕС); требуется оплата сразу за два семестра.",
+        "source_url": "https://metropolitan.hu/en/kurzus/international-business-economics-bsc",
+        "excerpt": "Tuition fee 3100 EUR/semester for EU-students (includes the Member States of the EU, EEA and Turkey) 3600 EUR/semester for non-EU students Two semesters tutition fee payment required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-metu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "International Business Economics BSc: нужен английский уровня intermediate; языковой экзамен не обязателен — уровень оценивают на онлайн-собеседовании.",
+        "source_url": "https://metropolitan.hu/en/kurzus/international-business-economics-bsc",
+        "excerpt": "Intermediate command of English (no language exam is mandatory, each student will be assessed during the online interview)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-metu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "International Business Economics BSc: школьный аттестат, оценка по математике выше 60%, средний балл выше 50% — по годам и на выпускном экзамене.",
+        "source_url": "https://metropolitan.hu/en/kurzus/international-business-economics-bsc",
+        "excerpt": "High school Diploma High school Maths grade above 60% GPA: above 50% - annually and in the final exam",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-pannonia",
+    "name": "University of Pannonia",
+    "aliases": [
+      "Pannon Egyetem",
+      "University of Pannonia",
+      "Pannonia University",
+      "University of Pannonia Veszprém",
+      "Паннонский университет",
+      "Университет Паннонии",
+      "Веспремский университет",
+      "Pannoniya universiteti"
+    ],
+    "country": "HU",
+    "city": "Веспрем",
+    "site": "https://uni-pannon.hu",
+    "facts": [
+      {
+        "id": "hu-pannonia-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Инженерный факультет: подача через DreamApply; осенний набор — приём заявок с 1 февраля по 30 апреля; после загрузки документов — регистрационный сбор 150 евро, затем онлайн-вступительный экзамен факультета; зачисленные оплачивают два семестра.",
+        "source_url": "https://felveteli.mk.uni-pannon.hu/images/home/application.html",
+        "excerpt": "Autumn Semester Intake Application Period: 1st Feb – 30th Apr … DreamApply system (the official admission platform used by the University of Pannonia). … you’ll need to pay a 150 EUR Registration Fee, which covers the review of your documents. … Step 4: Online Entrance Exam Participate in the online entrance exam organised by the Faculty. … including the tuition fees for two semesters.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pannonia-english",
+        "field": "english",
+        "level": "all",
+        "text": "Принимают IELTS, TOEFL, Cambridge English, PTE Academic и другие перечисленные экзамены с результатом не ниже уровня B2.",
+        "source_url": "https://felveteli.mk.uni-pannon.hu/images/home/application.html",
+        "excerpt": "Proof of English Proficiency - We accept IELTS, TOEFL, Cambridge English, Pearson PTE Academic, LanguageCert International ESOL, Trinity ISE, Oxford Test of English, Euroexam, ECL English, and telc. For all of the listed language examinations, we require applicants to have a result corresponding to at least B2-level language proficiency .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pannonia-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Нужны копия аттестата (или диплома) и выписка оценок с официальным переводом на английский; документы об образовании можно досдать, но не позже 15 июля (осенний набор) — иначе заявку отклонят.",
+        "source_url": "https://felveteli.mk.uni-pannon.hu/images/home/application.html",
+        "excerpt": "High School/University Degree - Copy with official English translation. Transcript of Records - Copy of previous studies with official English translation. … Proof of qualification documents can be submitted later, but must be received by 15th July (Autumn) or 10th December (Spring).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pannonia-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (на английском, 6 семестров): 2 100 евро за семестр для абитуриентов не из ЕС; заявку рассматривают только после оплаты сбора 150 евро.",
+        "source_url": "https://mik.uni-pannon.hu/en/for-admissions/academic-programs",
+        "excerpt": "your application will be considered only after you have transferred the application fee of 150 Euro to the university account! Computer Science Bsc (in English) Duration: 6 semesters Tuition Fee: 2.100 EUR/semester (for applicants from outside the EU)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-pannonia-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Факультет информационных технологий: при подходящих документах нужно сдать письменный и устный вступительный экзамен; устный — онлайн-собеседование по ИТ, математике и английскому.",
+        "source_url": "https://mik.uni-pannon.hu/en/for-admissions/application-procedure",
+        "excerpt": "If you are eligible based on your documents, you will need to take a written and an oral entrance exam. The oral exam is an online interview about your IT, math and English knowledge.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-univet",
+    "name": "University of Veterinary Medicine Budapest",
+    "aliases": [
+      "Állatorvostudományi Egyetem",
+      "University of Veterinary Medicine",
+      "Univet Budapest",
+      "Budapest Veterinary University",
+      "Ветеринарный университет Будапешта",
+      "Будапештский ветеринарный университет",
+      "Университет ветеринарной медицины Будапешта",
+      "Budapesht veterinariya universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://univet.hu",
+    "facts": [
+      {
+        "id": "hu-univet-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Ветеринария (англоязычная программа) для поступающих в 2027/28: 12 980 евро в год; сбор за заявку 200 евро и за вступительный экзамен 250 евро (не возвращаются).",
+        "source_url": "https://univet.hu/en/education/admission/fees-and-costs/",
+        "excerpt": "YEARLY TUITION FEE for new admissions for the Academic Year 2027/28: EUR 12,980 … Application fee EUR 200 (non-refundable) – to be paid when submitting your application Entrance examination fee: EUR 250 (non-refundable)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-univet-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Студентам, которым нужна виза: после зачисления — депозит 800 евро; остаток платы за 1-й семестр (всего 7 990 евро) вносят до начала визовых процедур; 2-й семестр — 4 990 евро в январе 2028.",
+        "source_url": "https://univet.hu/en/education/admission/fees-and-costs/",
+        "excerpt": "Students requiring visa: When admitted a deposit of EUR 800 should be paid in order to ensure your place within three weeks or by the date written on the Acceptance Letter. … The rest of the 1st term tuition fee (EUR 7,190) must be sent before the student starts the visa procedures . … Second-semester tuition is payable in January 2028: EUR 4,990",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-univet-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Вступительный экзамен: письменная часть (50%) — биология, химия, общий английский и терминология; устная (50%) — мотивация, учебный опыт, вопросы по биологии и химии; экзамены онлайн с марта по июль. К устной части допускают при не менее 50% за письменную (биология и химия — от 30% каждая, английский — от 50%).",
+        "source_url": "https://univet.hu/en/education/admission/application/application-and-admission-requirements/",
+        "excerpt": "Written exam – simple choice questions (50%): Biology Chemistry General English and academic terminology Oral exam (50%): Motivation of the applicant Discussion about the student’s academic background Questions in Biology and Chemistry All other topics that are relevant to form an informed decision Examinations are arranged online between March and July. … The applicants must reach at least 50% of the written exam in order to take part in the oral exam (at least 30% Biology, 30% Chemistry, 50% English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-univet-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Все документы загружаются на английском или с официальным переводом на английский: школьный аттестат аккредитованной школы (выпускники этого года предъявляют его до зачисления), резюме на английском, медицинская справка.",
+        "source_url": "https://univet.hu/en/education/admission/application/application-and-admission-requirements/",
+        "excerpt": "(All documents need to be uploaded in English or in an authorized English translation). Secondary School Leaving Certification from an accredited secondary school. Those who are in the last year of their secondary school studies when applying can also apply but only with the obligation to present their certifications before enrolment. … Curriculum Vitae in English Medical Certificate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-univet-english",
+        "field": "english",
+        "level": "all",
+        "text": "Вуз ищет студентов с хорошим английским; английский (в том числе в связке с биологией и химией) проверяет вступительный экзамен в устной и письменной форме, онлайн или очно.",
+        "source_url": "https://univet.hu/en/education/admission/application/application-and-admission-requirements/",
+        "excerpt": "The University of Veterinary Medicine Budapest seeks students with appropriate academic qualifications, good command of English, and strong motivation to study and practice veterinary medicine. … The entrance examination aims to test (in oral and written form, online or personal) competency in the English language , also in relation to the academic subjects, which are Biology and Chemistry .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-ludovika",
+    "name": "Ludovika University of Public Service",
+    "aliases": [
+      "Nemzeti Közszolgálati Egyetem",
+      "Ludovika University of Public Service",
+      "Ludovika-UPS",
+      "National University of Public Service",
+      "University of Public Service Budapest",
+      "Ludovika University",
+      "Университет государственной службы Людовика",
+      "Национальный университет государственной службы",
+      "Университет Людовика",
+      "Lyudovika universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://en.uni-nke.hu",
+    "domains": [
+      "uni-nke.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-ludovika-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BA in International Public Service Management: приём заявок на 2027/2028 учебный год — с 15 декабря 2026 по 30 апреля 2027, через портал Ludovika Apply.",
+        "source_url": "https://en.uni-nke.hu/admissions/requirements/entry-requirements/babsc-programs/international-public-service-management-ba",
+        "excerpt": "Applications must be submitted via Ludovika Apply Portal … Application period for the 2027/2028 academic year: 15 December 2026 to 30 April 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ludovika-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA in International Public Service Management: языковой сертификат — IELTS 5.5, TOEFL 60, CEFR B2 или выше либо эквивалент.",
+        "source_url": "https://en.uni-nke.hu/admissions/requirements/entry-requirements/babsc-programs/international-public-service-management-ba",
+        "excerpt": "Certificate of Language Proficiency IELTS 5.5, TOEFL 60, CEFR B2 or higher or equivalent",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ludovika-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "BA in International Public Service Management: резюме и мотивационное письмо Europass на английском, школьный аттестат и оценки за два последних года (с официальным переводом, если не на английском), квитанция об оплате сбора 150 евро, паспорт; до 18 лет — согласие родителей. Вступительный экзамен — онлайн-собеседование.",
+        "source_url": "https://en.uni-nke.hu/admissions/requirements/entry-requirements/babsc-programs/international-public-service-management-ba",
+        "excerpt": "Certificate of previous studies Secondary school leaving certificate If not originally issued in English their official translations Transcript of Records Records of final two years in Secondary School If not originally issued in English their official translations … Bank reciept of 150 EUR application fee … Required only for students under the age of 18 at the time of enrollment Entrance Examination Online Interview",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ludovika-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027/2028 для студентов не из ЕС/ЕЭЗ: BA International Public Service Management — 2 300 евро за семестр; BSc Civil Engineering и BSc Environmental Engineering — 2 500 евро за семестр; сбор за заявку — 150 евро.",
+        "source_url": "https://en.uni-nke.hu/admissions/tuition-fees",
+        "excerpt": "Tuition fees and costs 2027/2028 academic year EU/EEA students non EU/EEA students Faculty Level Program Semester EUR/ Semester EUR / Semester Faculty of Public Governance and International Studies BA International Public Service Management 6 1 800 € 2 300 € … BSc Civil Engineering 8 2 500 € 2 500 € BSc Environmental Engineering 7 2 500 € 2 500 € … An initial one-off application fee of EUR 150 must be paid by each incoming student applying for any BA/BSc or MA programs",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-nyiregyhaza",
+    "name": "University of Nyíregyháza",
+    "aliases": [
+      "Nyíregyházi Egyetem",
+      "University of Nyiregyhaza",
+      "Nyiregyhaza University",
+      "Ньиредьхазский университет",
+      "Университет Ньиредьхазы",
+      "Ньиредьхаза университет",
+      "Nyiredxaza universiteti"
+    ],
+    "country": "HU",
+    "city": "Ньиредьхаза",
+    "site": "https://english.nye.hu",
+    "domains": [
+      "nye.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-nyiregyhaza-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027/2028: бакалаврские программы на английском, в том числе Computer Science BSc, Business Administration and Management BSc, Chemistry BSc — 2450 евро за семестр для абитуриентов не из ЕС; Professional Pilot BSc — 13900 евро за семестр.",
+        "source_url": "https://english.nye.hu/en/node/319",
+        "excerpt": "Tuition fees 2027/2028 in PDF format Programme name Study level Duration (semest.) Tuition fee / semester * for non-EU applicants ** … Business Administration and Management BSc 7 2450 EUR *** 1800 EUR *** Chemistry BSc 6 2450 EUR *** 1800 EUR *** Computer Science BSc 6 2450 EUR *** 1800 EUR *** … Professional Pilot BSc 7 13900 EUR 12900 EUR",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-nyiregyhaza-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Онлайн-портал подачи заявок открывается 1 января 2027; после успешного вступительного экзамена выдают условное письмо о зачислении, и плату за первые 2 семестра нужно внести заранее.",
+        "source_url": "https://english.nye.hu/en/node/319",
+        "excerpt": "The online application portal opens on 1 January 2027. … A pplicants must pay the tuition fee for the first 2 semesters (see the exceptions above) in advance according to the Conditional Letter of Acceptance issued by the University of Nyíregyháza after a successful entrance exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-nyiregyhaza-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Есть подготовительная Integrated Foundation Programme (2 семестра) — 2000 евро за семестр на 2027/2028.",
+        "source_url": "https://english.nye.hu/en/node/319",
+        "excerpt": "Tuition fees of study programmes offered for the academic year 2027/2028 … Integrated Foundation Programme non-degree 2 2000 EUR *** 2000 EUR ***",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-nyiregyhaza-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "English and American Studies BA: английский не ниже upper intermediate (B2 или IELTS 5.5); сертификат не обязателен — уровень оценивают на онлайн-собеседовании.",
+        "source_url": "https://english.nye.hu/en/node/114",
+        "excerpt": "English language skills at upper intermediate level or higher (at level CEFR B2 or IELTS 5.5) – Having a language certificate is not a compulsory requirement. The language level will be assessed during the online interview.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-nyiregyhaza-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "English and American Studies BA: нужны школьный аттестат и хорошие результаты по английскому (не ниже 80%).",
+        "source_url": "https://english.nye.hu/en/node/114",
+        "excerpt": "Secondary school leaving certificate - Good results in English (at least 80%)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-nyiregyhaza-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "English and American Studies BA (начало в сентябре 2027): все абитуриенты проходят устное онлайн-собеседование на английском (20–30 минут); отбор по 100-балльной системе.",
+        "source_url": "https://english.nye.hu/en/node/114",
+        "excerpt": "STARTING DATE September 2027 … All applicants must attend an online oral interview in English. … • online interview (20-30 minutes) • evaluation of application documents The application procedure is based on an evaluation system of 100 points",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-eszterhazy",
+    "name": "Eszterházy Károly Catholic University",
+    "aliases": [
+      "Eszterházy Károly Katolikus Egyetem",
+      "Eszterhazy Karoly Catholic University",
+      "Eszterházy Károly University",
+      "EKCU Eger",
+      "Eszterházy University Eger",
+      "Католический университет Эстерхази Кароя",
+      "Университет Эстерхази",
+      "Эгерский университет",
+      "Esterxazi universiteti"
+    ],
+    "country": "HU",
+    "city": "Эгер",
+    "site": "https://uni-eszterhazy.hu",
+    "facts": [
+      {
+        "id": "hu-eszterhazy-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "По Stipendium Hungaricum в Эгере доступна, например, BSc Computer Science (6 семестров, 180 ECTS, на английском, факультет информатики).",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/615-bsc-computer-science",
+        "excerpt": "BSc Computer Science Eszterházy Károly Catholic University Hungary, Eger Faculty of Informatics How to apply Study location Hungary, Eger Type Bachelor of Science, full degree studies Area of study Computer Science and Information Technology Nominal duration 6 semesters (180 ECTS ) Study language English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-eszterhazy-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science (Stipendium Hungaricum): английский B2 — сертификат IELTS, TOEFL или другой признанный, либо официальный документ школы или вуза об уровне intermediate (с официальным переводом).",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/615-bsc-computer-science",
+        "excerpt": "Language requirements English B2 (intermediate) Proof of language proficiency: Language exam certificate ( IELTS , TOEFL or any other internationally acclaimed certificate) or equivalent official document proving that the applicant has an intermediate level of knowledge of English (issued by a school or university etc.), its official translation",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-eszterhazy-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "BSc Computer Science (Stipendium Hungaricum): вступительный экзамен устный, проводится дистанционно; нужна как минимум 1 рекомендация.",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/615-bsc-computer-science",
+        "excerpt": "Other requirements At least 1 reference(s) should be provided. … Entrance exam: Yes Type of entrance exam: oral Entrance exam location: Electronic",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-eszterhazy-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "BA English and American Studies (Эгер, Stipendium Hungaricum): английский B2, минимум 1 рекомендация, устный вступительный экзамен дистанционно.",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/4206-ba-english-and-american-studies",
+        "excerpt": "BA English and American Studies Eszterházy Károly Catholic University Hungary, Eger … Language requirements English B2 (intermediate) … Other requirements At least 1 reference(s) should be provided. … Entrance exam: Yes Type of entrance exam: oral Entrance exam location: Electronic",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-neumann",
+    "name": "John von Neumann University",
+    "aliases": [
+      "Neumann János Egyetem",
+      "John von Neumann University",
+      "Neumann University Kecskemét",
+      "JvNU Kecskemét",
+      "Университет Яноша фон Неймана",
+      "Университет Неймана",
+      "Кечкеметский университет",
+      "Neyman universiteti"
+    ],
+    "country": "HU",
+    "city": "Кечкемет",
+    "site": "https://www.uni-neumann.hu",
+    "facts": [
+      {
+        "id": "hu-neumann-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "По Stipendium Hungaricum доступна BSc Computer Science Engineering (Кечкемет, факультет инженерии и информатики, 7 семестров, 210 ECTS, на английском).",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/744-bsc-computer-science-engineering",
+        "excerpt": "BSc Computer Science Engineering John von Neumann University Hungary, Kecskemét Faculty of Engineering and Computer Science … Nominal duration 7 semesters (210 ECTS ) Study language English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-neumann-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science Engineering: английский не ниже B2 (устно и письменно); от сертификата освобождают носителей и тех, кто учился в школе или вузе на английском.",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/744-bsc-computer-science-engineering",
+        "excerpt": "Minimum level of language proficiency (oral and written): B2 in the Common European Framework of Reference ( CEFR ). … Exemption from the English language proficiency test is granted to those: whose native language is English or who have studied in a secondary school/ higher education institution where the language of tuition is English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-neumann-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "BSc Computer Science Engineering: копия школьного аттестата и выписка оценок с переводом на английский, сертификат английского, копия паспорта, мотивационное письмо на английском.",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/744-bsc-computer-science-engineering",
+        "excerpt": "Copy / copies of high/secondary school leaving examination or university degree / degrees AND its translation (in English), - Transcript of Records and its translations in English - Certificate of English language knowledge. … - Copy of the valid passport (with the place and date of expiration), - Letter of motivation in English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-neumann-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "BSc Computer Science Engineering: после подачи документов через DreamApply — профессиональный устный вступительный экзамен онлайн перед приёмной комиссией факультета; результат сообщают через DreamApply.",
+        "source_url": "https://apply.stipendiumhungaricum.hu/courses/course/744-bsc-computer-science-engineering",
+        "excerpt": "Entrance exam: Yes Type of entrance exam: Oral Entrance exam location: Online After receiving all the necessary application documents listed above through DreamApply system, the applicant takes part in a professional entrance examination led by the admission committee of the faculty",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-sopron",
+    "name": "University of Sopron",
+    "aliases": [
+      "Soproni Egyetem",
+      "University of Sopron",
+      "Sopron University",
+      "Шопронский университет",
+      "Университет Шопрона",
+      "Шопрон университет",
+      "Shopron universiteti"
+    ],
+    "country": "HU",
+    "city": "Шопрон",
+    "site": "https://international.uni-sopron.hu",
+    "domains": [
+      "uni-sopron.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-sopron-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc in Business Administration Management (самостоятельная оплата, набор в сентябре): приём заявок с 1 марта; для неевропейских регионов — до 30 мая. Подача на Stipendium Hungaricum — с середины ноября до середины января.",
+        "source_url": "https://international.uni-sopron.hu/bsc-business-administration-management",
+        "excerpt": "Intake: September Application period - self financed: From 1 March to... … non-European regions: May 30. … Application period - Stipendium Hungaricum scholarship: mid November - mid January",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sopron-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc in International Business Economics и BSc in Business Administration Management — 1850 долларов за семестр; BSc in Timber Industry Engineering — 3000 долларов за семестр; плата вносится по семестрам.",
+        "source_url": "https://international.uni-sopron.hu/fees",
+        "excerpt": "We require the tuition fees to be paid semesterly. … BSc in International Business Economics 6+2 1850 USD SEPTEMBER BSc in Business Administration Management 6+1 1850 USD SEPTEMBER Faculty of Wood Engineering and Creative Industries BSc in Timber Industry Engineering 7 3000 USD SEPTEMBER",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sopron-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA/BSc на английском: действующий сертификат английского уровня B2 или выше (TOEFL, IELTS, Cambridge FCE и выше, Oxford Test of English) или справка о языке обучения (если применимо).",
+        "source_url": "https://international.uni-sopron.hu/bsc-business-administration-management",
+        "excerpt": "A valid English proficiency certificate at B2 level or higher. Accepted: TOEFL, IELTS, Cambridge English Qualifications (FCE or higher), Oxford Test of English (OTE), or Medium of Instruction Certificate (if applicable).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-sopron-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "BA/BSc на английском: копия школьного аттестата на английском или немецком; документы на других языках — с заверенным переводом; рекомендации, мотивационное письмо и резюме — по желанию.",
+        "source_url": "https://international.uni-sopron.hu/bsc-business-administration-management",
+        "excerpt": "Secondary School Certificate : Provide a copy in English or German . … Important : If any document is not in English or German , attach a certified translation. … Optional Documents : Include recommendation letters, motivation letters, or a CV to strengthen your application.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-kre",
+    "name": "Károli Gáspár University of the Reformed Church in Hungary",
+    "aliases": [
+      "Károli Gáspár Református Egyetem",
+      "Károli Gáspár University",
+      "Karoli Gaspar University",
+      "Károli University",
+      "KRE Budapest",
+      "Университет Кароли Гашпара",
+      "Университет Кароли",
+      "Реформатский университет Кароли Гашпара",
+      "Karoli Gashpar universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://english.kre.hu",
+    "domains": [
+      "kre.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-kre-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Приём заявок на программы на иностранных языках на 2027/2028 учебный год — с 1 февраля до 30 апреля 2027.",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/study-programmes-in-foreign-languages",
+        "excerpt": "The application for the 2027/2028 academic year will be open from 1 February 2027 until 30 April 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-kre-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA in Psychology: нужен международно признанный сертификат английского уровня B2; обучение на английском засчитывается вместо сертификата только для Великобритании, Ирландии, США, Канады, Новой Зеландии и Австралии; носителям сертификат не нужен.",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/psychology-ba",
+        "excerpt": "B2-level internationally accepted English language certificate Previous study in English can be accepted as language certificate just from the following countries: United Kingdom, Ireland United States of America, Canada, New Zealand, Australia. No English language exam certificate is required in the case of native speakers.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-kre-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужен официальный заверенный (с печатью) перевод школьного аттестата на английский; сбор за заявку — 50 евро за программу (не возвращается), оплата в течение 10 рабочих дней после заполнения формы.",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/psychology-ba",
+        "excerpt": "Entry requirements: Official and certified (stamped) English translation of secondary school certificate (matriculation document) … Payment of the application fee (non-refundable cost): 50 EUR/programme paid in 10 working days after filling the application form",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-kre-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA in Psychology: вступительный экзамен — собеседование в Microsoft Teams, на нём оценивают и знание языка.",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/psychology-ba",
+        "excerpt": "We have a face-to-face (Microsoft Teams) interview as an entrance exam. … The language knowledge is assessed and evaluated during the entrance exam.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-kre-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BA in Psychology (самостоятельная оплата): 3600 евро за семестр для граждан не из ЕС, 3100 евро для ЕС.",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/psychology-ba",
+        "excerpt": "Self-financing applicants Tuition fee: 3600 EUR / semester for non EU citizens 3100 EUR / semester for EU citizens.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-kre-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BA in English and American Studies: 1300 евро за семестр; вступительный экзамен — собеседование в Microsoft Teams (язык, мотивация, межкультурные навыки).",
+        "source_url": "https://english.kre.hu/admission-degree-programmes/ba-in-english-and-american-studies",
+        "excerpt": "The entrance exam is a Microsoft Teams interview which aims at assessing the candidate’s knowledge of the target language, motivation and intercultural skills. … Tuition fee: 1300 EUR / semester",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-ppke",
+    "name": "Pázmány Péter Catholic University",
+    "aliases": [
+      "Pázmány Péter Katolikus Egyetem",
+      "Pazmany Peter Catholic University",
+      "Pázmány University",
+      "PPKE",
+      "Католический университет Петера Пазмань",
+      "Университет Петера Пазманя",
+      "Католический университет Пазманя",
+      "Университет Пазмань",
+      "Pazman Peter universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://ppke.hu",
+    "facts": [
+      {
+        "id": "hu-ppke-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BA English and American Studies (на английском), 2027/28: срок подачи — 31 марта 2027, 23:59 GMT, начало занятий — 3 октября 2027.",
+        "source_url": "https://apply.ppke.hu/courses/course/16-ba-english-and-american-studies",
+        "excerpt": "Academic year 2027/28 Application deadline 31 Mar 2027, 23:59:59 GMT Studies commence 3 Oct 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ppke-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BA English and American Studies: 1 300 000 форинтов за семестр, сбор за заявку — 200 евро.",
+        "source_url": "https://apply.ppke.hu/courses/course/16-ba-english-and-american-studies",
+        "excerpt": "Tuition fee HUF 1,300,000 per semester Application fee €200 one-time",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ppke-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA English and American Studies: английский не ниже B2; к заявке нужно приложить мотивационное письмо.",
+        "source_url": "https://apply.ppke.hu/courses/course/16-ba-english-and-american-studies",
+        "excerpt": "Language requirements English B2 Other requirements A motivation letter must be added to your application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ppke-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA English and American Studies: вступительный экзамен — собеседование, на котором оценивают общие способности, знание языка, профильные знания и мотивацию.",
+        "source_url": "https://apply.ppke.hu/courses/course/16-ba-english-and-american-studies",
+        "excerpt": "Entrance exam: The interview assesses general aptitude, foreign language skills, relevant background knowledge, and the applicant’s motivation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ppke-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы об образовании принимают на английском; иначе нужны официальные переводы и заверенные копии оригиналов; оригиналы нужно привезти с собой в университет.",
+        "source_url": "https://apply.ppke.hu/courses/course/16-ba-english-and-american-studies",
+        "excerpt": "The entry qualification documents are accepted in the following languages: English. … If this is not the case, you will need official translations along with verified copies of the original. … You must take the original entry qualification documents along with you when you finally go to the university.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-dunaujvaros",
+    "name": "University of Dunaújváros",
+    "aliases": [
+      "Dunaújvárosi Egyetem",
+      "University of Dunaujvaros",
+      "Dunaújváros University",
+      "Дунауйварошский университет",
+      "Университет Дунауйвароша",
+      "Dunauyvarosh universiteti"
+    ],
+    "country": "HU",
+    "city": "Дунауйварош",
+    "site": "https://www.uniduna.hu",
+    "facts": [
+      {
+        "id": "hu-dunaujvaros-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science Engineering BSc (7 семестров, на английском): 3 950 евро в год; депозит 500 евро, регистрационный сбор 200 евро (не возвращается, без его оплаты заявку не подать); общежитие — 625 евро за семестр.",
+        "source_url": "https://apply.uniduna.hu/courses/course/16-bsc-computer-science-engineering-bsc",
+        "excerpt": "Tuition fee €3,950 per year Deposit €500 one-time Registration fee €200 one-time Registration fee is non-refundable You will be able to submit your application only after uploading proof of payment of the registration fee. … Accommodation fee €625 per semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-dunaujvaros-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science Engineering BSc: минимум IELTS 5.5 или эквивалент по EF SET, TOEFL, TOEIC или Duolingo; к заявке нужно приложить мотивационное письмо.",
+        "source_url": "https://apply.uniduna.hu/courses/course/16-bsc-computer-science-engineering-bsc",
+        "excerpt": "Minimum IELTS score of 5.5 or an equivalent level of English proficiency from one of the following exams: EF SET , TOEFL ,TOEIC or Duolingo Other requirements A motivation letter must be added to your application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-dunaujvaros-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science Engineering BSc: на странице программы указан только цикл 2026/27 — приём завершён (занятия начались 1 сентября 2026).",
+        "source_url": "https://apply.uniduna.hu/courses/course/16-bsc-computer-science-engineering-bsc",
+        "excerpt": "Academic year 2026/27 Application period has ended Studies commence 1 Sept 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-dunaujvaros-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Есть подготовительный год (Preparatory Year Program): плата равна плате выбранной программы BSc плюс 200 евро за учебные материалы.",
+        "source_url": "https://www.uniduna.hu/en/application/fees-and-payment",
+        "excerpt": "The tuition fee for the Preparatory Year Program is the same as the tuition fee of the selected BSc program, plus a 200 EUR course material fee.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-ibs",
+    "name": "IBS International Business School Budapest",
+    "aliases": [
+      "International Business School Budapest",
+      "IBS Budapest",
+      "IBS Nemzetközi Üzleti Főiskola",
+      "Budapest International Business School",
+      "Международная бизнес-школа Будапешта",
+      "Международная школа бизнеса IBS",
+      "IBS Будапешт"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://www.ibs-b.hu",
+    "facts": [
+      {
+        "id": "hu-ibs-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Бакалавриат: нужен школьный аттестат (среди принимаемых — «аттестат зрелости») с заверенным переводом на английский; минимальный средний балл аттестата — 50%, но не набравшим минимум всё равно советуют подавать.",
+        "source_url": "https://www.ibs-b.hu/en/how-to-apply/requirements/",
+        "excerpt": "Bachelor's programmes Academic requirements: High school diploma and a certified English translation of your high school diploma if it is not in English. … аттестат зрелости … A minimum overall average of 50% is required for all High School Leaving Certificates … Applicants who do not meet these minimum requirements are still encouraged to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ibs-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc in Corporate Finance (сентябрь 2027): аттестат и IELTS 6.0 или эквивалент (например, TOEFL 72, Duolingo 105); диплом выдают The University of Buckingham и IBS.",
+        "source_url": "https://www.ibs-b.hu/en/programmes/bachelors-programmes/bsc-in-corporate-finance-with-portfolio-and-wealth-management/",
+        "excerpt": "General info September 2027 Duration of programme 6 semesters Starting date September Degree awarded by The University of Buckingham and IBS … Admission criteria • Secondary school leaving certificate AND• IELTS 6.0 or equivalent* Language of tuition English * i.e.: TOEFL 72, GCSE English, Duolingo 105 etc.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ibs-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Набор февраля 2027: бакалавриат The University of Buckingham — 4,000 за семестр (счёт для оплаты — в евро), оплачиваемых семестров 6; для граждан не из ЕС — разовый регистрационный сбор 1200, сбор за заявку 200 (не возвращается).",
+        "source_url": "https://www.ibs-b.hu/en/how-to-apply/fees/",
+        "excerpt": "Tuition Fees and Payment Structure for the February 2027 Intake Programmes February 2027 – Fee / semester February 2027 – Paid semesters Bachelor's degree programmes - The University of Buckingham 4,000 6 … One-time registration fee for non-EU citizens (except PhD students) 1200 … Application fee (non-refundable) 200 … EUR Account number:",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ibs-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор февраля 2027: срок подачи на бакалавриат — 31 декабря 2026; поздние заявки вуз может рассмотреть по запросу.",
+        "source_url": "https://www.ibs-b.hu/en/how-to-apply/fees/",
+        "excerpt": "Application deadline February intake Programmes February 2027 Bachelor's programmes 31 December 2026* … IBS might consider late application, please contact us at info@ibsbudapest.com",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-ibs-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если английского недостаточно для BSc, можно пройти International University Foundation (годовая языковая программа с бизнес-предметами); после достижения B2 нужно сдать один из принимаемых тестов, чтобы начать BSc со следующего набора.",
+        "source_url": "https://www.ibs-b.hu/en/how-to-apply/requirements/",
+        "excerpt": "If you do not have the English language level required for BSc studies, you can improve your English skills through the International University Foundation programme. Once you reach B2 level during the Foundation programme, you must also achieve the required score in one of our accepted English language tests to start your BSc studies in the next intake.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-tf",
+    "name": "Hungarian University of Sports Science",
+    "aliases": [
+      "Magyar Testnevelési és Sporttudományi Egyetem",
+      "Hungarian University of Sports Science",
+      "HUSS Budapest",
+      "TF Budapest",
+      "Венгерский университет спортивных наук",
+      "Венгерский университет спорта",
+      "Будапештский университет физкультуры",
+      "Vengriya sport fanlari universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://international.tf.hu",
+    "domains": [
+      "tf.hu"
+    ],
+    "facts": [
+      {
+        "id": "hu-tf-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор в сентябре 2027: срок подачи — 30 июня для студентов не из ЕС, 30 июля — для ЕС и безвизовых стран; подача полностью онлайн и на английском.",
+        "source_url": "https://international.tf.hu/how-to-apply/",
+        "excerpt": "Application for September 2027 Our application process is 100% online and in English. … Application deadline 30 June for non-EU students 30 July for EU and visa-free countries",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-tf-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Все приглашаются на онлайн-собеседование; для бакалавриата есть короткий вступительный тест: биология — для BSc Sports Coaching и BSc Sport and Exercise Science, математика — для BSc Sports Management.",
+        "source_url": "https://international.tf.hu/how-to-apply/",
+        "excerpt": "As part of the admission process, applicants will be invited to an online interview. … Applicants to our Bachelor’s programs should also be prepared for a short entrance test: Biology test – for those applying to the BSc in Sports Coaching or the BSc in Sport and Exercise Science program Maths test – for those applying to the BSc in Sports Management program",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-tf-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Sport and Exercise Science (начало в сентябре 2027): 3 500 евро за семестр (7 000 евро в год) для студентов не из ЕС; срок подачи для них — 30 июня 2027.",
+        "source_url": "https://international.tf.hu/bachelor-sport-exercise-science/",
+        "excerpt": "APPLICATION DEADLINE For non-EU students: 30 June 2027 For EU and visa-free countries: 30 July 2027 TUITION FEE For non-EU students: 3,500 EUR per semester (7,000 EUR /year)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-tf-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Sports Management: 2 900 евро за семестр, сбор за заявку 150 евро; выпускники школы могут начать заявку и загрузить аттестат позже.",
+        "source_url": "https://apply.tf.hu/courses/course/21-bsc-sports-management",
+        "excerpt": "Tuition fee €2,900 per semester Application fee €150 one-time Entry qualification High school / secondary education (or higher) Those who are in their last year of secondary education can also start their application and upload their secondary school certificate / final exam results later on.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-tf-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Независимо от загруженных сертификатов все абитуриенты проходят собеседование, на котором подтверждают уровень английского.",
+        "source_url": "https://apply.tf.hu/courses/course/21-bsc-sports-management",
+        "excerpt": "Regardless of uploaded certificates, all applicants must attend an admissions interview to prove their English skills.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-mke",
+    "name": "Hungarian University of Fine Arts",
+    "aliases": [
+      "Magyar Képzőművészeti Egyetem",
+      "Hungarian University of Fine Arts",
+      "HUFA Budapest",
+      "MKE Budapest",
+      "Венгерский университет изобразительных искусств",
+      "Венгерская академия изобразительных искусств",
+      "Будапештская академия художеств",
+      "Vengriya tasviriy san'at universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://mke.hu",
+    "facts": [
+      {
+        "id": "hu-mke-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для самостоятельно оплачивающих иностранцев (поступающих в 2024/25 или позже): бакалавриат (6 семестров) — 4500 евро за семестр для граждан не из ЕС, одноуровневая магистратура (10 семестров) — 7500 евро, подготовительный курс — 5900 евро за семестр.",
+        "source_url": "https://mke.hu/education/self_financing.php",
+        "excerpt": "Costs for international students enrolling for the academic year 2024/25 or later Level Tuition fee/Semester Members of the EU/EGT non EU/EGT Preparatory course 5900 EUR 5900 EUR Bsc (6 semesters) 3000 EUR 4500 EUR OTM – One-tier master (10 semesters) 5000 EUR 7500 EUR",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mke-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Тем, кому нужна виза: письмо о зачислении (для визы) выдают только после оплаты обучения за первые два семестра.",
+        "source_url": "https://mke.hu/education/self_financing.php",
+        "excerpt": "Please note that the Acceptance letter (needed for Visa application) is issued only after the payment of the tuition fee for the first two semesters of the respective degree programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mke-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BA Visual Arts (на английском, 6 семестров): нужен сертификат английского уровня B2 (устно и письменно); нужны также не менее 2 рекомендаций.",
+        "source_url": "https://mke.hu/international_degree_programmes/visual_arts.php",
+        "excerpt": "Minimum level of language proficiency (oral, written) (A1-C2): B2 B2, Intermediate level language certificate must be uploaded Other requirement At least 2 reference(s) should be provided .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mke-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "BA Visual Arts: двухэтапный отбор — сначала комиссия смотрит резюме на английском, мотивационное письмо и портфолио (не менее 10 самостоятельных работ и 5 этюдов), затем собеседование о современном венгерском и мировом искусстве.",
+        "source_url": "https://mke.hu/international_degree_programmes/visual_arts.php",
+        "excerpt": "The applicant must upload an artistic portfolio containing at least 10 autonomous works of art and at least 5 studies . … The admission consists of two stages: … Stage 2: Admission interview: an assessment of knowledge in the field of contemporary Hungarian and international art.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mke-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "BA Visual Arts: нужен документ о среднем образовании; документы принимают на английском или венгерском, иначе нужны официальные переводы и заверенные копии оригиналов.",
+        "source_url": "https://mke.hu/international_degree_programmes/visual_arts.php",
+        "excerpt": "Entry qualification High school / secondary education (or higher) Passport The entry qualification documents are accepted in the following languages: English / Hungarian. … If this is not the case, you will need official translations along with verified copies of the original.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-mome",
+    "name": "Moholy-Nagy University of Art and Design (MOME)",
+    "aliases": [
+      "Moholy-Nagy University of Art and Design",
+      "Moholy-Nagy Művészeti Egyetem",
+      "MOME Budapest",
+      "Moholy-Nagy University",
+      "Университет искусства и дизайна Мохой-Надя",
+      "Университет Мохой-Надь",
+      "Мохой-Надь",
+      "Moholi-Nad universiteti"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://mome.hu",
+    "facts": [
+      {
+        "id": "hu-mome-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Все бакалаврские программы MOME — только на венгерском; заявка на BA подаётся через felvi.hu, отбор — портфолио и практический экзамен (раунды с февраля по июль 2027).",
+        "source_url": "https://mome.hu/en/animation-ba-application",
+        "excerpt": "All our BA programmes are available in Hungarian language only. … Submit your application via felvi.hu website. … step 16 Febr 2027 – 26 Feb 2027 Upload your portfolio in the first round of the professional aptitude test/practical examination. … step 28 June 2027- 2 July 2027 The third round of the practical entrance examination.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mome-english",
+        "field": "english",
+        "level": "master",
+        "text": "Магистратура на английском: нужен английский уровня B2 и диплом бакалавра (или его получение в год подачи).",
+        "source_url": "https://apply.mome.hu/contents/content/10-application-info---admission-requirements",
+        "excerpt": "Academic requirements : Any university degree already obtained or to be obtained in the year of application, proven with a Bachelor’s certificate or a Master’s diploma. … Language requirements : B2 level English language proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mome-interview",
+        "field": "interview",
+        "level": "master",
+        "text": "Магистратура: отбор по профессиональному портфолио и собеседованию; иностранные абитуриенты могут пройти собеседование онлайн.",
+        "source_url": "https://apply.mome.hu/contents/content/10-application-info---admission-requirements",
+        "excerpt": "Admission is based on the applicant’s professional portfolio, including their previous work and on their personal introduction at the admission interviews. … Our international applicants will be able to participate in the interview online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mome-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Плата для граждан не из ЕЭЗ — 12 000 евро за семестр (для ЕЭЗ — 5 000 евро); есть стипендии.",
+        "source_url": "https://apply.mome.hu/contents/content/13-tuition-fee",
+        "excerpt": "EEA citizens: fee-paying programme: EUR 5,000/semester … Non-EEA citizen: fee-paying programme: EUR 12,000/semester Scholarships are available.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "hu-mcdaniel",
+    "name": "McDaniel College Budapest",
+    "aliases": [
+      "McDaniel College Budapest",
+      "McDaniel Budapest",
+      "McDaniel College",
+      "Макдэниел Колледж Будапешт",
+      "Макдэниел колледж",
+      "Колледж Макдэниел"
+    ],
+    "country": "HU",
+    "city": "Будапешт",
+    "site": "https://mcdaniel.hu",
+    "facts": [
+      {
+        "id": "hu-mcdaniel-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Приём по мере поступления заявок (rolling): четырёхлетнюю программу можно начать осенью или весной; на весенний семестр 2027 для тех, кому нужна виза в Венгрию, срок был 31 октября 2026.",
+        "source_url": "https://mcdaniel.hu/application-dates/",
+        "excerpt": "McDaniel College Budapest uses rolling admissions, allowing students to start the four-year program in either the Fall or Spring Semester, as all first-semester courses are available in both. … Application Deadlines, Spring 2027 Semester October 31, 2026 for the Spring 2027 semester for those needing a visa to enter Hungary.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mcdaniel-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для начинающих с осени 2026: 1-й и 2-й курс — 4 600 евро за семестр, 3-й и 4-й — 4 900 евро за семестр; при регистрации на занятия нужно подтвердить полную оплату.",
+        "source_url": "https://mcdaniel.hu/tuition-in-budapest/",
+        "excerpt": "1st and 2nd year EUR 4,600 /semester *(Tuition rates as of the Fall 2026 semester) 3rd and 4th year EUR 4,900 /semester *(Tuition rates as of the Fall 2026 semester) The fees above apply for students starting their studies in Fall 2026 … At registration for classes, students must present proof of payment in full for tuition.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mcdaniel-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "TOEFL/IELTS для поступления не обязательны, но требование нужно выполнить к концу 2-го курса; кандидаты с сертификатом получают преимущество, а при TOEFL iBT от 80 или IELTS от 6.5 дают скидку за успехи.",
+        "source_url": "https://mcdaniel.hu/entrance-requirements/",
+        "excerpt": "Students will be required to satisfy the TOEFL/IELTS requirement by the end of the 2nd academic year. … Applicants that can provide proof of proficiency in English for admission (have taken either the TOEFL or the IELTS and present the score records) will have an advantage when the College evaluates and ranks applications. … at least 80 on the TOEFL Internet-based test or 6.5 on the IELTS will be granted merit-based discounts from the tuition fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mcdaniel-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Главное формальное условие — законченное среднее образование и право поступать в вуз по законам своей страны; SAT или ACT требуются от выпускников школ США.",
+        "source_url": "https://mcdaniel.hu/entrance-requirements/",
+        "excerpt": "The most important formal criteria for admission are completion of secondary education and eligibility for entry into an institution of higher education according to the education laws of your home country … In the United States, the formal requirements for admission are a Diploma of Graduation from High School and adequate scores on one of the American college-bound exams (SAT or ACT)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "hu-mcdaniel-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Зачисленные на Business and Economics в начале первого семестра сдают тест по базовой математике (арифметика и алгебра); не сдавших направляют на математический практикум.",
+        "source_url": "https://mcdaniel.hu/entrance-requirements/",
+        "excerpt": "Admitted students interested in majoring in Business and Economics will be required to take the Math Proficiency Test (Arithmetic and Basic Algebra) at the beginning of the first semester … Students having failed the test will be referred to a Mathematics Workshop",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

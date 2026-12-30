@@ -1,0 +1,1880 @@
+[
+  {
+    "key": "it-polimi",
+    "name": "Politecnico di Milano",
+    "aliases": [
+      "PoliMi",
+      "Polimi",
+      "Politecnico Milano",
+      "Polytechnic University of Milan",
+      "Politecnico di Milano University",
+      "Политехнический университет Милана",
+      "Миланский политехнический университет",
+      "Миланский политех",
+      "Политехнико ди Милано",
+      "Milan Politexnika universiteti"
+    ],
+    "country": "IT",
+    "city": "Милан",
+    "site": "https://www.polimi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-polimi-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Гражданин не из ЕС, живущий за границей, для зачисления на бакалавриат подаёт заявку на учебную визу через портал Universitaly — как можно раньше; на 2026/2027 — до 31 августа 2026.",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-non-italian-qualification/student-visa",
+        "excerpt": "If you are a non-EU citizen residing abroad and wish to enrol in a Bachelor of Science programme at Politecnico di Milano, you must apply for a study visa through the Universitaly portal . … Create an account on the portal and submit your visa application as soon as possible and, for the 2026/2027 academic year, by 31 August 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен школьный документ после не менее 12 или 13 лет обучения в сумме; чтобы восполнить недостающие годы, PoliMi принимает и foundation-курс длиной не меньше одного учебного года.",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/students-with-non-italian-qualification",
+        "excerpt": "you must hold a secondary school qualification obtained after completing at least a total number of 12 or 13 years of schooling completed. … For this purpose, Politecnico di Milano also accepts the successful completion of a foundation course lasting at least one academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На инженерный бакалавриат вместо теста TOL (Test On Line) можно сдать SAT; минимальный (переведённый) балл — 30.",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/sat",
+        "excerpt": "As an alternative to the TOL (Test On Line) , you can apply for admission to Engineering degree programmes at Politecnico di Milano by taking the SAT (Suite of Assessments) … try to reach the minimum score of 30 points .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027/2028: выпускники 2026/2027, сдавшие SAT с 1.09.2026 по 3.06.2027, вносят балл в Online Services до 3.06.2027 (11:59).",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-programmes/engineering/sat",
+        "excerpt": "For admission to the first year of Bachelor of Science programmes 2027/2028 … 3/6/2027 (11:59 am) Students who were in the final year of high school in 2026/2027, or who have already graduated from high school, and took the test between 1/9/2026 - 3/6/2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного бакалавриата: TOEFL iBT не ниже 59 (тесты до 20.01.2026) или 3.5 (с 21.01.2026), Cambridge B2 First с оценкой C, IELTS Academic не ниже 5.",
+        "source_url": "https://www.polimi.it/en/students/language-requirements/students-of-an-english-language-laurea-study-programme",
+        "excerpt": "For tests taken until 20 January 2026 : ≥ 59 For tasts taken from 21 January 2026 : ≥ 3.5 … CAMBRIDGE ≥ B2 First - GRADE C IELTS (International English Language Testing System)* IELTS Academic e lo IELTS General Training* ≥ 5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за год зависит от дохода семьи (ISEE): при ISEE до 22 000 € — 157,04 €, при большем — растёт до максимума 3 943,04 €.",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/laurea-laurea-magistrale-and-single-cycle-programmes",
+        "excerpt": "For a standard study plan of between 46 and 74 ECTS and an ISEE of up to € 22,000, the amount is € 157.04 ; for a higher-value ISEE, the amount gradually increases up to a maximum of € 3,943.04 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polimi-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Поступившие на бакалавриат могут подать на стипендии Diritto allo Studio (DSU) по доходу и успеваемости; отдельные стипендии для иностранцев есть на BSc Process Engineering (Кремона) и Industrial Engineering (Пьяченца).",
+        "source_url": "https://www.polimi.it/en/prospective-students/how-much-does-it-cost/scholarships",
+        "excerpt": "Students admitted to a Bachelor of Science programme can apply for Diritto allo Studio (DSU) Scholarships … Politecnico di Milano offers Scolarships opportunities for international students who intend to apply one of the following Bachelors of Science: BSc in Process Engineering at Cremona Campus BSc in Industrial Engineering at Piacenza Campus",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-polito",
+    "name": "Politecnico di Torino",
+    "aliases": [
+      "PoliTo",
+      "Polito",
+      "Politecnico Torino",
+      "Polytechnic University of Turin",
+      "Turin Polytechnic",
+      "Туринский политехнический университет",
+      "Туринский политех",
+      "Политехнический университет Турина",
+      "Политехнико ди Торино",
+      "Turin Politexnika universiteti",
+      "Turin politexi"
+    ],
+    "country": "IT",
+    "city": "Турин",
+    "site": "https://www.polito.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-polito-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат подают бесплатно через платформу Apply@PoliTo; гражданам не из ЕС, живущим за границей, после зачисления нужна предварительная регистрация (pre-enrolment) на портале Universitaly — без неё не выдают учебную визу типа D.",
+        "source_url": "https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/bachelor-s-degree-programmes/applicants-with-a-non-italian-qualification",
+        "excerpt": "you must register free of charge on the Apply@PoliTo platform, fill in all required sections, and submit your application by the deadline for your category. … HOW TO APPLY FOR A VISA? Register on the UNIVERSITALY Portal. … Pre-enrolment is mandatory to obtain a Type D study visa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Инженерный бакалавриат: заявки на Apply@PoliTo — с 17 февраля 2027; для граждан не из ЕС, живущих за границей и нуждающихся в визе, — до 14 мая 2027 (14:00), для ЕС и приравненных — до 21 июля 2027.",
+        "source_url": "https://www.polito.it/sites/default/files/2026-12/Call%20Engineering_ay%202027_28_FINAL%2024_12_0.pdf",
+        "excerpt": "submit your application during the following periods: a) from 17 February 2027 to 14 May 2027 at 2.00 p.m. … no later than: a) 14 May 2027 at 2.00 p.m., for non-EU applicants residing abroad and requiring visa; b) 21 July 2027 at 2.00 p.m., for EU and equivalent applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат после не менее 12 лет обучения. При 11 годах — аттестат плюс все сданные экзамены первого курса вуза; при 10–11 годах — аттестат плюс засчитанный Foundation Course либо послесреднее (не вузовское) образование по профилю.",
+        "source_url": "https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/bachelor-s-degree-programmes/applicants-with-a-non-italian-qualification",
+        "excerpt": "was obtained after at least 12 years of school attendance; … Years of schooling Additional requirements 11 years High school diploma and passing all exams scheduled for the first year of university. … 10 o 11 years High school diploma and completion of an eligible Foundation Course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С набора 2027/2028 PoliTo принимает тесты консорциума CISIA: на инженерный бакалавриат минимум 30/100 по TOLC-I или CEnT-S (после пересчёта) либо SAT — не меньше 700 в каждой из двух секций.",
+        "source_url": "https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/bachelor-s-degree-programmes/admission-test",
+        "excerpt": "Starting from academic year 2027/2028 , Politecnico di Torino will join the CISIA Consortium … for admission to the Bachelor's degree programmes of the Engineering area: 30/100 for applicants who take the TOLC-I or CEnT-S test (after the score conversion); 700 in each of the two required SAT sections for applicants who present a SAT score",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного бакалавриата нужен сертификат английского уровня B2 CEFR (или основание для освобождения); для итальяноязычного — итальянский B2. Граждане не из ЕС, живущие за границей, подают сертификат до 14 мая (14:00).",
+        "source_url": "https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/bachelor-s-degree-programmes/applicants-with-a-non-italian-qualification",
+        "excerpt": "Degree programme taught in English B2 CEFR level English language certificate, or exemptions provided for in paragraph 3, Annex B of the Engineering Call for Applications. … Non-EU applicants residing abroad requiring a visa EU and equivalent applicants May 14 th (2 PM Italian time) July 21 st (2 PM Italian time)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Годовая плата — примерно от 161 € до около 3000 € в зависимости от страны проживания.",
+        "source_url": "https://www.polito.it/sites/default/files/2026-02/PoliTO%20English.pdf",
+        "excerpt": "The annual fee might vary from €161 … to around €3000, according to your … country of residence.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-polito-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Программа TOPoliTO даёт лучшим иностранным студентам бакалавриата и магистратуры стипендию 8000 € в год (брутто).",
+        "source_url": "https://www.polito.it/en/education/international-students/financial-aid",
+        "excerpt": "The program aims to recruit the best students both at Bachelor and Master of Science level and support them with a 8000€ per year scholarship (gross amount)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unibo",
+    "name": "Università di Bologna",
+    "aliases": [
+      "University of Bologna",
+      "Alma Mater Studiorum",
+      "Alma Mater Studiorum Università di Bologna",
+      "Università degli Studi di Bologna",
+      "UNIBO",
+      "Unibo",
+      "Болонский университет",
+      "Университет Болоньи",
+      "Болонский универ",
+      "Bolonya universiteti",
+      "Boloniya universiteti"
+    ],
+    "country": "IT",
+    "city": "Болонья",
+    "site": "https://www.unibo.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unibo-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Для бакалавриата базовые знания в большинстве программ проверяют тестами (например, TOLC) и оценивают документы об образовании; граждане не из ЕС, живущие за границей, должны также пройти pre-enrolment и подать на учебную визу.",
+        "source_url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/enrolling-in-first-or-single-cycle-degree-programme-foreign-qualification",
+        "excerpt": "If you are a non-EU citizen residing abroad, also remember to pre-enrol and apply for a visa for study purposes . … For most Degree Programmes, basic knowledge is assessed through tests, for example the TOLC, and there is assessment of the suitability of the qualifications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат должен быть получен не менее чем после 12 лет обучения. При 11-летней системе дополнительно нужна справка о сдаче всех экзаменов первого курса вуза (принимают и сертификат Foundation Year другого вуза); сам Болонский университет Foundation Year не проводит.",
+        "source_url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/enrolling-in-first-or-single-cycle-degree-programme-foreign-qualification",
+        "excerpt": "be awarded following at least 12 years of schooling … you must submit an academic certificate stating that you have passed all the required exams: for the first year of university studies, in the case of local school systems of eleven years … Please note that the University of Bologna does not offer Foundation Years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример (International Studies, Форли, цикл 2026/27): либо TOLC-E плюс английский B2 в первом отборе (03.02–29.04.2026), либо SAT во втором отборе (30.04–03.07.2026).",
+        "source_url": "https://corsi.unibo.it/1cycle/InternationalStudies/how-to-enrol",
+        "excerpt": "Candidates must choose one of the following options: 1) TOLC-E (in Italian) + English B2 for the first selection (open from 03/02/2026 to 29/04/2026 – 13.00) … 2) SAT Exam for the second selection (open from 30/04/2026 to 03/07/2026 – 13.00).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Пример (International Studies, цикл 2026/27): сертификат английского B2 или выше, полученный не раньше 1 февраля 2023, либо аттестат с обучением на английском.",
+        "source_url": "https://corsi.unibo.it/1cycle/InternationalStudies/how-to-enrol",
+        "excerpt": "a) English language certificate (B2 or higher) Obtained on or after 1 February 2023 Issued by a certification body recognized by the University Language Centre (CLA)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2026/27: гражданам стран не из ОЭСР, у семьи которых доходы и имущество только вне Италии, доступна сниженная фиксированная плата; на бакалавриате для первокурсника — 1000 € + 157,04 €.",
+        "source_url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions/reduced-fixed-fee-for-citizens-of-particularly-poor-and-developing-countries-or-non-eu-non-oecd-countries",
+        "excerpt": "Reduced fixed fee for nationals of non-OECD countries Requirements Enrolled on a first- or single-cycle degree programme Enrolled in second-cycle programmes If you are a freshman or have the minimum number of credits € 1,000 + €157.04 … if your family has income and assets exclusively in a particularly poor country or in a non-OECD country.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Узбекистан входит в список стран не из ОЭСР (Elenco Paesi NON OCSE) Болонского университета.",
+        "source_url": "https://www.unibo.it/en/attachments/nonOECDcountries.pdf",
+        "excerpt": "Elenco Paesi NON OCSE Albania Algeria … Turkmenistan Ucraina Uruguay Uzbekistan Vanuatu Venezuela",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unibo-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Региональные стипендии ER.GO: получивший право на стипендию полностью освобождается от платы и платит только первый взнос 157,04 €.",
+        "source_url": "https://www.unibo.it/en/study/enrolment-fees-and-other-procedures/degree-programmes/tuition-fees-and-exemptions/reduced-fixed-fee-for-citizens-of-particularly-poor-and-developing-countries-or-non-eu-non-oecd-countries",
+        "excerpt": "In addition, if you are eligible for the ER.GO scholarship, you will have full tax exemption and only have to pay the first instalment (€ 157.04).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-sapienza",
+    "name": "Sapienza Università di Roma",
+    "aliases": [
+      "Sapienza University of Rome",
+      "Sapienza",
+      "La Sapienza",
+      "Università La Sapienza",
+      "University of Rome La Sapienza",
+      "Uniroma1",
+      "Сапиенца",
+      "Римский университет Сапиенца",
+      "Университет Сапиенца",
+      "Ла Сапиенца",
+      "Sapiyensa",
+      "Sapienza universiteti"
+    ],
+    "country": "IT",
+    "city": "Рим",
+    "site": "https://www.uniroma1.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-sapienza-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На англоязычные программы обязателен онлайн-предотбор (pre-selection) на платформе MoveIn — это лишь один из шагов приёма; сбор — 30 € за каждую заявку, не больше двух заявок за набор.",
+        "source_url": "https://www.uniroma1.it/en/admissions",
+        "excerpt": "MoveIn Pre-selection , mandatory for programmes in English and a few programmes in Italian listed in the Admission requirements document above, is only one of the necessary steps for admissions . … All pre‑selection candidates are required to pay a €30 application fee for each submitted application (up to a maximum of two applications per candidate per intake).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027/2028: предотбор на MoveIn открыт с 15 декабря 2026; для граждан не из ЕС, живущих за границей и нуждающихся в визе, — до 30 апреля 2027, а предварительно принятые регистрируются на Universitaly до 15 июня 2027. Для ЕС и приравненных — до 30 июля 2027.",
+        "source_url": "https://www.uniroma1.it/en/admissions",
+        "excerpt": "Non-EU candidates residing abroad and requiring a visa December 15, 2026 - April 30, 2027: pre-selection procedure on MoveIn platform MoveIn By June 15th, 2027: pre-accepted students will have to register on the Universitaly platform … All other candidates (EU or equivalent): deadline set on July 30, 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана: принимают диплом академического лицея или профессионального колледжа (всего 12 лет обучения); при 11 годах школы недостающий год можно закрыть Foundation Year в самой Sapienza.",
+        "source_url": "https://www.uniroma1.it/sites/default/files/field_file_allegati/accepted_qualifications_2026_06_26.pdf",
+        "excerpt": "70 UZBEKISTAN BACHELOR’S & SINGLE-CYCLE DEGREE … Akademik Litsey (Academic Lyceum) or Kasb-hunar kolleji (Professional College) Diploma [12 years of schooling in total] … If you have 11 years of schooling you can also fill the 1-year gap by applying for Sapienza Foundation Year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример набора 2027/2028 — BSc Business Administration and Management: обязателен один из тестов — SAT от 960 (сдан с 1 января 2024) или CEnT-S (не ниже 18 из 55).",
+        "source_url": "https://www.uniroma1.it/sites/default/files/field_file_allegati/admission_requirements_movein_2027-2028_0.pdf",
+        "excerpt": "BSc Business Administration and Management DESCRIPTION … SAT (College Board): 960 or higher (acquired from the 1st of January 2024) • CEnT-S (CISIA English Test-Sciences): an overall converted score of 18 of 55",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного бакалавриата (2027/2028) нужен английский B2: IELTS от 5.5, TOEFL iBT от 4.0, Cambridge B2 First или выше.",
+        "source_url": "https://www.uniroma1.it/sites/default/files/field_file_allegati/admission_requirements_movein_2027-2028_0.pdf",
+        "excerpt": "Proof of B2 English proficiency: The following test scores are accepted: … IELTS* 5.5 or higher … TOEFL iBT* 4.0 or higher … Cambridge English B2 First or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Полная плата за бакалавриат и магистратуру — 300–1500 € в год в зависимости от страны проживания.",
+        "source_url": "https://www.uniroma1.it/en/admissions",
+        "excerpt": "Full tuition for our Bachelor's and Master's programmes is € 300-1500/year, according to country of residence",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-sapienza-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Региональные стипендии и места в общежитиях распределяет агентство Disco Lazio (Ente Regionale per il Diritto allo Studio e alla Conoscenza).",
+        "source_url": "https://www.uniroma1.it/en/pagina/scholarships",
+        "excerpt": "Regional scholarships and housing Disco Lazio—the Ente Regionale per il Diritto allo Studio e alla Conoscenza —is the regional agency in charge of scholarships and housing assignments.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unipd",
+    "name": "Università di Padova",
+    "aliases": [
+      "University of Padova",
+      "University of Padua",
+      "Università degli Studi di Padova",
+      "UNIPD",
+      "Unipd",
+      "Падуанский университет",
+      "Университет Падуи",
+      "Университет Падовы",
+      "Падуя университет",
+      "Padova universiteti",
+      "Paduya universiteti"
+    ],
+    "country": "IT",
+    "city": "Падуя",
+    "site": "https://www.unipd.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unipd-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На англоязычные программы подают на apply.unipd.it и платят невозвратный сбор 60 €. Гражданам не из ЕС, живущим вне Италии, нужно также пройти pre-enrolment в посольстве через портал Universitaly.",
+        "source_url": "https://www.unipd.it/en/study-english-how-apply",
+        "excerpt": "Register on apply.unipd.it by clicking on “Become an applicant” and filling in the form. … Pay the application fee (€60). … If you are a non-EU citizen residing outside of Italy , please note that you must also pre-enrol at the Italian Embassy/Consulate in your country of residence through the Universitaly portal .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/28. Программы без ограничения мест: Call One — 15.09–15.11.2026, Call Two — 01.12.2026–01.03.2027. Программы с ограниченным числом мест: для граждан не из ЕС, живущих вне Италии, — 07.01–07.03.2027.",
+        "source_url": "https://www.unipd.it/en/study-english-how-apply",
+        "excerpt": "Degree programmes with an unlimited number of places Call One: 15 September 2026 - 15 November 2026 Call Two: 1 December 2026 - 1 March 2027 … Degree programmes with a limited number of places Call One for non-EU citizens residing outside Italy: 7 January 2027 - 7 March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат после не менее 12 лет обучения; если школьный стаж меньше 12 лет, для бакалавриата добавляют справку об 1–2 годах вуза, послесреднем образовании или foundation-курсе.",
+        "source_url": "https://www.unipd.it/en/study-english-how-apply",
+        "excerpt": "Upper secondary school certificate achieved after at least 12 years of school attendance. … Certificate proving the completion of 1 or 2 years of academic studies, or a post-secondary qualification, or a foundation course qualification ( only if you apply for a Bachelor's degree programme and you do not have a minimum 12-year school record);",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для некоторых программ нужен тест CEnT-S (регистрация и сбор 55 € — на сайте CISIA); на Medicine and Surgery поступают через IMAT с регистрацией на Universitaly.",
+        "source_url": "https://www.unipd.it/en/study-english-how-apply",
+        "excerpt": "ONLY if you are applying for some degree programmes, you may also need to take the CEnT-S test … register for the required CEnT-S test and pay the 55 Euro registration fee on the CISIA website. … Candidates must register for the IMAT on the Universitaly portal",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для программ на английском нужен английский не ниже B2 (точнее — по правилам конкретной программы); для программ на итальянском с иностранным документом — итальянский не ниже B2.",
+        "source_url": "https://www.unipd.it/en/requisito-linguistico-ammissione-corsi-studio-ateneo",
+        "excerpt": "must be able to demonstrate an adequate knowledge of the English language, equivalent to at least B2 level and in accordance with the provisions of the teaching regulations of the individual degree programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Студенты не из ЕС, чья семья живёт не в Италии, платят фиксированную сумму за год: 2790 € на гуманитарных программах (группа A) и 2990 € на научных (группа B).",
+        "source_url": "https://www.unipd.it/en/tuition-fees",
+        "excerpt": "extra-EU students (with citizenship of countries not belonging to the European Union and with a household not resident in Italy) pay a fixed, non-recalculable fee … Group A (Humanities) … not resident in Italy (A1) € 2790 … Group B (Scientific + Primary Teacher Education) … not resident in Italy (B1) € 2990",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipd-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Padua International Excellence Scholarship: до 73 стипендий иностранцам на англоязычный бакалавриат или магистратуру — 8000 € брутто в год плюс освобождение от платы; на бакалавриате — до 3 лет.",
+        "source_url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+        "excerpt": "The University of Padua offers up to 73 scholarships for outstanding international students wishing to enrol in an Bachelor's Degree Programme or Master's Degree Programme taught in English . … Scholarship amount : €8.000,00 (gross) + exemption from student fees for each academic year. … 3 years for Bachelor's Degree Programmes",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-bocconi",
+    "name": "Università Bocconi",
+    "aliases": [
+      "Bocconi University",
+      "Bocconi",
+      "Università Commerciale Luigi Bocconi",
+      "Universita Bocconi",
+      "Бокони",
+      "Университет Бокони",
+      "Университет Боккони",
+      "Боккони",
+      "Bokkoni",
+      "Bokoni"
+    ],
+    "country": "IT",
+    "city": "Милан",
+    "site": "https://www.unibocconi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-bocconi-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку подают онлайн и подтверждают через портал Apply2B; сбор — 100 € за заявку. На программах на английском до 50–55% мест могут быть отданы иностранным абитуриентам.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
+        "excerpt": "For programs taught in English, up to 50–55% of places may be reserved for international applicants. … Paying the application fee (100€) and/or filling out the application does not give the right to be considered for the selection round, if the application has not been confirmed and submitted through Apply2B",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027-28 — две сессии: Early — заявки 2–29 сентября 2026 (результаты 11 ноября 2026), Winter — 25 ноября 2026 – 26 января 2027, 15:00 по Италии (результаты в середине марта 2027).",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
+        "excerpt": "Session Online application Results Early Session 2 - 29 September 2026 (3:00pm Italian time) 11 November 2026 (late afternoon) Winter Session 25 November 2026 - 26 January 2027 (3:00pm Italian time) mid March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Отбор на 2027-28: балл теста — 55% (Bocconi online test, SAT или ACT; на программы Law School — также LSAT или Bocconi online test – Law), средний балл за третий и второй с конца классы — 45%; других элементов оценки нет.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
+        "excerpt": "Selection test score — 55% Bocconi online test / Bocconi online test - Law (*) or SAT/LSAT(*) or ACT 2. … Third-last and second-last year GPA — 45 % The evaluation of applicants is based solely on these two elements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для Узбекистана (граждане не из ЕС): аттестат и полная выписка оценок за выпускной год на языке оригинала; при 11 годах обучения — подтверждение одного года вуза или равноценного дополнительного обучения со всеми сданными экзаменами.",
+        "source_url": "https://www.unibocconi.it/sites/default/files/media/attachments/Diploma%20Requirements_Table_new_10.02.2026.pdf",
+        "excerpt": "Uzbekistan All requirements must be provided: REQUIRED FOR EXTRA EU-CITIZENS - Diploma (in original language); - Complete transcript of the final year (in original language); - In case of 11 years of schooling: documentary evidence of one year of higher education studies or equivalent supplementary studies with all the exams passed",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для зачисления на бакалавриат на английском (уровень B2): IELTS Academic 6.5, не ниже 6.0 в каждой части; TOEFL iBT 4.5 (88); Duolingo 110.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/english-certificates-accepted-enrollment",
+        "excerpt": "English certificates for enrollment to programs taught in English (B2) … 6.5 with at least 6.0 in every section TOEFL iBT — Test of English as a foreign language - internet based and home edition Educational Testing Service (ETS) 4.5 (88) … Duolingo English test online Duolingo 110",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027-28: плата за первый курс бакалавриата (BSc и Law) — 17 700 € в год; двойная программа HEC-Bocconi — 24 000 €.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/fees",
+        "excerpt": "For 2027-28 a.y., for students enrolled to their first year in a Bachelor of Science or Law programme, tuition and fees at Bocconi are set at € 17,700 per year. … For the Hec-Bocconi double program in Data, Society and Organization tuition and fees amount to € 24,000",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-bocconi-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "2027-28: в рамках «Bocconi4Access to Education» иностранцам на первом курсе бакалавриата и Law дают полное освобождение от платы (100% Full tuition waiver); его продлевают каждый год при выполнении требований по успеваемости.",
+        "source_url": "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/funding/100-full-tuition-waivers-ay-2027-28",
+        "excerpt": "the 100% Full tuition waivers are full exemptions from the payment of academic tuition and fees for International students, enrolled in Bachelor's degree programs and in Law programs (first year). … can be renewed year by year for the entire legal duration of the regular course of study, if the merit requirements are met",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unimi",
+    "name": "Università degli Studi di Milano",
+    "aliases": [
+      "University of Milan",
+      "Università Statale di Milano",
+      "La Statale",
+      "Statale di Milano",
+      "UNIMI",
+      "Unimi",
+      "Миланский университет",
+      "Миланский государственный университет",
+      "Университет Милана",
+      "Milan davlat universiteti",
+      "Milan universiteti",
+      "Milano Statale",
+      "Statale Milano"
+    ],
+    "country": "IT",
+    "city": "Милан",
+    "site": "https://www.unimi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unimi-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Для граждан не из ЕС, живущих за границей, в каждой программе есть отдельная квота мест; pre-enrolment на портале Universitaly подают только в один вуз и на одну программу (в цикле 2026/27 — до 31 июля 2026).",
+        "source_url": "https://www.unimi.it/en/international/coming-abroad/enrol-programme/international-enrolment-degree-programmes",
+        "excerpt": "There is a fixed number of places in each degree programme for non-EU students resident abroad. … Pre - application may only be made for one university and one study programme and must be presented on the Universitaly website within 31 July 2026 , under penalty of exclusion.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Если в стране меньше 12 лет школьного обучения, к документам добавляют справку о зачислении в вуз со списком сданных экзаменов, о послесреднем образовании или о foundation-курсе.",
+        "source_url": "https://www.unimi.it/en/international/coming-abroad/enrol-programme/international-enrolment-degree-programmes",
+        "excerpt": "University enrolment certificate with the list of exams taken or post-secondary qualification obtained in a non-university higher institute or foundation course certificate if the local system contemplates less than 12 years of schooling;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример (Economics: Behavior, Data and Policy, цикл 2026/2027): к отбору допускают по тесту CISIA English Test – Sciences (CEnT-S); мест — 100 плюс 15 для граждан не из ЕС, живущих за границей (с визой).",
+        "source_url": "https://apps.unimi.it/files/bandi/call-2027-1-economics-behavior-data-and-policy-%28classe-l-33-r%29.pdf?27-MAR-26",
+        "excerpt": "Candidates are admitted to the selection if they have sat the Cisia English Test- Sciences (CEnT-S) provided by Cisia … 100 places plus 15 places for non-EU students residing abroad (VISA applicants).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Пример (Economics: Behavior, Data and Policy, цикл 2026/2027): заявки с 12 марта по 6 июля 2026, 23:59; тест CEnT-S засчитывается, если сдан с 1 ноября 2025 по 30 июня 2026.",
+        "source_url": "https://apps.unimi.it/files/bandi/call-2027-1-economics-behavior-data-and-policy-%28classe-l-33-r%29.pdf?27-MAR-26",
+        "excerpt": "Application from 12 March to 6 July 2026, 11:59 pm (GMT +2) CEnT-S validity taken between 1 November 2025 and 30 June 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Пример (Economics: Behavior, Data and Policy): нужен английский уровня B2 по CEFR; подтверждается сертификатом B2 или выше, полученным не раньше чем за три года до подачи.",
+        "source_url": "https://apps.unimi.it/files/bandi/call-2027-1-economics-behavior-data-and-policy-%28classe-l-33-r%29.pdf?27-MAR-26",
+        "excerpt": "students must be proficient in English at a B2 level as per the Common European Framework of Reference for Languages (CEFR). … through a language certificate, earned within three years prior to the date of submission, at a B2 level or higher.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "2026/2027: для иностранцев, чья семья получает доход за пределами Италии, плата зависит от группы страны. Первый взнос — 146 €; второй взнос для группы A — 200 € (программы области A) или 256 € (области B).",
+        "source_url": "https://www.unimi.it/en/study/bachelor-and-master-study/fees-and-how-pay-them/fees-current-year",
+        "excerpt": "The ISEE University does not apply to foreign students whose household produces income and assets outside Italy. … all students are required to pay 146 euros … Country group Programmes under tuition area A Programmes under tuition area B Group A €200.00 €256.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimi-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "В 2026/2027 Узбекистан отнесён к группе стран A (самая низкая плата).",
+        "source_url": "https://www.unimi.it/sites/default/files/2026-05/Allegato%202%20Regolamento%20Tasse%20A.A.2026-2027%20Gruppi%20Paesi%20%28002%29_1.pdf",
+        "excerpt": "Regolamento tasse, contributi, esoneri e borse di studio Anno Accademico 2026/2027 … Gruppo A MAURITANIA MICRONESIA … UGANDA UZBEKISTAN VANUATU VENEZUELA VIETNAM YEMEN ZAMBIA ZIMBABWE 1 Gruppo B ALBANIA",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unipi",
+    "name": "Università di Pisa",
+    "aliases": [
+      "University of Pisa",
+      "Università degli Studi di Pisa",
+      "UNIPI",
+      "Unipi",
+      "Пизанский университет",
+      "Университет Пизы",
+      "Piza universiteti",
+      "Pisa universiteti"
+    ],
+    "country": "IT",
+    "city": "Пиза",
+    "site": "https://www.unipi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unipi-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Кому нужна виза, подаёт pre-enrolment на портале Universitaly на выбранную программу Пизанского университета; на 2026-2027 — до 30 сентября 2026 (для программ с ограниченным набором — раньше, по условиям конкурса).",
+        "source_url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/pre-registration-on-universitaly/",
+        "excerpt": "If you wish to enroll at the University of Pisa and require a visa, you must submit a pre-enrolment application through the Universitaly portal for your chosen degree programme at the University of Pisa. … The deadline for submitting your pre-enrolment application on Universitaly is 30 September 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для зачисления на бакалавриат Declaration of Value или Statement of Comparability (CIMEA) должны подтверждать не менее 12 лет обучения в сумме и право поступать в вуз у себя в стране.",
+        "source_url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/bachelors-and-single-cycle-masters-degree-courses-no-eu-citizenship/",
+        "excerpt": "Both documents must result in at least 12 years of schooling overall and the qualification obtained must permit access to higher education locally",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для pre-enrolment на бакалавриат на итальянском нужен сертификат итальянского B2 системы CLIQ или «Open Badge» языкового центра Пизанского университета.",
+        "source_url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/pre-registration-on-universitaly/",
+        "excerpt": "Italian language certificate at B2 level issued within the CLIQ system (Certificazione Lingua Italiana di Qualità) or the “ Open Badge ” certificate issued by the University Language Centre (CLI) of the University of Pisa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Свой Foundation Course университета рассчитан прежде всего на выпускников после 11 лет школы; для зачисления в вуз обычно нужен аттестат после 12 лет обучения.",
+        "source_url": "https://foundationcourse.unipi.it/about/",
+        "excerpt": "Indeed, for the university enrollment a secondary school leaving certificate obtained after 12 years of school is generally required. … The program is primarily designed for students with a secondary school qualification obtained after 11 years of school",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-english",
+        "field": "english",
+        "level": "foundation",
+        "text": "Для Foundation Course нужен английский не ниже B2: IELTS от 5.5, TOEFL iBT от 72, Cambridge от 160, Duolingo от 100 (или два года школы на английском); аттестат после не менее 11 лет обучения.",
+        "source_url": "https://foundationcourse.unipi.it/entry-requirements/",
+        "excerpt": "Proficiency in English (at least a B2 level) that can be shown with an international certificate or two years of school in English. … IELTS (minimum 5.5), TOEFL IBT (minimum 72) , Cambridge english qualification (minimum 160), Duolingo (minimum 100) … Final secondary school leaving qualification obtained after at least 11 years of school",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата зависит от ISEE: при ISEE до 26 000 € и учёбе без отставания — только региональный сбор 140 € и гербовый сбор 16 €; максимальная годовая плата для успевающих — 2900 €.",
+        "source_url": "https://www.unipi.it/en/education/registration/fees/tuition-fees-for-degree-courses/",
+        "excerpt": "If your ISEE is up to € 26,000 and you are on track with your studies , you only pay: € 140 regional tuition fee; € 16 stamp duty upon first enrolment (matriculation). … The maximum annual comprehensive tuition fee for students who are progressing regularly through their degree programme is € 2,900 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation Course 2026-27 стоит 5000 € в сумме (5 платежей), плюс сбор за заявку 30 €.",
+        "source_url": "https://foundationcourse.unipi.it/tuition-fees-and-deadline-2026-27/",
+        "excerpt": "Foundation Course Humanities/ Science/ Social Science The total amount is €5000 and it is divided in 5 installments. … An application fee of 30 € is also required",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipi-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Право на образование в Тоскане обеспечивает агентство DSU Toscana: стипендии, общежития, скидки — для студентов, которым нужна финансовая помощь.",
+        "source_url": "https://www.unipi.it/en/education/registration/scholarships-and-other-support-services/",
+        "excerpt": "The Right to Study in Tuscany is managed by DSU Toscana. … Services include scholarships, accommodation, housing advice, and discounts for cultural and sporting events.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unitn",
+    "name": "Università di Trento",
+    "aliases": [
+      "University of Trento",
+      "Università degli Studi di Trento",
+      "UniTrento",
+      "UNITN",
+      "Unitn",
+      "Университет Тренто",
+      "Трентский университет",
+      "Тренто университет",
+      "Trento universiteti"
+    ],
+    "country": "IT",
+    "city": "Тренто",
+    "site": "https://www.unitn.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unitn-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: граждане не из ЕС, живущие за границей, до 22 марта 2027 подают заявку на итальяноязычный бакалавриат и сдают вступительный тест выбранной программы.",
+        "source_url": "https://www.unitn.it/en/admission-courses-taught-italian",
+        "excerpt": "Undergraduate and single-cycle programmes Testo Follow the instructions on the Admissions 2027 page and, by 22 March 2027 : submit your application for admission; take the admission test for the course you are interested in.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unitn-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Тест зависит от программы: TOLC-S — Fisica, Matematica; CEnT-S — Economia e management, Gestione aziendale; TOLC-I — Ingegneria civile, Ingegneria industriale, Ingegneria per l'ambiente e il territorio.",
+        "source_url": "https://www.unitn.it/en/admission-courses-taught-italian",
+        "excerpt": "Admission through TOLC-S test Fisica ; Matematica . … Admission through CEnT-S test Economia e management ; Gestione aziendale . … Admission through TOLC-I test Ingegneria civile ; Ingegneria industriale ; Ingegneria per l'ambiente e il territorio .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unitn-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на итальянском нужен итальянский B2: сертификат системы CLIQ (CILS, CELI, PLIDA, ROMA3), полученный в своей стране, или сданный тест CISIA Italian L2.",
+        "source_url": "https://www.unitn.it/en/admission-courses-taught-italian",
+        "excerpt": "To access courses taught in Italian, a B2-level proficiency in Italian is require d, which must be demonstrated by obtaining—in your home country—a certificate from the CLIQ quality system (CILS, CELI, PLIDA, ROMA3) or a certificate confirming you have passed the CISIA Italian L2 test.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unitn-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "С 2027-2028 годовая плата для граждан не из ЕС зависит от группы дохода страны: бакалавриат — 400 € (низкий доход), 1000 € (ниже среднего), 2500 € (выше среднего), 5500 € (высокий). Набравшие на отборе 90/100 и выше освобождаются от платы.",
+        "source_url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/tuition-fees/non-eu-citizens",
+        "excerpt": "Tuition fee amounts starting from the 2027-2028 academic year … Annual amount Bachelor's / Single-cycle Master's degree Annual amount Master's degree Low income € 400 € 600 Lower-middle Income € 1000 € 1500 Upper-middle income € 2500 € 4000 High income € 5500 € 8000 … with a score of 90/100 or higher are exempt from paying tuition fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unitn-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии UniTrento для иностранцев с набора 2027–2028: 8500 € в год для студенток STEM-программ и 7200 € для остальных; на бакалавриате — до 3 лет.",
+        "source_url": "https://www.unitn.it/en/study/fees-scholarships-accommodation/scholarships-and-awards/scholarships-international-students",
+        "excerpt": "Admissions information starting from the 2027–2028 academic year The yearly amount of the scholarship is 8500 Euros for female students enrolled in STEM programmes, and 7200 Euros for all others programme. … for an undergraduate programme it is 3 years .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unipv",
+    "name": "Università di Pavia",
+    "aliases": [
+      "University of Pavia",
+      "Università degli Studi di Pavia",
+      "UNIPV",
+      "Unipv",
+      "Университет Павии",
+      "Павийский университет",
+      "Pavia universiteti"
+    ],
+    "country": "IT",
+    "city": "Павия",
+    "site": "https://www.unipv.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unipv-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/2028: pre-enrolment и заявку на визу через Universitaly на программы без ограничения мест подают до 24 мая 2027 (1-е окно приёма — 12–18 ноября 2026), на программы с ограниченным доступом — до 31 августа 2027.",
+        "source_url": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/after-admission/non-eu-prospective-students",
+        "excerpt": "2027/2028 Non restricted access programs : 1st window (November 12 - November 18, 2026): May 24, 2027; … 2027/2028 is 31st August 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipv-language",
+        "field": "language",
+        "level": "all",
+        "text": "Граждане не из ЕС, живущие за границей и поступающие на программу на итальянском, сдают онлайн-тест итальянского CISIA: проходной балл — от 54/72 (сопоставимо с B2), тест стоит 35 €; не сдавший не может зачислиться.",
+        "source_url": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/after-admission/non-eu-prospective-students",
+        "excerpt": "Non-EU prospective students residing abroad who have applied for an Italian-taught program must sit the online Italian language test provided by CISIA . … The passing score is ≥ 54/72 , comparable to a B2 Italian language proficiency level … The test costs 35 euros. … Students who fail the test can not enroll.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipv-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На бакалавриат без ограничения мест сдают неотборочный тест (TOLC от CISIA или тест факультета); при неудаче зачисляют всё равно, но с учебной задолженностью (OFA).",
+        "source_url": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/after-admission/non-eu-prospective-students",
+        "excerpt": "For Bachelor's/Master's single-cycle degree courses: candidates are requested to sit a non-selective assessment, which can consist in a TOLC test provided by CISIA, or in a test organized by the Department. … In the event of test failure, it will be possible to enroll anyway but with educational debts (“O.F.A.”)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipv-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Студенты с гражданством не из ЕС могут платить по фиксированной ставке (Flat Rate) без финансовых документов: от 390 € до 4550 € в год.",
+        "source_url": "https://en.unipv.it/en/education/bachelors-and-master-degree-programs/fees-and-funding/fees/prospective-students/non-eu-students",
+        "excerpt": "International students with a non-EU citizenship have the possibility to pay the tuition fee based on the Flat Rate, without the submission of any financial documents . … It ranges from €390 to €4.550 per year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipv-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "На Foundation Year принимают после не менее 11 лет школы с аттестатом; тем, кому нужна виза, — сертификат итальянского B1 до 30 июня 2027.",
+        "source_url": "https://foundationyear.unipv.it/en/enrollment/foundation-year-program-admission-requirements",
+        "excerpt": "have completed at least 11 years of schooling , from primary school through secondary school; have obtained a secondary school diploma (final qualification) … submit a B1-level Italian language certificate by JUNE 30th 2027, only if they require a visa to enter Italy;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipv-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation Year стоит 5000 € (при освобождении от курса итальянского — 4000 €).",
+        "source_url": "https://foundationyear.unipv.it/en/enrollment/tuition-fee",
+        "excerpt": "The tuition fee for the Foundation Year Program amounts to 5.000 euros. … In case of exemption from the Italian language course, the tuition fee for the Program is of 4,000 euros",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unime",
+    "name": "Università di Messina",
+    "aliases": [
+      "University of Messina",
+      "Università degli Studi di Messina",
+      "UniME",
+      "UNIME",
+      "Мессинский университет",
+      "Университет Мессины",
+      "Messina universiteti"
+    ],
+    "country": "IT",
+    "city": "Мессина",
+    "site": "https://www.unime.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unime-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Набор 2027/2028: на англоязычные программы подают онлайн через UniME Application Portal; можно подать на предварительную оценку по двум программам; сбор — 40 € (невозвратный) за не более чем две заявки.",
+        "source_url": "https://international.unime.it/study-us/application-and-admission",
+        "excerpt": "At UniME, students are allowed to submit two pre-evaluation applications for two degree programmes (either taught in English or in Italian) . … All applications for English-taught programmes must be submitted online via the UniME Application Portal . … an application fee of €40.00 is due for the submission of a maximum of two applications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unime-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/2028 для граждан не из ЕС, которым нужна виза (бакалавриат и магистратура): 1-й раунд «Early Bird» — 1–20 декабря 2026, 2-й — 2 февраля – 19 марта 2027, 3-й — 8 апреля – 8 мая 2027.",
+        "source_url": "https://international.unime.it/study-us/application-and-admission",
+        "excerpt": "1st Call - 'Early Bird' Visa Applicants … Timeframe: From 1 December, 2026 (00:01 am CET) to 20 December, 2026 (11:59 pm CEST) ✅ 2nd Call - Visa Applicants … Timeframe: From 2 February, 2027 (00:01 am CET) to 19 March, 2027 (11:59 pm CEST) ✅ 3rd Call - Visa Applicants … Timeframe: From 8 April, 2027 (00:01 am CEST) to 8 May, 2027 (11:59 pm CEST)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unime-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для англоязычных программ нужен сертификат английского не ниже B2: IELTS от 5.5, TOEFL iBT от 72 (не старше двух лет), Cambridge B2 First или выше, PTE Academic от 59.",
+        "source_url": "https://international.unime.it/study-us/application-and-admission/english-language-requirements",
+        "excerpt": "IELTS (5.5 or higher) - valid (up to two years from the date of the test) TOEFL iBT (72 or higher) - valid (up to two years from the date of the test) Cambridge English (B2 First or higher) PTE – Pearson Test of English General, Level 3 (B2 CEFR or higher) PTE – Pearson Test of English - Academic (minimum score 59).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unime-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "С 2025/2026 плата для иностранцев зависит от группы страны происхождения; Узбекистан — в группе B (страны с доходом ниже среднего): 256 € в год (100 € + региональный сбор).",
+        "source_url": "https://international.unime.it/study-us/fees-and-fundings",
+        "excerpt": "Effective from the 2025/2026 academic year , UniME annual tuition fees for international students are determined based on their country of origin category. … Group B Lower middle income countries … Tajikistan - Tunisia - Uzbekistan - Vanuatu - Vietnam - West Bank and Gaza – Zimbabwe € 256,00 (€ 100,00 + regional tax)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unime-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "UniME Foundation Course рассчитан на иностранцев, у которых меньше 12 лет общего школьного обучения; выпускники освобождаются от вступительных тестов на бакалавриат со свободным доступом в UniME.",
+        "source_url": "https://international.unime.it/study-us/unime-foundation-course",
+        "excerpt": "Specifically designed for international applicants who have completed fewer than the 12 years of global schooling required by Italian law … UFC graduates will benefit from a direct exemption from the entry assessment tests required for admission to any open-access Bachelor’s Degree programme at the University of Messina.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unime-cost-2",
+        "field": "cost",
+        "level": "foundation",
+        "text": "Foundation Course оплачивается тремя взносами: 1000 € в течение 7 дней после письма о зачислении, затем 2000 € и 2000 € (график цикла 2026/27).",
+        "source_url": "https://international.unime.it/study-us/unime-foundation-course",
+        "excerpt": "First Instalment: €1,000 due within 7 days of receiving your official UFC Admission Letter. … Second Instalment: €2,000 due by October 5, 2026. … Third Instalment: €2,000 due by January 30, 2027.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unito",
+    "name": "Università di Torino",
+    "aliases": [
+      "University of Turin",
+      "University of Torino",
+      "Università degli Studi di Torino",
+      "UNITO",
+      "UniTo",
+      "Туринский университет",
+      "Университет Турина",
+      "Turin universiteti"
+    ],
+    "country": "IT",
+    "city": "Турин",
+    "site": "https://www.unito.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unito-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Набор 2027-2028: все, у кого иностранный документ об образовании, подают заявку на Apply@UniTo; сбор — 70 €, можно выбрать до двух программ.",
+        "source_url": "https://en.unito.it/studying-unito/international-degree-seeking-students/application-international-students",
+        "excerpt": "Academic year 2027-2028 All students holding a foreign qualification must submit their application on Apply@UniTo . … The application costs 70 euros, and you can choose up to two programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unito-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027-2028: на бакалавриат со свободным приёмом — с 19 февраля по 15 апреля 2027; для программ с ограниченным числом мест — отдельный приём на Apply@UniTo после публикации рейтингов.",
+        "source_url": "https://en.unito.it/studying-unito/international-degree-seeking-students/application-international-students",
+        "excerpt": "Call for undergraduate and 5-6 years postgraduate degree programs with free admission, open to all applicants: from 19th February to 15th April 2027 Call for undergraduate programs with a restricted number of places: a dedicated application call for qualification assessment will be available on Apply@Unito only after the rankings lists have been published",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unito-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Foundation Programme на 60 ECTS вместе с аттестатом после не менее 11 лет школы закрывает требование 12 лет обучения для поступления в итальянские вузы; стоит 2000 €.",
+        "source_url": "https://en.unito.it/studying-unito/e-learning/foundation-programme-project",
+        "excerpt": "The completion of the 60 ECTS program, together with a High School diploma (obtained in the home country after a minimum of 11 years of schooling), will enable the students to obtain the 12-year-schooling requirement, allowing them to enrol at Italian universities. … The tuition fee for the 60 ECTS program is 2.000 € .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unito-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для итальяноязычного бакалавриата со свободным приёмом граждане не из ЕС, живущие за границей (с визой), подают сертификат итальянского не ниже B2 системы CLIQ, полученный с 2024 года.",
+        "source_url": "https://en.unito.it/studying-unito/international-degree-seeking-students/application-international-students",
+        "excerpt": "If you are applying for our undergraduate or 5-6-year postgraduate degree programs with free admission taught in Italian and you are a non-EU citizen residing abroad (visa applicant), you must provide an Italian language certificate of at least B2 level obtained from 2024 onward, issued by the certification bodies under the quality system CLIQ",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unito-apply-2",
+        "field": "apply",
+        "level": "all",
+        "text": "Pre-enrolment на Universitaly обязателен только гражданам не из ЕС, живущим вне Италии, — это первый шаг к учебной визе; визу можно запрашивать после подачи pre-enrolment в срок и его подтверждения.",
+        "source_url": "https://en.unito.it/studying-unito/international-degree-seeking-students/faqs/faqs-visa-and-pre-enrolment-universitaly",
+        "excerpt": "the Universitaly pre-enrolment procedure is mandatory for non-EU applicants residing outside of Italy only, as it is the first step to obtaining a study Visa. … You can apply for a Visa only after: submitting the pre-enrolment request on Universitaly within the deadline; receiving the pre-enrolment validation .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unina",
+    "name": "Università di Napoli Federico II",
+    "aliases": [
+      "University of Naples Federico II",
+      "Federico II",
+      "Università degli Studi di Napoli Federico II",
+      "UNINA",
+      "Unina",
+      "Неаполитанский университет",
+      "Неаполитанский университет имени Фридриха II",
+      "Университет Неаполя Федерико II",
+      "Федерико II",
+      "Neapol universiteti",
+      "Napoli universiteti"
+    ],
+    "country": "IT",
+    "city": "Неаполь",
+    "site": "https://www.unina.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unina-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Пример (BSc Electrical Engineering and Information Technology, на английском): граждане не из ЕС, которым нужна виза, проходят отбор на предварительное зачисление (pre-admission) через портал Universitaly и получают pre-admission letter.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "Non-EU students who require a visa must follow a pre-admission phase, culminating in receiving a pre-admission letter (or offer letter). … Non-EU candidate students who do not already have a visa for studying in Italy must apply to be selected for pre-admission though the Universitaly web portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unina-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Пример (BSc Electrical Engineering and Information Technology): аттестат должен быть получен после не менее 12 лет доуниверситетского обучения — это подтверждает Declaration of Value из посольства или консульства.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "When the high school diploma has been issued by a non-Italian school, students must apply to embassies or consulates for a document called “Dichiarazione di Valore” or in English “Declaration of Value” where it is stated that the diploma has been obtained after at least 12 years of pre-university education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unina-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример (BSc Electrical Engineering and Information Technology): нужны 12 лет обучения, английский B2 и тест CEnT-S — минимум 9 из 45 по секциям математики, работы с текстами и данными, химии и физики. Pre-admission для граждан не из ЕС — с февраля по июнь.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "basically, the high school diploma must have required at least 12 years of pre-university education + certified English level B2 + CEnT-S with minimum score 9 out of 45 for the sections Mathematics, Reasoning on texts and data, Chemistry and Physics ) Pre-admission application (for non-EU students), open from February to June",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unina-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Пример (BSc Electrical Engineering and Information Technology): нужен английский не ниже B2 по CEFR.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "Candidate students should provide evidence of English language proficiency at B2 or higher (CEFR level).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unina-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранных студентов не из ЕС плата почти нулевая: региональный сбор 140 € в год и гербовый сбор 16 €; для студентов из ЕС (не итальянцев) — ещё 200 € в год.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "The University of Naples Federico II encourages and supports international non-EU students with very affordable (almost null) tuition fees: €140/year regional tax (compulsory) + €16,00 legal stamp (compulsory). … For EU non-Italian students, the tuition fees are €200/year (university fees)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unina-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Каждый год региональное агентство ADISURC (Кампания) объявляет конкурс на стипендии (услуги и деньги); подать можно только после окончательного очного зачисления.",
+        "source_url": "https://eeit.dieti.unina.it/index.php/admission",
+        "excerpt": "Every year , the ADISURC (Azienda per il Diritto allo Studio della Regione Campania) launches a call for applications for scholarships (services and money) for students attending university courses. … Access to scholarships requires having fully attained student status (final in presence enrollment has to be carried out).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unifi",
+    "name": "Università di Firenze",
+    "aliases": [
+      "University of Florence",
+      "Università degli Studi di Firenze",
+      "UNIFI",
+      "Unifi",
+      "Флорентийский университет",
+      "Университет Флоренции",
+      "Florensiya universiteti",
+      "Florentsiya universiteti"
+    ],
+    "country": "IT",
+    "city": "Флоренция",
+    "site": "https://www.unifi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unifi-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат граждане не из ЕС, живущие за границей, регистрируются и подают pre-enrolment на портале Universitaly: для программ без ограничения мест — до 31 июля, для программ с ограниченным доступом — по условиям конкурса.",
+        "source_url": "https://www.unifi.it/en/study-us/your-learning-path/start-your-enrolment/international-students/pre-enrolment-and-study",
+        "excerpt": "Do you want to enrol in a first cycle (bachelor’s) degree or a single cycle degree programme? Register and submit your pre‑enrolment application on the Universitaly portal. … When Unrestricted programmes: by 31 July; Programmes with restricted access: check the specific admission call.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unifi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен аттестат после не менее 12 лет обучения. При 11-летней системе можно предъявить выписку экзаменов первого курса вуза или окончить Foundation Year.",
+        "source_url": "https://www.unifi.it/en/study-us/your-learning-path/start-your-enrolment/international-students/non-eu-students",
+        "excerpt": "To enrol in a first cycle (bachelor’s) or a single-cycle degree programme, you must hold a high school diploma attesting to at least 12 years of schooling . … submit a transcript of academic records of the first-year of university exams in the case of an 11-year school system; … enrol in and complete a Foundation Year;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unifi-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для pre-enrolment нужен сертификат итальянского уровня B2 (если программа на итальянском) или сертификат английского (если на английском).",
+        "source_url": "https://www.unifi.it/en/study-us/your-learning-path/start-your-enrolment/international-students/pre-enrolment-and-study",
+        "excerpt": "B2‑level Italian language certificate (if the programme is taught in Italian); English‑language certificate (if the programme is taught in English).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unifi-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы на английском, французском или испанском Флорентийский университет принимает без официального перевода на итальянский.",
+        "source_url": "https://www.unifi.it/en/study-us/your-learning-path/start-your-enrolment/international-students/pre-enrolment-and-study",
+        "excerpt": "For the University of Florence, documents issued in English, French, or Spanish do not require an official translation into Italian.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unifi-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Живущим за границей университет автоматически назначает условный (figurativo) ISEE по уровню дохода страны; на 2026/2027: высокий доход — 75 500 €, выше среднего — 52 500 €, ниже среднего — 36 500 €, низкий — 25 500 €.",
+        "source_url": "https://www.unifi.it/en/node/7192",
+        "excerpt": "Se sei residente all’estero, l’Università assegna automaticamente un ISEE universitario figurativo. … 2026/2027 gli importi di riferimento sono: Paesi a reddito alto: 75.500 euro Paesi a reddito medio-alto: 52.500 euro Paesi a reddito medio-basso: 36.500 euro Paesi a reddito basso: 25.500 euro",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unive",
+    "name": "Università Ca' Foscari Venezia",
+    "aliases": [
+      "Ca' Foscari University of Venice",
+      "Ca' Foscari",
+      "Ca Foscari",
+      "Università Ca' Foscari",
+      "University of Venice Ca' Foscari",
+      "UNIVE",
+      "Unive",
+      "Университет Ка' Фоскари",
+      "Ка Фоскари",
+      "Венецианский университет Ка Фоскари",
+      "Ka Foskari"
+    ],
+    "country": "IT",
+    "city": "Венеция",
+    "site": "https://www.unive.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unive-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Набор 2027/2028: на бакалавриат подают с 4 февраля 2027 через платформу apply.unive.it (заявки по почте не принимают); окончательные сроки зависят от гражданства и нужна ли виза. Сбор за заявку — 30 €.",
+        "source_url": "https://www.unive.it/web/en/21814/assessment-of-international-qualifications",
+        "excerpt": "from 4 February 2027 for bachelor’s degree programmes; final deadlines vary based on an applicant’s citizenship and whether they require a study visa How to apply : by filling out an application via the online application platform apply.unive.it (applications submitted via email are never accepted). … a non-refundable , o ne-time application fee of € 30.00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unive-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно не менее 12 лет обучения. При аттестате после 10–11 лет недостающие годы закрывают зачётками 1–2 курсов вуза, Foundation Year в итальянском вузе или профильным послесредним образованием.",
+        "source_url": "https://www.unive.it/web/en/21812/entry-requirements-for-applicants-with-an-international-qualification",
+        "excerpt": "minimum of 12 years of schooling … applicants whose secondary school leaving qualification was awarded after only 10 or 11 years of schooling must bridge the 1- or 2-year gap … Final qualification from an Italian university attesting the completion of a Foundation Year programme designed to compensate for the missing year of schooling",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unive-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Некоторые программы используют вступительный тест; платный тест Selexi нужен на бакалавриат Philosophy, International and Economic Studies.",
+        "source_url": "https://www.unive.it/web/en/21814/assessment-of-international-qualifications",
+        "excerpt": "Entry tests : some degree programmes make use of an entry test. … Programmes requiring an entry test fee : Bachelor’s degrees : Philosophy, International and Economic Studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unive-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Граждане не из ЕС, получившие письмо о допуске (letter of eligibility), проходят pre-enrolment на Universitaly; в цикле 2026/2027 срок был до 30 сентября 2026.",
+        "source_url": "https://www.unive.it/web/en/21813/pre-enrolment-and-visa-application",
+        "excerpt": "Non-EU candidates who receive the letter of eligibility for enrolment in a bachelor’s or master’s degree program must complete the pre-enrolment procedure by logging in to the Universitaly portal … The deadline for sending the application on Universitaly for 2026/2027 academic year has been set on September 30th, 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unive-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "2026/2027: студенты бакалавриата и магистратуры с гражданством страны не из ЕС, не относящейся к двум особым категориям (ОЭСР и страны с низким индексом развития), платят фиксированно 1300 € в год, включая региональный сбор 192 € и гербовый сбор 16 €.",
+        "source_url": "https://www.unive.it/pag/50473/?L=1",
+        "excerpt": "If you are a student enrolled in a Bachelor’s or Master’s degree programme with citizenship of a non-EU country not belonging to the first two categories, you are subject to a flat tax of 1,300 EUR for the 2026/2027 academic year. … All the amounts indicated above include regional tax for the right to study of 192.00 EUR as well as 16 EUR in stamp duty.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unive-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Студенты с гражданством не из ЕС могут подать на региональную стипендию (по конкурсу 2026/2027) и получать скидки за успеваемость, независимо от ISEE.",
+        "source_url": "https://www.unive.it/pag/50473/?L=1",
+        "excerpt": "If you are student with non-EU citizenship you can, anyway, apply to: request a regional scholarship according to the procedures and deadlines established by the call for Regional Scholarship year 2026/2027; receive further reductions which are provided for all enrolled students, regardless of their ISEE, if you meet the merit requirements.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unimib",
+    "name": "Università di Milano-Bicocca",
+    "aliases": [
+      "University of Milano-Bicocca",
+      "Milano-Bicocca",
+      "Milano Bicocca",
+      "Università degli Studi di Milano-Bicocca",
+      "Bicocca University",
+      "UNIMIB",
+      "Unimib",
+      "Университет Милано-Бикокка",
+      "Миланский университет Бикокка",
+      "Бикокка",
+      "Bikokka"
+    ],
+    "country": "IT",
+    "city": "Милан",
+    "site": "https://www.unimib.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unimib-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавриата нужен аттестат после не менее 12 лет обучения с официальным переводом на итальянский или английский; с набора 2027/2028 действуют особые требования в зависимости от страны получения документа.",
+        "source_url": "https://en.unimib.it/study/information-international-students/access-students-international-qualification",
+        "excerpt": "Starting from the 2027/2028 Academic Year, specific entry requirements will apply to international students … Final diploma of upper secondary school , obtained after at least 12 years of schooling, accompanied by an official translation in Italian or English;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimib-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для англоязычных программ гражданам не из ЕС с визой нужен английский B2; принимают, например, IELTS Academic от 5.5, TOEFL iBT от 72, PTE Academic от 59.",
+        "source_url": "https://en.unimib.it/study/information-international-students/access-students-international-qualification",
+        "excerpt": "FOR COURSES TAUGHT IN ENGLISH: e) For non-EU candidates requiring a visa, certificate of Level B2 knowledge of the English language. … IELTS Academic (5.5 or higher) … TOEFL iBT (score 72 or higher) … Pearson Test of English Academic (Score 59 or higher)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimib-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на итальянском гражданам не из ЕС с визой нужен сертификат итальянского B2; тест можно сдать и онлайн — CISIA TEST ITA L-2 @HOME.",
+        "source_url": "https://en.unimib.it/study/information-international-students/access-students-international-qualification",
+        "excerpt": "FOR COURSES TAUGHT IN ITALIAN: e) For non-EU candidates requiring a visa, certificate of Level B2 knowledge of the Italian language. … It is also possible to take the Italian language proficiency test online through CISIA TEST ITA L-2 @HOME .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimib-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Пример (научные программы с ограниченным набором, цикл 2026/2027, для граждан не из ЕС, живущих за границей): заявка на apply.unimib.it с 18 февраля до 31 марта 2026 (12:00), тест — до 27 марта 2026.",
+        "source_url": "https://www.unimib.it/sites/default/files/2026-03/Bando%20LT%20Scienze%20-%20VISA%20SEEKER_DEF.docx.pdf",
+        "excerpt": "Apply for the degree programme of interest via the platform for students with a foreign qualification: https://apply.unimib.it/ from 18 February 2026: … submit the application by clicking on the \"Submit\" button by 31 March 2026 (12:00 p.m. … Take the test by 27 March 2026",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unimib-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример (цикл 2026/2027): TOLC-B — Biotechnologies и Biological Sciences, TOLC-S — Computer Science, CEnT-S, TOLC-S или English TOLC-I — Physical Sciences for Innovative Technologies.",
+        "source_url": "https://www.unimib.it/sites/default/files/2026-03/Bando%20LT%20Scienze%20-%20VISA%20SEEKER_DEF.docx.pdf",
+        "excerpt": "TOLC-B (for Biotechnology and Biological Sciences) … TOLC-S (for Computer Science) … CEnT-S or TOLC-S or English TOLC-I (for Physical Sciences for Innovative Technologies)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-tor-vergata",
+    "name": "Università di Roma Tor Vergata",
+    "aliases": [
+      "University of Rome Tor Vergata",
+      "Tor Vergata",
+      "Università degli Studi di Roma Tor Vergata",
+      "Rome Tor Vergata",
+      "Uniroma2",
+      "Тор Вергата",
+      "Римский университет Тор Вергата",
+      "Университет Тор Вергата",
+      "Tor Vergata universiteti"
+    ],
+    "country": "IT",
+    "city": "Рим",
+    "site": "https://web.uniroma2.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-tor-vergata-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BA Global Governance (на английском), набор 2027/2028: четыре раунда заявок — 13.11–09.12.2026, 11.12.2026–21.01.2027, 26.01–06.04.2027 и четвёртый — до 3 июня 2027.",
+        "source_url": "https://economia.uniroma2.it/ba/globalgovernance/how-to-apply/",
+        "excerpt": "between November 13 th 2026 and December 9 th 2026 (FIRST CALL) between December 11 th 2026 and January 21 st 2027 (SECOND CALL) between January 26 th 2027 and April 6 th 2027 (THIRD CALL) between April 10 th 2026 and June 3 rd 2027 (FOURTH CALL)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "BA Global Governance, набор 2027/2028: 204 места на первом курсе, из них 75 — для граждан не из ЕС, живущих за границей и нуждающихся в визе.",
+        "source_url": "https://economia.uniroma2.it/ba/globalgovernance/admission-procedure-in-brief/",
+        "excerpt": "For the 2027/2028 academic year, the University of Rome Tor Vergata (Department of Economics and Finance) announces a selection procedure for 204 places (*) in the first year of the English-taught Bachelor's Degree Programme in Global Governance … b) 75 places for non-EU citizens residing abroad who require a visa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "BA Global Governance: в каждом раунде — оценка документов и устное собеседование на английском (до 60 баллов); на собеседование приглашают только набравших не меньше 24/40 за документы. Требование к английскому — B2.",
+        "source_url": "https://economia.uniroma2.it/ba/globalgovernance/how-to-apply/",
+        "excerpt": "Only applicants scoring at least 24/40 in the documentary assessment will be invited to interview. … Oral interview — up to 60 points The interview is held in English. … (entry requirement: B2).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BA Global Governance: студенты с доходом за рубежом, к которым неприменим ISEE, могут платить фиксированный взнос 4500 € в год.",
+        "source_url": "https://economia.uniroma2.it/ba/globalgovernance/tuition-fees/",
+        "excerpt": "Bachelor's degree in Global Governance (held in English) The students with income abroad, to whom the ISEE is inapplicable in compliance with the Italian regulation, can choose to pay a yearly flat-tax contribution of &euro; 4.500,00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc Engineering Sciences (на английском), набор 2027/2028: кандидаты, которым нужна учебная виза, подают в одно из двух окон — 11–29 января 2027 или 12–30 апреля 2027.",
+        "source_url": "https://engineering-sciences.uniroma2.it/how-to-apply-menu/call-for-applications-2027-2028/",
+        "excerpt": "Candidates who need a student visa and hold an EU or non-EU school qualification. … C – First window 11–29 January 2027 Same category as above. … C – Second window 12–30 April 2027 Important – Procedure C: Candidates who need a student visa may apply to only ONE of the two available application windows.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Engineering Sciences: нужен сертификат английского (IELTS, TOEFL iBT, Cambridge и др.) минимум уровня B2; носители языка и учившиеся на английском освобождаются.",
+        "source_url": "https://engineering-sciences.uniroma2.it/how-to-apply-menu/call-for-applications-2027-2028/",
+        "excerpt": "Cambridge English Language Assessment IELTS Trinity College London ETS TOEIC TOEFL iBT … Minimum level required: B2 (Upper Intermediate). … Candidates whose native language is English or whose language of instruction is English do not need to submit an English language certificate.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-tor-vergata-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии и жильё студенты могут запросить в региональном агентстве Laziodisco.",
+        "source_url": "https://economia.uniroma2.it/ba/globalgovernance/scholarships-2/",
+        "excerpt": "Students can apply for scholarships and accommodation at the student financial aid service - Laziodisco .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-luiss",
+    "name": "LUISS Guido Carli",
+    "aliases": [
+      "Luiss",
+      "LUISS University",
+      "Luiss Guido Carli University",
+      "Libera Università Internazionale degli Studi Sociali Guido Carli",
+      "Луисс",
+      "ЛУИСС",
+      "Университет LUISS",
+      "Университет Луисс",
+      "Luiss universiteti"
+    ],
+    "country": "IT",
+    "city": "Рим",
+    "site": "https://www.luiss.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-luiss-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Граждане стран вне ЕС/Шенгена поступают на бакалавриат и в единый цикл по праву через отдельный отбор: Luiss Test или отбор по международным сертификатам.",
+        "source_url": "https://www.luiss.it/en/orientation-and-admissions/admission-procedures/admission-bachelors-and-masters-degree-programs-law/extra-euextra-schengen-students",
+        "excerpt": "If you are a citizen of a Extra-EU or Extra-Schengen country, you can gain admission to the Bachelor's and Single-Cycle Master's Degree Programmes in Law through a dedicated selection process: the Luiss Test or selection based on international qualifications .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-luiss-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Набор 2027/2028, отбор по сертификатам для граждан вне ЕС/Шенгена: SAT от 1200/1600, LSAT от 160/180, ACT от 25/36, IB от 36/45; баллы SAT, LSAT и ACT — не старше 3 лет.",
+        "source_url": "https://www.luiss.it/en/guidance-and-admissions/admissions-procedures/admissions-to-undergraduate-and-single-cycle-law-degrees/non-eu-schengen-students/direct-admissions-with-qualifications-to-undergraduate-and-master%27s-degree-programmes-non-eu-students",
+        "excerpt": "Applications are now open for the 2027/2028 Selection with Certifications … SAT Minimum score required: 1200/1600 Find out more about the SAT LSAT Minimum score required: 160/180 ACT Minimum score required: 25/36 IB Diploma or IB Predicted Grade Minimum score required: 36/45 … SAT, LSAT, and ACT scores must have been issued within the past 3 years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-luiss-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027/2028 для граждан вне ЕС/Шенгена: заявка — до 10 февраля 2027; Luiss Test — онлайн с 22 по 26 февраля 2027, один раз и на одну программу; сбор за участие — 150 €.",
+        "source_url": "https://www.luiss.it/en/orientation-and-admissions/admission-procedures/admission-bachelors-and-masters-degree-programs-law/extra-euextra-schengen-students/admission-test-bachelors-degree-programmes-and-single-cycle-masters-degree-programmes-law-extra-euextra-schengen-students",
+        "excerpt": "submit your application by 10 February 2027 . … The test will take place from 22 to 26 February 2027 , on the date and at the time selected when booking. … You can take the test only once and for only one degree programme … pay the participation fee of €150",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-luiss-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Luiss Test — онлайн-тест с прокторингом по образцу SAT: логика, решение задач и математика; на программы на английском проводится на английском.",
+        "source_url": "https://www.luiss.it/en/orientation-and-admissions/admission-procedures/admission-bachelors-and-masters-degree-programs-law/extra-euextra-schengen-students/admission-test-bachelors-degree-programmes-and-single-cycle-masters-degree-programmes-law-extra-euextra-schengen-students",
+        "excerpt": "The Luiss Test is an online assessment consisting of psycho-aptitude questions inspired by the SAT model , designed to evaluate skills in logical reasoning, problem-solving, and mathematics . … for those taught in English, it will be conducted in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-luiss-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "2027/2028: единая плата за первый курс бакалавриата — 15 000 € в год; принятые бронируют место до 4 мая 2027 первым невозвратным взносом 5000 €.",
+        "source_url": "https://www.luiss.it/en/orientation-and-admissions/admission-procedures/admission-bachelors-and-masters-degree-programs-law/extra-euextra-schengen-students/admission-test-bachelors-degree-programmes-and-single-cycle-masters-degree-programmes-law-extra-euextra-schengen-students",
+        "excerpt": "You must reserve your place by 4 May 2027 by paying the first instalment of €5,000, which is non-refundable. … The single annual tuition fee for the 2027/2028 academic year is €15,000 for the first year of the Bachelor's Degree Programmes and the Single-Cycle Master's Degree Programme in Law.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-luiss-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "На 2027/2028 объявлен конкурс на 50 стипендий для граждан вне ЕС/Шенгена, принятых по отдельной процедуре на первый курс бакалавриата или единого цикла.",
+        "source_url": "https://www.luiss.it/en/orientation-and-admissions/incentives-and-support/exemptions-and-scholarships/exemptions-and-scholarships-prospective-students/luiss-scholarships-prospective-students-bachelors-and-single-cycle-masters-degrees/scholarships-students-who-are-non-eu-and-non",
+        "excerpt": "Call for applications for 50 scholarships to students with a non-EU or non-Schengen citizenship, admitted through the extra-EU admission procedure to the first year of a Bachelor's Degree or Single-Cycle Master's Degree Programme for the 2027/2028 a.y.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-cattolica",
+    "name": "Università Cattolica del Sacro Cuore",
+    "aliases": [
+      "Catholic University of the Sacred Heart",
+      "Università Cattolica",
+      "Cattolica",
+      "UCSC",
+      "Unicatt",
+      "Католический университет Святого Сердца",
+      "Католический университет Милана",
+      "Университет Каттолика",
+      "Каттолика",
+      "Kattolika universiteti"
+    ],
+    "country": "IT",
+    "city": "Милан",
+    "site": "https://www.unicatt.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-cattolica-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужно не менее 12 лет обучения в сумме; если учился в системе не из ЕС, последние 2 года школы должны быть пройдены в одной национальной системе.",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-entry-requirements",
+        "excerpt": "Have at least 12 years of total education . … If you studied in a non-EU education system, your final 2 years of secondary school must be completed within the same national system.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Заявку оценивают по школьным оценкам (особенно по математике); приоритет — у абитуриентов со средним баллом от 75% (например, GPA 3.0 в американской системе, 31 балл IB).",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-entry-requirements",
+        "excerpt": "Your high school grades , especially in Mathematics Your overall academic performance You will be considered a priority applicant if your transcript shows: A minimum GPA of 75% or higher at the time of applying This is equal, for example, to: CCC at A-levels 31 points in the IB Diploma ( see IB admission policy ) 13 points in the French Baccalaur&eacute;at GPA of 3.0 in the US curriculum",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT/ACT (или Cattolica Admission Test) обязательны, если в последние два класса не было математики, и для американского/канадского аттестата. Минимум: SAT — 560 в каждой секции, ACT — 23 (Composite и Math); суперскор не принимают.",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-entry-requirements",
+        "excerpt": "Required minimum scores are: SAT : 560 in each section ACT : 23 for both the Composite score and the Math section Important: Superscores are not accepted. … You must submit SAT/ACT scores or take the Cattolica Admission Test if: You did not study Math in your final two years of high school You have an American or Canadian high school diploma",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного бакалавриата (2027/2028) нужен английский не ниже B2: IELTS Academic 6.0, TOEFL iBT 4.5 или 84, Cambridge 173, PTE Academic 65.",
+        "source_url": "https://international.unicatt.it/ucscinternational-undergraduate-programmes-english-language-proficiency-requirement-undergraduate-degree-programmes",
+        "excerpt": "Requirement for English-Taught Undergraduate Programmes (2027/2028) … IELTS Academic (UKVI and one-skill retake accepted) Cambridge 6.0 B2 … ETS – Code 2605 4.5 or 84 B2 … Cambridge 173 B2-C2 PTE Academic Pearson 65 B2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Пример — BSc International Business Management, набор 2027/2028: Round 1 — с 4 ноября 2026 по 17 февраля 2027 (рекомендуют гражданам не из ЕС, которым нужна виза); Round 2 — 18 февраля – 5 мая 2027, только если останутся места.",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-application-timeline-12846",
+        "excerpt": "We strongly recommend applying in Round 1 , especially if you are a non-EU student who needs a study visa. … Round 1 All international applicants 4 November 2026 17 February 2027 8 weeks after deadline. … 18 February 2027 5 May 2027 8 weeks after deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Пример — бакалавриат Criminology: плата зависит от того, где получен доход семьи, а не от гражданства; при доходе вне ЕС — фиксированно 8800 € в год.",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-tuition-fees-and-scholarships",
+        "excerpt": "payment plans for students applying to 3-year Bachelor’s Degree in Criminology The tuition structure is not based on citizenship, but on where the student’s family income is produced. … If your family's income is produced outside the European Union and associated states , the tuition fee is a flat rate of &euro; 8,800 per year .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-cattolica-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "При доходе семьи вне ЕС можно при подаче заявки запросить UCSC International Scholarship — она снижает плату до 5900 € в год и продлевается автоматически.",
+        "source_url": "https://international.unicatt.it/ucscinternational-admission-and-tuition-tuition-fees-and-scholarships",
+        "excerpt": "You can apply for the UCSC International Scholarship during the online application. … This scholarship provides a reduction on the full tuition fee, lowering it to &euro; 5,900 per year . … This scholarship is automatically renewed each year",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unisi",
+    "name": "Università di Siena",
+    "aliases": [
+      "University of Siena",
+      "Università degli Studi di Siena",
+      "UNISI",
+      "Unisi",
+      "Сиенский университет",
+      "Университет Сиены",
+      "Siena universiteti",
+      "Siyena universiteti"
+    ],
+    "country": "IT",
+    "city": "Сиена",
+    "site": "https://www.unisi.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unisi-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают через платформу apply.unisi.it: не больше 3 программ за учебный год, за каждую — отдельный невозвратный сбор (сумма указана на портале); освобождения от сборов нет, кроме стипендиальных программ.",
+        "source_url": "https://admission.unisi.it/?p=1204",
+        "excerpt": "Submitting an application for admission and accessing services through the apply.unisi.it platform require payment of the fees listed below. … Fee waivers are not available, except through the scholarships and funding programmes listed on the Scholarship web page. … You can apply to a maximum of 3 degree programs per academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unisi-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027/2028: по общему календарю гражданам не из ЕС, которым нужна виза, — до 5 мая 2027 (летний набор для них не предусмотрен); на Economics and Management для них — с 18 декабря 2026 до 5 апреля 2027.",
+        "source_url": "https://admission.unisi.it/?p=3003",
+        "excerpt": "General Admission Calendar Non-EU, Visa Non-EU, No Visa European / EU-Equated Winter Intake Summer Intake Until May 5, 2027 Not Allowed … Economics and Management There are 3 alternative admission pathways … Non-EU, Visa Non-EU, No Visa European / EU-Equated From December 18, 2026 until April, 5 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unisi-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "На бакалавриат нужно 12 лет обучения и аттестат; на годичный Foundation Course принимают после 11 лет обучения и аттестата.",
+        "source_url": "https://admission.unisi.it/?p=1160",
+        "excerpt": "Foundation Courses 1 11 years of schooling + High School Diploma (final title) … Bachelor’s Degrees (1st Cycle Degree) 3 12 years of schooling + High School Diploma (final title)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unisi-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для программ на английском нужен английский не ниже B2.",
+        "source_url": "https://admission.unisi.it/?p=1944",
+        "excerpt": "For programmes taught in English , fluency in the language is required and a minimum B2 level English proficiency is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unisi-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии по доходу и успеваемости даёт региональное агентство DSU Toscana (с бесплатной столовой и, при наличии мест, жильём); заявки ведёт само агентство, не университет.",
+        "source_url": "https://admission.unisi.it/?p=1218",
+        "excerpt": "DSU Toscana, the regional student welfare service in Tuscany, awards scholarships through a competition based on specific income and merit criteria. … Scholarship winners receive free access to the dining services of DSU Toscana (university canteen) and are entitled to free accommodation (subject to availability). … The scholarship application, selection, and evaluation processes are managed entirely by DSU Toscana.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unicam",
+    "name": "Università di Camerino",
+    "aliases": [
+      "University of Camerino",
+      "Università degli Studi di Camerino",
+      "UNICAM",
+      "Unicam",
+      "Университет Камерино",
+      "Камеринский университет",
+      "Kamerino universiteti"
+    ],
+    "country": "IT",
+    "city": "Камерино",
+    "site": "https://www.unicam.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unicam-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/28: предварительная оценка (pre-admission) открыта только для граждан не из ЕС — заявка до 31 марта 2027; оценка занимает примерно 3–4 недели.",
+        "source_url": "https://international.unicam.it/admissions/pre-admissions-2027-2028",
+        "excerpt": "The Call for Pre-Admission is now open for Non-EU students only. … PRELIMINARY EVALUATION APPLICATION FOR PRE-ADMISSION - ACADEMIC YEAR 27/28 (deadline 31 March 2027) Estimated period for the evaluation: 3/4 weeks",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unicam-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "За заявку на предварительную оценку платят невозвратный сбор 20 €; сама оценка не включает никакой стипендии.",
+        "source_url": "https://international.unicam.it/admissions/pre-admissions-2027-2028",
+        "excerpt": "(The preliminary evaluation DOES NOT include any kind of scholarship) … Submit your application and pay the fee of 20€. … The application fee is non-refundable .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unicam-english",
+        "field": "english",
+        "level": "all",
+        "text": "Подать на предварительную оценку можно и без сертификата Cambridge, IELTS или TOEFL: B2 «настоятельно рекомендован, но не обязателен»; по закону нужен минимум B2, хотя может быть принят и B1.",
+        "source_url": "https://international.unicam.it/admissions/faq",
+        "excerpt": "By law it is required a proficiency at level min B2, even though a B1 could be accepted. … A certified English proficiency at level B2 is warmly recommended but NOT MANDATORY. … It is possible to apply for pre-admission even without one of the following certificates: Cambridge, IELTS, TOEFL.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unicam-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужна Dichiarazione di Valore из итальянского посольства, где указано, что аттестат получен после не менее 12 лет обучения.",
+        "source_url": "https://international.unicam.it/admissions/faq",
+        "excerpt": "\"Dichiarazione di Valore” document (Declaration of Validity), issued by the Italian Diplomatic Authority in the country where the diploma was awarded, in which it is specified that the Diploma has been conferred following completion of a minimum of 12 years of education.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unicam-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "2026-27: для граждан не из ЕС и не из стран ОЭСР полная плата — 556 € в год; по запросу её могут рассчитать по ISEE-U parificato.",
+        "source_url": "https://international.unicam.it/admissions/tuition-fees-2026-27",
+        "excerpt": "Non-EU and extra-OCSE CITIZENS The total tuition fee amount is €5 56 … Upon request, the total amount of tuition fee could be calculate on the basis of ISEE-U parificato",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unicam-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии ежегодно даёт региональное агентство ERDIS — по успеваемости и доходу семьи; они покрывают питание, жильё и плату за обучение. Конкурс объявляют в июле на erdis.it.",
+        "source_url": "https://international.unicam.it/admissions/faq",
+        "excerpt": "Scholarships are awarded yearly by ERDIS (Regional Agency for the Entitlement to Higher Education) on the basis of merit and family income and cover food, lodging and tuition fees. … The scholarship call is announced in July at www.erdis.it",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unige",
+    "name": "Università di Genova",
+    "aliases": [
+      "University of Genoa",
+      "University of Genova",
+      "Università degli Studi di Genova",
+      "UniGe",
+      "UNIGE",
+      "Генуэзский университет",
+      "Университет Генуи",
+      "Genuya universiteti"
+    ],
+    "country": "IT",
+    "city": "Генуя",
+    "site": "https://unige.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unige-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "UniGeApply, осенняя сессия для абитуриентов, которым нужна виза: сбор 30 € за одну-две заявки (максимум две), заявку можно подать только после оплаты.",
+        "source_url": "https://unige.it/en/internazionale/iscrizioni-internazionali/unigeapply",
+        "excerpt": "Number of applications per candidate: 1 to 2 (maximum) assessment requests. … Student visa applicants (fall session): 30 euros (fixed fee for a maximum of two applications) Advance payment: applications can only be submitted after payment has been made;",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unige-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Набор 2027/28, осенняя сессия для визовых абитуриентов: открыта с 14 декабря 2026; оплата — до 26 марта 2027 (12:00), подача заявок — до 31 марта 2027 (12:00); результат — до 28 мая 2027.",
+        "source_url": "https://unige.it/en/internazionale/iscrizioni-internazionali/unigeapply",
+        "excerpt": "Fall session - selection for visa applicant students 14th December 2026 Payments: 26th March 2027, 12:00 p.m. … Application submissions: 31st March 2027, 12:00 p.m. … Deadline to receive the outcome: Fall session – visa applicant selection: 28th May 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unige-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Англоязычный бакалавриат (2027/28): нужно не менее 12 лет обучения в сумме; если аттестат ещё не получен, его нужно получить до 15 августа 2027.",
+        "source_url": "https://unige.it/en/non-eu-students-residence-abroad-foreign-diploma/imperia",
+        "excerpt": "Total schooling of at least 12 years. … If in the process of obtaining: the qualification must be obtained by 15th August 2027, always include the expected date of achievement of the qualification in the documentation submitted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unige-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычного бакалавриата итальянский не нужен; английский — уровень B2 или справка, что обучение шло на английском (MOI).",
+        "source_url": "https://unige.it/en/non-eu-students-residence-abroad-foreign-diploma/imperia",
+        "excerpt": "Knowledge of the Italian language is not required (for courses taught in English). … The English language proficiency level is B2 or a certificate attesting that English has been the medium of instruction (MOI).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unige-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для оценки на англоязычный бакалавриат указан тест: CEnT (CISIA English Test), TOLC, SAT или ACT.",
+        "source_url": "https://unige.it/en/non-eu-students-residence-abroad-foreign-diploma/imperia",
+        "excerpt": "Assessment test: CEnT (CISIA English Test) or Cisia On Line Test (TOLC) or Scholastic Assessment test (SAT) or American College Testing (ACT).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-unipr",
+    "name": "Università di Parma",
+    "aliases": [
+      "University of Parma",
+      "Università degli Studi di Parma",
+      "UNIPR",
+      "Unipr",
+      "Пармский университет",
+      "Университет Пармы",
+      "Parma universiteti"
+    ],
+    "country": "IT",
+    "city": "Парма",
+    "site": "https://www.unipr.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-unipr-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Иностранцы, которым нужна учебная виза, подают на бакалавриат и магистратуру (на итальянском и английском) через портал apply.unipr.it; сбор за заявку — 30 €; советуют подавать как можно раньше из-за ограниченного числа мест.",
+        "source_url": "https://apply.unipr.it/",
+        "excerpt": "Candidates are encouraged to apply as early as possible due to limited seat availability … Apply through this portal only if: you are an international student who need a Study Visa you are interested in a Bachelor’s Degree or a Master’s Degree program both in Italian and in English language … Pay the required application fee (30 euro)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipr-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Цикл 2026-2027: приём на бакалавриат и единый цикл (на итальянском и английском) для граждан не из ЕС, которым нужна виза, шёл с 24 февраля по 24 апреля 2026; программы с ограниченным набором в этот конкурс не входят.",
+        "source_url": "https://www.unipr.it/en/notizie/corsi-triennali-e-ciclo-unico-aperta-la-call-2026-2027-studentesse-e-studenti-extra-ue-che",
+        "excerpt": "The call for applications for admission to bachelor's and single-cycle degree courses (taught in Italian or English) for the 2026-2027 academic year is open from 24 February to 24 April 2026 for non-EU students requiring a visa All courses with limited admission will not be included in this call.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipr-tests",
+        "field": "tests",
+        "level": "all",
+        "text": "Вступительный тест есть на Medicine and Surgery (на итальянском и английском), на всех программах по медицинским профессиям и на магистратуре Business administration; после зачисления нужен pre-enrolment на Universitaly в срок, указанный университетом.",
+        "source_url": "https://www.unipr.it/en/students-and-students-extra-ue",
+        "excerpt": "Medicine and surgery (both in Italian and in English), all the health professions degree courses and the second-cycle degree course in Business administration provide an admission test. … Upon admission applicants are required to submit their pre-enrollment application on Universitaly portal within the deadline communicated by the University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipr-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Первый взнос — 156 € (региональный и гербовый сборы); годовая плата — от 0 до примерно 2000 € в зависимости от финансового положения и направления.",
+        "source_url": "https://www.unipr.it/en/tasse-borse-di-studio-e-agevolazioni-studenti-e-studentesse-internazionali",
+        "excerpt": "first instalment or administration fee : 156 euros (regional tax and stamp duty) annual tuition fees (personalized tuition fee): from 0 to about 2000 euros, depending on financial situation and area of study",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-unipr-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендии, жильё и снижение платы в Эмилии-Романье даёт региональное агентство Er.go совместно с университетом.",
+        "source_url": "https://www.unipr.it/en/tasse-borse-di-studio-e-agevolazioni-studenti-e-studentesse-internazionali",
+        "excerpt": "In Emilia-Romagna the Regional Authority for Higher Education Rights is called Er.go Er.go and the University of Parma jointly administer benefits for students, including scholarship, accommodation and reduced university fees.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-univr",
+    "name": "Università di Verona",
+    "aliases": [
+      "University of Verona",
+      "Università degli Studi di Verona",
+      "UNIVR",
+      "Univr",
+      "Веронский университет",
+      "Университет Вероны",
+      "Verona universiteti"
+    ],
+    "country": "IT",
+    "city": "Верона",
+    "site": "https://www.univr.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-univr-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Цикл 2026/2027: для программ без вступительного теста pre-enrolment на Universitaly — до 30 июня 2026. Для граждан не из ЕС, живущих вне ЕС, зачисление на бакалавриат со свободным доступом продлено до 31 января 2027.",
+        "source_url": "https://www.univr.it/en/our-services/international-degree-seeking-students",
+        "excerpt": "The enrolment deadline is extended to 31 January 2027 for non-EU citizens not residing in an EU country who are applying to open-access Bachelor's degree or Combined Bachelor's + Master's degree programmes … For all other Bachelor's and Master's degree programmes, the pre-enrolment application through the online procedure on the UNIVERSITALY portal must be submitted by 30 June 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-univr-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для зачисления на бакалавриат нужен заверенный школьный аттестат после не менее 12 лет обучения с официальным переводом на итальянский или английский и Declaration of Value.",
+        "source_url": "https://www.univr.it/en/students-from-abroad",
+        "excerpt": "Documents required for enrollment in a Bachelor's degree : Authentication of secondary school qualification (obtained after a minimum of 12 years of schooling), along with official Italian or English translation and Declaration of value.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-univr-language",
+        "field": "language",
+        "level": "all",
+        "text": "На программы на итальянском граждан не из ЕС зачисляют только после теста итальянского; от теста освобождает сертификат итальянского B2 признанных центров. Для международных программ на английском тест итальянского не нужен.",
+        "source_url": "https://www.univr.it/en/students-from-abroad",
+        "excerpt": "The “ international programmes ” are entirely taught in English or other Languages, no Italian language test is required . … The enrolment of Non-EU students in other programmes is subject to successfully completing the Italian language test . … Those who hold a B2 level Italian language proficiency certificate issued by one of the following institutes are exempt from taking the test",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-univr-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Пример (бакалавриат Economics, Firms and International Markets): поступление по тесту TOLC-E (регистрация на сайте CISIA, сбор 35 €); мест для студентов не из ЕС — 2.",
+        "source_url": "https://corsi.univr.it/?ent=cs&id=1303&lang=en&menu=Iscriversi&tab=ComeIscriversi",
+        "excerpt": "studenti extra UE: 2 posti … Step 1 – Register for and take the TOLC-E test … Register for the TOLC-E test on the CISIA website (you will be asked to pay a registration fee of &euro;35)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "it-units",
+    "name": "Università di Trieste",
+    "aliases": [
+      "University of Trieste",
+      "Università degli Studi di Trieste",
+      "Университет Триеста",
+      "Триестский университет",
+      "Triest universiteti"
+    ],
+    "country": "IT",
+    "city": "Триест",
+    "site": "https://www.units.it",
+    "domains": [],
+    "facts": [
+      {
+        "id": "it-units-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для бакалавриата и интегрированной магистратуры нужен аттестат после не менее 12 лет обучения, дающий у себя в стране доступ к похожим программам вузов; в отдельных случаях могут запросить сравнительную справку CIMEA.",
+        "source_url": "https://portale.units.it/en/international/destination-units/degree-seekers/documents",
+        "excerpt": "High-school diploma or equivalent qualification obtained after at least 12 years of schooling, providing access to university degree courses in home country similar to that chosen in Italy; in special cases, a CIMEA statement of comparability of the qualification may be requested.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-units-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы не на итальянском или английском нужно перевести на итальянский или английский; Declaration of Value из итальянского посольства не требуется.",
+        "source_url": "https://portale.units.it/en/international/destination-units/degree-seekers/documents",
+        "excerpt": "All diplomas and certificates issued in languages other than Italian or English must be translated into Italian or English . … There is no need for a declaration of value ( dichiarazione di valore ) issued by the Italian diplomatic representations abroad.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-units-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на итальянском нужен сертификат итальянского не ниже B2 (CELI, CILS, PLIDA, CLIQ).",
+        "source_url": "https://portale.units.it/en/international/destination-units/degree-seekers/documents",
+        "excerpt": "If you enrol in a degree course taught in Italian: any B2-level Italian proficiency certificates or higher (CELI, CILS, PLIDA, CLIQ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "it-units-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Визовым абитуриентам: сначала оценка документов университетом, и только после положительного результата — pre-enrolment на Universitaly с загрузкой документов в срок; ответ UniTS приходит через Universitaly. Информация об оценке на 2027-2028 появится позже.",
+        "source_url": "https://portale.units.it/en/international/destination-units/degree-seekers/pre-enrollment-visa-applicants",
+        "excerpt": "2027-2028 will be online soon. … Pre-enrol on UniversItaly Only after you received a positive assessment, l og in to or register on the relevant webpage if you have not yet done so, and complete the procedure by uploading the required documents within the given deadlines . … Wait for the outcome of the evaluation from UniTS, who will respond through UniversItaly.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

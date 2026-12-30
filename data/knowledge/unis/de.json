@@ -1,0 +1,2054 @@
+[
+  {
+    "key": "de-tum",
+    "name": "Technical University of Munich (TUM)",
+    "aliases": [
+      "TUM",
+      "TU München",
+      "TU Munich",
+      "Technische Universität München",
+      "Technical University of Munich",
+      "TU Muenchen",
+      "Мюнхенский технический университет",
+      "Технический университет Мюнхена",
+      "ТУ Мюнхен",
+      "Myunxen texnika universiteti"
+    ],
+    "country": "DE",
+    "city": "Мюнхен",
+    "site": "https://www.tum.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tum-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат онлайн через портал TUMonline; с иностранным аттестатом нужна предварительная проверка документов (VPD) от uni-assist.",
+        "source_url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+        "excerpt": "The first step is the online application via our portal TUMonline . … the required documents include: your higher education entrance qualification for applicants with an international higher education entrance qualification the preliminary documentation (VPD) from uni-assist .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для бакалавриата VPD через uni-assist нужно запросить до 15.07 (зимний семестр) или до 15.01 (летний семестр); точные сроки подачи — на странице программы.",
+        "source_url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+        "excerpt": "Apply for your preliminary documentation via uni-assist before 15.07. (application for winter semester) or 15.01.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат даёт право учиться в своей стране, но не в Германии, путь — Studienkolleg (2 семестра) с экзаменом Feststellungsprüfung; для всех вузов Баварии, включая TUM, это Studienkolleg München.",
+        "source_url": "https://www.tum.de/en/studies/application/other-forms-of-study/preparatory-study-at-the-studienkolleg",
+        "excerpt": "The Studienkolleg is an educational institution for students who are qualified to study in another country, but not in Germany. … The preparatory phase in the Studienkolleg takes 2 semesters. … The Studienkolleg München ist responsible for applicants to all bavarian universities, including TUM.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-english",
+        "field": "english",
+        "level": "all",
+        "text": "Для программ с английским TUM принимает TOEFL iBT от 88 или IELTS Academic от 6.5.",
+        "source_url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates",
+        "excerpt": "TEST OF ENGLISH AS A FOREIGN LANGUAGE (TOEFL) Minimum Requirements: Internet based Test (iBT): 88 . … IELTS Academic with a minimum overall band score of 6.5 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-language",
+        "field": "language",
+        "level": "all",
+        "text": "Для программ на немецком нужен DSH-2 или TestDaF с уровнем 4 во всех частях (или telc Deutsch C1 Hochschule).",
+        "source_url": "https://www.tum.de/en/studies/application/application-info-portal/admission-requirements/language-certificates",
+        "excerpt": "A DSH passed with an overall result of at least DSH-2 is considered proof of linguistic study ability for admission or enrollment to all degree programs and degrees. … (TestDaF) with a result that demonstrates having reached level 4 in all sections.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "На программах с отбором (aptitude assessment) сначала оценивают средний балл и профильные оценки по баллам; по их сумме абитуриента сразу принимают, отклоняют или приглашают на 20-минутное собеседование.",
+        "source_url": "https://www.tum.de/en/studies/application/bachelor/application-bachelor",
+        "excerpt": "First, your grade point average and subject-specific grades will be evaluated using a point system . … Depending on the amount of points accumulated , yourare either immediately admitted , rejected or invited to a 20 minute admissions interview conducted by the department or school .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для студентов не из ЕС/ЕЭЗ плата на бакалавриате — 2 000 или 3 000 € за семестр; с зимнего семестра 2027/28 — 2 300 или 3 400 € за семестр.",
+        "source_url": "https://www.tum.de/en/studies/fees/tuition",
+        "excerpt": "For bachelor’s degree programs, tuition fees are usually 2,000 or 3,000 euros per semester. … The tuition fees will then be for Bachelor's programs : 2,300 euros or 3,400 euros",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Студентам, которые платят за обучение, доступны стипендии-освобождения за выдающуюся успеваемость или по финансовой нужде.",
+        "source_url": "https://www.tum.de/en/studies/fees/tuition",
+        "excerpt": "Waiver scholarships are available for students with outstanding academic performance or financial need.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tum-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-lmu",
+    "name": "LMU Munich (Ludwig-Maximilians-Universität München)",
+    "aliases": [
+      "LMU",
+      "LMU München",
+      "LMU Munich",
+      "Ludwig-Maximilians-Universität München",
+      "Ludwig Maximilian University of Munich",
+      "University of Munich",
+      "Мюнхенский университет Людвига-Максимилиана",
+      "Мюнхенский университет имени Людвига-Максимилиана",
+      "Университет Людвига-Максимилиана",
+      "ЛМУ"
+    ],
+    "country": "DE",
+    "city": "Мюнхен",
+    "site": "https://www.lmu.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-lmu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку через портал campusLMU; на бакалавриат с набора на летний семестр 2027 с иностранным аттестатом нужен VPD от uni-assist (обработка до 8 недель).",
+        "source_url": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+        "excerpt": "From the 2027 summer semester onwards, we will be working with uni-assist. … Please apply for the VPD well in advance, as processing times at uni-assist may be lengthy (8 weeks). … Please apply via campusLMU within the deadline and upload all other required documents .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для иностранцев обычно действуют сроки: 15 января — на летний семестр, 15 июля — на зимний.",
+        "source_url": "https://www.lmu.de/en/study/degree-students/applications-for-admission/",
+        "excerpt": "In many cases the following deadlines apply for international applicants: 15 January for the summer semester 15 July for the winter semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "С иностранным аттестатом нужна официальная проверка равноценности Abitur; если аттестат не даёт права на учёбу, путь — Studienkolleg, но записаться туда напрямую нельзя: сначала подают на программу LMU.",
+        "source_url": "https://www.lmu.de/en/study/degree-students/prerequisites/",
+        "excerpt": "If you have an high school leaving certificate from another country, an official assessment will be required to ensure it is equivalent to the German Abitur . … You cannot register directly on a preparatory course ( Studienkolleg ) in Munich; you first need to apply for a degree program at LMU.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для любой бакалаврской программы (даже на английском) при подаче нужно подтвердить немецкий.",
+        "source_url": "https://www.lmu.de/en/study/degree-students/applications-for-admission/guidelines-and-faqs/",
+        "excerpt": "No matter which bachelor's degree program you wish to pursue, you will always need to furnish evidence of proficiency in German when you apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для зачисления принимают DSH-2 или TestDaF с уровнем 4 во всех частях; при подаче нужно подтвердить немецкий минимум на B2, а DSH-2 или сертификат C1/C2 — до зачисления (кроме Studienkolleg).",
+        "source_url": "https://www.lmu.de/en/study/degree-students/prerequisites/german-proficiency/",
+        "excerpt": "TestDaF-Niveaustufe 4: The German as a Foreign Language test with a level 4 in all sections. … When applying, you have to prove a minimum knowledge on a B2 level. … You must then pass the DSH 2 language test or obtain one of the other C1/C2-certificates ( see above list ) before you register (exception: Studienkolleg) .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "LMU не берёт плату за обучение на обычных программах, в том числе со студентов не из ЕС; семестровый взнос Studentenwerk — 97 € (август 2026).",
+        "source_url": "https://www.med.lmu.de/en/faculty/global-engagement-alumni-career-development/pulse/standort-muenchen/",
+        "excerpt": "As a general rule, LMU does not charge tuition fees for regular degree programmes – including for students from non-EU countries. … It currently amounts to €97 per semester (as of August 2026).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-lmu-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-rwth",
+    "name": "RWTH Aachen University",
+    "aliases": [
+      "RWTH",
+      "RWTH Aachen",
+      "Rheinisch-Westfälische Technische Hochschule Aachen",
+      "TH Aachen",
+      "Ахенский технический университет",
+      "Рейнско-Вестфальский технический университет Ахена",
+      "РВТХ Ахен",
+      "Технический университет Ахена"
+    ],
+    "country": "DE",
+    "city": "Ахен",
+    "site": "https://www.rwth-aachen.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-rwth-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат онлайн через портал RWTHonline; приём заявок на летний семестр 2027 открывается 1 декабря 2026.",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/bewerbung-um-einen-studienplatz/bewerbung-bachelor/~bqrn/internationale-studierende/?lidx=1",
+        "excerpt": "Online Applications Applications for the summer semester 2027 open on December 1, 2026. … The RWTHonline portal allows you to track the status of your application at any time, including whether any documents are missing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Зимний семестр: бакалавриат без ограничения приёма — с 1 мая до 20 октября, программы с NC (ограничением) — с 1 мая до 15 июля.",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/vor-dem-studium/~bsottx/bewerbungs-und-einschreibefrist/?lidx=1",
+        "excerpt": "Winter Semester Type of Course Application Period Bachelor (without NC—first or higher semesters) May 1 until October 20 (Deadline) Bachelor / medical studies (NC) May 1 until July 15 (Deadline)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Иностранцам на бакалавриат нужен средний балл документа о праве на поступление 2.5 или лучше; более низкий балл можно компенсировать результатом TestAS.",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Zugangsvoraussetzungen/~bxip/Besonderheiten-internationale-Studienint/lidx/1/",
+        "excerpt": "International applicants applying for an undergraduate course of study (Bachelor or state examination) must have an average grade of 2.5 or better for their university entrance qualification. … When applying for a Bachelor's degree program, a lower overall grade can be compensated for by submitting a TestAS result.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Полностью англоязычных бакалаврских программ в RWTH нет; часть программ ведётся на немецком и английском.",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Zugangsvoraussetzungen/~bxip/Besonderheiten-internationale-Studienint/lidx/1/",
+        "excerpt": "Are there any English language Bachelor’s degree programs? No, RWTH currently does not offer any fully English-taught bachelor's degree programs. … However, some bachelor's programs are taught in German and English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата на немецком принимают DSH-2, TestDaF не ниже 4 во всех четырёх частях или Goethe-Zertifikat C1.",
+        "source_url": "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaaabpixuo&download=1",
+        "excerpt": "a) Certificate of the German Language Examination for university entrance for foreign applicants (DSH), stage 2 b) TestDaF (in all four sections at level 4 minimum) c) Examination part \"German\" of the Final Assessment Exam of Studienkolleg with the assessment passed or better d) Goethe-Zertifikat C1 or higher",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Где в бакалавриате нужен английский, по таблице требований RWTH принимают, например, TOEFL iBT от 90 или IELTS от 6.0.",
+        "source_url": "https://www.rwth-aachen.de/global/show_document.asp?id=aaaaaaaaabpixuo&download=1",
+        "excerpt": "a) Test of English as Foreign Language (TOEFL) Internet-based Test (IBT) with a result of at least 90 points or a total score of 4,5 b) IELTS test with a score of at least 6.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "RWTH не берёт плату за обучение с иностранных студентов; есть только взнос студенческого самоуправления (семестровый взнос).",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Zugangsvoraussetzungen/~bxip/Besonderheiten-internationale-Studienint/lidx/1/",
+        "excerpt": "How much does studying at RWTH cost? RWTH does not charge international students tuition fees. … However, the University does charge a fee for the student body.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-aid",
+        "field": "aid",
+        "level": "all",
+        "text": "Стипендий с полным покрытием немецкие вузы, в том числе RWTH, не дают; стипендии распределяет DAAD.",
+        "source_url": "https://www.rwth-aachen.de/cms/root/studium/Vor-dem-Studium/Zugangsvoraussetzungen/~bxip/Besonderheiten-internationale-Studienint/lidx/1/",
+        "excerpt": "Unlike in the Anglo-American university system, Germany universities do not offer full-coverage scholarships. … Funding for scholarships is pooled together at German universities and awarded to suitable applicants by the DAAD.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rwth-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-kit",
+    "name": "Karlsruhe Institute of Technology (KIT)",
+    "aliases": [
+      "KIT",
+      "Karlsruhe Institute of Technology",
+      "Karlsruher Institut für Technologie",
+      "KIT Karlsruhe",
+      "Uni Karlsruhe",
+      "Universität Karlsruhe",
+      "Технологический институт Карлсруэ",
+      "Технологический институт Карлсруэ KIT",
+      "Университет Карлсруэ",
+      "Karlsrue texnologiya instituti"
+    ],
+    "country": "DE",
+    "city": "Карлсруэ",
+    "site": "https://www.kit.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-kit-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для граждан не из ЕС срок подачи на бакалавриат на зимний семестр — 15 июля (и для программ с ограниченным, и без ограниченного числа мест).",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/3968.php",
+        "excerpt": "For international, non-EU citizens: Bachelor's degree programs: Limited capacity No limited capacity Winter term: July 15 Winter term: July 15",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Studienkolleg при KIT (T-курс) готовит к техническим и естественнонаучным программам: после двух семестров сдают экзамен FSP, который даёт право учиться по STEM-направлениям во всей Германии; заявку подают в International Students Office KIT.",
+        "source_url": "https://www.stk.kit.edu/english/2382.php",
+        "excerpt": "After two semesters, an assessment test (FSP) is taken, which - if successfully passed - entitles students to study a STEM subject at a college/university or university of applied sciences throughout Germany . … Please apply at the International Students Office (IStO) of the Karlsruhe Institute of Technology (KIT)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Немецкий для программ на немецком подтверждают DSH с итогом не ниже DSH 2 или TestDaF не ниже TDN 4x4.",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/3924.php",
+        "excerpt": "mindestens mit dem Gesamtergebnis DSH 2 bestanden werden, der TestDaF mindestens mit dem Ergebnis TDN 4x4.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-deadline-2",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Англоязычный бакалавриат Mechanical Engineering (International): для граждан не из ЕС на 1-й семестр — до 30 апреля, набор только на зимний семестр.",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/bachelor-mechanical-engineering-international.php",
+        "excerpt": "Application deadline: German and EU nationals First semester: April 30 Higher semester: July 15 for winter term, January 15 for summer term Non-EU nationals: First semester: April 30",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На Mechanical Engineering (International) обязателен предметный тест: SAT от 1200, ACT от 24 или TestAS от 75% в основной части.",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/bachelor-mechanical-engineering-international.php",
+        "excerpt": "SAT (Scholastic Assessment Test): A minimum total score of 1200 points (Reading and Writing, Math). … ACT (American College Test): A minimum composite score of 24 (Math, Science, English, Reading). … TestAS: (Test for Academic Studies): A minimum score of 75% in the Core Test",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "На Mechanical Engineering (International) нужен английский не ниже B2: IELTS от 6.5 (каждая часть не ниже 5.5) или TOEFL iBT от 4.5 по новой шкале; сертификат не нужен, если последние два года обучение шло на английском.",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/bachelor-mechanical-engineering-international.php",
+        "excerpt": "The following proofs are accepted: TOEFL (iBT): At least 4.5 points IELTS: Total score at least 6.5, no section below 5.5 Cambridge Certificate in Advanced English (CAE) Cambridge Certificate of Proficiency (CPE) UNIcert: At least level II A language proficiency certificate will not be required, if you can prove that your classes were taught in English for the last two years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На Mechanical Engineering (International) могут дать условное зачисление; одно из условий — сдать тест на пригодность в KIT, к нему настоятельно рекомендуют подготовительный Pre-Semester.",
+        "source_url": "https://www.sle.kit.edu/english/vorstudium/bachelor-mechanical-engineering-international.php",
+        "excerpt": "One such requirement may be the passing of an aptitude test at KIT. … To increase your chances of success in this test, we urgently recommend you to take part in the study preparation course, the so-called Pre-Semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Иностранные студенты не из ЕС платят 1 500 € за семестр при поступлении на программу; плюс административный сбор 80 € за семестр.",
+        "source_url": "https://www.sle.kit.edu/english/imstudium/703.php",
+        "excerpt": "International students coming from outside of the EU to study at KIT are obliged to pay tuition fees in the amount of EUR 1,500.- per semester when newly enrolling for a degree program. … students have to pay a charge of EUR 80.- per semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-kit-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-heidelberg",
+    "name": "Heidelberg University (Ruprecht-Karls-Universität Heidelberg)",
+    "aliases": [
+      "Heidelberg University",
+      "Universität Heidelberg",
+      "Uni Heidelberg",
+      "Ruprecht-Karls-Universität Heidelberg",
+      "University of Heidelberg",
+      "Гейдельбергский университет",
+      "Хайдельбергский университет",
+      "Университет Гейдельберга",
+      "Heydelberg universiteti"
+    ],
+    "country": "DE",
+    "city": "Гейдельберг",
+    "site": "https://www.uni-heidelberg.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-heidelberg-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Все абитуриенты, независимо от гражданства и программы, подают заявку онлайн через портал heiCO.",
+        "source_url": "https://www.uni-heidelberg.de/en/study/application-enrolment/starting-the-first-academic-semester-of-your-degree-programme",
+        "excerpt": "All applicants, regardless of nationality and intended degree programme, must apply online via the heiCO portal of Heidelberg University.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для абитуриентов не из ЕС/ЕЭЗ с иностранным аттестатом окно подачи на 1-й семестр бакалавриата (зимний семестр) — 01.06–15.07.",
+        "source_url": "https://www.uni-heidelberg.de/en/study/management-of-studies/key-dates-deadlines/application-deadlines-for-the-1st-semester-of-undergraduate-degree-programmes",
+        "excerpt": "Applicants without EU/EEA citizenship with foreign university entrance qualification Application period Heidelberg University: 01.06. - 15.07.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "В Studienkolleg Гейдельберга напрямую не подают: сначала подают на программу вуза Баден-Вюртемберга, затем сдают обязательный вступительный экзамен; подготовка к Feststellungsprüfung обычно занимает два семестра.",
+        "source_url": "https://www.isz.uni-heidelberg.de/en/studienkolleg",
+        "excerpt": "Please note: You cannot apply directly at the Studienkolleg of Heidelberg University. … You can only attend the Studienkolleg if you pass this entrance examination. … The preparation for the Assessment Examination (“Feststellungsprüfung”) at the Studienkolleg Heidelberg usually takes two semesters .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на немецком чаще всего достаточно DSH-2 (не меньше 67% в письменной и устной части); DSH-1 обычно недостаточно, а для германистики, права и перевода может понадобиться больше.",
+        "source_url": "https://www.isz.uni-heidelberg.de/en/dsh",
+        "excerpt": "level DSH-2 if you score at least 67 % in both the written and the oral exams; … In most cases, the minimum score required for level DSH-2 will be sufficient. … Level DSH-1 is typically not sufficient to start a degree programme that is taught in German.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Студенты не из ЕС/ЕЭЗ с иностранным аттестатом платят 1500 € за семестр на бакалавриате и Staatsexamen (как во всех вузах Баден-Вюртемберга).",
+        "source_url": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees/tuition-fees-for-international-students",
+        "excerpt": "international students from non-EU (European Union) and non-EEA (European Economic Area - Iceland, Liechtenstein, Norway) countries with a foreign university entrance qualification will be required to pay a tuition fee of EUR 1500 per semester for Bachelor’s/Staatsexamen",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-cost-2",
+        "field": "cost",
+        "level": "all",
+        "text": "Кроме того, все студенты платят семестровый взнос 187.50 €.",
+        "source_url": "https://www.uni-heidelberg.de/en/study/management-of-studies/semester-fees/fees-for-study-at-heidelberg-university",
+        "excerpt": "A fee of 187.50 euros is charged for studying at the University of Heidelberg",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-cost-3",
+        "field": "cost",
+        "level": "foundation",
+        "text": "В Studienkolleg нет отдельной платы для иностранцев — только обычный семестровый взнос; плата 1500 € начинается на бакалавриате.",
+        "source_url": "https://www.isz.uni-heidelberg.de/en/studienkolleg",
+        "excerpt": "There are no special tuition fees for international students at the Studienkolleg. … These fees will only be relevant, if, after completing the Studienkolleg, you start a degree programme at a Baden-Württemberg university and do not have an EU/EEA citizenship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-heidelberg-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-constructor",
+    "name": "Constructor University (Bremen)",
+    "aliases": [
+      "Constructor University",
+      "Jacobs University",
+      "Jacobs University Bremen",
+      "Constructor University Bremen",
+      "Constructor Bremen",
+      "Констрактор Юниверсити",
+      "Университет Констрактор",
+      "Университет Якобса",
+      "Университет Джейкобс",
+      "Jacobs Universiteti"
+    ],
+    "country": "DE",
+    "city": "Бремен",
+    "site": "https://constructor.university",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-constructor-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 на бакалавриат: Early Action — с 1 октября 2026 по 1 февраля 2027, затем Rolling Admissions — со 2 февраля по 31 июля 2027.",
+        "source_url": "https://constructor.university/admission-aid/application-information-undergraduate",
+        "excerpt": "Deadlines Early Action: October 1, 2026 – February 1, 2027 Rolling Admissions (Visa and No Visa): February 2, 2027 – July 31, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-constructor-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: TOEFL iBT 90 (или 4.5 по новой шкале), IELTS 6.5, Duolingo 110, PTE Academic 58; от теста освобождает, например, SAT EBRW от 600.",
+        "source_url": "https://constructor.university/admission-aid/application-information-undergraduate",
+        "excerpt": "TOEFL iBT (New scoring system) 4.5 TOEFL (Test of English as a Foreign Language) Internet based 90 MET (Michigan English Test) 58 British Council IELTS (Int'l. … English Language Testing System) 6.5 … Duolingo English Test 110 Pearson PTE Academic 58",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-constructor-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT/ACT для рассмотрения заявки не нужны, но после зачисления могут потребоваться для записи, если аттестат не даёт прямого доступа в вуз Германии.",
+        "source_url": "https://constructor.university/admission-aid/application-information-undergraduate",
+        "excerpt": "Constructor University does not require SAT/ACT for admission evaluation. … If admitted, standardized testing (SAT/ACT) may be required for enrollment, if your high school diploma does not grant you direct admission to a university in Germany.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-constructor-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость 2027/28: обучение — 11 925 € за семестр, сборы — до 350 € за семестр, разовый взнос при зачислении — 940 € для студентов не из ЕС.",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "excerpt": "Cost of Attendance 2027 / 2028 The direct costs of attendance include tuition and fees, as outlined below. … €11,925 Tuition per semester €350 Fees up to (University Fees, Semester Ticket) €640 / €940 One-time enrollment fee (EU / non-EU)*",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-constructor-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Все студенты автоматически рассматриваются на стипендию за успеваемость по школьному среднему баллу — до 10 000 €; есть программа отсрочки оплаты (возврат после выхода на работу).",
+        "source_url": "https://constructor.university/admission-aid/financing-undergraduate",
+        "excerpt": "All students are considered for an academic achievement scholarship based on their school grade point average (GPA). … This can be up to € 10,000. … You only start repaying the deferred tuition fees once you have successfully entered the job market.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-fu-berlin",
+    "name": "Freie Universität Berlin",
+    "aliases": [
+      "FU Berlin",
+      "Free University of Berlin",
+      "Freie Universität Berlin",
+      "Freie Universitaet Berlin",
+      "FUB",
+      "Свободный университет Берлина",
+      "Свободный университет Берлин",
+      "ФУ Берлин",
+      "Berlin erkin universiteti"
+    ],
+    "country": "DE",
+    "city": "Берлин",
+    "site": "https://www.fu-berlin.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-fu-berlin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом сначала получают VPD в uni-assist (обычно 4–6 недель), затем подают заявку через Application and Enrollment Portal FU; заявки без действующего VPD для FU не принимают.",
+        "source_url": "https://www.fu-berlin.de/en/studium/bewerbung/bachelor/ausl-hzb/index.html",
+        "excerpt": "Freie Universität Berlin only accepts applications , that are received via the Application and Entrollment Portal of Freie Universität Berlin and contain a valid VPD which is issued for Freie Universität Berlin . … Uni-assist usually needs four to six weeks to process the VPD application, and even longer during peak periods.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Общие сроки на зимний семестр для бакалавриата: программы с NC — 1.6.–15.7., программы без ограничения — 1.6.–1.9.; для иностранного аттестата сроки те же.",
+        "source_url": "https://www.fu-berlin.de/en/studium/bewerbung/bewerbungsfristen/index.html",
+        "excerpt": "Important note for international applicants with non-german university entrance qualifications: The same deadlines apply to all applications with non-german educational qualifications (see below). … Bachelor and state examination programmes 1.6. - 15.7. restricted admission programmes (with NC) 1.6. - 1.9.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Studienkolleg FU (вместе с HU и Charité): приём 1 июня – 15 июля; при подаче хватает немецкого B2 (DSH-1, TestDaF 3), если точно известно, что аттестат не даёт прямого доступа; подать можно только через один из трёх вузов.",
+        "source_url": "https://www.fu-berlin.de/en/sites/studienkolleg/bewerbung/index.html",
+        "excerpt": "The admissions period for the Studienkolleg Prep Course Program is 1 June – 15 July. … a B2 level of German language skills such as DSH-1, TestDaF level 3, B2-certificate, certificate of participation for a C1 course (still in progress or completed) will be sufficient.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "При подаче на программу нужен немецкий не ниже C1 (например, TestDaF не ниже 4 в двух частях и 3 в двух частях); для зачисления на большинство программ — DSH 2.",
+        "source_url": "https://www.fu-berlin.de/en/studium/bewerbung/allgemein/deutschkenntnisse/index.html",
+        "excerpt": "When applying for a degree program at Freie Universitaet Berlin you have to prove at least German proficiency at level C1 CEFR by submitting one of the following certificates: C1 CEFR certificate with grades TestDaF with at least level 4 in two parts and level 3 in two parts (f.e. … Enrollment in other degree programs : DSH 2",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Для VPD в uni-assist нужны все школьные и вузовские документы и официальные переводы (присяжный переводчик), если они не на английском или немецком.",
+        "source_url": "https://www.fu-berlin.de/en/studium/bewerbung/bachelor/ausl-hzb/index.html",
+        "excerpt": "all school leaving and university certificates which are part of your university entrance qualification official translations of all certificates if issued in any language other than English or German issued either by a sworn translator",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Общей платы за обучение нет; семестровый взнос с проездным — чуть больше 300 € (по брошюре FU 2024 года).",
+        "source_url": "https://www.fu-berlin.de/en/sites/studienberatung/international/_medien/Studying-at-FU-Berlin_ENG_06-2024_neu.pdf",
+        "excerpt": "No general study fees ▪ Semester contribution including public transport) of currently a little over EUR 300,00",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fu-berlin-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-tu-berlin",
+    "name": "Technische Universität Berlin (TU Berlin)",
+    "aliases": [
+      "TU Berlin",
+      "Technische Universität Berlin",
+      "Technical University of Berlin",
+      "TUB",
+      "TU-Berlin",
+      "Технический университет Берлина",
+      "Берлинский технический университет",
+      "ТУ Берлин",
+      "Berlin texnika universiteti"
+    ],
+    "country": "DE",
+    "city": "Берлин",
+    "site": "https://www.tu.berlin",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tu-berlin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом без VPD от uni-assist, выданного для TU Berlin, подать нельзя; VPD готовят 4–6 недель, затем заявку подают через портал TU Berlin до конца срока.",
+        "source_url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/admission-requirements",
+        "excerpt": "Apply for the VPD for TU Berlin at uni-assist as early as possible, because processing of your VPD application can take 4 to 6 weeks. … Without a VPD issued for TU Berlin, it is not possible to apply to TU Berlin! … Once you have received the VPD for TU Berlin, apply directly via the application portal of TU Berlin by the end of the respective application deadline .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Зимний семестр 2027/28, иностранный аттестат: программы бакалавриата с NC — с 01.06.2027 до 15.07.2027.",
+        "source_url": "https://www.tu.berlin/en/studying/applying-and-enrolling/dates-deadlines",
+        "excerpt": "Applicants with an international higher education entrance qualification Application for bachelor's programs with restricted admission (NC): 01.06.2027 until 15.07.2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат даёт доступ только к Studienkolleg, перед бакалавриатом сдают Feststellungsprüfung в Preparatory School TU Berlin; курс обычно длится два семестра (профили T или W), для подачи нужен немецкий не ниже B2.",
+        "source_url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/application/group-a",
+        "excerpt": "Courses at the Preparatory School usually take two semesters and conclude with an assessment test („Feststellungsprüfung“) for the focus course T or W. … In addition to the indirect university entrance qualification, you also require German language skills at least at level B2 of the Common European Framework of Reference for Languages (CEFR) to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата с иностранным аттестатом нужен немецкий не ниже DSH-2.",
+        "source_url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/application/group-c",
+        "excerpt": "In addition, you need a proof of German language skills at least at level DSH-2.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "В программах с NC 5% мест первого семестра выделяется абитуриентам с иностранным аттестатом из стран вне ЕС, Исландии, Лихтенштейна и Норвегии.",
+        "source_url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/application/group-c",
+        "excerpt": "Within the International advance quota 5 percent of available study places in the first degree semester of bachelor's programs with restricted admission (with NC) are allocated to applicants with an international university entrance qualification who are nationals of countries other than the European Union, Iceland, Liechtenstein, and Norway and stateless persons.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Если документы не на немецком или английском, нужен заверенный перевод на немецкий или английский.",
+        "source_url": "https://www.tu.berlin/en/studierendensekretariat/bachelors-application-enrollment/prospective-students-with-an-international-higher-education-entrance-qualification/admission-requirements",
+        "excerpt": "If your educational certificates were not issued in German or English, you must also upload a certified translation into German or English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-berlin-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-tu-dresden",
+    "name": "TU Dresden (Technische Universität Dresden)",
+    "aliases": [
+      "TU Dresden",
+      "Technische Universität Dresden",
+      "Dresden University of Technology",
+      "Technical University of Dresden",
+      "Дрезденский технический университет",
+      "Технический университет Дрездена",
+      "ТУ Дрезден",
+      "Drezden texnika universiteti"
+    ],
+    "country": "DE",
+    "city": "Дрезден",
+    "site": "https://tu-dresden.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tu-dresden-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Studienkolleg длится 2 семестра и заканчивается экзаменом FSP; напрямую в колледж не подают: после положительной оценки заявки TU Dresden даёт условное зачисление и приглашение на вступительный тест (Studienkolleg Лейпцига или TUDIAS в Дрездене).",
+        "source_url": "https://tu-dresden.de/studium/vor_dem_studium/internationales/studienvorbereitung-1",
+        "excerpt": "Studying at a preparatory college takes 2 semesters and ends with the \"Examination for the assessment of the qualification of foreign applicants for admission to a course at universities and universities of applied sciences in the Federal Republic of Germany\" (assessment test; often abbreviated as FSP). … It is not possible to apply directly to a preparatory college. … TU Dresden sends its applicants either to the Saxon State Preparatory College in Leipzig or to the Preparatory College TUDIAS in Dresden",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-dresden-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на немецком сертификат подают вместе с заявкой; для начала учёбы нужен DSH не ниже 2 или TestDaF не ниже 4.",
+        "source_url": "https://tu-dresden.de/studium/vor-dem-studium/bewerbung/studienvoraussetzungen/sprachkenntnisse?set_language=en",
+        "excerpt": "A corresponding language certificate must be submitted with the application … Deutsche Sprachprüfung für den Hochschulzugang (German Language Examination for University Admission ( DSH ) with score of at least DSH 2 Test \" Deutsch als Fremdsprache für Studienbewerber \" (German as a Foreign Language for University Applicants ( TestDaF ) with an overall score of at least TestDaF 4 in the sections.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-dresden-language-2",
+        "field": "language",
+        "level": "foundation",
+        "text": "Без подтверждённого немецкого подать заявку нельзя (кроме англоязычной магистратуры); минимум для подготовительного курса немецкого и Studienkolleg — сертификат B1 плюс справка о курсе B2.",
+        "source_url": "https://tu-dresden.de/studium/vor-dem-studium/bewerbung/studienvoraussetzungen/sprachkenntnisse?set_language=en",
+        "excerpt": "If you are unable to provide evidence of German language skills, an application to TU Dresden is unfortunately not possible (unless you are applying for a master’s course that is taught in English). … The minimum requirement for an application for the preparatory German course as well as for the preparatory college is the provision of a German B1 certificate + a certificate of participation of a B2 course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-dresden-language-3",
+        "field": "language",
+        "level": "foundation",
+        "text": "Подготовительный семестр с курсом DSH доступен только при условном зачислении; он длится один семестр и заканчивается экзаменом DSH в марте или сентябре.",
+        "source_url": "https://tu-dresden.de/studium/vor_dem_studium/internationales/studienvorbereitung-1",
+        "excerpt": "The preparatory semester is available only for students, who have a valid conditional admission/study place reservation for it. … The whole course lasts one semester (six months) and ends with the DSH exam in March or September.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-dresden-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-rhein-waal",
+    "name": "Rhine-Waal University of Applied Sciences (Hochschule Rhein-Waal)",
+    "aliases": [
+      "Hochschule Rhein-Waal",
+      "Rhine-Waal University of Applied Sciences",
+      "Rhine-Waal University",
+      "HSRW",
+      "HS Rhein-Waal",
+      "Университет прикладных наук Рейн-Ваал",
+      "Хохшуле Рейн-Ваал",
+      "Рейн-Ваал",
+      "Rhine Waal"
+    ],
+    "country": "DE",
+    "city": "Клеве / Камп-Линтфорт",
+    "site": "https://www.hochschule-rhein-waal.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-rhein-waal-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С аттестатом, полученным вне Германии, подают только через uni-assist.",
+        "source_url": "https://www.hochschule-rhein-waal.de/en/study/before-starting-university/application-process/guide-for-international-applicants",
+        "excerpt": "If you obtained your University entrance qualification (UEQ) outside Germany , you must apply via uni-assist . … Rhine-Waal University of Applied Sciences works with uni-assist to ensure that international applications can be assessed.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rhein-waal-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На бакалавриат принимают только на зимний семестр; подача — с мая по 15 июля.",
+        "source_url": "https://www.hochschule-rhein-waal.de/en/study/before-starting-university/application-process/guide-for-international-applicants",
+        "excerpt": "You can only apply for Bachelor’s degree programmes in the winter semester . … The application periods for prospective students are from May to 15 July for the winter semester",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rhein-waal-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычных программ нужен английский уровня B2; немецкий для них не требуется.",
+        "source_url": "https://www.hochschule-rhein-waal.de/en/study/before-starting-university/application-process/guide-for-international-applicants",
+        "excerpt": "English-taught degree programmes You need an English language certificate at B2 level of the Common European Framework of Reference for Languages. … Proof of German language proficiency is not required for English-taught degree programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rhein-waal-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на немецком нужен подтверждённый немецкий: например, TestDaF не ниже TDN 4, DSH-2 или telc Deutsch C1 Hochschule.",
+        "source_url": "https://www.hochschule-rhein-waal.de/en/study/before-starting-university/application-process/guide-for-international-applicants",
+        "excerpt": "German-taught degree programmes Here you need proof of German language proficiency at B2 level . … You can provide this, for example, with: TestDaF (minimum TDN 4) DSH-2 Goethe Certificate C2 (Großes Deutsches Sprachdiplom – GDS) telc Deutsch C1 Hochschule",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rhein-waal-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Семестровый взнос на зимний семестр 2026/27 и летний 2027 — 365,10 € (включая Deutschlandticket).",
+        "source_url": "https://www.hochschule-rhein-waal.de/en/study/all-about-university-life/costs-and-funding/semester-fees",
+        "excerpt": "For the 2026/27 winter term and the 2027 summer term , the termly fee is €365.10. … Deutschlandticket: €226.80",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-rhein-waal-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-th-deggendorf",
+    "name": "Deggendorf Institute of Technology (Technische Hochschule Deggendorf)",
+    "aliases": [
+      "Deggendorf Institute of Technology",
+      "Technische Hochschule Deggendorf",
+      "TH Deggendorf",
+      "THD",
+      "DIT Deggendorf",
+      "European Campus Rottal-Inn",
+      "Технический университет Деггендорфа",
+      "Деггендорфский технологический институт",
+      "ТХ Деггендорф",
+      "Deggendorf texnologiya instituti"
+    ],
+    "country": "DE",
+    "city": "Деггендорф",
+    "site": "https://www.th-deg.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-th-deggendorf-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают через портал PRIMUSS; до официальной заявки индивидуально право на поступление не оценивают.",
+        "source_url": "https://www.th-deg.de/en/apply",
+        "excerpt": "note that we are unable to assess your eligibility to apply on an individual basis before we have received an official application from you via our application portal called PRIMUSS .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-th-deggendorf-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Общие сроки очного обучения: зимний семестр (старт в октябре) — 15 апреля – 15 июля, летний (старт в марте) — 15 октября – 15 января; у некоторых программ окно короче.",
+        "source_url": "https://www.th-deg.de/en/apply",
+        "excerpt": "Application Deadlines The following application deadlines generally apply for full-time studies: Winter semester (entry in October): 15 April - 15 July Summer semester (entry in March): 15 October - 15 January Shorter application periods are possible in some cases.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-th-deggendorf-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Без прямого доступа нужен год Studienkolleg в Германии; для вузов прикладных наук Баварии Studienkolleg находится в Кобурге.",
+        "source_url": "https://www.th-deg.de/en/apply",
+        "excerpt": "One year of study at Studienkolleg in Germany (in some cases, the certificate is only valid in the specific federal states). … The Studienkolleg for universities of applied sciences in Bavaria is located in Coburg.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-th-deggendorf-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для подачи обязателен официальный сертификат по английскому, например IELTS или TOEFL.",
+        "source_url": "https://www.th-deg.de/en/apply",
+        "excerpt": "An official English language certificate, such as IELTS or TOEFL, is mandatory for your application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-th-deggendorf-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "С граждан не из ЕС/ЕЭЗ берут 60 € за подачу (за весь период подачи) и сервисный сбор 500 € за семестр.",
+        "source_url": "https://www.th-deg.de/en/students/documents/application-and-service-fees",
+        "excerpt": "€60 application fee (multiple applications possible without further payment) at the Deggendorf Institute of Technology, plus €500 DIT service fee per semester for enrolled students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-th-deggendorf-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-tu-chemnitz",
+    "name": "Chemnitz University of Technology (TU Chemnitz)",
+    "aliases": [
+      "TU Chemnitz",
+      "Technische Universität Chemnitz",
+      "Chemnitz University of Technology",
+      "TUC Chemnitz",
+      "Технический университет Хемница",
+      "Хемницкий технический университет",
+      "ТУ Хемниц",
+      "Xemnits texnika universiteti"
+    ],
+    "country": "DE",
+    "city": "Хемниц",
+    "site": "https://www.tu-chemnitz.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tu-chemnitz-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы без немецкого аттестата подают через uni-assist (не больше двух программ); подача открывается 1 апреля на зимний семестр и 1 октября на летний.",
+        "source_url": "https://www.tu-chemnitz.de/mb/studium/_Data/studiengaenge/Bewerbung_internationals_en.pdf",
+        "excerpt": "International applicants without German high school diploma (applicants with international education background, but not for applicants as an exchange student/ Erasmus) … You can apply for a maximum of two desired study courses … An application via uni-assist is possible for the summer semester from 1st October and for the winter semester from 1st April.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-chemnitz-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "uni-assist должен получить все документы до 15 июля (зимний семестр) или до 15 января (летний), иначе заявку отклонят.",
+        "source_url": "https://www.tu-chemnitz.de/mb/studium/_Data/studiengaenge/Bewerbung_internationals_en.pdf",
+        "excerpt": "Application deadlines summer semester: January 15th winter semester: July 15th Uni-assist need to receive all application documents until the deadline. … Subsequent documents must be submitted by 15th January (summer semester) / 15th July (winter semester), otherwise the application will be rejected.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-chemnitz-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат не равен немецкому, сначала Studienkolleg и Feststellungsprüfung — в Studienkolleg Sachsen в Лейпциге; с зимнего семестра 2026/27 для поступления туда нужен немецкий B2 (DSH-1, TestDaF 3/3/3/3, Goethe B2).",
+        "source_url": "https://www.tu-chemnitz.de/mb/studium/_Data/studiengaenge/Bewerbung_internationals_en.pdf",
+        "excerpt": "International applicants who need to take the assessment test can do so at Studienkolleg Sachsen in Leipzig. … Students who want to get an admission to Studienkolleg need to show a copy of the German language certificate at level B2 (e. … DSH-1, TestDaF 3/3/3/3, Goethe Institute B2 etc.) starting with the winter semester 2026/2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-chemnitz-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для прямого зачисления на программы на немецком принимают DSH-2/DSH-3, TestDaF 4 во всех частях, telc C1 Hochschule и др.",
+        "source_url": "https://www.tu-chemnitz.de/mb/studium/_Data/studiengaenge/Bewerbung_internationals_en.pdf",
+        "excerpt": "As proof of German proficiency for direct admission, the following certificates are accepted: • Certificate of DSH exam - DSH-2, DSH-3 • TestDaf certificate: level 4 in all four examinations parts • telc C1 Hochschule",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-chemnitz-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для англоязычных программ нужен английский B2 (например, IELTS от 5.5 или TOEFL iBT от 72) и немецкий не ниже A1 при подаче.",
+        "source_url": "https://www.tu-chemnitz.de/mb/studium/_Data/studiengaenge/Bewerbung_internationals_en.pdf",
+        "excerpt": "Applicants applying for a degree programme offered in English language need to show a proof of German language at minimum level A1 … English language proficiency at level B2 of the Common Europe- an Framework ofReference for Languages (CEFR) must be proven by one of the following language certificates: • IETLS from 5.5 • TOEFL iBT (Internet Based Test): min. … 72 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-chemnitz-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-hamburg",
+    "name": "University of Hamburg (Universität Hamburg)",
+    "aliases": [
+      "University of Hamburg",
+      "Universität Hamburg",
+      "Uni Hamburg",
+      "UHH",
+      "Universitaet Hamburg",
+      "Гамбургский университет",
+      "Университет Гамбурга",
+      "Gamburg universiteti"
+    ],
+    "country": "DE",
+    "city": "Гамбург",
+    "site": "https://www.uni-hamburg.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-hamburg-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы создают аккаунт в портале заявок Университета Гамбурга в начале периода подачи; признание иностранного аттестата в портале бесплатное.",
+        "source_url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/international/studium-mit-abschluss.html",
+        "excerpt": "You can apply to have your certificates recognized for free in the Universität Hamburg application portal. … At the beginning of the application period , you should create an applicant account in the University of Hamburg's application portal .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-hamburg-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Зимний семестр: бакалавриат и Staatsexamen — с 1 июня по 15 июля; летний семестр — с 1 декабря по 15 января.",
+        "source_url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/fristen-termine.html",
+        "excerpt": "Application deadlines winter semester 1 June to 15 July for Bachelor and Staatsexamen programs … summer semester 1 December to 15 January",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-hamburg-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "При отборе абитуриентов не из ЕС оценку иностранного аттестата переводят в немецкую систему, а затем в баллы.",
+        "source_url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/international/studium-mit-abschluss.html",
+        "excerpt": "In the admission process for applicants from non-EU countries, the grade of your foreign higher education entrance qualification (recognition of foreign educational credentials), converted into the German system, is translated into a point value.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-hamburg-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Немецкий — условие зачисления: его подтверждают до конца срока зачисления; достаточно DSH 2 (от 67%) или TestDaF на 15 баллов (три части не ниже 4 и одна не ниже 3).",
+        "source_url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/international/studium-mit-abschluss/sprachkenntnisse/deutschkenntnisse.html",
+        "excerpt": "Examinees who pass the DSH exam components are placed at levels DSH 1 (57% +), DSH 2 (67% +), and DSH 3 (82% +). … Examinees placed at DSH 2 demonstrate sufficient German skills to study at Universität Hamburg. … You need an overall score of 15 points, with three parts achieving at least level 4 and one at least level 3",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-hamburg-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Если приняли, немецкий нужно подтвердить в срок зачисления; принести сертификат позже нельзя.",
+        "source_url": "https://www.uni-hamburg.de/en/campuscenter/bewerbung/international/studium-mit-abschluss.html",
+        "excerpt": "If you are admitted to study at Universität Hamburg, you must prove sufficient knowledge of the German language within the enrollment deadline. … It is not possible to submit the proof of German language proficiency later after the end of the enrollment deadline.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-hamburg-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-koeln",
+    "name": "University of Cologne (Universität zu Köln)",
+    "aliases": [
+      "University of Cologne",
+      "Universität zu Köln",
+      "Uni Köln",
+      "Universitaet zu Koeln",
+      "Cologne University",
+      "Кёльнский университет",
+      "Кельнский университет",
+      "Университет Кёльна",
+      "Köln universiteti"
+    ],
+    "country": "DE",
+    "city": "Кёльн",
+    "site": "https://uni-koeln.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-koeln-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Признание иностранного аттестата проверяет uni-assist в ходе подачи заявки.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "How can I find out whether my qualification is recognised in Germany? Recognition of your school-leaving qualification is checked via uni-assist as part of the application process.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Сроки: 15 июля — на зимний семестр, 15 января — на летний; сертификат по немецкому нужно подать к этому сроку, позже нельзя.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "A recognised language certificate must be submitted by the relevant application deadline (15 July for the winter semester and 15 January for the summer semester) and cannot be submitted at a later date.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для абитуриентов не из ЕС критерии отбора — немецкий, школьный аттестат и результат TestAS; места распределяют по рейтингу TestAS.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "What are the selection criteria for non-EU students to be offered a place on a Bachelor’s degree or State Examination programme at the University of Cologne? You must have the required level of German, a secondary school leaving certificate and a TestAS result. … The ranking list used to allocate places is based on the TestAS result.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Нужен немецкий не ниже DSH-2 или равноценный: TestDaF TDN 4 во всех частях, DSD II, telc C1 Hochschule, Goethe C1 и др.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "You must demonstrate a very good command of the German language for your degree programme, at least at DSH-2 level or an equivalent qualification. … • TestDaF TDN 4 in all sections of the exam • DSH 2 • German Language Diploma, Level II of the KMK (DSD II) • Telc C1 University • Telc C2 • Goethe-Institut C1 Certificate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Вместо Studienkolleg (в земле NRW их закрыли в 2010 году) — собственная программа Studienstart International plus: подготовительный семестр для студентов не из ЕС без прямого доступа; после успешного окончания зачисляют на 1-й семестр без повторной подачи.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "Following the closure of the Studienkollegs in North Rhine-Westphalia in 2010 … The ‘Studienstart International plus ’ programme is the University of Cologne’s own admissions procedure, which prepares students from non-EU countries who do not have direct access to higher education for their degree programme during a preparatory semester … Upon successful completion, students are enrolled directly into the first semester of their degree programme – without having to reapply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Studienstart International обязателен для всех студентов бакалавриата и Staatsexamen не из ЕС — и с прямым доступом, и без него.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "The ‘Studienstart International’ programme is compulsory for international students from countries outside the European Union who wish to commence an undergraduate degree (Bachelor’s or Staatsexamen) in Cologne – whether or not they hold a direct university entrance qualification.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Средние расходы на жизнь в Кёльне — около 900–1 200 € в месяц; кроме того, платится семестровый взнос.",
+        "source_url": "https://uni-koeln.de/en/studying-teaching/international/study-in-cologne/studienstart-international",
+        "excerpt": "However, there is a semester fee, which covers, amongst other things, the semester ticket and student services. … The average monthly cost of living in Cologne is around 900 to 1,200 euros, depending on rent and lifestyle.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-koeln-school-3",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-freiburg",
+    "name": "University of Freiburg (Albert-Ludwigs-Universität Freiburg)",
+    "aliases": [
+      "University of Freiburg",
+      "Universität Freiburg",
+      "Uni Freiburg",
+      "Albert-Ludwigs-Universität Freiburg",
+      "Albert Ludwig University of Freiburg",
+      "Фрайбургский университет",
+      "Фрайбургский университет Альберта-Людвига",
+      "Университет Фрайбурга",
+      "Freyburg universiteti"
+    ],
+    "country": "DE",
+    "city": "Фрайбург",
+    "site": "https://uni-freiburg.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-freiburg-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают заявку на бакалавриат напрямую через онлайн-портал университета в период приёма.",
+        "source_url": "https://uni-freiburg.de/en/studies/applying/international-applicants/full-time-studies/index.html",
+        "excerpt": "International prospective students can apply for undergraduate programmes (bachelor, state examination) directly in the online application portal during the application period.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "На бакалавриат с ограниченным приёмом подают только на зимний семестр — с 1 июня по 15 июля через портал университета.",
+        "source_url": "https://uni-freiburg.de/en/studies/applying/how-do-i-apply/",
+        "excerpt": "For undergraduate degree programmes subject to restricted admission, applications can only be submitted for the winter semester, from 1 June to 15 July, via the University of Freiburg’s online application portal.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат не равен Abitur: либо успешная учёба в аккредитованном вузе за рубежом, либо годичный Studienkolleg в Германии с Feststellungsprüfung; для Studienkolleg Гейдельберга подают через портал Фрайбурга с 1 июня по 15 июля (зимний семестр) или с 1 декабря по 15 января.",
+        "source_url": "https://uni-freiburg.de/en/studies/applying/international-applicants/full-time-studies/index.html",
+        "excerpt": "the applicant must take a one-year preparatory course at a Studienkolleg (preparatory college) in Germany and pass the assessment examination … Please applyfor the degree ‘Assessment Examination’ on the University of Freiburg’s online application portal from 1 June to 15 July for the winter semester or from 1 December to 15 January for the summer semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Кроме Liberal Arts and Sciences, все бакалаврские программы на немецком; для зачисления нужен DSH 2 или 3, либо TestDaF 4–5 во всех четырёх частях.",
+        "source_url": "https://uni-freiburg.de/en/studies/applying/international-applicants/full-time-studies/index.html",
+        "excerpt": "Aside from the Bachelor of Liberal Arts and Sciences , the language of instruction in all undergraduate degree programmes is German. … with a proficiency level of DSH 2 or 3. … Test Deutsch als Fremdsprache – TestDaF (Test of German as a Foreign Language) with a proficiency level of 4 or 5 (TDN 4 or 5) on all four parts.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-language-2",
+        "field": "language",
+        "level": "bachelor",
+        "text": "На программы без ограничения приёма можно подать с DSH 1 или TestDaF не ниже 3 во всех частях (или курсом C1), но сертификат уровня C1 нужен к зачислению.",
+        "source_url": "https://uni-freiburg.de/en/studies/applying/international-applicants/full-time-studies/index.html",
+        "excerpt": "DSH 1 or TestDaF with a proficiency level of at least 3 on all parts or confirmation of participation in a C1 course or evidence of German language skills at the level of C1 (Common European Framework of Reference). … You must submit one of the C1 language certificates listed above by the time you enrol.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Англоязычный бакалавриат Liberal Arts and Sciences (University College Freiburg): нужен английский не ниже B2 и эссе на английском; срок подачи в цикле 2026 — 15 июля.",
+        "source_url": "https://uni-freiburg.de/ucf/las/apply/",
+        "excerpt": "Applicants must provide proof of English proficiency at B2 level or higher according to the CEFR . … The application essay must answer the application question and be written in English. … Application & Admissions Timeline 2026 → 15 July: Application Deadline",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Студенты не из ЕС/ЕЭЗ на бакалавриате платят 1 500 € за семестр плюс семестровый взнос 190 €.",
+        "source_url": "https://uni-freiburg.de/en/studies/during-your-studies/semester-fees-and-tuition/",
+        "excerpt": "190 euros is the current semester fee per semester. … In accordance with Section 3 (1) of the State Higher Education Fees Act, the tuition fee for international students is 1,500 euros per semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-freiburg-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-goettingen",
+    "name": "University of Göttingen (Georg-August-Universität Göttingen)",
+    "aliases": [
+      "University of Göttingen",
+      "Universität Göttingen",
+      "Uni Göttingen",
+      "Georg-August-Universität Göttingen",
+      "University of Goettingen",
+      "Georg August University of Göttingen",
+      "Гёттингенский университет",
+      "Геттингенский университет",
+      "Университет Гёттингена",
+      "Gyottingen universiteti"
+    ],
+    "country": "DE",
+    "city": "Гёттинген",
+    "site": "https://www.uni-goettingen.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-goettingen-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты не из ЕС/ЕЭЗ подают заявку через портал eCampus; за проверку иностранного аттестата берут 65 € за каждый семестр подачи.",
+        "source_url": "https://www.uni-goettingen.de/en/639624.html",
+        "excerpt": "Please use the eCampus portal in order to set up and submit your application request electronically. … The University of Göttingen charges once per each semester of application a fee of 65 euros for the evaluation of foreign higher education entrance qualifications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-goettingen-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для абитуриентов не из ЕС/ЕЭЗ на бакалавриат с ограниченным приёмом: зимний семестр — 1 марта – 30 апреля, летний — 1 сентября – 31 октября (страница цикла 2026).",
+        "source_url": "https://www.uni-goettingen.de/en/639624.html",
+        "excerpt": "Application Deadlines winter semester (start of studies in October): 01 March – 30 April summer semester (start of studies in April): 01 September – 31 October",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-goettingen-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если прямого доступа нет, нужен Studienkolleg (Studienkolleg Hannover): подают обычную заявку на будущую специальность, университет регистрирует на вступительный тест колледжа; после Feststellungsprüfung подают заново.",
+        "source_url": "https://www.uni-goettingen.de/en/559448.html",
+        "excerpt": "In order to register for the Entrance test at the Studienkolleg Hannover , you must first apply a regular application for the subject you would like to study later. … If you have successfully completed the Studienkolleg with the assessment test, you must reapply for admission to the university of your choice.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-goettingen-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "При подаче достаточно немецкого A1, но для зачисления нужен DSH-2 (на психологию — DSH-3) или равноценный экзамен.",
+        "source_url": "https://www.uni-goettingen.de/en/511410.html",
+        "excerpt": "At the time of application a minimum German language proficiency level of A1 (according to the Common European Framework of Reference for Languages ) is required. … must submit proof for enrolment of having passed the accredited DSH-2 (Psychology B.Sc. … requires DSH-3)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-goettingen-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "На жизнь в Гёттингене нужно минимум 800–1 000 € в месяц; кроме того, каждый семестр платится семестровый взнос.",
+        "source_url": "https://www.uni-goettingen.de/en/558998.html",
+        "excerpt": "To cover the cost of living in Göttingen, you currently need at least 800 to 1,000 € a month. … The university’s semester fees are also due each semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-goettingen-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-bonn",
+    "name": "University of Bonn (Rheinische Friedrich-Wilhelms-Universität Bonn)",
+    "aliases": [
+      "University of Bonn",
+      "Universität Bonn",
+      "Uni Bonn",
+      "Rheinische Friedrich-Wilhelms-Universität Bonn",
+      "Bonn University",
+      "Боннский университет",
+      "Университет Бонна",
+      "Рейнский университет имени Фридриха Вильгельма",
+      "Bonn universiteti"
+    ],
+    "country": "DE",
+    "city": "Бонн",
+    "site": "https://www.uni-bonn.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-bonn-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты не из ЕС/ЕЭЗ всегда подают заявку (даже на программы без ограничения приёма) через онлайн-портал BASIS.",
+        "source_url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "excerpt": "Our online application portal, BASIS, will be unavailable over the holidays, starting December 21, 2026. … Applicants from non-EU/EEA countries Must always submit an application, including for degree programs without admission restrictions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bonn-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Достаточен ли иностранный аттестат для выбранной бакалаврской программы, университет предлагает проверить в anabin или базе DAAD.",
+        "source_url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "excerpt": "Check whether your university entrance qualification is sufficient for your chosen degree program at the University of Bonn by visiting the following website: www.anabin.kmk.org or the database on admission requirements of the DAAD",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bonn-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для подачи на бакалавриат нужен немецкий уровня B2; для зачисления — DSH-2 / C1.",
+        "source_url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "excerpt": "For the application, proof of German language proficiency at level B2 CEFR is required. … For enrollment, proof of German language proficiency at level DSH-2 / CEFR C1 in accordance with the DSH examination regulations must be submitted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bonn-language-2",
+        "field": "language",
+        "level": "foundation",
+        "text": "С немецким B1 можно подать на подготовительный курс университета к DSH, который начинается за один-два семестра до программы.",
+        "source_url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "excerpt": "Applicants with German language skills at CEFR level B1 may apply for a German language course offered by the University of Bonn that prepares participants for the DSH examination and begins one to two semesters before the start of the actual degree program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bonn-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Государственные вузы Германии, включая Бонн, не берут плату за обучение — только семестровые взносы.",
+        "source_url": "https://www.uni-bonn.de/en/studying/application-admission-and-enrollment/applications-from-international-students",
+        "excerpt": "Public universities in Germany do not charge tuition fees, only semester fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bonn-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-mannheim",
+    "name": "University of Mannheim (Universität Mannheim)",
+    "aliases": [
+      "University of Mannheim",
+      "Universität Mannheim",
+      "Uni Mannheim",
+      "Universitaet Mannheim",
+      "Mannheim University",
+      "Мангеймский университет",
+      "Маннхаймский университет",
+      "Университет Мангейма",
+      "Mangeym universiteti"
+    ],
+    "country": "DE",
+    "city": "Мангейм",
+    "site": "https://www.uni-mannheim.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-mannheim-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Университет Мангейма не работает с uni-assist: все иностранцы подают заявку напрямую через онлайн-портал вуза.",
+        "source_url": "https://www.uni-mannheim.de/en/academics/before-your-studies/applying/bachelors-program/citizens-from-outside-of-the-eu-eea/",
+        "excerpt": "Do I have to apply using uni-assist and submit Vorprüfungsdokumentation (VPD) during my application? The University of Mannheim does not work with uni-assist . … All international applicants must therefore apply directly to the University of Mannheim.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-mannheim-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Все бакалаврские программы начинаются осенью; подача на осенний семестр 2027/28 планируется с 1 июня до 15 июля или до 31 августа 2027 (зависит от программы).",
+        "source_url": "https://www.uni-mannheim.de/en/academics/dates/application-deadlines/",
+        "excerpt": "All bachelor’s programs begin in the fall semester. … The application deadline for our bachelor's programs for the fall semester 2027/ 2028 is planned to start on 1 June and end on 15 July / 31 August 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-mannheim-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для всех бакалаврских заявок нужен немецкий; для программ на немецком — уровень не ниже C1.",
+        "source_url": "https://www.uni-mannheim.de/en/academics/before-your-studies/applying/bachelors-program/citizens-from-outside-of-the-eu-eea/",
+        "excerpt": "If you are applying for a German taught program, please submit a proof that your proficiency in German is equivalent to at least level C1 (Goethe Zertifikat C2) of the common European Framework of Reference for Languages (CEFR). … Please note that you need German language proof for all bachelor's programs applications.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-mannheim-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужен перевод аттестата на немецкий или английский от присяжного переводчика и мотивационное письмо на немецком.",
+        "source_url": "https://www.uni-mannheim.de/en/academics/before-your-studies/applying/bachelors-program/citizens-from-outside-of-the-eu-eea/",
+        "excerpt": "We also need a German or English translation of the qualification which has been issued by a sworn translator . … Your online application must include a letter of motivation, written in German .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-mannheim-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Иностранные студенты не из ЕС/ЕЭЗ платят 1 500 € за семестр плюс семестровый взнос.",
+        "source_url": "https://www.uni-mannheim.de/en/academics/coming-to-mannheim/international-students/prior-to-your-arrival/tuition-fees-for-international-students/",
+        "excerpt": "students who have enrolled at a higher education institution in Baden-Württemberg are obliged to pay tuition fees for international students in the amount of 1,500 euros per semester, in addition to the semester fee .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-mannheim-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-frankfurt",
+    "name": "Goethe University Frankfurt (Goethe-Universität Frankfurt am Main)",
+    "aliases": [
+      "Goethe University Frankfurt",
+      "Goethe-Universität Frankfurt",
+      "Goethe-Universität",
+      "Uni Frankfurt",
+      "University of Frankfurt",
+      "Goethe University",
+      "Франкфуртский университет",
+      "Франкфуртский университет имени Гёте",
+      "Университет Гёте во Франкфурте",
+      "Университет Гёте",
+      "Frankfurt Gyote universiteti"
+    ],
+    "country": "DE",
+    "city": "Франкфурт-на-Майне",
+    "site": "https://www.uni-frankfurt.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-frankfurt-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Если аттестат получен вне Германии, на бакалавриат и Staatsexamen в большинстве случаев подают через uni-assist.",
+        "source_url": "https://www.uni-frankfurt.de/en/studium/bewerbung-einschreibung/internationale-studierende/zugang",
+        "excerpt": "Are you interested in starting an undergraduate course at Goethe University but earned your higher education entrance qualification outside Germany or at a school that does not follow the German Abitur system? In most cases, you will need to apply through the preliminary review service uni-assist.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-frankfurt-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Studienkolleg Франкфурта: два семестра профильных курсов и экзамен Feststellungsprüfung; заявку подают через uni-assist.",
+        "source_url": "https://www.uni-frankfurt.de/43662351/Studienkolleg",
+        "excerpt": "Bevor Sie die Feststellungsprüfung ablegen, müssen Sie am Studienkolleg zwei Semester lang Schwerpunktkurse besuchen. … Die Bewerbung für das Studienkolleg Frankfurt erfolgt über uni-assist .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-frankfurt-language",
+        "field": "language",
+        "level": "foundation",
+        "text": "Для Studienkolleg нужен немецкий: сертификат B1, TestDaF 4x3, TELC B1 или законченный курс B2; от вступительного теста не освобождают.",
+        "source_url": "https://www.uni-frankfurt.de/43662351/Studienkolleg",
+        "excerpt": "Deutschnachweis Zertifikat B1, TestDaF 4x3,TELC B1 alternativ einen Nachweis über einen abgeschlossenen B2-Sprachkurs Eine Befreiung vom Aufnahmetest ist NICHT möglich! Aufnahmetest Der Aufnahmetest des Studienkollegs Frankfurt findet zweimal im Jahr in Präsenz in Frankfurt statt.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-frankfurt-documents",
+        "field": "documents",
+        "level": "foundation",
+        "text": "В uni-assist для Studienkolleg загружают аттестат на языке оригинала, его официальный перевод на немецкий или английский от присяжного переводчика, копию паспорта и сертификат по немецкому.",
+        "source_url": "https://www.uni-frankfurt.de/43662351/Studienkolleg",
+        "excerpt": "Diese Bewerbungsunterlagen müssen bei Uni Assist hochgeladen werden https://www.uni-assist.de Abschlusszeugnis in der Landessprache amtlich übersetztes Abschlusszeugnis der Landessprache auf Deutsch oder Englisch durch einen staatlich vereidigten Übersetzer Passkopie Deutschnachweis",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-frankfurt-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-stuttgart",
+    "name": "University of Stuttgart (Universität Stuttgart)",
+    "aliases": [
+      "University of Stuttgart",
+      "Universität Stuttgart",
+      "Uni Stuttgart",
+      "Universitaet Stuttgart",
+      "Штутгартский университет",
+      "Университет Штутгарта",
+      "Shtutgart universiteti"
+    ],
+    "country": "DE",
+    "city": "Штутгарт",
+    "site": "https://www.uni-stuttgart.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-stuttgart-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "Заявку подают онлайн и бесплатно через портал C@MPUS; в Баден-Вюртемберге студенты не из ЕС/ЕЭЗ платят за обучение.",
+        "source_url": "https://www.uni-stuttgart.de/en/study/application/international-degree/",
+        "excerpt": "You can apply to study at the University of Stuttgart online and free of charge by using the application portal C@MPUS. … You will not be charged an application fee. … However, please be aware that in Baden-Württemberg international students who are not citizens of an EU/EEA country have to pay tuition fees .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-stuttgart-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Бакалавриат начинается только в зимнем семестре: программы с отбором или вступительными экзаменами — подача 15 мая – 15 июля, без отбора — 15 мая – 15 сентября.",
+        "source_url": "https://www.uni-stuttgart.de/en/study/application/dates/",
+        "excerpt": "Bachelor's programs offered by the University of Stuttgart may only be started with the winter semester. … Winter semester: The application period is May 15 - July 15 … Winter semester: The application period is May 15 - September 15.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-stuttgart-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Если аттестат не даёт права учиться в Германии, нужен двухсеместровый Studienkolleg с экзаменом; для поступления в него нужно 500–800 часов немецкого, подача на зимний семестр 15 мая – 15 июля, на летний 15 ноября – 15 января.",
+        "source_url": "https://www.uni-stuttgart.de/en/study/application/international-degree/preparatory-college/",
+        "excerpt": "With a two-semester course, the college prepares you for taking the so-called assessment test. … The prerequisite for preparatory studies college is having at least 500 to 800 hours of German language learning The application period is: for winter semester: May 15 - July 15 for summer semester: November 15 - January 15",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-stuttgart-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для программ на немецком принимают TestDaF 4x4 (не ниже 4 во всех частях), DSH-2 и выше, Goethe C1/C2 или telc Deutsch C1 Hochschule.",
+        "source_url": "https://www.uni-stuttgart.de/en/study/application/international-degree/language-prerequisites/",
+        "excerpt": "(TestDaF 4x4) for foreign applicants with a result of TestDaF level 4 or better in all four parts of the test Goethe Certificate C1 or C2 … German language examination for university admission for foreign applicants (DSH) with an overall result of DSH-2 or above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-stuttgart-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-tu-darmstadt",
+    "name": "TU Darmstadt (Technische Universität Darmstadt)",
+    "aliases": [
+      "TU Darmstadt",
+      "Technische Universität Darmstadt",
+      "Technical University of Darmstadt",
+      "TUDa",
+      "Darmstadt University of Technology",
+      "Дармштадтский технический университет",
+      "Технический университет Дармштадта",
+      "ТУ Дармштадт",
+      "Darmshtadt texnika universiteti"
+    ],
+    "country": "DE",
+    "city": "Дармштадт",
+    "site": "https://www.tu-darmstadt.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tu-darmstadt-apply",
+        "field": "apply",
+        "level": "all",
+        "text": "И с немецким, и с иностранным аттестатом подают онлайн через портал TUCaN, сроки одинаковые.",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp",
+        "excerpt": "Whether German or foreign HZB – the online application portal TUCaN (opens in new tab) is available for all prospective students and the same application deadlines",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-deadline",
+        "field": "deadline",
+        "level": "all",
+        "text": "Срок зависит от программы; если срок на летний семестр был 15 января 2027, его перенесли на 22 января 2027, срок 1 марта 2027 не меняется.",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp",
+        "excerpt": "When is the deadline for submitting your application? That depends on your degree program. … Is your deadline January 15, 2027? Then you have more time this time around. … The deadline is now January 22, 2027. … Is your deadline March 1, 2027? Then nothing changes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-documents",
+        "field": "documents",
+        "level": "all",
+        "text": "Документы принимают на английском или немецком; переводы заверяет посольство/консульство Германии или делает присяжный переводчик в Германии; нотариальное заверение не требуется.",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp",
+        "excerpt": "Notarisation of the documents to be submitted is not required! … All documents may be submitted in English or German . … Translations must be certified by the German embassy or consulate. … Alternatively, the documents must be translated by a certified ( vereidigte ) translator in Germany.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата и магистратуры на немецком нужен DSH-2; от DSH-2 освобождает, например, TestDaF с итогом TDN 16.",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp",
+        "excerpt": "You must pass the “Deutsche Sprachprüfung für den Hochschulzugang” (DSH-2) as evidence that your spoken and written command of the German language is adequate for Bachelor’s and Master’s degree programmes for which the language of instruction is German . … The Test Deutsch als Fremdsprache für ausländische Studienbewerber (TestDaF) with a final result of TDN 16",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Studienkolleg Darmstadt — годичные (два семестра) подготовительные курсы T и G для тех, у кого нет прямого доступа; после Feststellungsprüfung подают на бакалавриат по своему профилю.",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/bewerbung_zulassung_tu/internationale_studierende/index.en.jsp",
+        "excerpt": "the Studienkolleg offers academic bridging courses lasting one year (two semesters) for international students in two subject areas. … Students who successfully complete the academic bridging programme, and the concluding assesment test ( Feststellungsprüfung ), may apply for a bachelor’s degree programme, or equivalent, in their subject area.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Семестровый взнос за летний семестр 2027 — 432,06 € при оплате с 15.01 по 15.03.2027 (включая Deutschland Semester Ticket).",
+        "source_url": "https://www.tu-darmstadt.de/studieren/studieren_von_a_bis_z/artikel_details_de_en_286144.en.jsp",
+        "excerpt": "Summer semester 2027 Payment periods Students International Erasmus / Exchange Students or Students from Partner Institutions* Receipt of Payment 15.01.2027 – 15.03.2027 432,06 € 382,06 €",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tu-darmstadt-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-fau",
+    "name": "FAU Erlangen-Nürnberg (Friedrich-Alexander-Universität Erlangen-Nürnberg)",
+    "aliases": [
+      "FAU Erlangen",
+      "FAU Erlangen-Nürnberg",
+      "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+      "University of Erlangen-Nuremberg",
+      "Uni Erlangen",
+      "Университет Эрлангена-Нюрнберга",
+      "Университет Фридриха-Александра",
+      "Эрлангенский университет",
+      "Erlangen-Nyurnberg universiteti"
+    ],
+    "country": "DE",
+    "city": "Эрланген / Нюрнберг",
+    "site": "https://www.fau.eu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-fau-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат и Staatsexamen обычно подают напрямую в FAU через портал campo; с зимнего семестра 2026/27 абитуриенты не из ЕС платят 100 € за каждую заявку.",
+        "source_url": "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/",
+        "excerpt": "Normally, you have to apply directly to FAU via the campo application portal for all undergraduate degree programs (Bachelor’s / State Examination programs). … As of winter semester 2026/27, FAU will charge a processing fee of 100 euros per application for applicants from non-EU states.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fau-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Программы без ограничения приёма: зимний семестр — 15 апреля – 15 июля (Artificial Intelligence B.Sc. — до 31 мая), летний — 15 октября – 15 января.",
+        "source_url": "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/",
+        "excerpt": "degree programs without admission restrictions (Bachelor’s, State Examination) October 15, – January 15 April 15 – July 15 (exception: Artificial Intelligence (B.Sc.) May 31)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fau-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Нужно заранее выяснить, можно ли подать напрямую или сначала нужен Studienkolleg / Feststellungsprüfung; заявки на курс немецкого и в Studienkolleg подают только онлайн.",
+        "source_url": "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/",
+        "excerpt": "Please ensure you find out whether you can apply directly for the degree program you have chosen or whether you must first complete the Studienkolleg or pass the assessment examination (Feststellungsprüfung) . … Applications for a German course or the pre-entry program ( Studienkolleg ) should be filed online only.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fau-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "С летнего семестра 2027 студенты не из ЕС, впервые зачисленные в FAU, платят за обучение от 1 000 до 6 000 € за семестр (зависит от программы); семестровый взнос — 82 €.",
+        "source_url": "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/",
+        "excerpt": "FAU charges tuition fees per semester for students from non-EU states who enroll at FAU for the first time or change subjects from summer semester 2027 . … This currently amounts to 82 euros per semester. … The amount of tuition fees depends on the degree program and final qualification and amounts to between 1,000 and 6,000 euros per semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fau-cost-2",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Например, International Business Studies и International Economic Studies (B.Sc.) — 1 000 € за семестр для студентов не из ЕС.",
+        "source_url": "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/tuition-fees-for-students-from-non-eu-states/",
+        "excerpt": "International Business Studies Bachelor of Science Yes 1,000 euros International Economic Studies Bachelor of Science Yes 1,000 euros",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-fau-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-leipzig",
+    "name": "Leipzig University (Universität Leipzig)",
+    "aliases": [
+      "Leipzig University",
+      "Universität Leipzig",
+      "Uni Leipzig",
+      "University of Leipzig",
+      "Universitaet Leipzig",
+      "Лейпцигский университет",
+      "Университет Лейпцига",
+      "Leyptsig universiteti"
+    ],
+    "country": "DE",
+    "city": "Лейпциг",
+    "site": "https://www.uni-leipzig.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-leipzig-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "С иностранным аттестатом или сертификатом немецкого Studienkolleg подают только онлайн через uni-assist (портал My assist); документы — на языке оригинала с заверенным переводом на немецкий или английский.",
+        "source_url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study/bachelors-diplom-state-examination",
+        "excerpt": "If you have an international education degree or a certificate from a German Studienkolleg, apply using the uni-assist portal. … The application can only be submitted online in the “My assist” portal … Submit each of your documents in the original language and include a certified translation into German or English (documents in English do not need to be translated).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-leipzig-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Зимний семестр через uni-assist: программы с ограниченным приёмом — с начала апреля до 15 июля, без ограничения — с начала апреля до 1 сентября; летний семестр (с ограничением) — с начала ноября до 15 января.",
+        "source_url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study/bachelors-diplom-state-examination",
+        "excerpt": "Application periods for degree programmes with admission restrictions To start in the winter semester using uni-assist: Beginning of April–15 July using AlmaWeb: Beginning of May–15 July To start in the summer semester: Beginning of November–15 January Application periods for degree programmes without admission restrictions To start in the winter semester using uni-assist: Beginning of April–1 September",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-leipzig-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен прямой доступ к вузам Германии (проверка в anabin или базе DAAD); сертификат Feststellungsprüfung должен давать право учиться во всех университетах, а не только в вузах прикладных наук.",
+        "source_url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study/bachelors-diplom-state-examination",
+        "excerpt": "If you want to study in Germany, you will need a direct higher education entrance qualification (HZB) for studying at German universities. … If you are applying with a certificate from a Feststellungsprüfung (FSP), please make sure that it qualifies you to study at all universities (Universitäten, not just universities of applied sciences (Fachhochschulen)) in Germany.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-leipzig-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Большинство программ на немецком: нужен DSH-2 или TestDaF 4 во всех частях; при подаче почти везде хватает B2, а признанный сертификат — не позже зачисления.",
+        "source_url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study/bachelors-diplom-state-examination",
+        "excerpt": "For degree programmes taught in German, you will need to have a level of German proficiency that corresponds to the Deutsche Sprachprüfung für den Hochschulzugang level 2 (DSH-2) or an equivalent certificate. … Test Deutsch als Fremdsprache, level 4 (TDN4 in all categories) … At the latest when you enrol, you need to submit a copy of a recognised German certificate (see above).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-leipzig-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Есть несколько программ на английском — для них нужен английский уровня B2.",
+        "source_url": "https://www.uni-leipzig.de/en/international/studying-at-leipzig-university/application-and-preparing-to-study/bachelors-diplom-state-examination",
+        "excerpt": "The degree programmes at our university are mostly taught in German, but there are a few degree programmes with English as a language of instruction. … For a degree programme with English as the language of instruction, you need English proficiency at the B2 level of the Common European Framework of Reference for Languages.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-leipzig-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-bochum",
+    "name": "Ruhr University Bochum (Ruhr-Universität Bochum)",
+    "aliases": [
+      "Ruhr University Bochum",
+      "Ruhr-Universität Bochum",
+      "Uni Bochum",
+      "Ruhr-Uni Bochum",
+      "Ruhr-Universitaet Bochum",
+      "Рурский университет",
+      "Рурский университет в Бохуме",
+      "Университет Бохума",
+      "Bochum Rur universiteti"
+    ],
+    "country": "DE",
+    "city": "Бохум",
+    "site": "https://www.ruhr-uni-bochum.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-bochum-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты с аттестатом не из ЕС подают заявку онлайн через портал RUB; все документы нужно загрузить до 15 июля (зимний семестр) или 15 января (летний), позже — нельзя.",
+        "source_url": "https://studium.ruhr-uni-bochum.de/en/application-non-eu-citizens",
+        "excerpt": "You first register in the new RUB application portal and can then apply online. … All of these documents must be uploaded by July 15 (winter semester) or January 15 (summer semester). … Please note that it is no longer possible to upload documents after the application deadline!",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bochum-language",
+        "field": "language",
+        "level": "bachelor",
+        "text": "Для бакалавриата и Staatsexamen нужен немецкий: TestDaF не меньше 16 баллов, DSH 2 или 3, telc Deutsch C1 Hochschule, немецкая часть Feststellungsprüfung и др.",
+        "source_url": "https://studium.ruhr-uni-bochum.de/en/application-non-eu-citizens",
+        "excerpt": "In order to apply for a degree program leading to a Bachelor's degree/state examination, you need sufficient knowledge of German. … Language certificates accepted at RUB TestDaF with at least 16 points within an examination DSH (level 2 or 3)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bochum-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны скан паспорта, сертификат по немецкому, аттестат (скан оригинала и официально заверенный перевод на немецкий или английский) и, если есть, результаты вступительного экзамена в вуз своей страны.",
+        "source_url": "https://studium.ruhr-uni-bochum.de/en/application-non-eu-citizens",
+        "excerpt": "Copy of your passport Proof that you have passed the language test (German) as a scan of the original Accepted language certificates are listed here. … School report as a scan of the original and an officially certified translation (German or English)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bochum-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендия International Office для иностранцев — с 3-го семестра в RUB: 500 € в месяц на шесть месяцев (300 € при BAföG).",
+        "source_url": "https://international.ruhr-uni-bochum.de/en/scholarship-international-students",
+        "excerpt": "International students can apply for a scholarship from the third semester onwards. … If you do not receive BAföG: 500€/month Over a six-month period If you receive BAföG at the same time: 300€/month Over a six-month period",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-bochum-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-muenster",
+    "name": "University of Münster (Universität Münster)",
+    "aliases": [
+      "University of Münster",
+      "Universität Münster",
+      "Uni Münster",
+      "Westfälische Wilhelms-Universität Münster",
+      "WWU Münster",
+      "University of Muenster",
+      "Мюнстерский университет",
+      "Университет Мюнстера",
+      "Вестфальский университет имени Вильгельма",
+      "Myunster universiteti"
+    ],
+    "country": "DE",
+    "city": "Мюнстер",
+    "site": "https://www.uni-muenster.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-muenster-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты не из ЕС/ЕЭЗ без немецкого Abitur подают онлайн-заявку на любой бакалавриат 1-го семестра; в одной заявке можно выбрать до трёх программ.",
+        "source_url": "https://www.uni-muenster.de/studieninteressierte/en/bewerbung/nichteu_bewerber_ba.html",
+        "excerpt": "You have to apply online for all restricted and non-restricted bachelor's degree programmes in the first semester via our online application during the application period. … You may apply for up to three bachelor's degree programmes in one online application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-muenster-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Для абитуриентов не из ЕС/ЕЭЗ на зимний семестр 2027/28: бакалавриат с ограниченным приёмом — с начала мая до 31 мая 2027, без ограничения — до 15 июля 2027.",
+        "source_url": "https://www.uni-muenster.de/studieninteressierte/en/bewerbung/fristenundtermine.shtml",
+        "excerpt": "Applicants from non-EU and non-EEA member states … Winter semester 2027/28 Restricted-admission bachelor's programmes / State examination, 1st semester Beginning of May 2027 to 31 May 2027 … Non-restricted bachelor's / Magister Theology Beginning of May 2027 to 15 July 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-muenster-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Подать можно и во время учёбы в Studienkolleg: сертификат Feststellungsprüfung и подтверждение немецкого можно досдать до 15 июля (зимний семестр) или 15 января (летний), если заявка подана вовремя.",
+        "source_url": "https://www.uni-muenster.de/studieninteressierte/en/bewerbung/nichteu_bewerber_ba.html",
+        "excerpt": "The certificate of the passed assessment test and the proof of sufficient German language skills can be submitted later if an application is submitted in due form and time. … Deadline for subsequent submission is July 15 for a winter semester and January 15 for a summer semester.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-muenster-language",
+        "field": "language",
+        "level": "foundation",
+        "text": "Для абитуриентов не из ЕС/ЕЭЗ есть языковой курс DSH; заявка на зимний семестр 2027/28 — с начала мая до 31 мая 2027.",
+        "source_url": "https://www.uni-muenster.de/studieninteressierte/en/bewerbung/fristenundtermine.shtml",
+        "excerpt": "Non-restricted bachelor's / Magister Theology Beginning of May 2027 to 15 July 2027 Application portal DSH language course Beginning of May 2027 to 31 May 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-muenster-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "de-tuebingen",
+    "name": "University of Tübingen (Eberhard Karls Universität Tübingen)",
+    "aliases": [
+      "University of Tübingen",
+      "Universität Tübingen",
+      "Uni Tübingen",
+      "Eberhard Karls Universität Tübingen",
+      "University of Tuebingen",
+      "Universitaet Tuebingen",
+      "Тюбингенский университет",
+      "Университет Тюбингена",
+      "Университет Эберхарда и Карла в Тюбингене",
+      "Tyubingen universiteti"
+    ],
+    "country": "DE",
+    "city": "Тюбинген",
+    "site": "https://uni-tuebingen.de",
+    "domains": [],
+    "facts": [
+      {
+        "id": "de-tuebingen-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку на первый семестр подают онлайн в портале ALMA: регистрация, затем заявление с загрузкой всех документов.",
+        "source_url": "https://uni-tuebingen.de/en/study/application-and-enrollment/bachelors-degree/",
+        "excerpt": "Register on the application and enrolment portal ALMA at the University of Tübingen. … In your user account on ALMA, you can then submit an online application for admission (including the upload of all your necessary documents) to the course of study you wish to pursue.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tuebingen-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Заявка на бакалавриат рассматривается, только если она полная и документы поданы через ALMA до 15.07 (зимний семестр) или до 15.01 (летний семестр).",
+        "source_url": "https://uni-tuebingen.de/en/study/application-and-enrollment/bachelors-degree/",
+        "excerpt": "Please note that your application will only be considered in the award procedure if it is complete, including the documents to be submitted by 15.07. … (24:00) at the latest for an application to the winter semester and by 15.01.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tuebingen-cost",
+        "field": "cost",
+        "level": "all",
+        "text": "Студенты не из ЕС платят 1 500 € за семестр (3 000 € в год) плюс обязательный семестровый взнос.",
+        "source_url": "https://uni-tuebingen.de/en/international/study-in-tuebingen/degree-seeking-students/application-and-admission-of-international-students/costs-and-funding/",
+        "excerpt": "All students have to pay the non waiveable semester fee (“Semesterbeitrag”) . … Students from non-EU countries have to pay a tuition fee of 1,500 Euro per semester (3,000 Euro per year).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "de-tuebingen-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат об общем среднем образовании Узбекистана открывает доступ к вузам Германии через Studienkolleg и экзамен Feststellungsprüfung; прямой доступ (на ту же или смежную специальность) — после минимум одного успешного года учёбы в признанном вузе (оценка KMK в anabin).",
+        "source_url": "https://anabin2.kmk.org/filter/news/newsdetails/artikel//usbekistan.html",
+        "excerpt": "(Attestat über die allgemeine mittlere Bildung) eröffnet den Hochschulzugang über Feststellungsprüfung/Studienkolleg für alle Schwerpunktkurse zu allen Hochschulen … Nachweis eines erfolgreichen Hochschulstudiums von mindestens einem Jahr an einer anerkannten Hochschule den direkten Hochschulzugang für die bisherige Fachrichtung und benachbarte Fächer",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

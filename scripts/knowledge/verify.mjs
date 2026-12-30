@@ -3,6 +3,7 @@
 // Запуск: node scripts/knowledge/verify.mjs <файл.json …> [--out=отчёт.json] [--concurrency=6]
 // Отчёт базы знаний Юни (дата сверки, итоги, не найденные цитаты — их показывает админка «Свежесть базы знаний»):
 //   [NODE_PATH=<папка с playwright>] node --max-http-header-size=65536 scripts/knowledge/verify.mjs data/knowledge/*.json --out=data/knowledge/verify-report.json
+// Требования вузов: node --max-http-header-size=65536 scripts/knowledge/verify.mjs data/knowledge/unis/<страна>.json
 // Файлы не со списком фактов (eval.json — контрольные вопросы, прошлый отчёт) пропускаются.
 // Итог по факту: ok — цитата найдена; partial — найдена заметная часть; missing — страница открылась, цитаты нет;
 // unreachable — страница не открылась (блокировка ботов, PDF, сеть). В базу берём ok/partial; остальное — на ручную проверку.
@@ -18,8 +19,15 @@ const norm = (s) =>
   String(s ?? "")
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/&nbsp;|&#160;/g, " ")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&nbsp;|&#160;|\u00a0/g, " ")
     .replace(/&amp;/g, "&")
+    .replace(/&ndash;/g, "–")
+    .replace(/&mdash;/g, "—")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/&quot;|&#34;/g, '"')
     .replace(/&#39;|&apos;|&rsquo;|&lsquo;/g, "'")
     .replace(/[‘’ʼ`´]/g, "'")
@@ -47,6 +55,14 @@ function viaHost(url, fn) {
   return next;
 }
 
+// Ответ системы защиты от ботов: такую страницу не открываем и браузером (это был бы обход), факт — на ручную проверку.
+const GUARD = /_incapsula_resource|incapsula incident|request unsuccessful\. incapsula|cf-chl|cf_chl_opt|challenge-platform|attention required! \| cloudflare|just a moment\.\.\.|performing security verification|verify you are human|datadome|perimeterx|px-captcha|anubis|making sure you('|&#39;)re not a bot|ddos-guard|sucuri website firewall|access denied[\s\S]{0,400}reference #/i;
+const guarded = (status, html, h) =>
+  h.get("cf-mitigated") === "challenge" ||
+  Boolean(h.get("x-datadome")) ||
+  /ddos-guard/i.test(h.get("server") ?? "") ||
+  ((status === 403 || status === 429 || status === 503 || status === 202 || textOf(html).length < 2500) && GUARD.test(html));
+
 const pages = new Map();
 async function page(url, fresh = false) {
   if (!fresh && pages.has(url)) return pages.get(url);
@@ -56,7 +72,10 @@ async function page(url, fresh = false) {
       const t = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(url, { signal: ctl.signal, redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (compatible; UniHelper-knowledge-check/1.0)", accept: "text/html,application/xhtml+xml,*/*" } });
       clearTimeout(t);
-      if (!r.ok) return { err: `HTTP ${r.status}` };
+      if (!r.ok || r.status === 202) {
+        const body = await r.text().catch(() => "");
+        return guarded(r.status, body, r.headers) ? { err: "защита от ботов", guard: true } : { err: `HTTP ${r.status}` };
+      }
       const type = r.headers.get("content-type") ?? "";
       // PDF (положения, руководства) — текст через pdftotext, если он установлен.
       if (/pdf/.test(type) || /\.pdf($|\?)/i.test(url)) {
@@ -69,7 +88,9 @@ async function page(url, fresh = false) {
         }
       }
       if (!/text|html|json|xml/.test(type)) return { err: `тип ${type.split(";")[0]}` };
-      return { text: textOf(await r.text()) };
+      const html = await r.text();
+      if (guarded(r.status, html, r.headers)) return { err: "защита от ботов", guard: true };
+      return { text: textOf(html) };
     } catch (e) {
       return { err: String(e?.cause?.code ?? e?.name ?? e).slice(0, 60) };
     }
@@ -136,7 +157,9 @@ const facts = files
     const list = JSON.parse(fs.readFileSync(f, "utf8"));
     // Не список фактов (контрольные вопросы, отчёт) — пропускаем.
     if (!Array.isArray(list)) return [];
-    const withSource = list.filter((x) => x && typeof x === "object" && (x.source_url || x.official_url));
+    // Требования вузов (data/knowledge/unis): факты вложены в вуз — разворачиваем.
+    const flat = list.flatMap((x) => (x && Array.isArray(x.facts) ? x.facts : [x]));
+    const withSource = flat.filter((x) => x && typeof x === "object" && (x.source_url || x.official_url));
     if (withSource.length) used.push(f.split("/").pop());
     return withSource.map((x) => ({ ...x, _file: f }));
   })
@@ -156,7 +179,7 @@ async function worker() {
       status = p.err ? "unreachable" : match(p.text, excerpt);
     }
     // Страница рисует текст скриптом (DAAD, study-in-germany) — открываем в браузере.
-    if (status === "missing" || (status === "unreachable" && !/тип application\/pdf/.test(p.err ?? ""))) {
+    if (!p.guard && (status === "missing" || (status === "unreachable" && !/тип application\/pdf/.test(p.err ?? "")))) {
       const b = await rendered(url);
       if (b.text) {
         status = match(b.text, excerpt);

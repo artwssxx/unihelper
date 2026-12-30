@@ -1,0 +1,1924 @@
+[
+  {
+    "key": "gb-cambridge",
+    "name": "University of Cambridge",
+    "aliases": [
+      "Cambridge University",
+      "Univ of Cambridge",
+      "Кембридж",
+      "Кембриджский университет",
+      "Университет Кембриджа",
+      "Kembrij universiteti",
+      "Kembridj universiteti"
+    ],
+    "country": "GB",
+    "city": "Кембридж",
+    "site": "https://www.cam.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-cambridge-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача на бакалавриат — через UCAS; после этого нужно заполнить анкету My Cambridge Application (на набор 2027 — до 22 октября 2026, 18:00 по UK).",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "excerpt": "15 October 2026 Deadline to submit your UCAS application (6pm UK time). … 22 October 2026 Deadline to submit My Cambridge Application (6pm UK time).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: заявку в UCAS нужно было подать до 15 октября 2026 (18:00 по UK) — этот срок уже прошёл.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "excerpt": "Are you planning to start an undergraduate course at Cambridge in 2027? … 15 October 2026 Deadline to submit your UCAS application (6pm UK time).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекистана нет в списке стран на странице требований Кембриджа (после США сразу Вьетнам); если страны нет в списке, национальный аттестат, скорее всего, не принимается.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/international-students/international-entry-requirements",
+        "excerpt": "Ukraine United Arab Emirates United States of America Vietnam Zimbabwe If your country/region is not listed, it is likely that your local/national qualifications are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic — обычно минимум 7.5, как правило не ниже 7.0 по каждой части; для участия в интервью рекомендуют уровень не ниже IELTS 6.5 (каждая часть от 6.0) уже при подаче.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/before/entry-requirements",
+        "excerpt": "To take part in an interview, we recommend that, at the point of application, your English language ability is equivalent to at least IELTS Academic 6.5 overall, with no element below 6.0. … IELTS Academic – normally a minimum overall grade of 7.5, usually with 7.0 or above in each element",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "ESAT на набор 2027 сдавали 12–16 октября 2026 — для Chemical Engineering and Biotechnology, Engineering, Natural Sciences и Veterinary Medicine.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "excerpt": "12 to 16 October 2026 Take the ESAT between the 12 to 16 October if you want to study Chemical Engineering and Biotechnology, Engineering, Natural Sciences or Veterinary Medicine.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-tests-2",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для Computer Science и Economics на набор 2027 нужен TMUA, на него регистрируются заранее.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/how/admission-tests",
+        "excerpt": "If you're applying for 2027 entry, you may need to take a pre-registration test or a College assessment. … Computer Science Test of Mathematics for University Admissions (TMUA) You must register in advance for this test. … Economics Test of Mathematics for University Admissions (TMUA) You must register in advance for this test.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Отобранных кандидатов колледж приглашает на интервью в ноябре; большинство интервью проходит в первые 3 недели декабря.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines",
+        "excerpt": "November 2026 The College you applied to will invite you for an interview, if you’ve been shortlisted. … Most College interviews take place in the first 3 weeks of December.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев на набор 2027 — от £30,798 до £46,872 в год в зависимости от группы курсов (математика — £34,356; Computer Science, Engineering, Natural Sciences — £46,872), плюс ежегодный College fee.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/international-students/international-fees-and-costs",
+        "excerpt": "International tuition fees for 2027 entry … Philosophy of Religion £30,798 2 Mathematics £34,356 … Natural Sciences; Psychological and Behavioural Sciences £46,872 … annual College fee in addition to University tuition fees",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-cambridge-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Финпомощь для иностранных бакалавров ограничена: награды колледжей, Cambridge Trust и стипендии для отдельных стран; полных стипендий мало, чаще частичная помощь по нуждаемости.",
+        "source_url": "https://www.undergraduate.study.cam.ac.uk/international-students/financial-support",
+        "excerpt": "The financial support available for international undergraduates is limited but at Cambridge this includes College awards; Cambridge Commonwealth, European and International Trust awards; and country-specific scholarships. … Few full undergraduate scholarships are available – most support is a partial contribution and is means-tested.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-oxford",
+    "name": "University of Oxford",
+    "aliases": [
+      "Oxford University",
+      "Univ of Oxford",
+      "Оксфорд",
+      "Оксфордский университет",
+      "Университет Оксфорда",
+      "Oksford universiteti",
+      "Oksford"
+    ],
+    "country": "GB",
+    "city": "Оксфорд",
+    "site": "https://www.ox.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-oxford-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На все бакалаврские курсы Оксфорда подают через UCAS; можно выбрать колледж или подать открытую заявку (open application) без выбора колледжа.",
+        "source_url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study",
+        "excerpt": "We take applications for all Oxford undergraduate courses through UCAS . … You don't have to choose a college; you can make an open application, in which case you will be allocated to a college that offers your chosen course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-oxford-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Срок подачи полной заявки в UCAS (с рекомендацией) — 15 октября (6pm по UK), поздние заявки не принимаются; для набора 2027 этот срок прошёл в октябре 2026.",
+        "source_url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study",
+        "excerpt": "take the test in the October sitting, which this year is 12–16 October 2026 . … The deadline for submitting your completed UCAS application, including reference, is 15 October (6pm UK time). Late applications cannot be accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-oxford-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Математика, Computer Science и совместные программы: все сдают TMUA (MAT больше не проводится); по результатам TMUA на интервью отбирают около трёх кандидатов на место.",
+        "source_url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study/tmua",
+        "excerpt": "we shortlist around three applicants per place to interview. To help us decide who to shortlist, we will use scores on the Test of Mathematics for University Admission (TMUA) which all applicants for Maths, Computer Science, or joint honours courses must take. … the MAT will not take place, and all applicants will take the TMUA instead.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-oxford-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Математика: интервью проходят в декабре, для всех кандидатов онлайн по видеосвязи; каждое длится около 25 минут и в основном математическое.",
+        "source_url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study/interviews",
+        "excerpt": "Interviews occur in December. … Interviews are online via video call for all candidates. Each interview lasts for about 25 minutes, and is largely mathematical in nature.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-oxford-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Математика и совместные программы: стандартное условие по A-level — A*A*A (A* по Mathematics и Further Mathematics); по IB — 39 баллов с 7,6,6 на Higher Level и 7 по HL Maths.",
+        "source_url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study/our-offer",
+        "excerpt": "the standard offer for students taking A-levels, if Further Mathematics is available, is A*A*A including A* in Mathematics and A* in Further Mathematics. … International Baccalaureate 39 including core points with 7,6,6 at Higher Level and a 7 in Higher Level Maths.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-imperial",
+    "name": "Imperial College London",
+    "aliases": [
+      "Imperial",
+      "Imperial College",
+      "Империал",
+      "Империал колледж",
+      "Империал Колледж Лондон",
+      "Имперский колледж Лондона",
+      "Imperial Kolledj"
+    ],
+    "country": "GB",
+    "city": "Лондон",
+    "site": "https://www.imperial.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-imperial-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат подают через UCAS (UCAS Hub); код Imperial в UCAS — I50.",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "How to apply Apply via UCAS You can submit your application via UCAS Hub. … UCAS institution code: I50",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок равного рассмотрения для всех бакалаврских курсов — 13 января 2027 (18:00 по UK); для медицины (MBBS) срок был 15 октября 2026 и уже прошёл.",
+        "source_url": "https://www.imperial.ac.uk/study/apply/undergraduate/process/deadlines/",
+        "excerpt": "15 October 2026 (18.00 UK time) – Deadline for MBBS Medicine and Graduate Entry Medicine … 13 January 2027 (18.00 UK time) – Equal consideration deadline Submit your application by this date to ensure equal consideration for all undergraduate courses (except MBBS Medicine and Graduate Entry Medicine).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для абитуриентов из России и Центральной Азии: если школьного аттестата нет в списке принимаемых, можно поступать после одобренной Foundation-программы или с принимаемой квалификацией внешнего провайдера.",
+        "source_url": "https://www.imperial.ac.uk/study/international-students/information-by-region/russia-and-central-asia/",
+        "excerpt": "If your school qualification is not on the list of accepted qualifications, you may be considered by taking an accepted Foundation programme, or an accepted qualification at an external provider - see our course pages for details.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Своего Foundation у Imperial нет; на Computing BEng принимают UCL UPCSE и Warwick International Foundation Programme (Science & Engineering).",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "Imperial does not offer its own Foundation Programme. However, the following are accepted for entry to this programme: UCL's Undergraduate Preparatory Certificate for Science and Engineering (UPCSE), and Warwick's International Foundation Programme (IFP) in Science & Engineering",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic: стандартный уровень — 6.5 (не ниже 6.0 по каждой части), повышенный — 7.0 (не ниже 6.5); пересдача одной части не принимается.",
+        "source_url": "https://www.imperial.ac.uk/study/apply/english-language/",
+        "excerpt": "IELTS – Academic (Test-Centre/UKVI SELT/Online) Standard Higher 6.5 overall (minimum 6.0 in all elements) 7.0 overall (minimum 6.5 in all elements) Summary of the table's contents *IELTS single score re-takes are not accepted.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "На многие курсы нужен вступительный тест: на набор 2027 ESAT и TMUA проводятся дважды — в октябре 2026 и в январе 2027.",
+        "source_url": "https://www.imperial.ac.uk/study/apply/undergraduate/process/deadlines/",
+        "excerpt": "There are two test sittings for the ESAT for 2027 entry: one in October 2026 and one in January 2027. … There are two test sitting windows for the TMUA for 2027 entry: one in October 2026 and one in January 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computing BEng: минимум A*A*A или A*AAA по A-level либо 41 балл IB.",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "Minimum entry standard A*A*A or A*AAA (A-level) 41 points (International Baccalaureate)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Большинство факультетов проводят интервью с теми, кто показал потенциал в заявке UCAS и во вступительном тесте.",
+        "source_url": "https://www.imperial.ac.uk/study/apply/undergraduate/process/interviews/",
+        "excerpt": "The majority of our departments interview applicants who demonstrate potential in their UCAS application and in an admissions test (where this applies).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computing BEng, набор 2027: плата для иностранцев (Overseas) — £47,800 в год.",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "Overseas fee Overseas fee 2027 entry £47,800 per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Imperial Inspires Scholarships для иностранных (Overseas) бакалавров — £15,000 за каждый год обучения.",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "Imperial Inspires Scholarships (Undergraduate) Value per award £15,000 for each year of the course. Who it's for Overseas students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-imperial-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Computing BEng: 13 заявок на место (2025).",
+        "source_url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+        "excerpt": "Applications: places 13 : 1 (2025)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-lse",
+    "name": "London School of Economics and Political Science",
+    "aliases": [
+      "LSE",
+      "London School of Economics",
+      "Лондонская школа экономики",
+      "Лондонская школа экономики и политических наук",
+      "ЛШЭ",
+      "London iqtisodiyot maktabi"
+    ],
+    "country": "GB",
+    "city": "Лондон",
+    "site": "https://www.lse.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-lse-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат подают через UCAS.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/entry-requirements",
+        "excerpt": "You may submit your application to LSE through UCAS before or after you take the test",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "BSc Economics, набор 2027/28 (старт 27 сентября 2027): срок подачи — 13 января 2027.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics",
+        "excerpt": "Academic year 2027/28 Start date 27 September 2027 Location Houghton Street, London Application deadline 13 January 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Узбекский аттестат о полном среднем образовании (Certificate of Completed Secondary Education) LSE для поступления не принимает — нужны другие принимаемые международные квалификации.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/international-students/uzbekistan",
+        "excerpt": "Undergraduate entry requirements for applicants from Uzbekistan Uzbekistan Certificate of Completed Secondary Education The Certificate of Completed Secondary Education isn't acceptable as an entry qualification for LSE. Please view information on other accepted international qualifications for alternative options.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Foundation рассматривают, но подходит не любой и не на все программы; LSE принимает только International Foundation Programmes британских вузов.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/entry-requirements",
+        "excerpt": "We consider applications from students who are able to complete a foundation course, however not all foundation courses are acceptable for all degree programmes. … LSE will only consider International Foundation Programmes delivered by UK institutions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Набор 2027: TMUA обязателен для BSc Economics и BSc Econometrics and Mathematical Economics (для ещё восьми программ рекомендован); на LLB обязателен LNAT — сдать до 31 декабря 2026.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/entry-requirements",
+        "excerpt": "For these two programmes for September 2027 entry taking the TMUA is mandatory – all applicants are required to take the test. BSc Economics BSc Econometrics and Mathematical Economics For these eight programmes for September 2027 entry taking the TMUA is recommended but not mandatory … we will only consider applicants who have sat the LNAT by 31 December 2026 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc Economics: A*AA по A-level с A* по математике.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics",
+        "excerpt": "A-levels A*AA with an A* in Mathematics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Economics: плата для иностранцев (Overseas) — £41,900 в год (2027/28), сумма не меняется весь срок очной учёбы.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics",
+        "excerpt": "Overseas £41,900 Overseas student fee per each year of your programme This is the 2027/28 fee for each year of your programme. The Overseas tuition fee will remain at the same amount for each subsequent year of your full-time study regardless of the length of your programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "BSc Economics: 2885 заявок на 217 мест — 13 к 1 (2025).",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics",
+        "excerpt": "2885 Applications 217 Intake 13:1 2025 Ratio",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "LSE даёт стипендии, гранты (bursaries) и займы британским и иностранным студентам; часть поддержки — от внешних источников, включая некоторые иностранные правительства.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/international-students/uzbekistan",
+        "excerpt": "LSE provides generous financial support in the form of scholarships, bursaries, loans and other funding for UK and overseas students. Some support is also available from external sources, including the UK Government and certain overseas governments",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lse-stats-2",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "В 2025 году LSE приняла меньше 10 бакалавров из Узбекистана.",
+        "source_url": "https://www.lse.ac.uk/study-at-lse/international-students/uzbekistan",
+        "excerpt": "LSE has a long history of welcoming students from Uzbekistan. In 2025, we welcomed: Undergraduate Graduate Undergraduate Less than 10 undergraduate students",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-edinburgh",
+    "name": "University of Edinburgh",
+    "aliases": [
+      "Edinburgh University",
+      "The University of Edinburgh",
+      "Univ of Edinburgh",
+      "Эдинбургский университет",
+      "Университет Эдинбурга",
+      "Edinburg universiteti"
+    ],
+    "country": "GB",
+    "city": "Эдинбург",
+    "site": "https://www.ed.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-edinburgh-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На очный бакалавриат подают только онлайн через UCAS.",
+        "source_url": "https://study.ed.ac.uk/undergraduate/applying/making-application/apply-through-ucas",
+        "excerpt": "You must apply online through the Universities and Colleges Admissions Service (UCAS) if you want to study full-time.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-edinburgh-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок равного рассмотрения в UCAS — 13 января 2027.",
+        "source_url": "https://study.ed.ac.uk/undergraduate/applying/after-you-apply/key-dates-for-2026-applicants",
+        "excerpt": "Find key dates for applications and results, deadlines and semesters for 2027 entry. … Date Event 13 January 2027 UCAS Equal consideration date",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-edinburgh-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Аттестат Узбекистана для прямого поступления на бакалавриат не принимается: нужен аттестат со средним 70% и выше плюс признанный foundation-год (например, International Foundation Programme самого Эдинбурга).",
+        "source_url": "https://www.ed.ac.uk/studying/international/country/asia/central-west-asia/uzbekistan",
+        "excerpt": "The minimum requirements for students from Uzbekistan: Certificate of Secondary School Education with an average 70% or higher plus completion of recognised foundation year programme International Foundation Programme The University of Edinburgh does not currently accept the above national qualification for direct entry to undergraduate study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-edinburgh-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS Academic 6.5, не ниже 5.5 по каждой части; IELTS One Skill Retake не принимается.",
+        "source_url": "https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements",
+        "excerpt": "IELTS Academic : total 6.5 with at least 5.5 in each component. … We do not accept IELTS One Skill Retake to meet our English language requirements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-edinburgh-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (4 года), набор 2027/28: плата для иностранцев — £40,900 в год; для иностранцев она фиксирована на весь срок по году начала.",
+        "source_url": "https://study.ed.ac.uk/programmes/undergraduate-fees?programme_code=UTCMPSI&year=2027",
+        "excerpt": "International/EU fee rate Duration 2027/8 £1,820.00 £10,050.00 £40,900.00 4 Years … be charged a fixed annual fee based on your start date",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-edinburgh-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы, платящие international fee, могут получить стипендии или кредиты своей страны, а также стипендии самого университета и внешних фондов.",
+        "source_url": "https://study.ed.ac.uk/undergraduate/fees-funding/funding",
+        "excerpt": "If your fee status is the international rate, you may be eligible for scholarships or loans from your home country or region. … Scholarships and bursaries, from us or external bodies.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-manchester",
+    "name": "University of Manchester",
+    "aliases": [
+      "The University of Manchester",
+      "Manchester University",
+      "Univ of Manchester",
+      "Манчестерский университет",
+      "Университет Манчестера",
+      "Manchester universiteti"
+    ],
+    "country": "GB",
+    "city": "Манчестер",
+    "site": "https://www.manchester.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-manchester-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS; код Манчестера в UCAS — M20 (например, Computer Science BSc — G400).",
+        "source_url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/",
+        "excerpt": "Year of entry: 2027 UCAS course code: G400 / Institution code: M20",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: для всех курсов, кроме медицины и стоматологии, срок равного рассмотрения — 13 января 2027 (18:00 по UK); для медицины и стоматологии срок был 15 октября 2026 и уже прошёл.",
+        "source_url": "https://www.manchester.ac.uk/study/undergraduate/applying/",
+        "excerpt": "15 October 2026 (18:00 UK time) Medicine and Dentistry deadline for 2027 entry … Applications for all 2027 entry undergraduate courses, except those with a 15 October deadline, should arrive at UCAS by 18:00 (UK time) on 13 January 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Школа социальных наук: аттестат Узбекистана для прямого поступления на бакалавриат не принимается — нужны A-levels или IB либо признанный foundation в Великобритании; плюс английский на уровне IELTS 6.5 (каждая часть не ниже 6).",
+        "source_url": "https://www.socialsciences.manchester.ac.uk/study/international-students/country-specific-information/asia/",
+        "excerpt": "Uzbekistan You will need an acceptable qualification such as A-levels or International Baccalaureate, or you will need to complete an acceptable UK-based foundation programme . … equivalent to IELTS 6.5 overall with no lower than 6 in any component. We do not accept the Certificate of Secondary Education for direct entry to our undergraduate courses.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.5 и не ниже 6.5 по каждой части, или TOEFL iBT 90 (каждая часть от 22).",
+        "source_url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/",
+        "excerpt": "IELTS 6.5 overall, with no subskill below 6.5 TOEFL iBT 90 overall, with no subskill below 22",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: типичное предложение — A*AA по A-level или 37 баллов IB (7,6,6 на HL).",
+        "source_url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/",
+        "excerpt": "Typical A-level offer : A*AA including specific subjects … Typical International Baccalaureate offer : 37 points overall with 7,6,6 at HL, including specific requirements",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc: плата для иностранцев — £39,700 за 2027/28 учебный год.",
+        "source_url": "https://www.manchester.ac.uk/study/undergraduate/courses/2027/00560/bsc-computer-science/",
+        "excerpt": "Tuition fees for international students will be £39,700 for the 2027/28 academic year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-manchester-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Global Futures Scholarship (набор 2027): более 350 частичных стипендий за успехи для бакалавриата и магистратуры, но только для жителей стран из списка — Узбекистана в нём нет.",
+        "source_url": "https://www.manchester.ac.uk/study/international/finance-and-scholarships/funding/global-futures-scholarship/",
+        "excerpt": "For 2027 entry, we have more than 350 partial merit-based scholarships open to both undergraduate and master's students. … To be eligible for a Global Futures Scholarship, you must be living in one of the countries listed below … United Arab Emirates United States Vietnam Zimbabwe",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-warwick",
+    "name": "University of Warwick",
+    "aliases": [
+      "Warwick University",
+      "Univ of Warwick",
+      "Уорик",
+      "Уорикский университет",
+      "Университет Уорика",
+      "Ворик",
+      "Варвик",
+      "Warvik universiteti"
+    ],
+    "country": "GB",
+    "city": "Ковентри",
+    "site": "https://warwick.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-warwick-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На бакалавриат подают через UCAS; код Warwick — W20.",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/applying/how-to-apply/",
+        "excerpt": "You can apply for undergraduate courses through Universities and Colleges Admissions Service (UCAS). Our institution code is W20.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: чтобы гарантированно рассмотрели заявку на выбранный курс, подать её через UCAS нужно до 18:00 13 января 2027; решение — не позже 12 мая 2027.",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/applying/dates/",
+        "excerpt": "In order to guarantee consideration for your preferred course, you must apply by the UCAS deadline at 18:00 on 13 January 2027. … You will receive a decision on your application no later than 12 May 2027 if you apply by 13 January 2027.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Школьный аттестат Узбекистана для поступления не рассматривается: нужен признанный международный foundation (например, Warwick International Foundation Programme); также рассматривают IB, A Levels и европейские или североамериканские системы.",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/courses/ug-international-qualifications/",
+        "excerpt": "Uzbekistan (UZ) … High School qualification is not considered for entry. We would require completion of an approved international foundation programme, such as the Warwick International Foundation Programme . Alternatively IB, A Levels, or other European or North American systems will be considered.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS Academic на набор 2027 зависит от группы курса: Band A — 6.0 (каждая часть от 5.5), Band B — 6.5 (от 6.0), Band C — 7.0 (от 6.5); сдать нужно за одну попытку, One Skill Retake не принимается.",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/applying/english-language-requirements/",
+        "excerpt": "IELTS Academic Note: Acceptable when taken on or after 1 September 2025 for September 2027 entry only. … Must be completed in one sitting. IELTS 'One skill Retake' not acceptable. Band A 6.0 including minimum 5.5 in each component Band B 6.5 including minimum 6.0 in each component Band C 7.0 including minimum 6.5 in each component",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "TMUA нужен для Computer Science, Mathematics и ряда других курсов (для Economics — по желанию); результат оценивают вместе с оценками и прогнозом.",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/applying/admissions-tests/",
+        "excerpt": "TMUA is used as part of the undergraduate admissions process at Warwick for the following subject areas: Computer Science Economics - optional Mathematics … TMUA scores will be assessed alongside other factors (including GCSEs, contextual indicators and predicted grades) to determine which applicants receive an offer.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата для иностранцев (Overseas) в 2027/28: Band 1 — £29,260 в год (гуманитарные и большинство социальных наук), Band 2 — £37,310 в год (лабораторные курсы, математика, статистика, экономика).",
+        "source_url": "https://warwick.ac.uk/study/undergraduate/fees-and-funding/course-costs/",
+        "excerpt": "If you are an overseas student enrolling in 2027-28, your annual tuition fees will be as follows: … Band 1 – £29,260 per year (classroom-based courses, including Humanities and most Social Science courses) Band 2 – £37,310 per year (laboratory-based courses, plus Mathematics, Statistics, Theatre and Performance Studies, Economics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-warwick-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Warwick Global Excellence Scholarship (набор 2027): скидка на обучение до £15,000 для иностранцев на самофинансировании; бакалаврам — только на первый год; нужно подать заявку в UCAS до 13 января 2027.",
+        "source_url": "https://warwick.ac.uk/study/scholarships-and-bursaries/global-excellence-2027/",
+        "excerpt": "tuition fee scholarships of up to £15,000 available to eligible students from all regions of the world. Please note that for Undergraduate candidates, scholarships will be awarded for the first year of study only. … by the UCAS equal consideration deadline of 13 January 2027.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-bristol",
+    "name": "University of Bristol",
+    "aliases": [
+      "Bristol University",
+      "Univ of Bristol",
+      "Бристольский университет",
+      "Университет Бристоля",
+      "Bristol universiteti"
+    ],
+    "country": "GB",
+    "city": "Бристоль",
+    "site": "https://www.bristol.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-bristol-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Абитуриенты из Узбекистана подают на бакалавриат через UCAS; код Бристоля — BRISL B78.",
+        "source_url": "https://www.bristol.ac.uk/international/countries/uzbekistan.html",
+        "excerpt": "Undergraduate entry requirements You can apply for undergraduate courses through the Universities and Colleges Admissions Service (UCAS). … The UCAS institution code for the University of Bristol is BRISL B78 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок гарантированного рассмотрения — 13 января 2027; для медицины, стоматологии и ветеринарии срок был 15 октября 2026 и уже прошёл.",
+        "source_url": "https://www.bristol.ac.uk/study/undergraduate/apply/dates/",
+        "excerpt": "Key dates for 2027 entry … 15 October 2026 Deadline: applications for courses in medicine, dentistry and veterinary science. 13 January 2027 Deadline for all applications to be guaranteed consideration (except those with an October 15 deadline).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриентов из Узбекистана с дипломом IB или A-levels рассматривают на прямое поступление на бакалавриат; также принимают после International Foundation Programme Бристоля или подходящего foundation партнёров.",
+        "source_url": "https://www.bristol.ac.uk/international/countries/uzbekistan.html",
+        "excerpt": "Students who have successfully completed either the University of Bristol International Foundation Programme or an appropriate foundation/bridging programme … will be considered for admission to undergraduate courses. Applicants with the International Baccalaureate (IB) Diploma or A-Levels will be considered for direct admission to our undergraduate degree programmes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "На International Foundation Programme (Health and Life Sciences) из Узбекистана берут с Diploma of Specialised Secondary Education со средним 85%.",
+        "source_url": "https://www.bristol.ac.uk/health-life-sciences/international-foundation-programme/entry-requirements/",
+        "excerpt": "Uzbekistan Diploma of Specialised Secondary Education Overall grade of 85%",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.5, не ниже 6.0 по каждой части.",
+        "source_url": "https://www.bristol.ac.uk/study/undergraduate/2027/computer-science/bsc-computer-science/",
+        "excerpt": "If English is not your first language, you need to have one of the following: • IELTS 6.5 overall with 6.0 in all skills",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: стандартное предложение — A*AA по A-level, включая A* по математике.",
+        "source_url": "https://www.bristol.ac.uk/study/undergraduate/2027/computer-science/bsc-computer-science/",
+        "excerpt": "A-level standard offer A*AA including A* in Mathematics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc: плата для иностранцев за первый год (2027/28) — £34,700.",
+        "source_url": "https://www.bristol.ac.uk/study/undergraduate/2027/computer-science/bsc-computer-science/",
+        "excerpt": "International students Year Year 1 fee 2027/28 £34,700",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bristol-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Think Big — главная стипендия Бристоля: помогает оплатить обучение иностранцам на подходящих курсах бакалавриата и магистратуры.",
+        "source_url": "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/",
+        "excerpt": "Think Big is the University of Bristol’s flagship scholarship scheme, providing funding towards tuition fees for international students studying eligible undergraduate or postgraduate courses.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-durham",
+    "name": "Durham University",
+    "aliases": [
+      "University of Durham",
+      "Durham Uni",
+      "Даремский университет",
+      "Университет Дарема",
+      "Дарем университет",
+      "Durham universiteti"
+    ],
+    "country": "GB",
+    "city": "Дарем",
+    "site": "https://www.durham.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-durham-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS; код Durham — D86 (Computer Science — G400).",
+        "source_url": "https://www.durham.ac.uk/study/courses/computer-science-g400/",
+        "excerpt": "Start date September 2027 Degree type BSc (Hons) Institution code D86 UCAS code G400",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-durham-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Подавать в UCAS нужно до январского срока равного рассмотрения (UCAS Equal Consideration Date); срок 15 октября касается только Оксфорда, Кембриджа, медицины, стоматологии и ветеринарии.",
+        "source_url": "https://www.durham.ac.uk/study/undergraduate/how-to-apply/",
+        "excerpt": "Deadlines For the best chance of receiving a Durham offer, you'll need to apply by the January UCAS Equal Consideration Date . Some universities may have different deadlines, for example if you're applying for Oxford, Cambridge, or Medicine, Dentistry or Veterinary Science, then the application deadline is 15 October.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-durham-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: требования — A*AA по A-level, включая A по математике.",
+        "source_url": "https://www.durham.ac.uk/study/courses/computer-science-g400/",
+        "excerpt": "Entry requirements Entry requirements A*AA including A in Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-durham-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (3 года, старт в сентябре 2027): плата для иностранцев — £35,000 в год.",
+        "source_url": "https://www.durham.ac.uk/study/courses/computer-science-g400/",
+        "excerpt": "Course details Start date September 2027 Degree type BSc (Hons) Institution code D86 UCAS code G400 Course length 3 years full-time Tuition Fees … International (full-time): … 35,000 per year Overview In a fast-moving world",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-durham-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Durham Inspiring Excellence (бакалавриат): конкурсная скидка £5,000 или £10,000 в год от платы за обучение; опубликовано для старта в сентябре 2026 (цикл 2026).",
+        "source_url": "https://www.durham.ac.uk/study/scholarships/international/",
+        "excerpt": "Durham Inspiring Excellence … (UG) Competitive award worth … 5,000 or … 10,000 per year towards the original tuition fee for eligible undergraduate programmes starting in September 2026.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-glasgow",
+    "name": "University of Glasgow",
+    "aliases": [
+      "Glasgow University",
+      "Univ of Glasgow",
+      "UofG",
+      "Университет Глазго",
+      "Глазговский университет",
+      "Glazgo universiteti"
+    ],
+    "country": "GB",
+    "city": "Глазго",
+    "site": "https://www.gla.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-glasgow-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На очный бакалавриат подают только через UCAS.",
+        "source_url": "https://www.gla.ac.uk/undergraduate/degrees/computingscience/",
+        "excerpt": "How to apply Full-time students must apply through the Universities & Colleges Admissions Service ( UCAS ).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-glasgow-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Сроки подачи: 15 октября — медицина, стоматология, ветеринария или если подаёшь также в Оксфорд/Кембридж; 13 января — остальные абитуриенты из UK; для иностранных студентов — 30 июня. Позже заявки обычно не принимают.",
+        "source_url": "https://www.gla.ac.uk/undergraduate/degrees/computingscience/",
+        "excerpt": "Application deadlines 15 October : if including Dentistry, Medicine, Veterinary Medicine or also applying to Oxford or Cambridge 13 January : all other UK applicants (unless otherwise stated on the UCAS website) 30 June : international students. We do not usually accept any applications after these deadlines.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-glasgow-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранцам, чьих школьных документов недостаточно для поступления, советуют партнёра Glasgow International College с foundation-программами.",
+        "source_url": "https://www.gla.ac.uk/undergraduate/degrees/computingscience/",
+        "excerpt": "International students with academic qualifications below those required should contact our partner institution, Glasgow International College , who offer a range of foundation certificates.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-glasgow-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computing Science (набор 2027): IELTS Academic 6.5, ни одна часть не ниже 6.0; IELTS One Skill Retake принимается.",
+        "source_url": "https://www.gla.ac.uk/undergraduate/degrees/computingscience/",
+        "excerpt": "International English Language Testing System (IELTS) Academic and Academic Online (not General Training) 6.5 with no subtests under 6.0 IELTS One Skill Retake Accepted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-glasgow-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Ожидаемая плата для иностранцев в 2027/28: программы Arts and Social Sciences — £28,275 в год, Science и Engineering — £33,708 в год.",
+        "source_url": "https://www.gla.ac.uk/undergraduate/fees/intlfees/",
+        "excerpt": "Tuition fees 2027/28 The below table outlines expected tuition fee rates for 2027/28 for EU and international students. … Arts and Social Sciences programmes … 28,275 Science, Engineering, Nursing and College of Medical, Veterinary and Life Sciences programmes … 33,708 Bachelor of Dental Surgery",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-glasgow-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "World Changers Global Excellence Scholarship: иностранцы могут получить скидку £7,000–£10,000 за каждый год обучения (всего до £40,000).",
+        "source_url": "https://www.gla.ac.uk/undergraduate/fees/intlfees/",
+        "excerpt": "World Changers Global Excellence Scholarship The University of Glasgow is offering a number of World Changers Global Excellence Scholarships worth up to … 40,000. Eligible International and EU students can receive annual tuition fee discounts of … 7,000 to … 10,000 per year of study.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-southampton",
+    "name": "University of Southampton",
+    "aliases": [
+      "Southampton University",
+      "Univ of Southampton",
+      "Саутгемптонский университет",
+      "Университет Саутгемптона",
+      "Southampton universiteti"
+    ],
+    "country": "GB",
+    "city": "Саутгемптон",
+    "site": "https://www.southampton.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-southampton-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На первый курс очного бакалавриата подают только через UCAS.",
+        "source_url": "https://www.southampton.ac.uk/study/undergraduate/apply",
+        "excerpt": "Any student applying for the first year of a full-time undergraduate course must apply through UCAS (University and Colleges Admissions Service).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-southampton-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Тем, кто не проходит на прямое поступление, предлагают foundation-программу для иностранных студентов (язык и предметная подготовка).",
+        "source_url": "https://www.southampton.ac.uk/courses/computer-science-degree-bsc",
+        "excerpt": "Foundation programmes for international students A foundation programme will give you the language skills and subject knowledge you need if you're not qualified for direct entry to your chosen undergraduate course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-southampton-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.5, не ниже 6.0 по каждой части; при нехватке можно пройти pre-sessional English до начала курса.",
+        "source_url": "https://www.southampton.ac.uk/courses/computer-science-degree-bsc",
+        "excerpt": "IELTS score requirements overall score 6.5 reading 6.0 writing 6.0 speaking 6.0 listening 6.0 If you do not meet the English language requirements through a test or qualification, you may be able to meet them by completing one of our pre-sessional English programmes before your course starts.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-southampton-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (2027/28): AAB по A-level, включая математику не ниже B.",
+        "source_url": "https://www.southampton.ac.uk/courses/computer-science-degree-bsc",
+        "excerpt": "Entry requirements For Academic year 202728 A-levels AAB including mathematics (minimum grade B).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-southampton-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc: плата за год для иностранцев — £33,000 (для студентов из UK — £10,050).",
+        "source_url": "https://www.southampton.ac.uk/courses/computer-science-degree-bsc",
+        "excerpt": "Tuition fees Fees for a year's study: UK students pay £10,050. EU and international students pay £33,000.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-leeds",
+    "name": "University of Leeds",
+    "aliases": [
+      "Leeds University",
+      "Univ of Leeds",
+      "Университет Лидса",
+      "Лидский университет",
+      "Lids universiteti"
+    ],
+    "country": "GB",
+    "city": "Лидс",
+    "site": "https://www.leeds.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-leeds-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранцы подают через UCAS так же, как британцы; подавать советуют как можно раньше, чтобы успеть с визой.",
+        "source_url": "https://courses.leeds.ac.uk/3260/computer-science-bsc",
+        "excerpt": "International applicants International students apply through UCAS in the same way as UK students. We recommend that international students apply as early as possible to ensure that they have time to apply for their visa.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана для бакалавриата нужен foundation (например, International Foundation Year Лидса) или другие квалификации уровня 3 — A-levels или IB.",
+        "source_url": "https://www.leeds.ac.uk/dir-record/profiles/21952/uzbekistan",
+        "excerpt": "Qualifications we accept for undergraduate study You will need to complete a foundation programme, such as the University of Leeds International Foundation Year , or other level 3 qualifications such as A-levels or the International Baccalaureate Country Uzbekistan",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "На International Foundation Year с узбекским аттестатом: средний балл 4 и выше и не ниже 4 по двум предметам, связанным с будущей специальностью.",
+        "source_url": "https://www.leeds.ac.uk/international-foundation-year/doc/ify-entry-requirements",
+        "excerpt": "Uzbekistan Umumiy o'rta ta'lim to'g'risida attestat/ shahodatnoma (Certificate of Completed Secondary Education): Marks of 4 or above overall with 4 in two subjects that are relevant to the intended undergraduate degree programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому для бакалавриата для абитуриентов из Узбекистана — IELTS 6.0 (или GCSE English C/4, или равноценная квалификация).",
+        "source_url": "https://www.leeds.ac.uk/dir-record/profiles/21952/uzbekistan",
+        "excerpt": "English Language minimum for undergraduate study You will need IELTS 6.0 overall, GCSE English C or 4 or an equivalent qualification",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): AAA по A-level, включая математику.",
+        "source_url": "https://courses.leeds.ac.uk/3260/computer-science-bsc",
+        "excerpt": "Entry requirements A-level: AAA including Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): плата для иностранцев — £33,700 в год, она не меняется весь срок обучения.",
+        "source_url": "https://courses.leeds.ac.uk/3260/computer-science-bsc",
+        "excerpt": "International: … 33,700 (per year) The amount of tuition fees you pay is based on whether you are classified as a home (UK) or international student. … The international fee applies for each year of full-time study and will remain the same for the duration of your course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-leeds-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Есть стипендии и гранты для британских и иностранных студентов — по успеваемости, финансовому положению и личным обстоятельствам (каталог стипендий на сайте).",
+        "source_url": "https://courses.leeds.ac.uk/3260/computer-science-bsc",
+        "excerpt": "We offer a range of scholarships and bursaries, for UK and International students based on factors such as academic achievement, financial circumstances and personal background.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-nottingham",
+    "name": "University of Nottingham",
+    "aliases": [
+      "Nottingham University",
+      "Univ of Nottingham",
+      "UoN",
+      "Ноттингемский университет",
+      "Университет Ноттингема",
+      "Nottingem universiteti"
+    ],
+    "country": "GB",
+    "city": "Ноттингем",
+    "site": "https://www.nottingham.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-nottingham-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриентам из Узбекистана обычно нужно окончить foundation; после одного-двух лет учёбы в признанном вузе возможен приём на первый курс — средний балл 4 («хорошо») и выше для социальных наук и 3 («удовлетворительно») и выше для естественных наук и инженерии.",
+        "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/country-info/countryinformation/uzbekistan.aspx",
+        "excerpt": "Applicants from Uzbekistan are typically required to successfully complete a foundation programme . However, if you have completed one or two years of study at a recognised institution, you may be eligible for year one entry. An average of 4 or good and above is required for Social Science subjects.An average of 3 or satisfactory and above is required for Science and Engineering students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-nottingham-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): IELTS 6.5, ни одна часть не ниже 6.0.",
+        "source_url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Computer-Science-BSc-Hons.html",
+        "excerpt": "IELTS/English requirements IELTS 6.5 (no less than 6.0 in any element)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-nottingham-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): AAA по A-level или 34 балла IB; код UCAS — G400.",
+        "source_url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Computer-Science-BSc-Hons.html",
+        "excerpt": "Computer Science - U6UCMPSC BSc Hons UCAS Code G400 … Entry requirements AAA Entry requirements 34 points overall",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-nottingham-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (старт в сентябре 2027): плата для иностранцев — £33,500 в год.",
+        "source_url": "https://www.nottingham.ac.uk/studywithus/ugstudy/courses/UG/Computer-Science-BSc-Hons.html",
+        "excerpt": "Fees £10,050 per year £33,500 per year Duration 3 years full-time Location Jubilee Campus Select start date September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-nottingham-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Undergraduate Excellence Scholarship: иностранцу на первом курсе бакалавриата с оценками AAA или международным эквивалентом автоматически снимают £5,000 с платы за первый год.",
+        "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships-funding-finance/international-undergraduate-excellence-scholarship.aspx",
+        "excerpt": "If you achieve AAA grades or your international equivalent , you will automatically be awarded a scholarship of … 5,000 to be deducted from your first year tuition fees.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-sheffield",
+    "name": "University of Sheffield",
+    "aliases": [
+      "Sheffield University",
+      "The University of Sheffield",
+      "Univ of Sheffield",
+      "Шеффилдский университет",
+      "Университет Шеффилда",
+      "Sheffild universiteti"
+    ],
+    "country": "GB",
+    "city": "Шеффилд",
+    "site": "https://www.sheffield.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-sheffield-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача на бакалавриат — через UCAS.",
+        "source_url": "https://sheffield.ac.uk/undergraduate/apply",
+        "excerpt": "You can apply for an undergraduate course at Sheffield through UCAS (the Universities and Colleges Admissions Service)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-sheffield-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027 (кроме медицины и стоматологии): с 1 сентября 2026 по 13 января 2027 — гарантированное равное рассмотрение; с 14 января по 30 июня 2027 — рассмотрение при наличии мест. Медицина и стоматология — до 15 октября 2026 (срок прошёл).",
+        "source_url": "https://sheffield.ac.uk/undergraduate/apply",
+        "excerpt": "Applications for courses starting in September 2027 (except Medicine and Dentistry) should be submitted to UCAS between: 1 September 2026 and 13 January 2027 to be guaranteed equal consideration with other applicants 14 January and 30 June 2027 for further consideration … Applications for places on Medicine and Dentistry courses must be submitted between 1 September and 15 October 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-sheffield-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Иностранцам, которые не проходят на прямое поступление, International College университета предлагает foundation-программы для бакалавриата.",
+        "source_url": "https://sheffield.ac.uk/international/entry-requirements",
+        "excerpt": "If you do not meet the entry requirements for direct entry at undergraduate level, our International College provides undergraduate foundation programmes .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-sheffield-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому для бакалавриата — IELTS 6.0, не ниже 5.5 по каждой части (или эквивалент).",
+        "source_url": "https://sheffield.ac.uk/international/entry-requirements",
+        "excerpt": "The minimum score that is accepted for entry is IELTS 6.0 with 5.5 in each component or equivalent for undergraduate courses",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-sheffield-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): AAA по A-level с математикой или 36 баллов IB с 6 по HL Maths.",
+        "source_url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-bsc",
+        "excerpt": "The A Level entry requirements for this course are: AAA; AAB AAA, including Maths … International Baccalaureate 36, with 6 in HL Maths",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-sheffield-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцам (overseas fee), начинающим учёбу в сентябре 2027, — автоматические стипендии до £10,000 (£2,500 в год), без отдельной заявки.",
+        "source_url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-bsc",
+        "excerpt": "£2,500 per year scholarships for international students We're offering automatic scholarships worth up to £10,000 to overseas fee-paying students starting their studies in September 2027 - no additional application required.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-exeter",
+    "name": "University of Exeter",
+    "aliases": [
+      "Exeter University",
+      "Univ of Exeter",
+      "Эксетерский университет",
+      "Университет Эксетера",
+      "Exeter universiteti"
+    ],
+    "country": "GB",
+    "city": "Эксетер",
+    "site": "https://www.exeter.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-exeter-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают напрямую через UCAS по коду курса (например, BSc Computer Science — I400, набор 2027).",
+        "source_url": "https://www.exeter.ac.uk/undergraduate-degrees/bsc-computer-science/",
+        "excerpt": "BSc Computer Science --> UCAS code I400 Duration 3 years Entry year 2027 … You can apply directly through UCAS using the UCAS code above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-exeter-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С узбекским аттестатом (O'rta Ma'lumot To'g'risida Shahodatnoma) нужен foundation; после первого курса профильной специальности в аккредитованном вузе Узбекистана рассматривают на International Year One.",
+        "source_url": "https://www.exeter.ac.uk/international-students/uzbekistan/",
+        "excerpt": "Students holding the high school qualification O'rta Ma'lumot To'g'risida Shahodatnoma (Certificate of Completed Secondary Education) will be required to undertake a foundation course … Students who have completed the first year of an undergraduate degree, in a relevant subject, from an accredited Uzbek university, will be considered for entry to one of our International Year One courses",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-exeter-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Английский по профилю B1: IELTS Academic 6.5, ни одна часть не ниже 5.5 (IELTS One Skill Retake принимается) или TOEFL iBT 90.",
+        "source_url": "https://www.exeter.ac.uk/study/englishlanguagerequirements/profile-b1/",
+        "excerpt": "IELTS Academic , IELTS Academic Online and IELTS One Skill Retake 6.5 overall and no less than 5.5 in any section TOEFL iBT, TOEFL iBT Home Edition , TOEFL iBT Paper Edition and TOEFL MyBest scores 90",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-exeter-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc Computer Science (набор 2027): типичное предложение — AAA–AAB по A-level или 36–34 балла IB.",
+        "source_url": "https://www.exeter.ac.uk/undergraduate-degrees/bsc-computer-science/",
+        "excerpt": "Typical offer View full entry requirements A levels: AAA - AAB IB: 36/666-34/665",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-exeter-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science, набор 2027: плата для иностранцев — £31,500 в год.",
+        "source_url": "https://www.exeter.ac.uk/undergraduate-degrees/bsc-computer-science/",
+        "excerpt": "Fees Tuition fees for 2027 entry UK students: £10,050 per year International students: £31,500 per year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-exeter-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Exeter Excellence Scholarships на сентябрь 2027: для бакалавров — £15,000 за каждый год обучения (конкурсная скидка на обучение для иностранцев).",
+        "source_url": "https://www.exeter.ac.uk/international-students/uzbekistan/",
+        "excerpt": "For September 2027, these competitive tuition fee scholarships are worth: Undergraduate (Bachelors): … 15,000 (recurring for each eligible year of study)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-qmul",
+    "name": "Queen Mary University of London",
+    "aliases": [
+      "Queen Mary",
+      "QMUL",
+      "Queen Mary University",
+      "Queen Mary London",
+      "Куин Мэри",
+      "Квин Мэри",
+      "Университет Королевы Марии",
+      "Лондонский университет королевы Марии"
+    ],
+    "country": "GB",
+    "city": "Лондон",
+    "site": "https://www.qmul.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-qmul-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS; код Queen Mary — Q50 (Economics BSc — L100, старт в сентябре 2027).",
+        "source_url": "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/economics/",
+        "excerpt": "Start September 2027 UCAS code L100 Institution code Q50",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qmul-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "School of Economics and Finance: с аттестатом Узбекистана, где все предметы на «хорошо» (71–85) и выше, можно подать на курс с Integrated Foundation Year или пройти по SAT на прямое поступление.",
+        "source_url": "https://www.qmul.ac.uk/sef/undergraduate/entry-requirements/international-requirements/uzbekistan/index.html",
+        "excerpt": "If you are an applicant with grades of 'good' (71-85) or above for all individual subjects in the Attestat o srednem obrazovanii (Certificate of Secondary Education), you can apply for one of the undergraduate SEF courses with an Integrated Foundation Year , or you can use the SAT route to show that you are eligible to be considered for direct entry onto an undergraduate SEF course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qmul-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "School of Economics and Finance: диплом академического лицея, свидетельство о среднем образовании или диплом колледжа сами по себе обычно недостаточны для поступления на бакалавриат.",
+        "source_url": "https://www.qmul.ac.uk/sef/undergraduate/entry-requirements/international-requirements/uzbekistan/index.html",
+        "excerpt": "The Diploma of Academic Lyceum, Diploma of Completion of Secondary Education, or Diploma of Post-Secondary Vocational Education alone is normally not sufficient for entry onto an undergraduate SEF course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qmul-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Бакалавриат School of Economics and Finance (английский Band 4): IELTS Academic 6.5, не ниже 6.0 по каждой части.",
+        "source_url": "https://www.qmul.ac.uk/international-students/englishlanguagerequirements/undergraduate-and-postgraduate-programmes/",
+        "excerpt": "School of Economics and Finance The English Language requirements for entry to programmes in the School of Economics and Finance falls within the following English bands: Undergraduate Programmes Band 4: IELTS (Academic) minimum score 6.5 overall with 6.0 in each of Writing, Listening, Reading and Speaking",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qmul-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Economics BSc (набор 2027): AAA по A-level с математикой или IB от 36 баллов (6,6,6 на HL).",
+        "source_url": "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/economics/",
+        "excerpt": "Grades AAA at A-Level. … This must include A-Level Mathematics. … International Baccalaureate Diploma with a minimum of 36 points overall, including 6,6,6 from three Higher Level subjects.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qmul-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Economics BSc (старт в сентябре 2027): плата для иностранцев (Overseas) — £30,950 в год; с Integrated Foundation Year — £26,750.",
+        "source_url": "https://www.qmul.ac.uk/undergraduate/coursefinder/courses/2027/economics/",
+        "excerpt": "Overseas fees … 30,950 Funding information Paying your fees Economics with Integrated Foundation Year BSc (Econ) (Hons) Key information Degree BSc (Econ) (Hons) Duration 4 years Start September 2027 UCAS code L10F Institution code Q50 Entry Requirements Full entry requirements (including contextual admissions) Overseas fees … 26,750 Funding information",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-lancaster",
+    "name": "Lancaster University",
+    "aliases": [
+      "University of Lancaster",
+      "Lancaster Uni",
+      "Ланкастерский университет",
+      "Университет Ланкастера",
+      "Lankaster universiteti"
+    ],
+    "country": "GB",
+    "city": "Ланкастер",
+    "site": "https://www.lancaster.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-lancaster-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Все заявки на очный бакалавриат подают через сайт UCAS (UCAS Hub) — одна заявка на все вузы.",
+        "source_url": "https://www.lancaster.ac.uk/study/undergraduate/how-to-apply/",
+        "excerpt": "All full time undergraduate applications should be made through the UCAS website using UCAS Hub. You will submit one UCAS application for all the universities that you are applying to.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: для Medicine and Surgery (и если среди вузов есть Оксфорд или Кембридж) срок был 15 октября 2026, 18:00 по UK — уже прошёл; для остальных курсов Lancaster — январский срок равного рассмотрения UCAS.",
+        "source_url": "https://www.lancaster.ac.uk/study/undergraduate/how-to-apply/",
+        "excerpt": "If you are applying for Medicine and Surgery, or if one of the universities that you are applying to is Oxford or Cambridge, then the deadline for submitting your completed UCAS application is in October. … the deadline is 15 October 2026 18:00 (UK time) . For all other courses at Lancaster University, the UCAS equal consideration deadline is in January.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-school",
+        "field": "school",
+        "level": "foundation",
+        "text": "Иностранцам, которые не соответствуют требованиям, Lancaster предлагает International Foundation programme для подготовки к бакалавриату.",
+        "source_url": "https://www.lancaster.ac.uk/study/entry-requirements/undergraduate-qualifications/",
+        "excerpt": "Lancaster University offers international students (non UK) who do not meet the entry requirements the option of completing an International Foundation programme to prepare for degree study.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для большинства бакалаврских курсов: IELTS Academic 6.5, не ниже 5.5 по каждой части (IELTS One Skill Retake и IELTS Online принимаются).",
+        "source_url": "https://www.lancaster.ac.uk/study/entry-requirements/undergraduate-english-requirements/",
+        "excerpt": "We accept the following tests as evidence of English language ability for the majority of our undergraduate courses: Recognised Qualification Standard Entry Level IELTS Academic ( UKVI Approved ) 6.5 overall, minimum of 5.5 in each element IELTS Academic (Other Centres) including IELTS One Skill Retake (OSR) 6.5 overall, minimum of 5.5 in each element",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (G400, набор 2027): AAB по A-level.",
+        "source_url": "https://www.lancaster.ac.uk/study/undergraduate/courses/computer-science-bsc-hons-g400/2027/",
+        "excerpt": "Computer Science BSc Hons UCAS code G400 Entry year 2027 A level requirements AAB",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за бакалавриат в 2027/28 (Computer Science BSc): для иностранцев — £31,700 в год; для иностранцев плата пересматривается ежегодно и не фиксирована на весь срок.",
+        "source_url": "https://www.lancaster.ac.uk/study/undergraduate/courses/computer-science-bsc-hons-g400/2027/",
+        "excerpt": "Our Undergraduate Tuition Fees for 2027/28 are: Home International … 31,700 Fees and funding information … International fees (including EU) are reviewed annually and are not fixed for the duration of your studies.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-lancaster-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Undergraduate International Excellence Scholarship (старт в 2027): скидка £3,000 за каждый год обучения для сильных иностранных бакалавров, выбравших Lancaster как firm choice.",
+        "source_url": "https://www.lancaster.ac.uk/study/fees-and-funding/scholarships-and-bursaries/",
+        "excerpt": "Scholarships for undergraduate students starting in 2027 … Undergraduate International Excellence Scholarship … 3,000 fee reduction per year of study for high-achieving international undergraduate students who make Lancaster their firm choice.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-bath",
+    "name": "University of Bath",
+    "aliases": [
+      "Bath University",
+      "Univ of Bath",
+      "Батский университет",
+      "Университет Бата",
+      "Bat universiteti"
+    ],
+    "country": "GB",
+    "city": "Бат",
+    "site": "https://www.bath.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-bath-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science BSc: многие решения принимают только после январского срока равного рассмотрения UCAS; немного предложений — с октября по январь, большинство — в феврале и марте.",
+        "source_url": "https://www.bath.ac.uk/courses/undergraduate-2027/computer-science/bsc-computer-science/",
+        "excerpt": "many decisions need to wait until we have assessed all applications received by the UCAS equal consideration deadline in January. While a small number of offers will be made between October and January, most offers will be made in February and March.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bath-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "В списке стран с принимаемыми квалификациями на странице Computer Science BSc Узбекистана нет (после США список заканчивается); тем, у кого нет принимаемых квалификаций, советуют International Foundation Year.",
+        "source_url": "https://www.bath.ac.uk/courses/undergraduate-2027/computer-science/bsc-computer-science/",
+        "excerpt": "Ukraine United Arab Emirates United Kingdom United States of America British qualifications … If you have not studied qualifications we typically accept, or you do not expect to meet our requirements in your current studies, you may wish to consider an International Foundation Year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bath-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.5, не ниже 6.0 по каждой части.",
+        "source_url": "https://www.bath.ac.uk/courses/undergraduate-2027/computer-science/bsc-computer-science/",
+        "excerpt": "IELTS: 6.5 overall with no less than 6.0 in all components",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bath-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (старт в сентябре 2027): типичное предложение — A*A*A по трём A-level, включая A по математике.",
+        "source_url": "https://www.bath.ac.uk/courses/undergraduate-2027/computer-science/bsc-computer-science/",
+        "excerpt": "A level Typical offer A*A*A A*A*A in three A levels including A in Mathematics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-bath-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Bath International Excellence Scholarship: до 300 стипендий по £8,000 в год (до £24,000 за три года) иностранцам на бакалавриат с сентября 2027; Bath нужно выбрать firm choice; раунды до 14 февраля и 31 марта 2027.",
+        "source_url": "https://www.bath.ac.uk/guides/bath-international-excellence-scholarship/",
+        "excerpt": "offer up to 300 Bath International Excellence Scholarships, which are worth £8,000 per academic year (up to £24,000 over three years) for high achieving students joining an undergraduate degree course in September 2027. … you must choose the University of Bath as your firm choice in your initial UCAS replies. … Round 1 is due to close on 14 February 2027 Round 2 is due to close on 31 March 2027",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-coventry",
+    "name": "Coventry University",
+    "aliases": [
+      "University of Coventry",
+      "Coventry Uni",
+      "Университет Ковентри",
+      "Ковентри университет",
+      "Koventri universiteti"
+    ],
+    "country": "GB",
+    "city": "Ковентри",
+    "site": "https://www.coventry.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-coventry-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Computer Science (MSci/BSc): подача через UCAS (код вуза C85, BSc — G400); у иностранных студентов есть свои международные коды курса (BSc — EESU060).",
+        "source_url": "https://www.coventry.ac.uk/course-structure/ug/eec/computer-science-mscibsc-hons/?term=2027-28",
+        "excerpt": "How to apply G400 BSc (Hons) Apply via UCAS I108 MSci Apply via UCAS GCDF BSc (Hons) with foundation year Apply via UCAS C85 Institution code … International students International codes: BSc: EESU060 MSci: EESU059",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-coventry-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science (набор 2027–28): несколько дат старта — сентябрь 2027, ноябрь 2027, январь, март, май и июль 2028.",
+        "source_url": "https://www.coventry.ac.uk/course-structure/ug/eec/computer-science-mscibsc-hons/?term=2027-28",
+        "excerpt": "UCAS codes G400 / I108 Start date September 2027 November 2027 January 2028 March 2028 May 2028 July 2028",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-coventry-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана на бакалавриат: диплом (Shahodatnoma) со средним 4.5 и выше (по ключевым предметам — 4) плюс признанный foundation; после 2–3 лет профильной учёбы в вузе из списка возможен приём сразу на 2-й курс или top-up (на усмотрение факультета).",
+        "source_url": "https://www.coventry.ac.uk/international-students-hub/entry-requirements/",
+        "excerpt": "Uzbekistan Undergraduate Complete the Diploma of Specialised Secondary Education (Shahodatnoma) with an overall average of 4.5 or above (and grades of 4 in key subjects) and recognised foundation programme. If students have completed 2 or 3 years of their degree in a relevant subject … they may be considered (at the School's discretion) for direct entry to the 2nd year or top-up (if 3 years).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-coventry-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Для абитуриентов из Узбекистана на бакалавриат: IELTS не ниже 6.0 (каждая часть от 5.5) или TOEFL iBT 79 (каждая часть от 18).",
+        "source_url": "https://www.coventry.ac.uk/international-students-hub/entry-requirements/",
+        "excerpt": "Students are required to have: an IELTS score of at least 6.0 overall with a minimum of 5.5 in each component or TOEFL iBT with a score of 79 and a minimum component score of 18",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-coventry-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: 120 баллов UCAS, по A-level — BBB с одним из предметов: математика, физика, химия, информатика и др.",
+        "source_url": "https://www.coventry.ac.uk/course-structure/ug/eec/computer-science-mscibsc-hons/?term=2027-28",
+        "excerpt": "UCAS points BSc (Hons): 120 MSci (Hons): 128 A level BSc (Hons): BBB to include one from Mathematics, Physics, Chemistry, Further Mathematics, Computer Science, Computing or Design Technology.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-coventry-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science (набор 2027–28): плата для иностранцев — £21,300 в год; потом может расти ежегодно, но не более чем на 5% сверх инфляции.",
+        "source_url": "https://www.coventry.ac.uk/course-structure/ug/eec/computer-science-mscibsc-hons/?term=2027-28",
+        "excerpt": "International £21,300 per year Not available … For international students, we may increase fees each year, but such increases will be no more than 5% above inflation.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-westminster",
+    "name": "University of Westminster",
+    "aliases": [
+      "Westminster University",
+      "Univ of Westminster",
+      "Вестминстерский университет",
+      "Университет Вестминстера",
+      "Vestminster universiteti"
+    ],
+    "country": "GB",
+    "city": "Лондон",
+    "site": "https://www.westminster.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-westminster-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS: код вуза W50 (Computer Science BSc — G402).",
+        "source_url": "https://www.westminster.ac.uk/computer-science-and-engineering-courses/2027-28/september/full-time/computer-science-bsc-honours",
+        "excerpt": "UCAS Code: G402 Institution Code: W50",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана на 1-й курс бакалавриата обычно нужен признанный International Foundation британского вуза (как правило, 60–65%) либо A Levels или IB.",
+        "source_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+        "excerpt": "For entry into Year 1 of Bachelor's degrees (Level 4) , you will typically need to have one of the following: a recognised International Foundation course from a UK institution following a validated UK syllabus. Entry requirements vary but we normally ask for between 60-65% A Levels or International Baccalaureate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "На foundation с узбекским аттестатом (O'rta Ma'lumot To'g'risida Shahodatnoma) обычно нужен результат не ниже 56%; Foundation Certificate для поступления на бакалавриат Westminster предлагает партнёр Kaplan International College London.",
+        "source_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+        "excerpt": "For entry into foundation courses , you will typically need to have: O'rta Ma'lumot To'g'risida Shahodatnoma (Certificate of Completed Secondary Education) with a grade of at least 56% … Our partner college, Kaplan International College London, offers a Foundation Certificate leading to entry to a broad range of our Bachelor's degrees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.0, не ниже 5.5 по каждой части.",
+        "source_url": "https://www.westminster.ac.uk/computer-science-and-engineering-courses/2027-28/september/full-time/computer-science-bsc-honours",
+        "excerpt": "English language requirements If your first language is not English, you will need an IELTS of 6.0 overall, with 5.5 in each component.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: A Levels CCC (96 баллов UCAS) или IB на 96 баллов UCAS.",
+        "source_url": "https://www.westminster.ac.uk/computer-science-and-engineering-courses/2027-28/september/full-time/computer-science-bsc-honours",
+        "excerpt": "A Levels – CCC (96 UCAS Tariff points) T levels – 96 UCAS Tariff points International Baccalaureate – 96 UCAS Tariff points from all components of the Diploma Programme.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (очно, с сентября 2027): плата для иностранцев — £19,000 за учебный год; университет не повышает плату для иностранцев.",
+        "source_url": "https://www.westminster.ac.uk/computer-science-and-engineering-courses/2027-28/september/full-time/computer-science-bsc-honours",
+        "excerpt": "Full-time - September 2027 UK Fees £10,050 * International Fees £19,000 * Duration 3 or 4 years … We do not increase International tuition fees.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-westminster-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Студентам Westminster International University in Tashkent (WIUT), переходящим в Лондон, — скидка 15% на обучение за каждый год.",
+        "source_url": "https://www.westminster.ac.uk/international/your-country/uzbekistan",
+        "excerpt": "As a WIUT student, you will be also eligible for a 15% student fee discount for each year of your studies at the University of Westminster in London which will be applied upon enrolment.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-newcastle",
+    "name": "Newcastle University",
+    "aliases": [
+      "University of Newcastle upon Tyne",
+      "Newcastle University UK",
+      "Ньюкаслский университет",
+      "Университет Ньюкасла",
+      "Nyukasl universiteti"
+    ],
+    "country": "GB",
+    "city": "Ньюкасл",
+    "site": "https://www.ncl.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-newcastle-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS; код Newcastle — NEWC / N21 (Computer Science BSc — G400, старт в сентябре 2027).",
+        "source_url": "https://www.ncl.ac.uk/undergraduate/degrees/g400/",
+        "excerpt": "UCAS code G400 UCAS institution name and code NEWC / N21 Next start date September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-newcastle-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: срок равного рассмотрения для большинства курсов — 13 января 2027 (18:00 по UK); для медицины и стоматологии — 15 октября 2026 (уже прошёл).",
+        "source_url": "https://www.ncl.ac.uk/undergraduate/applications-offers/international/",
+        "excerpt": "The following dates are applicable if you are applying to start university in 2027: 15 October 2026 (18:00 UK time): Application deadline for Medicine and Dentistry courses. 13 January 2027 (18:00 UK time): Equal consideration date for most undergraduate courses (excluding Medicine, Dentistry).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-newcastle-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Типичное требование — IELTS Academic 6.5, не ниже 5.5 по каждой части (на отдельные курсы выше — указано на странице курса); IELTS One Skill Retake принимается.",
+        "source_url": "https://www.ncl.ac.uk/international/language/",
+        "excerpt": "Our typical IELTS scores are: IELTS for UKVI (Academic)/IELTS (Academic) overall score of 6.5 with at least IELTS 5.5 in each sub-skill Individual undergraduate and postgraduate course pages list if you need an overall IELTS score or sub-scores higher than this We accept IELTS One Skill Retakes",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-newcastle-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): типичные требования — AAB по A-level или 34 балла IB.",
+        "source_url": "https://www.ncl.ac.uk/undergraduate/degrees/g400/",
+        "excerpt": "Typical entry requirements A-Level: AAB IB: 34 points",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-newcastle-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc (набор 2027): плата для иностранцев за первый год — £31,500.",
+        "source_url": "https://www.ncl.ac.uk/undergraduate/degrees/g400/",
+        "excerpt": "Computer Science BSc Honours 2027 entry information … Tuition fees (Year 1) FT Home: £10,050 FT International: … 31,500 Scholarships available",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-newcastle-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Vice-Chancellor's International Scholarships (бакалавриат, 2027): £7,000 в год в счёт оплаты обучения иностранцам, на весь срок курса с сентября 2027.",
+        "source_url": "https://www.ncl.ac.uk/undergraduate/fees-funding/scholarships-bursaries/vc-international/",
+        "excerpt": "Vice-Chancellor's International Scholarships (Undergraduate) (2027) Scholarships of £7,000 per academic year towards tuition fees are available to support international students to study an undergraduate degree. … Start date and duration September 2027 for the duration of your course.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-york",
+    "name": "University of York",
+    "aliases": [
+      "York University UK",
+      "Univ of York",
+      "Йоркский университет",
+      "Университет Йорка",
+      "York universiteti"
+    ],
+    "country": "GB",
+    "city": "Йорк",
+    "site": "https://www.york.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-york-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS: код York — Y50 (BSc Computer Science — G400, старт в сентябре 2027).",
+        "source_url": "https://www.york.ac.uk/study/undergraduate/courses/bsc-computer-science/",
+        "excerpt": "UCAS code G400 Institution code Y50 Start date September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-york-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "С узбекским аттестатом (O'rta Ma'lumot To'g'risida Shahodatnoma) сразу на бакалавриат York не подать — сначала нужен дополнительный курс: A levels, IB или признанный foundation.",
+        "source_url": "https://www.york.ac.uk/study/international/your-country/uzbekistan/",
+        "excerpt": "If you are studying the Certificate of Completed Secondary Education (O'rta Ma'lumot To'g'risida Shahodatnoma) you will need to take an additional course before being able to apply for an undergraduate course at York. This could be A levels, the International Baccalaureate or a recognised foundation course.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-york-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science: IELTS Academic 6.5, не ниже 6.0 по каждой части.",
+        "source_url": "https://www.york.ac.uk/study/undergraduate/courses/bsc-computer-science/",
+        "excerpt": "IELTS (Academic) 6.5, with a minimum of 6.0 in each component",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-york-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc Computer Science: типичное предложение — AAA по A level с математикой или 36 баллов IB (5 по HL Mathematics).",
+        "source_url": "https://www.york.ac.uk/study/undergraduate/courses/bsc-computer-science/",
+        "excerpt": "Entry requirements Qualification Typical offer A levels AAA including Mathematics. … International Baccalaureate 36 points overall, including 5 in Higher Level Mathematics",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-york-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "BSc Computer Science, старт в 2027/28: плата для иностранцев — £33,500 в год; в следующие годы может расти по инфляции CPI (не более 10%).",
+        "source_url": "https://www.york.ac.uk/study/undergraduate/courses/bsc-computer-science/",
+        "excerpt": "The fees and funding information here is for students starting in the 2027/28 academic year. … Annual tuition fees UK (home) International and EU … 33,500 UK (home) or international fees? … International fees are subject to increase in subsequent years in line with the prevailing Consumer Price Index (CPI) inflation rate (up to a maximum of 10%).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-york-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "International Undergraduate Achievement Scholarship (2027/28): до £10,000 только за первый год; все иностранцы с офером к 1 июля 2027 и оценками от ABB (IB 34) рассматриваются автоматически.",
+        "source_url": "https://www.york.ac.uk/study/undergraduate/fees-funding/international/scholarships/international-achievement-scholarship/",
+        "excerpt": "Funding up to £10,000 (for 1st year of study only) Academic year 2027/28 … all eligible undergradaute students holding an offer at York will be considered for this scholarship automatically . … have a conditional or unconditional offer to study at the University of York by 1 July 2027 … have predicted or achieved grades of A Level ABB, International Baccalaureate 34 points or equivalent.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-liverpool",
+    "name": "University of Liverpool",
+    "aliases": [
+      "Liverpool University",
+      "Univ of Liverpool",
+      "Ливерпульский университет",
+      "Университет Ливерпуля",
+      "Liverpul universiteti"
+    ],
+    "country": "GB",
+    "city": "Ливерпуль",
+    "site": "https://www.liverpool.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-liverpool-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS: University of Liverpool, Computer Science — G400, старт 27 сентября 2027.",
+        "source_url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+        "excerpt": "Use these details to apply for this course through UCAS: University name: University of Liverpool Course: Computer Science G400 Location: Main site Start date: 27 September 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Computer Science BSc (старт в сентябре 2027): для студентов из UK срок — 13 января 2027, для иностранных — 30 июня 2027.",
+        "source_url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+        "excerpt": "The deadline for UK students to apply for this course is 13 January 2027 . The deadline for international students is 30 June 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Тем, кто учился по национальной программе (аттестат), советуют Foundation Certificate в University of Liverpool International College; с A levels, IB (от 28 баллов) или SAT можно поступать сразу на первый курс.",
+        "source_url": "https://www.liverpool.ac.uk/international/countries/uzbekistan.php",
+        "excerpt": "Students who have followed the national curriculum … are advised to complete a Foundation Certificate at University of Liverpool International College . … Students offering A levels, the International Baccalaureate Diploma with a minimum of 28 points or SATs can apply for direct entry to year one of undergraduate courses.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Успешное окончание Foundation Certificate на нужном уровне и с хорошей посещаемостью гарантирует место на выбранном бакалавриате Ливерпуля.",
+        "source_url": "https://www.liverpool.ac.uk/international/countries/uzbekistan.php",
+        "excerpt": "Successful completion of a Foundation Certificate, at the required level and with good attendance, will guarantee your place on your chosen University of Liverpool undergraduate degree.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Computer Science BSc: IELTS 6.0, ни одна часть не ниже 5.5.",
+        "source_url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+        "excerpt": "IELTS 6.0 overall, with no component below 5.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Computer Science BSc: требование по A level — AAB.",
+        "source_url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+        "excerpt": "Computer Science UCAS code G400 Entry requirements A level: AAB",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-liverpool-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Computer Science BSc, 2027/28: плата для иностранцев — £33,000 в год; плата может расти каждый год.",
+        "source_url": "https://www.liverpool.ac.uk/courses/computer-science-bsc-hons",
+        "excerpt": "International fees Full-time place, per year - £33,000 … The fees shown are for the academic year 2027/28. Please be advised that tuition fees may increase each year for both UK and international students.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-qub",
+    "name": "Queen's University Belfast",
+    "aliases": [
+      "QUB",
+      "Queen's Belfast",
+      "Queens University Belfast",
+      "Королевский университет Белфаста",
+      "Университет Королевы в Белфасте",
+      "Квинс Белфаст"
+    ],
+    "country": "GB",
+    "city": "Белфаст",
+    "site": "https://www.qub.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-qub-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На очный бакалавриат большинство подаёт через UCAS.",
+        "source_url": "https://www.qub.ac.uk/Study/international-students/your-country/uzbekistan/",
+        "excerpt": "Most students make their applications through UCAS (Universities and Colleges Admissions Service) for full-time undergraduate degree programmes at Queen’s.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qub-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Срок подачи в UCAS для иностранных абитуриентов — 30 июня 2027.",
+        "source_url": "https://www.qub.ac.uk/Study/international-students/your-country/uzbekistan/",
+        "excerpt": "The UCAS application deadline for international students is 30 June 2027 .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qub-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана на бакалавриат принимают с аттестатом (O'rta Ma'lumot To'g'risida Shahodatnoma) на «хорошо» плюс признанный foundation; также — 3 британских A Levels или IB от 30 до 36 баллов.",
+        "source_url": "https://www.qub.ac.uk/Study/international-students/your-country/uzbekistan/",
+        "excerpt": "The following qualifications will be considered for direct entry to our undergraduate programmes: Successful completion of the Certificate of Completed Secondary Education (O'rta Ma 'Lumot To'g'risida Shahodatnoma) with 'Good', plus successful completion of a recognised Foundation Programme. 3 UK A Levels. Between 30 and 36 points in the International Baccalaureate Diploma (IB).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qub-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Обычно нужен английский на уровне IELTS 6.5 или TOEFL iBT 90.",
+        "source_url": "https://www.qub.ac.uk/Study/international-students/your-country/uzbekistan/",
+        "excerpt": "Applicants will normally need to demonstrate a level of English equivalent to 6.5 IELTS or 90 TOEFL IBT (Internet based test).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-qub-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии для иностранных бакалавров: International Office — £3,500 (fee rate 1) или £4,000 (fee rate 2) автоматически вычитают из платы за первый год; Vice-Chancellor's — 50% до 4 лет, 4 стипендии, нужна заявка.",
+        "source_url": "https://www.qub.ac.uk/Study/international-students/your-country/uzbekistan/",
+        "excerpt": "Undergraduate SCHOLARSHIP AWARD APPLICATION REQUIRED International Office(Fee rate 1) * £3,500 No - Automatically deducted from first year International Office (Fee rate 2) £4,000 No - Automatically deducted from first year … Vice-Chancellor's - up to 4 years 50% Application required / 4 awards available",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "gb-reading",
+    "name": "University of Reading",
+    "aliases": [
+      "Reading University",
+      "Univ of Reading",
+      "Henley Business School",
+      "Университет Рединга",
+      "Редингский университет",
+      "Reding universiteti"
+    ],
+    "country": "GB",
+    "city": "Рединг",
+    "site": "https://www.reading.ac.uk",
+    "domains": [],
+    "facts": [
+      {
+        "id": "gb-reading-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подача через UCAS: BSc Computer Science — код G400, набор 2027/28.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/study/subject-area/computer-science-ug/bsc-computer-science",
+        "excerpt": "BSc Computer Science UCAS code G400 A level offer ABB Year of entry 2027/28",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-reading-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Из Узбекистана на бакалавриат нужен International Foundation Programme или одна из принимаемых квалификаций (A level, IB и т. п.); на сам IFP — Diploma of Specialised Secondary Education со средним 3.8 из 5.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/international-and-eu/country-specific-information/country-specific-uzbekistan",
+        "excerpt": "International Foundation Programme Diploma of Specialised Secondary Education Certificate with a 3.8/5.0. Undergraduate Degree International Foundation Programme required or any accepted qualifications mentioned in our Undergraduate entry requirements .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-reading-school-2",
+        "field": "school",
+        "level": "foundation",
+        "text": "Окончание International Foundation Programme Рединга (старт в сентябре или январе) при выполнении остальных требований гарантирует возможность места на выбранном бакалавриате.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/study/subject-area/computer-science-ug/bsc-computer-science",
+        "excerpt": "International Foundation Programme – September entry International Foundation Programme – January entry Successful completion of the International Foundation Programme, along with any other relevant degree entry requirements, guarantees you the opportunity of a place on your chosen undergraduate degree.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-reading-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "BSc Computer Science: IELTS 6.5, ни одна часть не ниже 5.5.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/study/subject-area/computer-science-ug/bsc-computer-science",
+        "excerpt": "English language requirements IELTS 6.5, with no component below 5.5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-reading-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "BSc Computer Science (2027/28): типичное предложение — ABB по A level или 32 балла IB.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/study/subject-area/computer-science-ug/bsc-computer-science",
+        "excerpt": "Typical offer ABB International Baccalaureate 32 points overall",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "gb-reading-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "До 400 стипендий в год сильным студентам из UK и других стран, увлечённым экологией: £6,000 в год на проживание до четырёх лет плюс программа развития.",
+        "source_url": "https://www.reading.ac.uk/ready-to-study/study/subject-area/computer-science-ug/bsc-computer-science",
+        "excerpt": "We're awarding up to 400 scholarships per year to high-achieving students from the UK and overseas who are passionate about environmental sustainability. Each scholar receives … 6,000 a year (towards living costs), for up to four years, plus a tailored development scheme.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]

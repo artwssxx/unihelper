@@ -1,0 +1,2787 @@
+[
+  {
+    "key": "us-harvard",
+    "name": "Harvard University",
+    "aliases": [
+      "Harvard",
+      "Harvard College",
+      "Гарвард",
+      "Гарвардский университет",
+      "Гарвардский",
+      "Garvard",
+      "Garvard universiteti",
+      "Harward"
+    ],
+    "country": "US",
+    "city": "Кембридж (Массачусетс)",
+    "site": "https://www.harvard.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-harvard-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Все абитуриенты на первый курс подают Common Application с обязательными дополнениями вуза; процедура приёма и финпомощи одинакова для всех, независимо от гражданства.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "Our admissions and financial aid processes are the same for all applicants - regardless of nationality or citizenship. … All first-year candidates must complete the Common Application along with the required supplements.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Сроки подачи: Restrictive Early Action — 1 ноября, Regular Decision — 1 января; школьному консультанту даётся ещё неделя на свои документы.",
+        "source_url": "https://college.harvard.edu/admissions/apply/application-requirements",
+        "excerpt": "Your portions of the application are due by the application deadlines (November 1 for Restrictive Early Action and January 1 for Regular Decision); high school counselors are given an additional week to submit materials on your behalf.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Harvard требует SAT или ACT; TOEFL, IELTS и Duolingo не заменяют это требование.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "Which standardized tests does Harvard require? Harvard requires the SAT or ACT to meet its standardized testing requirement. … English language proficiency examinations such as the TOEFL, IELTS and Duolingo cannot be used to meet the standardized testing requirement",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамен по английскому (TOEFL, IELTS и др.) не обязателен, но результаты можно прислать по желанию.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "Although you are not required to take an English proficiency exam (such as the TOEFL, IELTS, etc.), you may submit scores if you wish to do so.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Решение о приёме принимается без учёта того, просил ли абитуриент финпомощь, в том числе если он иностранец; гражданство не влияет на приём и финпомощь.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "A student's chances for admission and financial aid are not affected by citizenship or by the location of the school that the student attends. … Furthermore, admissions decisions are made without regard to whether an applicant has applied for financial aid, even if the applicant is a foreign citizen.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для семей с годовым доходом ниже $100 000 ожидаемый вклад родителей — ноль; при доходе до $200 000 финпомощь покрывает как минимум полную стоимость обучения.",
+        "source_url": "https://college.harvard.edu/financial-aid/how-aid-works",
+        "excerpt": "For families with annual incomes below $100,000, the expected parent contribution is zero. … For families with incomes up to $200,000, financial aid will cover at least the full cost of tuition.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "На 2026–27 учебный год: обучение $62 226, сборы $6 216, жильё $14 250, питание $8 942; всего с личными расходами $95 134–100 134 в год.",
+        "source_url": "https://college.harvard.edu/financial-aid/how-aid-works",
+        "excerpt": "2026-2027 Cost of Attendance Tuition $62,226 Fees $6,216 Housing $14,250 Food $8,942 Subtotal - billed costs $91,634 Estimated personal expenses $2,500 Estimated books $1,000 Estimated transportation costs $0-$5,000 Total billed and unbilled costs $95,134-$100,134",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью с выпускниками проводят, где возможно, но не со всеми; отсутствие интервью не вредит заявке.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "While we try to make alumni interviews as widely available as possible, we are unable to interview all applicants. … The absence of an interview will not adversely affect your candidacy.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-harvard-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Переводы документов нельзя делать самому, но профессиональный переводчик не нужен — подойдёт, например, учитель английского; к переводу прикладывается оригинал.",
+        "source_url": "https://college.harvard.edu/admissions/apply/international-applicants",
+        "excerpt": "you should not translate the documents yourself. … You do not need, however, to hire a professional translator. … We are happy to receive letters translated by an English teacher, for example.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-mit",
+    "name": "Massachusetts Institute of Technology",
+    "aliases": [
+      "MIT",
+      "M.I.T.",
+      "Массачусетский технологический институт",
+      "Массачусетский технологический",
+      "Massachusets texnologiya instituti"
+    ],
+    "country": "US",
+    "city": "Кембридж (Массачусетс)",
+    "site": "https://www.mit.edu",
+    "domains": [
+      "mitadmissions.org"
+    ],
+    "facts": [
+      {
+        "id": "us-mit-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "У MIT собственная онлайн-заявка (не Common App), она открыта с середины августа до первой недели января; точные даты публикуются на сайте приёма каждый год.",
+        "source_url": "https://catalog.mit.edu/mit/undergraduate-education/admissions/",
+        "excerpt": "MIT has its own application, available online from mid-August through the first week of January, with precise dates and deadlines announced each year on the Admissions website.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Два цикла: Early Action (срок в начале ноября, решение в середине декабря) и Regular Action (срок в начале января, решение в середине марта).",
+        "source_url": "https://catalog.mit.edu/mit/undergraduate-education/admissions/",
+        "excerpt": "MIT has two application cycles : Early Action (with a deadline in early November) and Regular Action (with a deadline in early January). … Early Action decisions are announced in mid-December. … with decisions announced in mid-March",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Обязательных школьных предметов нет, но ожидается широкая и сложная школьная программа.",
+        "source_url": "https://catalog.mit.edu/mit/undergraduate-education/admissions/",
+        "excerpt": "Although MIT does not have any required high school classes, applicants are expected to have enrolled in a broad, rigorous program in high school.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "MIT предлагает большинству абитуриентов интервью с членом MIT Educational Council — выпускником-волонтёром.",
+        "source_url": "https://catalog.mit.edu/mit/undergraduate-education/admissions/",
+        "excerpt": "MIT offers most applicants the opportunity to interview with a member of the MIT Educational Council. … Educational Counselors are MIT graduates who have volunteered to interview on behalf of the Office of Admissions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцев рассматривают на финпомощь по той же процедуре, что и всех; MIT покрывает 100% подтверждённой потребности иностранных студентов, как и американских.",
+        "source_url": "https://sfs.mit.edu/undergraduate-students/apply-for-aid/international/",
+        "excerpt": "International students are considered for aid using the same process that we use for all applicants. … We are committed to meeting 100% of demonstrated financial need for international students, just as we are for domestic students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "С 2025–2026 учебного года студенты из семей с годовым доходом до $200 000 обычно учатся без платы за обучение: гранты покрывают как минимум стоимость обучения.",
+        "source_url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/making-mit-affordable/",
+        "excerpt": "Beginning with the 2025–2026 academic year, students from families with an annual income under $200,000—about the 80th percentile income for American families—typically attend MIT tuition-free.⁠ This means that your total grant and scholarship aid will cover at least the cost of MIT’s tuition .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-mit-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027 учебный год: обучение $66 720, студенческий сбор $420, жильё до $14 090 (первокурсники обязаны жить в кампусе).",
+        "source_url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/",
+        "excerpt": "Cost of attendance for the 2026–2027 academic year Expense Cost Description Tuition $66,720 … Student life fee $420 … Housing $14,090 All first-year students are required to live on campus.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-stanford",
+    "name": "Stanford University",
+    "aliases": [
+      "Stanford",
+      "Стэнфорд",
+      "Стэнфордский университет",
+      "Стенфорд",
+      "Стенфордский университет",
+      "Stenford",
+      "Stenford universiteti"
+    ],
+    "country": "US",
+    "city": "Стэнфорд (Калифорния)",
+    "site": "https://www.stanford.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-stanford-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Для первого курса нужны Common Application, взнос $100 (или запрос на освобождение), результаты ACT или SAT, отчёт школы с рекомендацией консультанта и официальный транскрипт.",
+        "source_url": "https://admission.stanford.edu/apply/first-year/index.html",
+        "excerpt": "Required Application Components Common Application $100 nonrefundable application fee or fee waiver request ACT or SAT test scores School Report form and counselor letter of recommendation Official tran",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Restrictive Early Action — Common App до 1 ноября (с портфолио искусств — до 15 октября), решение к середине декабря; Regular Decision — Common App до 5 января.",
+        "source_url": "https://admission.stanford.edu/apply/first-year/index.html",
+        "excerpt": "Restrictive Early Action Application with Optional Arts Portfolio - October 15 … Standard Application Deadline - November 1 Common Application Deadline: November 1 Notification of Missing Documents: by mid-November Decision Released: by mid-December … Standard Application Deadline - January 5 Common Application Deadline: January 5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT обязателен; минимального балла нет. У первокурсников Class of 2030 средние 50% по SAT — 1480–1560, по ACT — 34–36.",
+        "source_url": "https://admission.stanford.edu/apply/first-year/testing.html",
+        "excerpt": "There are no minimum test scores required to be admitted to Stanford, and there is no score that guarantees admission. … For students in the Class of 2030 who took the ACT, the middle 50 percent scored between 34 and 36. … For students in the Class of 2030 who took the SAT, the middle 50 percent scored between 1480 and 1560.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамены по английскому не обязательны, результаты можно указать по желанию; но свободный английский — условие приёма.",
+        "source_url": "https://admission.stanford.edu/apply/international/",
+        "excerpt": "Are English proficiency exams required? No, we do not require any English proficiency exams. … If you would like to send us one, you are welcome to self-report your scores from any English proficiency exam. … Please note that fluency in English is a prerequisite for admission to Stanford.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев приём need-aware: если иностранец указывает, что будет просить финпомощь, это учитывается при отборе и делает его строже. Всем принятым, кто просил помощь при подаче, Stanford покрывает полную подтверждённую потребность.",
+        "source_url": "https://admission.stanford.edu/apply/international/",
+        "excerpt": "For international citizens who indicate on their application that they will be applying for financial aid, that request will be a factor in our admission evaluation, making the process more selective. … Financial aid at Stanford is based on the family’s demonstrated financial need and we will meet the full need of all admitted students regardless of citizenship.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Оценки не нужно переводить в американский GPA; транскрипты и рекомендации учителей должны быть переведены на английский.",
+        "source_url": "https://admission.stanford.edu/apply/international/",
+        "excerpt": "There is no need to have your marks converted into an American Grade Point Average (GPA). … Do I need to translate my school documents into English? Yes, transcripts and teacher recommendations must be translated into English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Бюджет студента на 2026–27 учебный год: обучение $67 731, жильё и питание $22 944, всего $97 545 (без дороги).",
+        "source_url": "https://financialaid.stanford.edu/undergrad/budget/index.html",
+        "excerpt": "Student Budget Budget Item 2026-2027 Academic Year Tuition 67,731 Housing and Food 22,944 Student Fees Allowance 2,610 Books and Supplies Allowance 855 Personal Expenses Allowance 3,405 Travel Varies Total $97,545",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-stanford-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью с выпускниками необязательное и предлагается только в отдельных регионах, по наличию волонтёров; заявка рассматривается и без него.",
+        "source_url": "https://admission.stanford.edu/apply/first-year/interview.html",
+        "excerpt": "If your high school is in an interview area (listed below), you may be offered an interview with a trained Stanford alumni volunteer, depending on availability. … Your application will be considered complete with or without an interview.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-yale",
+    "name": "Yale University",
+    "aliases": [
+      "Yale",
+      "Yale College",
+      "Йель",
+      "Йельский университет",
+      "Йейл",
+      "Yel universiteti"
+    ],
+    "country": "US",
+    "city": "Нью-Хейвен (Коннектикут)",
+    "site": "https://www.yale.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-yale-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подать можно через Common Application, Coalition Application на SCOIR или QuestBridge — только одну заявку за цикл.",
+        "source_url": "https://admissions.yale.edu/apply",
+        "excerpt": "The Common Application The Coalition Application on SCOIR The QuestBridge Application Students submit one, and only one, application per admissions cycle.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Single-Choice Early Action — до 1 ноября, QuestBridge National College Match — до 1 ноября, Regular Decision — до 2 января.",
+        "source_url": "https://admissions.yale.edu/apply",
+        "excerpt": "First-year applicants opt to apply through one of three admissions programs: Single-Choice Early Action (Deadline: November 1) QuestBridge National College Match (Deadline: November 1) Regular Decision (Deadline: January 2)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Абитуриенты на первый курс обязаны прислать SAT или ACT; выпускные экзамены других стран и экзамены по английскому это требование не заменяют.",
+        "source_url": "https://admissions.yale.edu/international",
+        "excerpt": "First-year and transfer applicants must submit scores from the SAT or ACT. … Scores from other exams, including international leaving exams or English proficiency exams will not fulfill Yale’s testing requirement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Тем, для кого английский не родной и кто не учился минимум два года в школе на английском, нужен один из экзаменов: TOEFL, IELTS, Cambridge English, Duolingo (DET) или InitialView.",
+        "source_url": "https://admissions.yale.edu/international",
+        "excerpt": "N on-native English-speakers who have not taken at least two years of secondary education where English is the medium of instruction are required to submit results from any of the proficiency tests below. … TOEFL IELTS Cambridge English Qualifications DET InitialView",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Yale рассматривает всех абитуриентов, включая иностранцев, без учёта платёжеспособности (need-blind) и покрывает 100% подтверждённой потребности семьи; иностранцы получают ту же финпомощь, что и американцы.",
+        "source_url": "https://admissions.yale.edu/international",
+        "excerpt": "Yale is one of only a handful of American universities that considers all applicants for admission without regard to their ability to pay and meets 100% of every family’s demonstrated financial need. … International students are eligible for the same need-based financial aid as domestic applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Семьи с годовым доходом ниже $100 000 и обычными активами получают нулевой вклад родителей: стипендия Yale покрывает обучение, сборы, жильё, питание и дорогу; при доходе ниже $200 000 — как минимум обучение.",
+        "source_url": "https://admissions.yale.edu/estimate-your-cost",
+        "excerpt": "Families with annual incomes below $100,000 and typical assets qualify for a zero parent share offer that covers the full cost of tuition and fees, housing, food, and travel with a Yale Scholarship. … Families with annual incomes below $200,000 and typical assets qualify for a need-based scholarship that covers at least the cost of tuition.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка стоимости на 2026–27 учебный год: обучение $72 500, студенческий сбор $185, жильё $12 080, питание $9 520.",
+        "source_url": "https://finaid.yale.edu/coa",
+        "excerpt": "2026-27 Estimated Cost of Attendance for Yale Undergraduate Students $72,500 Tuition $185 Student Activity Fee $12,080 Housing $9,520 Food",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Все материалы — на английском; документы на другом языке сопровождаются заверенным переводом, самостоятельный перевод не принимается.",
+        "source_url": "https://admissions.yale.edu/international",
+        "excerpt": "All application materials must be in English. … If any of your documents, including transcripts and letters of recommendation, are in a language other than English, they must be accompanied by a certified translation. … We are not able to accept any documents that you have translated yourself.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-yale-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью с выпускниками и студентами — только по приглашению и оценочные; если интервью не предложили, заявка от этого не страдает.",
+        "source_url": "https://admissions.yale.edu/interviews",
+        "excerpt": "Alumni volunteers and current Yale students conduct evaluative interviews, by invitation only. … Will my application be disadvantaged if I am not offered an interview? No.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-princeton",
+    "name": "Princeton University",
+    "aliases": [
+      "Princeton",
+      "Принстон",
+      "Принстонский университет",
+      "Prinston",
+      "Prinston universiteti"
+    ],
+    "country": "US",
+    "city": "Принстон (Нью-Джерси)",
+    "site": "https://www.princeton.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-princeton-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают Common Application и дополнительные вопросы Princeton; на первый курс — по single-choice early action или regular decision (а также через QuestBridge).",
+        "source_url": "https://admission.princeton.edu/apply/first-year-application-dates-deadlines",
+        "excerpt": "To apply, you will need to submit the Common Application and the Princeton-specific Questions. … You can apply to Princeton as a first-year student through single-choice early action or regular decision.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Single-choice early action — заявка до 1 ноября, заявка на финпомощь — до 9 ноября, решение в середине декабря; regular decision — заявка до 1 января.",
+        "source_url": "https://admission.princeton.edu/apply/first-year-application-dates-deadlines",
+        "excerpt": "Nov. 1 Application with Princeton-specific Questions Due Graded Written Paper Due … Nov. 9 Princeton Financial Aid Application Due Mid-December Decision Notification Jan. 1 Application with Princeton-specific Questions Due",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для набора осени 2027 (цикл 2026–27) Princeton остаётся test optional: подача без SAT/ACT не ставит в невыгодное положение. С цикла 2027–28 (набор осени 2028) SAT или ACT снова обязателен.",
+        "source_url": "https://admission.princeton.edu/apply/standardized-testing",
+        "excerpt": "For first-year and transfer applicants seeking to enroll in fall 2027, Princeton remains test optional. … Students who opt to apply to Princeton in 2026-27 cycle without an ACT or SAT score will not be at a disadvantage in our process. … First-year and transfer applicants seeking to enroll in fall 2028 will need to submit either SAT or ACT scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если английский не родной и школа не на английском, нужен TOEFL, IELTS Academic, Duolingo (DET) или PTE Academic.",
+        "source_url": "https://admission.princeton.edu/apply/international-students",
+        "excerpt": "If English is not your native language and you are attending a school where English is not the language of instruction, you must take the Test of English as a Foreign Language (TOEFL) , the International English Language Testing System Academic (IELTS Academic) , the Duolingo English Test ( DET ) or the Pearson Test of English Academic (PTE Academic) .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Приём need-blind, в том числе для иностранцев: просьба о финпомощи не вредит; полная потребность принятых иностранцев покрывается так же, как у американцев.",
+        "source_url": "https://admission.princeton.edu/apply/international-students",
+        "excerpt": "The full need of all admitted international students is met the same as it is for students from the United States. … Princeton admission is need-blind — there is no disadvantage in the admission process for financial aid applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Обучение — $71 200 за 2027–28 учебный год; полная оценочная стоимость учёбы (с жильём и питанием) на 2027–28 — $98 698.",
+        "source_url": "https://admission.princeton.edu/cost-aid/fees-payment-options",
+        "excerpt": "Student Budget The estimated cost of attendance for 2027-28 is $98,698. … Tuition: $71,200 Housing: $13,600 Food: $9,520 Fees: $328",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Пересчитывать оценки в GPA не нужно, если школа этого не делает; формы школы нужно официально перевести (переводить может сотрудник школы, платный перевод не обязателен).",
+        "source_url": "https://admission.princeton.edu/apply/international-students",
+        "excerpt": "We also do not expect you or your school to provide a conversion or grade-point average (GPA) if this is not a standard practice provided by your school or education system. … Translations can be provided by an official in your school, or a third party, but paid translations are not required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-princeton-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "В Class of 2030 иностранные граждане — 12,9% класса, выпускники неамериканских школ — 12,5%.",
+        "source_url": "https://admission.princeton.edu/apply/admission-statistics",
+        "excerpt": "Statistics for Enrolled Class of 2030 … Non-U.S. Schools 12.5 Independent Boarding 8.3 Home-schooled < 1 Military < 1 Diversity Group Percent of Class American Indian or Alaska Native 0.1 Asian American 23 Black or African American 8.4 Hispanic or Latino/a/x 9.7 International Citizens 12.9",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-columbia",
+    "name": "Columbia University",
+    "aliases": [
+      "Columbia",
+      "Columbia University in the City of New York",
+      "Колумбийский университет",
+      "Kolumbiya universiteti"
+    ],
+    "country": "US",
+    "city": "Нью-Йорк",
+    "site": "https://www.columbia.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-columbia-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Columbia принимает Common Application или Coalition Application на Scoir, а также QuestBridge от финалистов; плюс нужно ответить на вопросы Columbia.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/firstyear",
+        "excerpt": "Columbia accepts either the Coalition Application on Scoir or the Common Application . … We also accept the QuestBridge Application from QuestBridge Finalists.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осени 2027: Early Decision (обязывающее) — до 1 ноября, заявка на финпомощь ED — до 15 ноября, решения в середине декабря; Regular Decision — до 1 января 2027, решения в конце марта.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/firstyear",
+        "excerpt": "November 1 Early Decision and QuestBridge National College Match application deadline November 15 Early Decision financial aid application deadline Mid-December Early Decision admissions and financial aid decisions released January 1 Regular Decision application deadline … Late March Regular Decision admissions and financial aid decisions released … by Friday, January 1, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для набора осени 2027 (цикл 2026–2027) SAT/ACT можно не подавать; с цикла 2027–2028 SAT или ACT станет обязательным.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/firstyear",
+        "excerpt": "Standardized Tests Students applying to enter Columbia in Fall 2027 (ie. applicants in the 2026-2027 admissions cycle) may choose whether or not to submit testing. … Columbia will require applicants to submit standardized test scores (SAT or ACT) for the 2027-2028 admissions cycle and beyond.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум для приёма: IELTS Academic 7.5, Duolingo 135, TOEFL iBT 105 (для экзаменов до 20 января 2026) или 5.5 по новой шкале (с 21 января 2026).",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/international/english-proficiency",
+        "excerpt": "For exams taken on or before January 20, 2026, a minimum score of 105 on the internet-based test (iBT) of the TOEFL is necessary for admission to Columbia. … For exams taken on or after January 21, 2026, a minimum score of 5.5 is necessary. … A minimum score of 7.5 on the IELTS Academic … A minimum score of 135 on the current DET",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-english-2",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамен по английскому не нужен, если на SAT получено 700+ в разделе Reading and Writing.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/international/english-proficiency",
+        "excerpt": "You earned one or more of the following subsection scores on the SAT or ACT: 700 or higher on the Reading and Writing section of the SAT (either paper or digital administration)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцев рассматривают need-aware (учитывают, сколько помощи нужно), но Columbia покрывает 100% подтверждённой потребности всех принятых первокурсников независимо от гражданства; помощь только по нужде, без стипендий за успехи.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/international/aid",
+        "excerpt": "Columbia is committed to meeting 100% of the demonstrated need of all admitted first-year students, regardless of citizenship. … international students are evaluated in a need-aware manner. … All financial aid at Columbia is need-based, and there are no merit scholarships awarded for academics, athletics or other talents.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027 учебный год: обучение $72 800, сборы $4 160, питание $7 128, жильё $12 522; общий бюджет $99 774.",
+        "source_url": "https://undergrad.admissions.columbia.edu/affordability/cost",
+        "excerpt": "2026-2027 Cost of Attendance Tuition $72,800 Fees $4,160 Food $7,128 Housing $12,522 Books and supplies $1,320 Travel and local transportation varies Personal expenses $1,844 Total budget $99,774",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-columbia-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском (транскрипты, рекомендации) нужно официально перевести и приложить вместе с оригиналами.",
+        "source_url": "https://undergrad.admissions.columbia.edu/apply/international",
+        "excerpt": "Any documents within your application file that are not in English, such as transcripts or recommendations, must be officially translated into English and submitted along with the original documents.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-upenn",
+    "name": "University of Pennsylvania",
+    "aliases": [
+      "UPenn",
+      "U Penn",
+      "Пенсильванский университет",
+      "Университет Пенсильвании",
+      "Апенн",
+      "Pensilvaniya universiteti",
+      "Wharton School"
+    ],
+    "country": "US",
+    "city": "Филадельфия",
+    "site": "https://www.upenn.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-upenn-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Penn принимает Common App, Coalition Application и QuestBridge; требования одинаковы для всех абитуриентов независимо от гражданства.",
+        "source_url": "https://admissions.upenn.edu/how-to-apply/international-applicants",
+        "excerpt": "Penn accepts the Common App, the Coalition Application, and the QuestBridge Application. … our application process and requirements are the same for all applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision (обязывающее) — до 1 ноября 2026, решение в декабре; Regular Decision — до 5 января 2027, решение в апреле.",
+        "source_url": "https://admissions.upenn.edu/how-to-apply/first-year-applicants",
+        "excerpt": "Our Early Decision application deadline is November 1, 2026, and applicants are notified of our decision in December. … Our Regular Decision application deadline is January 5, 2027, and applicants are notified of our decision in April.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT обязателен; можно указать результаты самостоятельно, официальные — после зачисления. Для Early Decision принимаются SAT до ноября 2026, для Regular Decision — до декабря 2026.",
+        "source_url": "https://admissions.upenn.edu/how-to-apply/first-year-applicants/application-requirements",
+        "excerpt": "Penn applicants are required to submit the SAT or ACT. … Early Decision: Last Test Dates Accepted—October 2026 (ACT) or November 2026 (SAT) Regular Decision: Last Test Dates Accepted—December 2026 (ACT) or December 2026 (SAT)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Принимают TOEFL, IELTS Academic и Duolingo, сданные не раньше 1 апреля 2025. Сильные абитуриенты обычно имеют TOEFL от 5 по новой шкале (или от 100), IELTS от 7, Duolingo от 130.",
+        "source_url": "https://admissions.upenn.edu/how-to-apply/international-applicants",
+        "excerpt": "We accept TOEFL , IELTS Academic , and the Duolingo English Test . … Competitive applicants tend to have a composite score of 5 or above … Competitive applicants tend to have a composite score of 100 or above … Competitive applicants tend to have an overall band score of 7 or above … Competitive applicants should have an overall score of 130 or above … accepted only from exams taken on or after April 1, 2025",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев приём need-aware; принятые иностранцы, получившие помощь, получают покрытие 100% подтверждённой потребности, как и американцы. Подать на помощь нужно одновременно с заявкой — после зачисления просьбы не рассматриваются.",
+        "source_url": "https://admissions.upenn.edu/affording-penn/international-aid",
+        "excerpt": "International students admitted as financial aid recipients will receive need-based aid that covers 100% of their demonstrated need, just like domestic students. … Penn is need-aware for international applicants … Requests for financial aid after being admitted as an international student cannot be considered.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимальных баллов и обязательных предметов нет; иностранный транскрипт не нужно оценивать в сторонних агентствах и пересчитывать в GPA.",
+        "source_url": "https://admissions.upenn.edu/how-to-apply/international-applicants",
+        "excerpt": "w e do not have explicit course requirements or minimum test score requirements for admittance. … No, international transcripts do not need to be evaluated by a third party and applicants grades, GPAs, and test scores should not be recalculated.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-upenn-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Студенты с доходом семьи до $75 000 получают помощь, покрывающую все выставляемые расходы (обучение, сборы, жильё, питание); при доходе до $200 000 — как минимум полную стоимость обучения.",
+        "source_url": "https://admissions.upenn.edu/affording-penn/understanding-your-costs",
+        "excerpt": "Students with family incomes less than $75,000* receive financial aid packages guaranteed to cover all billed expenses (tuition and fees, housing, and dining) … Students with family incomes up to $200,000* who are eligible for aid receive a financial aid package that is guaranteed to cover at minimum full tuition (and often more).",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-brown",
+    "name": "Brown University",
+    "aliases": [
+      "Brown",
+      "Браунский университет",
+      "Университет Брауна",
+      "Braun universiteti"
+    ],
+    "country": "US",
+    "city": "Провиденс (Род-Айленд)",
+    "site": "https://www.brown.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-brown-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Чтобы подать на первый курс, нужно заполнить Common Application и раздел Brown Member онлайн.",
+        "source_url": "https://admission.brown.edu/first-year",
+        "excerpt": "To apply to Brown, complete the Common Application and Brown Member section online.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision (обязывающее) — до 1 ноября; Regular Decision — до 5 января, решение к началу апреля.",
+        "source_url": "https://admission.brown.edu/first-year",
+        "excerpt": "Deadline: November 1 More about Early Decision Regular Decision Most first-year students choose to apply under our Regular Decision plan. … Regular Decision applicants receive a decision by early April. … Deadline: January 5",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "С цикла 2024–25 SAT или ACT снова обязателен для первокурсников; Brown делает superscore, минимального балла нет.",
+        "source_url": "https://admission.brown.edu/first-year/standardized-tests",
+        "excerpt": "Brown University has returned to a policy requiring standardized test scores (either SAT or ACT scores) for first-year applicants beginning with the 2024-25 admission cycle. … As we have done in prior years, we will superscore either the SAT or ACT, or both. … There are no minimum scores required to be considered for admission",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Ожидаемые минимумы по английскому: IELTS 8.0, TOEFL iBT 105 (до января 2026) или 5.5 (с января 2026), Duolingo 130, PTE 75, Cambridge C1/C2 — 191.",
+        "source_url": "https://admission.brown.edu/international/english-proficiency",
+        "excerpt": "TOEFL internet-based exam taken prior to January 2026: minimum score of 105 TOEFL internet-based exam taken January 2026 and later: minimum score of 5.5 IELTS: minimum score of 8.0 Duolingo Test of English: minimum score of 130 Pearson Test of English: minimum score of 75 C1 Advanced or C2 Proficiency Cambridge English Exams: minimum score of 191",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранцы, как и все, должны окончить среднюю школу; первокурсники Brown имеют за плечами 12–13 лет начального и среднего образования.",
+        "source_url": "https://admission.brown.edu/international/admission-criteria",
+        "excerpt": "International applicants, like all applicants to Brown, are expected to complete secondary school. … Brown's first-year students will have completed 12 to 13 years of primary and secondary schooling.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Brown покрывает полную подтверждённую потребность принятых, если на помощь подали вместе с заявкой; для иностранцев приём need-blind начиная с Class of 2029.",
+        "source_url": "https://admission.brown.edu/international/financial-aid",
+        "excerpt": "We meet full demonstrated need for students who are admitted provided they apply for financial aid at the time they apply for admission. … Brown will be need-blind for international students beginning with the Class of 2029.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Около 14% студентов Brown приезжают из-за рубежа.",
+        "source_url": "https://admission.brown.edu/international",
+        "excerpt": "In fact, about 14 percent of our students come from abroad.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-brown-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "У всех получателей финпомощи в пакете нет кредитов; для большинства семей с доходом меньше $60 000 в год вклад родителей — $0; 51% Class of 2030 получили грант или стипендию по нужде.",
+        "source_url": "https://admission.brown.edu/tuition-aid",
+        "excerpt": "100% of students receiving financial aid have no loans in their financial aid packages $0 parent contribution for most families with less than $60,000 in annual income 51% of the Class of 2030 received need-based scholarship or grant aid",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-dartmouth",
+    "name": "Dartmouth College",
+    "aliases": [
+      "Dartmouth",
+      "Дартмут",
+      "Дартмутский колледж",
+      "Dartmut"
+    ],
+    "country": "US",
+    "city": "Ганновер (Нью-Гэмпшир)",
+    "site": "https://www.dartmouth.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-dartmouth-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Dartmouth принимает заявки на первый курс через Common App, предлагает финпомощь иностранцам и принимает самостоятельно указанные результаты тестов.",
+        "source_url": "https://www.commonapp.org/explore/dartmouth-college/",
+        "excerpt": "Dartmouth College Apply for first-year Accepts first-year applications New England Private Rural Medium (2,001 to 14,999) Co-Ed Offers aid for international students Offers need-based aid Accepts self-reported test scores - First Year",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-dartmouth-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Dartmouth покрывает подтверждённую потребность всех принятых студентов бакалавриата, включая иностранцев; с Class of 2026 приём need-blind распространён на всех иностранных граждан.",
+        "source_url": "https://financialaid.dartmouth.edu/apply-aid/international-students",
+        "excerpt": "Dartmouth College meets the demonstrated need of all admitted undergraduates, including those from other countries. … Dartmouth has expanded its longstanding need-blind admissions policy to include all international citizens, beginning with the Class of 2026.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-dartmouth-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "При годовом доходе семьи ниже $125 000 (с обычными активами) вклад родителей не ожидается; при доходе $125 000–175 000 стипендии и гранты покрывают полную стоимость обучения.",
+        "source_url": "https://financialaid.dartmouth.edu/how-aid-works/how-much-help-will-i-get",
+        "excerpt": "students from families with a total annual income below $125,000 USD with typical assets can expect a financial aid package without the expectation of a parent contribution. … A family earning between $125,000 and $175,000 USD with typical assets can expect scholarship and/or grants that cover the full cost of tuition per year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-dartmouth-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027 учебный год: обучение $71 697, сборы $2 157, жильё $13 032, питание $8 496; общий бюджет $98 427.",
+        "source_url": "https://financialaid.dartmouth.edu/cost-attendance/cost-attendance-2026-2027",
+        "excerpt": "Dartmouth College's Cost of Attendance (COA) 2026-2027 … Tuition - $71,697 Fees - $2,157 Housing - $13,032 Food - $8,496 … Total Budget - $98,427",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-cornell",
+    "name": "Cornell University",
+    "aliases": [
+      "Cornell",
+      "Корнелл",
+      "Корнелльский университет",
+      "Корнельский университет",
+      "Kornell universiteti"
+    ],
+    "country": "US",
+    "city": "Итака (Нью-Йорк)",
+    "site": "https://www.cornell.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-cornell-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявка подаётся через Common Application вместе с дополнением Cornell University (эссе колледжа или школы).",
+        "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
+        "excerpt": "Submit your Common Application online . … As part of your Common Application, you'll be asked to fill out the Cornell University supplement, which includes the college- or school-specific essay(s) you'll need to answer.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cornell-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision — заявка до 1 ноября (остальные материалы до 13 ноября), решение в середине декабря; иностранцы подают на финпомощь до 1 ноября. Regular Decision — заявка до 2 января (материалы до 19 января).",
+        "source_url": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
+        "excerpt": "Deadline Materials Due November 1 Application; … November 13 All other required materials … November 1 Aid application deadline for international students … Admission decisions for ED applicants will be available mid-December. … January 2 Application; … January 19 All other required materials",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cornell-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Абитуриенты на первый курс обязаны подать SAT или ACT; по SAT учитываются лучшие результаты разделов с разных дат.",
+        "source_url": "https://admissions.cornell.edu/policies/standardized-testing-policy",
+        "excerpt": "First-year applicants are required to submit SAT or ACT scores when applying to Cornell. … For the SAT, Cornell considers the highest section scores across test dates and participates in the College Board Score Choice program.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cornell-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Иностранцы должны подтвердить английский. Минимумы для конкурентной заявки: IELTS 7.5, Duolingo 130, TOEFL 100 (до января 2026) или 5.0 по новой шкале (рекомендуется 5.5), Cambridge C1/C2 — 191.",
+        "source_url": "https://admissions.cornell.edu/policies/standardized-testing-policy",
+        "excerpt": "TOEFL exams taken prior to January 2026: minimum score of 100 TOEFL exams taken January 2026 or later: minimum score of 5.0, recommended score of 5.5 IELTS, minimum score of 7.5 Duolingo English Test, minimum score of 130 Cambridge C1 Advanced or C2 Proficiency, minimum score of 191",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cornell-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев приём need-aware; Cornell покрывает 100% подтверждённой потребности принятых иностранцев: гранты Cornell, работа на кампусе и умеренные кредиты в зависимости от дохода семьи.",
+        "source_url": "https://finaid.cornell.edu/first-year-and-transfer-students-international",
+        "excerpt": "Cornell’s undergraduate admission process for international students* is \"need-aware\" … Cornell meets 100 percent of admitted international undergraduates’ demonstrated financial need with annual aid offers that include Cornell grants, an annual work-study award, and reasonable student loans depending on total family income.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-uchicago",
+    "name": "University of Chicago",
+    "aliases": [
+      "UChicago",
+      "U Chicago",
+      "Чикагский университет",
+      "Университет Чикаго",
+      "Chikago universiteti"
+    ],
+    "country": "US",
+    "city": "Чикаго",
+    "site": "https://www.uchicago.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-uchicago-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают на выбор Apply Coalition (на Scoir) или Common Application — в обоих есть дополнение University of Chicago Supplement.",
+        "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/",
+        "excerpt": "Applicants should submit their choice of Apply Coalition, Powered by Scoir or the Common Application, both of which include the University of Chicago Supplement.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: Early Decision I и Early Action — до 2 ноября 2026 (решение в середине декабря); Early Decision II и Regular Decision — до 4 января 2027 (решение ED II в середине февраля, RD — в конце марта).",
+        "source_url": "https://collegeadmissions.uchicago.edu/apply/application/",
+        "excerpt": "Early Decision I APPLICATION DEADLINE Nov 2, 2026 DECISION DATE Mid-December REPLY DATE Mid-January Early Action APPLICATION DEADLINE Nov 2, 2026 DECISION DATE Mid-December REPLY DATE May 1st Early Decision II APPLICATION DEADLINE Jan 4, 2027 DECISION DATE Mid-February REPLY DATE Mid-March Regular Decision APPLICATION DEADLINE Jan 4, 2027 DECISION DATE Late March",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT необязателен (test-optional) и действует правило «No Harm»: присланный балл учитывается, только если он помогает заявке.",
+        "source_url": "https://collegeadmissions.uchicago.edu/apply/application/required-materials/",
+        "excerpt": "No Harm Testing Policy Submitting an SAT or ACT is optional and not required for admission. … Any SAT or ACT score submitted will only be used in review if it will positively affect an applicant's chance of admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен очень высокий уровень английского; экзамен по английскому не обязателен, если владение языком видно из заявки.",
+        "source_url": "https://collegeadmissions.uchicago.edu/apply/international-applicants/",
+        "excerpt": "The University of Chicago only admits students who have demonstrated a superior level of English language competence. … If you feel as though mastery of the English language is already represented throughout your application, you are not required to submit formal exam scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Принятым иностранцам, подавшим на помощь, UChicago покрывает 100% подтверждённой потребности без кредитов. Подавать на помощь нужно вместе с заявкой; иностранцам не нужно заполнять CSS Profile и FAFSA.",
+        "source_url": "https://collegeadmissions.uchicago.edu/financial-support/international-financial-aid/",
+        "excerpt": "We are committed to meeting 100% of your demonstrated need with a loan-free financial aid package if you are admitted and applied for funding. … International aid applicants should not submit the CSS Profile or the FAFSA",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцам доступны и стипендии за достижения (частичное покрытие обучения); все абитуриенты первого курса рассматриваются на них автоматически, без отдельной заявки.",
+        "source_url": "https://collegeadmissions.uchicago.edu/financial-support/international-financial-aid/",
+        "excerpt": "Merit scholarships are partial-tuition scholarships that may be a single lump-sum award, or a renewable annual award. … All first-year applicants are automatically considered for merit scholarships; no additional application is required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027 учебный год при жизни в кампусе: обучение $75 960, жильё и питание $21 414, итого $103 821.",
+        "source_url": "https://financialaid.uchicago.edu/undergraduate/how-aid-works/undergraduate-costs/",
+        "excerpt": "Cost of Attendance for 2026-2027 On-Campus Commuter Off-Campus Tuition $75,960 $75,960 $75,960 Student Services Fee $1,677 $1,677 $1,677 UPASS Fee $318 $318 $318 Food & Housing (or Maintenance Allowance) $21,414 … TOTAL $103,821",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uchicago-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Иностранные студенты из более чем 100 стран составляют 24% всех студентов университета.",
+        "source_url": "https://collegeadmissions.uchicago.edu/apply/international-applicants/",
+        "excerpt": "International students at UChicago come from over 100 countries and comprise 24% of the University's student population.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-caltech",
+    "name": "California Institute of Technology",
+    "aliases": [
+      "Caltech",
+      "Калтех",
+      "Калифорнийский технологический институт",
+      "Кальтех",
+      "Kaltech"
+    ],
+    "country": "US",
+    "city": "Пасадина (Калифорния)",
+    "site": "https://www.caltech.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-caltech-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: Restrictive Early Action — до 1 ноября 2026 (решение в середине декабря 2026); Regular Decision — до 4 января 2027 (решение в середине марта 2027).",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "Restrictive Early Action deadline November 1, 2026 Restrictive Early Action decision notifications Mid-December, 2026 Regular Decision deadline January 4, 2027 Regular Decision notifications Mid-March, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-caltech-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Caltech требует SAT или ACT; если сданы AP или IB, их результаты тоже нужно прислать.",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "Standardized Test Scores We require either the SAT or ACT test scores. … In addition to the SAT or ACT scores, if you have taken AP or IB examinations, you will be asked to submit those scores as well.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-caltech-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамен по английскому обязателен для иностранцев (кроме носителей языка и выпускников школ на английском). Минимум: IELTS 7 (каждая часть от 7), TOEFL 100 (каждая часть от 25) до 21 января 2026 или 5 по новой шкале, Duolingo 130; сдать нужно до срока подачи.",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "We accept the Duolingo English Test (DET), IELTS, or the TOEFL. … The English proficiency exam must be taken prior to the application deadline. … Test Minimum Total Minimum in Each Area IELTS 7 7 TOEFL (taken before Jan. 21, 2026) 100 25 TOEFL (taken on or after Jan. 21, 2026) 5 5 Duolingo English Test 130 130",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-caltech-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужна подготовка к базовой программе: четыре года математики, включая год математического анализа (calculus), год физики, год химии, четыре года английского, два года истории или обществознания; биология рекомендуется.",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "To prepare for core, students must demonstrate mastery in the following subjects: Four years of math, including one year of calculus 1, 2 One year of physics 1 One year of chemistry 1 One year of biology (recommended) Four years of English 3 Two years of history and/or social sciences courses",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-caltech-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Caltech покрывает 100% подтверждённой потребности всех принятых, но для иностранцев приём need-aware, потому что фонд помощи иностранцам ограничен.",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "Other than financial need consideration for international students, the application and review processes are the same for all applicants, and we offer need-based financial aid that meets 100% of your demonstrated financial need. … We are need-aware for international students because the total amount of financial aid funds for international students is limited.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-caltech-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Если школа не на английском, нужен оригинал транскрипта и перевод на английский (может перевести учитель английского или сотрудник школы); пересчитывать оценки в американскую систему не нужно.",
+        "source_url": "https://www.admissions.caltech.edu/apply/first-year-applicants/international-applicants",
+        "excerpt": "If the language of instruction in your school is not English, we require the original document and an English translation . … Consider asking an English teacher or school official to translate the document. … there is no need to translate or convert grades to the American system.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-duke",
+    "name": "Duke University",
+    "aliases": [
+      "Duke",
+      "Дьюк",
+      "Университет Дьюка",
+      "Dyuk universiteti"
+    ],
+    "country": "US",
+    "city": "Дарем (Северная Каролина)",
+    "site": "https://www.duke.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-duke-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "На первый курс подают через Common Application.",
+        "source_url": "https://admissions.duke.edu/first-year-applicants/",
+        "excerpt": "Have more questions? Apply via Common Application Checklist and Deadlines",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision — до 2 ноября (решения в середине декабря); Regular Decision — до 4 января, финпомощь — до 1 февраля, решения в конце марта — начале апреля.",
+        "source_url": "https://admissions.duke.edu/checklist/",
+        "excerpt": "Early Decision - November 2 Toggle Early August Common Application made available November 2 Application for Early Decision … Mid-December Decisions released Regular Decision - January 4 … February 1 Financial Aid Applications CSS Profile FAFSA … Late March/Early April Decisions released",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "В цикле 2026–2027 (набор осени 2027) Duke test-optional для первокурсников: решение принимается с баллами SAT/ACT или без них.",
+        "source_url": "https://admissions.duke.edu/first-year-applicants/",
+        "excerpt": "Test-Optional Policy 2026-2027 Toggle Duke University is test-optional for both first-year and transfer applicants in the 2026-2027 admissions cycle. … Our decisions are based on a student’s comprehensive application materials, with or without test scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамен по английскому рекомендуется, но не обязателен. Ожидаемые минимумы: IELTS 7, Duolingo 130, TOEFL 100 (до 21 января 2026) или 5.0 (позже).",
+        "source_url": "https://admissions.duke.edu/first-year-applicants/",
+        "excerpt": "we recommend but do not require that you take an English proficiency test. … Duolingo (Minimum score expected is 130) IELTS (Minimum band score expected is 7) … TOEFL Test prior to January 21, 2026: Minimum score expected is 100 Test on or after January 21, 2026: Minimum score expected is 5.0",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы, указавшие интерес к финпомощи, рассматриваются в отдельном конкурсе (need-aware); принятые без запроса помощи не смогут подать на неё ни в один год учёбы. Помощь иностранцам выдаётся сразу на четыре года.",
+        "source_url": "https://admissions.duke.edu/financial-support/",
+        "excerpt": "International applicants who indicate interest in financial aid are considered in a separate admission pool, and those admitted with “no financial aid interest” are ineligible to apply for financial aid for any year of undergraduate study. … Note: Duke University issues four-year aid awards for international applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью с выпускниками необязательное и проводится не со всеми; если интервью не предложили, это не влияет на решение.",
+        "source_url": "https://admissions.duke.edu/first-year-applicants/",
+        "excerpt": "Alumni interviews are an optional component of the Duke application process. … Due to the volume of applications to Duke, we regret we are unable to interview all applicants. … Not being offered an interview does not affect your chances of admission.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-duke-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Если транскрипт нужно перевести на английский, можно воспользоваться официальной службой, консультантом EducationUSA или сотрудником школы.",
+        "source_url": "https://admissions.duke.edu/first-year-applicants/",
+        "excerpt": "For international students whose transcripts need to be translated into English, students may use an official service, an EducationUSA adviser, or a school official.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-northwestern",
+    "name": "Northwestern University",
+    "aliases": [
+      "Northwestern",
+      "Нортвестерн",
+      "Северо-Западный университет",
+      "Нортвестернский университет",
+      "Nortvestern"
+    ],
+    "country": "US",
+    "city": "Эванстон (Иллинойс)",
+    "site": "https://www.northwestern.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-northwestern-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подать можно через Common Application, Coalition на Scoir или QuestBridge.",
+        "source_url": "https://admissions.northwestern.edu/apply/application-deadlines.html",
+        "excerpt": "Apply Via Common Application Apply Via Coalition with Scoir Application QuestBridge",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осени 2027: QuestBridge — до 1 октября 2026, Early Decision — до 1 ноября 2026, Regular Decision — до 4 января 2027; финпомощь — 1 декабря 2026 (ED) и 1 февраля 2027 (RD); решения — в декабре 2026 (ED) и марте 2027 (RD).",
+        "source_url": "https://admissions.northwestern.edu/apply/application-deadlines.html",
+        "excerpt": "QuestBridge Applicant Early Decision First-Year Applicant Regular Decision First-Year Applicant … Application Due Date October 1, 2026 November 1, 2026 January 4, 2027 … Financial Aid Due Date October 1, 2026 December 1, 2026 February 1, 2027 … Decision Release December 2026 December 2026 March 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Northwestern test-optional: SAT или ACT не обязателен для первокурсников, присылать по желанию.",
+        "source_url": "https://admissions.northwestern.edu/faqs/standardized-testing-policy/index.html",
+        "excerpt": "Northwestern is test-optional and does not require ACT or SAT scores from first-year or transfer candidates applying for full-time undergraduate study. … Applicants may submit an SAT or ACT score if they wish, but these scores are not required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если английский не родной или школа была не на английском, нужен официальный результат Duolingo, IELTS (включая IELTS Indicator) или TOEFL iBT; минимального балла нет, самостоятельно указанные баллы не принимаются.",
+        "source_url": "https://admissions.northwestern.edu/faqs/international-applicants/index.html",
+        "excerpt": "English proficiency scores may not be self-reported; these must be submitted officially via the appropriate testing organization as part of the application. … Northwestern accepts official results from the following exams: Duolingo English Test (DET) IELTS , including IELTS Indicator TOEFL iBT, but not TOEFL ITP Plus for China Solution While there is no minimum score required by Northwestern",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцам доступна финпомощь по нужде; Northwestern гарантирует покрытие 100% подтверждённой потребности всех принятых первокурсников на все четыре года, но для иностранцев приём need-aware.",
+        "source_url": "https://admissions.northwestern.edu/apply/identities/international.html",
+        "excerpt": "Need-based financial aid is available to international students seeking undergraduate degrees at Northwestern. … We guarantee to meet 100% of all admitted first-year students’ demonstrated financial need for all four years. … We are need-aware for international students",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость учебного года при жизни в кампусе: обучение $71 802, сборы $1 260, жильё и питание $22 941, итого $99 375.",
+        "source_url": "https://undergradaid.northwestern.edu/how-aid-works/cost-of-attendance/index.html",
+        "excerpt": "Full-time Tuition $71,802 Fees $1,260 Estimated On-Campus Housing and Meals $22,941 … Books and Supplies $1,239 Personal Expenses $2,079 Transportation varies Loan Fees $54 Total $99,375",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-northwestern-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы только на английском: иностранный транскрипт нужен с заверенным переводом; переводить можно в любой службе, в том числе в своей стране.",
+        "source_url": "https://admissions.northwestern.edu/faqs/international-applicants/index.html",
+        "excerpt": "Can I submit documents in languages other than English? No. … All applicants with foreign academic credentials must provide Northwestern with certified English translations of their original transcripts. … Applicants may use any transcript translation service, including one in their home country.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-jhu",
+    "name": "Johns Hopkins University",
+    "aliases": [
+      "Johns Hopkins",
+      "JHU",
+      "Джонс Хопкинс",
+      "Университет Джонса Хопкинса",
+      "Джон Хопкинс",
+      "Jons Hopkins"
+    ],
+    "country": "US",
+    "city": "Балтимор",
+    "site": "https://www.jhu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-jhu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через Common Application или Coalition на Scoir; взнос $70 (или освобождение); Johns Hopkins — партнёр QuestBridge.",
+        "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/",
+        "excerpt": "Apply now through the Common Application Apply now through Coalition on Scoir … The $70 application fee or fee waiver … Johns Hopkins University is a QuestBridge College Partner.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор 2027: Early Decision I — до 1 ноября 2026 (решение 11 декабря 2026); Early Decision II и Regular Decision — до 2 января 2027 (решения 12 февраля и 24 марта 2027). Финпомощь: 15 ноября 2026, 15 января и 15 февраля 2027.",
+        "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/",
+        "excerpt": "Early Decision I Early Decision II Regular Decision Transfer Application Deadline November 1, 2026 January 2, 2027 January 2, 2027 March 1, 2027 Financial Aid Deadline November 15, 2026 January 15, 2027 February 15, 2027 March 15, 2027 Decision Release December 11, 2026 February 12, 2027 March 24, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Johns Hopkins требует стандартизированные тесты (SAT/ACT); при подаче принимаются самостоятельно указанные или официальные баллы.",
+        "source_url": "https://apply.jhu.edu/how-to-apply/application-deadlines-requirements/",
+        "excerpt": "Johns Hopkins University requires standardized testing. … We will review self-reported or official test scores as part of the application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "TOEFL, IELTS, Duolingo (DET) или Cambridge English рекомендуются тем, для кого английский не основной язык или кто последние три года учился не в англоязычной школе.",
+        "source_url": "https://apply.jhu.edu/international-applicants/",
+        "excerpt": "TOEFL, IELTS, the Duolingo English Test (DET), or the Cambridge English Exam are recommended for applicants whose primary language is not English or students who have not attended an English language school for the last three years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев приём need-aware: финансовое положение учитывается при отборе. Иностранцам доступны стипендии по нужде и за достижения, но их число ограничено; подавать на помощь нужно сразу при поступлении (CSS Profile и Certification of Finances).",
+        "source_url": "https://apply.jhu.edu/international-applicants/",
+        "excerpt": "Hopkins is need-aware for international students, meaning that financial circumstances are considered in the admissions process. … Need-based and merit scholarships are available for international applicants, although both types of assistance are limited. … International citizens who are applying for financial aid must submit a CSS Profile in addition to the COF.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Нужен официальный документ об успеваемости за эквивалент 9, 10 и 11 классов американской школы; документы не на английском — с заверенным переводом.",
+        "source_url": "https://apply.jhu.edu/international-applicants/",
+        "excerpt": "You must submit an official record of academic performance for the equivalent of 9th, 10th, and 11th grades under the U.S. … All official documents must be accompanied by a verified English translation if the original document is not in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-jhu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Полная стоимость учёбы на 2026–27 учебный год (обучение, сборы, жильё, питание и личные расходы) оценивается в $95 000.",
+        "source_url": "https://apply.jhu.edu/tuition-aid/estimate-your-college-costs/",
+        "excerpt": "For the 2026–27 academic year, that total is estimated at $95,000 .",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-amherst",
+    "name": "Amherst College",
+    "aliases": [
+      "Амхерстский колледж",
+      "Amxerst",
+      "Amxerst kolleji"
+    ],
+    "country": "US",
+    "city": "Амхерст (Массачусетс)",
+    "site": "https://www.amherst.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-amherst-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают одну из заявок: Common Application, Apply Coalition (Scoir) или QuestBridge; взнос $75 или освобождение.",
+        "source_url": "https://www.amherst.edu/admission/apply/firstyear",
+        "excerpt": "First Year Application Materials Submitted by the Applicant Common Application OR Apply Coalition, with Scoir OR QuestBridge Application. … $75 Application Fee (non-refundable) or Fee Waiver",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision — до 9 ноября (решение в начале–середине декабря); Regular Decision — до 5 января (решение к концу марта).",
+        "source_url": "https://www.amherst.edu/admission/apply/firstyear",
+        "excerpt": "Early Decision applications must be submitted by the November 9 ED deadline; notice of our admission decision will be sent by early-to-mid December. … Regular decision applications must be submitted by the January 5 RD deadline; notice of our admission decision will be sent by late March.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "В цикле 2026–27 SAT или ACT необязателен; экзамен по английскому (TOEFL iBT, Duolingo, IELTS Academic) обязателен для тех, у кого последние два года школы были не на английском.",
+        "source_url": "https://www.amherst.edu/admission/apply/international",
+        "excerpt": "For the 2026-27 Admission Cycle Optional testing: SAT or ACT Required testing (for non-native English speakers who have not had the most recent two years of school curriculum delivered in English): TOEFL iBT, TOEFL iBT Home Edition, Duolingo English Test, and IELTS Academic",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Настоятельно рекомендуемые минимумы: TOEFL iBT 100 (до 21 января 2026) или 5.5, Duolingo 130, IELTS Academic 7.5. Условного приёма и курсов английского как второго языка нет.",
+        "source_url": "https://www.amherst.edu/admission/apply/international",
+        "excerpt": "the following minimum scores are strongly recommended: 100 (pre-January 21, 2026) or 5.5 on the internet-based TOEFL (iBT) or TOEFL Home Edition 130 or above on the Duolingo English Test 7.5 overall band score on IELTS Academic … Amherst does not offer provisional admission for applicants, nor do we provide English-as-a-Second-Language instruction.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Amherst принимает иностранцев need-blind и покрывает 100% рассчитанной потребности без кредитов; в 2025–2026 помощь получали 82% иностранных студентов, средняя сумма — более $84 000.",
+        "source_url": "https://www.amherst.edu/admission/apply/international",
+        "excerpt": "100% Calculated financial need met; no loans required 82% International students with aid, 2025-2026 $84,000+ Average international financial aid award, 2025–2026 Amherst College follows a need-blind admission policy for all students—domestic and international.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027: обучение $75 330, жильё $10 980, питание $9 340, сборы $710.",
+        "source_url": "https://www.amherst.edu/tuition",
+        "excerpt": "For 2026-2027, the typical student expense budget and charges include: Direct Costs (billed to students) Tuition: $75,330 Housing: $10,980 Meals: $9,340 Fees: $710",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-amherst-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Иностранные студенты — 13% студентов Amherst, 82% из них получают помощь; представлены 76 стран.",
+        "source_url": "https://www.amherst.edu/admission/apply/international",
+        "excerpt": "International Students at a Glance 13% International students 82% International students with aid 76 Countries represented",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-bowdoin",
+    "name": "Bowdoin College",
+    "aliases": [
+      "Bowdoin",
+      "Боудин",
+      "Боудинский колледж",
+      "Боудойн",
+      "Boudin kolleji"
+    ],
+    "country": "US",
+    "city": "Брансуик (Мэн)",
+    "site": "https://www.bowdoin.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-bowdoin-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Bowdoin принимает Common Application, Coalition на Scoir и является партнёром QuestBridge; раунды — Early Decision, Regular Decision и QuestBridge Match.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/",
+        "excerpt": "Bowdoin admits students through Early Decision, Regular Decision, QuestBridge Match, and Transfer application rounds. … Bowdoin accepts the Common Application , the Coalition on Scoir application, and is a QuestBridge partner.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision 1 — до 15 ноября; Early Decision 2 и Regular Decision — до 5 января.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "excerpt": "The Early Decision 1 deadline is November 15; Early Decision 2 and Regular Decision applications are due January 5.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Bowdoin test-optional: абитуриент сам решает, учитывать ли его SAT или ACT (в заявке нужно ответить «да» или «нет» по каждому тесту).",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/",
+        "excerpt": "Test-optional choice: Bowdoin application asks whether you would like the admissions committee to use your test results; you must respond 'yes' or 'no' for each SAT and ACT. … Our test-optional policy allows applicants to decide for themselves whether or not their SAT or ACT results accurately reflect their academic ability and potential.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Экзамен по английскому (TOEFL, IELTS, Duolingo или Cambridge) необязателен; минимальных проходных баллов нет.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "excerpt": "It is optional to submit English proficiency test scores. … You may submit results from the Test of English as a Foreign Language (TOEFL), International English Language Testing System (IELTS), Duolingo English Test (DET), or Cambridge English Assessment (CEA). … We do not have a minimum qualifying score to apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Bowdoin принимает иностранцев need-blind и покрывает полную рассчитанную потребность всех принятых без кредитов; иностранцы подают документы на помощь только после решения о приёме. Иностранцы, переводящиеся из другого вуза (transfer), помощь Bowdoin не получают.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "excerpt": "Bowdoin College is need blind for international students . … Bowdoin meets the full calculated need of all admitted students without loans, and admission is need blind. … International students are not required to submit financial aid materials until after receiving an admit decision. … International transfer students are not eligible to receive aid through Bowdoin's financial aid packages.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027: обучение $74 268, сборы $700, жильё $10 106, питание $10 326; всего от $97 900.",
+        "source_url": "https://www.bowdoin.edu/student-aid/cost-of-attendance/index.html",
+        "excerpt": "2026-2027 Cost of Attendance Direct Costs Tuition $74,268 Fees $700 Housing $10,106 Food * $10,326 Direct Costs Total $95,400 … Total Cost of Attendance $97,900+",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bowdoin-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Иностранцы могут прислать независимое интервью InitialView или Vericant (или интервью из Duolingo); у Bowdoin есть и собственный необязательный видеоответ и интервью.",
+        "source_url": "https://www.bowdoin.edu/admissions/apply/international-students/index.html",
+        "excerpt": "Bowdoin accepts independent interviews from vendors, such as Initialview or Vericant, from our international applicants. … We also accept for this purpose the interview that is integrated into the Duolingo English Test (DET). … Bowdoin also has its own Optional Video Response and interview process.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-notre-dame",
+    "name": "University of Notre Dame",
+    "aliases": [
+      "Notre Dame",
+      "Университет Нотр-Дам",
+      "Нотр-Дам университет",
+      "Университет Нотр-Дама",
+      "Notr Dam universiteti"
+    ],
+    "country": "US",
+    "city": "Нотр-Дам (Индиана)",
+    "site": "https://www.nd.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-notre-dame-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Три онлайн-заявки на выбор: Common Application, Apply Coalition на Scoir или QuestBridge; обязательно эссе Notre Dame Writing Supplement.",
+        "source_url": "https://admissions.nd.edu/apply/how-to-apply/",
+        "excerpt": "The University of Notre Dame offers three secure online applications for first-year applicants: Common Application at commonapp.org . … Apply Coalition on Scoir … Questbridge Application at questbridge.org … We require applicants to submit the Notre Dame Writing Supplement in addition to the Common Application or Coalition Application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-notre-dame-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Restrictive Early Action — до 1 ноября; Regular Decision — до 4 января.",
+        "source_url": "https://admissions.nd.edu/apply/how-to-apply/",
+        "excerpt": "Submit the online version of the Common Application (with the Notre Dame Writing Supplement) or the Coalition Application (the writing supplement is included within the application) no later than November 1 for Restrictive Early Action or January 4 for Regular Decision .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-notre-dame-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для набора осени 2027 Notre Dame остаётся test optional; с цикла 2027–2028 (набор осени 2028) SAT или ACT обязателен. Минимальных баллов нет.",
+        "source_url": "https://admissions.nd.edu/apply/standardized-testing-policy/",
+        "excerpt": "Notre Dame will reinstate a standardized testing requirement for undergraduate applicants, beginning with the 2027-2028 admissions cycle. … The University will remain test optional for those applying for fall 2027. … There are no minimum test score requirements for admission",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-notre-dame-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Приём иностранцев на бакалавриат — need-blind; для помощи по нужде иностранец заполняет CSS Profile.",
+        "source_url": "https://admissions.nd.edu/information-for/international-applicants/",
+        "excerpt": "The University of Notre Dame admissions evaluation process for undergraduate international applicants is need-blind. … Prospective first-year international students wishing to be considered for need-based financial assistance must complete the CSS Profile (available October 1).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-notre-dame-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Notre Dame покрывает 100% подтверждённой потребности: при доходе семьи до $60 000 — обучение, сборы, жильё и питание; до $150 000 — как минимум полное обучение; до $200 000 — минимум половина обучения.",
+        "source_url": "https://admissions.nd.edu/aid-and-affordability/",
+        "excerpt": "Most families with income up to $60,000* Tuition, fees, housing, and food Up to $150,000* At least full tuition Up to $200,000* At least half tuition $200,000+* Full demonstrated need … 100% of your demonstrated financial need is met",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-vanderbilt",
+    "name": "Vanderbilt University",
+    "aliases": [
+      "Vanderbilt",
+      "Вандербильт",
+      "Университет Вандербильта",
+      "Вандербилт",
+      "Vanderbilt universiteti"
+    ],
+    "country": "US",
+    "city": "Нэшвилл (Теннесси)",
+    "site": "https://www.vanderbilt.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-vanderbilt-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают Common Application или Coalition (Scoir) с эссе, взнос $50 (или освобождение); иностранцы заполняют международный раздел Common App.",
+        "source_url": "https://admissions.vanderbilt.edu/apply/first-year-process/",
+        "excerpt": "All required parts of the Common Application or Coalition, powered by Scoir, including the personal essay and short answer $50 nonrefundable application fee, or fee waiver for qualified students … International applicants will be prompted to complete an international section of the Common Application",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision I — до 1 ноября 2026 (решение в середине декабря); Early Decision II и Regular Decision — до 1 января 2027 (решения в середине февраля и в конце марта 2027). Заявки на стипендии за достижения — до 1 декабря 2026.",
+        "source_url": "https://admissions.vanderbilt.edu/apply/",
+        "excerpt": "November 1, 2026 — Deadline for completed application Mid-December — Admission decisions available … December 1, 2026 — Deadline for completed merit scholarship applications … January 1, 2027 — Deadline for completed application Mid-February 2027 — Admission decisions available … January 1, 2027 — Deadline for completed application Late March 2027 — Admission decisions available",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для набора осени 2027 и 2028 SAT/ACT необязателен (test-optional), выбор не влияет на рассмотрение; с набора осени 2029 тесты станут обязательными. Подтверждение английского для иностранцев по-прежнему обязательно.",
+        "source_url": "https://admissions.vanderbilt.edu/apply/testing-policies/",
+        "excerpt": "Scores from the ACT or SAT exams will not be required for students applying to enter the university for fall 2027 and 2028; ACT or SAT exam scores will be required for students applying for fall 2029. … Proof of English proficiency will continue to be required for international students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Иностранцы присылают официальный результат TOEFL iBT (в том числе Home Edition), TOEFL Essentials, IELTS, Cambridge C1/C2, LanguageCert или Duolingo, если это применимо.",
+        "source_url": "https://admissions.vanderbilt.edu/apply/first-year-process/",
+        "excerpt": "Official results of the TOEFL iBT (including Home and Paper Editions) , TOEFL Essentials , IELTS , Cambridge English C1 Advanced or C2 Proficiency , LanguageCert , or Duolingo English Test , if applicable.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии по нужде иностранцам — для ограниченного числа первокурсников; при запросе помощи решение принимается need-aware. Нужен CSS Profile или ISFAA: до 1 ноября 2026 (ED I), 1 января 2027 (ED II), 1 февраля 2027 (RD).",
+        "source_url": "https://admissions.vanderbilt.edu/affordability/international-costs-and-finances/",
+        "excerpt": "Vanderbilt University offers need-based scholarships to a limited number of first-year international undergraduate applicants. … the admission decision will be made on a need-aware basis. … November 1, 2026, if applying through Early Decision I January 1, 2027, if applying through Early Decision II February 1, 2027, if applying through Regular Decision",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы могут подавать на все стипендии Vanderbilt за достижения. В наборе осени 2026 помощь по нужде и/или стипендии получили 89 иностранцев из 54 стран, от $16 815 до $99 998 в год на четыре года.",
+        "source_url": "https://admissions.vanderbilt.edu/affordability/international-costs-and-finances/",
+        "excerpt": "For international students admitted for fall 2026, Vanderbilt offered need-based aid and/or merit scholarships to 89 students representing 54 countries. … The range of awards offered was $16,815–$99,998 per year for four years. … International first-year applicants are eligible to apply for all merit-based scholarships offered at Vanderbilt.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка на 2026–27 учебный год: обучение $69 822, жильё $15 170, питание $8 520, сбор $3 384; обязательные прямые расходы — $96 896.",
+        "source_url": "https://admissions.vanderbilt.edu/affordability/",
+        "excerpt": "Cost of Attendance Estimated costs 2026-27 Costs Paid to Vanderbilt (Direct Costs) – Mandatory Tuition $69,822 Housing $15,170 Food $8,520 Student Support Fee $3,384 T otal Direct Cost of Attendance – Mandatory $96,896",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-vanderbilt-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Приёмная комиссия Vanderbilt не проводит интервью с абитуриентами.",
+        "source_url": "https://admissions.vanderbilt.edu/apply/first-year-process/",
+        "excerpt": "Are interviews required for applicants? Vanderbilt does not offer interviews through the Office of Undergraduate Admissions.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-rice",
+    "name": "Rice University",
+    "aliases": [
+      "Rice",
+      "Университет Райса",
+      "Rays universiteti",
+      "Райс университет"
+    ],
+    "country": "US",
+    "city": "Хьюстон (Техас)",
+    "site": "https://www.rice.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-rice-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Взнос за заявку — $75, он не возвращается; иностранцы не могут просить освобождение от взноса.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Rice requires a $75 nonrefundable application fee. International applicants are not eligible to request an application fee waiver.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision I — до 1 ноября (решение к середине декабря); Early Decision II — до 4 января (решение к концу января); Regular Decision — до 4 января (решение к 1 апреля).",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Early Decision I must submit their materials by November 1, while students who apply Early Decision II must submit their materials by January 4. … released by mid-December for Early Decision I and by late January for Early Decision II. … Regular Decision must submit their materials by January 4. Admission decisions will be released by April 1.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT рекомендуются, но не обязательны; при подаче нескольких результатов Rice делает superscore.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Students applying to Rice University are recommended but not required to submit SAT or ACT for admission consideration. … Superscore: When reviewing SAT and ACT scores, we use the highest score from each section across all administrations.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если английский не родной, нужно минимум два года учёбы на английском или экзамен: TOEFL iBT 100 (или 5.0 по новой шкале), IELTS Academic 7.0, Cambridge C1/C2 — 185, Duolingo 130.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Completing at least two years of full-time study in an English language curriculum prior to submitting an application. … Test of English as a Foreign Language (TOEFL) 100 / 5.0* (Internet-based test) International English Language Testing System (IELTS) ** 7.0 (Academic module) Cambridge English Exams ( C1 Advanced or C2 Proficiency ) 185 Duolingo English Test 130",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимум школьных курсов (в годах): английский 4, обществознание 2, математика 3, лабораторные науки 2, иностранный язык 2, ещё 3 по выбору — всего 16; для естественных и инженерных направлений — тригонометрия или pre-calculus, химия и физика.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Subject Area Number of Credits English 4 Social Studies 2 Mathematics 3 Laboratory Science (e.g. biology, chemistry, physics) 2 One Foreign Language 2 Additional credits in any of the categories above 3 Total 16 At a minimum, the natural science and engineering divisions require trigonometry or pre-calculus, and both chemistry and physics.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцев рассматривают need-aware; помощь по нужде дают ограниченному числу иностранцев. Принятые без запроса помощи не смогут попросить её в следующие годы.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "Rice considers international applicants on a need-aware basis and offers need-based financial aid to a limited number of international first-year applicants. … International students admitted without a request for financial aid cannot apply for financial aid in subsequent years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-aid-2",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Стипендии за достижения: все принятые, включая иностранцев, рассматриваются автоматически, без отдельной заявки; их получают около 20% принятых.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "There is no separate application or interview required; the Admission Committee automatically considers all admitted students, both domestic and international, on the basis of the student’s application for admission. About 20% of admitted students are offered a merit scholarship each year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Иностранцы, не просящие финпомощь, должны подтвердить, что могут оплатить учёбу в Rice, и объяснить, как покроют стоимость, если доступных средств меньше $101 634.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "International applicants not requesting financial aid must demonstrate the ability to finance their education at Rice. … Provide an explanation of how the applicant plans to cover the cost of attendance if the total sum of available funds is below $101,634.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-rice-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Интервью рекомендуется, но необязательно и не гарантируется; в цикле 2026–2027 все интервью онлайн. Если интервьюера не нашли, это не влияет на решение.",
+        "source_url": "https://admission.rice.edu/apply/first-year-international-applicants",
+        "excerpt": "We recommend that first-year applicants request an interview, though interviews are optional and not guaranteed. … All interviews for the 2026 - 2027 application cycle will be conducted virtually. … However, our inability to match you with an interviewer will not impact your admission decision.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-washu",
+    "name": "Washington University in St. Louis",
+    "aliases": [
+      "WashU",
+      "WUSTL",
+      "Вашингтонский университет в Сент-Луисе",
+      "Университет Вашингтона в Сент-Луисе",
+      "Washington University St. Louis"
+    ],
+    "country": "US",
+    "city": "Сент-Луис (Миссури)",
+    "site": "https://wustl.edu",
+    "domains": [
+      "washu.edu"
+    ],
+    "facts": [
+      {
+        "id": "us-washu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через Common Application или Coalition Application; четыре плана — Early Action, Early Decision I, Early Decision II и Regular Decision; взнос $75 (для подающих на финпомощь — отменяется).",
+        "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/",
+        "excerpt": "Early Action Early Decision I Early Decision II Regular Decision August 1 Applications available Common Application or Coalition Application … we are happy to waive our $75 application fee for all financial aid applicants",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-washu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осени 2027: срок подачи — 2 ноября (ранние раунды) или 4 января; заявка на финпомощь — 17 ноября или 11 января; часть решений — к 11 и 23 декабря.",
+        "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/",
+        "excerpt": "class entering in fall 2027 … November 2 Application due Common Application or Coalition Application November 17 Financial aid application due … December 23 Admission decisions and financial aid offers released by … December 11 Admission decisions and financial aid offers released by … January 4 Application due Common Application or Coalition Application January 11 Financial aid application due",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-washu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT или ACT присылать необязательно (самостоятельно указанные или официальные баллы — по желанию).",
+        "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/",
+        "excerpt": "School Report and Official Transcript Teacher Evaluation Counselor Recommendation Optional – Self-reported or official SAT or ACT scores.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-washu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Иностранцы, для которых английский второй язык, сдают TOEFL, IELTS или Duolingo. У самых сильных абитуриентов: TOEFL от 100 (до 21 января 2026) или от 5.0, IELTS Academic от 7.0, Duolingo от 130; для набора осени 2027 принимаются экзамены не позже декабря 2026 (для ранних раундов — октября).",
+        "source_url": "https://admissions.washu.edu/how-to-apply/english-testing-requirements/",
+        "excerpt": "For exams taken prior to January 21, 2026, a minimum score of 100 is recommended. … For exams taken on January 21, 2026 or later, a minimum score of 5.0 is recommended IELTS Academic score of 7.0 Duolingo score of 130 The tests administered in December 2026 will be the last ones accepted for fall 2027 admission (October if applying Early Action or Early Decision I).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-washu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "WashU покрывает 100% подтверждённой потребности всех принятых студентов бакалавриата при любом плане подачи.",
+        "source_url": "https://admissions.washu.edu/how-to-apply/first-year-international-applicants/",
+        "excerpt": "WashU will meet 100% of demonstrated financial need for all admitted undergraduate students, regardless of your chosen decision plan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-washu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата на 2026–27: обучение $71 310, сборы $712 и $700, жильё и питание в среднем $24 272; всего университетских начислений $96 994.",
+        "source_url": "https://financialaid.washu.edu/costs/",
+        "excerpt": "Undergraduate tuition and fees for 2026-27 University charges Tuition $71,310 Student activity fee $712 Student health and wellness fee $700 Average housing and food (university meal plan)* $24,272 Total university charges $96,994",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-tufts",
+    "name": "Tufts University",
+    "aliases": [
+      "Tufts",
+      "Тафтс",
+      "Университет Тафтса",
+      "Tafts universiteti"
+    ],
+    "country": "US",
+    "city": "Медфорд (Массачусетс)",
+    "site": "https://www.tufts.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-tufts-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Tufts принимает Common Application и Coalition Application (Scoir), а также является партнёром QuestBridge; все материалы подаются онлайн.",
+        "source_url": "https://admissions.tufts.edu/apply/applying-to-tufts/",
+        "excerpt": "At Tufts, we accept the Common Application , the Coalition Application powered by Scoir , and we are a QuestBridge college partner. … All application materials are submitted online via the Common Application, Scoir, or QuestBridge, including high school transcripts and letters of recommendation.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-tufts-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision I — до 2 ноября 2026 (ответ в середине декабря); Early Decision II — до 4 января 2027 (ответ в начале февраля); Regular Decision — до 4 января 2027 (ответ до 1 апреля).",
+        "source_url": "https://admissions.tufts.edu/apply/applying-to-tufts/",
+        "excerpt": "Application Type Application Deadline Notification Date Early Decision I November 2, 2026 Mid-December Early Decision II January 4, 2027 Early February Regular Decision January 4, 2027 By April 1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-tufts-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Tufts test-optional: SAT или ACT можно не подавать; если подать, их оценивают с учётом международного контекста абитуриента.",
+        "source_url": "https://admissions.tufts.edu/apply/applying-as-an-international-s/",
+        "excerpt": "Tufts University is test-optional, giving applicants a choice about whether or not to submit SAT or ACT scores to be considered with their application. If students choose to have SAT or ACT test scores considered as part of their application, these tests are interpreted in the context of their international background.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-tufts-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если английский не основной язык и нет трёх лет учёбы в англоязычной школе, нужен TOEFL, IELTS, PTE или Duolingo. Минимумов нет, но у успешных абитуриентов обычно TOEFL iBT 5.0+ (или 100+ до 21 января 2026), IELTS 7+, PTE 68+, Duolingo 130+.",
+        "source_url": "https://admissions.tufts.edu/apply/applying-as-an-international-s/",
+        "excerpt": "unless they have been enrolled in an English instruction school for at least three years. … Tufts accepts the following English language tests: TOEFL, IELTS, PTE, Duolingo. … While Tufts has no score minimums … TOEFL iBT 5.0+ for exams taken on January 21, 2026 or later 100+ for exams taken prior to January 21, 2026 IELTS 7+ PTE Academic 68+ Duolingo English Test 130+",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-tufts-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Tufts покрывает 100% подтверждённой потребности каждого принятого студента независимо от гражданства; иностранец должен указать в заявке, что просит финпомощь; для просящих помощь иностранцев взнос за заявку отменён.",
+        "source_url": "https://admissions.tufts.edu/tuition-and-aid/applying-for-aid/international-student-aid/",
+        "excerpt": "Tufts proudly meets 100% of the demonstrated financial need of every admitted student, regardless of citizenship. … Tufts Admissions has waived the admission application fee for international citizens seeking need-based financial aid. … If you expect that you will need financial aid at Tufts, you must indicate this when you apply for admission.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-minerva",
+    "name": "Minerva University",
+    "aliases": [
+      "Minerva",
+      "Минерва",
+      "Университет Минерва",
+      "Minerva Schools",
+      "Minerva universiteti"
+    ],
+    "country": "US",
+    "city": "Сан-Франциско",
+    "site": "https://www.minerva.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-minerva-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Заявку можно начать через Common Application или прямо на сайте Minerva; после подачи абитуриент проходит Minerva Challenges — интерактивные онлайн-задания на рассуждение, креативность и коммуникацию.",
+        "source_url": "https://www.minerva.edu/undergraduate/admissions/",
+        "excerpt": "You can start your application through the Common Application or directly on our website. … Once submitted, you'll move on to the Minerva Challenges, a unique, interactive set of online tasks that measure your reasoning, creativity, and communication skills.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Action (по выбору обязывающее) — до 1 ноября, финпомощь до 8 ноября, решение до 18 декабря; Regular Decision I — до 12 января, решение до 26 февраля; Regular Decision II — до 2 марта (финпомощь до 9 марта), решение до 12 апреля.",
+        "source_url": "https://www.minerva.edu/undergraduate/admissions/",
+        "excerpt": "Cycle Admissions Deadline Financial Aid Deadline Decision By Early Action (Binding Optional) November 1 November 8 December 18 Regular Decision I January 12 January 12 February 26 Regular Decision II March 2 March 9 April 12",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Стандартизированные тесты (SAT/ACT) не требуются.",
+        "source_url": "https://www.minerva.edu/undergraduate/admissions/",
+        "excerpt": "Your ability to collaborate in a global learning environment Standardized tests are not required.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Все занятия на английском, нужен свободный письменный и устный английский; уровень английского Minerva оценивает по самой заявке.",
+        "source_url": "https://www.minerva.edu/faqs/",
+        "excerpt": "All classes at Minerva are conducted in English, so students must be fluent in written and spoken English to be successful. … We measure an applicant's English fluency in our application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Подать может тот, кто оканчивает или окончил среднюю школу; нужны школьные документы за последние три года, при необходимости — с заверенным переводом.",
+        "source_url": "https://www.minerva.edu/undergraduate/admissions/",
+        "excerpt": "To apply to Minerva’s undergraduate program, you must: 01 Be completing or have completed secondary school … Your most recent three years of academic records, which may include transcripts from multiple institutions. … If your transcripts are not in English, you may be asked to provide certified translations.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка на 2027/2028 учебный год: обучение и программный сбор $31 300, проживание $19 900, студенческий сбор $2 800, расходы на жизнь $5 600; всего $59 600.",
+        "source_url": "https://www.minerva.edu/undergraduate/financial-aid/",
+        "excerpt": "Estimated cost of attendance for the 2027/2028 Academic Year Tuition and Program Fee $31,300 Residential Services Fee $19,900 Student Services Fee $2,800 Estimated Living Costs $5,600* Total $59,600",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-minerva-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Финпомощь доступна независимо от гражданства, но приём need-aware, и полностью оплачиваемых пакетов (full ride) нет; по программе work-study можно зарабатывать примерно до $5 000 в год.",
+        "source_url": "https://www.minerva.edu/undergraduate/financial-aid/",
+        "excerpt": "Globally inclusive available to students regardless of citizenship or residency Need-aware financial aid availability may be considered in admissions decisions Minerva does not offer full-ride financial aid packages. … Work-study opportunities earn up to approximately $5,000 annually",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-berea",
+    "name": "Berea College",
+    "aliases": [
+      "Береа колледж",
+      "Колледж Береа",
+      "Berea kolleji"
+    ],
+    "country": "US",
+    "city": "Береа (Кентукки)",
+    "site": "https://www.berea.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-berea-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Все принятые иностранцы получают финпомощь и стипендии, покрывающие 100% обучения, жилья, питания и сборов; при зачислении нужен депозит $2 200 (если его не потянуть, есть дополнительная помощь).",
+        "source_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+        "excerpt": "All admitted international students receive financial aid and scholarships that cover 100% of tuition, housing, food, and fees. … Accepted international students are also expected to pay a $2,200 (US) deposit to confirm their enrollment. … For students who are unable to pay all or a portion of the deposit, additional financial aid is available.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berea-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Иностранцы подают все части заявки до 30 ноября через онлайн-портал; неполные заявки не рассматриваются; приём только на осенний семестр (весной — нет).",
+        "source_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+        "excerpt": "Applicants wishing to be considered must submit all application components by November 30. … Incomplete applications will not be considered. … All materials should be submitted via the online application portal. … Can international students apply for Spring Term admission? No.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berea-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен один из тестов: TOEFL iBT от 68, IELTS от 6 (каждая часть от 5), Duolingo от 95, SAT от 980 или ACT от 19; результаты старше двух лет почти никогда не принимаются. Для сестринского дела — TOEFL iBT 83 (speaking 26).",
+        "source_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+        "excerpt": "The minimum score required for each test is: TOEFL: 520 (paper-based); 190 (computer-based); 68 (internet-based) IELTS: 6 overall, 5 in each area ACT: 19 Composite SAT: 980 Combined Score Duolingo: 95 Berea will almost never consider scores from a test taken more than two years ago. … (TOEFL iBT 83, with a 26 on the spoken section)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berea-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Абитуриент должен соответствовать требованиям для поступления в университет своей страны и иметь выдающиеся результаты школы или выпускных экзаменов; с уже полученным бакалавриатом не принимают.",
+        "source_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+        "excerpt": "Applicants must meet university entrance requirements in their own country and present outstanding secondary or leaving exam results. … we are unable to admit students who have previously earned a bachelor’s degree",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berea-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Международная комиссия оценивает заявку целиком: академические результаты, финансовую потребность, амбиции и цель, рекомендации.",
+        "source_url": "https://www.berea.edu/admissions/admission-information/apply/checklist-items/international-faqs",
+        "excerpt": "Members of the International Admissions Committee read and review all eligible applications using a holistic approach which considers academic credentials, financial need, ambition and sense of purpose, and recommendations.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-grinnell",
+    "name": "Grinnell College",
+    "aliases": [
+      "Гриннелл",
+      "Гриннелл колледж",
+      "Гриннелл-колледж",
+      "Grinnel College",
+      "Grinnell kolleji"
+    ],
+    "country": "US",
+    "city": "Гриннелл (Айова)",
+    "site": "https://www.grinnell.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-grinnell-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через Common Application (добавить Grinnell College в список); документы на финпомощь — к тому же сроку, что и заявка.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "Common Application Create a Common Application and add Grinnell College to your college list. … All financial aid forms must be submitted by the same deadline as the Common Application.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "ED1 — 15 ноября (заявка и финпомощь, решение в середине–конце декабря); ED2 — 5 января (решение в начале февраля); Regular Decision — 15 января.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "App Deadline FA App Deadline Decision Release Applicant Reply Date ED1 Nov. 15 Nov. 15 mid-late December mid-January ED2 Jan. 5 Jan. 5 early February mid-February RD Jan. 15",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Grinnell — test-optional: SAT или ACT не обязательны.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "ACT or SAT Scores We encourage you to read more about Grinnell's test-optional policy .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Если английский не родной или школа была не на английском, нужно подтвердить английский официальным TOEFL, IELTS или Duolingo; для набора осени 2027 принимается и Duolingo, а у TOEFL засчитываются MyBest.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "English Language Proficiency Requirement — Official TOEFL, IELTS, or Duolingo English Test Score(s) If your native language is not English and/or your primary language of instruction in high school was not English, you will need to demonstrate your English proficiency. … For applications for fall 2027 entry, we will accept the following: Duolingo English Test … MyBest Scores are accepted",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Для иностранцев приём need-aware; принятым иностранцам, подавшим на помощь вовремя, Grinnell покрывает 100% рассчитанной потребности. Кто не подал на помощь на первый год, не сможет попросить её позже.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "Grinnell employs a need-aware admission policy for international students. … Grinnell is committed to meeting 100% of institutionally determined need for all admitted international students who complete a financial aid application by the deadline associated with their application term. … If you do not apply for financial aid for your first year, you cannot request it in future years.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2027–28 (в кампусе, базовая комната): обучение $76 526 (учебники включены), жильё $8 648, питание $9 848; всего от $97 016.",
+        "source_url": "https://www.grinnell.edu/admission/financial-aid/cost-attendance",
+        "excerpt": "2027–28 Cost of Attendance Living Arrangement On Campus - Basic Room … Tuition* $76,526 $76,526 $76,526 $76,526 Activity Fee $594 $594 $594 $594 Housing** $8,648 TBD $8,648 TBD Food^ $9,848 … Total Cost of Attendance $97,016+ … *Required books and course materials are included in the cost of tuition.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-grinnell-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Каждый пятый студент Grinnell — из-за пределов США; представлено более 80 гражданств.",
+        "source_url": "https://www.grinnell.edu/admission/apply/international",
+        "excerpt": "In fact, 1 in 5 of our students come from countries outside the United States, and our students represent 80+ citizenships.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-cmu",
+    "name": "Carnegie Mellon University",
+    "aliases": [
+      "Carnegie Mellon",
+      "CMU",
+      "Карнеги-Меллон",
+      "Университет Карнеги-Меллон",
+      "Карнеги Меллон",
+      "Karnegi Mellon"
+    ],
+    "country": "US",
+    "city": "Питтсбург",
+    "site": "https://www.cmu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-cmu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Carnegie Mellon принимает заявки только через Common Application, онлайн.",
+        "source_url": "https://www.cmu.edu/admission/admission/apply",
+        "excerpt": "Carnegie Mellon uses the Common Application exclusively, and all applications must be submitted online .",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision (обязывающее) — до 2 ноября, ответ до 15 декабря; Regular Decision — до 4 января, ответ не позже 1 апреля (у School of Drama и School of Music — до 1 декабря).",
+        "source_url": "https://www.cmu.edu/admission/admission/application-plans-deadlines",
+        "excerpt": "Early Decision Timeline Deadline: November 2 Notified by: December 15 Enroll by: February 1 … Regular Decision Timeline Deadline: January 4 Notified by: No later than April 1 Enroll by: May 1 Regular Decision for Schools of Drama and Music Deadline: December 1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Требования к тестам зависят от колледжа: в School of Computer Science SAT или ACT обязателен; в части колледжей действует test flexible (результат теста обязателен, но тип теста выбирает абитуриент); College of Fine Arts — test optional, нужны портфолио или прослушивание.",
+        "source_url": "https://www.cmu.edu/admission/admission/standardized-testing",
+        "excerpt": "The Griffin School of Computer Science requires an SAT or an ACT score. … Test flexible means that students are required to submit test scores in order to complete their application, however, they may choose which type of test(s) they prefer to submit. … The College of Fine Arts is test optional and requires portfolios or auditions.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимумы по английскому: IELTS Academic 7.5, TOEFL iBT 102 (для сданных до 21 января 2026), TOEFL Essentials 11, Duolingo 135, Cambridge 191.",
+        "source_url": "https://www.cmu.edu/admission/admission/international-applicants",
+        "excerpt": "We require at least a 7.5 overall band score on either the paper-based or computer-delivered Academic Examination … 21, 2026: We require at least a 102 overall score … TOEFL Essentials We require at least an 11 overall band score … Duolingo English Test We require at least a 135 overall score … Cambridge English Assessment We require at least a 191 overall score",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Carnegie Mellon не предоставляет финансовую помощь иностранным студентам.",
+        "source_url": "https://www.cmu.edu/admission/admission/international-applicants",
+        "excerpt": "Carnegie Mellon doesn't offer financial aid to international students.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для первокурсников, поступивших осенью 2026 (2026–2027): обучение $69 702, общая стоимость при жизни в кампусе — $93 614 в год; медстраховка — $3 093 в год.",
+        "source_url": "https://www.cmu.edu/sfs/tuition/undergraduate/index.html",
+        "excerpt": "2026-2027 Undergraduate Tuition & Fees First-Years Entering Fall 2026 Per-Unit Tuition Rate - $969 RESIDENT COMMUTER Tuition $69,702 … TOTAL COST OF ATTENDANCE $93,614 … The individual premium for 2026-2027 is $3,093/year.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-cmu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском (транскрипт и др.) сопровождаются официальным переводом, заверенным школьным консультантом или сотрудником школы; имя во всех документах — точно как в паспорте.",
+        "source_url": "https://www.cmu.edu/admission/admission/international-applicants",
+        "excerpt": "It's important for you to use the exact name on your passport on your application, recommendations and test scores. … If your secondary school transcript or any other admission document is written in a language other than English, it should be accompanied by an official translation and verified by a counselor or school official to be true copies of the original.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-berkeley",
+    "name": "University of California, Berkeley",
+    "aliases": [
+      "UC Berkeley",
+      "Калифорнийский университет в Беркли",
+      "Университет Беркли",
+      "Berkeley University",
+      "University of California Berkeley"
+    ],
+    "country": "US",
+    "city": "Беркли (Калифорния)",
+    "site": "https://www.berkeley.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-berkeley-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через заявку UC Application (открыта с 1 августа); раннего приёма (early admission, early decision) в Berkeley нет.",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/",
+        "excerpt": "UC Berkeley does not offer applications for early admission or early decision. … Important dates UC Application available August 1 Application filing period October 1- November 30 Application deadline November 30",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Заявки на первый курс подаются с 1 октября по 30 ноября; все заявки — до 30 ноября.",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/dates-deadlines/",
+        "excerpt": "The application filing period is October 1 – November 30. … All applications must be submitted by November 30.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "UC Berkeley — test-free: SAT/ACT не используются ни на каком этапе приёма (присланные баллы могут учесть только для зачёта предметов после поступления).",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/first-year-policy-changes/",
+        "excerpt": "UC Berkeley is test-free , which means we will not use SAT/ACT test scores in any part of our application process. … While SAT/ACT scores will not be used in the admissions process, any scores submitted to UC Berkeley will be used for placement or subject credit purposes should the student be admitted to UC Berkeley.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: TOEFL 90 (или 4.5 по новой шкале), IELTS 6.5, Duolingo 115; подтвердить английский нужно не позже 31 января.",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/international-students/requirements-for-international-students/",
+        "excerpt": "Test of English as a Foreign Language (TOEFL) with a minimum score of 90/4.5 or better International English Language testing System (IELTS) with a minimum score of 6.5 DuoLingo English Test (DET) with a minimum score of 115 … Students will need to have satisfied English Proficiency by no later than January 31st.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Иностранец должен окончить среднюю школу и получить документ, который даёт право поступать в университет в своей стране. Оценки не пересчитывают — указываются как в школьных документах.",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/international-students/requirements-for-international-students/",
+        "excerpt": "To be considered for admission to UC Berkeley, international applicants must: finish secondary school and earn a certificate of completion, which allows admission to a university in their home country or country of graduation … Do not attempt to convert your grades.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Минимум UC: средний балл 3.0 по курсам A-G за 10–11 классы, для нерезидентов — 3.4; для конкурса в Berkeley минимума обычно недостаточно.",
+        "source_url": "https://admissions.berkeley.edu/apply-to-berkeley/first-year-applicants-uc-berkeley/freshmen-requirements/",
+        "excerpt": "Have a 3.0 GPA in A-G courses taken in the 10th and 11th grade years. … (3.4 GPA for non-residents) … Since UC Berkeley is a competitive campus, satisfying the minimum requirements is often not enough to be competitive for selection.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-berkeley-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для новых студентов 2026–27: обучение и сборы $18 214 в год; студенты не из Калифорнии дополнительно платят Nonresident Supplemental Tuition $39 270.",
+        "source_url": "https://financialaid.berkeley.edu/how-aid-works/student-budgets-cost-of-attendance/",
+        "excerpt": "New out-of-state students pay an additional Nonresident Supplemental Tuition of $39,270. … New Students Starting in the 2026-27 Academic Year add Living Arrangement for 2026-27: Living in a Campus Residence Hall Living in an On-Campus Apartment Living in an Off-Campus Apartment Living with Relatives Tuition and Fees $18,214",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-ucla",
+    "name": "University of California, Los Angeles",
+    "aliases": [
+      "UCLA",
+      "Калифорнийский университет в Лос-Анджелесе",
+      "Калифорнийский университет Лос-Анджелес",
+      "Ю-Си-Эл-Эй",
+      "УКЛА"
+    ],
+    "country": "US",
+    "city": "Лос-Анджелес",
+    "site": "https://www.ucla.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-ucla-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через онлайн-заявку Калифорнийского университета (UC Application); она открывается 1 августа.",
+        "source_url": "https://admission.ucla.edu/apply/first-year",
+        "excerpt": "To begin the application process, use the University of California’s online application (UC Application). … August 1 UC application opens",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Заявки подаются с 1 октября по 30 ноября; решение — в конце марта, депозит за зачисление — до 1 мая.",
+        "source_url": "https://admission.ucla.edu/apply/first-year",
+        "excerpt": "October 1 - November 30 Application filing period … Late March Admission notification … May 1 Deadline to submit your enrollment deposit and application for on-campus housing.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "UCLA — test-free: SAT и ACT не учитываются ни при приёме, ни для стипендий, в том числе у иностранцев.",
+        "source_url": "https://admission.ucla.edu/apply/international-applicants",
+        "excerpt": "Are SAT or ACT exams an admission requirement for international students? UCLA does not consider SAT or ACT scores for admission or scholarship purposes.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Конкурентные баллы по английскому: TOEFL iBT от 5 (части от 5) по новой шкале или выше 100 (части выше 24) по старой, IELTS от 7.5, Duolingo от 135.",
+        "source_url": "https://admission.ucla.edu/apply/international-applicants",
+        "excerpt": "We look for competitive English proficiency scores, including a TOEFL iBT score of 5 or higher (with sub-scores of 5 or higher) on the revised scale (effective January 21, 2026), or above 100 (with sub-scores above 24) on the previous 120-point scale, as well as 7.5 or above on the IELTS or 135 or higher on the Duolingo English Test (DET).",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "UCLA не даёт стипендий и финпомощи студентам бакалавриата, которые не являются гражданами или постоянными резидентами США.",
+        "source_url": "https://admission.ucla.edu/apply/international-applicants",
+        "excerpt": "UCLA does not award scholarships or financial aid to undergraduate students who are not citizens or permanent residents of the United States.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость учебного года (9 месяцев, данные июля 2026) для нерезидентов при жизни в общежитии — $84 770, включая университетские сборы $16 430 и Nonresident Supplemental Tuition $39 270.",
+        "source_url": "https://admission.ucla.edu/tuition-aid/tuition-fees",
+        "excerpt": "Updated July 2026 Cost Per Academic Year (Nine Months) UCLA Residence Halls Off-Campus Apartments Commuter University Fees $16,430 … Nonresident Supplemental Tuition $39,270 $39,270 $39,270 Total – Nonresidents $84,770",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны документы из всех средних школ с предметами и оценками, а также полученные национальные или государственные аттестаты; документы вузов — на языке оригинала с переводом на английский.",
+        "source_url": "https://admission.ucla.edu/apply/international-applicants",
+        "excerpt": "We require records from the secondary schools you have attended that show subjects taken and grades received, as well as any national or government certificates earned. … Documents of all college or university coursework must also be sent in the original language, along with English translations.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-ucla-stats",
+        "field": "stats",
+        "level": "bachelor",
+        "text": "Средний невзвешенный GPA принятых на осень 2025 — 4.0.",
+        "source_url": "https://admission.ucla.edu/apply/first-year",
+        "excerpt": "Grades and GPA (4.0 average unweighted GPA for Fall 2025 admits)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-gatech",
+    "name": "Georgia Institute of Technology",
+    "aliases": [
+      "Georgia Tech",
+      "Georgia Institute of Technology",
+      "Технологический институт Джорджии",
+      "Джорджия Тек",
+      "Джорджия-Тек",
+      "Georgia Tex"
+    ],
+    "country": "US",
+    "city": "Атланта",
+    "site": "https://www.gatech.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-gatech-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Georgia Tech принимает заявки первокурсников только через Common Application.",
+        "source_url": "https://admission.gatech.edu/first-year/deadlines",
+        "excerpt": "Georgia Tech exclusively uses the Common Application for all first-year applicants.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Иностранцы (не из Джорджии) подают в Early Action 2 — до 2 ноября (документы до 16 ноября) или в Regular Decision — до 6 января (документы до 22 января).",
+        "source_url": "https://admission.gatech.edu/first-year/deadlines",
+        "excerpt": "Early Action 1 Early Action 2 Regular Decision Application Opens August 1 August 1 August 1 Application Deadline October 15 November 2 January 6 Document Deadline October 30 November 16 January 22 … students who attend a high school outside Georgia (including international) and are not Georgia residents are eligible for the Early Action 2 plan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Все абитуриенты первого курса обязаны прислать как минимум один результат SAT и/или ACT; эссе SAT и writing ACT не нужны.",
+        "source_url": "https://admission.gatech.edu/first-year/standardized-tests",
+        "excerpt": "All first-year applicants must submit results from at least one SAT and/or ACT in order to be considered for admission. … We do not require the ACT writing section or the SAT optional essay.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Все иностранцы подтверждают английский одним из способов, одобренных University System of Georgia; Duolingo и интервью InitialView/Vericant учитываются дополнительно, но это требование не заменяют.",
+        "source_url": "https://admission.gatech.edu/international/first-year",
+        "excerpt": "The University System of Georgia requires that all international applicants demonstrate English proficiency using one of the USG approved methods . … we welcome supplementary materials such as the Duolingo English Test and encourage an unscripted interview through InitialView or Vericant to further support your application. … These materials do not satisfy USG requirement noted above",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для национальных программ других стран: транскрипты за каждый год средней школы (с переводом на английский при необходимости); нужно получить как минимум уровень образования, дающий право поступить в конкурентный вуз своей страны.",
+        "source_url": "https://admission.gatech.edu/international/first-year",
+        "excerpt": "Other International Curriculum Requirements for Application Credentials Needed to Enroll Additional Comments Transcripts for each year of secondary school study completed* English translation, if necessary Students must complete at least the level of education allowing enrollment in a competitive home-country university.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка стоимости 2027–2028 для первокурсников из-за рубежа (out of country): обучение $34 572, сборы $1 696, итого при жизни в кампусе $56 194 в год (2 семестра).",
+        "source_url": "https://finaid.gatech.edu/costs/undergraduate-costs",
+        "excerpt": "Estimated 2027-2028 Cost of Attendance … First-Year Out of Country Cost On Campus Cost Off Campus Cost Tuition $34,572 $34,572 Mandatory Student Fees $1,696 $1,696 … Total per Year (2 semesters) $56,194 $59,970",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-gatech-interview",
+        "field": "interview",
+        "level": "bachelor",
+        "text": "Сотрудники и выпускники интервью не проводят; иностранцы, для которых английский не родной, могут по желанию пройти интервью у InitialView или Vericant до срока подачи документов.",
+        "source_url": "https://admission.gatech.edu/first-year/interview",
+        "excerpt": "Applicants who are non-native English speakers have the option to participate in a third-party, unscripted interview. … Interview providers include InitialView and Vericant . … Interviews must be completed and submitted by the document deadline for your application plan. … We do not conduct alumni or admission staff interviews.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-uiuc",
+    "name": "University of Illinois Urbana-Champaign",
+    "aliases": [
+      "UIUC",
+      "Illinois Urbana-Champaign",
+      "University of Illinois at Urbana-Champaign",
+      "Иллинойсский университет в Урбана-Шампейн",
+      "Университет Иллинойса в Урбана-Шампейн",
+      "Иллинойс Урбана-Шампейн"
+    ],
+    "country": "US",
+    "city": "Урбана-Шампейн (Иллинойс)",
+    "site": "https://illinois.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-uiuc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Заявка открывается 1 сентября. Early Action — до 1 ноября (материалы до 7 ноября, решение 29 января); Regular — до 5 января (материалы до 11 января, решение 26 февраля); решения о стипендиях и honors — до 1 апреля.",
+        "source_url": "https://www.admissions.illinois.edu/first-year/",
+        "excerpt": "Key Dates Application Opens September 1 Early Action Deadline November 1 Early Action Materials Deadline November 7 Regular Deadline January 5 Regular Materials Deadline January 11 Early Action Decision Notification January 29 Regular Decision Notification February 26 Honors & Scholarship Updates by April 1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uiuc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT/ACT можно подавать или не подавать; если абитуриент решил, чтобы их учитывали, они используются во всей оценке заявки, а не только для подтверждения английского.",
+        "source_url": "https://admissions.illinois.edu/general-admission-policies/",
+        "excerpt": "Applicants who do not report ACT/SAT scores and have not completed at least the most recent three full years of secondary education in an approved country where English is the official language* are required to submit TOEFL iBT, IELTS Academic, IELTS Indicator, or Duolingo English Test scores … If you choose to have your SAT/ACT considered, it will be used for all aspects of review and cannot just be sent to fulfill English proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uiuc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум по английскому: TOEFL iBT 5.0 (части от 4.5) для сданных с 21 января 2026 или 100 (части от 20) раньше; IELTS Academic 7.5 (части от 6.5); Duolingo 130 (части от 125).",
+        "source_url": "https://admissions.illinois.edu/general-admission-policies/",
+        "excerpt": "Exams taken on or after January 21, 2026: Score a minimum of 5.0 total with subscores all 4.5+ Exams taken before January 21, 2026: Score a minimum of 100 total with subscores all 20+ IELTS (Academic International English Testing System) Score a minimum of 7.5 total with subscores all 6.5+ Duolingo English Test Score a minimum of 130 overall with subscores 125+",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uiuc-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Официальные транскрипты при подаче первокурсникам присылать не нужно; если 10–12 классы пройдены не в одобренной англоязычной стране, нужен результат TOEFL, IELTS, Duolingo, ACT или SAT не старше двух лет.",
+        "source_url": "https://www.admissions.illinois.edu/international-requirements/",
+        "excerpt": "If you did not complete Grades 10–12 in an approved English‑speaking country, you must submit one of the following test scores: TOEFL IELTS Duolingo English Test ACT* SAT* Scores must be from tests taken within two years of your intended entry term. … First-Year Applicants Do not submit official transcripts when you apply.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-uiuc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Для иностранцев: обучение и сборы $42 248–53 078 в год, жильё и питание $15 858; всего $62 146–72 976.",
+        "source_url": "https://www.admissions.illinois.edu/tuition/",
+        "excerpt": "International Costs Tuition & Fees $42,248–$53,078 Food & Housing $15,858 Books & Supplies $1,200 Other Expenses $2,840 Estimated Total $62,146–$72,976",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-purdue",
+    "name": "Purdue University",
+    "aliases": [
+      "Purdue",
+      "Пердью",
+      "Университет Пердью",
+      "Пурдью",
+      "Purdu"
+    ],
+    "country": "US",
+    "city": "Уэст-Лафайетт (Индиана)",
+    "site": "https://www.purdue.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-purdue-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для стран с системой образования российского образца — Казахстан, Кыргызстан, Туркменистан и Узбекистан — нужны табель за 8–9 классы и транскрипт за 10–11 классы; выпускники присылают итоговый транскрипт за 10–11 классы и официальную копию аттестата.",
+        "source_url": "https://admissions.purdue.edu/become-student/international/",
+        "excerpt": "countries that follow the Russian-pattern education system including Kazakhstan, Kyrgyzstan, Turkmenistan and Uzbekistan, you should submit: Primary education transcript that includes years 8 and 9 Secondary education transcript from years 10 and 11 If you have graduated from high school, then you should submit: Final transcript from years 10 and 11 Official copies of the Attestation of Education Certificate",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Нужны оценки минимум за три последовательных года и подтверждение окончания школы до начала учёбы; транскрипты не на английском — с заверенным переводом.",
+        "source_url": "https://admissions.purdue.edu/become-student/international/",
+        "excerpt": "To apply to Purdue, you must provide: At least three consecutive years of courses and grades Proof of high school graduation and/or a high school diploma prior to enrolling at Purdue Any additional documentation as outlined below based on your country of origin Transcript Document Translations Transcript documents that are not in English must be accompanied by certified English translations.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум TOEFL iBT — 4.5 (части от 4.0) для сданных с 21 января 2026, для более ранних — 88 (части от 20); обычно у принятых IELTS от 6.5 (части от 6.0) и Duolingo от 115 (части от 110).",
+        "source_url": "https://admissions.purdue.edu/become-student/english-proficiency/",
+        "excerpt": "Generally, applicants have a 115 with a 110 or higher in all individual subscores. … Generally, applicants have a score of 6.5 or higher with a minimum score of 6.0 in each section. … We require a minimum TOEFL iBT score of 88 or higher with at least a 20 or higher per section. … For exams taken on or after January 21, 2026: We require a minimum TOEFL iBT score of 4.5 or higher with at least a 4.0 in each section.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Purdue принимает SAT, ACT и CLT без предпочтений; можно засчитать лучшие результаты разделов с разных дат; баллы — не старше пяти лет.",
+        "source_url": "https://admissions.purdue.edu/become-student/first-year-criteria/",
+        "excerpt": "SAT/ACT/CLT Scores Purdue accepts SAT, ACT and CLT scores. … We have no preference on which test you take. … For a given test, you may use your highest scores in each section from across different testing dates when reporting your full score. … ACT , SAT and CLT scores must be from within the past five years to be considered.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Action — до 1 ноября; этот срок учитывается и для рассмотрения на стипендии.",
+        "source_url": "https://admissions.purdue.edu/become-student/first-year-criteria/",
+        "excerpt": "If able, you should take the SAT or ACT in the spring of your junior year in preparation for the Nov. 1 Early Action deadline that encompasses scholarship consideration.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-school-2",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Минимальные ожидания по школьным предметам: математика 4 года, английский 4 года, лабораторные естественные науки 3 года; для инженерии ожидается химия.",
+        "source_url": "https://admissions.purdue.edu/become-student/first-year-criteria/",
+        "excerpt": "You should meet or exceed these minimum high school expectations: Math: 4 years English: 4 years Lab science: 3 years Engineering applicants: Chemistry experience is expected.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-purdue-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Плата за обучение 2026–2027 для иностранцев по стандартной ставке (8+ кредитов в семестр): $16 052 за семестр, $32 104 за год.",
+        "source_url": "https://www.purdue.edu/treasurer/finance/bursar-office/tuition/fee-rates-2026-2027/undergraduate-tuition-and-fees-2026-2027/",
+        "excerpt": "Undergraduate Tuition and Fees – 2026-2027 … Nonresident Tuition $ 9,401.00 $ 18,802.00 International Student Tuition $ 1,655.00 $ 3,310.00 Sub-Total Tuition: $ 16,052.00 $ 32,104.00",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-usc",
+    "name": "University of Southern California",
+    "aliases": [
+      "USC",
+      "Университет Южной Калифорнии",
+      "Южно-Калифорнийский университет",
+      "Janubiy Kaliforniya universiteti"
+    ],
+    "country": "US",
+    "city": "Лос-Анджелес",
+    "site": "https://www.usc.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-usc-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision и Early Action (большинство специальностей) — до 1 ноября (ответ по EA — в конце января); Regular Decision — до 10 января; для исполнительских искусств — до 1 декабря. Подавшие в Early Decision рассматриваются на стипендии USC за достижения.",
+        "source_url": "https://admission.usc.edu/prospective-students/how-to-apply/first-year-students/",
+        "excerpt": "Early Decision (most majors) — November 1 Application Deadline: November 1 … ED applicants will be considered for USC Merit Scholarships . … Early Action (most majors) — November 1 … EA applicants will be notified of their admission or option to defer to Regular Decision in late January. … Regular Decision (most majors) — January 10 … Regular Decision (performing arts majors) — December 1",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-usc-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "USC сохраняет test-optional: абитуриентам на 2027–28 учебный год не обязательно присылать SAT или ACT; присланные баллы учитываются.",
+        "source_url": "https://admission.usc.edu/prospective-students/how-to-apply/international-students/",
+        "excerpt": "USC will continue our test-optional policy for the upcoming year, meaning that first-year applicants to the 2027-28 academic year are not required to send SAT or ACT scores to apply. If sent, SAT or ACT scores will be considered in admission review alongside other relevant academic information.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-usc-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Рекомендуемые минимумы: TOEFL 100 (части от 20) до 21 января 2026 или 5 (части от 4) позже, IELTS 7; Duolingo принимается, если нельзя сдать эти экзамены, — минимум 130.",
+        "source_url": "https://admission.usc.edu/prospective-students/how-to-apply/international-students/",
+        "excerpt": "for an exam taken prior to 21 January 2026, a minimum score of 100 and no less than a score of 20 in each section. … For an exam taken on or after 21 January 2026, a minimum score of 5 and no less than a score of 4 on each section.* IELTS (or IELTS Indicator) score of 7. … you can instead sit for the Duolingo English Test. … You must achieve a minimum score of 130.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-usc-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "USC не даёт иностранцам финпомощь по нужде. Все иностранцы, подавшие к нужному сроку, могут получить стипендию USC за достижения (без минимальных требований), но ни одна не покрывает полную стоимость учёбы.",
+        "source_url": "https://admission.usc.edu/prospective-students/how-to-apply/international-students/",
+        "excerpt": "USC does not offer need-based financial aid for international applicants. … All international applicants who apply by the appropriate deadline are eligible for USC Merit Scholarships . … There are no minimum eligibility requirements for USC Merit Scholarships. … No USC Merit Scholarship covers the full USC cost of attendance.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-usc-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Оценка на 2026–2027 (два семестра, в кампусе): обучение $75 384, сборы $1 952, жильё $13 510, питание $8 442; всего $103 162.",
+        "source_url": "https://financialaid.usc.edu/undergraduate-financial-aid/cost-of-attendance/",
+        "excerpt": "2026-2027 Estimate of Cost of Attendance The following are the estimated two-semester costs for a full-time USC undergraduate (taking 12-18 units each semester): On Campus Off Campus With Parents or Relatives Tuition (12-18 units for two semesters) $75,384 $75,384 $75,384 Fees $1,952 $1,952 $1,952 Housing * $13,510 … Food * $8,442 … Total** $103,162",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-usc-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском подаются и на языке оригинала с заверенным переводом на английский; имя в Common Application — как в паспорте.",
+        "source_url": "https://admission.usc.edu/prospective-students/how-to-apply/international-students/",
+        "excerpt": "If the native language is not English, they must also be submitted in the native language, accompanied by a certified English translation. … When completing the Common Application, please write your name as it appears on your passport and/or your I–20 or DS–2019.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-bu",
+    "name": "Boston University",
+    "aliases": [
+      "Boston U",
+      "Бостонский университет",
+      "Университет Бостона",
+      "Boston universiteti"
+    ],
+    "country": "US",
+    "city": "Бостон",
+    "site": "https://www.bu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-bu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Иностранец на первый курс подаёт через Common Application: школьные документы и оценки за выпускной год, рекомендации консультанта и учителя, экзамен по английскому, документы о финансировании, копию паспорта; SAT/ACT — по желанию.",
+        "source_url": "https://www.bu.edu/admissions/apply/international/",
+        "excerpt": "As a first-year international student applicant, you must submit the following credentials: Common Application Secondary School Records Senior Year Grades Counselor Recommendation and School Report Form Teacher Evaluation English Proficiency Testing InitialView and Vericant Interviews (Optional) Documentation of Financial Support Copy of Data Page of Passport Standardized Tests (Optional)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Early Decision — до 2 ноября (решение 14 декабря); Early Decision 2 — до 5 января (решение 8 февраля); Regular — до 5 января; на часть стипендий за достижения нужно подать до 1 декабря.",
+        "source_url": "https://www.bu.edu/admissions/apply/deadlines/",
+        "excerpt": "First-Year Regular Admission Deadlines Application* January 5 … Merit Scholarships* December 1 … Application November 2 CSS Profile; FAFSA** November 2 Notification Date December 14 … Early Decision 2 Deadlines School of Theatre Prescreens December 1 Application January 5 CSS Profile; FAFSA** January 15 Notification Date February 8",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "Для первокурсников BU test optional при поступлении вплоть до осени 2028 и весны 2029, в том числе для всех стипендий. Иностранцы всё равно сдают TOEFL, IELTS или Duolingo.",
+        "source_url": "https://www.bu.edu/admissions/apply/international/",
+        "excerpt": "Boston University is test optional for first-year applicants applying for admission through fall 2028 and spring 2029. This policy applies to all undergraduate schools and colleges at Boston University as well as all scholarship programs. International students will be required to submit the TOEFL, IELTS, or DuoLingo English Test as the primary means for evaluating English-language proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "IELTS от 7 закрывает требование по английскому для всех программ; у самых сильных абитуриентов TOEFL 90–100 (части от 20) и Duolingo 125–135.",
+        "source_url": "https://www.bu.edu/admissions/apply/international/",
+        "excerpt": "Students who are most competitive for admission will have a total score of at least 125-135. … will have a composite score of at least 90-100 and minimum scores of 20 in each section. … A total/overall score of 7 or higher will satisfy BU’s English Language proficiency requirement for all programs.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Финпомощь по нужде от BU иностранцам сейчас не предоставляется; иностранцы могут претендовать на отдельные стипендии за достижения.",
+        "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/",
+        "excerpt": "Note to International Students: Need-based financial aid from BU is not currently available to international students. … International students may be eligible for select merit scholarships offered by BU.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026/2027 учебный год: обучение $73 024, жильё $13 170, питание $7 570, сборы $1 570; всего $98 419.",
+        "source_url": "https://www.bu.edu/admissions/tuition-aid/tuition/",
+        "excerpt": "Cost of Attendance Billed expenses for the 2026/2027 academic year* Tuition $73,024 Housing (depending on type of accommodation) $13,170 Food (most dining plans) $7,570 Fees $1,570 TOTAL ESTIMATED BILLED EXPENSES $95,334 … = Total Cost of Attendance $98,419",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы на другом языке — с нотариально заверенным переводом на английский (нужны и оригинал, и перевод). Для визы F-1/J-1 нужны документы о средствах на год учёбы — свежие (в пределах 12 месяцев до начала учёбы) и на английском.",
+        "source_url": "https://www.bu.edu/admissions/apply/international/",
+        "excerpt": "All documents written in a world language must be accompanied by a notarized English translation. … All students who will be studying on an F-1 Student Visa or J-1 Exchange Visitor Visa are required to submit financial documentation … Current (within 12 months of starting date at Boston University) … Written in English",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-bu-school",
+        "field": "school",
+        "level": "bachelor",
+        "text": "Для College of Engineering нужен год математического анализа (calculus); для Questrom School of Business — calculus или pre-calculus и AP Statistics; в других международных программах требуется хотя бы часть calculus.",
+        "source_url": "https://www.bu.edu/admissions/apply/international/",
+        "excerpt": "*Applicants to the College of Engineering are required to have a year of calculus. … *Applicants to the Questrom School of Business are required to have a year of calculus or a year of precalculus and a year of AP Statistics. … For students in other international curricula, some calculus is required.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-wesleyan",
+    "name": "Wesleyan University",
+    "aliases": [
+      "Уэслиан",
+      "Уэслианский университет",
+      "Уэслиан университет",
+      "Wesleyan universiteti"
+    ],
+    "country": "US",
+    "city": "Мидлтаун (Коннектикут)",
+    "site": "https://www.wesleyan.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-wesleyan-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подают через Common App или Coalition Application; иностранцы могут подавать и в раунды Early Decision.",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "you must select \"SAT\" or \"ACT\" as your test to be considered on the Common/Coalition Application when applying … International citizens are welcome to apply through our Early Decision rounds.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Regular Decision — до 15 января; Early Decision — 15 ноября или 15 января. Сроки заявок на финпомощь на 2027–28 учебный год: ED I — 15 ноября 2026, ED II и RD — 15 января 2027.",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "First-Year Regular Decision applications are due January 15. … Early Decision applications are due November 15 or January 15. … Financial Aid Application deadlines for the 2027-28 academic year are: Early Decision I – November 15, 2026 Early Decision II – January 15, 2027 Regular Decision – January 15, 2027",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-tests",
+        "field": "tests",
+        "level": "bachelor",
+        "text": "SAT и ACT необязательны (test-optional), но абитуриентам из международных школ без выпускных экзаменов рекомендуется их прислать; SAT/ACT может служить и подтверждением английского.",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "While Wesleyan has a test-optional policy for SAT and ACT, we encourage students from international curriculum schools that are not exam-based to consider submitting SAT or ACT results. … these results can be used to demonstrate English proficiency.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Нужен продвинутый английский; экзамен по английскому необязателен, но настоятельно рекомендуется иностранцам, для которых английский не родной; приёмная комиссия может запросить его отдельно.",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "All incoming students are expected to have advanced proficiency in spoken and written English. … Submission of English proficiency testing is optional, but strongly recommended for international applicants whose first language is not English. … We may individually reach out to candidates to request English proficiency test results if needed to make an admission decision.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Финпомощь иностранцам есть, но её мало, поэтому для просящих помощь иностранцев приём крайне избирательный; отдельные региональные программы дают полные стипендии на четыре года.",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "Financial aid for international applicants is available; however, it is limited, so admission for this group is extremely selective. … The following programs provide awardees with full scholarships for four years of undergraduate study",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Документы не на английском — с заверенным переводом и копией оригинала. Иностранцы без запроса помощи при подаче подтверждают средства на четыре года (International Student Certification of Finances).",
+        "source_url": "https://www.wesleyan.edu/admission/undergraduate-admission/international/index.html",
+        "excerpt": "If any of your required documents are not already in English, you must provide certified translations alongside copies of the original documents. … who do NOT need financial aid must submit documentation at the time of application for admission, verifying sufficient personal resources or outside scholarships for four years at Wesleyan.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-wesleyan-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Стоимость на 2026–2027 учебный год: обучение $75 916, жильё и питание $21 660; всего для первокурсника $101 080.",
+        "source_url": "https://www.wesleyan.edu/admission/affordability-and-aid/cost-of-attendance.html",
+        "excerpt": "2026–2027 Academic Year Tuition $75,916 Student Activity Fee $404 New Student Matriculation Fee $300 Green Fund (optional)* $50 Food and Housing $21,660 *Books and Supplies / Personal Expenses $2,750 TOTAL: $101,080 (frosh)",
+        "as_of": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "key": "us-asu",
+    "name": "Arizona State University",
+    "aliases": [
+      "ASU",
+      "Университет штата Аризона",
+      "Аризонский государственный университет",
+      "Arizona State",
+      "Arizona shtat universiteti"
+    ],
+    "country": "US",
+    "city": "Темпе (Аризона)",
+    "site": "https://www.asu.edu",
+    "domains": [],
+    "facts": [
+      {
+        "id": "us-asu-apply",
+        "field": "apply",
+        "level": "bachelor",
+        "text": "Подать можно через собственную заявку ASU (Application for Admission) или Common Application; взнос для иностранцев — $90, не возвращается.",
+        "source_url": "https://admission.asu.edu/apply/international/first-year",
+        "excerpt": "Apply online with ASU’s Application for Admission or the Common Application . … Application fees are nonrefundable. … International nonresidents: $90 ($75 for ASU online programs)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-deadline",
+        "field": "deadline",
+        "level": "bachelor",
+        "text": "Набор осени 2027: приоритетный срок подачи — 15 января 2027, депозит за зачисление — до 1 мая 2027.",
+        "source_url": "https://admission.asu.edu/apply/international/first-year",
+        "excerpt": "Fall 2027 Jan. 15, 2027 Application priority deadline May 1, 2027 Enrollment deposit date (first-year students only)",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-grades",
+        "field": "grades",
+        "level": "bachelor",
+        "text": "Первокурсникам нужен средний балл не ниже 3.00 (оценка «B» и выше по шкале, где «A» = 4.00) в средней школе; некоторые программы требуют больше и могут учитывать минимальный SAT или ACT.",
+        "source_url": "https://admission.asu.edu/apply/international/first-year",
+        "excerpt": "First-year students must: Have a 3.00 grade point average (GPA) (a \"B\" or better where \"A\"=4.00) from a secondary school. … Some ASU programs may have higher admission or English proficiency requirements and may consider a minimum ACT or SAT score.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-english",
+        "field": "english",
+        "level": "bachelor",
+        "text": "Минимум для большинства программ: IELTS Academic 6.0, TOEFL iBT 61 (до 21 января 2026) или 3.5 (позже), Duolingo 95.",
+        "source_url": "https://admission.asu.edu/apply/international/undergrad/english-proficiency",
+        "excerpt": "For exams taken before January 21, 2026: For the general requirement programs, the minimum score is 61 (iBT). … For the general requirement programs, the minimum overall score is 3.5 … The overall band score requirement for the academic test is at least 6.0. … General requirement programs: minimum score of 95.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-documents",
+        "field": "documents",
+        "level": "bachelor",
+        "text": "Официальные транскрипты и результаты экзаменов присылаются напрямую из школы или экзаменационного органа; к документам не на английском нужен заверенный перевод.",
+        "source_url": "https://admission.asu.edu/apply/international/first-year",
+        "excerpt": "Have official transcript(s) and examination results sent directly from your school(s) or exam board to Admission Services. … Include a certified English translation of all documents not issued in English.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-cost",
+        "field": "cost",
+        "level": "bachelor",
+        "text": "Расходы иностранного студента бакалавриата на 2026–2027: базовая плата за обучение $39 062, жильё и питание в кампусе $18 819; всего около $69 906 в год (с максимальным сбором колледжа).",
+        "source_url": "https://admission.asu.edu/cost-aid/international",
+        "excerpt": "International student 2026 – 2027 expenses … Undergraduate Graduate Base tuition $39,062 $30,348 … On-campus housing and meals $18,819 $21,087 … Total $69,906 $66,646 *This represents the highest possible undergraduate college fee.",
+        "as_of": "2026-12-30"
+      },
+      {
+        "id": "us-asu-aid",
+        "field": "aid",
+        "level": "bachelor",
+        "text": "Иностранцы не получают федеральную и штатную помощь, но могут получить стипендию за достижения New American University (NAMU) — её дают ограниченному числу иностранцев с высокими академическими результатами.",
+        "source_url": "https://admission.asu.edu/cost-aid/international",
+        "excerpt": "Although international students do not qualify for federal and state financial aid (unless you are an eligible noncitizen), there are still options to help fund your ASU education. … ASU’s New American University merit-based scholarship is awarded to a limited number of qualified international undergraduate students who demonstrate high academic achievement.",
+        "as_of": "2026-12-30"
+      }
+    ]
+  }
+]
