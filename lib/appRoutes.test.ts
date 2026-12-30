@@ -75,6 +75,7 @@ describe("ссылки сайта → экраны приложения", () => 
     expect(appRouteFor("/f/nope")).toBeNull();
     expect(siteEquivalent("/community/friends?add=K7M2Q9XA")).toBe("/community/friends");
     expect(siteEquivalent("/community/chat/abc")).toBe("/community");
+    expect(siteEquivalent("/f/K7M2Q9XA")).toBe("/community/friends");
     expect(siteEquivalent("/timer")).toBe("/timer");
     expect(siteEquivalent("/career")).toBe("/career");
   });

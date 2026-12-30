@@ -99,7 +99,7 @@ export function siteEquivalent(appPath: string): string {
   const MAP: Record<string, string> = {
     "": "/dashboard", yuni: "/assistant", plan: "/roadmap", pro: "/pricing", "app-review": "/review", more: "/app/more",
     event: "/events", e: "/events", apply: "/events", program: "/programs", unis: "/programs", compare: "/programs",
-    login: "/app/login", auth: "/app/login", quiz: "/quiz", web: "/app/web",
+    login: "/app/login", auth: "/app/login", quiz: "/quiz", web: "/app/web", f: "/community/friends",
   };
   if (head in MAP) return MAP[head];
   if (head === "review") return "/lessons/review";
