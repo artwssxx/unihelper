@@ -199,6 +199,8 @@ export const FEATURES: Feature[] = [
   { key: "pricing", label: "Тарифы и Pro", prefixes: ["/pricing"], events: ["pro_payment"], product: true },
   { key: "profile", label: "Профиль", prefixes: ["/profile"], events: ["telegram_link_start"], product: true },
   { key: "notifications", label: "Уведомления", prefixes: ["/notifications"], product: true },
+  { key: "timer", label: "Таймер учёбы", prefixes: ["/timer"], product: true },
+  { key: "support", label: "Поддержка", prefixes: ["/support"], product: true },
   { key: "parent", label: "Кабинет родителя", prefixes: ["/parent", "/join"], product: true },
   { key: "blog", label: "Блог", prefixes: ["/blog"] },
   { key: "courses", label: "Бесплатные курсы", prefixes: ["/courses"] },

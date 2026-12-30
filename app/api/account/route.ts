@@ -23,6 +23,9 @@ export async function DELETE(req: Request) {
   const { data: apps } = await db.from("event_applications").select("files").eq("user_id", user.id);
   const paths = (apps ?? []).flatMap((a) => ((a.files ?? []) as { path: string }[]).map((f) => f.path));
   if (paths.length) await db.storage.from("event-receipts").remove(paths);
+  // Скриншоты обращений в поддержку — папка <ученик> в support-files (обращения уйдут каскадом).
+  const { data: shots } = await db.storage.from("support-files").list(user.id, { limit: 100 });
+  if (shots?.length) await db.storage.from("support-files").remove(shots.map((f) => `${user.id}/${f.name}`));
   const { error } = await db.auth.admin.deleteUser(user.id);
   if (error) {
     console.error("[account-delete]", error.message);

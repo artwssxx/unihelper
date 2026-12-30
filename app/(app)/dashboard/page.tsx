@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import FoxMascot from "@/components/brand/FoxMascot";
 import GpaCard from "@/components/diary/GpaCard";
 import TodayLessons from "@/components/diary/TodayLessons";
+import DailyCard from "@/components/daily/DailyCard";
+import TodayStudy from "@/components/timer/TodayStudy";
 import FitPills from "@/components/FitPills";
 import MockTrend from "@/components/MockTrend";
 import NeedProfile from "@/components/NeedProfile";
@@ -117,12 +119,14 @@ export default function Dashboard() {
             <Link href={top?.link ?? "/mocks"} className="btn-primary">{top?.link === "/mocks" ? "Начать мок" : "Сделать шаг"}</Link>
             <Link href="/roadmap" className="btn-secondary">Открыть план</Link>
           </div>
+          <TodayStudy className="mt-4" />
           <GpaCard className="mt-5 max-w-[520px]" />
         </div>
         <StrengthCard s={data.strength} prev={prevStrength} className="flex-[1.4_1_460px]" />
       </section>
 
       {changes.length > 0 && <WhatChanged changes={changes} />}
+      <DailyCard className="mt-6" />
 
       <section className="mt-6 grid items-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
         <div className="card min-w-0 xl:col-span-2">

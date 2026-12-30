@@ -2,10 +2,10 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Черновики мастеров бота (таблица bot_drafts, ключ — человек + вид): ивент, розыгрыш, ввод в админке,
-// текст напоминания о розыгрыше (gwnote).
+// текст напоминания о розыгрыше (gwnote), ответ на обращение в поддержку (support).
 // Текст от человека получает тот мастер, чей черновик обновлялся последним.
 
-export type DraftKind = "event" | "giveaway" | "admin" | "gwnote" | "welcome" | "post";
+export type DraftKind = "event" | "giveaway" | "admin" | "gwnote" | "welcome" | "post" | "support";
 
 export async function loadDraft<T>(db: SupabaseClient, tgId: number, kind: DraftKind): Promise<T | null> {
   const { data } = await db.from("bot_drafts").select("data").eq("telegram_id", tgId).eq("kind", kind).maybeSingle();

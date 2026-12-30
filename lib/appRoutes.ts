@@ -51,6 +51,7 @@ export function appRouteFor(link: string | null | undefined): string | null {
   }
   if (head === "quiz") return "/quiz";
   if (head === "notifications") return "/notifications";
+  if (head === "support") return "/support";
   if (head === "diary") return "/diary";
   if (head === "flashcards") return "/flashcards";
   if (head === "essays") return parts[1] && ID.test(parts[1]) ? `/essays/${enc(parts[1])}` : "/essays";

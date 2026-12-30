@@ -13,6 +13,7 @@ import { handleAdminUpdate } from "@/lib/server/tgAdmin";
 import { handleWishUpdate } from "@/lib/server/tgWishes";
 import { handleAppLoginUpdate } from "@/lib/server/tgAppLogin";
 import { handleBetaUpdate } from "@/lib/server/tgBeta";
+import { handleSupportUpdate } from "@/lib/server/tgSupport";
 import { botTick } from "@/lib/server/tgTick";
 
 export const maxDuration = 60;
@@ -31,6 +32,8 @@ export async function POST(req: Request) {
     try {
       // Вход в приложение для телефона через бота (/start al_… и кнопки al:…) — раньше всего: черновики мастеров не должны его перехватить.
       if (await handleAppLoginUpdate(update)) return;
+      // Поддержка: кнопки карточек обращений (hd:*), ответ команды после «Ответить», /support.
+      if (await handleSupportUpdate(update)) return;
       // Заявка на бета-тест приложения (/start beta, /beta, кнопки bt:*, ответы на шагах заявки, /betaapps для команды).
       if (await handleBetaUpdate(update)) return;
       // Подарки-пожелания: нажатие на подарок в посте канала или группы — окошко с пожеланием.

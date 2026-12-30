@@ -15,7 +15,8 @@ export const TG_TABS: { tab: TgTab; href: string | null; label: string }[] = [
 
 export type TgIcon =
   | "timer" | "spark" | "book" | "cards" | "mic" | "pen" | "refresh" | "note" | "map" | "grad" | "target" | "chart" | "globe"
-  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family";
+  | "check" | "calendar" | "users" | "bell" | "user" | "coin" | "card" | "family"
+  | "clock" | "help";
 
 export type TgSection = { key: string; title: string; sub: string; icon: TgIcon; href: string };
 
@@ -43,19 +44,22 @@ export const TG_S = {
   coins: { key: "coins", title: "UniCoins", sub: "Задания, награды, магазин", icon: "coin", href: "/coins" },
   pricing: { key: "pricing", title: "Тарифы", sub: "Pro — 30 000 сум в месяц", icon: "card", href: "/pricing" },
   parent: { key: "parent", title: "Кабинет родителя", sub: "Прогресс ребёнка с его согласия", icon: "family", href: "/parent" },
+  timer: { key: "timer", title: "Таймер учёбы", sub: "Секундомер и помидоро", icon: "clock", href: "/timer" },
+  support: { key: "support", title: "Сообщить о проблеме", sub: "Ошибка, идея, вопрос, оплата", icon: "help", href: "/support" },
 } satisfies Record<string, TgSection>;
 
-/** Лист «Учиться» — как в приложении (mobile/src/ui/LearnSheet.tsx): две большие плитки и шесть маленьких. */
+/** Лист «Учиться» — как в приложении (mobile/src/ui/LearnSheet.tsx): две большие плитки и маленькие. */
 export const TG_LEARN_BIG: TgSection[] = [TG_S.mocks, TG_S.yuni];
-export const TG_LEARN_SMALL: TgSection[] = [TG_S.lessons, TG_S.flash, TG_S.speaking, TG_S.essays, TG_S.review, TG_S.notes];
+export const TG_LEARN_SMALL: TgSection[] = [TG_S.lessons, TG_S.flash, TG_S.speaking, TG_S.essays, TG_S.review, TG_S.notes, TG_S.timer];
 
 /** Экран «Ещё» — группы как в приложении (mobile/src/app/(tabs)/more.tsx). «Кабинет родителя» — только родителю. */
 export function tgMoreGroups(parent = false): { title: string; items: TgSection[] }[] {
   return [
     { title: "Поступление", items: [TG_S.plan, TG_S.programs, TG_S.essays, TG_S.activities, TG_S.appReview, TG_S.portfolio] },
-    { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.report] },
+    { title: "Учёба", items: [TG_S.mocks, TG_S.yuni, TG_S.lessons, TG_S.flash, TG_S.review, TG_S.notes, TG_S.speaking, TG_S.report, TG_S.timer] },
     { title: "Школа и сообщество", items: [TG_S.diary, TG_S.events, TG_S.community, TG_S.notifications] },
     { title: "Аккаунт", items: parent ? [TG_S.parent, TG_S.profile, TG_S.coins, TG_S.pricing] : [TG_S.profile, TG_S.coins, TG_S.pricing] },
+    { title: "Помощь", items: [TG_S.support] },
   ];
 }
 

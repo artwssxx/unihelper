@@ -130,6 +130,8 @@ export interface Stored {
   dashSeenAt?: string;
   /** Аккаунт родителя: без своей анкеты, кабинет — /parent. */
   role?: "parent";
+  /** Занятия по таймеру учёбы (lib/studyTimer.ts): предмет, начало, минуты. Идущий таймер — только в браузере (uh-study-timer). */
+  studySessions?: import("./studyTimer").StudySession[];
 }
 
 const listeners = new Set<() => void>();

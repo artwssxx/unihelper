@@ -216,3 +216,12 @@ export const More = ({ size = 18, className, color }: P) => (
 export const Refresh = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
 );
+export const Clock = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+export const Help = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4M12 17h.01" /></svg>
+);
+export const Minus = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M5 12h14" /></svg>
+);
