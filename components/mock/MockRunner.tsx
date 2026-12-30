@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import { load } from "@/lib/clientStore";
 import {
-  SECTION_TITLE, deviceInfo, hardModeAvailable, loadActive, pushHistory, saveActive, saveResult, seenQuestions,
+  SECTION_TITLE, deviceInfo, getFull, hardModeAvailable, loadActive, pushHistory, recordFullStep, saveActive, saveResult, seenQuestions,
   type ActiveAttempt, type AttemptPayload, type ListenState, type WritingResult,
 } from "@/lib/mocks/client";
 import { isPartial, scopeLabel, scopeQuery, type MockScope } from "@/lib/mocks/scope";
@@ -21,6 +21,7 @@ import SatView from "./SatView";
 import WritingView from "./WritingView";
 import { crossedAlert, moduleStats, wordCount, writingShortfall } from "@/lib/mocks/runnerUi";
 import { writingHistoryFields } from "@/lib/writingRules";
+import { FULL_TITLE, STEP_TITLE } from "@/lib/mocks/fullMock";
 import { apiFetch } from "@/lib/auth";
 import { CoinUnlockButton } from "@/components/ProLock";
 import { BackLink } from "@/components/ui/PageHeader";
@@ -35,7 +36,8 @@ const VIOLATION_TEXT: Record<Violation, string> = {
   unload: "Страница была закрыта или перезагружена.",
 };
 
-export default function MockRunner({ exam, section, mode, scope = { kind: "full" } }: { exam: Exam; section: Section; mode: Mode; scope?: MockScope }) {
+/** full — ID полного мока (lib/mocks/fullMock.ts): секция идёт в его составе, после сдачи — назад к полному моку. */
+export default function MockRunner({ exam, section, mode, scope = { kind: "full" }, full }: { exam: Exam; section: Section; mode: Mode; scope?: MockScope; full?: string }) {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("rules");
   const [a, setA] = useState<ActiveAttempt | null>(null);
@@ -70,12 +72,13 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
   useEffect(() => {
     setCanHard(hardModeAvailable());
     const act = loadActive();
-    if (!act || act.exam !== exam || act.section !== section || act.mode !== mode || scopeQuery(act.scope ?? { kind: "full" }) !== scopeQuery(scope)) return;
+    if (!act || act.exam !== exam || act.section !== section || act.mode !== mode || scopeQuery(act.scope ?? { kind: "full" }) !== scopeQuery(scope) || act.full?.id !== full) return;
     if (mode === "hard") {
       setA(act);
       setViolation("unload");
       setPhase("interrupted");
-      pushHistory({ attemptId: act.att.attemptId, exam, section, mode, status: "interrupted", finishedAt: new Date().toISOString() });
+      pushHistory({ attemptId: act.att.attemptId, exam, section, mode, status: "interrupted", finishedAt: new Date().toISOString(), ...(full ? { fullId: full } : {}) });
+      if (full) recordFullStep(full, section, { status: "interrupted", attemptId: act.att.attemptId });
       return;
     }
     setA(act);
@@ -131,7 +134,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     setViolation(type);
     setViolationAt(new Date());
     setPhase("interrupted");
-    pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString() });
+    pushHistory({ attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, mode: "hard", status: "interrupted", finishedAt: new Date().toISOString(), ...(cur.full ? { fullId: cur.full.id } : {}) });
+    if (cur.full) recordFullStep(cur.full.id, cur.section, { status: "interrupted", attemptId: cur.att.attemptId });
     if (type !== "unload" && document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }, []);
 
@@ -179,7 +183,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           exam, section, mode, seen: seenQuestions(), device: deviceInfo(), profileId: load().profileId ?? null,
-          scope: scope.kind === "full" ? null : { part: scope.kind, topic: scope.kind === "topic" ? scope.topic : null, n: scope.kind === "passage" || scope.kind === "task" ? scope.n : null },
+          scope: scope.kind === "full" ? null : { part: scope.kind, topic: scope.kind === "topic" ? scope.topic : null, n: scope.kind === "passage" || scope.kind === "task" || scope.kind === "lpart" ? scope.n : null },
+          ...(full ? { full } : {}),
         }),
       });
       const json = await res.json();
@@ -196,6 +201,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         exam, section, mode, att, receivedAt: Date.now(), answers: {}, times: {}, flags: [], cur: 0,
         lightRemaining: att.durationSec, essays: section === "writing" ? { task1: "", task2: "" } : undefined,
         ...(section === "listening" ? { listen: { part: 0, pos: {} } } : {}),
+        ...(full ? { full: { id: full, step: getFull(full)?.steps.findIndex((x) => x.section === section) ?? 0 } } : {}),
         ...(isPartial(scope) ? { scope } : {}),
       };
       persist(act);
@@ -229,11 +235,14 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
         const w = cur.att.writing;
         const wr: WritingResult = { ...json, texts: cur.essays, ...(w ? { prompts: { task1: w.task1.prompt, task2: w.task2.prompt } } : {}) };
         saveResult(cur.att.attemptId, { kind: "writing", result: wr, finishedAt: new Date().toISOString(), mode: cur.mode });
+        const fields = writingHistoryFields([wr.task1, wr.task2], isPartial(cur.scope) ? scopeLabel(cur.scope) : null);
         pushHistory({
           attemptId: cur.att.attemptId, exam: "ielts", section: "writing", mode: cur.mode, status: "completed", finishedAt: new Date().toISOString(),
           // Полный Writing — band (Task 2 весит вдвое больше), одно задание — часть и уровень (как в приложении).
-          ...writingHistoryFields([wr.task1, wr.task2], isPartial(cur.scope) ? scopeLabel(cur.scope) : null),
+          ...fields, ...(cur.full ? { fullId: cur.full.id } : {}),
         }, cur.att.taskIds ?? []);
+        // Без оценки ИИ (Free) band нет — Overall полного IELTS посчитается по остальным секциям.
+        if (cur.full) recordFullStep(cur.full.id, "writing", { status: "done", attemptId: cur.att.attemptId, band: fields.band ?? null });
         return done(cur.att.attemptId);
       }
       const res = await apiFetch("/api/mocks/submit", {
@@ -269,9 +278,11 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
           attemptId: r.attemptId, exam: r.exam, section: r.section as "math" | "rw" | "reading" | "listening", mode: r.mode, status: "completed",
           finishedAt: new Date().toISOString(), scoreLow: r.scoreLow, scoreHigh: r.scoreHigh, band: r.band, weakDomains: r.weakDomains,
           ...(r.scope && isPartial(r.scope) ? { part: scopeLabel(r.scope), raw: r.raw, level: r.level } : {}),
+          ...(cur.full ? { fullId: cur.full.id } : {}),
         },
         r.review.map((x) => x.id),
       );
+      if (cur.full) recordFullStep(cur.full.id, r.section as "rw" | "math" | "listening" | "reading", { status: "done", attemptId: r.attemptId, low: r.scoreLow, high: r.scoreHigh, band: r.band ?? null });
       done(r.attemptId);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Ошибка");
@@ -286,7 +297,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     saveActive(null);
     clearMarks(id);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    router.push(`/mocks/result/${id}`);
+    // Секция полного мока — назад к полному моку (там следующая секция, перерыв или итог).
+    router.push(full ? `/mocks/full?id=${full}` : `/mocks/result/${id}`);
   }
 
   // Напоминания о времени: один раз на 5 минутах и на последней минуте (видны, даже если таймер скрыт).
@@ -375,11 +387,11 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
 
   // ───── Экраны ─────
   if (phase === "rules" || phase === "starting") {
-    return <Rules exam={exam} section={section} mode={mode} scope={scope} canHard={canHard} error={error} busy={phase === "starting"} onStart={start} coinOffer={coinOffer} />;
+    return <Rules exam={exam} section={section} mode={mode} scope={scope} canHard={canHard} error={error} busy={phase === "starting"} onStart={start} coinOffer={coinOffer} full={full} />;
   }
 
   if (phase === "interrupted") {
-    return <Interrupted a={a} violation={violation} at={violationAt} onNew={newAttempt} onReview={reviewInterrupted} />;
+    return <Interrupted a={a} violation={violation} at={violationAt} onNew={newAttempt} onReview={reviewInterrupted} full={full} />;
   }
 
   if (!a) return null;
@@ -513,7 +525,7 @@ function WritingReview(props: {
   );
 }
 
-function Interrupted({ a, violation, at, onNew, onReview }: { a: ActiveAttempt | null; violation: Violation | null; at: Date | null; onNew: () => void; onReview: () => void }) {
+function Interrupted({ a, violation, at, onNew, onReview, full }: { a: ActiveAttempt | null; violation: Violation | null; at: Date | null; onNew: () => void; onReview: () => void; full?: string }) {
   const answered = a ? Object.values(a.answers).filter((v) => (v ?? "").trim() !== "").length : 0;
   const essay = a?.section === "writing";
   return (
@@ -541,7 +553,11 @@ function Interrupted({ a, violation, at, onNew, onReview }: { a: ActiveAttempt |
         </div>
         <div className="mt-7 flex flex-wrap gap-2.5">
           <button className="btn-primary" onClick={onReview}>Разбор ответов</button>
-          <button className="btn-secondary" onClick={onNew}>Новая попытка</button>
+          {full ? (
+            <Link href={`/mocks/full?id=${full}`} className="btn-secondary">К полному моку</Link>
+          ) : (
+            <button className="btn-secondary" onClick={onNew}>Новая попытка</button>
+          )}
           <Link href="/mocks" className="btn-secondary">К мокам</Link>
         </div>
       </div>
@@ -555,7 +571,7 @@ const PREP = [
   "Подключи зарядку, положи рядом бумагу и ручку",
 ];
 
-function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockScope; canHard: boolean; error: string | null; busy: boolean; onStart: () => void; coinOffer: "hard_mock" | "writing_ai" | null }) {
+function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockScope; canHard: boolean; error: string | null; busy: boolean; onStart: () => void; coinOffer: "hard_mock" | "writing_ai" | null; full?: string }) {
   const { section, mode, scope } = props;
   const hard = mode === "hard";
   const [agree, setAgree] = useState(false);
@@ -598,7 +614,8 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
   return (
     <div className="min-h-screen bg-bg px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-[920px] space-y-4">
-        <BackLink href="/mocks" label="К мокам" />
+        <BackLink href={props.full ? `/mocks/full?id=${props.full}` : "/mocks"} label={props.full ? "К полному моку" : "К мокам"} />
+        {props.full && <FullStepNote id={props.full} section={section} />}
         <div className="rounded-[28px] border border-line bg-surface">
           <div className={`rounded-t-[27px] px-6 py-6 sm:px-9 ${hard ? "bg-inv text-white" : "bg-primary-soft"}`}>
             <div className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.1em] ${hard ? "bg-orange-strong text-white" : "bg-surface text-primary-ink"}`}>
@@ -662,12 +679,27 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
               <button className="btn-primary" disabled={blocked} onClick={props.onStart}>
                 {props.busy ? "Готовим вопросы…" : hard ? <><I.Expand size={18} /> Войти в полный экран и начать</> : "Начать мок"}
               </button>
-              <Link href="/mocks" className="btn-secondary">Отмена</Link>
+              <Link href={props.full ? `/mocks/full?id=${props.full}` : "/mocks"} className="btn-secondary">Отмена</Link>
               {hard && !agree && props.canHard && <span className="text-[13px] text-muted">Отметь, что правила понятны</span>}
             </div>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Секция полного мока: какая по счёту и что дальше. */
+function FullStepNote({ id, section }: { id: string; section: Section }) {
+  const [f, setF] = useState<ReturnType<typeof getFull>>(null);
+  useEffect(() => setF(getFull(id)), [id]);
+  if (!f) return null;
+  const i = f.steps.findIndex((s) => s.section === section);
+  const next = f.steps[i + 1];
+  return (
+    <p className="flex items-center gap-2 rounded-2xl bg-primary-soft px-4 py-3 text-sm font-semibold text-primary-ink">
+      <I.Grid size={16} />
+      {`${FULL_TITLE[f.kind]}: секция ${i + 1} из ${f.steps.length}.${next ? ` Дальше — ${STEP_TITLE[next.section]}${f.kind === "sat" && section === "rw" ? " после перерыва 10 минут" : ""}.` : " Это последняя секция."}`}
+    </p>
   );
 }

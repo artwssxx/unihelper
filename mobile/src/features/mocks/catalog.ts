@@ -3,6 +3,7 @@ import { fmtNum, fmtOf } from "@/lib/format";
 import { DOMAIN_LABEL } from "@/lib/mocks/labels";
 import { isPartial, parseScope, scopeLabel, scopeMinutes, scopeQuery, TOPIC_QUESTIONS, TOPICS, type MockScope } from "@/lib/mocks/scope";
 import { LIMITS } from "@/lib/plans";
+import { limitLock, monthUsage } from "@/lib/mocks/limits";
 import type { Me } from "~/lib/data";
 import type { GlyphName } from "./glyphs";
 import type { Exam, MockHistoryItem, NativeSection, Section, SpeakingRow } from "./types";
@@ -69,6 +70,35 @@ export const SECTIONS: SectionDef[] = [
 ];
 
 export const sectionDef = (k: SectionKey) => SECTIONS.find((s) => s.key === k)!;
+
+/** Полный мок одной попыткой (сайт: /mocks/full, lib/mocks/fullMock.ts) — в приложении открывается сайтом. */
+export interface FullDef extends Omit<SectionDef, "key" | "native"> { kind: "sat" | "ielts"; path: string }
+export const FULL_DEFS: FullDef[] = [
+  {
+    kind: "sat", path: "/mocks/full?new=sat", exam: "sat", family: "SAT", title: "Полный SAT", glyph: "layers", tone: "blue",
+    text: "Reading and Writing, перерыв 10 минут, Math — подряд, как на экзамене. Итог 400–1600 — примерная оценка.",
+    facts: ["2 секции", "перерыв 10 мин"], minutes: 144, minutesLabel: "≈144",
+  },
+  {
+    kind: "ielts", path: "/mocks/full?new=ielts", exam: "ielts", family: "IELTS", title: "Полный IELTS", glyph: "layers", tone: "orange",
+    text: "Listening, Reading и Writing подряд, по желанию — Speaking. Overall по правилу IELTS.",
+    facts: ["3–4 секции", "Overall"], minutes: 150, minutesLabel: "≈150",
+  },
+];
+
+/** Незаконченный полный мок из аккаунта (store.fullMocks) — для карточки «Продолжить». */
+export function activeFullOf(me: Me | null): { id: string; kind: "sat" | "ielts"; step: number; total: number } | null {
+  const raw = (me?.data as unknown as { fullMocks?: unknown } | undefined)?.fullMocks;
+  if (!Array.isArray(raw)) return null;
+  const now = Date.now();
+  const list = raw.filter((x): x is { id: string; kind: "sat" | "ielts"; startedAt: string; updatedAt: string; finishedAt?: string; steps: { status: string }[] } => {
+    const o = x as Record<string, unknown> | null;
+    return Boolean(o && typeof o.id === "string" && (o.kind === "sat" || o.kind === "ielts") && typeof o.startedAt === "string" && Array.isArray(o.steps));
+  }).filter((f) => !f.finishedAt && now - Date.parse(f.startedAt) < 7 * 86_400_000).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  const f = list[0];
+  if (!f) return null;
+  return { id: f.id, kind: f.kind, step: Math.max(0, f.steps.findIndex((s) => s.status === "todo")), total: f.steps.length };
+}
 
 export const SECTION_TITLE: Record<Section, string> = {
   math: "SAT · Math",
@@ -241,18 +271,11 @@ export function profileIdOf(me: Me | null): string | null {
   return typeof v === "string" && v.length <= 64 ? v : null;
 }
 
-/** Лимит Free: полный SAT-мок и полный IELTS Reading — по одному в месяц; части мока — без лимита (как на сайте). */
+/** Лимит Free: полный SAT-мок (полный SAT из двух секций — один), IELTS Listening и Reading — по одному в месяц;
+ *  части мока — без лимита. Правила общие с сайтом — lib/mocks/limits.ts. */
 export function fullMockLock(section: SectionKey, plan: "pro" | "free" | undefined, history: MockHistoryItem[]): string | null {
-  const limits = LIMITS[plan === "pro" ? "pro" : "free"];
-  const month = new Date().toISOString().slice(0, 7);
-  const full = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
-  if ((section === "math" || section === "rw") && full.filter((h) => h.exam === "sat").length >= limits.satMocksPerMonth)
-    return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, он уже пройден. Модуль или тема — без лимита.`;
-  if (section === "listening" && full.filter((h) => h.section === "listening").length >= limits.ieltsListeningPerMonth)
-    return `В Free — ${limits.ieltsListeningPerMonth} полный IELTS Listening в месяц, он уже пройден. Одна часть записи — без лимита.`;
-  if (section === "reading" && full.filter((h) => h.section === "reading").length >= limits.ieltsReadingPerMonth)
-    return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, он уже пройден. Один текст или тип вопросов — без лимита.`;
-  return null;
+  if (section === "writing" || section === "speaking") return null;
+  return limitLock(section === "math" || section === "rw" ? "sat" : section, monthUsage(history), LIMITS[plan === "pro" ? "pro" : "free"]);
 }
 
 /** Балл строки истории: диапазон, band, уровень части или «прервано». */

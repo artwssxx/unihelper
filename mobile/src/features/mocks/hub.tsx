@@ -17,7 +17,10 @@ import type { MockScope } from "./types";
 
 const BARS = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2];
 
-export function Ticket({ def, last, badge, index, onPress }: { def: SectionDef; last?: string | null; badge?: { text: string; tone: "accent" | "warn" | "good" } | null; index: number; onPress: () => void }) {
+/** Что нужно талону: секция мока или полный мок (FullDef). */
+export type TicketDef = Pick<SectionDef, "tone" | "family" | "title" | "glyph" | "text" | "facts" | "minutes" | "minutesLabel">;
+
+export function Ticket({ def, last, badge, index, onPress }: { def: TicketDef; last?: string | null; badge?: { text: string; tone: "accent" | "warn" | "good" } | null; index: number; onPress: () => void }) {
   const { t } = useTheme();
   const colors = def.tone === "blue" ? t.cardBlue : t.cardOrange;
   return (

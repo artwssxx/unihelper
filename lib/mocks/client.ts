@@ -2,6 +2,7 @@
 
 import { load, update, type MockHistoryItem } from "@/lib/clientStore";
 import type { Exam, Mode, MockResult, Passage, PublicQuestion, Section } from "./types";
+import { completeStep, type FullMock, type FullSection, type FullStep } from "./fullMock";
 
 // Клиентская часть моков: активная попытка в localStorage (каждый ответ сохраняется сразу),
 // результаты и история.
@@ -133,6 +134,20 @@ export function pushHistory(item: MockHistoryItem, seen: string[] = []) {
     mocks: [...(s.mocks ?? []).filter((m) => m.attemptId !== item.attemptId), item],
     seenQuestions: [...new Set([...(s.seenQuestions ?? []), ...seen])].slice(-3000),
   }));
+}
+
+// ───── Полный мок (lib/mocks/fullMock.ts): состояние в store.fullMocks — синхронизируется с аккаунтом ─────
+
+export function saveFull(f: FullMock) {
+  update((s) => ({ fullMocks: [...(s.fullMocks ?? []).filter((x) => x.id !== f.id), f].sort((a, b) => a.startedAt.localeCompare(b.startedAt)).slice(-20) }));
+}
+export function getFull(id: string): FullMock | null {
+  return load().fullMocks?.find((f) => f.id === id) ?? null;
+}
+/** Секция полного мока закончена (или прервана) — записать баллы и время. */
+export function recordFullStep(id: string, section: FullSection, rec: Omit<FullStep, "section" | "status"> & { status: "done" | "interrupted" }) {
+  const f = getFull(id);
+  if (f) saveFull(completeStep(f, section, rec));
 }
 
 export function seenQuestions(): string[] {

@@ -87,6 +87,8 @@ export interface Stored {
   roadmap?: Record<string, StepStatus>;
   customSteps?: { id: string; title: string; month: string; track: string }[];
   mocks?: MockHistoryItem[];
+  /** Полные моки (SAT: RW + Math, IELTS: L + R + W [+ S]) — шаги и баллы секций, lib/mocks/fullMock.ts. */
+  fullMocks?: import("./mocks/fullMock").FullMock[];
   /** Результаты IELTS/SAT ученика (официальные или со слов) с разбором. Файлы не храним — только баллы. */
   scores?: ScoreRecord[];
   /** История силы профиля 1–100: последнее значение и дата изменения. */

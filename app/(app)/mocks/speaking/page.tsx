@@ -14,6 +14,7 @@ import { update, useStore } from "@/lib/clientStore";
 import { ANSWER_SEC, buildSpeakingTest, pickReadAloud, PREP_SEC, READ_ALOUD_SEC, type ReadAloud, type SpeakingQuestion, type SpeakingTest } from "@/lib/mocks/bank/ieltsSpeaking";
 import type { SpeakingAnswer, SpeakingResult } from "@/lib/speaking";
 import { cleanSpeaking, compareSpeaking, speakingAttemptFrom } from "@/lib/speakingHistory";
+import { recordFullStep } from "@/lib/mocks/client";
 
 // Мок IELTS Speaking голосом: вопросы читает «экзаменатор» (синтез речи браузера), ответ записывается,
 // переводится в текст на сервере (аудио не хранится) и оценивается по 4 критериям. Без микрофона — ответы текстом.
@@ -49,6 +50,12 @@ export default function SpeakingMock() {
   const [readAns, setReadAns] = useState<{ status: "processing" | "done" | "error" | "skipped"; transcript: string; flagged?: { word: string; heard?: string | null; note?: string | null }[] } | null>(null);
 
   const steps: SpeakingQuestion[] = useMemo(() => (test ? [...test.part1, test.part2, ...test.part3] : []), [test]);
+  // Последняя секция полного IELTS (?full=<id>): итог Speaking уходит в полный мок (lib/mocks/fullMock.ts).
+  const [full, setFull] = useState<string | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("full");
+    setFull(id && /^[0-9a-f-]{36}$/.test(id) ? id : null);
+  }, []);
 
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -146,6 +153,7 @@ export default function SpeakingMock() {
       speaking: cleanSpeaking([...(Array.isArray(s.speaking) ? s.speaking : []), attempt]),
       seenQuestions: [...new Set([...(s.seenQuestions ?? []), ...steps.map((q) => q.id)])].slice(-3000),
     }));
+    if (full) recordFullStep(full, "speaking", { status: "done", attemptId: attempt.id, band: attempt.overall });
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
     part2Wav.current = null;
@@ -158,7 +166,7 @@ export default function SpeakingMock() {
 
   return (
     <div className="mx-auto max-w-[820px] space-y-5">
-      <BackLink href="/mocks" label="Моки" />
+      <BackLink href={full ? `/mocks/full?id=${full}` : "/mocks"} label={full ? "К полному моку" : "Моки"} />
 
       {phase === "intro" && (
         <>
@@ -253,7 +261,11 @@ export default function SpeakingMock() {
             </ol>
           </details>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-primary" onClick={() => { setResult(null); setCompare(null); setPhase("intro"); }}>Пройти ещё раз</button>
+            {full ? (
+              <Link href={`/mocks/full?id=${full}`} className="btn-primary">Итог полного IELTS</Link>
+            ) : (
+              <button type="button" className="btn-primary" onClick={() => { setResult(null); setCompare(null); setPhase("intro"); }}>Пройти ещё раз</button>
+            )}
             <Link href="/mocks" className="btn-secondary">К мокам</Link>
           </div>
           <SpeakingProgress />

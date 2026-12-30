@@ -17,7 +17,7 @@ import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { flushPending, loadActive, pendingItems, storedResultIds } from "~/features/mocks/api";
 import {
-  SECTION_TITLE, SECTIONS, fmtTime, fullMockLock, sitePath, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
+  FULL_DEFS, SECTION_TITLE, SECTIONS, activeFullOf, fmtTime, fullMockLock, sitePath, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
   shortDate, speakingOf, toneFor, type SectionKey,
 } from "~/features/mocks/catalog";
 import { Glyph } from "~/features/mocks/glyphs";
@@ -56,6 +56,7 @@ export default function MocksHub() {
   useEffect(() => { refreshCoins(); }, []);
 
   const history = historyOf(me, pending);
+  const fullGoing = activeFullOf(me);
   const speaking = speakingOf(me);
   const plan = me?.plan;
   const writingOk = plan === "pro" || (coins?.unlocks.credits.writing_ai ?? 0) > 0;
@@ -95,8 +96,10 @@ export default function MocksHub() {
 
   const month = new Date().toISOString().slice(0, 7);
   const thisMonth = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
-  const usedSat = thisMonth.filter((h) => h.exam === "sat").length;
+  // Полный SAT (RW + Math одной попыткой) — один мок, как на сайте (lib/mocks/limits).
+  const usedSat = new Set(thisMonth.filter((h) => h.exam === "sat").map((h) => h.fullId ?? h.attemptId)).size;
   const usedReading = thisMonth.filter((h) => h.section === "reading").length;
+  const usedListening = thisMonth.filter((h) => h.section === "listening").length;
 
   return (
     <View style={{ flex: 1 }}>
@@ -125,11 +128,20 @@ export default function MocksHub() {
 
         {active ? <ContinueCard a={active} /> : null}
 
-        <View style={[styles.pad, { gap: 12 }]}>
-          {SECTIONS.map((s, i) => (
-            <Ticket key={s.key} def={s} index={i} last={lastFor(s.key)} badge={badgeFor(s.key)} onPress={() => openSection(s.key)} />
-          ))}
-        </View>
+        {fullGoing ? <ContinueFull f={fullGoing} /> : null}
+
+        {/* Две категории, как на сайте: SAT и IELTS — полный мок одной попыткой и секции по отдельности. */}
+        {(["SAT", "IELTS"] as const).map((family, fi) => (
+          <View key={family} style={[styles.pad, { gap: 12 }]}>
+            <SectionHead title={family} />
+            {FULL_DEFS.filter((d) => d.family === family).map((d) => (
+              <Ticket key={d.kind} def={d} index={fi * 5} badge={{ text: "одной попыткой", tone: "accent" }} onPress={() => nav.web(d.path, d.title)} />
+            ))}
+            {SECTIONS.filter((s) => s.family === family).map((s, i) => (
+              <Ticket key={s.key} def={s} index={fi * 5 + i + 1} last={lastFor(s.key)} badge={badgeFor(s.key)} onPress={() => openSection(s.key)} />
+            ))}
+          </View>
+        ))}
 
         <View style={{ gap: 10 }}>
           <View style={styles.pad}>
@@ -174,9 +186,10 @@ export default function MocksHub() {
             <Card enamel="navy">
               <View style={{ gap: 12 }}>
                 <Txt v="eyebrow" style={{ color: "rgba(255,255,255,0.7)" }}>Тариф Free</Txt>
-                <Txt v="h3" color="white">1 полный SAT-мок и 1 IELTS Reading в месяц</Txt>
+                <Txt v="h3" color="white">1 полный SAT-мок, 1 IELTS Listening и 1 Reading в месяц</Txt>
                 <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
                   <Usage label="SAT" used={usedSat} />
+                  <Usage label="Listening" used={usedListening} />
                   <Usage label="Reading" used={usedReading} />
                 </View>
                 <Txt v="small" style={{ color: "rgba(255,255,255,0.78)" }}>Модуль, тема или один текст — без лимита. В Pro — без лимита и IELTS Writing с оценкой ИИ.</Txt>
@@ -230,6 +243,24 @@ function ContinueCard({ a }: { a: Active }) {
             </Txt>
           </View>
           <Press onPress={() => nav.run(runParams(a.exam, a.section, a.scope))} style={styles.white} haptic="medium">
+            <Glyph name="play" size={16} color={DAY.onCta} fill={DAY.onCta} />
+            <Txt v="title" style={{ color: DAY.onCta }}>Продолжить</Txt>
+          </Press>
+        </View>
+      </Card>
+    </Animated.View>
+  );
+}
+
+/** Незаконченный полный мок (проходится на сайте внутри приложения). */
+function ContinueFull({ f }: { f: NonNullable<ReturnType<typeof activeFullOf>> }) {
+  return (
+    <Animated.View entering={FadeInDown.delay(80).duration(520)} style={styles.pad}>
+      <Card enamel="navy">
+        <View style={{ gap: 12 }}>
+          <Txt v="eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Полный мок не закончен</Txt>
+          <Txt v="title" color="white">{`${f.kind === "sat" ? "Полный SAT" : "Полный IELTS"} · секция ${f.step + 1} из ${f.total}`}</Txt>
+          <Press onPress={() => nav.web(`/mocks/full?id=${f.id}`, f.kind === "sat" ? "Полный SAT" : "Полный IELTS")} style={styles.white} haptic="medium">
             <Glyph name="play" size={16} color={DAY.onCta} fill={DAY.onCta} />
             <Txt v="title" style={{ color: DAY.onCta }}>Продолжить</Txt>
           </Press>

@@ -15,9 +15,11 @@ export default async function RunPage({ searchParams }: { searchParams: Promise<
   const scope = parseScope(exam, section, { part: sp.part, topic: sp.topic, n: sp.n });
   // Часть мока — только лёгкий режим.
   const mode = (sp.mode === "hard" && !isPartial(scope) ? "hard" : "light") as Mode;
+  // Секция полного мока (SAT или IELTS одной попыткой) — только полная секция.
+  const full = !isPartial(scope) && /^[0-9a-f-]{36}$/.test(sp.full ?? "") ? sp.full : undefined;
   return (
     <AuthGate framed>
-      <MockRunner key={`${exam}-${section}-${mode}${scopeQuery(scope)}`} exam={exam} section={section} mode={mode} scope={scope} />
+      <MockRunner key={`${exam}-${section}-${mode}${scopeQuery(scope)}${full ?? ""}`} exam={exam} section={section} mode={mode} scope={scope} full={full} />
     </AuthGate>
   );
 }
