@@ -257,3 +257,7 @@ export const Rewind = ({ size = 18, className, color }: P) => (
 export const Forward = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M20 12a8 8 0 1 1-2.3-5.7" /><path d="M20 4v4.5h-4.5" /><path d="M8.5 10v5M11.5 10H14v5h-2.5z" /></svg>
 );
+/** Загрузить файл / фото. */
+export const Upload = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" /><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+);

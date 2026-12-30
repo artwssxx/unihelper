@@ -39,9 +39,13 @@ export async function avatarsFor(db: SupabaseClient, ids: (string | null)[]): Pr
   const uniq = [...new Set(ids.filter((x): x is string => Boolean(x)))];
   const map = new Map<string, string | null>();
   if (!uniq.length) return map;
-  const { data, error } = await db.from("user_state").select("user_id,avatar,avatar_url").in("user_id", uniq);
-  if (error) return map;
-  for (const r of (data ?? []) as { user_id: string; avatar: string | null; avatar_url: string | null }[]) map.set(r.user_id, resolveAvatar(r.avatar, r.avatar_url));
+  // Своё фото (avatar_upload, миграция 0055); до миграции — без него.
+  type Row = { user_id: string; avatar: string | null; avatar_url: string | null; avatar_upload?: string | null };
+  let res: { data: unknown; error: unknown } = await db.from("user_state").select("user_id,avatar,avatar_url,avatar_upload").in("user_id", uniq);
+  if (res.error) res = await db.from("user_state").select("user_id,avatar,avatar_url").in("user_id", uniq);
+  if (res.error) return map;
+  for (const r of ((res.data ?? []) as Row[]) as { user_id: string; avatar: string | null; avatar_url: string | null; avatar_upload?: string | null }[])
+    map.set(r.user_id, resolveAvatar(r.avatar, r.avatar_url, r.avatar_upload ?? null));
   return map;
 }
 

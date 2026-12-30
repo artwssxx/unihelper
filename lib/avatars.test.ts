@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { AVATAR_HEX, AVATAR_PHOTO, AVATAR_PRESETS, avatarInitials, isAvatarChoice, isPhotoAvatar, isPresetId, photoSource, presetById, resolveAvatar, safePhotoUrl, type AvColor } from "./avatars";
+import { AVATAR_HEX, AVATAR_PHOTO, AVATAR_PRESETS, AVATAR_UPLOAD, avatarImageType, avatarInitials, isAvatarChoice, isPhotoAvatar, isPresetId, photoSource, presetById, resolveAvatar, safePhotoUrl, type AvColor } from "./avatars";
 
 describe("готовые аватары", () => {
   it("12 рисунков с уникальными id, подходящими под проверку базы", () => {
@@ -80,5 +80,30 @@ describe("выбор аватара", () => {
     expect(avatarInitials("aziz.k@mail.ru")).toBe("AK");
     expect(avatarInitials("")).toBe("U");
     expect(avatarInitials(null)).toBe("U");
+  });
+});
+
+describe("своё фото", () => {
+  const ok = "https://abcdefghij.supabase.co/storage/v1/object/public/avatars/0b6a3c1e-2f4d-4a5b-9c8d-7e6f5a4b3c2d/a1b2c3d4e5f6a7b8c9.webp";
+  it("принимается только наше хранилище avatars с папкой ученика и .webp", () => {
+    expect(photoSource(ok)).toBe("upload");
+    expect(photoSource(ok.replace("/avatars/", "/event-covers/"))).toBeNull();
+    expect(photoSource(ok.replace(".webp", ".svg"))).toBeNull();
+    expect(photoSource(`${ok}?x=1`)).toBeNull();
+    expect(photoSource(ok.replace("https:", "http:"))).toBeNull();
+    expect(photoSource("https://evil.com/storage/v1/object/public/avatars/0b6a3c1e-2f4d-4a5b-9c8d-7e6f5a4b3c2d/a1b2c3d4e5f6.webp")).toBeNull();
+  });
+  it("выбор upload показывает своё фото, photo — не может подменить своё фото", () => {
+    expect(isAvatarChoice(AVATAR_UPLOAD)).toBe(true);
+    expect(resolveAvatar(AVATAR_UPLOAD, null, ok)).toBe(ok);
+    expect(resolveAvatar(AVATAR_UPLOAD, ok, null)).toBeNull();
+    expect(resolveAvatar(AVATAR_PHOTO, ok, null)).toBeNull();
+    expect(resolveAvatar(AVATAR_UPLOAD, null, "https://t.me/i/userpic/320/x.jpg")).toBeNull();
+  });
+  it("тип картинки по байтам", () => {
+    expect(avatarImageType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe("image/jpeg");
+    expect(avatarImageType(new Uint8Array([0x89, 0x50, 0x4e, 0x47]))).toBe("image/png");
+    expect(avatarImageType(new Uint8Array([0x25, 0x50, 0x44, 0x46]))).toBeNull();
+    expect(avatarImageType(new TextEncoder().encode("<svg"))).toBeNull();
   });
 });

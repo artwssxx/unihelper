@@ -223,17 +223,22 @@ export const isPresetId = (id: unknown): id is string => typeof id === "string" 
 
 /** Выбор «фото профиля»: сам адрес фото хранится отдельно (user_state.avatar_url). */
 export const AVATAR_PHOTO = "photo";
-/** Что можно сохранить как выбор аватара: готовый рисунок, «фото» или ничего (буквы имени). */
-export const isAvatarChoice = (v: unknown): v is string | null => v === null || v === AVATAR_PHOTO || isPresetId(v);
+/** Выбор «своё фото»: загружено учеником и прошло проверку ИИ, адрес — user_state.avatar_upload (хранилище avatars). */
+export const AVATAR_UPLOAD = "upload";
+/** Что можно сохранить как выбор аватара: готовый рисунок, «фото», «своё фото» или ничего (буквы имени). */
+export const isAvatarChoice = (v: unknown): v is string | null => v === null || v === AVATAR_PHOTO || v === AVATAR_UPLOAD || isPresetId(v);
 
-// Фото — только с серверов Telegram и Google (то, что они сами отдали при входе), только https.
-const PHOTO_HOSTS: [RegExp, "telegram" | "google"][] = [
+export type PhotoSource = "telegram" | "google" | "upload";
+// Фото — только с серверов Telegram и Google (то, что они сами отдали при входе) или своё из нашего хранилища avatars, только https.
+const PHOTO_HOSTS: [RegExp, Exclude<PhotoSource, "upload">][] = [
   [/^(t\.me|telegram\.me|([a-z0-9-]+\.)*telegram\.org|([a-z0-9-]+\.)*telesco\.pe)$/, "telegram"],
   [/^([a-z0-9-]+\.)*googleusercontent\.com$/, "google"],
 ];
+const UPLOAD_HOST = /^[a-z0-9]+\.supabase\.co$/;
+const UPLOAD_PATH = /^\/storage\/v1\/object\/public\/avatars\/[0-9a-f-]{36}\/[a-z0-9-]{6,40}\.webp$/;
 
-/** Откуда фото: telegram | google; чужой или небезопасный адрес — null. */
-export function photoSource(url: string | null | undefined): "telegram" | "google" | null {
+/** Откуда фото: telegram | google | upload (наше хранилище avatars); чужой или небезопасный адрес — null. */
+export function photoSource(url: string | null | undefined): PhotoSource | null {
   if (!url || url.length > 600) return null;
   let u: URL;
   try {
@@ -243,14 +248,38 @@ export function photoSource(url: string | null | undefined): "telegram" | "googl
   }
   if (u.protocol !== "https:" || u.username || u.password || u.port) return null;
   const host = u.hostname.toLowerCase();
+  if (UPLOAD_HOST.test(host)) return UPLOAD_PATH.test(u.pathname) && !u.search ? "upload" : null;
   return PHOTO_HOSTS.find(([re]) => re.test(host))?.[1] ?? null;
 }
 export const safePhotoUrl = (url: string | null | undefined): string | null => (photoSource(url) ? new URL(url!).toString() : null);
 
-/** Что показывать: id рисунка, адрес фото или null (буквы имени). */
-export function resolveAvatar(choice: string | null | undefined, photoUrl: string | null | undefined): string | null {
+/** Что показывать: id рисунка, адрес фото или null (буквы имени). uploadUrl — своё фото (только из хранилища avatars). */
+export function resolveAvatar(choice: string | null | undefined, photoUrl: string | null | undefined, uploadUrl?: string | null): string | null {
   if (typeof choice === "string" && PRESET_IDS.has(choice)) return choice;
-  if (choice === AVATAR_PHOTO) return safePhotoUrl(photoUrl);
+  if (choice === AVATAR_PHOTO) return photoSource(photoUrl) === "upload" ? null : safePhotoUrl(photoUrl);
+  if (choice === AVATAR_UPLOAD) return photoSource(uploadUrl) === "upload" ? safePhotoUrl(uploadUrl) : null;
+  return null;
+}
+
+// ── Своё фото: что принимаем и что ИИ проверяет (участники — несовершеннолетние) ──
+export const AVATAR_UPLOAD_MAX = 5 * 1024 * 1024;
+export const AVATAR_UPLOADS_PER_DAY = 6;
+/** Причины отказа проверки и подписи для ученика. */
+export const AVATAR_REJECT: Record<string, string> = {
+  nudity: "На фото откровенное содержание.",
+  violence: "На фото насилие, кровь или оружие.",
+  drugs: "На фото алкоголь, сигареты или наркотики.",
+  hate: "На фото оскорбительные символы или жесты.",
+  contacts: "На фото видны контакты: номер телефона, адрес, ник или QR-код.",
+  document: "На фото документ: паспорт, ID-карта, аттестат или другие личные данные.",
+  other: "Фото не подходит для аватара в UniHelper.",
+};
+/** Тип картинки по первым байтам: JPEG, PNG или WEBP; остальное — null. */
+export function avatarImageType(bytes: Uint8Array): "image/jpeg" | "image/png" | "image/webp" | null {
+  const b = (i: number) => bytes[i] ?? -1;
+  if (b(0) === 0xff && b(1) === 0xd8 && b(2) === 0xff) return "image/jpeg";
+  if (b(0) === 0x89 && b(1) === 0x50 && b(2) === 0x4e && b(3) === 0x47) return "image/png";
+  if (b(0) === 0x52 && b(1) === 0x49 && b(2) === 0x46 && b(3) === 0x46 && b(8) === 0x57 && b(9) === 0x45 && b(10) === 0x42 && b(11) === 0x50) return "image/webp";
   return null;
 }
 /** Показанный аватар — фото (адрес), а не рисунок. */
