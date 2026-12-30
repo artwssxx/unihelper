@@ -2,7 +2,7 @@ import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Speech from "expo-speech";
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
-import { AppState, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { AppState, Keyboard, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { strategyFor } from "@/lib/mocks/hints";
@@ -74,6 +74,13 @@ export function ListeningPane(props: {
   const ys = useRef<{ block: Record<string, number>; sheet: Record<string, number>; item: Record<string, number> }>({ block: {}, sheet: {}, item: {} });
 
   useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [view?.id]);
+  // Пока открыта клавиатура (вписываешь ответ) — плеер одной строкой и без вкладок частей: вопросам нужно место.
+  const [kb, setKb] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener("keyboardDidShow", () => setKb(true));
+    const hide = Keyboard.addListener("keyboardDidHide", () => setKb(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
   // Переход из сетки вопросов: прокрутить к вопросу, когда часть отрисуется.
   useEffect(() => {
     if (!props.jump) return;
@@ -111,9 +118,9 @@ export function ListeningPane(props: {
   return (
     <View style={{ flex: 1 }}>
       <View style={{ paddingHorizontal: 14, paddingTop: 12 }}>
-        <ListeningPlayer a={a} hard={hard} paused={props.paused} setListen={setListen} onPartEnded={onPartEnded} onAutoFinish={props.onAutoFinish} />
+        <ListeningPlayer a={a} hard={hard} paused={props.paused} compact={kb} setListen={setListen} onPartEnded={onPartEnded} onAutoFinish={props.onAutoFinish} />
       </View>
-      {parts.length > 1 ? (
+      {parts.length > 1 && !kb ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} style={{ flexGrow: 0 }}>
           {parts.map((p, pi) => {
             const own = a.att.questions.filter((q) => q.passageId === p.id);
@@ -302,8 +309,8 @@ export function ListeningBottom({ a, onGrid, onFinish }: { a: Active; onGrid: ()
 // ───────── Запись ─────────
 
 /** Плеер: запись части (или голос телефона), в хард-режиме — старт после проверки звука и 2 минуты на проверку. */
-function ListeningPlayer({ a, hard, paused, setListen, onPartEnded, onAutoFinish }: {
-  a: Active; hard: boolean; paused: boolean; setListen: SetListen; onPartEnded: (pi: number) => void; onAutoFinish: () => void;
+function ListeningPlayer({ a, hard, paused, compact, setListen, onPartEnded, onAutoFinish }: {
+  a: Active; hard: boolean; paused: boolean; compact: boolean; setListen: SetListen; onPartEnded: (pi: number) => void; onAutoFinish: () => void;
 }) {
   const L = a.att.listening!;
   const parts = L.parts;
@@ -312,10 +319,10 @@ function ListeningPlayer({ a, hard, paused, setListen, onPartEnded, onAutoFinish
   useListeningAudioMode();
   const { files, ready } = useHardDownloads(parts, hard && L.voice === "audio");
   if (L.voice === "browser") {
-    return <SpeechPart key={part.id} part={part} index={listen.part} total={parts.length} paused={paused} onEnded={() => onPartEnded(listen.part)} />;
+    return <SpeechPart key={part.id} part={part} index={listen.part} total={parts.length} paused={paused} compact={compact} onEnded={() => onPartEnded(listen.part)} />;
   }
   if (hard && !listen.started) return <HardStart ready={ready} total={parts.length} onStart={() => setListen((l) => ({ ...l, started: true }))} />;
-  if (hard && listen.doneAt) return <CheckTime doneAt={listen.doneAt} checkSec={L.checkSec} onAutoFinish={onAutoFinish} />;
+  if (hard && listen.doneAt) return <CheckTime doneAt={listen.doneAt} checkSec={L.checkSec} compact={compact} onAutoFinish={onAutoFinish} />;
   const src = hard ? files[part.id] ?? audioUri(part.audio?.url ?? "") : audioUri(part.audio?.url ?? "");
   return (
     <PartAudio
@@ -326,6 +333,7 @@ function ListeningPlayer({ a, hard, paused, setListen, onPartEnded, onAutoFinish
       autoPlay={hard}
       startAt={hard ? 0 : listen.pos[part.id] ?? 0}
       paused={paused}
+      compact={compact}
       done={Boolean(listen.doneAt)}
       onEnded={() => onPartEnded(listen.part)}
       onPos={(sec) => setListen((l) => ({ ...l, pos: { ...l.pos, [part.id]: Math.round(sec) } }))}
@@ -333,25 +341,38 @@ function ListeningPlayer({ a, hard, paused, setListen, onPartEnded, onAutoFinish
   );
 }
 
-function PlayerShell({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
+/** Карточка плеера; compact — одной строкой (открыта клавиатура): только название, полоска и кнопка. */
+function PlayerShell({ eyebrow, title, compact, children }: { eyebrow: string; title: string; compact?: boolean; children?: ReactNode }) {
   const { t } = useTheme();
   return (
-    <LinearGradient colors={t.navy} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={styles.player}>
+    <LinearGradient colors={t.navy} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={[styles.player, compact && styles.playerCompact]}>
       <View style={styles.rim} />
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={styles.phones}><Glyph name="headphones" size={20} color="#ffffff" /></View>
-        <View style={{ flex: 1 }}>
-          <Txt v="eyebrow" style={{ color: NIGHT.eyebrow }}>{eyebrow}</Txt>
-          <Txt v="title" color="white" numberOfLines={1}>{title}</Txt>
+      {compact ? null : (
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <View style={styles.phones}><Glyph name="headphones" size={20} color="#ffffff" /></View>
+          <View style={{ flex: 1 }}>
+            <Txt v="eyebrow" style={{ color: NIGHT.eyebrow }}>{eyebrow}</Txt>
+            <Txt v="title" color="white" numberOfLines={1}>{title}</Txt>
+          </View>
         </View>
-      </View>
+      )}
       {children}
     </LinearGradient>
   );
 }
 
-function PartAudio({ part, src, hard, autoPlay, startAt, paused, done, onEnded, onPos }: {
-  part: PublicListeningPart; src: string; hard: boolean; autoPlay: boolean; startAt: number; paused: boolean; done: boolean;
+/** Кнопка «слушать / пауза» в строке плеера (компактный вид). */
+function MiniPlay({ playing, onPress }: { playing: boolean; onPress: () => void }) {
+  const { t } = useTheme();
+  return (
+    <Press onPress={onPress} haptic="light" accessibilityLabel={playing ? "Пауза" : "Слушать"} style={[styles.mini, { backgroundColor: t.acc }]}>
+      <Glyph name={playing ? "pause" : "play"} size={16} color="#ffffff" fill={playing ? "none" : "#ffffff"} width={2.6} />
+    </Press>
+  );
+}
+
+function PartAudio({ part, src, hard, autoPlay, startAt, paused, compact, done, onEnded, onPos }: {
+  part: PublicListeningPart; src: string; hard: boolean; autoPlay: boolean; startAt: number; paused: boolean; compact: boolean; done: boolean;
   onEnded: () => void; onPos: (sec: number) => void;
 }) {
   const { t } = useTheme();
@@ -425,8 +446,9 @@ function PartAudio({ part, src, hard, autoPlay, startAt, paused, done, onEnded, 
   const share = total ? Math.min(1, st.currentTime / total) : 0;
 
   return (
-    <PlayerShell eyebrow={hard ? "Запись · звучит один раз" : "Запись · лёгкий режим"} title={`Part ${part.n} · Questions ${part.from}–${part.to}`}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12 }}>
+    <PlayerShell compact={compact} eyebrow={hard ? "Запись · звучит один раз" : "Запись · лёгкий режим"} title={`Part ${part.n} · Questions ${part.from}–${part.to}`}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: compact ? 0 : 12 }}>
+        {compact ? <Txt v="small" color="white" noTranslate>{`Part ${part.n}`}</Txt> : null}
         <Txt v="tiny" style={styles.time}>{fmtTime(st.currentTime)}</Txt>
         <Press
           disabled={hard}
@@ -440,8 +462,9 @@ function PartAudio({ part, src, hard, autoPlay, startAt, paused, done, onEnded, 
           <View style={styles.bar}><View style={[styles.barFill, { width: `${share * 100}%`, backgroundColor: t.acc }]} /></View>
         </Press>
         <Txt v="tiny" style={styles.time}>{fmtTime(total)}</Txt>
+        {compact && !hard ? <MiniPlay playing={st.playing} onPress={toggle} /> : null}
       </View>
-      {!hard ? (
+      {!hard && !compact ? (
         <View style={styles.controls}>
           <Press onPress={() => seek(st.currentTime - 10)} haptic="select" accessibilityLabel="Назад на 10 секунд" style={styles.ctl}><Glyph name="rewind" size={22} color="#ffffff" /></Press>
           <Press onPress={toggle} haptic="light" accessibilityLabel={st.playing ? "Пауза" : "Слушать"} style={[styles.play, { backgroundColor: t.acc }]}>
@@ -450,14 +473,14 @@ function PartAudio({ part, src, hard, autoPlay, startAt, paused, done, onEnded, 
           <Press onPress={() => seek(st.currentTime + 10)} haptic="select" accessibilityLabel="Вперёд на 10 секунд" style={styles.ctl}><Glyph name="forward" size={22} color="#ffffff" /></Press>
         </View>
       ) : null}
-      {!st.isLoaded && !failed ? <Txt v="tiny" style={styles.note}>Загружаем запись…</Txt> : null}
+      {!st.isLoaded && !failed && !compact ? <Txt v="tiny" style={styles.note}>Загружаем запись…</Txt> : null}
       {failed ? (
         <View style={[styles.fail, { backgroundColor: t.bad }]}>
           <Txt v="small" color="white" style={{ flex: 1 }}>{hard ? "Запись не запустилась. Нажми, чтобы продолжить с того же места." : "Не удалось включить запись. Проверь интернет."}</Txt>
           <Press onPress={() => player.play()} haptic="medium" style={styles.failBtn}><Txt v="small" style={{ color: t.bad }}>Продолжить</Txt></Press>
         </View>
       ) : null}
-      {!hard && done ? <Txt v="tiny" style={styles.note}>Можно переслушать любую часть — выбери её во вкладках ниже. Когда закончишь — «Сдать тест».</Txt> : null}
+      {!hard && done && !compact ? <Txt v="tiny" style={styles.note}>Можно переслушать любую часть — выбери её во вкладках ниже. Когда закончишь — «Сдать тест».</Txt> : null}
     </PlayerShell>
   );
 }
@@ -484,7 +507,7 @@ function HardStart({ ready, total, onStart }: { ready: number; total: number; on
 }
 
 /** После записи (хард): 2 минуты на проверку, потом работа сдаётся сама. */
-function CheckTime({ doneAt, checkSec, onAutoFinish }: { doneAt: number; checkSec: number; onAutoFinish: () => void }) {
+function CheckTime({ doneAt, checkSec, compact, onAutoFinish }: { doneAt: number; checkSec: number; compact: boolean; onAutoFinish: () => void }) {
   const { t } = useTheme();
   const [now, setNow] = useState(() => Date.now());
   const fired = useRef(false);
@@ -500,8 +523,8 @@ function CheckTime({ doneAt, checkSec, onAutoFinish }: { doneAt: number; checkSe
     }
   }, [left, onAutoFinish]);
   return (
-    <PlayerShell eyebrow="Запись · звучит один раз" title="Запись закончилась">
-      <Animated.View entering={FadeIn.duration(240)} style={[styles.check, { backgroundColor: t.acc }]} accessibilityLiveRegion="polite">
+    <PlayerShell compact={compact} eyebrow="Запись · звучит один раз" title="Запись закончилась">
+      <Animated.View entering={FadeIn.duration(240)} style={[styles.check, { backgroundColor: t.acc }, compact && { marginTop: 0 }]} accessibilityLiveRegion="polite">
         <Glyph name="timer" size={18} color="#ffffff" />
         <Txt v="small" color="white" style={{ flex: 1 }}>{`Время на проверку ответов: ${fmtTime(left)}. Потом работа сдастся сама.`}</Txt>
       </Animated.View>
@@ -511,7 +534,7 @@ function CheckTime({ doneAt, checkSec, onAutoFinish }: { doneAt: number; checkSe
 
 // ───────── Голос телефона (нет записи; лёгкий режим) ─────────
 
-function SpeechPart({ part, index, total, paused, onEnded }: { part: PublicListeningPart; index: number; total: number; paused: boolean; onEnded: () => void }) {
+function SpeechPart({ part, index, total, paused, compact, onEnded }: { part: PublicListeningPart; index: number; total: number; paused: boolean; compact: boolean; onEnded: () => void }) {
   const { t } = useTheme();
   const lines = useMemo(() => part.speech ?? [], [part.speech]);
   const [voices, setVoices] = useState<Speech.Voice[]>([]);
@@ -621,29 +644,31 @@ function SpeechPart({ part, index, total, paused, onEnded }: { part: PublicListe
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <PlayerShell eyebrow="Голос телефона · лёгкий режим" title={`Part ${part.n} · Questions ${part.from}–${part.to}`}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12 }}>
+    <PlayerShell compact={compact} eyebrow="Голос телефона · лёгкий режим" title={`Part ${part.n} · Questions ${part.from}–${part.to}`}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: compact ? 0 : 12 }}>
+        {compact ? <Txt v="small" color="white" noTranslate>{`Part ${part.n}`}</Txt> : null}
         <View style={[styles.bar, { flex: 1 }]}><View style={[styles.barFill, { width: `${lines.length ? (line / lines.length) * 100 : 0}%`, backgroundColor: t.acc }]} /></View>
         <Txt v="tiny" style={styles.time}>{`${Math.min(line + 1, lines.length)}/${lines.length}`}</Txt>
+        {compact ? <MiniPlay playing={playing} onPress={playing ? stop : play} /> : null}
       </View>
-      <View style={styles.controls}>
+      {compact ? null : <View style={styles.controls}>
         <Press onPress={back} haptic="select" accessibilityLabel="Предыдущая реплика" style={styles.ctl}><Glyph name="rewind" size={22} color="#ffffff" /></Press>
         <Press onPress={playing ? stop : play} haptic="light" accessibilityLabel={playing ? "Пауза" : "Слушать"} style={[styles.play, { backgroundColor: t.acc }]}>
           <Glyph name={playing ? "pause" : "play"} size={22} color="#ffffff" fill={playing ? "none" : "#ffffff"} width={2.6} />
         </Press>
         <View style={styles.ctl} />
-      </View>
+      </View>}
       {wait != null ? (
         <Animated.View entering={FadeInDown.duration(200)} style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 10 }}>
           <Txt v="small" color="white" style={{ flex: 1 }}>{`Время прочитать вопросы: ${wait} с`}</Txt>
           <Press onPress={skipWait} haptic="select" style={styles.skip}><Txt v="small" color="white">Дальше</Txt></Press>
         </Animated.View>
       ) : null}
-      <Txt v="tiny" style={[styles.note, { marginTop: 10 }]}>
+      {compact ? null : <Txt v="tiny" style={[styles.note, { marginTop: 10 }]}>
         {broken
           ? "Голос телефона недоступен. Включи синтез речи в настройках телефона (английский язык) и нажми «Слушать» ещё раз."
           : `Для этого теста ещё нет записи — его читает голос телефона, поэтому звучит проще и медленнее, чем на экзамене. Часть ${index + 1} из ${total}.`}
-      </Txt>
+      </Txt>}
     </PlayerShell>
   );
 }
@@ -671,6 +696,8 @@ const styles = StyleSheet.create({
   badge: { minWidth: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
   finish: { flex: 1, alignItems: "center", justifyContent: "center", height: 52, borderRadius: 18 },
   player: { borderRadius: 22, padding: 14, overflow: "hidden" },
+  playerCompact: { borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12 },
+  mini: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
   rim: { position: "absolute", left: 0, right: 0, top: 0, height: 1, backgroundColor: "rgba(255,255,255,0.18)" },
   phones: { width: 40, height: 40, borderRadius: 14, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center" },
   time: { color: "rgba(255,255,255,0.75)", minWidth: 38, textAlign: "center", fontVariant: ["tabular-nums"] },
