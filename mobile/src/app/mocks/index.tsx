@@ -17,7 +17,7 @@ import { Skeleton } from "~/ui/Skeleton";
 import { Txt } from "~/ui/Txt";
 import { flushPending, loadActive, pendingItems, storedResultIds } from "~/features/mocks/api";
 import {
-  SECTION_TITLE, SECTIONS, fmtTime, fullMockLock, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
+  SECTION_TITLE, SECTIONS, fmtTime, fullMockLock, sitePath, glyphFor, historyOf, isPartial, runParams, scopeLabel, scoreText, sectionDef,
   shortDate, speakingOf, toneFor, type SectionKey,
 } from "~/features/mocks/catalog";
 import { Glyph } from "~/features/mocks/glyphs";
@@ -82,11 +82,15 @@ export default function MocksHub() {
     if (!def) return;
     closeSheet();
     if (def.key === "writing") return goWriting(writingParams(scope));
+    // Listening — сайт внутри приложения (лёгкий режим): запись и вопросы как на компьютерном IELTS.
+    if (def.key === "listening") return nav.web(sitePath("ielts", "listening", scope), "IELTS Listening");
     nav.run(runParams(def.exam, def.key as "math" | "rw" | "reading", scope));
   };
   const openResult = (h: MockHistoryItem) => {
     if (stored.has(h.attemptId)) nav.result(h.attemptId);
     else if (h.section === "writing") goWritingResult(h.attemptId);
+    // Listening проходится на сайте внутри приложения — разбор там же (хранится во встроенном браузере).
+    else if (h.section === "listening") nav.web(`/mocks/result/${h.attemptId}`, "IELTS Listening");
   };
 
   const month = new Date().toISOString().slice(0, 7);
@@ -138,7 +142,7 @@ export default function MocksHub() {
           ) : history.length ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 18 }}>
               {history.slice(0, 8).map((h, i) => (
-                <RecentCard key={h.attemptId} h={h} i={i} open={stored.has(h.attemptId) || h.section === "writing"} onPress={() => openResult(h)} />
+                <RecentCard key={h.attemptId} h={h} i={i} open={stored.has(h.attemptId) || h.section === "writing" || h.section === "listening"} onPress={() => openResult(h)} />
               ))}
             </ScrollView>
           ) : (

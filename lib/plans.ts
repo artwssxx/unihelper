@@ -16,6 +16,7 @@ export interface PlanLimits {
   fitReasons: boolean;
   satMocksPerMonth: number;
   ieltsReadingPerMonth: number;
+  ieltsListeningPerMonth: number;
   hardMode: boolean;
   writingAi: boolean;
   essayAiPerMonth: number;
@@ -30,12 +31,12 @@ export interface PlanLimits {
 
 export const LIMITS: Record<Plan, PlanLimits> = {
   free: {
-    myPrograms: 3, fitReasons: false, satMocksPerMonth: 1, ieltsReadingPerMonth: 1, hardMode: false, writingAi: false,
+    myPrograms: 3, fitReasons: false, satMocksPerMonth: 1, ieltsReadingPerMonth: 1, ieltsListeningPerMonth: 1, hardMode: false, writingAi: false,
     essayAiPerMonth: 3, chatPerDay: 20, proLessons: false, customUniversities: 5,
     portfolioTemplates: "basic", portfolioHideBadge: false, communityOpenPosts: 3, communityOrgs: 1,
   },
   pro: {
-    myPrograms: 100, fitReasons: true, satMocksPerMonth: 1000, ieltsReadingPerMonth: 1000, hardMode: true, writingAi: true,
+    myPrograms: 100, fitReasons: true, satMocksPerMonth: 1000, ieltsReadingPerMonth: 1000, ieltsListeningPerMonth: 1000, hardMode: true, writingAi: true,
     essayAiPerMonth: 30, chatPerDay: 100, proLessons: true, customUniversities: 50,
     portfolioTemplates: "all", portfolioHideBadge: true, communityOpenPosts: 20, communityOrgs: 5,
   },
@@ -48,6 +49,7 @@ export const FEATURE_ROWS: { label: string; free: string; pro: string }[] = [
   { label: "Причины оценок и что усилить", free: "только метка", pro: "причины и советы, что усилить" },
   { label: "Свои вузы в подборке (данные собираются автоматически)", free: "до 5", pro: "до 50" },
   { label: "SAT-моки", free: "1 в месяц, лёгкий режим", pro: "без лимита, хард-режим" },
+  { label: "IELTS Listening", free: "1 в месяц, лёгкий режим", pro: "без лимита, хард-режим" },
   { label: "IELTS Reading", free: "1 в месяц, лёгкий режим", pro: "без лимита, хард-режим" },
   { label: "IELTS Writing", free: "тренировка и разбор по правилам", pro: "оценка ИИ по 4 критериям" },
   { label: "ИИ-проверка эссе", free: "3 в месяц", pro: "30 в месяц" },

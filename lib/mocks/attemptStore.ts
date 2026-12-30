@@ -16,7 +16,10 @@ export async function recordStart(st: AttemptState, profileId?: string | null) {
     question_ids: st.qids, started_at: new Date(st.startedAt).toISOString(),
     deadline_at: st.deadlineAt ? new Date(st.deadlineAt).toISOString() : null, status: "in_progress",
   };
-  let { error } = await db.from("mock_attempts").insert(row);
+  const full = st.parent ? { ...row, parent_id: st.parent } : row;
+  let { error } = await db.from("mock_attempts").insert(full);
+  // Колонки parent_id ещё нет (миграция 0053 не применена) — пишем без неё.
+  if (error && st.parent && /parent_id/.test(error.message)) ({ error } = await db.from("mock_attempts").insert(row));
   // Профиль из браузера может не существовать в базе (создан до её подключения) — пишем без привязки.
   if (error?.code === "23503" || error?.code === "22P02") ({ error } = await db.from("mock_attempts").insert({ ...row, profile_id: null }));
   if (error) console.error("[mocks] start", error.message);

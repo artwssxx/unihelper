@@ -55,7 +55,7 @@ export interface Active {
 export interface MockHistoryItem {
   attemptId: string;
   exam: "sat" | "ielts";
-  section: "math" | "rw" | "reading" | "writing";
+  section: "math" | "rw" | "reading" | "writing" | "listening";
   mode: "light" | "hard";
   status: "completed" | "interrupted";
   finishedAt: string;
@@ -66,6 +66,8 @@ export interface MockHistoryItem {
   part?: string;
   raw?: { correct: number; total: number };
   level?: number;
+  /** Секция полного мока (сайт, lib/mocks/fullMock.ts). */
+  fullId?: string;
 }
 
 /** Результат с разбором — хранится на телефоне (у сайта — в браузере). */

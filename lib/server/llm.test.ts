@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { chain, type LLM } from "./llm";
+import { chain, decodeWav, encodeWav, type LLM } from "./llm";
 
 const fake = (name: string, o: { fail?: boolean; failAfter?: number; vision?: boolean; reply?: string; err?: string } = {}): LLM & { calls: number } => {
   const f = {
@@ -75,5 +75,14 @@ describe("нужна оплата или ключ не принят — долг
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe("WAV для озвучки Listening", () => {
+  it("encodeWav → decodeWav без потерь, частота сохраняется", () => {
+    const pcm = new Int16Array([0, 1000, -1000, 32767, -32768, 5]);
+    const back = decodeWav(encodeWav(pcm, 24000));
+    expect(back.sampleRate).toBe(24000);
+    expect([...back.pcm]).toEqual([...pcm]);
   });
 });

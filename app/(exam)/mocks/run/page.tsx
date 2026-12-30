@@ -10,7 +10,7 @@ export default async function RunPage({ searchParams }: { searchParams: Promise<
   const sp = await searchParams;
   const exam = sp.exam as Exam;
   const section = sp.section as Section;
-  const ok = (exam === "sat" && (section === "math" || section === "rw")) || (exam === "ielts" && (section === "reading" || section === "writing"));
+  const ok = (exam === "sat" && (section === "math" || section === "rw")) || (exam === "ielts" && (section === "reading" || section === "writing" || section === "listening"));
   if (!ok) redirect("/mocks");
   const scope = parseScope(exam, section, { part: sp.part, topic: sp.topic, n: sp.n });
   // Часть мока — только лёгкий режим.

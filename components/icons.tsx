@@ -216,3 +216,27 @@ export const More = ({ size = 18, className, color }: P) => (
 export const Refresh = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
 );
+/** Наушники — IELTS Listening. */
+export const Headphones = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="5" height="7" rx="2" /><rect x="16" y="14" width="5" height="7" rx="2" /></svg>
+);
+/** Пауза записи. */
+export const Pause = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+);
+/** Воспроизвести (треугольник без рамки) — плеер записи. */
+export const PlayArrow = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M7 4.5v15l12-7.5-12-7.5z" /></svg>
+);
+/** Громкость. */
+export const Volume = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+);
+/** Назад на 10 секунд. */
+export const Rewind = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M4 12a8 8 0 1 0 2.3-5.7" /><path d="M4 4v4.5h4.5" /><path d="M10 10v5M13 10h2.5v5H13z" /></svg>
+);
+/** Вперёд на 10 секунд. */
+export const Forward = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><path d="M20 12a8 8 0 1 1-2.3-5.7" /><path d="M20 4v4.5h-4.5" /><path d="M8.5 10v5M11.5 10H14v5h-2.5z" /></svg>
+);

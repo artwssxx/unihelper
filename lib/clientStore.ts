@@ -17,7 +17,7 @@ export type { SpeakingAttempt } from "./speakingHistory";
 export interface MockHistoryItem {
   attemptId: string;
   exam: "sat" | "ielts";
-  section: "math" | "rw" | "reading" | "writing";
+  section: "math" | "rw" | "reading" | "writing" | "listening";
   mode: "light" | "hard";
   status: "completed" | "interrupted";
   finishedAt: string;
@@ -30,6 +30,8 @@ export interface MockHistoryItem {
   /** Часть мока: верно из всего и уровень 1–9 по части. */
   raw?: { correct: number; total: number };
   level?: number;
+  /** Секция полного мока (SAT или IELTS одной попыткой): ID полного мока (lib/mocks/fullMock.ts). */
+  fullId?: string;
 }
 
 export interface EventRegistration {

@@ -40,12 +40,19 @@ function partOptions(section: Section): PartGroup[] {
       { label: "Один тип вопросов", options: TOPICS.reading!.map((t): [string, string] => [`part=topic&topic=${encodeURIComponent(t)}`, t]) },
     ];
   }
+  if (section === "listening") {
+    return [
+      { options: [["", "Полный мок: 4 части, около 30 мин"]] },
+      { label: "Одна часть: 10 вопросов", options: [["part=lpart&n=1", "Part 1 — разговор"], ["part=lpart&n=2", "Part 2 — монолог и карта"], ["part=lpart&n=3", "Part 3 — учебное обсуждение"], ["part=lpart&n=4", "Part 4 — лекция"]] },
+    ];
+  }
   return [{ options: [["", "Оба задания, 60 мин"], ["part=task&n=1", "Только Task 1: диаграмма, 20 мин"], ["part=task&n=2", "Только Task 2: эссе, 40 мин"]] }];
 }
 
 const CARDS: { exam: "sat" | "ielts"; section: Section; title: string; text: string; meta: string }[] = [
   { exam: "sat", section: "math", title: "SAT Math", text: "Алгебра, Advanced Math, данные и геометрия. Второй модуль подстраивается под результат первого.", meta: "2 модуля · 22 вопроса · 35 мин" },
   { exam: "sat", section: "rw", title: "SAT Reading & Writing", text: "Слова в контексте, доказательства, пунктуация и переходы — короткие тексты, как на digital SAT.", meta: "2 модуля · 27 вопросов · 32 мин" },
+  { exam: "ielts", section: "listening", title: "IELTS Listening", text: "4 части записи: разговор, монолог с картой, учебное обсуждение и лекция. Разные голоса и акценты.", meta: "40 вопросов · около 30 мин" },
   { exam: "ielts", section: "reading", title: "IELTS Reading", text: "3 академических текста и 40 вопросов: True/False/Not Given, заголовки, пропуски.", meta: "40 вопросов · 60 мин" },
   { exam: "ielts", section: "writing", title: "IELTS Writing", text: "Task 1 по диаграмме и Task 2. ИИ ставит band по 4 критериям с цитатами из текста.", meta: "2 задания · 60 мин" },
 ];
@@ -69,12 +76,18 @@ export default function MocksHub() {
   const month = new Date().toISOString().slice(0, 7);
   // Части мока — тренировка: в месячный лимит Free не входят.
   const thisMonth = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
-  const used = { sat: thisMonth.filter((h) => h.exam === "sat").length, reading: thisMonth.filter((h) => h.section === "reading").length };
+  const used = {
+    // Полный SAT (RW + Math одной попыткой) — один мок.
+    sat: new Set(thisMonth.filter((h) => h.exam === "sat").map((h) => h.fullId ?? h.attemptId)).size,
+    reading: thisMonth.filter((h) => h.section === "reading").length,
+    listening: thisMonth.filter((h) => h.section === "listening").length,
+  };
   const blocked = (s: Section, partial = false): string | null => {
     if (s === "writing" && !writingOk) return "IELTS Writing с ИИ-оценкой — в Pro или за UniCoins.";
     if (partial) return null;
     if ((s === "math" || s === "rw") && used.sat >= limits.satMocksPerMonth) return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, этот уже пройден. Модуль или тема — бесплатно и без лимита.`;
     if (s === "reading" && used.reading >= limits.ieltsReadingPerMonth) return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, этот уже пройден. Один текст или тип вопросов — бесплатно и без лимита.`;
+    if (s === "listening" && used.listening >= limits.ieltsListeningPerMonth) return `В Free — ${limits.ieltsListeningPerMonth} полный IELTS Listening в месяц, этот уже пройден. Одна часть записи — бесплатно и без лимита.`;
     return null;
   };
 
@@ -145,8 +158,8 @@ export default function MocksHub() {
                   <Link href={`/mocks/run?exam=${c.exam}&section=${c.section}&mode=light${scopeQuery(scope)}`} className="btn-primary">Тренировка без ИИ</Link>
                 ) : lock ? (
                   <>
-                    <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : "part=module" })}>
-                      {c.section === "reading" ? "Пройти один текст" : "Пройти один модуль"}
+                    <button type="button" className="btn-primary" onClick={() => setParts({ ...parts, [key]: c.section === "reading" ? "part=passage&n=1" : c.section === "listening" ? "part=lpart&n=1" : "part=module" })}>
+                      {c.section === "reading" ? "Пройти один текст" : c.section === "listening" ? "Пройти одну часть" : "Пройти один модуль"}
                     </button>
                     <ProLock compact title="полный мок" />
                   </>
@@ -210,7 +223,7 @@ export default function MocksHub() {
             Наши моки — оригинальные вопросы в формате экзамена, а не задания из официальных материалов. Перед экзаменом пройди и официальные пробники.
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted">
-            Free: 1 полный SAT-мок и 1 IELTS Reading в месяц в лёгком режиме, части мока — без лимита. Pro — без лимита и хард-режим.
+            Free: 1 полный SAT-мок, 1 IELTS Listening и 1 IELTS Reading в месяц в лёгком режиме, части мока — без лимита. Pro — без лимита и хард-режим.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 lg:flex-none">

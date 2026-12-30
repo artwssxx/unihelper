@@ -8,12 +8,13 @@ import * as I from "@/components/icons";
 import { load } from "@/lib/clientStore";
 import {
   SECTION_TITLE, deviceInfo, hardModeAvailable, loadActive, pushHistory, saveActive, saveResult, seenQuestions,
-  type ActiveAttempt, type AttemptPayload, type WritingResult,
+  type ActiveAttempt, type AttemptPayload, type ListenState, type WritingResult,
 } from "@/lib/mocks/client";
 import { isPartial, scopeLabel, scopeQuery, type MockScope } from "@/lib/mocks/scope";
 import type { Exam, Mode, MockResult, Section } from "@/lib/mocks/types";
 import { clearMarks } from "./PassageMarker";
 import ExamBar from "./ExamBar";
+import ListeningView from "./ListeningView";
 import ReadingView from "./ReadingView";
 import ReviewScreen from "./ReviewScreen";
 import SatView from "./SatView";
@@ -59,6 +60,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
   phaseRef.current = phase;
 
   const persist = useCallback((next: ActiveAttempt) => {
+    // Сразу — в ref: несколько правок подряд (вопрос и часть записи) не затирают друг друга.
+    aRef.current = next;
     setA(next);
     saveActive(next);
   }, []);
@@ -181,12 +184,18 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       });
       const json = await res.json();
       if (res.status === 402 && (json.coins === "hard_mock" || json.coins === "writing_ai")) setCoinOffer(json.coins);
-      if (!res.ok) throw new Error(json.error === "hard_desktop_only" ? "Хард-режим доступен только в браузере на компьютере." : json.error === "pro_required" ? "Этот режим доступен в Pro — или открой одну попытку за UniCoins." : "Не удалось начать мок.");
+      if (!res.ok) throw new Error(
+        json.error === "hard_desktop_only" ? "Хард-режим доступен только в браузере на компьютере."
+          : json.error === "pro_required" ? "Этот режим доступен в Pro — или открой одну попытку за UniCoins."
+          : json.error === "listening_audio_missing" ? "Записи для хард-режима Listening ещё готовятся. Пройди тест в лёгком режиме: его прочитает голос браузера."
+          : "Не удалось начать мок.",
+      );
       setCoinOffer(null);
       const att = json as AttemptPayload;
       const act: ActiveAttempt = {
         exam, section, mode, att, receivedAt: Date.now(), answers: {}, times: {}, flags: [], cur: 0,
         lightRemaining: att.durationSec, essays: section === "writing" ? { task1: "", task2: "" } : undefined,
+        ...(section === "listening" ? { listen: { part: 0, pos: {} } } : {}),
         ...(isPartial(scope) ? { scope } : {}),
       };
       persist(act);
@@ -257,7 +266,7 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
       saveResult(r.attemptId, { kind: "test", result: r, finishedAt: new Date().toISOString() });
       pushHistory(
         {
-          attemptId: r.attemptId, exam: r.exam, section: r.section as "math" | "rw" | "reading", mode: r.mode, status: "completed",
+          attemptId: r.attemptId, exam: r.exam, section: r.section as "math" | "rw" | "reading" | "listening", mode: r.mode, status: "completed",
           finishedAt: new Date().toISOString(), scoreLow: r.scoreLow, scoreHigh: r.scoreHigh, band: r.band, weakDomains: r.weakDomains,
           ...(r.scope && isPartial(r.scope) ? { part: scopeLabel(r.scope), raw: r.raw, level: r.level } : {}),
         },
@@ -303,15 +312,16 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     if (!cur) return;
     saveActive(null);
     let review: MockResult["review"] | undefined;
+    let transcripts: MockResult["transcripts"] | undefined;
     if (cur.section !== "writing") {
       const res = await fetch("/api/mocks/review", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ token: cur.att.token, answers: cur.answers }),
       }).catch(() => null);
-      if (res?.ok) review = (await res.json()).review;
+      if (res?.ok) ({ review, transcripts } = await res.json());
     }
-    saveResult(cur.att.attemptId, { kind: "interrupted", attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, review, finishedAt: new Date().toISOString() });
+    saveResult(cur.att.attemptId, { kind: "interrupted", attemptId: cur.att.attemptId, exam: cur.exam, section: cur.section, review, transcripts, finishedAt: new Date().toISOString() });
     router.push(`/mocks/result/${cur.att.attemptId}`);
   }
 
@@ -353,6 +363,10 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
     if (cur) persist(trackTime(cur));
     setReviewing(true);
     window.scrollTo({ top: 0 });
+  };
+  const setListen = (l: ListenState) => {
+    const cur = aRef.current;
+    if (cur) persist({ ...cur, listen: l });
   };
   const setEssay = (task: "task1" | "task2", text: string) => {
     const cur = aRef.current;
@@ -434,7 +448,11 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
           unanswered={stats.unanswered}
           flagged={stats.flagged}
           firstOpen={stats.firstOpen}
-          groups={section === "reading" ? (a.att.passages ?? []).map((p, i) => ({ label: `Часть ${i + 1}`, from: a.att.questions.findIndex((q) => q.passageId === p.id) })) : undefined}
+          groups={
+            section === "reading" ? (a.att.passages ?? []).map((p, i) => ({ label: `Часть ${i + 1}`, from: a.att.questions.findIndex((q) => q.passageId === p.id) }))
+              : section === "listening" ? (a.att.listening?.parts ?? []).map((p) => ({ label: `Part ${p.n}`, from: a.att.questions.findIndex((q) => q.passageId === p.id) }))
+              : undefined
+          }
           note={moreModules ? "После завершения к этому модулю вернуться нельзя: модуль 2 начнётся сразу, со своим временем." : "После сдачи ответы изменить нельзя — откроется результат и разбор."}
           finishLabel={finishLabel}
           busy={phase === "submitting"}
@@ -442,6 +460,8 @@ export default function MockRunner({ exam, section, mode, scope = { kind: "full"
           onBack={() => setReviewing(false)}
           onFinish={submitModule}
         />
+      ) : section === "listening" && a.att.listening ? (
+        <ListeningView a={a} hard={mode === "hard"} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} setListen={setListen} onAutoFinish={submitModule} />
       ) : section === "reading" ? (
         <ReadingView a={a} setAnswer={setAnswer} goTo={goTo} toggleFlag={toggleFlag} onReview={openReview} light={mode === "light"} />
       ) : isWriting ? (
@@ -543,20 +563,24 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
     scope.kind === "module" ? "Только первый модуль: 35 минут на Math, 32 — на Reading & Writing." :
     scope.kind === "topic" ? (section === "reading" ? "Вопросы одного типа из разных текстов, около 20 минут." : "10 вопросов одной темы — от простых к сложным.") :
     scope.kind === "passage" ? "Один текст и его вопросы (около 13), 20 минут." :
-    scope.kind === "task" ? (scope.n === 1 ? "Только Task 1: описание диаграммы, от 150 слов, 20 минут." : "Только Task 2: эссе, от 250 слов, 40 минут.") : null;
+    scope.kind === "task" ? (scope.n === 1 ? "Только Task 1: описание диаграммы, от 150 слов, 20 минут." : "Только Task 2: эссе, от 250 слов, 40 минут.") :
+    scope.kind === "lpart" ? `Только Part ${scope.n}: 10 вопросов, запись 4–8 минут.` : null;
   const spec = partSpec ??
     section === "math" ? "2 адаптивных модуля по 22 вопроса, 35 минут на модуль." :
     section === "rw" ? "2 адаптивных модуля по 27 вопросов, 32 минуты на модуль." :
     section === "reading" ? "3 текста, 40 вопросов, 60 минут." :
+    section === "listening" ? "4 части записи, 40 вопросов, около 30 минут и 2 минуты на проверку." :
     "Task 1 (от 150 слов) и Task 2 (от 250 слов), 60 минут на обе части.";
   const facts: [string, string][] = scope.kind !== "full" ? [] :
     section === "math" ? [["2", "модуля"], ["44", "вопроса"], ["70", "минут"]] :
     section === "rw" ? [["2", "модуля"], ["54", "вопроса"], ["64", "минуты"]] :
     section === "reading" ? [["3", "текста"], ["40", "вопросов"], ["60", "минут"]] :
+    section === "listening" ? [["4", "части"], ["40", "вопросов"], ["≈30", "минут"]] :
     [["2", "задания"], ["400+", "слов"], ["60", "минут"]];
   const rules: { icon: React.ReactNode; text: React.ReactNode }[] = hard
     ? [
         { icon: <I.Timer size={18} />, text: "Жёсткий таймер на сервере: перезагрузка не сбрасывает время, паузы нет." },
+        ...(section === "listening" ? [{ icon: <I.Headphones size={18} />, text: "Запись звучит один раз, все части подряд, без паузы и перемотки — как на экзамене. В конце 2 минуты на проверку (как на компьютерном IELTS)." }] : []),
         { icon: <I.Expand size={18} />, text: "Тест идёт в полном экране." },
         { icon: <I.Shield size={18} />, text: <b className="text-ink">Выход из полного экрана, другая вкладка, сворачивание или закрытие окна сразу завершают попытку без балла.</b> },
         { icon: <I.Copy size={18} />, text: "Копирование, вставка и правый клик отключены." },
@@ -564,7 +588,9 @@ function Rules(props: { exam: Exam; section: Section; mode: Mode; scope: MockSco
       ]
     : [
         { icon: <I.Timer size={18} />, text: "Мягкий таймер: можно поставить паузу." },
-        { icon: <I.Spark size={18} />, text: "Подсказка и проверка ответа — прямо во время мока." },
+        section === "listening"
+          ? { icon: <I.Headphones size={18} />, text: "Запись можно ставить на паузу, перематывать и переслушивать любую часть." }
+          : { icon: <I.Spark size={18} />, text: "Подсказка и проверка ответа — прямо во время мока." },
         { icon: <I.Globe size={18} />, text: "Работает на телефоне и в Telegram." },
         { icon: <I.Chart size={18} />, text: "Балл тренировочный и в профиль не идёт." },
       ];

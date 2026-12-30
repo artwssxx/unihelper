@@ -22,6 +22,8 @@ export interface AttemptPayload {
   };
   /** ID заданий Writing (чтобы в следующий раз дать другую тему). */
   taskIds?: string[];
+  /** IELTS Listening: части с записью (или репликами для голоса браузера), без текста и ответов. */
+  listening?: import("./listening").ListeningPayload;
 }
 
 export interface ActiveAttempt {
@@ -41,6 +43,19 @@ export interface ActiveAttempt {
   essays?: { task1: string; task2: string };
   /** Часть мока (нет — полный мок). */
   scope?: import("./scope").MockScope;
+  /** IELTS Listening: какая часть звучит, где остановились (лёгкий режим продолжает после перезагрузки), когда закончилась запись. */
+  listen?: ListenState;
+  /** Полный мок: ID и шаг (lib/mocks/fullMock.ts). */
+  full?: { id: string; step: number };
+}
+
+export interface ListenState {
+  part: number;
+  pos: Record<string, number>;
+  /** Хард-режим: запись запущена (после проверки звука). */
+  started?: boolean;
+  /** Когда закончилась запись последней части (мс) — с этого момента 2 минуты на проверку. */
+  doneAt?: number | null;
 }
 
 const ACTIVE = "unihelper:attempt";
@@ -63,7 +78,7 @@ export function saveActive(a: ActiveAttempt | null) {
 export type StoredResult =
   | { kind: "test"; result: MockResult; finishedAt: string }
   | { kind: "writing"; result: WritingResult; finishedAt: string; mode: Mode }
-  | { kind: "interrupted"; attemptId: string; exam: Exam; section: Section; review?: MockResult["review"]; finishedAt: string };
+  | { kind: "interrupted"; attemptId: string; exam: Exam; section: Section; review?: MockResult["review"]; transcripts?: MockResult["transcripts"]; finishedAt: string };
 
 export interface WritingCriterion { name: string; band: number; quotes: string[]; comment: string }
 export interface WritingResult {
@@ -129,6 +144,7 @@ export const SECTION_TITLE: Record<Section, string> = {
   rw: "SAT · Reading & Writing",
   reading: "IELTS · Reading",
   writing: "IELTS · Writing",
+  listening: "IELTS · Listening",
 };
 
 export function fmtTime(sec: number): string {

@@ -23,6 +23,8 @@ export interface AttemptState {
   path?: "easy" | "hard";
   /** Часть мока (нет — полный мок). */
   scope?: MockScope;
+  /** Полный мок из нескольких секций: общий ID (mock_attempts.parent_id). */
+  parent?: string;
 }
 
 function secret(): string {

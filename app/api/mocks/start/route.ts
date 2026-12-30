@@ -13,19 +13,24 @@ import type { Question } from "@/lib/mocks/types";
 import { sign, type AttemptState } from "@/lib/mocks/token";
 import { clientKey, takeQuota } from "@/lib/server/rateLimit";
 import { freshPoolCount, growPoolStep, pickPoolTest } from "@/lib/server/readingPool";
+import { audioUrl, pickListeningTest } from "@/lib/server/listeningPool";
+import { buildProcListeningTest } from "@/lib/mocks/bank/listeningProc";
+import { FINAL_CHECK_SEC, listeningSeconds, publicPart, type ListeningPayload } from "@/lib/mocks/listening";
 import { limitsForRequest } from "@/lib/server/plan";
 import { getUser } from "@/lib/server/auth";
 import { consumeUnlock } from "@/lib/server/coins";
 
 const body = z.object({
   exam: z.enum(["sat", "ielts"]),
-  section: z.enum(["math", "rw", "reading", "writing"]),
+  section: z.enum(["math", "rw", "reading", "writing", "listening"]),
   mode: z.enum(["light", "hard"]),
   seen: z.array(z.string().max(40)).max(3000).optional(),
   device: z.object({ telegram: z.boolean(), coarse: z.boolean(), app: z.boolean().optional() }).optional(),
   profileId: z.string().max(64).nullish(),
   /** Часть мока: один модуль, тема, пассаж или задание (см. lib/mocks/scope.ts). */
   scope: z.object({ part: z.string().max(20).nullish(), topic: z.string().max(60).nullish(), n: z.union([z.number(), z.string().max(2)]).nullish() }).nullish(),
+  /** Полный мок (SAT: RW + Math, IELTS: L + R + W): общий ID попыток секций (lib/mocks/fullMock.ts). */
+  full: z.string().uuid().nullish(),
 });
 
 const rand = () => randomInt(0, 1_000_000) / 1_000_000;
@@ -64,6 +69,8 @@ export async function POST(req: Request) {
   let minutes: number;
   let totalModules = 1;
   let passages = section === "reading" ? PASSAGES : undefined;
+  let listening: ListeningPayload | undefined;
+  let seconds: number | null = null;
   if (exam === "sat") {
     const spec = cfg.sat[section as "math" | "rw"];
     if (scope.kind === "topic") {
@@ -108,16 +115,31 @@ export async function POST(req: Request) {
       passages = part.passages;
       minutes = scopeMinutes(section, scope, qids.length, { minutes, questions: 40 });
     }
+  } else if (section === "listening") {
+    // Тест с записью из пула (scripts/listening/build.mts), которого ученик ещё не слышал. Нет — процедурный тест,
+    // его озвучивает браузер: только лёгкий режим (в хард-режиме нужна настоящая запись, проигрываемая один раз).
+    const pool = await pickListeningTest(new Set(seen ?? [])).catch(() => null);
+    if (!pool && mode === "hard") return NextResponse.json({ error: "listening_audio_missing" }, { status: 409 });
+    const test = pool ?? buildProcListeningTest(rand);
+    const parts = scope.kind === "lpart" ? [test.parts[scope.n - 1]] : test.parts;
+    const ids = new Set(parts.map((p) => p.id));
+    qids = test.questions.filter((q) => ids.has(q.passageId ?? "")).map((q) => q.id);
+    listening = { testId: test.id, voice: pool ? "audio" : "browser", parts: parts.map((p) => publicPart(p, test.questions, audioUrl, !pool)), checkSec: FINAL_CHECK_SEC };
+    seconds = listeningSeconds(listening.parts);
+    minutes = Math.ceil(seconds / 60);
   } else {
     // Writing: новая диаграмма Task 1 и тема Task 2, которой ещё не было у ученика.
     qids = pickWritingIds(rand, new Set(seen ?? []));
     minutes = scope.kind === "task" ? scopeMinutes(section, scope, 1, { minutes: cfg.ielts.writing.minutes, questions: 2 }) : cfg.ielts.writing.minutes;
   }
 
+  // Listening: время — по длине записи + 2 минуты на проверку (+ минута на загрузку записи в хард-режиме).
+  const durationSec = seconds ?? minutes * 60;
   const st: AttemptState = {
     v: 1, id: randomUUID(), exam, section, mode, module: 1, totalModules, qids,
-    startedAt: now, deadlineAt: mode === "hard" ? now + minutes * 60_000 : null, done: [],
+    startedAt: now, deadlineAt: mode === "hard" ? now + (durationSec + (seconds ? 60 : 0)) * 1000 : null, done: [],
     ...(isPartial(scope) ? { scope } : {}),
+    ...(parsed.data.full ? { parent: parsed.data.full } : {}),
   };
   await recordStart(st, profileId);
 
@@ -126,13 +148,15 @@ export async function POST(req: Request) {
     attemptId: st.id,
     module: 1,
     totalModules,
-    durationSec: minutes * 60,
+    // Лёгкий режим Listening — мягкий таймер с запасом на паузы и повторы.
+    durationSec: seconds && mode === "light" ? seconds + 600 : durationSec,
     deadlineAt: st.deadlineAt,
     serverNow: now,
     questions: section === "writing" ? [] : qids.map((id) => toPublic(getQuestion(id)!)),
     passages,
     writing: section === "writing" ? writingTasks(qids) : undefined,
     taskIds: section === "writing" ? qids : undefined,
+    listening,
     scope,
   });
 }

@@ -15,12 +15,14 @@ import { isPartial, scopeLabel } from "@/lib/mocks/scope";
 import { PERCENTILE_NOTE, PERCENTILE_SOURCE, satScoreContext } from "@/lib/mocks/satContext";
 import type { MockResult, ReviewItem } from "@/lib/mocks/types";
 import { writingBand, writingChecks } from "@/lib/writingRules";
+import ListeningMap from "@/components/mock/ListeningMap";
+import type { ListeningTranscript } from "@/lib/mocks/listening";
 
 const L = "ABCDEFGH";
 const BACK = { href: "/mocks", label: "Моки" };
 
 /** Тема вопроса для подписи: SAT — домен, IELTS Reading — тип вопроса (как в «Точности по темам»). */
-const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^Passage \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
+const topicOf = (it: Pick<ReviewItem, "domain" | "skill">) => (/^(Passage|Part) \d/.test(it.domain) ? it.skill : DOMAIN_LABEL[it.domain] ?? it.domain);
 
 export default function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -50,6 +52,7 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
           actions={<Link href="/mocks#mocks" className="btn-primary">Новая попытка</Link>}
         />
         {r.review && <Review items={r.review} />}
+        {r.transcripts?.length ? <Transcripts parts={r.transcripts} review={r.review ?? []} /> : null}
       </div>
     );
   }
@@ -136,7 +139,35 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
       </section>
 
       <Review items={res.review} />
+      {res.transcripts?.length ? <Transcripts parts={res.transcripts} review={res.review} /> : null}
     </div>
+  );
+}
+
+/** IELTS Listening: текст записи по частям — открывается только после сдачи; на карте — правильные места. */
+function Transcripts({ parts, review }: { parts: ListeningTranscript[]; review: ReviewItem[] }) {
+  const mapAnswers = Object.fromEntries(review.filter((x) => x.skill === "Map labelling").map((x) => [x.answer, x.stem]));
+  return (
+    <section className="card space-y-3">
+      <div>
+        <h2 className="m-0 text-xl font-extrabold">Текст записи</h2>
+        <p className="mt-1 text-sm text-muted">Найди место, где звучит ответ, и послушай, что тебя запутало: часто говорящий сначала называет неверный вариант.</p>
+      </div>
+      {parts.map((p) => (
+        <details key={p.id} className="group rounded-2xl border border-line p-4 open:bg-line-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">
+            {`Part ${p.n}`}
+            <I.ChevronDown size={18} className="flex-none text-muted transition-transform group-open:rotate-180" />
+          </summary>
+          {p.map && <ListeningMap map={p.map} answers={mapAnswers} className="mt-3 rounded-2xl border border-line bg-surface p-3" />}
+          <div className="mt-3 space-y-2 text-[15px] leading-relaxed" translate="no">
+            {p.lines.map((l, i) => (
+              <p key={i} className={l.who === "Narrator" ? "italic text-muted" : ""}><b className="text-ink">{l.who}:</b> {l.text}</p>
+            ))}
+          </div>
+        </details>
+      ))}
+    </section>
   );
 }
 
@@ -225,7 +256,8 @@ function Review({ items }: { items: ReviewItem[] }) {
               <div className="mt-3 space-y-2 text-[15px] leading-relaxed">
                 {it.passage && <p className="whitespace-pre-line text-body">{it.passage}</p>}
                 {rest.join("\n").trim() && <p className="whitespace-pre-line font-semibold">{rest.join("\n")}</p>}
-                {it.choices && (
+                {/* Карта Listening: варианты — только буквы, показываем как вписанный ответ. */}
+                {it.choices && !it.choices.every((c) => c.length <= 1) && (
                   <ul className="space-y-1">
                     {it.choices.map((c, i) => (
                       <li key={i} className={L[i] === it.answer ? "font-bold text-green" : L[i] === it.given ? "text-red line-through" : ""}>
@@ -234,7 +266,7 @@ function Review({ items }: { items: ReviewItem[] }) {
                     ))}
                   </ul>
                 )}
-                {!it.choices && (
+                {(!it.choices || it.choices.every((c) => c.length <= 1)) && (
                   <p>
                     Твой ответ: <b className={it.correct ? "text-green" : "text-red"} translate="no">{it.given || "—"}</b> · Правильный: <b className="text-green">{it.answer}</b>
                   </p>

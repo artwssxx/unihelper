@@ -10,7 +10,7 @@ import { fmtDate } from "~/i18n/dates";
 
 // Что можно пройти и сколько это длится — из того же конфига, что у сайта (config/mocks.json, lib/mocks/scope.ts).
 
-export type SectionKey = NativeSection | "writing" | "speaking";
+export type SectionKey = NativeSection | "writing" | "speaking" | "listening";
 export type Tone = "blue" | "orange";
 
 export interface SectionDef {
@@ -47,6 +47,11 @@ export const SECTIONS: SectionDef[] = [
     facts: [`${RW.modules} модуля`, questionsWord(RW.questionsPerModule * RW.modules)], minutes: RW.minutesPerModule * RW.modules,
   },
   {
+    key: "listening", exam: "ielts", family: "IELTS", title: "Listening", glyph: "headphones", tone: "orange", native: false,
+    text: "4 части записи: разговор, монолог с картой, учебное обсуждение и лекция. Разные голоса и акценты.",
+    facts: ["4 части", questionsWord(40)], minutes: 32, minutesLabel: "≈32",
+  },
+  {
     key: "reading", exam: "ielts", family: "IELTS", title: "Reading", glyph: "book", tone: "orange", native: true,
     text: "3 академических текста: True/False/Not Given, заголовки, пропуски и выбор ответа.",
     facts: ["3 текста", questionsWord(RD.questions)], minutes: RD.minutes,
@@ -70,6 +75,7 @@ export const SECTION_TITLE: Record<Section, string> = {
   rw: "SAT · Reading & Writing",
   reading: "IELTS · Reading",
   writing: "IELTS · Writing",
+  listening: "IELTS · Listening",
 };
 
 export const topicName = (t: string) => DOMAIN_LABEL[t] ?? t;
@@ -128,6 +134,17 @@ export function partGroups(section: SectionKey): PartGroup[] {
         note: "Из разных текстов · около 20 мин",
         kind: "chips",
         options: TOPICS.reading!.map((t) => ({ id: scopeId({ kind: "topic", topic: t }), scope: { kind: "topic", topic: t }, title: t })),
+      },
+    ];
+  }
+  if (section === "listening") {
+    return [
+      { kind: "cards", options: [{ id: "full", scope: FULL, title: "Полный мок", sub: `4 части · ${questionsWord(40)} · около 30 мин` }] },
+      {
+        label: "Одна часть",
+        note: `${questionsWord(10)} · запись 4–8 мин`,
+        kind: "chips",
+        options: ([1, 2, 3, 4] as const).map((n) => ({ id: scopeId({ kind: "lpart", n }), scope: { kind: "lpart", n }, title: `Part ${n}` })),
       },
     ];
   }
@@ -231,6 +248,8 @@ export function fullMockLock(section: SectionKey, plan: "pro" | "free" | undefin
   const full = history.filter((h) => h.finishedAt.startsWith(month) && !h.part);
   if ((section === "math" || section === "rw") && full.filter((h) => h.exam === "sat").length >= limits.satMocksPerMonth)
     return `В Free — ${limits.satMocksPerMonth} полный SAT-мок в месяц, он уже пройден. Модуль или тема — без лимита.`;
+  if (section === "listening" && full.filter((h) => h.section === "listening").length >= limits.ieltsListeningPerMonth)
+    return `В Free — ${limits.ieltsListeningPerMonth} полный IELTS Listening в месяц, он уже пройден. Одна часть записи — без лимита.`;
   if (section === "reading" && full.filter((h) => h.section === "reading").length >= limits.ieltsReadingPerMonth)
     return `В Free — ${limits.ieltsReadingPerMonth} полный IELTS Reading в месяц, он уже пройден. Один текст или тип вопросов — без лимита.`;
   return null;
@@ -245,7 +264,7 @@ export function scoreText(h: MockHistoryItem): { main: string; sub?: string; bad
   return { main: "сдано" };
 }
 
-export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : "mic");
+export const glyphFor = (s: Section | "speaking"): GlyphName => (s === "math" ? "math" : s === "rw" ? "text" : s === "reading" ? "book" : s === "writing" ? "pen" : s === "listening" ? "headphones" : "mic");
 export const toneFor = (s: Section | "speaking"): Tone => (s === "math" || s === "rw" ? "blue" : "orange");
 
 export const shortDate = (iso: string) => fmtDate(iso, { day: "numeric", month: "short", timeZone: "Asia/Tashkent" });

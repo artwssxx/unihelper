@@ -93,7 +93,7 @@ function tests(p: Profile): AxisResult {
   take(p.sat, STRENGTH_RULES.tests.sat, SP.sat, `SAT ${p.sat}`);
   // Моки учитываются в силе профиля с пометкой, но не заменяют реальный балл.
   if (p.mockSat != null && (p.sat == null || p.mockSat > p.sat)) take(p.mockSat, STRENGTH_RULES.tests.sat, SP.sat, `SAT ≈ ${p.mockSat} по моку`);
-  if (p.mockIelts != null && (p.ielts == null || p.mockIelts > p.ielts)) take(p.mockIelts, STRENGTH_RULES.tests.ielts, SP.ielts, `IELTS Reading ≈ ${p.mockIelts} по моку`);
+  if (p.mockIelts != null && (p.ielts == null || p.mockIelts > p.ielts)) take(p.mockIelts, STRENGTH_RULES.tests.ielts, SP.ielts, `IELTS ≈ ${p.mockIelts} по моку (Reading и Listening)`);
   if (!parts.length) return { axis: "tests", level: 0, points: 0, note: "тесты ещё не сданы" };
   return { axis: "tests", level: best, points: Math.round(pts), note: parts.join(", ") };
 }
