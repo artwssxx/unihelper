@@ -510,6 +510,36 @@ html[data-lang]:not([data-tr]) body {
 }
 /* На синем фоне синяя кисточка не видна. */
 .fx-on-blue { --fx-tassel: #fff4ea; }
+
+/* ── Аватары участников (lib/avatars.ts, components/avatar): картинка, одинаковая в обеих темах и у всех зрителей.
+   Значения совпадают с AVATAR_HEX (приложение рисует ими) — сверяет lib/avatars.test.ts. ── */
+:root {
+  --av-fur: #ee7f4f;
+  --av-cream: #fff4ea;
+  --av-blush: #f6b496;
+  --av-ink: #111834;
+  --av-white: #ffffff;
+  --av-tongue: #f07a62;
+  --av-cap: #1d2750;
+  --av-capband: #111834;
+  --av-caphi: #2a3566;
+  --av-blue: #2f62e8;
+  --av-blue2: #2449b8;
+  --av-orange: #ee8a5c;
+  --av-orange2: #c9562a;
+  --av-green: #1f7a3d;
+  --av-green2: #17602f;
+  --av-indigo: #4b4ddb;
+  --av-indigo2: #3335b0;
+  --av-navy: #111834;
+  --av-red: #c4532a;
+  --av-red2: #9c3d1b;
+  --av-gold: #f6c45f;
+  --av-gold2: #e39a2e;
+  --av-sky: #a9b8ee;
+  --av-mint: #bfe8d2;
+  --av-peach: #fdebe2;
+}
 .fx { overflow: visible; }
 
 /* Всегда: моргает, иногда подмигивает, шевелит ушами, кисточка и хвост качаются, дышит. */

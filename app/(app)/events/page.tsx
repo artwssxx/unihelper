@@ -15,7 +15,10 @@ import OnlineForYou, { type OnlineKind } from "@/components/events/OnlineForYou"
 import EventText from "@/components/events/EventText";
 import ApplicationForm, { type MyApplication } from "@/components/events/ApplicationForm";
 import { applicationsOpen, canEdit, canWithdraw, STATUS_LABEL, STATUS_TONE, type ApplicationCfg } from "@/lib/eventForms";
-import { Calendar, Check, Close, Copy, External } from "@/components/icons";
+import { Calendar, Check, Close, Copy, External, UserPlus } from "@/components/icons";
+import InviteFriends from "@/components/events/InviteFriends";
+import UserAvatar from "@/components/avatar/UserAvatar";
+import { namesLine, type EventPerson, type FriendsOnEvents } from "@/lib/friends";
 import DateBadge, { TZ } from "@/components/ui/DateBadge";
 
 /** Бейдж даты ивента: начало (или «?»), последний день для многодневных. */
@@ -51,10 +54,15 @@ export default function EventsPage() {
   const [zoom, setZoom] = useState<EventItem | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [applyFor, setApplyFor] = useState<(EventItem & { application: ApplicationCfg }) | null>(null);
+  const [inviteFor, setInviteFor] = useState<EventItem | null>(null);
+  // Друзья на ивентах: кто позвал меня и кто из друзей записан (только друзья, /api/friends/events).
+  const [social, setSocial] = useState<FriendsOnEvents>({ invitedBy: {}, going: {} });
 
   // Ссылка из бота, уведомления или с главной (/events#ev-…): раскрыть описание этого ивента и подсветить карточку.
   // Ссылка на запись (/e/<id> → /events?ev=<id>&join=1): после входа и анкеты сразу открываем запись на этот ивент.
   const [joinId, setJoinId] = useState<string | null>(null);
+  // «Позвать друзей» по ссылке (/events?ev=<id>&invite=1 — кнопка на экране ивента в приложении).
+  const [inviteId, setInviteId] = useState<string | null>(null);
   useEffect(() => {
     const read = () => setFocus(decodeURIComponent(location.hash.slice(1)) || null);
     read();
@@ -63,6 +71,7 @@ export default function EventsPage() {
     if (isEventId(ev)) {
       setFocus(ev);
       if (sp.get("join") === "1") setJoinId(ev);
+      if (sp.get("invite") === "1") setInviteId(ev);
       // Параметры убираем: обновление страницы не должно снова открывать запись.
       history.replaceState(null, "", `/events#${ev}`);
     }
@@ -115,7 +124,19 @@ export default function EventsPage() {
       .catch(() => {})
       .finally(() => setLoaded((x) => ({ ...x, tickets: true })));
     loadApps();
+    apiFetch("/api/friends/events", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: FriendsOnEvents | null) => d && setSocial({ invitedBy: d.invitedBy ?? {}, going: d.going ?? {} }))
+      .catch(() => {});
   }, [user, loadApps]);
+  useEffect(() => {
+    if (!inviteId || !user) return;
+    // Пока контент из админки не пришёл, в ленте только ивенты из кода — ждём, пока ивент появится.
+    const e = EVENTS.find((x) => x.id === inviteId);
+    if (!e) return;
+    setInviteId(null);
+    if (canInvite(e)) setInviteFor(e);
+  }, [inviteId, user, EVENTS]);
   // Записи из бота: сервер знает о них, браузер — нет. Сервер важнее, если билет тот же или в браузере записи нет.
   const regs = useMemo(() => {
     const out: Record<string, EventRegistration> = { ...localRegs };
@@ -218,6 +239,7 @@ export default function EventsPage() {
                 {shownTags.map((t) => <li key={t} className="rounded-full bg-line-3 px-2.5 py-1 text-[12px] font-semibold text-body">{tagName(t)}</li>)}
               </ul>
             )}
+            <FriendsLine invitedBy={social.invitedBy[e.id]} going={social.going[e.id]} />
             <EventText text={eventDescription(e, lang)} defaultOpen={focus === e.id} />
             {e.registrationMode === "application" && e.application ? (
               <ApplicationBlock
@@ -260,7 +282,16 @@ export default function EventsPage() {
               )}
             </div>
             )}
-            <ShareLink id={e.id} />
+            {user && canInvite(e) ? (
+              <div className="mt-3 flex flex-wrap items-center gap-x-4">
+                <button type="button" onClick={() => setInviteFor(e)} className="inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary">
+                  <UserPlus size={15} /> Позвать друзей
+                </button>
+                <ShareLink id={e.id} compact />
+              </div>
+            ) : (
+              <ShareLink id={e.id} />
+            )}
           </div>
         </div>
       </article>
@@ -364,11 +395,39 @@ export default function EventsPage() {
         />
       )}
       {zoom?.cover && <CoverZoom e={zoom} onClose={() => setZoom(null)} />}
+      {inviteFor && <InviteFriends e={inviteFor} onClose={() => setInviteFor(null)} />}
     </div>
   );
 }
 
 const anyFilterBesidesMine = (type: string, tag: string) => type !== "all" || tag !== "all";
+/** Позвать друзей можно на настоящий ивент, который ещё не закончился. */
+const canInvite = (e: EventItem) => !isExample(e) && (eventEndMs(e) ?? Infinity) >= Date.now();
+
+/** Друзья на ивенте: кто позвал и кто из друзей записан — аватарами и именами. */
+function FriendsLine({ invitedBy, going }: { invitedBy?: EventPerson[]; going?: EventPerson[] }) {
+  const rows = [
+    invitedBy?.length ? { label: "Зовёт тебя", people: invitedBy } : null,
+    going?.length ? { label: "Из друзей идут", people: going } : null,
+  ].filter(Boolean) as { label: string; people: EventPerson[] }[];
+  if (!rows.length) return null;
+  return (
+    <div className="mt-3 space-y-1.5">
+      {rows.map((r) => (
+        <div key={r.label} className="flex items-center gap-2 text-[13px]">
+          <span className="flex flex-none -space-x-2">
+            {r.people.slice(0, 3).map((p) => (
+              <UserAvatar key={p.userId} avatar={p.avatar} name={p.name} size={24} className="ring-2 ring-[var(--surface)]" />
+            ))}
+          </span>
+          <span className="min-w-0 text-body">
+            <span className="font-semibold">{r.label}:</span> <span translate="no">{namesLine(r.people.map((p) => p.name))}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Тип ленты → вид онлайн-ивента, чтобы один фильтр работал для обоих блоков. */
 function onlineKind(type: string): OnlineKind {
@@ -582,7 +641,7 @@ function ApplicationBlock({ e, app, attended, ticket, onApply, onTicket, onChang
 }
 
 /** Ссылка на ивент для друзей и чатов: без входа откроется регистрация, после неё — запись на этот ивент. */
-function ShareLink({ id }: { id: string }) {
+function ShareLink({ id, compact }: { id: string; compact?: boolean }) {
   const [done, setDone] = useState(false);
   async function copy() {
     const url = eventShareUrl(SITE_URL, id);
@@ -594,9 +653,9 @@ function ShareLink({ id }: { id: string }) {
     } catch {}
   }
   return (
-    <button type="button" onClick={copy} className="mt-3 inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary">
+    <button type="button" onClick={copy} className={`${compact ? "" : "mt-3 "}inline-flex min-h-9 items-center gap-1.5 text-sm font-bold text-primary`}>
       {done ? <Check size={15} /> : <Copy size={15} />}
-      {done ? "Ссылка скопирована" : "Поделиться ссылкой на ивент"}
+      {done ? "Ссылка скопирована" : compact ? "Ссылка на ивент" : "Поделиться ссылкой на ивент"}
     </button>
   );
 }

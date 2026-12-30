@@ -26,6 +26,8 @@ export interface PublicProfile {
   bio: string;
   skills: string[];
   lookingFor: string;
+  /** Аватар: id готового рисунка или адрес фото (lib/avatars.ts); нет — буквы имени. */
+  avatar?: string | null;
 }
 
 export interface Post {
@@ -59,6 +61,8 @@ export interface ChatSummary {
   kind: "direct" | "org";
   title: string;
   peerId: string | null;
+  /** Аватар собеседника (личный чат). */
+  peerAvatar?: string | null;
   lastMessage: string | null;
   lastMessageAt: string;
   unread: number;

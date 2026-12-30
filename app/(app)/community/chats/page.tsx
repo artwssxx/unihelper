@@ -73,7 +73,7 @@ function Chats() {
                     {c.kind === "org" ? (
                       <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-line-3 text-body"><I.Users size={18} /></span>
                     ) : (
-                      <Avatar name={c.title} />
+                      <Avatar name={c.title} avatar={c.peerAvatar} />
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">

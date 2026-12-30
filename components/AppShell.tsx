@@ -17,6 +17,8 @@ import TgTabBar from "@/components/tg/TgTabBar";
 import { useWinter } from "@/lib/useSeason";
 import { useNotifications } from "@/lib/useNotifications";
 import { useTgMode } from "@/lib/telegramApp";
+import UserAvatar from "@/components/avatar/UserAvatar";
+import { useMyAvatar } from "@/lib/useAvatar";
 
 type NavItem = { href: string; label: string; icon: (p: { size?: number; className?: string }) => React.ReactNode };
 
@@ -56,6 +58,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/assistant", label: "AI Advisor", icon: I.Spark },
       { href: "/community", label: "Комьюнити", icon: I.Users },
+      { href: "/community/friends", label: "Друзья", icon: I.UserPlus },
       { href: "/notifications", label: "Уведомления", icon: I.Bell },
     ],
   },
@@ -84,10 +87,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const store = useStore();
   const { user, ready } = useAuth();
   const { unread } = useNotifications();
+  const myAvatar = useMyAvatar();
   const [open, setOpen] = useState(false);
   // В Telegram Mini App кабинет выглядит как приложение: своя нижняя панель и «Ещё» вместо бокового меню и бургера.
   const tg = useTgMode();
-  const current = ALL.find((n) => path === n.href || path.startsWith(n.href + "/"));
+  // Раздел — по самому длинному совпадению адреса (/community/friends — «Друзья», а не «Комьюнити»).
+  const current = ALL.filter((n) => path === n.href || path.startsWith(n.href + "/")).sort((a, b) => b.href.length - a.href.length)[0];
   // Заголовок вкладки браузера — по разделу, чтобы вкладки и история различались.
   // Next подставляет <title> из метаданных позже (потоком) и перетирает наш — следим за <head> и возвращаем свой.
   useEffect(() => {
@@ -204,13 +209,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             {ready && !user && (
               <Link href={`/login?next=${encodeURIComponent(path)}`} className="btn-secondary px-4 py-2.5 text-sm">Войти</Link>
             )}
-            <Link
-              href="/profile"
-              aria-label="Профиль"
-              className="member-only flex h-11 w-11 items-center justify-center rounded-full font-extrabold text-white"
-              style={{ background: "var(--grad)" }}
-            >
-              {initials(user?.name ?? store?.contact?.fullName ?? user?.email ?? undefined)}
+            <Link href="/profile" aria-label="Профиль" className="member-only flex h-11 w-11 items-center justify-center rounded-full">
+              <UserAvatar avatar={myAvatar?.avatar} name={user?.name ?? store?.contact?.fullName ?? user?.email ?? "UH"} size={44} />
             </Link>
           </div>
         </header>

@@ -27,6 +27,7 @@ import { TicketSheet } from "~/features/events/TicketSheet";
 import { cancelRegistration, loadRegs, useEventRegs, withdrawApplication, type EventRegistration, type Regs } from "~/features/events/regs";
 import { eventPhase, isExample } from "~/features/events/when";
 import { SITE } from "~/lib/config";
+import { openSite } from "~/lib/nav";
 import { useData } from "~/lib/data";
 import { useTheme } from "~/theme/ThemeProvider";
 import { Button } from "~/ui/Button";
@@ -258,6 +259,16 @@ export default function EventScreen() {
               <View style={{ flex: 1 }}>
                 <Txt v="title" color="accent">Добавить в календарь</Txt>
                 <Txt v="tiny" color="faint">Откроется календарь телефона — проверь и сохрани</Txt>
+              </View>
+            </Press>
+          )}
+          {ph.phase !== "past" && !isExample(e) && (
+            // Друзья — раздел сайта внутри приложения: список друзей с галочками, уведомление и сообщение в бот каждому.
+            <Press onPress={() => openSite(`/events?ev=${encodeURIComponent(e.id)}&invite=1`, "Позвать друзей")} haptic="select" scale={0.98} accessibilityRole="button" style={[styles.share, { borderColor: t.line2, backgroundColor: t.fill }]}>
+              <Icon name="people" size={18} color={t.accent} />
+              <View style={{ flex: 1 }}>
+                <Txt v="title" color="accent">Позвать друзей</Txt>
+                <Txt v="tiny" color="faint">Друзьям из UniHelper придёт приглашение</Txt>
               </View>
             </Press>
           )}

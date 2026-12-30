@@ -8,6 +8,7 @@ const MAP: Record<Key, (p: { size?: number; className?: string }) => React.React
   users: I.Users, bell: I.Bell, user: I.User, coin: I.Coin, card: I.Card, family: I.Family,
   compass: I.Compass,
   chat: I.Chat,
+  friends: I.UserPlus,
 };
 
 export default function TgIcon({ name, size = 20, className }: { name: Key; size?: number; className?: string }) {

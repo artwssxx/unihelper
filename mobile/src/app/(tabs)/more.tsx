@@ -1,15 +1,15 @@
 import Constants from "expo-constants";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
-import { useMemo } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
 import { Alert, Linking, StyleSheet, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { scoreProfile } from "@/lib/scoring/strength";
 import { useAuth } from "~/lib/auth";
 import { useCoins } from "~/lib/coins";
 import { SITE, SOCIAL } from "~/lib/config";
-import { clearData, refresh, useData } from "~/lib/data";
+import { api, clearData, refresh, useData } from "~/lib/data";
 import { S, go, openSite, type Section } from "~/lib/nav";
 import { useTheme, type Mode } from "~/theme/ThemeProvider";
 import { Card } from "~/ui/Card";
@@ -18,18 +18,18 @@ import { Press } from "~/ui/Press";
 import { Screen } from "~/ui/Screen";
 import { Segmented } from "~/ui/Segmented";
 import { Txt } from "~/ui/Txt";
+import { Avatar } from "~/ui/Avatar";
 import { ReminderSettingsCard } from "~/features/reminders/Settings";
 import { ConsentRow } from "~/features/analytics/ConsentRow";
 import { LANG_OPTIONS, setLang, tr, trf, useLang, type Lang } from "~/i18n";
 import { fmtDate as fmtLang } from "~/i18n/dates";
 
-const initials = (s: string) => s.split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
 const fmtDate = (iso: string) => fmtLang(iso, { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 
 const GROUPS: { title: string; items: Section[] }[] = [
   { title: "Поступление", items: [S.plan, S.programs, S.career, S.unis, S.compare, S.essays, S.activities, S.appReview, S.portfolio] },
   { title: "Учёба", items: [S.mocks, S.lessons, S.flash, S.review, S.notes, S.speaking, S.interview, S.report] },
-  { title: "Школа и сообщество", items: [S.diary, S.events, S.applications, S.community, S.notifications] },
+  { title: "Школа и сообщество", items: [S.diary, S.events, S.applications, S.community, S.friends, S.notifications] },
   { title: "Аккаунт", items: [S.quiz, S.profile, S.coins, S.parent] },
 ];
 
@@ -43,6 +43,13 @@ export default function More() {
   const name = me?.data.contact?.fullName || me?.user.name || me?.user.email || tr("Ученик");
   const pro = me?.plan === "pro";
   const score = useMemo(() => (me?.data.profile ? scoreProfile(me.data.profile).score : null), [me]);
+  // Аватар — выбор на сайте (/api/me/avatar): рисунок, фото из Telegram или буквы. Вернулись с экрана выбора — обновляем.
+  const [avatar, setAvatar] = useState<string | null>(null);
+  useFocusEffect(useCallback(() => {
+    let off = false;
+    api("/api/me/avatar").then((r) => (r.ok ? r.json() : null)).then((j: { avatar?: string | null } | null) => { if (!off && j) setAvatar(j.avatar ?? null); }).catch(() => {});
+    return () => { off = true; };
+  }, []));
   const out = () => Alert.alert(tr("Выйти из аккаунта?"), tr("Данные останутся в аккаунте — войдёшь снова, и всё будет на месте."), [
     { text: tr("Отмена"), style: "cancel" },
     { text: tr("Выйти"), style: "destructive", onPress: async () => { await signOut(); await clearData(); } },
@@ -52,7 +59,10 @@ export default function More() {
       <Animated.View entering={FadeInDown.duration(450)}>
         <Card enamel="navy" style={{ gap: 16 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-            <LinearGradient colors={["#ffb38a", "#ee7f4f"]} style={styles.ava}><Txt v="h3" style={{ color: "#14214d" }}>{initials(name)}</Txt></LinearGradient>
+            <Press onPress={() => openSite("/profile?avatar=1", "Аватар")} haptic="select" accessibilityLabel="Сменить аватар" style={styles.ava}>
+              <Avatar avatar={avatar} name={name} size={58} />
+              <View style={styles.avaPen}><Icon name="pen" size={12} color="#2f62e8" /></View>
+            </Press>
             <View style={{ flex: 1 }}>
               <Txt v="h3" color="white" numberOfLines={1} noTranslate>{name}</Txt>
               <Txt v="tiny" style={{ color: "rgba(255,255,255,0.65)" }} numberOfLines={1}>{me?.user.email ?? ""}</Txt>
@@ -155,7 +165,8 @@ function Row({ icon, text, sub, onPress, last, danger, web }: { icon: IconName; 
 }
 
 const styles = StyleSheet.create({
-  ava: { width: 58, height: 58, borderRadius: 29, alignItems: "center", justifyContent: "center" },
+  ava: { width: 58, height: 58, borderRadius: 29 },
+  avaPen: { position: "absolute", right: -2, bottom: -2, width: 22, height: 22, borderRadius: 11, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#14214d" },
   edit: { width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.12)" },
   stat: { flex: 1, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.08)", paddingVertical: 10, paddingHorizontal: 12, gap: 2 },
   pro: { flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 24, padding: 16, paddingLeft: 96, minHeight: 84, overflow: "hidden" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import UserAvatar from "@/components/avatar/UserAvatar";
 import * as I from "@/components/icons";
 import { apiFetch } from "@/lib/auth";
 import { gradeLabel, type PublicProfile } from "@/lib/community";
@@ -27,17 +28,9 @@ export function personMeta(p: PublicProfile): string {
   return [gradeLabel(p.grade), p.city, majorLabel(p.major)].filter(Boolean).join(" · ");
 }
 
-export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
-  const ini = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "U";
-  return (
-    <span
-      aria-hidden
-      className="inline-flex flex-none items-center justify-center rounded-full font-extrabold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.38, background: "var(--grad)" }}
-    >
-      {ini}
-    </span>
-  );
+/** Аватар участника: выбранный рисунок или фото (avatar из карточки), иначе буквы имени. */
+export function Avatar({ name, avatar, size = 40 }: { name: string; avatar?: string | null; size?: number }) {
+  return <UserAvatar avatar={avatar} name={name} size={size} />;
 }
 
 export function Chips({ items, tone = "neutral" }: { items: string[]; tone?: "neutral" | "primary" }) {

@@ -9,6 +9,7 @@ describe("своя аналитика: адреса", () => {
     expect(sanitizePath("/join/AB12CD")).toBe("/join/[code]");
     expect(sanitizePath("/cert/UH-1234-ABCD")).toBe("/cert/[code]");
     expect(sanitizePath("/r/xYz123")).toBe("/r/[code]");
+    expect(sanitizePath("/f/K7M2Q9XA")).toBe("/f/[code]");
     expect(sanitizePath("/flashcards/my-deck-9f2")).toBe("/flashcards/[id]");
     expect(sanitizePath("/flashcards/new")).toBe("/flashcards/new");
   });

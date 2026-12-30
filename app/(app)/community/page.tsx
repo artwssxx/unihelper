@@ -13,9 +13,13 @@ import { ORG_KINDS, plural, POST_KINDS, type ChatSummary, type Org, type Post, t
 import { MAJORS } from "@/lib/profileConst";
 import { t } from "@/lib/i18n/ru";
 import { useProfile } from "@/lib/useProfile";
+import { useMyAvatar } from "@/lib/useAvatar";
+import Friends from "@/components/community/Friends";
+import { relationOf, type FriendsState, type Relation } from "@/lib/friends";
 
 type Me = { profile: (PublicProfile & { visible: boolean; hiddenByAdmin: boolean }) | null; blocked: string[] };
-type Tab = "posts" | "people" | "orgs";
+type Tab = "posts" | "people" | "friends" | "orgs";
+const TABS: Tab[] = ["posts", "people", "friends", "orgs"];
 
 export default function CommunityPage() {
   const { ready, enabled, user } = useAuth();
@@ -25,6 +29,12 @@ export default function CommunityPage() {
   const [tab, setTab] = useState<Tab>("posts");
   const [editing, setEditing] = useState(false);
   const [unread, setUnread] = useState(0);
+  const myAvatar = useMyAvatar();
+  // Вкладка из адреса (/community?tab=people — например, из пустого списка друзей).
+  useEffect(() => {
+    const t = new URLSearchParams(location.search).get("tab") as Tab | null;
+    if (t && TABS.includes(t)) setTab(t);
+  }, []);
 
   const loadMe = useCallback(async () => {
     const r = await api<Me>("/api/community/me");
@@ -61,7 +71,7 @@ export default function CommunityPage() {
         <QuickCard me={me} onCreated={loadMe} onEdit={() => setEditing(true)} />
       ) : me?.profile ? (
         <div className="card flex flex-wrap items-center gap-4">
-          <Avatar name={me.profile.name} size={48} />
+          <Avatar name={me.profile.name} avatar={myAvatar?.avatar} size={48} />
           <div className="min-w-0 flex-1">
             <div translate="no" className="font-extrabold">{me.profile.name}</div>
             <div className="text-sm text-muted">{personMeta(me.profile) || "Карточка участника"}</div>
@@ -75,14 +85,14 @@ export default function CommunityPage() {
       <SafetyNote />
 
       <div className="tabs-row" role="tablist" aria-label="Разделы комьюнити">
-        {([["posts", "Проекты и вопросы"], ["people", "Люди"], ["orgs", "Организации"]] as const).map(([id, label]) => (
+        {([["posts", "Проекты и вопросы"], ["people", "Люди"], ["friends", "Друзья"], ["orgs", "Организации"]] as const).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} className="chip whitespace-nowrap px-4 py-2" data-on={tab === id} onClick={() => setTab(id)}>
             {label}
           </button>
         ))}
       </div>
 
-      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} onPeople={() => setTab("people")} /> : tab === "people" ? <People /> : <Orgs hasProfile={Boolean(me.profile)} />)}
+      {me && (tab === "posts" ? <Posts hasProfile={Boolean(me.profile)} onPeople={() => setTab("people")} /> : tab === "people" ? <People hasProfile={Boolean(me.profile)} /> : tab === "friends" ? <Friends key={me.profile ? "card" : "none"} /> : <Orgs hasProfile={Boolean(me.profile)} />)}
     </div>
   );
 }
@@ -139,6 +149,7 @@ const saveCard = (f: CardDraft) =>
 /** Нет карточки — короткий блок вместо формы из 8 полей: данные из анкеты уже подставлены. */
 function QuickCard({ me, onCreated, onEdit }: { me: Me; onCreated: () => void; onEdit: () => void }) {
   const d = useCardDraft(me);
+  const myAvatar = useMyAvatar();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const meta = personMeta({ grade: d.grade, city: d.city || null, major: d.major || null } as PublicProfile);
@@ -153,7 +164,7 @@ function QuickCard({ me, onCreated, onEdit }: { me: Me; onCreated: () => void; o
   }
   return (
     <section className="card flex flex-wrap items-center gap-4" aria-labelledby="quickT">
-      <Avatar name={d.name || "U"} size={48} />
+      <Avatar name={d.name || "U"} avatar={myAvatar?.avatar} size={48} />
       <div className="min-w-0 flex-[1_1_240px]">
         <h2 id="quickT" className="text-lg font-extrabold">Создай карточку участника</h2>
         <p className="mt-0.5 text-sm text-body">
@@ -345,7 +356,7 @@ function Posts({ hasProfile, onPeople }: { hasProfile: boolean; onPeople: () => 
                 </div>
               )}
               <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line-3 pt-3">
-                {p.author && <Avatar name={p.author.name} size={32} />}
+                {p.author && <Avatar name={p.author.name} avatar={p.author.avatar} size={32} />}
                 <div className="min-w-0 flex-1 text-sm">
                   <div className="truncate font-bold" translate={p.author ? "no" : undefined}>{p.author?.name ?? "Участник"}</div>
                   <div className="truncate text-xs text-muted">{p.author ? personMeta(p.author) : ""}</div>
@@ -370,12 +381,13 @@ function Posts({ hasProfile, onPeople }: { hasProfile: boolean; onPeople: () => 
   );
 }
 
-function People() {
+function People({ hasProfile }: { hasProfile: boolean }) {
   const [q, setQ] = useState("");
   const [major, setMajor] = useState("");
   const [items, setItems] = useState<(PublicProfile & { me: boolean })[] | null>(null);
   const [blocked, setBlocked] = useState<string[]>([]);
   const { start, err } = useStartChat();
+  const friends = useFriendRelations();
 
   useEffect(() => {
     const tm = setTimeout(async () => {
@@ -400,7 +412,7 @@ function People() {
           {MAJORS.map((m) => <option key={m} value={m}>{t.majors[m]}</option>)}
         </select>
       </div>
-      {err && <p className="text-sm font-semibold text-red">{err}</p>}
+      {(err || friends.err) && <p className="text-sm font-semibold text-red">{err || friends.err}</p>}
       {items === null ? (
         <p className="text-muted">Загрузка…</p>
       ) : list.length === 0 ? (
@@ -415,7 +427,7 @@ function People() {
           {list.map((p) => (
             <article key={p.userId} className="card flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <Avatar name={p.name} size={44} />
+                <Avatar name={p.name} avatar={p.avatar} size={44} />
                 <div className="min-w-0">
                   <div className="truncate font-extrabold"><span translate="no">{p.name}</span>{p.me ? <span className="ml-1.5 text-xs font-semibold text-muted">это ты</span> : null}</div>
                   <div className="truncate text-xs text-muted">{personMeta(p)}</div>
@@ -427,6 +439,7 @@ function People() {
               {!p.me && (
                 <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line-3 pt-3">
                   <button className="btn-primary px-3.5 py-2 text-sm" onClick={() => start(p.userId)}>Написать</button>
+                  {hasProfile && <FriendButton rel={friends.relation(p.userId)} busy={friends.busy === p.userId} onAct={(a) => friends.act(a, p.userId)} />}
                   <ReportButton type="profile" id={p.userId} />
                   <button className="inline-flex min-h-9 items-center text-xs font-bold text-muted hover:text-red" onClick={() => block(p.userId)}>Заблокировать</button>
                 </div>
@@ -524,5 +537,48 @@ function Orgs({ hasProfile }: { hasProfile: boolean }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Кто мне кто из людей в комьюнити (для кнопки «В друзья» на карточке). До миграции друзей кнопки нет. */
+function useFriendRelations() {
+  const [st, setSt] = useState<FriendsState | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const load = useCallback(async () => {
+    const r = await api<FriendsState>("/api/friends");
+    setSt(r.ok ? r.data : null);
+  }, []);
+  useEffect(() => {
+    void load();
+  }, [load]);
+  const relation = (id: string): Relation | null => {
+    if (!st) return null;
+    if (st.friends.some((p) => p.userId === id)) return "friends";
+    if (st.outgoing.some((p) => p.userId === id)) return "outgoing";
+    if (st.incoming.some((p) => p.userId === id)) return "incoming";
+    return relationOf(null, "me", id);
+  };
+  async function act(action: "request" | "accept", userId: string) {
+    setBusy(userId);
+    setErr(null);
+    const r = await api("/api/friends", { method: "POST", json: { action, userId } });
+    setBusy(null);
+    if (!r.ok) setErr(r.data.message ?? "Не получилось. Попробуй ещё раз.");
+    else track(action === "request" ? "friend_request" : "friend_accept", { source: "card" });
+    await load();
+  }
+  return { relation, act, busy, err };
+}
+
+function FriendButton({ rel, busy, onAct }: { rel: Relation | null; busy: boolean; onAct: (a: "request" | "accept") => void }) {
+  if (!rel || rel === "self") return null;
+  if (rel === "friends") return <span className="pill gap-1 bg-green-soft text-green"><I.Check size={12} /> в друзьях</span>;
+  if (rel === "outgoing") return <span className="text-xs font-semibold text-muted">заявка отправлена</span>;
+  if (rel === "incoming") return <button className="btn-secondary px-3.5 py-2 text-sm" disabled={busy} onClick={() => onAct("accept")}>Принять в друзья</button>;
+  return (
+    <button className="btn-secondary px-3.5 py-2 text-sm" disabled={busy} onClick={() => onAct("request")}>
+      <I.UserPlus size={15} /> В друзья
+    </button>
   );
 }

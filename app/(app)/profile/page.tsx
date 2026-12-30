@@ -23,6 +23,9 @@ import type { Profile } from "@/lib/types";
 import { useProfile } from "@/lib/useProfile";
 import Link from "next/link";
 import { apiFetch, useAuth, usePlan } from "@/lib/auth";
+import AvatarPicker from "@/components/avatar/AvatarPicker";
+import UserAvatar from "@/components/avatar/UserAvatar";
+import { useMyAvatar } from "@/lib/useAvatar";
 
 const LEVELS = [
   { v: "none", label: "Пока нет" }, { v: "school", label: "Школа" }, { v: "city", label: "Город / область" },
@@ -34,7 +37,7 @@ export default function ProfilePage() {
   const [draft, setDraft] = useState<Profile | null>(null);
   const [saved, setSaved] = useState(false);
   if (profile === undefined) return null;
-  if (profile === null) return (<div className="space-y-5"><NeedProfile /><AccountCard /><TelegramCard /></div>);
+  if (profile === null) return (<div className="space-y-5"><NeedProfile /><AvatarCard /><AccountCard /><TelegramCard /></div>);
   const p = draft ?? store!.profile!;
   const s = scoreProfile(profile);
   const set = (patch: Partial<Profile>) => { setDraft({ ...p, ...patch }); setSaved(false); };
@@ -66,6 +69,8 @@ export default function ProfilePage() {
         </div>
         <StrengthCard s={s} cta={false} className="flex-[1.4_1_460px]" />
       </section>
+
+      <AvatarCard />
 
       <section className="card space-y-5">
         <h2 className="m-0 text-xl font-extrabold">Данные анкеты</h2>
@@ -199,6 +204,31 @@ export default function ProfilePage() {
       <LocalDataCard />
       <DeleteAccount />
     </div>
+  );
+}
+
+/** Аватар: виден в шапке, в комьюнити, у друзей и в приглашениях на ивенты. */
+function AvatarCard() {
+  const { user } = useAuth();
+  const { store } = useProfile();
+  const me = useMyAvatar();
+  // Из приложения и мини-приложения («Сменить аватар») — сразу к выбору.
+  useEffect(() => {
+    if (user && new URLSearchParams(location.search).get("avatar") === "1") requestAnimationFrame(() => document.getElementById("avatar")?.scrollIntoView({ block: "start" }));
+  }, [user]);
+  if (!user) return null;
+  const name = store?.contact?.fullName || user.name || user.email || "Ученик";
+  return (
+    <section id="avatar" className="card scroll-mt-24 space-y-4" aria-labelledby="avatarT">
+      <div className="flex items-center gap-4">
+        <UserAvatar avatar={me?.avatar} name={name} size={64} />
+        <div className="min-w-0">
+          <h2 id="avatarT" className="m-0 text-lg font-extrabold">Аватар</h2>
+          <p className="mt-1 text-sm text-body">Его видят в шапке, в комьюнити, у друзей и в приглашениях на ивенты.</p>
+        </div>
+      </div>
+      <AvatarPicker name={name} />
+    </section>
   );
 }
 

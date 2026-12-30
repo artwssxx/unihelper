@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import * as I from "@/components/icons";
 import LangSwitch from "@/components/LangSwitch";
-import { initials } from "@/components/AppShell";
+import AvatarPicker from "@/components/avatar/AvatarPicker";
+import UserAvatar from "@/components/avatar/UserAvatar";
 import TgIcon from "@/components/tg/TgIcon";
 import { useAuth, usePlan } from "@/lib/auth";
 import { scoreProfile } from "@/lib/scoring/strength";
@@ -16,6 +17,7 @@ import { tgMoreGroups, type TgThemeMode } from "@/lib/tgShell";
 import { useCoins } from "@/lib/useCoins";
 import { useNotifications } from "@/lib/useNotifications";
 import { useProfile } from "@/lib/useProfile";
+import { useMyAvatar } from "@/lib/useAvatar";
 
 // «Ещё» — как экран приложения (mobile/src/app/(tabs)/more.tsx): кто я (сила профиля, UniCoins, уровень), тариф,
 // все разделы по группам, оформление, язык и ссылки. Вкладка нижней панели в Telegram; вне его — обычный список разделов.
@@ -31,14 +33,24 @@ export default function MoreScreen() {
   const tg = useTgMode();
   const name = store?.contact?.fullName || user?.name || user?.email || "Ученик";
   const score = profile ? scoreProfile(profile).score : null;
+  const myAvatar = useMyAvatar();
+  const [picking, setPicking] = useState(false);
 
   return (
     <div className="mx-auto max-w-[640px] space-y-5">
       <section className="tg-in grad-card rounded-[24px] p-5">
         <div className="flex items-center gap-3.5">
-          <span className="flex h-[58px] w-[58px] flex-none items-center justify-center rounded-full bg-[var(--nt-acc)] text-xl font-extrabold text-[var(--nt-on-acc)]">
-            {initials(name)}
-          </span>
+          <button
+            type="button"
+            onClick={() => { tgHaptic("select"); setPicking(true); }}
+            aria-label="Сменить аватар"
+            className="tg-press relative flex-none rounded-full"
+          >
+            <UserAvatar avatar={myAvatar?.avatar} name={name} size={58} />
+            <span className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--inv)] bg-surface-solid text-primary" aria-hidden>
+              <I.Pen size={12} />
+            </span>
+          </button>
           <div className="min-w-0 flex-1">
             <div className="truncate text-lg font-extrabold" translate="no">{name}</div>
             {user?.email && <div className="truncate text-xs text-navy-text" translate="no">{user.email}</div>}
@@ -116,6 +128,34 @@ export default function MoreScreen() {
       </section>
 
       <Link href="/privacy" className="mx-auto flex min-h-9 w-fit items-center px-2 text-xs text-soft">UniHelper · Конфиденциальность</Link>
+      {picking && <AvatarSheet name={name} onClose={() => setPicking(false)} />}
+    </div>
+  );
+}
+
+/** Лист выбора аватара (как нижний лист в приложении): рисунки, фото из Telegram, буквы имени. */
+function AvatarSheet({ name, onClose }: { name: string; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(10,14,28,.5)] sm:items-center sm:p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal
+        aria-labelledby="avT"
+        className="max-h-[88vh] w-full max-w-[560px] space-y-4 overflow-y-auto rounded-t-[26px] bg-surface-solid p-5 pb-[calc(20px+env(safe-area-inset-bottom))] sm:rounded-[26px]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="avT" className="text-xl font-extrabold">Аватар</h2>
+          <button className="flex h-10 w-10 items-center justify-center rounded-xl text-muted" aria-label="Закрыть" onClick={onClose}><I.Close size={18} /></button>
+        </div>
+        <AvatarPicker name={name} />
+        <button className="btn-primary w-full" onClick={onClose}>Готово</button>
+      </div>
     </div>
   );
 }

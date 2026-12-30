@@ -220,3 +220,7 @@ export const Refresh = ({ size = 18, className, color }: P) => (
 export const Compass = ({ size = 18, className, color }: P) => (
   <svg {...base(size, color, className)}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2z" /></svg>
 );
+/** Добавить в друзья / «Друзья». */
+export const UserPlus = ({ size = 18, className, color }: P) => (
+  <svg {...base(size, color, className)}><circle cx="10" cy="8" r="4" /><path d="M3 21c1.4-4 4.2-6 7-6 1.7 0 3.3.6 4.6 1.8" /><path d="M19 13v7M15.5 16.5h7" /></svg>
+);
