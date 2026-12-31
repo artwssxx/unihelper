@@ -21,6 +21,7 @@ import { getContent } from "./contentStore";
 import { takeQuota } from "./rateLimit";
 import { supabaseAdmin } from "./supabase";
 import { send, sendLong, tg } from "./tgBot";
+import { munsGroupMessage } from "./tgMuns";
 
 // Бот в группах и каналах: учёт актива и рейтинг (с защитой от спама), приветствие и капча новичков, модерация
 // (/warn, /unwarn, /mute, /unmute, /ban), личные ссылки-приглашения и учёт приглашённых, ответы Юни (/ask), лента ивентов.
@@ -474,6 +475,10 @@ async function groupCommand(db: Db, g: GroupRow, s: GroupSettings, m: TgMessage,
       if (!list.length) return void (await reply(chatId, m.message_id, "Ближайших ивентов пока нет."));
       const text = ["<b>Ближайшие ивенты UniHelper</b>", "", ...list.map((e, i) => `${i + 1}. <a href="${eventShareUrl(SITE_URL, e.id)}">${escapeHtml(e.title)}</a> — ${escapeHtml(whenText(e))}`)].join("\n");
       return void (await reply(chatId, m.message_id, text, BOT ? { inline_keyboard: [[{ text: "Все ивенты и запись", url: `https://t.me/${BOT}?start=events` }]] } : undefined));
+    }
+    case "muns": case "mun": {
+      const r = await munsGroupMessage();
+      return void (await reply(chatId, m.message_id, r.text, r.keyboard));
     }
     case "help": case "start":
       return void (await reply(chatId, m.message_id, GROUP_HELP));

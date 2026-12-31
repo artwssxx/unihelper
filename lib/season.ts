@@ -28,8 +28,9 @@ export function parseSeason(v: unknown): Season {
   return { winter: b("winter"), snow: b("snow"), garland: b("garland"), caps: b("caps"), decor: b("decor"), greeting: b("greeting") };
 }
 
-/** Страницы без украшений: мок-экзамен (ничего не должно отвлекать), админка, бланк сертификата, опубликованное портфолио. */
-const QUIET = [/^\/mocks\/run(\/|$)/, /^\/admin(\/|$)/, /^\/cert\//, /^\/p\//];
+/** Страницы без украшений: мок-экзамен (ничего не должно отвлекать), админка, бланк сертификата, опубликованное портфолио,
+ * пульт чеира uniMUNs и экран проектора. */
+const QUIET = [/^\/mocks\/run(\/|$)/, /^\/admin(\/|$)/, /^\/cert\//, /^\/p\//, /^\/muns\/chair\/[^/]+/];
 export function seasonAllowed(path: string): boolean {
   return !QUIET.some((r) => r.test(path));
 }

@@ -96,6 +96,7 @@ export const COMMANDS = [
   { command: "remind", description: "Напоминание об уроках на завтра" },
   { command: "events", description: "Ивенты: смотреть и записываться" },
   { command: "subscribe", description: "Новые ивенты по направлениям" },
+  { command: "muns", description: "MUNы: список и напоминания о дедлайнах" },
   { command: "plan", description: "Шаги на этот месяц" },
   { command: "mocks", description: "Мои моки SAT и IELTS" },
   { command: "notify", description: "Включить или выключить напоминания" },
@@ -111,6 +112,7 @@ export const GROUP_COMMANDS = [
   { command: "ask", description: "Вопрос Юни о поступлении" },
   { command: "forget", description: "Юни забудет, что я о себе рассказал(а)" },
   { command: "events", description: "Ближайшие ивенты" },
+  { command: "muns", description: "Ближайшие MUNы" },
   { command: "help", description: "Что умеет бот" },
 ];
 export const GROUP_ADMIN_COMMANDS = [
@@ -180,6 +182,7 @@ export function welcomeText(name?: string): string {
     "• /plan — шаги на этот месяц, /mocks — последние моки;",
     "• /schedule, /homework, /gpa — расписание, домашка и оценки из eMaktab или EMIS;",
     "• /events — ивенты и запись, /subscribe — новые ивенты по направлениям;",
+    "• /muns — ближайшие MUNы (Model UN) и напоминания о дедлайнах регистрации;",
     "• напиши вопрос обычным сообщением — ответит AI Advisor по твоему профилю.",
     "",
     "Все команды — /help. Суммы и сроки грантов всегда сверяй на официальных сайтах.",
@@ -197,6 +200,7 @@ export const HELP_TEXT = [
   "/remind — напоминание об уроках на завтра вкл/выкл",
   "/events — ивенты и запись",
   "/subscribe — новые ивенты по направлениям",
+  "/muns — ближайшие MUNы (Model UN) и напоминания о дедлайне регистрации",
   "/notify — напоминания вкл/выкл",
   "/new — новый разговор с Юни",
   "",

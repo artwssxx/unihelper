@@ -59,7 +59,8 @@ export default function NewYearIntro() {
 
   useEffect(() => {
     const t = Date.now();
-    if (t > UNTIL || !seasonAllowed(path) || path.startsWith("/mocks/") || path.startsWith("/muns/chair")) return;
+    // На uniMUNs — своё поздравление (MunNewYear), общее не показываем.
+    if (t > UNTIL || !seasonAllowed(path) || path.startsWith("/mocks/") || path.startsWith("/muns") || window.location.hostname.startsWith("mun.")) return;
     try {
       if (sessionStorage.getItem(KEY)) return;
     } catch {

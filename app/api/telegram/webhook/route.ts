@@ -7,6 +7,7 @@ import { handleApplicationUpdate } from "@/lib/server/tgApplications";
 import { handleEventsUpdate } from "@/lib/server/tgEvents";
 import { handleFriendsUpdate } from "@/lib/server/tgFriends";
 import { handleSchoolUpdate } from "@/lib/server/tgSchool";
+import { handleMunsUpdate } from "@/lib/server/tgMuns";
 import { handleGroupUpdate } from "@/lib/server/tgGroups";
 import { handlePostsUpdate } from "@/lib/server/tgPosts";
 import { handleGiveawayUpdate } from "@/lib/server/tgGiveaways";
@@ -49,6 +50,8 @@ export async function POST(req: Request) {
       if (await handleGiveawayUpdate(update)) return;
       if (await handleAdminUpdate(update)) return;
       if (await handleStaffUpdate(update)) return;
+      // uniMUNs: /muns, карточка MUN (/start mun_<id>), напоминания о дедлайне и начале (кнопки mn:*).
+      if (await handleMunsUpdate(update)) return;
       // Ивенты для учеников: лента, запись, подписка по направлениям.
       if (await handleEventsUpdate(update)) return;
       // Ссылка «добавь меня в друзья» (/start fr_<код>).
@@ -59,7 +62,7 @@ export async function POST(req: Request) {
     } catch (e) {
       console.error("[tg webhook]", (e as Error).message);
     } finally {
-      // Итоги розыгрышей в срок, капча, рассылки — не чаще раза в минуту.
+      // Итоги розыгрышей в срок, капча, рассылки, напоминания о MUNах — не чаще раза в минуту.
       await botTick().catch(() => undefined);
     }
   });

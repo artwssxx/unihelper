@@ -198,5 +198,65 @@ export const teamMemberSchema = z.object({
   published: z.boolean(),
 });
 
-export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema, team: teamMemberSchema } as const;
+// ── uniMUNs: MUN, комитеты, чеиры (всё, кроме названия, — по желанию) ──
+
+const blankNull = (schema: z.ZodTypeAny) => z.preprocess((v) => (v === undefined || (typeof v === "string" && !v.trim()) ? null : v), schema);
+const isoDate = blankNull(z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Дата — ГГГГ-ММ-ДД (например 2027-02-12)").nullable());
+const httpsUrl = blankNull(z.string().trim().url("Ссылка — https://…").max(500).nullable());
+const lines = (max: number, each: number) =>
+  z.preprocess((v) => (Array.isArray(v) ? v.map((x) => (typeof x === "string" ? x.trim() : x)).filter((x) => x !== "") : v), z.array(z.string().max(each)).max(max));
+const munPersonSchema = z.object({
+  name: z.string().trim().min(2, "Имя — минимум 2 символа").max(80),
+  role: z.string().trim().max(60),
+  photo: httpsUrl,
+  bio: z.string().trim().max(400),
+});
+const munCommitteeSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]{1,40}$/, "ID комитета — латиница, цифры, дефис (например unsc)"),
+  name: z.string().trim().min(1, "Название комитета").max(60),
+  fullName: z.string().trim().max(160),
+  agenda: lines(6, 300),
+  level: blankNull(z.enum(["beginner", "intermediate", "advanced"]).nullable()),
+  language: z.string().trim().max(40),
+  seats: blankNull(z.number().int().min(1).max(500).nullable()),
+  chairs: z.array(munPersonSchema).max(6),
+  studyGuide: httpsUrl,
+  description: z.string().trim().max(1000),
+});
+export const munSchema = z.object({
+  id: z
+    .string()
+    .regex(/^[a-z0-9-]{2,60}$/, "ID — латиница в нижнем регистре, цифры и дефис (например ttmun-2027)")
+    .refine((v) => !["chair", "guide", "add", "calendar"].includes(v), "Этот ID занят страницей сайта — выбери другой"),
+  name: z.string().trim().min(2, "Название — минимум 2 символа").max(120),
+  shortName: z.string().trim().max(24),
+  edition: z.string().trim().max(40),
+  startDate: isoDate,
+  endDate: isoDate,
+  city: z.string().trim().max(60),
+  venue: z.string().trim().max(200),
+  format: z.enum(["offline", "online", "hybrid"]),
+  price: z.string().trim().max(80),
+  free: z.boolean(),
+  regDeadline: isoDate,
+  regUrl: httpsUrl,
+  eventId: blankNull(z.string().regex(/^[a-z0-9-]{2,60}$/, "ID ивента с формой заявки (из «Ивентов»)").nullable()),
+  organizer: z.string().trim().max(120),
+  website: httpsUrl,
+  telegram: handle,
+  instagram: handle,
+  language: z.string().trim().max(40),
+  level: blankNull(z.enum(["school", "university", "open"]).nullable()),
+  description: z.string().trim().max(3000),
+  descriptionUz: z.string().trim().max(3000),
+  descriptionEn: z.string().trim().max(3000),
+  cover: httpsUrl,
+  committees: z.array(munCommitteeSchema).max(30),
+  team: z.array(munPersonSchema).max(20),
+  schedule: z.array(z.object({ date: z.string().trim().max(20), time: z.string().trim().max(20), title: z.string().trim().min(1).max(160) })).max(40),
+  awards: z.string().trim().max(300),
+  published: z.boolean(),
+});
+
+export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema, team: teamMemberSchema, muns: munSchema } as const;
 export type ContentKind = keyof typeof CONTENT_KINDS;

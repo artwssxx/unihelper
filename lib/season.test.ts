@@ -12,8 +12,8 @@ describe("season", () => {
     expect(seasonParts({ ...DEFAULT_SEASON, winter: true, snow: false, caps: false, decor: false }, "/dashboard")).toEqual({ snow: false, garland: true, caps: false, decor: false, greeting: true });
   });
   it("keeps the exam, admin, certificates and public portfolios quiet", () => {
-    for (const p of ["/mocks/run", "/mocks/run/x", "/admin", "/admin/season", "/cert/UH-1", "/p/aziz"]) expect(seasonAllowed(p)).toBe(false);
-    for (const p of ["/", "/dashboard", "/mocks", "/mocks/report", "/programs", "/pricing"]) expect(seasonAllowed(p)).toBe(true);
+    for (const p of ["/mocks/run", "/mocks/run/x", "/admin", "/admin/season", "/cert/UH-1", "/p/aziz", "/muns/chair/K7MPQ2", "/muns/chair/K7MPQ2/display"]) expect(seasonAllowed(p)).toBe(false);
+    for (const p of ["/", "/dashboard", "/mocks", "/mocks/report", "/programs", "/pricing", "/muns", "/muns/chair"]) expect(seasonAllowed(p)).toBe(true);
     expect(seasonParts({ ...DEFAULT_SEASON, winter: true }, "/mocks/run").snow).toBe(false);
   });
   it("greets by the Tashkent calendar", () => {

@@ -19,6 +19,7 @@ const NAV = [
   { href: "/admin/lessons", label: "Уроки", icon: I.Play },
   { href: "/admin/blog", label: "Блог", icon: I.Pen },
   { href: "/admin/team", label: "Команда", icon: I.Users },
+  { href: "/admin/muns", label: "uniMUNs", icon: I.Globe },
   { href: "/admin/questions", label: "Банк вопросов", icon: I.Timer },
   { href: "/admin/reading", label: "Тесты IELTS Reading", icon: I.Pen },
   { href: "/admin/leads", label: "Лиды вузов", icon: I.User },

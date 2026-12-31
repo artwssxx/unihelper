@@ -827,55 +827,60 @@ html:not([data-tg="1"]) .tg-only { display: none !important; }
 /* Сайт внутри приложения на iPhone (lib/appOs.ts): оплата картой и цены скрыты — правило App Store 3.1.1. */
 [data-app-os="ios"] .pay-only { display: none !important; }
 
-/* ── uniMUNs (/muns, позже mun.unihelper.net): «повестка дня» — бумага и чернила, синий ООН, красный штамп.
-   Светлая тема сайта — бумага, тёмная — «ночное заседание». .mun-dark — тёмная схема принудительно (экран проектора).
-   Смысл токенов: bg/surface — фоны, ink — текст, gold — главный акцент (синий ООН), on-gold — текст на акценте. */
+/* ── uniMUNs (/muns и mun.unihelper.net): графитовая ночь и чистый белый день, акцент — лазурь ООН,
+   дедлайны — оранжевый лиса UniHelper. Заголовки — жирный гротеск (Manrope 800), коды — моноширинный.
+   Тема — общая с сайтом (data-theme), .mun-dark — тёмная принудительно (экран проектора, поздравление).
+   Смысл токенов: bg/surface — фоны, ink — текст, gold — главный акцент, on-gold — текст на акценте. */
 :root {
-  --mun-bg: #f3efe4;
-  --mun-bg-2: #ebe5d6;
-  --mun-surface: #faf8f2;
+  --mun-bg: #ffffff;
+  --mun-bg-2: #f2f4f8;
+  --mun-surface: #f6f7fa;
   --mun-surface-2: #ffffff;
-  --mun-line: rgba(16, 25, 46, 0.22);
-  --mun-line-2: rgba(16, 25, 46, 0.11);
-  --mun-ink: #10192e;
-  --mun-muted: #4a5468;
-  --mun-faint: #6f7789;
-  --mun-gold: #1d5aa6;
-  --mun-gold-2: #174b8c;
+  --mun-line: rgba(12, 16, 28, 0.16);
+  --mun-line-2: rgba(12, 16, 28, 0.08);
+  --mun-ink: #0b0e16;
+  --mun-muted: #4b5262;
+  --mun-faint: #6b7283;
+  --mun-gold: #1f6fff;
+  --mun-gold-2: #0f5ae6;
   --mun-on-gold: #ffffff;
-  --mun-blue: #1d5aa6;
-  --mun-blue-soft: rgba(29, 90, 166, 0.1);
-  --mun-red: #b3362b;
-  --mun-green: #2c7a4b;
-  --mun-amber: #a35f00;
-  --mun-globe: #1d5aa6;
-  --mun-globe-fill: rgba(29, 90, 166, 0.07);
-  --mun-olive: #5d7a34;
+  --mun-blue: #1f6fff;
+  --mun-blue-soft: rgba(31, 111, 255, 0.1);
+  --mun-red: #e2531a;
+  --mun-green: #0f9a5a;
+  --mun-amber: #b86a00;
+  --mun-globe: #1f6fff;
+  --mun-globe-fill: rgba(31, 111, 255, 0.06);
+  --mun-olive: #1f6fff;
   --mun-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 :root[data-theme="dark"],
 .mun-dark {
-  --mun-bg: #0c1220;
-  --mun-bg-2: #111a2c;
-  --mun-surface: #131c2f;
-  --mun-surface-2: #1a2540;
-  --mun-line: rgba(236, 232, 220, 0.24);
-  --mun-line-2: rgba(236, 232, 220, 0.11);
-  --mun-ink: #efece3;
-  --mun-muted: #a9b0bf;
-  --mun-faint: #8790a3;
-  --mun-gold: #7cb0ee;
-  --mun-gold-2: #9cc3f2;
-  --mun-on-gold: #0b1424;
-  --mun-blue: #7cb0ee;
-  --mun-blue-soft: rgba(124, 176, 238, 0.14);
-  --mun-red: #f08a7c;
-  --mun-green: #78d29e;
+  --mun-bg: #0b0c10;
+  --mun-bg-2: #111318;
+  --mun-surface: #15171d;
+  --mun-surface-2: #1c1f27;
+  --mun-line: rgba(255, 255, 255, 0.16);
+  --mun-line-2: rgba(255, 255, 255, 0.08);
+  --mun-ink: #f3f4f6;
+  --mun-muted: #a2a8b6;
+  --mun-faint: #7c8394;
+  --mun-gold: #5b9dff;
+  --mun-gold-2: #84b6ff;
+  --mun-on-gold: #06101f;
+  --mun-blue: #5b9dff;
+  --mun-blue-soft: rgba(91, 157, 255, 0.14);
+  --mun-red: #ff8a4c;
+  --mun-green: #4fd590;
   --mun-amber: #f2b84b;
-  --mun-globe: #7cb0ee;
-  --mun-globe-fill: rgba(124, 176, 238, 0.08);
-  --mun-olive: #a8c37a;
+  --mun-globe: #5b9dff;
+  --mun-globe-fill: rgba(91, 157, 255, 0.08);
+  --mun-olive: #5b9dff;
 }
+/* Заголовки uniMUNs — жирный гротеск, а не антиква. */
+.mun-root { --font-mag: var(--font-manrope), system-ui, sans-serif; }
+.mun-root h1, .mun-root h2, .mun-root h3 { font-weight: 800; letter-spacing: -0.025em; }
+.mun-root .divide-y > :not(:last-child) { border-color: var(--mun-line-2); }
 /* Штамп «регистрация до…»: рамка, капитель, лёгкий наклон — как резиновая печать на документе. */
 .mun-stamp {
   display: inline-flex;
@@ -977,4 +982,39 @@ html:not([data-tg="1"]) .tg-only { display: none !important; }
   .ny-spark { display: none; }
   .ny-trail { stroke-dashoffset: 0; }
   .ny-plane-body { offset-distance: 100%; }
+}
+
+/* ── Новый год 2027 на uniMUNs: резолюция Генеральной Ассамблеи (components/newyear/MunNewYear.tsx) ── */
+.mny-root { position: fixed; inset: 0; z-index: 200; overflow-y: auto; background: var(--mun-bg); color: var(--mun-ink); transition: opacity 0.6s ease; }
+.mny-leave { opacity: 0; pointer-events: none; }
+.mny-gavel { position: absolute; right: 0; top: -18px; width: 92px; height: 92px; overflow: visible; }
+.mny-hammer { fill: var(--mun-gold); transform-origin: 63px 90px; animation: mny-strike 0.5s ease-in 3 both; }
+.mny-block { fill: var(--mun-line); }
+.mny-ring { fill: none; stroke: var(--mun-gold); stroke-width: 2; opacity: 0; transform-origin: 63px 104px; animation: mny-ring 0.5s ease-out 3 both; animation-delay: 0.3s; }
+.mny-title { font-size: clamp(30px, 6.4vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; padding-right: 96px; }
+.mny-line { animation: mny-rise 0.6s both; }
+.mny-gift { border-left: 3px solid var(--mun-gold); margin-left: -12px; padding-left: 9px; }
+.mny-stamp { font-size: 0.85rem; padding: 0.35rem 0.7rem; animation: mny-stamp 0.45s 7.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.mny-btn { animation: mny-rise 0.6s 0.4s both; }
+/* Сцена после полуночи: большой молоток бьёт трижды со вспышками → «С Новым годом!» растёт → резолюция. */
+.mny-stage { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; animation: mny-stage-out 0.6s 4.2s both; }
+.mny-flash { position: absolute; inset: 0; background: var(--mun-gold); opacity: 0; animation: mny-flash 0.5s 0.32s 3 both; }
+.mny-biggavel { width: min(240px, 60vw); height: auto; overflow: visible; animation: mny-gavel-out 0.4s 1.55s both; }
+.mny-bighammer { fill: var(--mun-gold); transform-origin: 121px 180px; animation: mny-strike 0.5s ease-in 3 both; }
+.mny-bigring { fill: none; stroke: var(--mun-gold); stroke-width: 3; opacity: 0; transform-origin: 121px 206px; animation: mny-ring 0.5s 0.3s ease-out 3 both; }
+.mny-bigring-2 { animation-delay: 0.42s; }
+.mny-hny { position: absolute; font-family: var(--font-manrope), system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: clamp(40px, 11vw, 110px); text-align: center; color: var(--mun-ink); opacity: 0; animation: mny-hny 2.6s 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mny-hny-year { position: absolute; margin-top: clamp(130px, 30vw, 260px); font-family: var(--mun-mono); font-weight: 800; letter-spacing: 0.4em; font-size: clamp(18px, 4vw, 30px); color: var(--mun-gold); opacity: 0; animation: mny-hny 2.6s 2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mny-after > * { animation: mny-rise 0.7s 4.3s both; }
+@keyframes mny-flash { 0% { opacity: 0.32; } 100% { opacity: 0; } }
+@keyframes mny-gavel-out { to { opacity: 0; transform: scale(0.6) translateY(-40px); } }
+@keyframes mny-hny { 0% { opacity: 0; transform: scale(0.4); } 22% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(1.3); } 100% { opacity: 0; transform: scale(1.9); filter: blur(6px); } }
+@keyframes mny-stage-out { to { opacity: 0; visibility: hidden; } }
+@keyframes mny-strike { 0% { transform: rotate(-38deg); } 70% { transform: rotate(6deg); } 100% { transform: rotate(-38deg); } }
+@keyframes mny-ring { 0% { opacity: 0.9; transform: scale(0.4); } 100% { opacity: 0; transform: scale(3.4); } }
+@keyframes mny-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes mny-stamp { 0% { opacity: 0; transform: scale(2.4) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mny-hammer, .mny-ring, .mny-title, .mny-line, .mny-stamp, .mny-btn, .mny-after > * { animation: none !important; }
+  .mny-stage { display: none; }
 }

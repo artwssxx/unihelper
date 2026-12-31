@@ -20,6 +20,10 @@ export default function ContentManager(props: {
   columns: { label: string; render: (d: Record<string, unknown>) => React.ReactNode }[];
   template: () => Record<string, unknown>;
   labels?: Record<string, string>;
+  /** Списки объектов с редактором по пунктам (ключ — путь поля без номеров, например "committees.chairs") и заготовкой пункта. */
+  lists?: Record<string, () => Record<string, unknown>>;
+  /** Свои выпадающие списки этого типа; вариант с v = "" ставит null. */
+  enums?: Record<string, { v: string; l: string }[]>;
 }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [storage, setStorage] = useState<string>("");
@@ -175,7 +179,7 @@ export default function ContentManager(props: {
             {msg && !msg.ok && <p className="mt-4 rounded-xl bg-red-soft px-4 py-3 text-sm font-semibold text-red">{msg.text}</p>}
             <div className="mt-5">
               {mode === "form" ? (
-                <AutoForm value={edit.value} lockId={!edit.isNew} labels={props.labels} onChange={(v) => setEdit({ ...edit, value: v })} />
+                <AutoForm value={edit.value} lockId={!edit.isNew} labels={props.labels} lists={props.lists} enums={props.enums} onChange={(v) => setEdit({ ...edit, value: v })} />
               ) : (
                 <textarea className="input min-h-[60vh] font-mono text-[13px]" spellCheck={false} value={json} onChange={(e) => setJson(e.target.value)} aria-label="JSON" />
               )}

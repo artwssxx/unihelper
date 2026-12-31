@@ -5,9 +5,11 @@ import { finishDueGiveaways } from "./tgGiveaways";
 import { kickExpiredCaptchas } from "./tgGroups";
 import { runScheduledPosts } from "./tgPosts";
 import { deliverUndelivered } from "./eventApplications";
+import { runMunReminders } from "./tgMuns";
 
 // Отложенные дела бота без частого cron (на бесплатном Vercel cron — раз в сутки): итоги розыгрышей в срок,
-// удаление не прошедших капчу, продолжение рассылок, сообщения в чаты по расписанию, досылка заявок на ивенты организаторам. Запускается после обработки обновлений бота (не чаще раза
+// удаление не прошедших капчу, продолжение рассылок, сообщения в чаты по расписанию, досылка заявок на ивенты организаторам,
+// напоминания о MUNах (uniMUNs). Запускается после обработки обновлений бота (не чаще раза
 // в минуту на экземпляр) и из ежедневного cron. Повторный запуск безопасен: розыгрыш захватывается статусом.
 
 /**
@@ -35,6 +37,8 @@ export async function botTick(force = false): Promise<void> {
     runScheduledPosts(scope),
     // Заявки на ивенты, не дошедшие до организатора (локально с TG_TICK_ONLY_CHATS не трогаем — база общая).
     scope ? Promise.resolve(0) : deliverUndelivered(),
+    // Напоминания о дедлайнах и начале MUNов — раз в 30 минут, днём по Ташкенту (с scope — только тестовым ID).
+    runMunReminders(scope, force),
   ]);
   for (const x of r) if (x.status === "rejected") console.error("[tg tick]", String(x.reason).slice(0, 200));
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { COUNTRIES, MAJORS } from "@/lib/profileSchema";
+import * as I from "@/components/icons";
 import ApplicationEditor from "./ApplicationEditor";
 import LinesInput from "./LinesInput";
 import type { ApplicationCfg } from "@/lib/eventForms";
@@ -46,19 +47,26 @@ const ENUMS: Record<string, { v: string; l: string }[]> = {
 };
 
 /** Поля, которые могут быть null: число или строка. */
-const NULLABLE_NUM = new Set(["qsRank", "acceptanceRate", "gpa100", "ielts", "sat", "minIelts", "minGpa100"]);
+const NULLABLE_NUM = new Set(["qsRank", "acceptanceRate", "gpa100", "ielts", "sat", "minIelts", "minGpa100", "seats"]);
 const NULLABLE_STR = new Set(["url", "verifiedAt", "videoId", "photo", "telegram", "linkedin", "instagram", "email"]);
 const NULLABLE_BOOL = new Set(["needBlindIntl"]);
 const LONG = new Set(["description", "descriptionUz", "descriptionEn", "note", "deadlineNote", "excerpt", "body", "bio"]);
 /** Поля ивента, которые рисует общий блок «Когда» или выбор формата. */
 const EVENT_INNER = new Set(["noTime", "endDate", "endTime", "format"]);
 
-/** labels — подписи полей для этого типа контента поверх общих (одно имя поля в разных типах значит разное). */
-export default function AutoForm({ value, onChange, lockId, labels }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string> }) {
-  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} labels={labels} />;
+type Lists = Record<string, () => Obj>;
+type Enums = Record<string, { v: string; l: string }[]>;
+
+/** labels — подписи полей для этого типа контента поверх общих (одно имя поля в разных типах значит разное).
+ *  lists — списки объектов с редактором по пунктам (путь без номеров → заготовка пункта); enums — свои выпадающие списки. */
+export default function AutoForm({ value, onChange, lockId, labels, lists, enums }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
+  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} labels={labels} lists={lists} enums={enums} />;
 }
 
-function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string> }) {
+/** Путь поля без номеров пунктов: committees.0.chairs.1.name → committees.chairs.name. */
+const bare = (p: string) => p.replace(/\.\d+(?=\.|$)/g, "");
+
+function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
   const set = (k: string, v: V) => onChange({ ...obj, [k]: v });
   // Ивент «по заявке» без настроек заявки (старый ивент) — показываем конструктор с заготовкой.
   const entries = Object.entries(obj);
@@ -77,7 +85,11 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
     <div className="grid gap-3 sm:grid-cols-2">
       {entries.map(([k, v]) => {
         const full = path ? `${path}.${k}` : k;
-        const label = labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
+        const label = labels?.[bare(full)] ?? labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
+        const listTpl = lists?.[bare(full)];
+        if (listTpl && (Array.isArray(v) || v == null)) {
+          return <ObjectList key={k} label={label} items={(v as Obj[] | null) ?? []} path={full} template={listTpl} set={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} />;
+        }
         if (k === "photo") return <PhotoField key={k} label={label} v={v as string | null} set={(x) => set(k, x)} />;
         if (isEvent && EVENT_INNER.has(k)) return null;
         if (isEvent && k === "startsAt") return <EventWhenField key={k} obj={obj} onChange={onChange} />;
@@ -116,7 +128,7 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
           return (
             <fieldset key={k} className="rounded-2xl border border-line p-4 sm:col-span-2">
               <legend className="px-1 text-sm font-extrabold">{label}</legend>
-              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} labels={labels} />
+              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} />
             </fieldset>
           );
         }
@@ -151,12 +163,12 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
             </label>
           );
         }
-        const en = ENUMS[full] ?? ENUMS[k];
+        const en = enums?.[bare(full)] ?? enums?.[k] ?? ENUMS[full] ?? ENUMS[k];
         if (en) {
           return (
             <label key={k} className="block text-sm font-semibold">
               {label}
-              <select className="input mt-1.5" value={String(v ?? "")} onChange={(e) => set(k, e.target.value)}>
+              <select className="input mt-1.5" value={String(v ?? "")} onChange={(e) => set(k, e.target.value === "" && en.some((o) => o.v === "") ? null : e.target.value)}>
                 {en.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}
               </select>
             </label>
@@ -195,6 +207,48 @@ function Fields({ obj, path, onChange, lockId, labels }: { obj: Obj; path: strin
           </label>
         );
       })}
+    </div>
+  );
+}
+
+/** Список объектов (комитеты, чеиры, программа дня): пункты свёрнуты, внутри — те же поля формы; добавить, переставить, удалить. */
+function ObjectList({ label, items, path, template, set, labels, lists, enums }: { label: string; items: Obj[]; path: string; template: () => Obj; set: (x: Obj[]) => void; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const title = (o: Obj, i: number) => String(o.name || o.title || o.id || "").trim() || `Пункт ${i + 1}`;
+  const move = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[i], next[j]] = [next[j], next[i]];
+    set(next);
+    setOpen(open === i ? j : open);
+  };
+  return (
+    <div className="space-y-2 rounded-2xl border border-line p-4 sm:col-span-2">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-extrabold">{label}{items.length ? ` · ${items.length}` : ""}</span>
+        <button type="button" className="btn btn-ghost min-h-9 px-3 text-sm" onClick={() => { set([...items, template()]); setOpen(items.length); }}>
+          <I.Plus size={16} /> Добавить
+        </button>
+      </div>
+      {items.map((it, i) => (
+        <div key={i} className="rounded-xl border border-line">
+          <div className="flex items-center gap-1 px-2 py-1.5">
+            <button type="button" className="min-h-9 flex-1 truncate px-2 text-left text-sm font-bold" onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
+              {title(it, i)}
+            </button>
+            <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Выше"><I.ChevronUp size={16} /></button>
+            <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted disabled:opacity-30" disabled={i === items.length - 1} onClick={() => move(i, 1)} aria-label="Ниже"><I.ChevronDown size={16} /></button>
+            <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted" onClick={() => { if (confirm(`Удалить «${title(it, i)}»?`)) { set(items.filter((_, j) => j !== i)); setOpen(null); } }} aria-label="Удалить"><I.Trash size={16} /></button>
+          </div>
+          {open === i && (
+            <div className="border-t border-line p-3">
+              <Fields obj={it} path={`${path}.${i}`} onChange={(x) => set(items.map((y, j) => (j === i ? x : y)))} labels={labels} lists={lists} enums={enums} />
+            </div>
+          )}
+        </div>
+      ))}
+      {!items.length && <p className="text-sm text-muted">Пока пусто — можно не заполнять.</p>}
     </div>
   );
 }

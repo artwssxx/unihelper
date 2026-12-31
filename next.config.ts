@@ -5,7 +5,17 @@ const nextConfig: NextConfig = {
   images: { qualities: [75, 90] },
   // Портфолио ArtStudio — отдельная статичная страница в public/artdevstudio, с сервисом не связана.
   async rewrites() {
-    return [{ source: "/artdevstudio", destination: "/artdevstudio/index.html" }];
+    // uniMUNs на своём поддомене (mun.unihelper.net): адреса без /muns ведут на страницы /muns/…
+    // Служебные пути (_next, api, вход, ассеты) и уже полные /muns/… не трогаем.
+    const munHost = [{ type: "host" as const, value: "mun\\.unihelper\\.net" }];
+    return {
+      beforeFiles: [
+        { source: "/", has: munHost, destination: "/muns" },
+        { source: "/:path((?!muns(?:/|$)|_next/|api/|login|auth/|quiz|dashboard|events|assistant|activities|privacy|icon|apple-icon|favicon|opengraph-image|robots|sitemap|landing/|e/).*)", has: munHost, destination: "/muns/:path" },
+      ],
+      afterFiles: [{ source: "/artdevstudio", destination: "/artdevstudio/index.html" }],
+      fallback: [],
+    };
   },
   async headers() {
     return [

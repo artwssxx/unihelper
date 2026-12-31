@@ -22,6 +22,10 @@ export async function GET(req: Request) {
 function refreshPages(kind: ContentKind) {
   try {
     if (kind === "team") revalidatePath("/team");
+    if (kind === "muns") {
+      revalidatePath("/muns");
+      revalidatePath("/muns/[id]", "page");
+    }
     if (kind === "posts") {
       revalidatePath("/blog");
       revalidatePath("/blog/[slug]", "page");
