@@ -1,6 +1,7 @@
 "use client";
 
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { hasFlag } from "@/lib/munNations";
 import * as I from "@/components/icons";
 
 // Мелкие элементы пульта чеира: панели, кнопки (не ниже 40 px), плашка кода страны, переключатели и счётчики.
@@ -68,14 +69,22 @@ export function IconBtn({ label, children, className = "", ...rest }: ButtonHTML
 }
 
 /** Плашка с кодом ISO (вместо флага) или первыми буквами своей делегации. */
+/** Флаг делегации (SVG из public/flags — набор country-flag-icons, MIT); своя делегация без кода — инициалы в рамке. */
 export function IsoBadge({ iso, name, size = "md" }: { iso: string | null; name?: string; size?: "sm" | "md" | "lg" | "xl" }) {
+  if (iso && hasFlag(iso)) {
+    const sz = size === "xl" ? "h-[0.9em] w-[1.35em]" : size === "lg" ? "h-7 w-[42px]" : size === "sm" ? "h-4 w-6" : "h-5 w-[30px]";
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={`/flags/${iso.toLowerCase()}.svg`} alt="" aria-hidden loading="lazy" className={`inline-block shrink-0 rounded-[3px] object-cover ${sz}`} style={{ boxShadow: "0 0 0 1px var(--mun-line-2)" }} />
+    );
+  }
   const text = iso ?? ((name ?? "?").replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?");
   const sz = size === "xl" ? "h-[1.2em] min-w-[1.6em] px-[0.12em] text-[1em]" : size === "lg" ? "h-9 min-w-11 px-1.5 text-sm" : size === "sm" ? "h-6 min-w-8 px-1 text-[11px]" : "h-7 min-w-9 px-1 text-xs";
   return (
     <span
       aria-hidden
       className={`inline-flex shrink-0 items-center justify-center rounded border font-bold tracking-wider ${sz}`}
-      style={{ borderColor: iso ? "var(--mun-gold)" : "var(--mun-line-2)", color: iso ? "var(--mun-gold)" : "var(--mun-muted)", background: iso ? soft("gold", 10) : "transparent" }}
+      style={{ borderColor: "var(--mun-line-2)", color: "var(--mun-muted)", background: "transparent" }}
       translate="no"
     >
       {text}

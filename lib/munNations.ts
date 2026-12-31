@@ -108,3 +108,7 @@ export function searchNations(q: string, extra?: (iso: string) => string | null,
   }
   return scored.sort((a, b) => b.s - a.s || a.n.name.localeCompare(b.n.name)).slice(0, limit).map((x) => x.n);
 }
+
+/** Есть ли SVG-флаг в public/flags (скопированы для всех членов ООН и наблюдателей). */
+const FLAG_ISOS = new Set([...UN_MEMBERS, ...UN_OBSERVERS].map((n) => n.iso));
+export const hasFlag = (iso: string) => FLAG_ISOS.has(iso.toUpperCase());

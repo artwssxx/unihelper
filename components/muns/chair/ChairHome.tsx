@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import * as I from "@/components/icons";
 import { isLocalCode, parseChairInvite, parseDelegationList } from "@/lib/munChair";
-import { P5, UN_MEMBERS } from "@/lib/munNations";
+import DelegationPicker from "./DelegationPicker";
 import { Btn, Field, Panel, fmtDate, inputCls } from "./ui";
 import { createChair, forgetSession, readIndex, rememberSession, type ChairIndexItem } from "./useChairSession";
 
@@ -90,24 +90,18 @@ export default function ChairHome() {
             <Field label="Повестка (agenda)">
               <input value={agenda} onChange={(e) => setAgenda(e.target.value)} className={inputCls} maxLength={400} placeholder="The question of…" translate="no" />
             </Field>
-            <Field label={`Делегации${count ? ` (${count})` : ""}`} hint="По одной в строке или через запятую. Страны ООН узнаются по названию (USA, UK, Russia…) и получают код. Можно добавить и позже.">
-              <textarea
-                value={names}
-                onChange={(e) => setNames(e.target.value)}
-                rows={6}
-                className={`${inputCls} py-2 leading-relaxed`}
-                placeholder={"France\nChina\nUnited States\n…"}
-                translate="no"
+            <div>
+              <p className="mb-2 text-sm font-semibold">Делегации{count ? ` (${count})` : ""} <span className="font-normal" style={{ color: "var(--mun-muted)" }}>— можно добавить и позже</span></p>
+              <DelegationPicker
+                existing={parseDelegationList(names)}
+                onAdd={(items) => addSet(items.map((x) => x.name))}
+                onRemove={(name) => setNames(parseDelegationList(names).filter((x) => x.toLowerCase() !== name.toLowerCase()).join("\n"))}
               />
-            </Field>
-            <div className="flex flex-wrap gap-2">
-              <Btn size="sm" kind="ghost" onClick={() => addSet(UN_MEMBERS.filter((n) => P5.includes(n.iso)).map((n) => n.name))}>
-                <I.Plus size={15} /> P5
-              </Btn>
-              <Btn size="sm" kind="ghost" onClick={() => window.confirm("Добавить все 193 государства — члена ООН?") && addSet(UN_MEMBERS.map((n) => n.name))}>
-                <I.Plus size={15} /> Все члены ООН
-              </Btn>
-              {names && <Btn size="sm" kind="ghost" onClick={() => setNames("")}>Очистить</Btn>}
+              {names && (
+                <button type="button" className="mt-2 text-sm underline underline-offset-2" style={{ color: "var(--mun-muted)" }} onClick={() => setNames("")}>
+                  Очистить список
+                </button>
+              )}
             </div>
             {error && <p className="text-sm" style={{ color: "var(--mun-red)" }}>{error}</p>}
             <Btn kind="gold" size="lg" type="submit" disabled={!committee.trim() || busy} className="w-full sm:w-auto">

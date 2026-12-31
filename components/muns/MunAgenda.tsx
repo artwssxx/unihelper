@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import * as I from "@/components/icons";
+import { coverSrc } from "@/lib/coverLayout";
 import { useLang } from "@/lib/i18n/lang";
 import { EMPTY_FILTER, filterMuns, FORMAT_LABEL, munPath, munPrice, munsByMonth, priceLabel, regState, shortDate, type MunFilter, type MunItem, type MunLang } from "@/lib/muns";
 
@@ -43,11 +44,19 @@ export function RegStamp({ m, lang }: { m: MunItem; lang: MunLang }) {
   return null;
 }
 
+function Thumb({ m, className }: { m: MunItem; className: string }) {
+  if (!m.cover) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={coverSrc(m.cover, process.env.NEXT_PUBLIC_SUPABASE_URL, 640) ?? m.cover} alt="" loading="lazy" className={`aspect-video border object-cover ${className}`} style={{ borderColor: "var(--mun-line-2)", background: "var(--mun-bg-2)" }} />
+  );
+}
+
 function Row({ m, lang }: { m: MunItem; lang: MunLang }) {
   const where = [m.city, m.venue].filter(Boolean).join(" · ");
   return (
     <li>
-      <Link href={munPath(m.id)} className="group grid grid-cols-[64px_1fr] gap-x-4 gap-y-2 py-5 sm:grid-cols-[104px_1fr_auto] sm:items-center sm:gap-x-6">
+      <Link href={munPath(m.id)} className={`group grid gap-x-4 gap-y-2 py-5 sm:items-center sm:gap-x-6 ${m.cover ? "grid-cols-[64px_1fr_88px] sm:grid-cols-[104px_1fr_176px_auto]" : "grid-cols-[64px_1fr] sm:grid-cols-[104px_1fr_auto]"}`}>
         <DateCol m={m} lang={lang} />
         <div className="min-w-0">
           <h3 className="font-[family-name:var(--font-mag)] text-xl font-semibold leading-snug underline-offset-4 group-hover:underline sm:text-2xl" style={{ color: "var(--mun-ink)" }} translate="no">
@@ -63,6 +72,7 @@ function Row({ m, lang }: { m: MunItem; lang: MunLang }) {
           </p>
           <div className="mt-2.5 sm:hidden"><RegStamp m={m} lang={lang} /></div>
         </div>
+        <Thumb m={m} className="w-full self-start sm:self-center" />
         <div className="hidden justify-self-end sm:block"><RegStamp m={m} lang={lang} /></div>
       </Link>
     </li>

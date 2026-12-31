@@ -7,6 +7,7 @@ import { RegStamp } from "@/components/muns/MunAgenda";
 import MunDescription from "@/components/muns/MunDescription";
 import { RegDeadline } from "@/components/muns/RegDeadline";
 import { COMMITTEE_LEVEL_LABEL, FORMAT_LABEL, LEVEL_LABEL, munDates, priceLabel, type MunCommittee, type MunItem, type MunPerson } from "@/lib/muns";
+import { coverSrc } from "@/lib/coverLayout";
 import { getContent } from "@/lib/server/contentStore";
 
 export const revalidate = 60;
@@ -112,8 +113,10 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
               <div className="mt-4"><RegStamp m={m} lang="ru" /></div>
             </div>
             {m.cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={m.cover} alt="" className="aspect-video w-full border object-cover md:w-80" style={{ borderColor: "var(--mun-line)" }} />
+              <a href={m.cover} target="_blank" rel="noopener noreferrer" className="block md:w-96" aria-label="Открыть обложку крупно">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={coverSrc(m.cover, process.env.NEXT_PUBLIC_SUPABASE_URL, 1280) ?? m.cover} alt="" className="aspect-video w-full border object-cover" style={{ borderColor: "var(--mun-line)" }} />
+              </a>
             )}
           </div>
         </div>

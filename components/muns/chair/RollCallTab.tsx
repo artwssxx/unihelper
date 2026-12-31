@@ -84,6 +84,10 @@ export default function RollCallTab({ s, dispatch }: { s: ChairSession; dispatch
             <DelegationPicker
               existing={s.delegations.map((d) => d.name)}
               onAdd={(items) => dispatch({ t: "delAdd", items: items.map((x) => ({ id: chairUid(8), name: x.name, iso: x.iso, observer: x.observer })) })}
+              onRemove={(name) => {
+                const d = s.delegations.find((x) => x.name.toLowerCase() === name.toLowerCase());
+                if (d) dispatch({ t: "delRemove", id: d.id });
+              }}
             />
           </div>
         )}
