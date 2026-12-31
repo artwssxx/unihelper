@@ -5,6 +5,7 @@ import Analytics from "@/components/Analytics";
 import I18n from "@/components/I18n";
 import TelegramBridge from "@/components/TelegramBridge";
 import WinterLayer from "@/components/winter/WinterLayer";
+import NewYearIntro from "@/components/newyear/NewYearIntro";
 import { AuthProvider } from "@/lib/auth";
 import { SITE_URL } from "@/lib/site";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <I18n />
           <Analytics />
           <WinterLayer />
+          <NewYearIntro />
         </AuthProvider>
       </body>
     </html>
