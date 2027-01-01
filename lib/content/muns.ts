@@ -850,7 +850,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Репродуктивное здоровье, демография, права женщин и молодёжи.",
         "closed": false
@@ -967,7 +986,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Здоровье, безопасность, лидерство и экономическая независимость женщин.",
         "closed": false
