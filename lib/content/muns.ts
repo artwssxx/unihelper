@@ -448,7 +448,7 @@ export const MUNS: MunItem[] = [
     "format": "offline",
     "price": "",
     "free": true,
-    "regDeadline": null,
+    "regDeadline": "2026-12-31",
     "regUrl": "https://sehriyomun.uz/apply",
     "eventId": null,
     "organizer": "Sehriyo Private School",
@@ -581,19 +581,19 @@ export const MUNS: MunItem[] = [
       {
         "name": "Dmitriy Kim",
         "role": "President",
-        "photo": null,
+        "photo": "/muns/people/sehriyo/dmitriy-kim.webp",
         "bio": ""
       },
       {
         "name": "Abdulloh Bakhodirov",
         "role": "Director",
-        "photo": null,
+        "photo": "/muns/people/sehriyo/abdulloh-bakhodirov.webp",
         "bio": ""
       },
       {
         "name": "Mustafo Ibragimov",
         "role": "Secretary-General",
-        "photo": null,
+        "photo": "/muns/people/sehriyo/mustafo-ibragimov.webp",
         "bio": ""
       }
     ],

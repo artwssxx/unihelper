@@ -31,28 +31,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 /** Код документа в духе ООН: UMUN/2027/SIF. */
 const docCode = (m: MunItem) => `UMUN/${m.startDate?.slice(0, 4) ?? "TBA"}/${(m.shortName || m.id.split("-")[0]).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8)}`;
 
-function Person({ p }: { p: MunPerson }) {
-  const initials = p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  return (
-    <div className="flex items-center gap-3">
-      {p.photo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.photo} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover" loading="lazy" />
-      ) : (
-        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-sm font-bold" style={{ borderColor: "var(--mun-line)", color: "var(--mun-gold)" }} aria-hidden>{initials}</span>
-      )}
-      <div className="min-w-0">
-        <p className="truncate font-semibold" translate="no">{p.name}</p>
-        {p.role && <p className="mun-code" style={{ color: "var(--mun-muted)" }} translate="no">{p.role}</p>}
-        {p.bio && <p className="mt-0.5 line-clamp-2 text-xs" style={{ color: "var(--mun-muted)" }} translate="no">{p.bio}</p>}
-      </div>
-    </div>
-  );
-}
-
 /** Председатель комитета: портрет (вырезан с постера организатора) на круге цвета MUN, имя и роль. Main Chair — первым и с меткой. */
 function ChairCard({ p, brand }: { p: MunPerson; brand: string | null }) {
-  const main = /main|head|president|председатель/i.test(p.role);
+  const main = /main|head|president|secretary.?general|председатель|генеральн/i.test(p.role);
   const initials = p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const tint = brand ?? "var(--mun-gold)";
   return (
@@ -193,7 +174,7 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
           {m.team.length > 0 && (
             <section id="team" className="scroll-mt-28">
               <h2 className={`${serif} mb-5 text-3xl font-semibold`}>Секретариат</h2>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{m.team.map((p, i) => <Person key={i} p={p} />)}</div>
+              <div className="grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-4 lg:grid-cols-5">{m.team.map((p, i) => <ChairCard key={i} p={p} brand={m.brandColor} />)}</div>
             </section>
           )}
 
