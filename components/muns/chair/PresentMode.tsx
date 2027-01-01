@@ -62,7 +62,7 @@ function StageActions({ s, now, dispatch, onPick }: { s: ChairSession; now: numb
       onClick={() => {
         unlockSound();
         if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
-        else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
+        else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start", speechId: chairUid(8) });
       }}
       aria-keyshortcuts="Space"
     >

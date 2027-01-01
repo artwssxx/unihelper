@@ -267,7 +267,7 @@ export default function ChairConsole({ code }: { code: string }) {
         e.preventDefault();
         unlockSound();
         if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
-        else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
+        else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start", speechId: chairUid(8) });
       } else if ((k === "n" || k === "т") && !rollVote) {
         if (listName && (list?.queue.length || list?.floor)) dispatch({ t: "next", list: listName, speechId: chairUid(8), ifFloor: list?.floor?.speechId ?? null });
       } else if (k === "e" || k === "у") {
@@ -498,7 +498,7 @@ export default function ChairConsole({ code }: { code: string }) {
               onClick={() => {
                 unlockSound();
                 if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
-                else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
+                else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start", speechId: chairUid(8) });
               }}
               aria-label={clockRunning(main) ? "Пауза" : "Старт"}
               className="!px-3"

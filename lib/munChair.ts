@@ -893,7 +893,8 @@ export type ChairActionBody =
   | { t: "yield"; to: "chair" | "questions" | "delegation"; delegationId?: string; speechId?: string; max?: number }
   | { t: "poiAsk"; id: string; delegationId: string | null }
   | { t: "poiAnswer" }
-  | { t: "timer"; op: "start" | "pause" | "reset" }
+  /** Таймер. «Старт», когда на трибуне никого, а в очереди есть делегации, сначала даёт слово первой (speechId — id записи выступления). */
+  | { t: "timer"; op: "start" | "pause" | "reset"; speechId?: string }
   | { t: "timerSet"; ms: number }
   | { t: "timerAdd"; ms: number }
   | { t: "motionAdd"; id: string; kind: MotionKind; proposer: string | null; totalSec?: number; speakerSec?: number; topic?: string; refId?: string | null; proposerPos?: ProposerPos }
@@ -1414,8 +1415,15 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
     }
     case "timer": {
       if (a.op === "start") {
+        // Трибуна пуста, а очередь есть — «Старт» даёт слово первому в очереди, чтобы зал видел, кто говорит.
+        const name: ListName | null = s.reply ? null : s.mode === "gsl" ? "gsl" : s.mode === "caucus" && s.caucus && !s.caucus.ended && s.caucus.kind === "mod" ? "caucus" : null;
+        const list = name ? getList(s, name) : null;
+        let from = s;
+        if (name && list && !list.floor && list.queue.length && isId(a.speechId) && !s.speeches.some((x) => x.id === a.speechId)) {
+          from = takeNext(s, name, at, a.speechId!);
+        }
         // у moderated общий таймер идёт только вместе с выступлением
-        return onActiveClock(s, (c) => clockStart(c, at), { total: (c) => clockStart(c, at) });
+        return onActiveClock(from, (c) => clockStart(c, at), { total: (c) => clockStart(c, at) });
       }
       if (a.op === "pause") return onActiveClock(s, (c) => clockPause(c, at), { total: (c) => clockPause(c, at) });
       if (a.op === "reset") return onActiveClock(s, (c) => newClock(c.durationMs), { total: (c) => clockPause(c, at) });

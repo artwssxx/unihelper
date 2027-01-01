@@ -988,3 +988,33 @@ describe("список государств ООН", () => {
     expect(clockRaw(newClock(5000), T0 + 1e9)).toBe(5000);
   });
 });
+
+describe("«Старт» при пустой трибуне", () => {
+  it("даёт слово первому в очереди и запускает таймер — зал видит, кто говорит", () => {
+    let s = allPresent(session());
+    const fr = byName(s, "France");
+    const cn = byName(s, "China");
+    s = act(s, T0, { t: "queueAdd", list: "gsl", delegationId: fr });
+    s = act(s, T0, { t: "queueAdd", list: "gsl", delegationId: cn });
+    s = act(s, T0 + 1000, { t: "timer", op: "start", speechId: "st1" });
+    expect(s.gsl.floor?.delegationId).toBe(fr);
+    expect(s.gsl.queue).toEqual([cn]);
+    expect(clockRunning(s.gsl.clock)).toBe(true);
+    expect(s.speeches.some((x) => x.id === "st1" && x.delegationId === fr)).toBe(true);
+  });
+
+  it("если кто-то уже на трибуне, очередь не трогает; без очереди — просто таймер", () => {
+    let s = speaking();
+    const before = s.gsl.queue.slice();
+    s = act(s, T0 + 500, { t: "timer", op: "pause" });
+    s = act(s, T0 + 900, { t: "timer", op: "start", speechId: "st2" });
+    expect(s.gsl.floor?.delegationId).toBe(byName(s, "France"));
+    expect(s.gsl.queue).toEqual(before);
+    expect(s.speeches.some((x) => x.id === "st2")).toBe(false);
+
+    let e = allPresent(session());
+    e = act(e, T0, { t: "timer", op: "start", speechId: "st3" });
+    expect(e.gsl.floor).toBeNull();
+    expect(clockRunning(e.gsl.clock)).toBe(true);
+  });
+});

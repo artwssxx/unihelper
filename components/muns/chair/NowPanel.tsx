@@ -86,7 +86,7 @@ export default function NowPanel({ s, now, dispatch, canEdit, onGoto }: { s: Cha
   const toggle = () => {
     unlockSound();
     if (floor?.asking) dispatch({ t: "poiAnswer" });
-    else dispatch({ t: "timer", op: running ? "pause" : "start" });
+    else dispatch({ t: "timer", op: running ? "pause" : "start", speechId: chairUid(8) });
   };
   const next = () => listName && dispatch({ t: "next", list: listName, speechId: chairUid(8), ifFloor: list?.floor?.speechId ?? null });
 

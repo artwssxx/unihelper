@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MunWordmark } from "@/components/muns/MunChrome";
 import {
   MAJORITY_LABEL_EN, MOTION_RULES, SCREEN_SCALE, activeClocks, activeVoteOf, amendLabel, caucusSpeakers, clockEndsAt, clockOver, clockProgress, clockRaw,
@@ -407,20 +407,61 @@ function MotionsStage({ s, t }: { s: ChairSession; t: Dict }) {
   );
 }
 
+/** Сколько строк списка помещается в его высоту: сначала рисуем все, меряем, лишние прячем под «+N». */
+function useFitCount(key: string, total: number) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [shown, setShown] = useState<number | null>(null); // null — замер: видны все строки
+  useLayoutEffect(() => setShown(null), [key, total]);
+  useLayoutEffect(() => {
+    if (shown !== null) return;
+    const ol = ref.current;
+    if (!ol) return;
+    const rows = [...ol.querySelectorAll<HTMLElement>("[data-q]")];
+    const h = ol.clientHeight;
+    let n = 0;
+    while (n < rows.length && rows[n].offsetTop + rows[n].offsetHeight <= h) n++;
+    if (n < rows.length) {
+      // Нужна строка «+N»: если она не влезает под последней видимой — убираем ещё одну.
+      const more = rows[Math.min(1, rows.length - 1)].offsetHeight * 0.75;
+      while (n > 1 && rows[n - 1].offsetTop + rows[n - 1].offsetHeight + more > h) n--;
+    }
+    setShown(n);
+  }, [shown, key, total]);
+  useEffect(() => {
+    const ol = ref.current;
+    if (!ol || typeof ResizeObserver === "undefined") return;
+    let w = ol.clientWidth;
+    let h = ol.clientHeight;
+    const ro = new ResizeObserver(() => {
+      if (ol.clientWidth === w && ol.clientHeight === h) return;
+      w = ol.clientWidth;
+      h = ol.clientHeight;
+      setShown(null);
+    });
+    ro.observe(ol);
+    return () => ro.disconnect();
+  }, []);
+  return { ref, shown: shown ?? total };
+}
+
+const QUEUE_MAX = 60;
+
 function Queue({ s, t, ids }: { s: ChairSession; t: Dict; ids: string[] }) {
-  const rest = ids.length - 6;
+  const list = ids.slice(0, QUEUE_MAX);
+  const { ref, shown } = useFitCount(list.join("|"), list.length);
+  const rest = ids.length - shown;
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Eyebrow>{t.next}</Eyebrow>
       {ids.length === 0 ? (
         <div style={{ marginTop: u(2.4), fontSize: u(2.8), color: "var(--mun-muted)" }}>{t.empty}</div>
       ) : (
-        <ol style={{ marginTop: u(2.2) }}>
-          {ids.slice(0, 6).map((id, i) => {
+        <ol ref={ref} className="relative min-h-0 flex-1 overflow-hidden" style={{ marginTop: u(2.2) }}>
+          {list.map((id, i) => {
             const d = delegationById(s, id);
             if (!d) return null;
             return (
-              <li key={`${id}-${i}`} className="flex min-w-0 items-center" style={{ gap: u(1.6), marginBottom: u(1.5), opacity: 1 - i * 0.08 }}>
+              <li key={`${id}-${i}`} data-q="" className="flex min-w-0 items-center" style={{ gap: u(1.6), marginBottom: u(1.5), opacity: Math.max(0.6, 1 - i * 0.05), display: i < shown ? undefined : "none" }}>
                 <span className="text-right font-extrabold tabular-nums" style={{ width: u(3.6), fontSize: u(2.8), color: i === 0 ? "var(--mun-gold)" : "var(--mun-faint)" }}>{i + 1}</span>
                 <Flag iso={d.iso} name={d.name} h={u(i === 0 ? 5.4 : 4.2)} />
                 <span className={`min-w-0 font-bold ${i === 0 ? "line-clamp-2" : "truncate"}`} style={{ fontSize: u(i === 0 ? 3.7 : 3.1), lineHeight: 1.08 }} translate="no">{d.name}</span>
