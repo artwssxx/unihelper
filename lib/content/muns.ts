@@ -368,7 +368,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "Русский",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Юлия Ханина",
+            "role": "Председатель",
+            "photo": "/muns/people/yis/yulia-khanina.webp",
+            "bio": ""
+          },
+          {
+            "name": "Артур Тимофеев",
+            "role": "Председатель",
+            "photo": "/muns/people/yis/artur-timofeev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Глеб Сабирзянов",
+            "role": "Председатель",
+            "photo": "/muns/people/yis/gleb-sabirzyanov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       },
@@ -382,7 +401,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Iskandar Asadullaev",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/iskandar-asadullaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Firdavs Fazliddinov",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/firdavs-fazliddinov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Zuhriddin Shavkatxo‘jaev",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/zuhriddin-shavkatxojaev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       },
@@ -396,7 +434,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Isfandiyor Sworz",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/isfandiyor-sworz.webp",
+            "bio": ""
+          },
+          {
+            "name": "Sharif Mirzayev",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/sharif-mirzayev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Zahiriddin Eshboev",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/zahiriddin-eshboev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       },
@@ -410,7 +467,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Muhammad Nuriddinov",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/muhammad-nuriddinov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azizbek Saidov",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/azizbek-saidov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Sofia Naaz",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/sofia-naaz.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       },
@@ -424,7 +500,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Bekzod Akmalov",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/bekzod-akmalov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azimjon Rasulev",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/azimjon-rasulev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Mirsaidov Komil",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/komil-mirsaidov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       },
@@ -436,9 +531,28 @@ export const MUNS: MunItem[] = [
           "Should the International Community Impose Sanctions on States That Systematically Deny Women Their Fundamental Rights?"
         ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Ayka",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/ayka.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azizjon Mukhamatjonov",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/azizjon-mukhamatjonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Nigina Kadirova",
+            "role": "Chairperson",
+            "photo": "/muns/people/yis/nigina-kadirova.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": ""
       }

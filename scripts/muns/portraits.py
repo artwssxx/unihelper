@@ -6,8 +6,9 @@
 
 Запуск (нужен `pip install "rembg[cpu]"`, запускать не из папки с посторонними .py):
   python3 scripts/muns/portraits.py manifest.json
-manifest.json — список {"src": "постер.webp", "out": "public/muns/people/<mun>/<имя>.webp", "bottom": 0.78}
-bottom — доля высоты, ниже которой на постере текст/предметы (обрезается до выделения человека); по умолчанию 1.
+manifest.json — список {"src": "постер.webp", "out": "public/muns/people/<mun>/<имя>.webp", "bottom": 0.78, "box": [x0, y0, x1, y1]}
+box — где на постере фото (доли ширины и высоты), если оно в рамке; вырезается первым. По умолчанию весь постер.
+bottom — доля высоты (после box), ниже которой текст/предметы (обрезается до выделения человека); по умолчанию 1.
 """
 import json
 import sys
@@ -25,8 +26,11 @@ def clean_alpha(alpha: Image.Image, width: int) -> Image.Image:
     return a.filter(ImageFilter.GaussianBlur(max(1.0, width / 700)))
 
 
-def portrait(src: str, out: str, bottom: float = 1.0, session=None) -> None:
+def portrait(src: str, out: str, bottom: float = 1.0, session=None, box_frac=None) -> None:
     im = Image.open(src).convert("RGB")
+    if box_frac:
+        w0, h0 = im.size
+        im = im.crop((int(box_frac[0] * w0), int(box_frac[1] * h0), int(box_frac[2] * w0), int(box_frac[3] * h0)))
     W, H = im.size
     work = im.crop((0, 0, W, int(H * bottom)))
     cut = remove(work, session=session, post_process_mask=True)
@@ -56,5 +60,5 @@ if __name__ == "__main__":
     items = json.load(open(sys.argv[1], encoding="utf-8"))
     session = new_session("u2net_human_seg")
     for it in items:
-        portrait(it["src"], it["out"], float(it.get("bottom", 1.0)), session)
+        portrait(it["src"], it["out"], float(it.get("bottom", 1.0)), session, it.get("box"))
         print("ok", it["out"])
