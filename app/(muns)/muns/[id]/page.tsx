@@ -85,7 +85,7 @@ function Committee({ c, mun }: { c: MunCommittee; mun: MunItem }) {
             ))}
           </ol>
         )}
-        {c.description && <p className="text-sm" style={{ color: "var(--mun-muted)" }} translate="no">{c.description}</p>}
+        {c.description && <p className="text-sm" style={{ color: "var(--mun-muted)" }}>{c.description}</p>}
         {c.chairs.length > 0 && (
           <div>
             <p className="mun-code mb-3" style={{ color: "var(--mun-faint)" }}>Президиум</p>
@@ -109,11 +109,11 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
   const where = [m.city, m.venue].filter(Boolean).join(", ");
   const facts: [string, React.ReactNode][] = [
     ["Даты", munDates(m)],
-    ["Место", where ? <span translate="no">{where}</span> : FORMAT_LABEL[m.format]],
+    ["Место", where ? <span>{where}</span> : FORMAT_LABEL[m.format]],
     ...(where && m.format !== "offline" ? ([["Формат", FORMAT_LABEL[m.format]]] as [string, React.ReactNode][]) : []),
     ["Взнос", priceLabel(m)],
     ...(m.regDeadline ? ([["Регистрация до", <RegDeadline key="r" m={m} />]] as [string, React.ReactNode][]) : []),
-    ...(m.language ? ([["Язык", <span key="l" translate="no">{m.language}</span>]] as [string, React.ReactNode][]) : []),
+    ...(m.language ? ([["Язык", <span key="l">{m.language}</span>]] as [string, React.ReactNode][]) : []),
     ...(m.level ? ([["Для кого", LEVEL_LABEL[m.level]]] as [string, React.ReactNode][]) : []),
     ...(m.organizer ? ([["Организатор", <span key="o" translate="no">{m.organizer}</span>]] as [string, React.ReactNode][]) : []),
   ];
@@ -137,7 +137,7 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
               <div className="min-w-0">
               <p className="mun-code" style={{ color: "var(--mun-faint)" }} translate="no">{docCode(m)}{m.edition ? ` · ${m.edition}` : ""}</p>
               <h1 className={`${serif} mt-2 text-[38px] font-semibold leading-[1.05] tracking-tight sm:text-6xl`} translate="no">{m.name}</h1>
-              <p className="mt-3 text-lg" style={{ color: "var(--mun-muted)" }}>{munDates(m)}{m.city ? <> · <span translate="no">{m.city}</span></> : null}</p>
+              <p className="mt-3 text-lg" style={{ color: "var(--mun-muted)" }}>{munDates(m)}{m.city ? <> · <span>{m.city}</span></> : null}</p>
               <div className="mt-4"><RegStamp m={m} lang="ru" /></div>
               </div>
             </div>
@@ -197,7 +197,7 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
                 {m.schedule.map((s, i) => (
                   <li key={i} className="grid grid-cols-[110px_1fr] gap-4 border-b py-3 text-[15px] sm:grid-cols-[180px_1fr]" style={{ borderColor: "var(--mun-line-2)" }}>
                     <span className="mun-code pt-0.5" style={{ color: "var(--mun-gold)" }} translate="no">{[s.date, s.time].filter(Boolean).join(" · ")}</span>
-                    <span translate="no">{s.title}</span>
+                    <span>{s.title}</span>
                   </li>
                 ))}
               </ol>
@@ -207,7 +207,7 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
           {m.awards && (
             <section className="border-l-4 pl-4" style={{ borderColor: "var(--mun-gold)" }}>
               <h2 className="mun-code" style={{ color: "var(--mun-faint)" }}>Награды</h2>
-              <p className={`${serif} mt-1 text-xl font-semibold`} translate="no">{m.awards}</p>
+              <p className={`${serif} mt-1 text-xl font-semibold`}>{m.awards}</p>
             </section>
           )}
 

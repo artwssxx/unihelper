@@ -73,7 +73,8 @@ describe("мастер ивента", () => {
     const d: EventDraft = { step: "preview", cover: null, title: "Вебинар", type: "webinar", date: "2026-12-20", time: "19:00", format: "online", location: "Онлайн", organizer: "UH", description: "Длинное описание вебинара тут.", descriptionUz: "", descriptionEn: "", tags: ["any"], tagsDone: true, registrationMode: "external", externalUrl: "https://a.b/c" };
     const e = editField(d, "date");
     expect(e).toMatchObject({ step: "date", editing: true });
-    expect(promptFor(e).text).toContain("Сейчас: <b>20 декабря, 19:00</b>");
+    // Год показывается, если дата не в текущем году — тест не должен зависеть от того, какой сейчас год.
+    expect(promptFor(e).text).toMatch(/Сейчас: <b>20 декабря( 2026)?, 19:00<\/b>/);
     expect(promptFor(e).keyboard.inline_keyboard.flat().map((b) => b.callback_data)).toEqual(["st:nodate", "st:keep", "st:back", "st:cancel"]);
     const r = applyText(e, "21.12.2026 19:00", NOW);
     if ("error" in r) throw new Error();

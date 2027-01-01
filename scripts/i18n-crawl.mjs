@@ -18,7 +18,16 @@ const pg = await ctx.newPage();
 
 async function grab(label) {
   await pg.waitForTimeout(1200);
-  const list = await pg.evaluate(() => [...(window.__i18nMissing ?? [])]);
+  // Страница могла перейти по адресу (редирект) — пробуем ещё раз, а не падаем.
+  let list = [];
+  for (let k = 0; k < 3; k++) {
+    try {
+      list = await pg.evaluate(() => [...(window.__i18nMissing ?? [])]);
+      break;
+    } catch {
+      await pg.waitForTimeout(1500);
+    }
+  }
   const before = found.size;
   list.forEach((s) => found.add(s));
   console.log(`${label}: +${found.size - before}`);

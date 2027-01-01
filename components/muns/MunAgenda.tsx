@@ -35,7 +35,7 @@ export function RegStamp({ m, lang }: { m: MunItem; lang: MunLang }) {
     const soon = r.daysLeft <= 3;
     return (
       <span className="mun-stamp" style={{ color: soon ? "var(--mun-red)" : "var(--mun-gold)" }}>
-        {r.daysLeft === 0 ? "Последний день регистрации" : soon ? `Дедлайн через ${r.daysLeft} дн.` : `Регистрация до ${shortDate(m.regDeadline, lang)}`}
+        {r.daysLeft === 0 ? "Последний день регистрации" : soon ? `Дедлайн через ${r.daysLeft} дн.` : <>Регистрация до <span translate="no">{shortDate(m.regDeadline, lang)}</span></>}
       </span>
     );
   }
@@ -66,7 +66,7 @@ function Row({ m, lang }: { m: MunItem; lang: MunLang }) {
             {m.name}
           </h3>
           <p className="mt-1 text-sm" style={{ color: "var(--mun-muted)" }}>
-            <span translate="no">{where || FORMAT_LABEL[m.format]}</span>
+            <span>{where || FORMAT_LABEL[m.format]}</span>
             {where && m.format !== "offline" ? ` · ${FORMAT_LABEL[m.format]}` : ""}
           </p>
           <p className="mun-code mt-1.5 flex flex-wrap gap-x-3 gap-y-1" style={{ color: "var(--mun-muted)" }}>
