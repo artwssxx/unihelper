@@ -239,6 +239,8 @@ export const munSchema = z.object({
   format: z.enum(["offline", "online", "hybrid"]),
   price: z.string().trim().max(80),
   free: z.boolean(),
+  /** Председатели ещё не все объявлены — табличка «Информация о председателях уточняется». */
+  chairsTba: z.boolean().optional(),
   regDeadline: isoDate,
   regUrl: httpsUrl,
   eventId: blankNull(z.string().regex(/^[a-z0-9-]{2,60}$/, "ID ивента с формой заявки (из «Ивентов»)").nullable()),

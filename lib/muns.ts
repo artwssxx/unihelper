@@ -59,6 +59,8 @@ export interface MunItem {
   /** Цена как у организатора («150 000 сум», «$20»); пусто — уточняется. */
   price: string;
   free: boolean;
+  /** Председатели объявлены не все — табличка «Информация о председателях уточняется». */
+  chairsTba?: boolean;
   /** Дедлайн регистрации, ГГГГ-ММ-ДД. */
   regDeadline: string | null;
   /** Регистрация на сайте организатора (форма, сайт). */
@@ -238,7 +240,7 @@ export const COMMITTEE_LEVEL_LABEL: Record<CommitteeLevel, string> = { beginner:
 /** Пустой MUN — шаблон для админки. */
 export function emptyMun(id = "new-mun"): MunItem {
   return {
-    id, name: "", shortName: "", edition: "", startDate: null, endDate: null, city: "", venue: "", format: "offline", price: "", free: false,
+    id, name: "", shortName: "", edition: "", startDate: null, endDate: null, city: "", venue: "", format: "offline", price: "", free: false, chairsTba: false,
     regDeadline: null, regUrl: null, eventId: null, organizer: "", website: null, telegram: null, instagram: null, language: "", level: null,
     description: "", descriptionUz: "", descriptionEn: "", cover: null, logo: null, brandColor: null, committees: [], team: [], schedule: [], awards: "", published: true,
   };

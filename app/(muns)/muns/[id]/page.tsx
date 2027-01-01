@@ -167,6 +167,12 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
           {m.committees.length > 0 && (
             <section id="committees" className="scroll-mt-28">
               <h2 className={`${serif} mb-5 text-3xl font-semibold sm:text-4xl`}>Комитеты <span className="mun-code align-middle" style={{ color: "var(--mun-faint)" }}>{m.committees.length}</span></h2>
+              {m.chairsTba && (
+                <p className="mb-5 flex items-center gap-3 border-l-[3px] px-4 py-3 text-[15px] font-semibold" style={{ borderColor: "var(--mun-gold)", background: "var(--mun-surface)", color: "var(--mun-ink)" }}>
+                  <span className="mun-stamp shrink-0" style={{ color: "var(--mun-gold)" }}>TBA</span>
+                  Информация о председателях уточняется
+                </p>
+              )}
               <div className="grid gap-5 md:grid-cols-2">{m.committees.map((c) => <Committee key={c.id} c={c} mun={m} />)}</div>
             </section>
           )}

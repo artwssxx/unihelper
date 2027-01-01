@@ -727,7 +727,14 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Zuhriddin Shavkatxo‘jaev",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/zuhriddin-shavkatxojaev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Широкий форум для дебатов и поиска консенсуса. На сайте отмечен как заполненный (Full)."
       },
@@ -741,7 +748,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Humoyiddin Nusratullo",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/humoyiddin-nusratullo.webp",
+            "bio": ""
+          },
+          {
+            "name": "Maftuna Alisherova",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/maftuna-alisherova.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Защита прав человека, ответственность и реакция на нарушения."
       },
@@ -755,7 +775,14 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Temurmalik Abdumalikov",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/temurmalik-abdumalikov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Гендерное равенство и расширение прав женщин и девочек. На сайте отмечен как заполненный (Full)."
       },
@@ -783,7 +810,14 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Imran Vakhidov",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/imran-vakhidov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Двойная делегация: страну представляют два делегата и работают командой."
       },
@@ -797,7 +831,14 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Saida",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/saida.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Реакция на кризисы, санкции, мандаты и решения по международной безопасности."
       },
@@ -811,7 +852,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Eldor Sultonov",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/eldor-sultonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Hojiakbar Nurullaev",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Развитие, устойчивость, социальная политика и международное сотрудничество."
       },
@@ -852,7 +906,8 @@ export const MUNS: MunItem[] = [
     ],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": true
   },
   {
     "id": "bmu-mun-2027",
