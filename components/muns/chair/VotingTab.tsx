@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import * as I from "@/components/icons";
 import {
   MAJORITY_LABEL, activeVoteOf, amendLabel, canVote, delName, delegationById, quorumInfo, resLabel, rollOrder, rollState, vetoedBy, voteTally, votersFor,
@@ -68,21 +68,6 @@ function RollCall({ s, v, dispatch }: { s: ChairSession; v: VoteRec; dispatch: D
   };
   const cast = (dId: string, c: VoteChoice | null) => dispatch({ t: "voteCast", id: v.id, delegationId: dId, vote: c });
 
-  useEffect(() => {
-    if (!cur) return;
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (e.metaKey || e.ctrlKey || e.altKey || t?.closest("input, textarea, select, [contenteditable]") || document.querySelector("[data-chair-modal]")) return;
-      const map: Record<string, VoteChoice> = { y: "yes", н: "yes", n: "no", т: "no", a: "abstain", ф: "abstain", p: "pass", з: "pass" };
-      const c = map[e.key.toLowerCase()];
-      if (!c || !allowed(cur.id, c)) return;
-      e.preventDefault();
-      e.stopPropagation();
-      cast(cur.id, c);
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  });
 
   return (
     <div className="space-y-3" data-roll-active={cur ? "" : undefined}>

@@ -246,6 +246,14 @@ function DocCard({ s, r, dispatch }: { s: ChairSession; r: Resolution; dispatch:
         )}
       </div>
 
+      {!locked && (
+        <div className="mt-2">
+          <Btn size="sm" kind={s.screen.doc === r.id ? "gold" : "ghost"} onClick={() => dispatch({ t: "screen", patch: { doc: s.screen.doc === r.id ? null : r.id } })} aria-pressed={s.screen.doc === r.id}>
+            <I.Expand size={15} /> {s.screen.doc === r.id ? "На экране зала — убрать" : "Показать на экране зала"}
+          </Btn>
+        </div>
+      )}
+
       {vote?.result && (r.stage === "passed" || r.stage === "failed") && (
         <p className="mt-3 text-sm font-semibold" style={{ color: r.stage === "passed" ? "var(--mun-green)" : "var(--mun-red)" }}>
           {r.stage === "passed" ? "Принят" : "Не принят"}: за {vote.result.yes}, против {vote.result.no}, воздержались {vote.result.abstain}; нужно {vote.result.needed}{vote.result.veto ? " · вето" : ""}.

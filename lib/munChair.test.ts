@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  CHAIR_V, MOTION_RULES, activeClocks, activeVoteOf, applyAction, canVote, caucusSpeakers, clockAdd, clockElapsed, clockLeft, clockOver, clockPause,
+  CHAIR_V, DEFAULT_SCREEN, FLASH_MS, MOTION_RULES, activeClocks, clockEndsAt, displayStage, gridLayout, gridWindow, motionBatch, rollCallView, activeVoteOf, applyAction, canVote, caucusSpeakers, clockAdd, clockElapsed, clockLeft, clockOver, clockPause,
   clockRaw, clockRunning, clockStart, councilNeed, delegationStats, fmtClock, initials, isChairCode, motionOrder, motionProblem, motionTally,
   motionWarnings, newClock, newSession, nextCode, parseChairInvite, parseDelegationList, poiAllowed, publicView, quorumInfo, replay, replyOutOfOrder,
   resolutionCheck, rollOrder, rollState, sanitizeSession, signaturesNeeded, simpleMajority, sortStats, statsCsv, summaryText, twoThirds, voteTally,
@@ -632,6 +632,177 @@ describe("right of reply", () => {
     const denied = act(s, T0 + 60_000, { t: "reply", id: "r4", delegationId: fr, against: byName(s, "Kenya"), grant: false });
     expect(denied.log.at(-1)).toMatchObject({ kind: "reply", delegationId: fr });
     expect(delegationStats(s).find((r) => r.id === cn)!.replies).toBe(1);
+  });
+});
+
+describe("перекличка по одной (для экрана зала)", () => {
+  it("по алфавиту: кого вызывают, следующие, прогресс; отметка двигает дальше", () => {
+    let s = session(["Kenya", "Brazil", "France", "Chile", "China"]);
+    const id = (n: string) => byName(s, n);
+    s = act(s, T0, { t: "rollStart" });
+    let v = rollCallView(s)!;
+    expect(v.tiles.map((x) => x.d.name)).toEqual(["Brazil", "Chile", "China", "France", "Kenya"]);
+    expect(v).toMatchObject({ total: 5, done: 0, index: 1, finished: false });
+    expect(v.current!.name).toBe("Brazil");
+    expect(v.next.map((d) => d.name)).toEqual(["Chile", "China", "France"]);
+    expect(v.tiles.every((x) => x.status === "pending")).toBe(true);
+    s = act(s, T0, { t: "rollMark", id: id("Brazil"), attendance: "present" });
+    s = act(s, T0, { t: "rollMark", id: id("Chile"), attendance: "voting" });
+    v = rollCallView(s)!;
+    expect(v).toMatchObject({ done: 2, index: 3 });
+    expect(v.current!.name).toBe("China");
+    expect(v.tiles.slice(0, 2).map((x) => x.status)).toEqual(["present", "voting"]);
+    // пропустить China, отметить остальных — курсор возвращается к пропущенной
+    s = act(s, T0, { t: "rollGoto", index: 3 });
+    s = act(s, T0, { t: "rollMark", id: id("France"), attendance: "absent" });
+    s = act(s, T0, { t: "rollMark", id: id("Kenya"), attendance: "present" });
+    expect(rollCallView(s)!.current!.name).toBe("China");
+    // отметка в списке (attend) тоже засчитывается
+    s = act(s, T0, { t: "attend", id: id("China"), attendance: "present" });
+    v = rollCallView(s)!;
+    expect(v).toMatchObject({ finished: true, done: 5, index: 0, current: null });
+    s = act(s, T0 + 9, { t: "rollEnd", record: true });
+    expect(s.rollCall).toBeNull();
+    expect(s.rollAt).toBe(T0 + 9);
+    expect(s.log.at(-1)!.kind).toBe("roll");
+  });
+
+  it("отметка не того, кого вызывают, не двигает; удаление и добавление делегаций; «все присутствуют»", () => {
+    let s = act(session(["A1", "A2", "A3", "A4"]), T0, { t: "rollStart" });
+    s = act(s, T0, { t: "rollMark", id: byName(s, "A3"), attendance: "present" });
+    expect(rollCallView(s)!.current!.name).toBe("A1");
+    s = act(s, T0, { t: "rollMark", id: byName(s, "A1"), attendance: "present" });
+    expect(rollCallView(s)!.current!.name).toBe("A2");
+    s = act(s, T0, { t: "delRemove", id: byName(s, "A1") });
+    expect(rollCallView(s)!.current!.name).toBe("A2");
+    s = act(s, T0, { t: "delAdd", items: [{ id: "zz", name: "A0" }] });
+    expect(rollCallView(s)!.tiles.map((x) => x.d.name)).toEqual(["A2", "A3", "A4", "A0"]);
+    s = act(s, T0, { t: "attendAll", attendance: "present" });
+    expect(rollCallView(s)).toMatchObject({ finished: true, done: 4 });
+    expect(act(session([]), T0, { t: "rollStart" }).rollCall).toBeNull();
+  });
+});
+
+describe("экран зала", () => {
+  it("что показывает экран на каждом этапе", () => {
+    let s = allPresent(session());
+    const [fr, cn, de] = s.delegations.map((d) => d.id);
+    const kind = (x: ChairSession, now = T0) => displayStage(x, now).kind;
+    expect(kind(s)).toBe("welcome");
+    s = act(s, T0, { t: "queueAdd", list: "gsl", delegationId: fr });
+    expect(displayStage(s, T0)).toMatchObject({ kind: "speech", list: "gsl" });
+    s = act(s, T0, { t: "next", list: "gsl", speechId: "a" });
+    expect(kind(s)).toBe("speech");
+    // pending motion без оратора — список моушенов; моушен на голосовании — всегда
+    s = act(s, T0, { t: "motionAdd", id: "m1", kind: "unmod", proposer: cn, totalSec: 300 });
+    expect(kind(s)).toBe("speech");
+    expect(kind(act(s, T0, { t: "floorEnd", list: "gsl" }))).toBe("motions");
+    s = act(s, T0, { t: "motionFloor", id: "m1" });
+    expect(kind(s)).toBe("motions");
+    s = act(s, T0 + 1, { t: "motionVote", id: "m1", yes: 5, no: 0 });
+    expect(displayStage(s, T0 + 1)).toMatchObject({ kind: "caucus", result: { passed: true } });
+    s = act(s, T0 + 2, { t: "caucusEnd" });
+    s = act(s, T0 + 3, { t: "reply", id: "r1", delegationId: cn, against: fr, grant: true });
+    expect(kind(s)).toBe("reply");
+    s = act(s, T0 + 4, { t: "replyEnd" });
+    s = act(s, T0 + 5, { t: "rollStart" });
+    expect(kind(s)).toBe("roll");
+    s = act(s, T0 + 6, { t: "rollEnd" });
+    s = act(s, T0 + 7, { t: "voteOpen", id: "v", subject: "other", title: "X", mode: "roll" });
+    expect(kind(s)).toBe("vote");
+    s = act(s, T0 + 8, { t: "voteCancel", id: "v" });
+    s = act(s, T0 + 9, { t: "mode", mode: "voting" });
+    expect(kind(s)).toBe("voting");
+    s = act(s, T0 + 10, { t: "mode", mode: "suspended", ms: 600_000 });
+    expect(kind(s)).toBe("suspended");
+    expect(clockEndsAt(s.pause, T0 + 60_010)).toBe(T0 + 10 + 600_000);
+    s = act(s, T0 + 11, { t: "mode", mode: "adjourned" });
+    expect(kind(s)).toBe("adjourned");
+    s = act(s, T0 + 12, { t: "mode", mode: "gsl" });
+    s = act(s, T0 + 13, { t: "motionAdd", id: "m2", kind: "mod", proposer: de, totalSec: 600, speakerSec: 60, topic: "T" });
+    s = act(s, T0 + 14, { t: "motionVote", id: "m2", yes: 5, no: 0 });
+    expect(displayStage(s, T0 + 14)).toMatchObject({ kind: "speech", list: "caucus" });
+  });
+
+  it("объявление, затемнение, вспышки и документ на обсуждении", () => {
+    let s = allPresent(session());
+    const [fr, cn] = s.delegations.map((d) => d.id);
+    s = act(s, T0, { t: "announce", text: "Lunch until 13:00" });
+    expect(displayStage(s, T0)).toMatchObject({ kind: "welcome", banner: { text: "Lunch until 13:00", full: false } });
+    s = act(s, T0, { t: "announce", text: "Lunch until 13:00", full: true });
+    expect(displayStage(s, T0).kind).toBe("announcement");
+    s = act(s, T0, { t: "screen", patch: { blackout: true } });
+    expect(displayStage(s, T0)).toMatchObject({ kind: "blackout", banner: null, result: null });
+    s = act(s, T0, { t: "screen", patch: { blackout: false, theme: "light", scale: "l", safe: true } });
+    expect(s.screen).toMatchObject({ theme: "light", scale: "l", safe: true, blackout: false });
+    s = act(s, T0, { t: "announceClear" });
+    expect(s.screen.announce).toBeNull();
+    expect(act(s, T0, { t: "announce", text: "   " })).toBe(s);
+    // point of order — короткая вспышка
+    s = act(s, T0 + 100, { t: "log", id: "p1", kind: "order", delegationId: fr });
+    expect(displayStage(s, T0 + 100).flash).toMatchObject({ kind: "order", delegationId: fr });
+    expect(displayStage(s, T0 + 100 + FLASH_MS).flash).toBeNull();
+    // уступка председателю — тоже
+    s = act(s, T0, { t: "queueAdd", list: "gsl", delegationId: cn });
+    s = act(s, T0 + 200, { t: "next", list: "gsl", speechId: "c1" });
+    s = act(s, T0 + 300, { t: "yield", to: "chair" });
+    expect(displayStage(s, T0 + 400).flash).toMatchObject({ kind: "yieldChair", delegationId: cn });
+    // документ: внесён — на экране, проголосован — убран
+    s = act(s, T0, { t: "resAdd", id: "r", stage: "draft", sponsors: [fr, cn] });
+    s = act(s, T0, { t: "resStage", id: "r", stage: "introduced" });
+    expect(displayStage(s, T0).doc!.id).toBe("r");
+    s = act(s, T0, { t: "screen", patch: { doc: null } });
+    expect(s.screen.doc).toBeNull();
+    s = act(s, T0, { t: "screen", patch: { doc: "r" } });
+    s = act(s, T0, { t: "voteOpen", id: "v", subject: "resolution", refId: "r", mode: "count" });
+    s = act(s, T0, { t: "voteCounts", id: "v", yes: 5, no: 0, abstain: 0 });
+    s = act(s, T0, { t: "voteClose", id: "v" });
+    expect(s.screen.doc).toBeNull();
+    // на проектор попадает и экран — он публичный
+    expect(publicView(s).screen).toEqual(s.screen);
+  });
+
+  it("моушены на экране: решённые в этом круге и ждущие по порядку", () => {
+    let s = allPresent(session());
+    s = act(s, T0, { t: "motionAdd", id: "a", kind: "unmod", proposer: null, totalSec: 600 });
+    s = act(s, T0, { t: "motionAdd", id: "b", kind: "mod", proposer: null, totalSec: 600, speakerSec: 60 });
+    s = act(s, T0, { t: "motionAdd", id: "c", kind: "close", proposer: null });
+    s = act(s, T0 + 10, { t: "motionVote", id: "c", yes: 1, no: 4 });
+    const b = motionBatch(s);
+    expect(b.decided.map((m) => m.id)).toEqual(["c"]);
+    expect(b.pending.map((m) => m.id)).toEqual(["a", "b"]);
+    expect(motionBatch(act(s, T0 + 20, { t: "motionVote", id: "a", yes: 5, no: 0 })).pending).toEqual([]);
+  });
+
+  it("сетка делегаций: крупно в малых комитетах, страницами в больших", () => {
+    expect(gridLayout(5)).toEqual({ cols: 2, rows: 3 });
+    expect(gridLayout(15)).toEqual({ cols: 3, rows: 5 });
+    expect(gridLayout(27)).toEqual({ cols: 5, rows: 6 });
+    expect(gridLayout(193)).toEqual({ cols: 6, rows: 12 });
+    expect(gridWindow(15, 7, 3, 5)).toEqual({ start: 0, end: 15 });
+    expect(gridWindow(193, 0, 6, 12)).toEqual({ start: 0, end: 72 });
+    // текущая строка — третьей сверху
+    expect(gridWindow(193, 100, 6, 12)).toEqual({ start: 84, end: 156 });
+    // в конце — последняя страница целиком
+    expect(gridWindow(193, 192, 6, 12)).toEqual({ start: 126, end: 193 });
+  });
+
+  it("старое сохранение v2 без экрана получает значения по умолчанию, новое проходит как есть", () => {
+    let s = allPresent(session());
+    s = act(s, T0, { t: "rollStart" });
+    s = act(s, T0, { t: "rollMark", id: s.delegations[1].id, attendance: "present" });
+    s = act(s, T0, { t: "announce", text: "Break\n10 min", full: true });
+    s = act(s, T0, { t: "log", id: "pp", kind: "privilege", delegationId: s.delegations[0].id });
+    expect(sanitizeSession(JSON.parse(JSON.stringify(s)))).toEqual(s);
+    const raw = JSON.parse(JSON.stringify(s));
+    delete raw.screen;
+    delete raw.rollCall;
+    delete raw.flash;
+    const old = sanitizeSession(raw)!;
+    expect(old.screen).toEqual(DEFAULT_SCREEN);
+    expect(old.rollCall).toBeNull();
+    expect(old.flash).toBeNull();
+    expect(old.v).toBe(CHAIR_V);
   });
 });
 

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import * as I from "@/components/icons";
-import { alphabetical, quorumInfo, type Attendance, type ChairActionBody, type ChairSession } from "@/lib/munChair";
+import { alphabetical, quorumInfo, rollCallView, type Attendance, type ChairActionBody, type ChairSession } from "@/lib/munChair";
 import { P5, presetNations } from "@/lib/munNations";
 import DelegationPicker from "./DelegationPicker";
 import { chairUid } from "./useChairSession";
@@ -40,54 +40,41 @@ export function QuorumStrip({ s, compact = false }: { s: ChairSession; compact?:
   );
 }
 
-function StepRoll({ s, dispatch, onDone }: { s: ChairSession; dispatch: D; onDone: () => void }) {
-  const order = useMemo(() => s.delegations.slice().sort(alphabetical).map((d) => d.id), [s.delegations]);
-  const [i, setI] = useState(0);
-  const d = s.delegations.find((x) => x.id === order[i]) ?? null;
-  const mark = (a: Attendance) => {
-    if (!d) return;
-    dispatch({ t: "attend", id: d.id, attendance: a });
-    setI((x) => Math.min(order.length, x + 1));
-  };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (e.metaKey || e.ctrlKey || e.altKey || t?.closest("input, textarea, select, [contenteditable]") || document.querySelector("[data-chair-modal]")) return;
-      const k = e.key.toLowerCase();
-      if (k === "p" || k === "з") mark("present");
-      else if (k === "v" || k === "м") mark("voting");
-      else if (k === "a" || k === "ф") mark("absent");
-      else if (e.key === "Backspace") setI((x) => Math.max(0, x - 1));
-      else return;
-      e.preventDefault();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+/** Перекличка по одной — из состояния заседания: её же видит экран зала (кого вызывают, кто следующий, статусы всех). */
+function RollRunner({ s, dispatch }: { s: ChairSession; dispatch: D }) {
+  const v = rollCallView(s)!;
   const q = quorumInfo(s);
-  if (!d) {
+  if (!v.current) {
     return (
       <div className="rounded-lg border p-5 text-center" style={{ borderColor: soft("green", 50), background: soft("green", 8) }}>
         <div className="text-2xl font-extrabold">Перекличка пройдена</div>
-        <p className="mt-1 text-sm" style={{ color: "var(--mun-muted)" }}>Присутствуют {q.present} из {q.members}, кворум {q.ok ? "есть" : "не набран"}.</p>
+        <p className="mt-1 text-sm" style={{ color: "var(--mun-muted)" }}>Отмечены {v.done} из {v.total}. Присутствуют {q.present} из {q.members}, кворум {q.ok ? "есть" : "не набран"}.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Btn kind="gold" onClick={() => { dispatch({ t: "rollDone" }); onDone(); }}><I.Check size={16} /> Записать в журнал</Btn>
-          <Btn kind="ghost" onClick={() => setI(0)}>Сначала</Btn>
+          <Btn kind="gold" onClick={() => dispatch({ t: "rollEnd", record: true })}><I.Check size={16} /> Записать в журнал и закончить</Btn>
+          <Btn kind="ghost" onClick={() => dispatch({ t: "rollGoto", index: 0 })}>Сначала</Btn>
+          <Btn kind="ghost" onClick={() => dispatch({ t: "rollEnd" })}>Закрыть без записи</Btn>
         </div>
       </div>
     );
   }
+  const d = v.current;
+  const mark = (a: Attendance) => dispatch({ t: "rollMark", id: d.id, attendance: a });
   return (
     <div className="rounded-lg border p-4" style={{ borderColor: "var(--mun-gold)", background: soft("gold", 6) }}>
       <div className="flex items-center justify-between text-sm" style={{ color: "var(--mun-muted)" }}>
-        <span className="font-semibold">Перекличка · {i + 1} из {order.length}</span>
-        <button type="button" className="min-h-10 font-semibold underline underline-offset-2" onClick={onDone}>Закончить</button>
+        <span className="font-semibold">Перекличка · {v.index} из {v.total} · отмечено {v.done}</span>
+        <button type="button" className="min-h-10 font-semibold underline underline-offset-2" onClick={() => dispatch({ t: "rollEnd", record: v.done > 0 })}>Закончить</button>
       </div>
       <div className="mt-3 flex items-center gap-4">
         <Flag iso={d.iso} name={d.name} size="xxl" />
         <div className="min-w-0">
           <div className="truncate text-3xl font-extrabold tracking-tight" translate="no">{d.name}</div>
           {d.observer && <Tag>наблюдатель</Tag>}
+          {v.next.length > 0 && (
+            <div className="mt-1 truncate text-sm" style={{ color: "var(--mun-muted)" }}>
+              Дальше: <span translate="no">{v.next.map((x) => x.name).join(", ")}</span>
+            </div>
+          )}
         </div>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2">
@@ -96,12 +83,13 @@ function StepRoll({ s, dispatch, onDone }: { s: ChairSession; dispatch: D; onDon
         <Btn size="lg" kind="red" onClick={() => mark("absent")}>Absent <Kbd>A</Kbd></Btn>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <Btn size="sm" kind="ghost" disabled={i === 0} onClick={() => setI((x) => Math.max(0, x - 1))}><I.ChevronLeft size={16} /> Назад</Btn>
+        <Btn size="sm" kind="ghost" disabled={v.index <= 1} onClick={() => dispatch({ t: "rollGoto", index: v.index - 2 })}><I.ChevronLeft size={16} /> Назад</Btn>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: "var(--mun-bg)" }}>
-          <div className="h-full rounded-full" style={{ width: `${(i / Math.max(1, order.length)) * 100}%`, background: "var(--mun-gold)" }} />
+          <div className="h-full rounded-full" style={{ width: `${(v.done / Math.max(1, v.total)) * 100}%`, background: "var(--mun-gold)" }} />
         </div>
-        <Btn size="sm" kind="ghost" onClick={() => setI((x) => Math.min(order.length, x + 1))}>Пропустить <I.ChevronRight size={16} /></Btn>
+        <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "rollGoto", index: v.index })}>Пропустить <I.ChevronRight size={16} /></Btn>
       </div>
+      <p className="mt-2 text-xs" style={{ color: "var(--mun-faint)" }}>Экран зала показывает, кого вызывают, кто следующий и статус каждой делегации.</p>
     </div>
   );
 }
@@ -109,7 +97,6 @@ function StepRoll({ s, dispatch, onDone }: { s: ChairSession; dispatch: D; onDon
 export default function RollCallTab({ s, dispatch }: { s: ChairSession; dispatch: D }) {
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(s.delegations.length === 0);
-  const [step, setStep] = useState(false);
   const q = quorumInfo(s);
   const rows = useMemo(() => s.delegations.slice().sort(alphabetical), [s.delegations]);
   const elected = s.delegations.filter((d) => !d.observer && !(d.iso && P5.includes(d.iso))).length;
@@ -125,11 +112,11 @@ export default function RollCallTab({ s, dispatch }: { s: ChairSession; dispatch
           Present and voting: {q.presentVoting} — по существу не воздерживаются.
           {q.observersPresent > 0 && ` Наблюдателей на месте: ${q.observersPresent} — голосуют только по процедуре (в процедурных голосованиях считается ${q.procedural}).`}
         </p>
-        {step ? (
-          <div className="mt-3"><StepRoll s={s} dispatch={dispatch} onDone={() => setStep(false)} /></div>
+        {s.rollCall ? (
+          <div className="mt-3"><RollRunner s={s} dispatch={dispatch} /></div>
         ) : (
           <div className="mt-3 flex flex-wrap gap-2">
-            <Btn size="sm" kind="gold" onClick={() => setStep(true)} disabled={!s.delegations.length}>
+            <Btn size="sm" kind="gold" onClick={() => dispatch({ t: "rollStart" })} disabled={!s.delegations.length}>
               <I.PlayArrow size={16} /> Провести по одной
             </Btn>
             <Btn size="sm" onClick={() => dispatch({ t: "attendAll", attendance: "present" })} disabled={!s.delegations.length}>Все — Present</Btn>

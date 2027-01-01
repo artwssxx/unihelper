@@ -436,6 +436,8 @@ export function useChairView(code: string) {
   const [view, setView] = useState<ChairSession | null>(null);
   const [load, setLoad] = useState<LoadState>("loading");
   const [online, setOnline] = useState(true);
+  /** Когда последний раз получили ответ сервера (для «нет связи — показываю последние данные»). */
+  const [lastOk, setLastOk] = useState(() => Date.now());
   const local = isLocalCode(code);
   const ref = useRef({ server: null as ChairSession | null, version: 0, device: null as ChairSession | null });
 
@@ -478,6 +480,7 @@ export function useChairView(code: string) {
         if (!ref.current.server && !ref.current.device) setLoad("error");
         return;
       }
+      if (res.status === 200) setLastOk(Date.now());
       if (res.status === 404) {
         if (!ref.current.device) setLoad("missing");
         return;
@@ -494,16 +497,20 @@ export function useChairView(code: string) {
     const onVis = () => {
       if (!document.hidden) void fetchOnce();
     };
+    // сеть вернулась — сразу за свежим состоянием
+    const onOnline = () => void fetchOnce();
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("online", onOnline);
     return () => {
       alive = false;
       clearInterval(id);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [code, local, pick]);
 
-  return { state: view, load, online };
+  return { state: view, load, online, lastOk, local };
 }
 
 /** Перерисовка по таймеру (для идущих часов); active=false — реже. */

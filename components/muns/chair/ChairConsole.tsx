@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
 import {
-  AUTO_NEXT_GRACE_MS, activeClocks, activeVoteOf, clockRaw, clockRunning, delegationById, signaturesNeeded,
+  AUTO_NEXT_GRACE_MS, canVote, rollCallView, rollState, activeClocks, activeVoteOf, clockRaw, clockRunning, delegationById, signaturesNeeded,
   type ChairActionBody, type ChairSession,
 } from "@/lib/munChair";
 import DocsTab from "./DocsTab";
@@ -13,6 +13,8 @@ import JournalTab from "./JournalTab";
 import MotionsTab from "./MotionsTab";
 import NowPanel, { TimerFace, modeTitle, type GotoTab } from "./NowPanel";
 import PointsPanel from "./PointsPanel";
+import PresentMode from "./PresentMode";
+import { ScreenModal, ScreenPanel } from "./ScreenPanel";
 import RollCallTab, { QuorumStrip } from "./RollCallTab";
 import SpeakersTab from "./SpeakersTab";
 import StatsTab from "./StatsTab";
@@ -47,6 +49,7 @@ const SYNC: Record<SyncState, { label: string; tone: string }> = {
 };
 
 const SHORTCUTS: [string[], string][] = [
+  [["B"], "Затемнить экран зала и вернуть"],
   [["Пробел"], "Старт / пауза таймера (во время вопроса — «Ответ»)"],
   [["N"], "Слово следующему оратору"],
   [["E"], "Закончить выступление без следующего"],
@@ -54,10 +57,10 @@ const SHORTCUTS: [string[], string][] = [
   [["+"], "Добавить 15 секунд"],
   [["−"], "Убавить 15 секунд"],
   [["1", "7"], "Вкладки: перекличка, спикеры, моушены, голосование, резолюции, журнал, статистика"],
-  [["P", "V", "A"], "Перекличка по одной: Present, Present and voting, Absent"],
+  [["P", "V", "A"], "Перекличка по одной: Present, Present and voting, Absent (Backspace — назад)"],
   [["Y", "N", "A", "P"], "Поимённое голосование: за, против, воздержался, pass"],
   [["?"], "Эта подсказка"],
-  [["Esc"], "Закрыть окно"],
+  [["Esc"], "Закрыть окно, выйти из показа на этом экране"],
 ];
 
 function SyncPill({ sync }: { sync: SyncState }) {
@@ -183,7 +186,12 @@ export default function ChairConsole({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
   const [nowVisible, setNowVisible] = useState(true);
-  const [modal, setModal] = useState<null | "settings" | "keys">(null);
+  const [modal, setModal] = useState<null | "settings" | "keys" | "screen">(null);
+  const [presenting, setPresenting] = useState(false);
+  const stopPresenting = useCallback(() => {
+    setPresenting(false);
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, []);
   const nowRef = useRef<HTMLDivElement>(null);
   const tabRef = useRef<HTMLDivElement>(null);
   const { main, total, list, listName } = s ? activeClocks(s) : { main: null, total: null, list: null, listName: null };
@@ -235,8 +243,27 @@ export default function ChairConsole({ code }: { code: string }) {
       if (document.querySelector("[data-chair-modal]")) return;
       if (e.key === " " && t?.closest("button")) return;
       const k = e.key.toLowerCase();
-      const rollVote = Boolean(document.querySelector("[data-roll-active]"));
-      if (e.key === " ") {
+      // перекличка по одной: P / V / A; поимённое голосование: Y / N / A / P — и на экране зала тоже
+      const rc = rollCallView(s);
+      const vote = activeVoteOf(s);
+      const rv = vote && vote.mode === "roll" && !rc ? rollState(s, vote) : null;
+      const voter = rv ? delegationById(s, rv.current) : null;
+      const ROLL: Record<string, "present" | "voting" | "absent"> = { p: "present", "з": "present", v: "voting", "м": "voting", a: "absent", "ф": "absent" };
+      const VOTE: Record<string, "yes" | "no" | "abstain" | "pass"> = { y: "yes", "н": "yes", n: "no", "т": "no", a: "abstain", "ф": "abstain", p: "pass", "з": "pass" };
+      const rollVote = Boolean(voter);
+      if (k === "b" || k === "и") {
+        dispatch({ t: "screen", patch: { blackout: !s.screen.blackout } });
+      } else if (rc?.current && ROLL[k]) {
+        dispatch({ t: "rollMark", id: rc.current.id, attendance: ROLL[k] });
+      } else if (rc && e.key === "Backspace") {
+        dispatch({ t: "rollGoto", index: Math.max(0, (rc.current ? rc.index : rc.total + 1) - 2) });
+      } else if (vote && voter && rv && VOTE[k]) {
+        const c = VOTE[k];
+        const round: 1 | 2 = rv.round === 2 ? 2 : 1;
+        if (!(c === "pass" && (vote.type !== "substantive" || round === 2)) && canVote(voter, c, { type: vote.type, round, passedBefore: vote.passed.includes(voter.id) })) {
+          dispatch({ t: "voteCast", id: vote.id, delegationId: voter.id, vote: c });
+        }
+      } else if (e.key === " ") {
         e.preventDefault();
         unlockSound();
         if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
@@ -266,6 +293,7 @@ export default function ChairConsole({ code }: { code: string }) {
   // принятый кокус — вкладка «Спикеры», закрытие дебатов — «Голосование»
   const lastMode = useRef(s?.mode);
   const lastVote = useRef(s?.activeVote);
+  const lastRoll = useRef(Boolean(s?.rollCall));
   useEffect(() => {
     if (!s) return;
     if (lastMode.current && lastMode.current !== s.mode) {
@@ -273,8 +301,10 @@ export default function ChairConsole({ code }: { code: string }) {
       if (s.mode === "voting") setTab("voting");
     }
     if (s.activeVote && s.activeVote !== lastVote.current) setTab("voting");
+    if (s.rollCall && !lastRoll.current) setTab("roll");
     lastMode.current = s.mode;
     lastVote.current = s.activeVote;
+    lastRoll.current = Boolean(s.rollCall);
   }, [s]);
 
   if (chair.load === "loading") {
@@ -315,6 +345,12 @@ export default function ChairConsole({ code }: { code: string }) {
     } catch {}
   };
   const speaker = s.reply ? delegationById(s, s.reply.delegationId) : delegationById(s, list?.floor?.delegationId);
+  // показ на этом экране: полноэкранный режим просим прямо в нажатии (иначе браузер откажет)
+  function present() {
+    void document.documentElement.requestFullscreen?.().catch(() => {});
+    setModal(null);
+    setPresenting(true);
+  }
   const pending = s.motions.filter((m) => m.status === "pending").length;
   const voteOpen = Boolean(activeVoteOf(s));
   const docsActive = s.resolutions.filter((r) => r.stage !== "passed" && r.stage !== "failed").length;
@@ -357,9 +393,9 @@ export default function ChairConsole({ code }: { code: string }) {
       {editMeta && <MetaEditor s={s} dispatch={dispatch} onClose={() => setEditMeta(false)} />}
 
       <div className="mt-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
-        <a href={`/muns/chair/${code}/display`} target="_blank" rel="noopener" className={`${css.btn} inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold`} style={{ borderColor: "var(--mun-gold)", color: "var(--mun-ink)", background: soft("gold", 8) }}>
-          <I.Expand size={16} /> <span className="sm:hidden">Проектор</span><span className="hidden sm:inline">{chair.local ? "Экран (на этом компьютере)" : "Экран для проектора"}</span> <I.External size={14} className="hidden sm:block" />
-        </a>
+        <button type="button" onClick={() => setModal("screen")} className={`${css.btn} inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold`} style={{ borderColor: "var(--mun-gold)", color: "var(--mun-ink)", background: soft("gold", 8) }}>
+          <I.Expand size={16} /> <span className="sm:hidden">Проектор</span><span className="hidden sm:inline">Экран для проектора</span>
+        </button>
         {inviteUrl && canEdit && (
           <Btn size="sm" kind="ghost" onClick={invite}>
             {copied ? <><I.Check size={16} /> <span className="sm:hidden">Готово</span><span className="hidden sm:inline">Ссылка скопирована</span></> : <><I.UserPlus size={16} /> <span className="sm:hidden">Сочеир</span><span className="hidden sm:inline">Пригласить сочеира</span></>}
@@ -404,6 +440,7 @@ export default function ChairConsole({ code }: { code: string }) {
             <NowPanel s={s} now={now} dispatch={dispatch} canEdit={canEdit} onGoto={goto} />
           </div>
           {canEdit && <PointsPanel s={s} dispatch={dispatch} />}
+          {canEdit && <ScreenPanel s={s} now={now} dispatch={dispatch} onPresent={present} onOpen={() => setModal("screen")} />}
           <section className="rounded-lg border p-3" style={{ background: "var(--mun-surface)", borderColor: "var(--mun-line-2)" }} aria-label="Зал">
             <QuorumStrip s={s} compact />
           </section>
@@ -482,6 +519,8 @@ export default function ChairConsole({ code }: { code: string }) {
         </div>
       )}
 
+      <ScreenModal s={s} code={code} local={chair.local} open={modal === "screen"} onClose={() => setModal(null)} dispatch={dispatch} onPresent={present} />
+      {presenting && <PresentMode s={s} now={now} dispatch={dispatch} canEdit={canEdit} onExit={stopPresenting} />}
       <Modal open={modal === "settings"} onClose={() => setModal(null)} title="Настройки заседания">
         <SettingsBody s={s} dispatch={dispatch} />
       </Modal>

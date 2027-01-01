@@ -13,6 +13,9 @@
 //
 // Версии: v1 — первая (резолюции с голосами внутри); v2 — голосования отдельно (votes), поправки, подписавшие,
 // POI и right of reply, заметки и награды. Старое заседание переводится в v2 при чтении (migrateV1).
+// Экран зала (проектор) — тоже из состояния: перекличка по одной (rollCall), настройки экрана, объявление,
+// затемнение, документ на обсуждении (screen) и короткие вспышки-события (flash). Что показать — displayStage().
+// Эти поля необязательны для старых сохранений v2 (sanitize подставит значения по умолчанию).
 
 import { P5, findNation } from "@/lib/munNations";
 
@@ -34,6 +37,7 @@ export const CHAIR_LIMITS = {
   amendText: 1500,
   note: 1000,
   code: 24,
+  announce: 280,
   /** Размер JSON заседания на сервере. */
   bytes: 900_000,
 } as const;
@@ -363,6 +367,47 @@ export interface ChairSettings {
   council: boolean;
 }
 
+/** Экран зала: тема, размер текста, поля от края, затемнение, объявление и документ на обсуждении. */
+export type ScreenTheme = "dark" | "light";
+export type ScreenScale = "s" | "m" | "l";
+export const SCREEN_SCALE: Record<ScreenScale, number> = { s: 0.88, m: 1, l: 1.14 };
+export interface Announcement {
+  text: string;
+  /** Во весь экран (иначе — полоса внизу). */
+  full: boolean;
+  at: number;
+}
+export interface ScreenState {
+  theme: ScreenTheme;
+  scale: ScreenScale;
+  /** Поля от края для проекторов, которые обрезают картинку (overscan). */
+  safe: boolean;
+  blackout: boolean;
+  announce: Announcement | null;
+  /** Проект резолюции, который сейчас обсуждают, — карточка на экране. */
+  doc: string | null;
+}
+export const DEFAULT_SCREEN: ScreenState = { theme: "dark", scale: "m", safe: false, blackout: false, announce: null, doc: null };
+
+/** Перекличка по одной: порядок (по алфавиту на момент начала), кого вызывают, кого уже отметили. */
+export interface RollCall {
+  order: string[];
+  cursor: number;
+  marked: string[];
+  startedAt: number;
+}
+
+/** Короткое событие для экрана: point, уступка времени, отказ в right of reply (видно FLASH_MS). */
+export const FLASH_KINDS = ["order", "privilege", "inquiry", "information", "yieldChair", "yieldDelegation", "yieldQuestions", "replyDenied", "replyOut", "ruled"] as const;
+export type FlashKind = (typeof FLASH_KINDS)[number];
+export interface Flash {
+  kind: FlashKind;
+  delegationId: string | null;
+  target: string | null;
+  at: number;
+}
+export const FLASH_MS = 7000;
+
 export const MODES = ["gsl", "caucus", "suspended", "voting", "adjourned"] as const;
 export type ChairMode = (typeof MODES)[number];
 
@@ -399,6 +444,12 @@ export interface ChairSession {
   notes: Record<string, string>;
   /** Кандидаты на награды — только у чеиров. */
   awards: Record<string, Award>;
+  /** Экран зала. */
+  screen: ScreenState;
+  /** Идёт перекличка по одной. */
+  rollCall: RollCall | null;
+  /** Последнее короткое событие для экрана. */
+  flash: Flash | null;
 }
 
 // ── Мелочи ─────────────────────────────────────────────────────────────────
@@ -527,6 +578,9 @@ export function newSession(
     rollAt: null,
     notes: {},
     awards: {},
+    screen: { ...DEFAULT_SCREEN },
+    rollCall: null,
+    flash: null,
   };
   const items = (input.delegations ?? [])
     .map((x) => (typeof x === "string" ? { name: x.trim() } : { ...x, name: (x.name ?? "").trim() }))
@@ -819,6 +873,14 @@ export type ChairActionBody =
   | { t: "attend"; id: string; attendance: Attendance }
   | { t: "attendAll"; attendance: Attendance }
   | { t: "rollDone" }
+  /** Перекличка по одной: начать, отметить (и дальше), перейти к номеру, закончить (record — записать в журнал). */
+  | { t: "rollStart" }
+  | { t: "rollMark"; id: string; attendance: Attendance }
+  | { t: "rollGoto"; index: number }
+  | { t: "rollEnd"; record?: boolean }
+  | { t: "screen"; patch: Partial<Pick<ScreenState, "theme" | "scale" | "safe" | "blackout" | "doc">> }
+  | { t: "announce"; text: string; full?: boolean }
+  | { t: "announceClear" }
   | { t: "queueAdd"; list: ListName; delegationId: string }
   | { t: "queueRemove"; list: ListName; index: number }
   | { t: "queueMove"; list: ListName; index: number; dir: -1 | 1 }
@@ -877,6 +939,8 @@ const logLine = (s: ChairSession, at: number, kind: LogKind, text: string, deleg
   ...s,
   log: [...s.log, { id: id ?? `l${at.toString(36)}-${s.log.filter((l) => l.at === at).length}`, at, kind, delegationId, target, text: cut(text, CHAIR_LIMITS.text) }].slice(-CHAIR_LIMITS.log),
 });
+
+const flashOf = (s: ChairSession, kind: FlashKind, at: number, delegationId: string | null = null, target: string | null = null): ChairSession => ({ ...s, flash: { kind, delegationId, target, at } });
 
 const withSpeeches = (s: ChairSession, speeches: Speech[]): ChairSession => ({ ...s, speeches: speeches.slice(-CHAIR_LIMITS.speeches) });
 const addSpeech = (s: ChairSession, x: Omit<Speech, "ms" | "score" | "note">): ChairSession => withSpeeches(s, [...s.speeches, { ...x, ms: 0, score: null, note: "" }]);
@@ -1035,14 +1099,14 @@ function applyMotion(s: ChairSession, m: Motion, at: number, caucusId: string): 
     }
     case "draft": {
       const r = m.refId ? s.resolutions.find((x) => x.id === m.refId) : null;
-      if (r) return logLine({ ...s, resolutions: s.resolutions.map((x) => (x.id === r.id ? { ...x, stage: "introduced" } : x)) }, at, "doc", `${resLabel(r)} внесён на обсуждение.`);
+      if (r) return logLine({ ...s, resolutions: s.resolutions.map((x) => (x.id === r.id ? { ...x, stage: "introduced" } : x)), screen: { ...s.screen, doc: r.id } }, at, "doc", `${resLabel(r)} внесён на обсуждение.`);
       if (s.resolutions.length >= CHAIR_LIMITS.resolutions) return s;
       // короткая тема — это номер («DR 1.1»), длинная — название
       const short = m.topic.length <= CHAIR_LIMITS.code;
       const code = short && m.topic ? m.topic : nextCode(s, "draft");
       const sponsors = m.proposer && delegationById(s, m.proposer) ? [m.proposer] : [];
       const fresh = newResolution(m.id, code, short ? "" : m.topic, "introduced", at, { sponsors });
-      return logLine({ ...s, resolutions: [...s.resolutions, fresh] }, at, "doc", `${resLabel(fresh)} внесён на обсуждение.`);
+      return logLine({ ...s, resolutions: [...s.resolutions, fresh], screen: { ...s.screen, doc: fresh.id } }, at, "doc", `${resLabel(fresh)} внесён на обсуждение.`);
     }
     case "amendment": {
       const a = s.amendments.find((x) => x.id === m.refId);
@@ -1176,6 +1240,8 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
         }),
         notes,
         awards,
+        rollCall: s.rollCall ? dropFromRoll(s.rollCall, a.id) : null,
+        flash: s.flash && (s.flash.delegationId === a.id || s.flash.target === a.id) ? null : s.flash,
       };
     }
     case "delObserver":
@@ -1189,18 +1255,63 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       if (name === d.name && iso === d.iso) return s;
       return { ...s, delegations: s.delegations.map((x) => (x.id === d.id ? { ...x, name, iso } : x)) };
     }
-    case "attend": {
+    case "attend":
+    case "rollMark": {
       if (!ATTENDANCES.includes(a.attendance) || !delegationById(s, a.id)) return s;
-      const out = { ...s, delegations: s.delegations.map((d) => (d.id === a.id ? { ...d, attendance: a.attendance } : d)) };
+      let out = { ...s, delegations: s.delegations.map((d) => (d.id === a.id ? { ...d, attendance: a.attendance } : d)) };
       // «present and voting» не воздерживается: снятый голос «воздержался» надо отдать заново
-      return a.attendance === "voting" ? dropAbstain(out, a.id) : out;
+      if (a.attendance === "voting") out = dropAbstain(out, a.id);
+      // во время переклички по одной отметка засчитывается, а если отметили того, кого вызывали, — дальше
+      if (out.rollCall) out = { ...out, rollCall: markRoll(out, out.rollCall, a.id) };
+      return out;
     }
     case "attendAll": {
       if (!ATTENDANCES.includes(a.attendance)) return s;
       let out = { ...s, delegations: s.delegations.map((d) => ({ ...d, attendance: a.attendance })) };
       if (a.attendance === "voting") for (const d of out.delegations) out = dropAbstain(out, d.id);
+      if (out.rollCall) {
+        const order = rollCallOrder(out).map((d) => d.id);
+        out = { ...out, rollCall: { ...out.rollCall, order, marked: order, cursor: order.length } };
+      }
       return out;
     }
+    case "rollStart": {
+      if (!s.delegations.length) return s;
+      const order = s.delegations.slice().sort(alphabetical).map((d) => d.id);
+      return hideResult({ ...s, rollCall: { order, cursor: 0, marked: [], startedAt: at } });
+    }
+    case "rollGoto": {
+      if (!s.rollCall || !Number.isInteger(a.index)) return s;
+      const n = rollCallOrder(s).length;
+      const cursor = clampN(a.index, 0, n);
+      return cursor === s.rollCall.cursor ? s : { ...s, rollCall: { ...s.rollCall, order: rollCallOrder(s).map((d) => d.id), cursor } };
+    }
+    case "rollEnd": {
+      if (!s.rollCall) return s;
+      const out: ChairSession = { ...s, rollCall: null };
+      return a.record ? reduce(out, { t: "rollDone", at }, at) : out;
+    }
+    case "screen": {
+      const p = a.patch ?? {};
+      const o = s.screen;
+      const screen: ScreenState = {
+        ...o,
+        theme: p.theme === "dark" || p.theme === "light" ? p.theme : o.theme,
+        scale: p.scale === "s" || p.scale === "m" || p.scale === "l" ? p.scale : o.scale,
+        safe: typeof p.safe === "boolean" ? p.safe : o.safe,
+        blackout: typeof p.blackout === "boolean" ? p.blackout : o.blackout,
+        doc: p.doc === undefined ? o.doc : p.doc === null ? null : s.resolutions.some((r) => r.id === p.doc) ? p.doc : o.doc,
+      };
+      const same = (Object.keys(screen) as (keyof ScreenState)[]).every((k) => screen[k] === o[k]);
+      return same ? s : { ...s, screen };
+    }
+    case "announce": {
+      const text = cutText(a.text, CHAIR_LIMITS.announce);
+      if (!text) return s.screen.announce ? { ...s, screen: { ...s.screen, announce: null } } : s;
+      return { ...s, screen: { ...s.screen, announce: { text, full: a.full === true, at } } };
+    }
+    case "announceClear":
+      return s.screen.announce ? { ...s, screen: { ...s.screen, announce: null } } : s;
     case "rollDone": {
       const q = quorumInfo(s);
       const obs = q.observersPresent ? `, наблюдателей: ${q.observersPresent}` : "";
@@ -1260,21 +1371,21 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       if (!f || f.kind !== "speech" || s.mode !== "gsl" || s.reply) return s;
       const who = delName(s, f.delegationId);
       if (a.to === "chair") {
-        const out = takeNext(s, "gsl", at, null);
+        const out = flashOf(takeNext(s, "gsl", at, null), "yieldChair", at, f.delegationId);
         return logLine(out, at, "session", `${who} уступает оставшееся время председателю.`, f.delegationId);
       }
       if (a.to === "questions") {
         const out = closeFloor(s, s.gsl, at);
         const max = int(a.max, 0, 20, 0);
         const gsl: SpeakersList = { ...s.gsl, floor: { ...newFloor(f.delegationId, "questions", null), poiMax: max }, clock: clockRest(s.gsl.clock, at), aux: null };
-        return logLine({ ...out, gsl }, at, "session", `${who} уступает время на вопросы (points of information)${max ? `, не больше ${max}` : ""}.`, f.delegationId);
+        return logLine(flashOf({ ...out, gsl }, "yieldQuestions", at, f.delegationId), at, "session", `${who} уступает время на вопросы (points of information)${max ? `, не больше ${max}` : ""}.`, f.delegationId);
       }
       const to = delegationById(s, a.delegationId);
       if (!to || to.id === f.delegationId || !isId(a.speechId) || s.speeches.some((x) => x.id === a.speechId)) return s;
       let out = closeFloor(s, s.gsl, at);
       const gsl: SpeakersList = { ...s.gsl, floor: newFloor(to.id, "yield", a.speechId, f.delegationId), clock: clockRest(s.gsl.clock, at), aux: null };
       out = addSpeech({ ...out, gsl }, { id: a.speechId, delegationId: to.id, at, kind: "yield", caucusId: null, topic: "" });
-      return logLine(out, at, "session", `${who} уступает время делегации ${to.name}.`, f.delegationId);
+      return logLine(flashOf(out, "yieldDelegation", at, f.delegationId, to.id), at, "session", `${who} уступает время делегации ${to.name}.`, f.delegationId);
     }
     case "poiAsk": {
       if (!isId(a.id) || s.log.some((l) => l.id === a.id) || !poiAllowed(s)) return s;
@@ -1291,7 +1402,7 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       };
       let out = setList(s, listName!, next);
       if (listName === "caucus" && out.caucus) out = { ...out, caucus: { ...out.caucus, clock: clockPause(out.caucus.clock, at) } };
-      return logLine(out, at, "information", `Вопрос к делегации ${delName(s, f.delegationId)}.`, asker, a.id, f.delegationId);
+      return logLine(flashOf(out, "information", at, asker, f.delegationId), at, "information", `Вопрос к делегации ${delName(s, f.delegationId)}.`, asker, a.id, f.delegationId);
     }
     case "poiAnswer": {
       const { list, listName } = activeClocks(s);
@@ -1349,7 +1460,8 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       const m = s.motions.find((x) => x.id === a.id);
       if (!m || m.status !== "pending") return s;
       const status: MotionStatus = a.t === "motionRule" ? "ruled" : "withdrawn";
-      const out: ChairSession = { ...s, floorMotion: s.floorMotion === m.id ? null : s.floorMotion, motions: s.motions.map((x) => (x.id === m.id ? { ...x, status, decidedAt: at } : x)) };
+      let out: ChairSession = { ...s, floorMotion: s.floorMotion === m.id ? null : s.floorMotion, motions: s.motions.map((x) => (x.id === m.id ? { ...x, status, decidedAt: at } : x)) };
+      if (status === "ruled") out = flashOf(out, "ruled", at, m.proposer);
       return logLine(out, at, "motion", `${motionText(s, m)} — ${status === "ruled" ? "признан не по порядку (dilatory / out of order)" : "отозван"}.`, m.proposer);
     }
     case "motionRemove":
@@ -1420,9 +1532,9 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       const against = a.against && delegationById(s, a.against) ? a.against : null;
       if (!d || !isId(a.id) || s.speeches.some((x) => x.id === a.id) || s.log.some((l) => l.id === a.id) || against === d.id) return s;
       const to = against ? ` на выступление делегации ${delName(s, against)}` : "";
-      if (!a.grant) return logLine(s, at, "reply", `Отклонено председателем${to}.`, d.id, a.id, against);
+      if (!a.grant) return logLine(flashOf(s, "replyDenied", at, d.id, against), at, "reply", `Отклонено председателем${to}.`, d.id, a.id, against);
       if (s.reply) return s;
-      if (replyOutOfOrder(s, against)) return logLine(s, at, "reply", `Не по порядку: ответ на right of reply не допускается${to}.`, d.id, a.id, against);
+      if (replyOutOfOrder(s, against)) return logLine(flashOf(s, "replyOut", at, d.id, against), at, "reply", `Не по порядку: ответ на right of reply не допускается${to}.`, d.id, a.id, against);
       const sec = int(a.sec, 10, 300, s.settings.replySec);
       let out = pauseLists(s, at);
       const clock = s.settings.autoStart ? clockStart(newClock(sec * 1000), at) : newClock(sec * 1000);
@@ -1475,7 +1587,7 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       }
       if (a.stage === "introduced") {
         if (r.stage !== "draft" && !(a.force && r.stage === "wp")) return s;
-        return logLine({ ...s, resolutions: s.resolutions.map((x) => (x.id === r.id ? { ...x, stage: "introduced" } : x)) }, at, "doc", `${resLabel(r)} внесён на обсуждение.`);
+        return logLine({ ...s, resolutions: s.resolutions.map((x) => (x.id === r.id ? { ...x, stage: "introduced" } : x)), screen: { ...s.screen, doc: r.id } }, at, "doc", `${resLabel(r)} внесён на обсуждение.`);
       }
       if (a.stage === "wp") return r.stage === "draft" ? { ...s, resolutions: s.resolutions.map((x) => (x.id === r.id ? { ...x, stage: "wp" } : x)) } : s;
       return s;
@@ -1492,6 +1604,7 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
         amendments: s.amendments.filter((x) => x.resId !== r.id),
         votes: s.votes.filter((v) => !dropVote(v)),
         activeVote: s.activeVote && open.includes(s.activeVote) ? null : s.activeVote,
+        screen: s.screen.doc === r.id ? { ...s.screen, doc: null } : s.screen,
       };
     }
     case "amendAdd": {
@@ -1596,7 +1709,10 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
         result: { kind: "vote", refId: v.id, title: v.title, yes: t.yes, no: t.no, abstain: v.type === "procedural" ? null : t.abstain, needed: t.needed, passed: t.passed, veto: t.veto, at, shown: true },
       };
       const stage = t.passed ? "passed" : "failed";
-      if (v.subject === "resolution") out = { ...out, resolutions: out.resolutions.map((r) => (r.id === v.refId ? { ...r, stage, decidedAt: at, voteId: v.id } : r)) };
+      if (v.subject === "resolution") {
+        out = { ...out, resolutions: out.resolutions.map((r) => (r.id === v.refId ? { ...r, stage, decidedAt: at, voteId: v.id } : r)) };
+        if (out.screen.doc === v.refId) out = { ...out, screen: { ...out.screen, doc: null } };
+      }
       if (v.subject === "amendment") out = { ...out, amendments: out.amendments.map((x) => (x.id === v.refId ? { ...x, stage, decidedAt: at, voteId: v.id } : x)) };
       const base = s.settings.council ? "правила Совета Безопасности" : v.type === "procedural" ? "от присутствующих" : s.settings.base === "voting" ? "от голосовавших за и против" : "от присутствующих";
       const vetoText = t.veto ? `; вето: ${vetoedBy(s, v).map((id) => delName(s, id)).join(", ") || "постоянный член СБ"}` : "";
@@ -1630,7 +1746,9 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       // POI — только вопросом оратору (poiAsk), right of reply — своим действием
       if (!MANUAL_LOG_KINDS.includes(a.kind)) return s;
       if (!cut(a.text, CHAIR_LIMITS.text) && !a.delegationId && a.kind === "note") return s;
-      return logLine(s, at, a.kind, a.text ?? "", a.delegationId && delegationById(s, a.delegationId) ? a.delegationId : null, a.id);
+      const who = a.delegationId && delegationById(s, a.delegationId) ? a.delegationId : null;
+      const out = a.kind === "order" || a.kind === "privilege" || a.kind === "inquiry" ? flashOf(s, a.kind, at, who) : s;
+      return logLine(out, at, a.kind, a.text ?? "", who, a.id);
     }
     case "logRemove":
       return s.log.some((l) => l.id === a.id) ? { ...s, log: s.log.filter((l) => l.id !== a.id) } : s;
@@ -1672,6 +1790,155 @@ function reduce(s: ChairSession, a: ChairAction, at: number): ChairSession {
       return s.result && s.result.shown !== a.shown ? { ...s, result: { ...s.result, shown: a.shown } } : s;
   }
   return s;
+}
+
+// ── Перекличка по одной ────────────────────────────────────────────────────
+
+/** Порядок переклички: закреплённый при начале + добавленные позже делегации в конце (по алфавиту). */
+export function rollCallOrder(s: ChairSession): Delegation[] {
+  const rc = s.rollCall;
+  if (!rc) return [];
+  const fixed = rc.order.map((id) => delegationById(s, id)).filter((d): d is Delegation => Boolean(d));
+  const inFixed = new Set(fixed.map((d) => d.id));
+  return [...fixed, ...s.delegations.filter((d) => !inFixed.has(d.id)).sort(alphabetical)];
+}
+
+/** Отметить делегацию в перекличке; если это та, кого вызывали, — курсор к следующей неотмеченной. */
+function markRoll(s: ChairSession, rc: RollCall, id: string): RollCall {
+  const order = rollCallOrder(s).map((d) => d.id);
+  const marked = rc.marked.includes(id) ? rc.marked : [...rc.marked, id];
+  const idx = order.indexOf(id);
+  if (idx < 0 || idx !== rc.cursor) return { ...rc, order, marked };
+  const done = new Set(marked);
+  let cursor = order.findIndex((x, i) => i > idx && !done.has(x));
+  // дошли до конца — вернуться к пропущенным
+  if (cursor < 0) cursor = order.findIndex((x) => !done.has(x));
+  return { ...rc, order, marked, cursor: cursor < 0 ? order.length : cursor };
+}
+
+function dropFromRoll(rc: RollCall, id: string): RollCall {
+  const idx = rc.order.indexOf(id);
+  if (idx < 0) return { ...rc, marked: rc.marked.filter((x) => x !== id) };
+  return { ...rc, order: rc.order.filter((x) => x !== id), marked: rc.marked.filter((x) => x !== id), cursor: idx < rc.cursor ? rc.cursor - 1 : rc.cursor };
+}
+
+export type RollTileStatus = Attendance | "pending";
+export interface RollCallView {
+  total: number;
+  /** Сколько отметили. */
+  done: number;
+  /** Номер вызываемой, с 1 (0 — все отмечены). */
+  index: number;
+  current: Delegation | null;
+  next: Delegation[];
+  tiles: { d: Delegation; status: RollTileStatus }[];
+  finished: boolean;
+}
+
+/** Что показать о перекличке: кого вызывают, кто следующий, у всех — статус («ещё не вызывали» / Present / P&V / Absent). */
+export function rollCallView(s: ChairSession, nextCount = 3): RollCallView | null {
+  const rc = s.rollCall;
+  if (!rc) return null;
+  const order = rollCallOrder(s);
+  const marked = new Set(rc.marked);
+  const current = rc.cursor < order.length ? order[rc.cursor] : null;
+  const next: Delegation[] = [];
+  for (let i = rc.cursor + 1; i < order.length && next.length < nextCount; i++) if (!marked.has(order[i].id)) next.push(order[i]);
+  return {
+    total: order.length,
+    done: order.filter((d) => marked.has(d.id)).length,
+    index: current ? rc.cursor + 1 : 0,
+    current,
+    next,
+    tiles: order.map((d) => ({ d, status: marked.has(d.id) ? d.attendance : "pending" })),
+    finished: !current,
+  };
+}
+
+// ── Экран зала ─────────────────────────────────────────────────────────────
+
+/** Когда закончится идущий таймер (момент по часам сервера); стоит — null. */
+export const clockEndsAt = (c: Clock | null | undefined, now: number) => (c && c.startedAt != null ? now + Math.max(0, clockRaw(c, now)) : null);
+
+/** Вспышка ещё видна на экране. */
+export const flashVisible = (s: ChairSession, now: number) => Boolean(s.flash && now >= s.flash.at - 2000 && now - s.flash.at < FLASH_MS);
+
+/** Моушены для экрана: решённые в этом круге (по порядку решения) и ждущие — по порядку рассмотрения. */
+export function motionBatch(s: ChairSession): { decided: Motion[]; pending: Motion[] } {
+  const pending = motionOrder(s.motions);
+  if (!pending.length) return { decided: [], pending };
+  const since = Math.min(...pending.map((m) => m.at)) - 5 * 60_000;
+  const decided = s.motions
+    .filter((m) => m.status !== "pending" && m.status !== "dropped" && m.decidedAt != null && m.decidedAt >= since)
+    .sort((a, b) => (a.decidedAt ?? 0) - (b.decidedAt ?? 0));
+  return { decided, pending };
+}
+
+export type StageKind = "blackout" | "announcement" | "roll" | "vote" | "motions" | "reply" | "speech" | "caucus" | "suspended" | "adjourned" | "voting" | "welcome";
+export interface DisplayStage {
+  kind: StageKind;
+  /** Для «speech»: чей список. */
+  list: ListName | null;
+  /** Объявление полосой внизу (во весь экран — kind «announcement»). */
+  banner: Announcement | null;
+  /** Короткое событие поверх (point, уступка…). */
+  flash: Flash | null;
+  /** Итог голосования поверх. */
+  result: ShownResult | null;
+  /** Проект резолюции на обсуждении. */
+  doc: Resolution | null;
+}
+
+/**
+ * Что показывает экран зала. Порядок важности: затемнение, объявление во весь экран, перекличка, голосование,
+ * моушен на голосовании, right of reply, закрытие, перерыв, кокус, voting procedure, GSL (кто-то говорит или
+ * ждут моушены), иначе — заставка с комитетом и повесткой.
+ */
+export function displayStage(s: ChairSession, now: number): DisplayStage {
+  const doc = s.screen.doc ? s.resolutions.find((r) => r.id === s.screen.doc && r.stage !== "passed" && r.stage !== "failed") ?? null : null;
+  const base: DisplayStage = {
+    kind: "welcome",
+    list: null,
+    banner: s.screen.announce && !s.screen.announce.full ? s.screen.announce : null,
+    flash: flashVisible(s, now) ? s.flash : null,
+    result: s.result?.shown ? s.result : null,
+    doc,
+  };
+  const at = (kind: StageKind, list: ListName | null = null): DisplayStage => ({ ...base, kind, list });
+  if (s.screen.blackout) return { ...base, kind: "blackout", banner: null, flash: null, result: null };
+  if (s.screen.announce?.full) return { ...base, kind: "announcement", banner: null, flash: null, result: null };
+  if (s.rollCall) return at("roll");
+  if (activeVoteOf(s)) return at("vote");
+  if (s.floorMotion && s.motions.some((m) => m.id === s.floorMotion && m.status === "pending")) return at("motions");
+  if (s.reply) return at("reply");
+  if (s.mode === "adjourned") return at("adjourned");
+  if (s.mode === "suspended") return at("suspended");
+  if (s.mode === "caucus" && s.caucus && !s.caucus.ended) return s.caucus.kind === "mod" ? at("speech", "caucus") : at("caucus");
+  if (s.mode === "voting") return at("voting");
+  if (s.gsl.floor) return at("speech", "gsl");
+  if (s.motions.some((m) => m.status === "pending")) return at("motions");
+  if (s.gsl.queue.length) return at("speech", "gsl");
+  return at("welcome");
+}
+
+/** Сетка делегаций на экране: столбцов и строк так, чтобы читалось с последнего ряда (большие комитеты — страницами). */
+export function gridLayout(n: number): { cols: number; rows: number } {
+  if (n <= 8) return { cols: 2, rows: Math.ceil(n / 2) };
+  if (n <= 15) return { cols: 3, rows: Math.ceil(n / 3) };
+  if (n <= 24) return { cols: 4, rows: Math.ceil(n / 4) };
+  if (n <= 40) return { cols: 5, rows: Math.ceil(n / 5) };
+  if (n <= 60) return { cols: 6, rows: Math.ceil(n / 6) };
+  return { cols: 6, rows: 12 };
+}
+
+/** Окно сетки вокруг текущей делегации: строка с ней — третьей сверху (если не в начале или конце). */
+export function gridWindow(total: number, focus: number, cols: number, rows: number): { start: number; end: number } {
+  if (total <= cols * rows) return { start: 0, end: total };
+  const totalRows = Math.ceil(total / cols);
+  const row = Math.floor(clampN(focus, 0, total - 1) / cols);
+  const startRow = clampN(row - 2, 0, totalRows - rows);
+  const start = startRow * cols;
+  return { start, end: Math.min(total, start + cols * rows) };
 }
 
 function dropAbstain(s: ChairSession, id: string): ChairSession {
@@ -2155,7 +2422,37 @@ export function sanitizeSession(v: unknown): ChairSession | null {
     rollAt: o.rollAt == null ? null : time(o.rollAt),
     notes,
     awards,
+    screen: cleanScreen(o.screen, resolutions),
+    rollCall: cleanRollCall(o.rollCall, ids),
+    flash: cleanFlash(o.flash, ids),
   };
+}
+
+function cleanScreen(v: unknown, resolutions: Resolution[]): ScreenState {
+  const o = obj(v) ?? {};
+  const an = obj(o.announce);
+  const text = an ? cutText(an.text, CHAIR_LIMITS.announce) : "";
+  return {
+    theme: oneOf(o.theme, ["dark", "light"] as const, DEFAULT_SCREEN.theme),
+    scale: oneOf(o.scale, ["s", "m", "l"] as const, DEFAULT_SCREEN.scale),
+    safe: o.safe === true,
+    blackout: o.blackout === true,
+    announce: an && text ? { text, full: an.full === true, at: time(an.at) } : null,
+    doc: isId(o.doc) && resolutions.some((r) => r.id === o.doc) ? o.doc : null,
+  };
+}
+
+function cleanRollCall(v: unknown, ids: Set<string>): RollCall | null {
+  const o = obj(v);
+  if (!o) return null;
+  const order = idList(o.order, ids);
+  return { order, cursor: int(o.cursor, 0, order.length, 0), marked: idList(o.marked, ids), startedAt: time(o.startedAt) };
+}
+
+function cleanFlash(v: unknown, ids: Set<string>): Flash | null {
+  const o = obj(v);
+  if (!o || !FLASH_KINDS.includes(o.kind as FlashKind)) return null;
+  return { kind: o.kind as FlashKind, delegationId: isId(o.delegationId) && ids.has(o.delegationId) ? o.delegationId : null, target: isId(o.target) && ids.has(o.target) ? o.target : null, at: time(o.at) };
 }
 
 /** Для экрана проектора и всех без ключа: без оценок, заметок и наград чеира. */
