@@ -9,8 +9,8 @@ export const MUNS: MunItem[] = [
     "name": "SIF MUN",
     "shortName": "SIFMUN",
     "edition": "III сезон",
-    "startDate": "2027-01-04",
-    "endDate": "2027-01-04",
+    "startDate": null,
+    "endDate": null,
     "city": "Фергана",
     "venue": "Fergana Digital Hub",
     "format": "offline",
@@ -25,9 +25,9 @@ export const MUNS: MunItem[] = [
     "instagram": "sif_mun",
     "language": "English, oʻzbek, русский",
     "level": "open",
-    "description": "SIFMUN (Strategic International Forum Model United Nations) — модель ООН в Фергане на трёх рабочих языках: английском, узбекском и русском. III сезон пройдёт 4 января 2027 года в Fergana Digital Hub, конференция длится один день; участвуют школьники и студенты. У каждого комитета один рабочий язык, каждый участник получает сертификат. Взнос 100 000 сум оплачивается после одобрения заявки и не возвращается; в заявке можно отметить, нужно ли общежитие. Прошлые сезоны: I — 15 февраля 2026 (70 участников), II — 19 апреля 2026 (120 участников).",
-    "descriptionUz": "SIFMUN (Strategic International Forum Model United Nations) — Farg‘onada uchta ishchi tilda o‘tkaziladigan BMT modeli: ingliz, o‘zbek va rus tillari. III mavsum 2027-yil 4-yanvar kuni Fergana Digital Hub’da bo‘lib o‘tadi, konferensiya bir kun davom etadi; maktab o‘quvchilari va talabalar ishtirok etadi. Har bir qo‘mitaning bitta ishchi tili bor, har bir ishtirokchi sertifikat oladi. 100 000 so‘m miqdoridagi badal ariza ma’qullangandan so‘ng to‘lanadi va qaytarilmaydi; arizada yotoqxona kerakligini belgilash mumkin. O‘tgan mavsumlar: I — 2026-yil 15-fevral (70 nafar ishtirokchi), II — 2026-yil 19-aprel (120 nafar ishtirokchi).",
-    "descriptionEn": "SIFMUN (Strategic International Forum Model United Nations) is a Model UN in Fergana in three working languages: English, Uzbek, and Russian. Season III will take place on January 4, 2027, at Fergana Digital Hub; the conference lasts one day; school and university students participate. Each committee has one working language, and each participant receives a certificate. The fee of 100,000 UZS is paid after the application is approved and is non-refundable; in the application, you can indicate whether a dormitory is needed. Past seasons: I — February 15, 2026 (70 participants), II — April 19, 2026 (120 participants).",
+    "description": "SIFMUN (Strategic International Forum Model United Nations) — модель ООН в Фергане на трёх рабочих языках: английском, узбекском и русском. III сезон пройдёт в Fergana Digital Hub, дата уточняется; конференция длится один день; участвуют школьники и студенты. У каждого комитета один рабочий язык, каждый участник получает сертификат. Взнос 100 000 сум оплачивается после одобрения заявки и не возвращается; в заявке можно отметить, нужно ли общежитие. Прошлые сезоны: I — 15 февраля 2026 (70 участников), II — 19 апреля 2026 (120 участников).",
+    "descriptionUz": "SIFMUN (Strategic International Forum Model United Nations) — Farg‘onada uchta ishchi tilda o‘tkaziladigan BMT modeli: ingliz, o‘zbek va rus tillari. III mavsum Fergana Digital Hub’da bo‘lib o‘tadi, sana aniqlanmoqda; konferensiya bir kun davom etadi; maktab o‘quvchilari va talabalar ishtirok etadi. Har bir qo‘mitaning bitta ishchi tili bor, har bir ishtirokchi sertifikat oladi. 100 000 so‘m miqdoridagi badal ariza ma’qullangandan so‘ng to‘lanadi va qaytarilmaydi; arizada yotoqxona kerakligini belgilash mumkin. O‘tgan mavsumlar: I — 2026-yil 15-fevral (70 nafar ishtirokchi), II — 2026-yil 19-aprel (120 nafar ishtirokchi).",
+    "descriptionEn": "SIFMUN (Strategic International Forum Model United Nations) is a Model UN in Fergana in three working languages: English, Uzbek, and Russian. Season III will take place at Fergana Digital Hub, date to be announced; the conference lasts one day; school and university students participate. Each committee has one working language, and each participant receives a certificate. The fee of 100,000 UZS is paid after the application is approved and is non-refundable; in the application, you can indicate whether a dormitory is needed. Past seasons: I — February 15, 2026 (70 participants), II — April 19, 2026 (120 participants).",
     "cover": null,
     "logo": "/muns/logos/sif-mun-2027.webp",
     "brandColor": "#0f3d2e",
@@ -36,7 +36,9 @@ export const MUNS: MunItem[] = [
         "id": "eu",
         "name": "ЕС",
         "fullName": "Европейский союз",
-        "agenda": [],
+        "agenda": [
+          "Создание единых вооружённых сил Европейского союза и укрепление европейской безопасности в условиях многополярного мира"
+        ],
         "level": null,
         "language": "русский",
         "seats": null,
@@ -66,8 +68,10 @@ export const MUNS: MunItem[] = [
       {
         "id": "cedaw",
         "name": "CEDAW",
-        "fullName": "Committee on the Elimination of Discrimination against Women",
-        "agenda": [],
+        "fullName": "Convention on the Elimination of All Forms of Discrimination Against Women",
+        "agenda": [
+          "Strengthening the Protection of Women and Girls in Armed Conflict, Addressing Sexual Violence, Starvation as a Tactic of War, and Access to Reproductive Healthcare."
+        ],
         "level": null,
         "language": "English",
         "seats": null,
@@ -90,9 +94,11 @@ export const MUNS: MunItem[] = [
       },
       {
         "id": "unsc",
-        "name": "UNSC",
+        "name": "SC",
         "fullName": "Security Council",
-        "agenda": [],
+        "agenda": [
+          "Rebalancing Global Power Structures for a Fair International Order"
+        ],
         "level": null,
         "language": "English",
         "seats": null,
@@ -117,7 +123,9 @@ export const MUNS: MunItem[] = [
         "id": "ga",
         "name": "GA",
         "fullName": "General Assembly",
-        "agenda": [],
+        "agenda": [
+          "Regulating Lethal Autonomous Weapons Systems (LAWS) and Military AI Governance"
+        ],
         "level": null,
         "language": "English",
         "seats": null,
@@ -141,8 +149,10 @@ export const MUNS: MunItem[] = [
       {
         "id": "hrc",
         "name": "HRC",
-        "fullName": "Human Rights Council",
-        "agenda": [],
+        "fullName": "Inson huquqlari kengashi",
+        "agenda": [
+          "Uzoq davom etayotgan qurolli mojarolar hududlarida tinch aholi huquqlarini himoya qilish va gumanitar yordamdan foydalanish imkoniyatini ta’minlash"
+        ],
         "level": null,
         "language": "oʻzbek",
         "seats": null,
@@ -167,7 +177,9 @@ export const MUNS: MunItem[] = [
         "id": "interpol",
         "name": "INTERPOL",
         "fullName": "International Criminal Police Organization",
-        "agenda": [],
+        "agenda": [
+          "Financial Fraud & Corruption: Tackling cross-border financial scams, money laundering, and asset recovery using police databases and international notices."
+        ],
         "level": null,
         "language": "English",
         "seats": null,
@@ -685,7 +697,7 @@ export const MUNS: MunItem[] = [
     "startDate": "2027-01-17",
     "endDate": "2027-01-17",
     "city": "Ташкент",
-    "venue": "",
+    "venue": "Sehriyo School",
     "format": "offline",
     "price": "",
     "free": true,
@@ -698,9 +710,9 @@ export const MUNS: MunItem[] = [
     "instagram": "sehriyo_mun",
     "language": "English",
     "level": null,
-    "description": "Sehriyo MUN — однодневная модель ООН, которую проводят ученики при Sehriyo Private School в Ташкенте; конференция пройдёт в воскресенье, 17 января 2027 года. 8 комитетов, все на английском; среди партнёров — IDMUN. Делегатов отбирают по заявке, опыт MUN не нужен; скопированные или написанные ИИ заявки отклоняются. Перед конференцией — тренинги для делегатов всех уровней. Место проведения и взнос организаторы объявят позже.",
-    "descriptionUz": "Sehriyo MUN — Toshkentdagi Sehriyo Private School o‘quvchilari tomonidan o‘tkaziladigan bir kunlik BMT modeli; konferensiya 2027-yil 17-yanvar, yakshanba kuni bo‘lib o‘tadi. 8 ta qo‘mita, barchasi ingliz tilida; hamkorlar orasida — IDMUN. Delegatlar ariza bo‘yicha tanlab olinadi, MUN tajribasi shart emas; nusxalangan yoki AI tomonidan yozilgan arizalar rad etiladi. Konferensiyadan oldin barcha darajadagi delegatlar uchun treninglar o‘tkaziladi. O‘tkazilish joyi va badal haqida tashkilotchilar keyinroq e'lon qilishadi.",
-    "descriptionEn": "Sehriyo MUN is a one-day Model UN organized by students at Sehriyo Private School in Tashkent; the conference will take place on Sunday, January 17, 2027. 8 committees, all in English; among the partners is IDMUN. Delegates are selected by application, MUN experience is not required; copied or AI-written applications are rejected. Prior to the conference, there will be workshops for delegates of all levels. The venue and participation fee will be announced by the organizers later.",
+    "description": "Sehriyo MUN — однодневная модель ООН, которую проводят ученики при Sehriyo Private School в Ташкенте; конференция пройдёт в воскресенье, 17 января 2027 года. 8 комитетов, все на английском; среди партнёров — IDMUN. Делегатов отбирают по заявке, опыт MUN не нужен; скопированные или написанные ИИ заявки отклоняются. Перед конференцией — тренинги для делегатов всех уровней.",
+    "descriptionUz": "Sehriyo MUN — Toshkentdagi Sehriyo Private School o‘quvchilari tomonidan o‘tkaziladigan bir kunlik BMT modeli; konferensiya 2027-yil 17-yanvar, yakshanba kuni bo‘lib o‘tadi. 8 ta qo‘mita, barchasi ingliz tilida; hamkorlar orasida — IDMUN. Delegatlar ariza bo‘yicha tanlab olinadi, MUN tajribasi shart emas; nusxalangan yoki AI tomonidan yozilgan arizalar rad etiladi. Konferensiyadan oldin barcha darajadagi delegatlar uchun treninglar o‘tkaziladi.",
+    "descriptionEn": "Sehriyo MUN is a one-day Model UN organized by students at Sehriyo Private School in Tashkent; the conference will take place on Sunday, January 17, 2027. 8 committees, all in English; among the partners is IDMUN. Delegates are selected by application, MUN experience is not required; copied or AI-written applications are rejected. Prior to the conference, there will be workshops for delegates of all levels.",
     "cover": null,
     "logo": "/muns/logos/sehriyo-mun-2027.webp",
     "brandColor": "#c04fb0",
@@ -954,11 +966,11 @@ export const MUNS: MunItem[] = [
     "startDate": "2027-01-30",
     "endDate": "2027-01-30",
     "city": "",
-    "venue": "",
+    "venue": "Erudite Lyceum",
     "format": "offline",
-    "price": "",
+    "price": "100 000 сум",
     "free": false,
-    "regDeadline": null,
+    "regDeadline": "2027-01-20",
     "regUrl": "https://tadbirly.expo.app/post/fc532ef7-9dc1-443c-a705-aef93716a92a",
     "eventId": null,
     "organizer": "",
@@ -967,13 +979,210 @@ export const MUNS: MunItem[] = [
     "instagram": null,
     "language": "",
     "level": null,
-    "description": "Erudite MUN — 30 января 2027 года. Регистрация открыта на Tadbirly; место, взнос и комитеты уточняются у организаторов.",
-    "descriptionUz": "Erudite MUN — 2027-yil 30-yanvar. Ro‘yxatdan o‘tish Tadbirly’da ochiq; joy, badal va qo‘mitalar tashkilotchilardan aniqlashtiriladi.",
-    "descriptionEn": "Erudite MUN — January 30, 2027. Registration is open on Tadbirly; venue, fee, and committees are to be specified with the organizers.",
+    "description": "Erudite MUN — 30 января 2027 года в Erudite Lyceum. 14 комитетов: 13 на английском и Совет Безопасности на русском. Взнос — 100 000 сум, регистрация до 20 января на Tadbirly.",
+    "descriptionUz": "Erudite MUN — 2027-yil 30-yanvar, Erudite Lyceum’da. 14 ta qo‘mita: 13 tasi ingliz tilida, Xavfsizlik Kengashi — rus tilida. Badal — 100 000 so‘m, ro‘yxatdan o‘tish 20-yanvargacha Tadbirly’da.",
+    "descriptionEn": "Erudite MUN — January 30, 2027, at Erudite Lyceum. 14 committees: 13 in English and the Security Council in Russian. Fee: 100,000 UZS; registration until January 20 on Tadbirly.",
     "cover": null,
     "logo": "/muns/logos/erudite-mun-2027.webp",
     "brandColor": "#3a9ad9",
-    "committees": [],
+    "committees": [
+      {
+        "id": "ga",
+        "name": "GA",
+        "fullName": "General Assembly",
+        "agenda": [
+          "Reforming Veto Power & Decision-Making in Global Deadlocks"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "disec",
+        "name": "DISEC",
+        "fullName": "Disarmament and International Security Committee",
+        "agenda": [
+          "Regulating Lethal Autonomous Weapons Systems (AI Killer Drones)"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "ecosoc",
+        "name": "ECOSOC",
+        "fullName": "Economic and Social Council",
+        "agenda": [
+          "Regulating the Global Shadow Banking System & Offshore Tax Havens"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "hrc",
+        "name": "HRC",
+        "fullName": "Human Rights Council",
+        "agenda": [
+          "Combatting Modern Slavery & Forced Labor in Global Supply Chains"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "unodc",
+        "name": "UNODC",
+        "fullName": "UN Office on Drugs and Crime",
+        "agenda": [
+          "Dismantling Transnational Wildlife Trafficking & Illicit Environmental Crime Networks"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "uncsw",
+        "name": "UNCSW",
+        "fullName": "UN Commission on the Status of Women",
+        "agenda": [
+          "Eliminating Child Marriage & Protecting Adolescent Girls’ Education in Crisis Zones"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "eu",
+        "name": "EU",
+        "fullName": "European Union",
+        "agenda": [
+          "Ending the Single-Member Veto in EU Foreign & Security Policy"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "unep",
+        "name": "UNEP",
+        "fullName": "UN Environment Programme",
+        "agenda": [
+          "Regulating Deep-Sea Mining & Protecting Ocean Biodiversity"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "nato",
+        "name": "NATO",
+        "fullName": "North Atlantic Treaty Organization",
+        "agenda": [
+          "Countering GPS Jamming, Cyber-Sabotage & Gray-Zone Threats on the Eastern Flank"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "hsc",
+        "name": "HSC",
+        "fullName": "Historical Security Council",
+        "agenda": [
+          "The 1994 Rwandan Genocide"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "sc",
+        "name": "SC",
+        "fullName": "Security Council",
+        "agenda": [
+          "Militarization of the Arctic & Emerging Polar Shipping Routes"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "interpol",
+        "name": "INTERPOL",
+        "fullName": "International Criminal Police Organization",
+        "agenda": [
+          "Dismantling Cross-Border Darknet Markets & Cryptocurrency Money Laundering"
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "unhcr",
+        "name": "UNHCR",
+        "fullName": "UN Refugee Agency",
+        "agenda": [
+          "Protecting Stateless Children: Guaranteeing birth registration and legal identity for children born in displacement."
+        ],
+        "level": null,
+        "language": "English",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      },
+      {
+        "id": "sovbez",
+        "name": "Сов. Без.",
+        "fullName": "Совет Безопасности",
+        "agenda": [
+          "Ситуация в регионе Сахеля: борьба с терроризмом, государственными переворотами и гуманитарным кризисом"
+        ],
+        "level": null,
+        "language": "Русский",
+        "seats": null,
+        "chairs": [],
+        "studyGuide": null,
+        "description": ""
+      }
+    ],
     "team": [],
     "schedule": [],
     "awards": "",
