@@ -2,7 +2,7 @@ import type { MunItem } from "@/lib/muns";
 
 // MUNы uniMUNs по умолчанию — список Model UN Узбекистана (по состоянию на 25.12.2026), данные — со страниц организаторов
 // (сайты, формы регистрации). Правки — в админке (/admin/muns): они хранятся в базе поверх этого списка.
-// Фото людей не берём (photo: null) — только с согласия.
+// Фото людей не берём (photo: null) — только с согласия. Логотипы — от организаторов, файлы в public/muns/logos.
 export const MUNS: MunItem[] = [
   {
     "id": "sif-mun-2027",
@@ -29,6 +29,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "SIFMUN (Strategic International Forum Model United Nations) — Farg‘onada uchta ishchi tilda o‘tkaziladigan BMT modeli: ingliz, o‘zbek va rus tillari. III mavsum 2027-yil 4-yanvar kuni Fergana Digital Hub’da bo‘lib o‘tadi, konferensiya bir kun davom etadi; maktab o‘quvchilari va talabalar ishtirok etadi. Har bir qo‘mitaning bitta ishchi tili bor, har bir ishtirokchi sertifikat oladi. 100 000 so‘m miqdoridagi badal ariza ma’qullangandan so‘ng to‘lanadi va qaytarilmaydi; arizada yotoqxona kerakligini belgilash mumkin. O‘tgan mavsumlar: I — 2026-yil 15-fevral (70 nafar ishtirokchi), II — 2026-yil 19-aprel (120 nafar ishtirokchi).",
     "descriptionEn": "SIFMUN (Strategic International Forum Model United Nations) is a Model UN in Fergana in three working languages: English, Uzbek, and Russian. Season III will take place on January 4, 2027, at Fergana Digital Hub; the conference lasts one day; school and university students participate. Each committee has one working language, and each participant receives a certificate. The fee of 100,000 UZS is paid after the application is approved and is non-refundable; in the application, you can indicate whether a dormitory is needed. Past seasons: I — February 15, 2026 (70 participants), II — April 19, 2026 (120 participants).",
     "cover": null,
+    "logo": "/muns/logos/sif-mun-2027.webp",
+    "brandColor": "#0f3d2e",
     "committees": [
       {
         "id": "eu",
@@ -133,6 +135,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "EVR MUN — Evrika School’da bir kunlik BMT modeli: 6 ta qo‘mita, 120 nafardan oshmaydigan delegatlar. Munozaralar ingliz va rus tillarida; tajriba talab etilmaydi, yangi boshlovchilar mamnuniyat bilan kutib olinadi. Mamlakat va mavzu delegatlarga konferensiyadan oldin yuboriladi, to‘lov rekvizitlari esa ro‘yxatdan o‘tgandan so‘ng jo‘natiladi. Dress-kod — rasmiy.",
     "descriptionEn": "EVR MUN is a one-day Model UN at Evrika School: 6 committees, no more than 120 delegates. Debates in English and Russian; no experience needed, beginners are welcome. Country and topic are sent to delegates before the conference, and payment details after registration. Dress code is formal.",
     "cover": null,
+    "logo": "/muns/logos/evr-mun-2027.webp",
+    "brandColor": "#6a3fc1",
     "committees": [
       {
         "id": "ga",
@@ -237,6 +241,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "YIS MUN 2.0 — Yakubov's International School'da 2027-yil 9–10-yanvar kunlari bo‘lib o‘tadigan ikki kunlik BMT modeli. Badal — ariza qabul qilingandan so‘ng 110 000 so‘m, u qaytarilmaydi. Arizada delegatlar ustuvorlik bo‘yicha uchta qo‘mitani tanlaydilar: HSC, UNSC, EU, UNGA, UNHRC va UN Women.",
     "descriptionEn": "YIS MUN 2.0 is a two-day Model UN at Yakubov's International School, January 9–10, 2027. The fee is 110,000 UZS after application acceptance, and it is non-refundable. In the application, delegates select three committees by priority: HSC, UNSC, EU, UNGA, UNHRC, and UN Women.",
     "cover": null,
+    "logo": "/muns/logos/yis-mun-2027.webp",
+    "brandColor": "#2446a8",
     "committees": [
       {
         "id": "hsc",
@@ -341,6 +347,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Sehriyo MUN — Toshkentdagi Sehriyo Private School o‘quvchilari tomonidan o‘tkaziladigan bir kunlik BMT modeli; konferensiya 2027-yil 17-yanvar, yakshanba kuni bo‘lib o‘tadi. 8 ta qo‘mita, barchasi ingliz tilida; hamkorlar orasida — IDMUN. Delegatlar ariza bo‘yicha tanlab olinadi, MUN tajribasi shart emas; nusxalangan yoki AI tomonidan yozilgan arizalar rad etiladi. Konferensiyadan oldin barcha darajadagi delegatlar uchun treninglar o‘tkaziladi. O‘tkazilish joyi va badal haqida tashkilotchilar keyinroq e'lon qilishadi.",
     "descriptionEn": "Sehriyo MUN is a one-day Model UN organized by students at Sehriyo Private School in Tashkent; the conference will take place on Sunday, January 17, 2027. 8 committees, all in English; among the partners is IDMUN. Delegates are selected by application, MUN experience is not required; copied or AI-written applications are rejected. Prior to the conference, there will be workshops for delegates of all levels. The venue and participation fee will be announced by the organizers later.",
     "cover": null,
+    "logo": "/muns/logos/sehriyo-mun-2027.webp",
+    "brandColor": "#c04fb0",
     "committees": [
       {
         "id": "ga",
@@ -504,6 +512,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "BMU MUN 2027 — British Management University’ning uchinchi BMT modeli, 2027-yil 23–24-yanvar. Arizalar 2027-yil 15-yanvargacha sahifadagi forma orqali qabul qilinadi: delegat 5 ta qo‘mitani darajalarga ajratadi va ikkita savolga javob beradi (100 so‘zgacha va 250 so‘zgacha). ВТО qo‘mitasi rus tilida ishlaydi — u uchun javob rus tilida yoziladi. Badal sahifada ko‘rsatilmagan.",
     "descriptionEn": "BMU MUN 2027 is the third Model UN of British Management University, January 23–24, 2027. Applications are accepted until January 15, 2027, via the form on the page: a delegate ranks 5 committees and answers two questions (up to 100 and up to 250 words). The WTO committee works in Russian — the answer for it is written in Russian. The fee is not specified on the page.",
     "cover": null,
+    "logo": "/muns/logos/bmu-mun-2027.webp",
+    "brandColor": "#12297a",
     "committees": [
       {
         "id": "ga",
@@ -606,6 +616,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Erudite MUN — 2027-yil 30-yanvar. Ro‘yxatdan o‘tish Tadbirly’da ochiq; joy, badal va qo‘mitalar tashkilotchilardan aniqlashtiriladi.",
     "descriptionEn": "Erudite MUN — January 30, 2027. Registration is open on Tadbirly; venue, fee, and committees are to be specified with the organizers.",
     "cover": null,
+    "logo": "/muns/logos/erudite-mun-2027.webp",
+    "brandColor": "#3a9ad9",
     "committees": [],
     "team": [],
     "schedule": [],
@@ -637,6 +649,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "NWT MUN — NewTone School BMT modeli, manzil: 28A Fidoiylar Street; badal — 100 000 so‘m. Boshlang‘ichdan ilg‘or darajagacha bo‘lgan 6 ta qo‘mita, shu jumladan rus tilidagi tarixiy Xavfsizlik Kengashi. Arizada ustuvorlik bo‘yicha uchta qo‘mita tanlanadi (birinchi tanlov kafolatlanmaydi) va 50–100 so‘zdan iborat motivatsiya yoziladi.",
     "descriptionEn": "NWT MUN — Model UN by NewTone School, address: 28A Fidoiylar Street; fee — 100,000 UZS. 6 committees from beginner to advanced level, including a historical Security Council in Russian. In the application, applicants select three committees by priority (first choice is not guaranteed) and write a motivation of 50–100 words.",
     "cover": null,
+    "logo": "/muns/logos/newtone-mun-2027.webp",
+    "brandColor": "#15184a",
     "committees": [
       {
         "id": "unep",
@@ -753,6 +767,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "LMS Diplomatic Forum (Leadership. Mindset. Strategy) 2027-yil 30-yanvar kuni bo‘lib o‘tadi. Anketa bo‘yicha 50 nafar delegat saralab olinadi; o‘zbek, rus yoki ingliz tillarida ishtirok etish mumkin. Badal — 230 000 so‘m, nomzodlik tasdiqlangandan so‘ng to‘lanadi.",
     "descriptionEn": "LMS Diplomatic Forum (Leadership. Mindset. Strategy) will be held on January 30, 2027. 50 delegates are selected based on the application form; participation is available in Uzbek, Russian, or English. The fee is 230,000 UZS, paid after confirmation of candidacy.",
     "cover": null,
+    "logo": "/muns/logos/lms-diplomatic-forum-2027.webp",
+    "brandColor": "#1b2a57",
     "committees": [],
     "team": [],
     "schedule": [],
@@ -784,6 +800,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "TTPU MUN 2027 — 2027-yil 31-yanvar kuni Turin Polytechnic University in Tashkent’da bo‘lib o‘tadigan BMT modeli. Beginner, intermediate va advanced darajasidagi 6 ta qo‘mita: beshtasi ingliz tilida va КЛДЖ rus tilida. Birinchi marta qatnashayotganlar ham, tajribali delegatlar ham kutilmoqda; ariza saytda qo‘mitani tanlash bilan topshiriladi.",
     "descriptionEn": "TTPU MUN 2027 is a Model UN at Turin Polytechnic University in Tashkent on January 31, 2027. 6 committees of beginner, intermediate, and advanced levels: five in English and КЛДЖ in Russian. Both first-time participants and experienced delegates are welcome; the application is submitted on the website with a choice of committee.",
     "cover": null,
+    "logo": "/muns/logos/ttpu-mun-2027.webp",
+    "brandColor": "#1c2a57",
     "committees": [
       {
         "id": "ga",
@@ -1075,6 +1093,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Thompson MUN — 2027-yil 7-fevral. Ro‘yxatdan o‘tish hali ochilmagan.",
     "descriptionEn": "Thompson MUN — February 7, 2027. Registration is not open yet.",
     "cover": null,
+    "logo": "/muns/logos/thompson-mun-2027.webp",
+    "brandColor": "#7a1620",
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1106,6 +1126,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "FM MUN 2027 — 2027-yil 7-fevral, ro‘yxatdan o‘tish Google-forma orqali. Tanlov uchun 6 ta qo‘mita: UNCSW, HRC, UNICEF, BMT Bosh Assambleyasi, UNESCO va UNODC. Badall — 110 000 so‘m, qaytarilmaydi; formada 12–16, 16–18 va 18+ yosh guruhlari mavjud.",
     "descriptionEn": "FM MUN 2027 — February 7, 2027, registration via Google Form. Choice of 6 committees: UNCSW, HRC, UNICEF, UN General Assembly, UNESCO and UNODC. Fee — 110,000 UZS, non-refundable; the form includes age groups 12–16, 16–18 and 18+.",
     "cover": null,
+    "logo": "/muns/logos/fm-mun-2027.webp",
+    "brandColor": "#1d3a78",
     "committees": [
       {
         "id": "uncsw",
@@ -1210,6 +1232,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "MUSxAYA MUN — 2027-yil 13–14-fevral kunlari Millat Umidi School (Toshkent) da bo‘lib o‘tadigan ikki kunlik BMT modeli. Badal har ikkala kun uchun 130 000 so‘mni tashkil etadi va qaytarilmaydi; unga delegat to‘plami (bloknot, ruchkalar, beydj) hamda ovqatlanish: tushlik va kofe-breyklar kiradi. Taklif etilgan spikerlar so‘zga chiqishadi. Arizalar — 2027-yil 10-fevralgacha: formada 6 ta qo‘mita ustuvorlik bo‘yicha tanlanadi va 1–5 ta istalgan mamlakat ko‘rsatiladi.",
     "descriptionEn": "MUSxAYA MUN is a two-day Model UN conference taking place on February 13–14, 2027, at Millat Umidi School (Tashkent). The fee is 130,000 sum for both days and is non-refundable; it includes a delegate kit (notepad, pens, badge) and meals: lunch and coffee breaks. Guest speakers will perform. Applications are open until February 10, 2027: in the form, applicants rank 6 committees and list 1–5 desired countries.",
     "cover": null,
+    "logo": "/muns/logos/musxaya-mun-2027.webp",
+    "brandColor": "#0b55a3",
     "committees": [
       {
         "id": "unhrc",
@@ -1314,6 +1338,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "SIS MUN — 2027-yil 14-mart. Ro‘yxatdan o‘tish hali ochilmagan.",
     "descriptionEn": "SIS MUN — March 14, 2027. Registration is not open yet.",
     "cover": null,
+    "logo": "/muns/logos/sis-mun-2027.webp",
+    "brandColor": "#8c1a1a",
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1345,6 +1371,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "TIMUN (Tashkent International Model United Nations) — Westminster International University in Tashkent (WIUT) tomonidan o‘tkaziladigan har yilgi konferensiya. TIMUN 2027 2027-yil 14–16-may kunlari bo‘lib o‘tadi. Ro‘yxatdan o‘tish hali ochilmagan; saytda hozircha TIMUN 2025 materiallari joylashtirilgan.",
     "descriptionEn": "TIMUN (Tashkent International Model United Nations) is an annual conference hosted by Westminster International University in Tashkent (WIUT). TIMUN 2027 will take place on May 14–16, 2027. Registration is not open yet; the website currently features TIMUN 2025 materials.",
     "cover": null,
+    "logo": "/muns/logos/timun-2027.webp",
+    "brandColor": "#1b8ad3",
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1376,6 +1404,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilgan: 2027-yil fevral. Sana hozircha e’lon qilinmagan.",
     "descriptionEn": "Planned: February 2027. Date has not been announced yet.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1407,6 +1437,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilmoqda. Sana hali e'lon qilinmagan.",
     "descriptionEn": "Planned. The date has not been announced yet.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1438,6 +1470,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilgan: 2027-yil fevral. Sana hali e'lon qilinmagan.",
     "descriptionEn": "Planned: February 2027. The date has not been announced yet.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1469,6 +1503,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilgan: 2027-yil fevral. Sana hozircha e’lon qilinmagan.",
     "descriptionEn": "Planned: February 2027. The date has not been announced yet.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1500,6 +1536,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilmoqda. Sana hali e'lon qilinmagan.",
     "descriptionEn": "Planned. The date has not been announced yet.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],
@@ -1531,6 +1569,8 @@ export const MUNS: MunItem[] = [
     "descriptionUz": "Rejalashtirilgan: 2027-yil bahori. Sana hali e’lon qilinmagan.",
     "descriptionEn": "Planned: spring 2027. Date not yet announced.",
     "cover": null,
+    "logo": null,
+    "brandColor": null,
     "committees": [],
     "team": [],
     "schedule": [],

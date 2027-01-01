@@ -120,6 +120,19 @@ function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Ob
           );
         }
         // Обложка ивента: загрузка в хранилище сайта или ссылка; пусто — поле убираем (в схеме оно необязательное).
+        // Логотип MUN (квадрат) — загрузка в папку muns/; цвет бренда — выбор цвета.
+        if (k === "logo" && !path) return <PhotoField key={k} label={label} v={(v as string | null) || null} folder="muns" set={(x) => set(k, x)} />;
+        if (k === "brandColor" && !path) {
+          return (
+            <label key={k} className="block text-sm font-semibold">
+              {label}
+              <span className="mt-1.5 flex items-center gap-2">
+                <input type="color" className="h-10 w-14 cursor-pointer rounded-lg border border-line bg-transparent" value={typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : "#1f6fff"} onChange={(e) => set(k, e.target.value)} />
+                <input className="input font-normal" value={(v as string | null) ?? ""} placeholder="нет" onChange={(e) => set(k, e.target.value.trim() || null)} />
+              </span>
+            </label>
+          );
+        }
         if (k === "cover" && !path) return <PhotoField key={k} label={label} v={(v as string | undefined) || null} wide set={(x) => (x ? set(k, x) : onChange(Object.fromEntries(Object.entries(obj).filter(([key]) => key !== "cover"))))} />;
         if (k === "majors") return <Majors key={k} v={v} set={(x) => set(k, x)} />;
         // Заявка на ивент: конструктор формы — только в режиме «по заявке».
@@ -254,7 +267,7 @@ function ObjectList({ label, items, path, template, set, labels, lists, enums }:
 }
 
 /** Фото: ссылка или загрузка файла в хранилище сайта (JPG, PNG, WebP до 5 МБ). */
-function PhotoField({ label, v, set, wide = false }: { label: string; v: string | null; set: (x: string | null) => void; wide?: boolean }) {
+function PhotoField({ label, v, set, wide = false, folder }: { label: string; v: string | null; set: (x: string | null) => void; wide?: boolean; folder?: string }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   async function upload(f: File) {
@@ -262,7 +275,7 @@ function PhotoField({ label, v, set, wide = false }: { label: string; v: string 
     setErr("");
     const fd = new FormData();
     fd.append("file", f);
-    if (wide) fd.append("folder", "covers");
+    if (folder || wide) fd.append("folder", folder ?? "covers");
     const r = await fetch("/api/admin/upload", { method: "POST", body: fd }).catch(() => null);
     const j = r?.ok ? ((await r.json()) as { url?: string }) : null;
     if (j?.url) set(j.url);

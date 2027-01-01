@@ -1018,3 +1018,14 @@ html:not([data-tg="1"]) .tg-only { display: none !important; }
   .mny-hammer, .mny-ring, .mny-title, .mny-line, .mny-stamp, .mny-btn, .mny-after > * { animation: none !important; }
   .mny-stage { display: none; }
 }
+
+/* Лента логотипов uniMUNs: бесконечная прокрутка двумя копиями, мягкие края маской, пауза при наведении. */
+.mun-wall { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.mun-wall-track { display: flex; width: max-content; gap: 28px; padding: 6px 14px; animation: mun-wall 60s linear infinite; }
+.mun-wall:hover .mun-wall-track, .mun-wall:focus-within .mun-wall-track { animation-play-state: paused; }
+@keyframes mun-wall { to { transform: translateX(calc(-50% - 14px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .mun-wall { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .mun-wall-track { animation: none; }
+  .mun-wall-track > [aria-hidden="true"] { display: none; }
+}

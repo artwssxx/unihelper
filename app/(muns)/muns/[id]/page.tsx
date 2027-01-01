@@ -5,10 +5,12 @@ import * as I from "@/components/icons";
 import MunActions, { MunMobileBar } from "@/components/muns/MunActions";
 import { RegStamp } from "@/components/muns/MunAgenda";
 import MunDescription from "@/components/muns/MunDescription";
+import MunLogo from "@/components/muns/MunLogo";
 import { RegDeadline } from "@/components/muns/RegDeadline";
 import { COMMITTEE_LEVEL_LABEL, FORMAT_LABEL, LEVEL_LABEL, munDates, priceLabel, type MunCommittee, type MunItem, type MunPerson } from "@/lib/muns";
 import { coverSrc } from "@/lib/coverLayout";
 import { getContent } from "@/lib/server/contentStore";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -22,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const m = await findMun((await params).id);
   if (!m) return { title: "MUN не найден" };
   const desc = [munDates(m), [m.city, m.venue].filter(Boolean).join(", "), priceLabel(m)].filter(Boolean).join(" · ");
-  return { title: m.name, description: desc, openGraph: { title: `${m.name} · uniMUNs`, description: desc, ...(m.cover ? { images: [m.cover] } : {}) } };
+  const img = m.cover || m.logo;
+  return { title: m.name, description: desc, openGraph: { title: `${m.name} · uniMUNs`, description: desc, ...(img ? { images: [img.startsWith("/") ? `${SITE_URL}${img}` : img] } : {}) } };
 }
 
 /** Код документа в духе ООН: UMUN/2027/SIF. */
@@ -102,15 +105,26 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
   const sections = [m.committees.length ? ["committees", "Комитеты"] : null, m.team.length ? ["team", "Секретариат"] : null, m.schedule.length ? ["schedule", "Программа"] : null].filter(Boolean) as [string, string][];
   return (
     <div className="pb-24 lg:pb-0">
-      <section className="border-b" style={{ borderColor: "var(--mun-line)" }}>
+      <section
+        className="border-b"
+        style={{
+          borderColor: "var(--mun-line)",
+          // Лёгкий оттенок цвета логотипа: у каждого MUN своя шапка, но в токенах модуля.
+          ...(m.brandColor ? { background: `linear-gradient(180deg, color-mix(in srgb, ${m.brandColor} 16%, var(--mun-bg)), var(--mun-bg) 92%)`, borderTop: `4px solid ${m.brandColor}` } : {}),
+        }}
+      >
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-5">
           <Link href="/muns" className="mun-link inline-flex min-h-9 items-center gap-1 text-sm font-semibold" style={{ color: "var(--mun-muted)" }}><I.ChevronLeft size={16} /> Повестка</Link>
           <div className="mt-4 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="min-w-0">
+            <div className="flex min-w-0 items-start gap-4 sm:gap-6">
+              <span className="sm:hidden"><MunLogo m={m} size={76} eager /></span>
+              <span className="hidden sm:block"><MunLogo m={m} size={132} eager /></span>
+              <div className="min-w-0">
               <p className="mun-code" style={{ color: "var(--mun-faint)" }} translate="no">{docCode(m)}{m.edition ? ` · ${m.edition}` : ""}</p>
               <h1 className={`${serif} mt-2 text-[38px] font-semibold leading-[1.05] tracking-tight sm:text-6xl`} translate="no">{m.name}</h1>
               <p className="mt-3 text-lg" style={{ color: "var(--mun-muted)" }}>{munDates(m)}{m.city ? <> · <span translate="no">{m.city}</span></> : null}</p>
               <div className="mt-4"><RegStamp m={m} lang="ru" /></div>
+              </div>
             </div>
             {m.cover && (
               <a href={m.cover} target="_blank" rel="noopener noreferrer" className="block md:w-96" aria-label="Открыть обложку крупно">

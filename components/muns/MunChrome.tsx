@@ -59,8 +59,8 @@ export function MunHeader() {
     <header className="app-chrome sticky top-0 z-30" style={{ background: "var(--mun-bg)" }}>
       <div className="border-b" style={{ borderColor: "var(--mun-line-2)" }}>
         <div className="mx-auto flex h-7 max-w-6xl items-center justify-between px-4 mun-code" style={{ color: "var(--mun-faint)" }}>
-          <span translate="no">UNIMUNS · MODEL UN · UZ</span>
-          <Today />
+          <span className="hidden sm:inline" translate="no">UNIMUNS · MODEL UN · UZ</span>
+          <span className="whitespace-nowrap"><Today /></span>
         </div>
       </div>
       <div className="border-b" style={{ borderColor: "var(--mun-line)" }}>

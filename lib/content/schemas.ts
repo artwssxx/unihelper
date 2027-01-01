@@ -251,6 +251,8 @@ export const munSchema = z.object({
   descriptionUz: z.string().trim().max(3000),
   descriptionEn: z.string().trim().max(3000),
   cover: httpsUrl,
+  logo: blankNull(z.string().trim().max(500).regex(/^(https:\/\/|\/muns\/logos\/)/, "Логотип — загрузите файл или ссылка https://…").nullable()),
+  brandColor: blankNull(z.string().regex(/^#[0-9a-fA-F]{6}$/, "Цвет — в виде #0f3d2e").nullable()),
   committees: z.array(munCommitteeSchema).max(30),
   team: z.array(munPersonSchema).max(20),
   schedule: z.array(z.object({ date: z.string().trim().max(20), time: z.string().trim().max(20), title: z.string().trim().min(1).max(160) })).max(40),

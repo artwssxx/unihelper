@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MunAccount from "@/components/muns/MunAccount";
 import MunAgenda from "@/components/muns/MunAgenda";
+import MunLogoWall from "@/components/muns/MunLogoWall";
 import MunMark from "@/components/muns/MunMark";
 import { munDates, munPath, pastMuns, regState, upcomingMuns, type MunItem } from "@/lib/muns";
 import { getContent } from "@/lib/server/contentStore";
@@ -62,6 +63,8 @@ export default async function MunsHome() {
           <MunMark size={300} className="hidden md:block" label="Эмблема uniMUNs" />
         </div>
       </section>
+
+      <MunLogoWall muns={upcoming} />
 
       <div className="mx-auto max-w-6xl px-4">
         <div className="py-6"><MunAccount /></div>

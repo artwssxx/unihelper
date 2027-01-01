@@ -76,6 +76,10 @@ export interface MunItem {
   descriptionUz: string;
   descriptionEn: string;
   cover: string | null;
+  /** Логотип MUN (квадрат): в повестке, на странице MUN и в ленте логотипов. */
+  logo: string | null;
+  /** Цвет логотипа (#rrggbb) — лёгкий оттенок шапки страницы MUN. */
+  brandColor: string | null;
   committees: MunCommittee[];
   /** Секретариат и организаторы. */
   team: MunPerson[];
@@ -236,7 +240,7 @@ export function emptyMun(id = "new-mun"): MunItem {
   return {
     id, name: "", shortName: "", edition: "", startDate: null, endDate: null, city: "", venue: "", format: "offline", price: "", free: false,
     regDeadline: null, regUrl: null, eventId: null, organizer: "", website: null, telegram: null, instagram: null, language: "", level: null,
-    description: "", descriptionUz: "", descriptionEn: "", cover: null, committees: [], team: [], schedule: [], awards: "", published: true,
+    description: "", descriptionUz: "", descriptionEn: "", cover: null, logo: null, brandColor: null, committees: [], team: [], schedule: [], awards: "", published: true,
   };
 }
 

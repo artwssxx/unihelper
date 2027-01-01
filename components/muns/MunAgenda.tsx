@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import * as I from "@/components/icons";
+import MunLogo from "@/components/muns/MunLogo";
 import { coverSrc } from "@/lib/coverLayout";
 import { useLang } from "@/lib/i18n/lang";
 import { EMPTY_FILTER, filterMuns, FORMAT_LABEL, munPath, munPrice, munsByMonth, priceLabel, regState, shortDate, type MunFilter, type MunItem, type MunLang } from "@/lib/muns";
@@ -22,7 +23,7 @@ function DateCol({ m, lang }: { m: MunItem; lang: MunLang }) {
   const tail = b && !sameMonth ? shortDate(b, lang) : wd;
   return (
     <div className="leading-none">
-      <div className="font-[family-name:var(--font-mag)] text-[30px] font-semibold tabular-nums sm:text-[40px]" style={{ color: "var(--mun-ink)" }}>{big}</div>
+      <div className="font-[family-name:var(--font-mag)] text-[26px] font-extrabold tabular-nums sm:text-[38px]" style={{ color: "var(--mun-ink)" }}>{big}</div>
       <div className="mun-code mt-1.5" style={{ color: "var(--mun-faint)" }}>{tail}</div>
     </div>
   );
@@ -56,8 +57,10 @@ function Row({ m, lang }: { m: MunItem; lang: MunLang }) {
   const where = [m.city, m.venue].filter(Boolean).join(" · ");
   return (
     <li>
-      <Link href={munPath(m.id)} className={`group grid gap-x-4 gap-y-2 py-5 sm:items-center sm:gap-x-6 ${m.cover ? "grid-cols-[64px_1fr_88px] sm:grid-cols-[104px_1fr_176px_auto]" : "grid-cols-[64px_1fr] sm:grid-cols-[104px_1fr_auto]"}`}>
+      <Link href={munPath(m.id)} className={`group grid items-start gap-x-3 gap-y-2 py-5 sm:items-center sm:gap-x-5 ${m.cover ? "grid-cols-[52px_48px_1fr] sm:grid-cols-[92px_64px_1fr_176px_auto]" : "grid-cols-[52px_48px_1fr] sm:grid-cols-[92px_64px_1fr_auto]"}`}>
         <DateCol m={m} lang={lang} />
+        <span className="sm:hidden"><MunLogo m={m} size={48} /></span>
+        <span className="hidden transition-transform duration-300 group-hover:scale-105 sm:block"><MunLogo m={m} size={64} /></span>
         <div className="min-w-0">
           <h3 className="font-[family-name:var(--font-mag)] text-xl font-semibold leading-snug underline-offset-4 group-hover:underline sm:text-2xl" style={{ color: "var(--mun-ink)" }} translate="no">
             {m.name}
@@ -72,7 +75,7 @@ function Row({ m, lang }: { m: MunItem; lang: MunLang }) {
           </p>
           <div className="mt-2.5 sm:hidden"><RegStamp m={m} lang={lang} /></div>
         </div>
-        <Thumb m={m} className="w-full self-start sm:self-center" />
+        {m.cover && <Thumb m={m} className="col-span-3 w-full sm:col-span-1 sm:self-center" />}
         <div className="hidden justify-self-end sm:block"><RegStamp m={m} lang={lang} /></div>
       </Link>
     </li>
