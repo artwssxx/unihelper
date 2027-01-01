@@ -62,18 +62,62 @@ export const UN_OBSERVERS: Nation[] = [
 
 export const ALL_NATIONS: Nation[] = [...UN_MEMBERS, ...UN_OBSERVERS];
 
+/** Не члены ООН, которые входят в региональные организации (Африканский союз). Флаг — своим рисунком в пульте. */
+export const OTHER_NATIONS: Nation[] = [{ name: "Sahrawi Arab Democratic Republic", iso: "EH", aka: ["SADR", "Western Sahara"] }];
+
 /** Постоянные члены Совета Безопасности. */
 export const P5 = ["CN", "FR", "RU", "GB", "US"];
+
+/** Европейский союз — 27 государств (с 2020 года, после выхода Великобритании). */
+export const EU_MEMBERS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
+  "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+];
+
+/** НАТО — 32 государства (последней вступила Швеция, март 2024). */
+export const NATO_MEMBERS = [
+  "AL", "BE", "BG", "CA", "HR", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IT", "LV", "LT", "LU", "ME", "NL",
+  "MK", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "TR", "GB", "US",
+];
+
+/** Африканский союз — 55 членов: 54 африканских государства ООН и Сахарская Арабская Демократическая Республика. */
+export const AU_MEMBERS = [
+  "DZ", "AO", "BJ", "BW", "BF", "BI", "CV", "CM", "CF", "TD", "KM", "CG", "CD", "CI", "DJ", "EG", "GQ", "ER", "SZ", "ET",
+  "GA", "GM", "GH", "GN", "GW", "KE", "LS", "LR", "LY", "MG", "MW", "ML", "MR", "MU", "MA", "MZ", "NA", "NE", "NG", "RW",
+  "ST", "SN", "SC", "SL", "SO", "ZA", "SS", "SD", "TZ", "TG", "TN", "UG", "ZM", "ZW", "EH",
+];
+
+export type PresetId = "unsc" | "ga" | "eu" | "nato" | "au";
+export interface Preset {
+  id: PresetId;
+  /** Как называют комитет на конференциях. */
+  committee: string;
+  label: string;
+  hint: string;
+  isos: string[];
+  /** Сколько членов чеир выбирает сам (10 непостоянных членов СБ). */
+  pick?: number;
+  /** Правила Совета Безопасности: 9 голосов из 15, вето постоянных членов. */
+  council?: boolean;
+}
+
+export const PRESETS: Preset[] = [
+  { id: "unsc", committee: "Security Council", label: "Совет Безопасности", hint: "P5 сразу, 10 непостоянных — выберите сами", isos: P5, pick: 10, council: true },
+  { id: "ga", committee: "General Assembly", label: "Генеральная Ассамблея", hint: "все 193 члена ООН", isos: UN_MEMBERS.map((n) => n.iso) },
+  { id: "eu", committee: "European Council", label: "Евросоюз", hint: "27 государств", isos: EU_MEMBERS },
+  { id: "nato", committee: "North Atlantic Council", label: "НАТО", hint: "32 государства", isos: NATO_MEMBERS },
+  { id: "au", committee: "African Union", label: "Африканский союз", hint: "55 членов", isos: AU_MEMBERS },
+];
 
 const norm = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9а-яё]+/g, " ").trim();
 
 const BY_NAME = new Map<string, Nation>();
-for (const n of ALL_NATIONS) {
+for (const n of [...ALL_NATIONS, ...OTHER_NATIONS]) {
   BY_NAME.set(norm(n.name), n);
   for (const a of n.aka ?? []) BY_NAME.set(norm(a), n);
 }
-const BY_ISO = new Map(ALL_NATIONS.map((n) => [n.iso, n]));
+const BY_ISO = new Map([...ALL_NATIONS, ...OTHER_NATIONS].map((n) => [n.iso, n]));
 
 /** Государство по названию, сокращению или коду ISO; нет — null (своя делегация: Hogwarts, ICJ-судья…). */
 export function findNation(input: string): Nation | null {
@@ -96,7 +140,7 @@ export function searchNations(q: string, extra?: (iso: string) => string | null,
   const k = norm(q);
   if (!k) return [];
   const scored: { n: Nation; s: number }[] = [];
-  for (const n of ALL_NATIONS) {
+  for (const n of [...ALL_NATIONS, ...OTHER_NATIONS]) {
     const names = [n.name, ...(n.aka ?? []), extra?.(n.iso) ?? ""].filter(Boolean).map(norm);
     let s = 0;
     if (n.iso.toLowerCase() === k) s = 4;
@@ -112,3 +156,9 @@ export function searchNations(q: string, extra?: (iso: string) => string | null,
 /** Есть ли SVG-флаг в public/flags (скопированы для всех членов ООН и наблюдателей). */
 const FLAG_ISOS = new Set([...UN_MEMBERS, ...UN_OBSERVERS].map((n) => n.iso));
 export const hasFlag = (iso: string) => FLAG_ISOS.has(iso.toUpperCase());
+
+/** Состав набора: государства по порядку набора (P5 — только постоянные члены). */
+export function presetNations(id: PresetId): Nation[] {
+  const p = PRESETS.find((x) => x.id === id);
+  return p ? p.isos.map((iso) => BY_ISO.get(iso)).filter((n): n is Nation => Boolean(n)) : [];
+}

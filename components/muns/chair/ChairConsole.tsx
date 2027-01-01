@@ -4,31 +4,37 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import * as I from "@/components/icons";
-import { activeClocks, clockRunning, delegationById, type ChairActionBody, type ChairSession } from "@/lib/munChair";
+import {
+  AUTO_NEXT_GRACE_MS, activeClocks, activeVoteOf, clockRaw, clockRunning, delegationById, signaturesNeeded,
+  type ChairActionBody, type ChairSession,
+} from "@/lib/munChair";
+import DocsTab from "./DocsTab";
 import JournalTab from "./JournalTab";
 import MotionsTab from "./MotionsTab";
-import NowPanel, { TimerFace, modeTitle } from "./NowPanel";
+import NowPanel, { TimerFace, modeTitle, type GotoTab } from "./NowPanel";
+import PointsPanel from "./PointsPanel";
 import RollCallTab, { QuorumStrip } from "./RollCallTab";
 import SpeakersTab from "./SpeakersTab";
 import StatsTab from "./StatsTab";
 import VotingTab from "./VotingTab";
 import { useEndSignal, unlockSound } from "./sound";
-import { Btn, Field, Panel, Seg, inputCls, soft } from "./ui";
+import { Btn, Field, Flag, Kbd, Modal, Seg, Toggle, inputCls, quickLabel, soft } from "./ui";
 import { chairUid, useChairSession, useNow, type SyncState } from "./useChairSession";
+import css from "./chair.module.css";
 
-// Пульт чеира: на ноутбуке — две колонки (таймер и «сейчас» слева, вкладки справа), на телефоне — «сейчас»
-// сверху, вкладки ниже и нижняя панель с таймером, когда «сейчас» ушло за экран.
-// Пробел — старт/пауза, N — следующий оратор (вне полей ввода).
+// Пульт чеира: на ноутбуке и планшете — две колонки («сейчас», points и зал слева, вкладки справа), на телефоне —
+// «сейчас» сверху, вкладки ниже и нижняя панель с таймером, когда «сейчас» ушло за экран. Клавиши — как в MUN
+// Command: пробел — старт/пауза, N — следующий, 1–7 — вкладки, ? — подсказка.
 
-const TABS = [
+const TABS: { id: GotoTab; label: string }[] = [
   { id: "roll", label: "Перекличка" },
   { id: "speakers", label: "Спикеры" },
   { id: "motions", label: "Моушены" },
   { id: "voting", label: "Голосование" },
+  { id: "docs", label: "Резолюции" },
   { id: "log", label: "Журнал" },
   { id: "stats", label: "Статистика" },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
+];
 
 const SYNC: Record<SyncState, { label: string; tone: string }> = {
   saved: { label: "Сохранено", tone: "green" },
@@ -39,6 +45,20 @@ const SYNC: Record<SyncState, { label: string; tone: string }> = {
   denied: { label: "Ключ не подходит — только просмотр", tone: "red" },
   gone: { label: "Не найдено на сервере", tone: "red" },
 };
+
+const SHORTCUTS: [string[], string][] = [
+  [["Пробел"], "Старт / пауза таймера (во время вопроса — «Ответ»)"],
+  [["N"], "Слово следующему оратору"],
+  [["E"], "Закончить выступление без следующего"],
+  [["R"], "Сбросить таймер"],
+  [["+"], "Добавить 15 секунд"],
+  [["−"], "Убавить 15 секунд"],
+  [["1", "7"], "Вкладки: перекличка, спикеры, моушены, голосование, резолюции, журнал, статистика"],
+  [["P", "V", "A"], "Перекличка по одной: Present, Present and voting, Absent"],
+  [["Y", "N", "A", "P"], "Поимённое голосование: за, против, воздержался, pass"],
+  [["?"], "Эта подсказка"],
+  [["Esc"], "Закрыть окно"],
+];
 
 function SyncPill({ sync }: { sync: SyncState }) {
   const c = SYNC[sync];
@@ -75,29 +95,82 @@ function MetaEditor({ s, dispatch, onClose }: { s: ChairSession; dispatch: (a: C
   );
 }
 
-function Settings({ s, dispatch }: { s: ChairSession; dispatch: (a: ChairActionBody) => void }) {
+function NumField({ label, value, onChange, min, max, suffix }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; suffix: string }) {
   return (
-    <Panel title="Настройки заседания">
-      <div className="space-y-3 text-sm">
+    <label className="flex min-h-11 items-center justify-between gap-3">
+      <span className="text-sm font-semibold">{label}</span>
+      <span className="inline-flex items-center gap-1.5 text-sm" style={{ color: "var(--mun-muted)" }}>
+        <input
+          key={value}
+          defaultValue={value}
+          inputMode="numeric"
+          className={`${inputCls} !w-20 text-center font-bold`}
+          onBlur={(e) => {
+            const v = Math.max(min, Math.min(max, Number(e.target.value.replace(/\D/g, "")) || 0));
+            if (v !== value) onChange(v);
+            else e.target.value = String(value);
+          }}
+          onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+        />
+        {suffix}
+      </span>
+    </label>
+  );
+}
+
+function SettingsBody({ s, dispatch }: { s: ChairSession; dispatch: (a: ChairActionBody) => void }) {
+  const set = (patch: Partial<ChairSession["settings"]>) => dispatch({ t: "settings", patch });
+  const [pause, setPause] = useState(10);
+  return (
+    <div className="space-y-5">
+      <section className="space-y-1">
+        <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: "var(--mun-muted)" }}>Таймер и спикеры</h3>
+        <Toggle checked={s.settings.sound} onChange={(v) => set({ sound: v })} label="Звук" hint="Короткий сигнал за 10 секунд до конца и двойной — когда время вышло" />
+        <Toggle checked={s.settings.autoStart} onChange={(v) => set({ autoStart: v })} label="Таймер стартует сам" hint="«Следующий» и right of reply сразу запускают время" />
+        <Toggle checked={s.settings.autoNext} onChange={(v) => set({ autoNext: v })} label="Автопереход к следующему оратору" hint="Через 2 секунды после конца времени" />
+        <NumField label="Время выступления в GSL" value={s.settings.speechSec} onChange={(v) => set({ speechSec: v })} min={5} max={900} suffix="с" />
+        <NumField label="Время на вопрос (POI), 0 — без таймера" value={s.settings.poiSec} onChange={(v) => set({ poiSec: v })} min={0} max={300} suffix="с" />
+        <NumField label="Right of reply" value={s.settings.replySec} onChange={(v) => set({ replySec: v })} min={10} max={300} suffix="с" />
+      </section>
+      <section className="space-y-2">
+        <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: "var(--mun-muted)" }}>Правила</h3>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span style={{ color: "var(--mun-muted)" }}>Сигнал в конце времени</span>
-          <Seg size="sm" label="Звук" value={s.settings.sound ? "on" : "off"} onChange={(v) => dispatch({ t: "settings", patch: { sound: v === "on" } })} options={[{ value: "on", label: "Вкл." }, { value: "off", label: "Выкл." }]} />
+          <span className="text-sm font-semibold">Кворум</span>
+          <Seg size="sm" label="Кворум" value={s.settings.quorum} onChange={(v) => set({ quorum: v })} options={[{ value: "third", label: "1/3 членов" }, { value: "half", label: "Больше половины" }]} />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span style={{ color: "var(--mun-muted)" }}>Язык экрана проектора</span>
-          <Seg size="sm" label="Язык экрана" value={s.settings.screenLang} onChange={(v) => dispatch({ t: "settings", patch: { screenLang: v } })} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }]} />
+          <span className="text-sm font-semibold">Большинство по существу</span>
+          <Seg size="sm" label="Большинство" value={s.settings.base} onChange={(v) => set({ base: v })} options={[{ value: "present", label: "От присутствующих" }, { value: "voting", label: "От голосовавших" }]} />
         </div>
+        <Toggle checked={s.settings.council} onChange={(v) => set({ council: v })} label="Правила Совета Безопасности" hint="9 голосов «за» из 15 (3/5 в комитете другого размера), вето постоянных членов по существу" />
+        <NumField label="Авторов документа — от" value={s.settings.sponsorsMin} onChange={(v) => set({ sponsorsMin: v })} min={1} max={10} suffix="" />
+        <NumField label="Авторов документа — до" value={s.settings.sponsorsMax} onChange={(v) => set({ sponsorsMax: v })} min={1} max={10} suffix="" />
+        <NumField label={`Авторов и подписавших — % комитета (сейчас ${signaturesNeeded(s)})`} value={s.settings.signPct} onChange={(v) => set({ signPct: v })} min={0} max={100} suffix="%" />
+      </section>
+      <section className="space-y-2">
+        <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: "var(--mun-muted)" }}>Экран проектора</h3>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span style={{ color: "var(--mun-muted)" }}>Кворум</span>
-          <Seg size="sm" label="Кворум" value={s.settings.quorum} onChange={(v) => dispatch({ t: "settings", patch: { quorum: v } })} options={[{ value: "third", label: "1/3 членов" }, { value: "half", label: "Больше половины" }]} />
+          <span className="text-sm font-semibold">Язык экрана</span>
+          <Seg size="sm" label="Язык экрана" value={s.settings.screenLang} onChange={(v) => set({ screenLang: v })} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }]} />
         </div>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {s.mode !== "suspended" && <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "mode", mode: "suspended" })}>Перерыв</Btn>}
-          {s.mode !== "voting" && <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "mode", mode: "voting" })}>К голосованию</Btn>}
+      </section>
+      <section className="space-y-2">
+        <h3 className="text-[13px] font-bold uppercase tracking-wide" style={{ color: "var(--mun-muted)" }}>Заседание</h3>
+        <p className="text-xs" style={{ color: "var(--mun-muted)" }}>Обычно — моушеном; здесь — решением председателя.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          {s.mode !== "suspended" && (
+            <span className="inline-flex items-center gap-1.5">
+              <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "mode", mode: "suspended", ms: pause * 60_000 })}>Перерыв на</Btn>
+              <Seg size="sm" label="Перерыв, минут" value={String(pause)} onChange={(v) => setPause(Number(v))} options={[0, 10, 15, 30, 60].map((m) => ({ value: String(m), label: m ? `${m}` : "—" }))} />
+              <span className="text-sm" style={{ color: "var(--mun-muted)" }}>мин</span>
+            </span>
+          )}
+          {s.mode !== "voting" && <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "mode", mode: "voting" })}>Voting procedure</Btn>}
+          {s.mode !== "gsl" && <Btn size="sm" kind="ghost" onClick={() => dispatch({ t: "mode", mode: "gsl" })}>К GSL</Btn>}
           {s.mode !== "adjourned" && <Btn size="sm" kind="danger" onClick={() => window.confirm("Закрыть заседание?") && dispatch({ t: "mode", mode: "adjourned" })}>Закрыть заседание</Btn>}
         </div>
-      </div>
-    </Panel>
+      </section>
+    </div>
   );
 }
 
@@ -105,25 +178,32 @@ export default function ChairConsole({ code }: { code: string }) {
   const router = useRouter();
   const chair = useChairSession(code);
   const s = chair.state;
-  const [tab, setTab] = useState<TabId>("roll");
+  const [tab, setTab] = useState<GotoTab>("roll");
   const [editMeta, setEditMeta] = useState(false);
   const [copied, setCopied] = useState(false);
   const [uploading, setUploading] = useState<string | null>(null);
   const [nowVisible, setNowVisible] = useState(true);
+  const [modal, setModal] = useState<null | "settings" | "keys">(null);
   const nowRef = useRef<HTMLDivElement>(null);
   const tabRef = useRef<HTMLDivElement>(null);
-  const { main, total } = s ? activeClocks(s) : { main: null, total: null };
-  const running = clockRunning(main) || clockRunning(total);
+  const { main, total, list, listName } = s ? activeClocks(s) : { main: null, total: null, list: null, listName: null };
+  const running = clockRunning(main) || clockRunning(total) || clockRunning(list?.aux);
   const now = useNow(running);
   useEndSignal(main, now, Boolean(s?.settings.sound));
   const dispatch = chair.dispatch;
   const pickedTab = useRef(false);
+  const autoFired = useRef<string | null>(null);
 
-  // первая вкладка: нет переклички — перекличка, иначе спикеры
+  const goto = (t: GotoTab) => {
+    setTab(t);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) requestAnimationFrame(() => tabRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  };
+
+  // первая вкладка: нет переклички — перекличка, иначе по режиму
   useEffect(() => {
     if (!s || pickedTab.current) return;
     pickedTab.current = true;
-    if (s.delegations.length && s.rollAt) setTab(s.mode === "voting" ? "voting" : "speakers");
+    if (s.delegations.length && s.rollAt) setTab(activeVoteOf(s) || s.mode === "voting" ? "voting" : "speakers");
   }, [s]);
 
   // нижняя панель на телефоне — когда «сейчас» ушло за экран
@@ -135,34 +215,66 @@ export default function ChairConsole({ code }: { code: string }) {
     return () => io.disconnect();
   }, [chair.load]);
 
-  // клавиши: пробел — старт/пауза, N — следующий
+  // автопереход: время вышло (и 2 секунды сверху) — слово следующему; ifFloor не даст пропустить оратора,
+  // если тот же переход сделал пульт сочеира
+  useEffect(() => {
+    if (!chair.canEdit || !s?.settings.autoNext || !main || !list || !listName || !list.floor || list.floor.asking || !clockRunning(main) || s.reply) return;
+    if (clockRaw(main, now) > -AUTO_NEXT_GRACE_MS) return;
+    const key = `${list.floor.delegationId}:${list.floor.speechId ?? list.floor.kind}:${main.startedAt}`;
+    if (autoFired.current === key) return;
+    autoFired.current = key;
+    dispatch({ t: "next", list: listName, speechId: chairUid(8), ifFloor: list.floor.speechId });
+  }, [now, chair.canEdit, s, main, list, listName, dispatch]);
+
+  // клавиши
   useEffect(() => {
     if (!chair.canEdit || !s) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.closest("input, textarea, select, [contenteditable]") || (e.key === " " && t.closest("button"))))) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || (t && t.closest("input, textarea, select, [contenteditable]"))) return;
+      if (document.querySelector("[data-chair-modal]")) return;
+      if (e.key === " " && t?.closest("button")) return;
+      const k = e.key.toLowerCase();
+      const rollVote = Boolean(document.querySelector("[data-roll-active]"));
       if (e.key === " ") {
         e.preventDefault();
         unlockSound();
-        dispatch({ t: "timer", op: running ? "pause" : "start" });
-      } else if (e.key === "n" || e.key === "N" || e.key === "т" || e.key === "Т") {
-        const list = s.mode === "caucus" && s.caucus && !s.caucus.ended && s.caucus.kind === "mod" ? "caucus" : s.mode === "gsl" ? "gsl" : null;
-        if (list) dispatch({ t: "next", list, speechId: chairUid(8) });
-      }
+        if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
+        else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
+      } else if ((k === "n" || k === "т") && !rollVote) {
+        if (listName && (list?.queue.length || list?.floor)) dispatch({ t: "next", list: listName, speechId: chairUid(8), ifFloor: list?.floor?.speechId ?? null });
+      } else if (k === "e" || k === "у") {
+        if (listName && list?.floor) dispatch({ t: "floorEnd", list: listName });
+        else if (s.reply) dispatch({ t: "replyEnd" });
+      } else if (k === "r" || k === "к") {
+        dispatch({ t: "timer", op: "reset" });
+      } else if (e.key === "+" || e.key === "=") {
+        dispatch({ t: "timerAdd", ms: 15_000 });
+      } else if (e.key === "-" || e.key === "_") {
+        dispatch({ t: "timerAdd", ms: -15_000 });
+      } else if (/^[1-7]$/.test(e.key)) {
+        goto(TABS[Number(e.key) - 1].id);
+      } else if (e.key === "?" || (e.key === "/" && e.shiftKey)) {
+        setModal("keys");
+      } else return;
+      e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [chair.canEdit, s, running, dispatch]);
+  }, [chair.canEdit, s, main, list, listName, dispatch]);
 
-  // принятый кокус — сразу вкладка «Спикеры», закрытие дебатов — «Голосование»
+  // принятый кокус — вкладка «Спикеры», закрытие дебатов — «Голосование»
   const lastMode = useRef(s?.mode);
+  const lastVote = useRef(s?.activeVote);
   useEffect(() => {
     if (!s) return;
     if (lastMode.current && lastMode.current !== s.mode) {
       if (s.mode === "caucus" && s.caucus?.kind === "mod") setTab("speakers");
       if (s.mode === "voting") setTab("voting");
     }
+    if (s.activeVote && s.activeVote !== lastVote.current) setTab("voting");
     lastMode.current = s.mode;
+    lastVote.current = s.activeVote;
   }, [s]);
 
   if (chair.load === "loading") {
@@ -179,13 +291,11 @@ export default function ChairConsole({ code }: { code: string }) {
   if (chair.load !== "ready" || !s) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-[family-name:var(--font-mag)] text-3xl font-semibold">{chair.load === "missing" ? "Заседание не найдено" : "Не удалось загрузить заседание"}</h1>
+        <h1 className="text-3xl font-extrabold">{chair.load === "missing" ? "Заседание не найдено" : "Не удалось загрузить заседание"}</h1>
         <p className="mt-3" style={{ color: "var(--mun-muted)" }}>
           {chair.load === "missing" ? "Проверьте код. Заседания без изменений дольше 60 дней удаляются." : "Нет связи с сервером. Попробуйте ещё раз, когда появится интернет."}
         </p>
-        <Link href="/muns/chair" className="mt-6 inline-flex min-h-11 items-center rounded-md px-5 font-bold" style={{ background: "var(--mun-gold)", color: "var(--mun-on-gold)" }}>
-          К заседаниям
-        </Link>
+        <Link href="/muns/chair" className="mun-btn mun-btn-pri mt-6">К заседаниям</Link>
       </div>
     );
   }
@@ -204,60 +314,61 @@ export default function ChairConsole({ code }: { code: string }) {
       setTimeout(() => setCopied(false), 2500);
     } catch {}
   };
-  const listFloor = s.mode === "caucus" && s.caucus?.kind === "mod" && !s.caucus.ended ? s.caucus.list : s.mode === "gsl" ? s.gsl : null;
-  const speaker = delegationById(s, listFloor?.floor?.delegationId);
+  const speaker = s.reply ? delegationById(s, s.reply.delegationId) : delegationById(s, list?.floor?.delegationId);
+  const pending = s.motions.filter((m) => m.status === "pending").length;
+  const voteOpen = Boolean(activeVoteOf(s));
+  const docsActive = s.resolutions.filter((r) => r.stage !== "passed" && r.stage !== "failed").length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-32 pt-5 lg:pb-12">
+    <div className="mx-auto max-w-[1440px] px-4 pb-32 pt-5 lg:px-6 lg:pb-12">
       {/* шапка заседания */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <Link href="/muns/chair" className="inline-flex min-h-8 items-center gap-1 text-sm font-semibold" style={{ color: "var(--mun-muted)" }}>
-            <I.ChevronLeft size={16} /> Мои заседания
-          </Link>
-          <div className="mt-1 flex flex-wrap items-center gap-2">
-            <h1 className="min-w-0 truncate font-[family-name:var(--font-mag)] text-3xl font-semibold leading-tight" translate="no">{s.committee}</h1>
-            {canEdit && (
-              <button type="button" onClick={() => setEditMeta((x) => !x)} className="inline-flex h-10 w-10 items-center justify-center rounded-md" style={{ color: "var(--mun-muted)" }} aria-label="Изменить комитет и повестку">
-                <I.Pen size={16} />
-              </button>
-            )}
-          </div>
-          {(s.agenda || s.conference) && (
-            <p className="mt-0.5 text-sm" style={{ color: "var(--mun-muted)" }}>
-              {s.agenda && <span translate="no">{s.agenda}</span>}
-              {s.agenda && s.conference ? " · " : ""}
-              {s.conference && <span translate="no">{s.conference}</span>}
-            </p>
-          )}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link href="/muns/chair" className="inline-flex min-h-8 items-center gap-1 text-sm font-semibold" style={{ color: "var(--mun-muted)" }}>
+          <I.ChevronLeft size={16} /> Мои заседания
+        </Link>
         <div className="flex flex-wrap items-center gap-2">
           {!chair.local && (
-            <span className="inline-flex min-h-8 items-center rounded-md border px-2.5 text-xs font-bold tracking-[0.18em]" style={{ borderColor: "var(--mun-line)" }} translate="no" title="Код заседания">
+            <span className="mun-code inline-flex min-h-8 items-center rounded-md border px-2.5 !text-xs font-bold !tracking-[0.18em]" style={{ borderColor: "var(--mun-line)" }} translate="no" title="Код заседания — для экрана проектора">
               {code}
             </span>
           )}
           <SyncPill sync={chair.sync} />
         </div>
       </div>
+      <div>
+        <div className="min-w-0">
+          <div className="mt-1 flex min-w-0 items-start gap-1">
+            <h1 className="min-w-0 break-words text-[26px] font-extrabold leading-tight tracking-tight sm:text-[28px]" translate="no">{s.committee}</h1>
+            {canEdit && (
+              <button type="button" onClick={() => setEditMeta((x) => !x)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md" style={{ color: "var(--mun-muted)" }} aria-label="Изменить комитет и повестку">
+                <I.Pen size={16} />
+              </button>
+            )}
+          </div>
+          {(s.agenda || s.conference) && (
+            <p className="text-sm" style={{ color: "var(--mun-muted)" }}>
+              {s.agenda && <span translate="no">{s.agenda}</span>}
+              {s.agenda && s.conference ? " · " : ""}
+              {s.conference && <span translate="no">{s.conference}</span>}
+            </p>
+          )}
+        </div>
+      </div>
       {editMeta && <MetaEditor s={s} dispatch={dispatch} onClose={() => setEditMeta(false)} />}
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {!chair.local && (
-          <a href={`/muns/chair/${code}/display`} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold" style={{ borderColor: "var(--mun-line)", color: "var(--mun-ink)" }}>
-            <I.Expand size={16} /> Экран для проектора <I.External size={14} />
-          </a>
-        )}
-        {chair.local && (
-          <a href={`/muns/chair/${code}/display`} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 text-sm font-semibold" style={{ borderColor: "var(--mun-line)", color: "var(--mun-ink)" }}>
-            <I.Expand size={16} /> Экран (на этом компьютере) <I.External size={14} />
-          </a>
-        )}
+      <div className="mt-3 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+        <a href={`/muns/chair/${code}/display`} target="_blank" rel="noopener" className={`${css.btn} inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-semibold`} style={{ borderColor: "var(--mun-gold)", color: "var(--mun-ink)", background: soft("gold", 8) }}>
+          <I.Expand size={16} /> <span className="sm:hidden">Проектор</span><span className="hidden sm:inline">{chair.local ? "Экран (на этом компьютере)" : "Экран для проектора"}</span> <I.External size={14} className="hidden sm:block" />
+        </a>
         {inviteUrl && canEdit && (
           <Btn size="sm" kind="ghost" onClick={invite}>
-            {copied ? <><I.Check size={16} /> Ссылка скопирована</> : <><I.UserPlus size={16} /> Пригласить сочеира</>}
+            {copied ? <><I.Check size={16} /> <span className="sm:hidden">Готово</span><span className="hidden sm:inline">Ссылка скопирована</span></> : <><I.UserPlus size={16} /> <span className="sm:hidden">Сочеир</span><span className="hidden sm:inline">Пригласить сочеира</span></>}
           </Btn>
         )}
+        {canEdit && <Btn size="sm" kind="ghost" onClick={() => setModal("settings")}><I.Shield size={16} /> Настройки</Btn>}
+        <span className="hidden md:inline-flex">
+          <Btn size="sm" kind="ghost" onClick={() => setModal("keys")} aria-keyshortcuts="?"><I.Keyboard size={16} /> Клавиши</Btn>
+        </span>
       </div>
 
       {chair.local && (
@@ -287,66 +398,59 @@ export default function ChairConsole({ code }: { code: string }) {
         </div>
       )}
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <div className="space-y-4 lg:sticky lg:top-20">
+      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start xl:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+        <div className={`space-y-4 ${css.sticky}`}>
           <div ref={nowRef}>
-            <NowPanel s={s} now={now} dispatch={dispatch} canEdit={canEdit} />
+            <NowPanel s={s} now={now} dispatch={dispatch} canEdit={canEdit} onGoto={goto} />
           </div>
-          <div className="hidden lg:block">
-            <Panel title="Зал">
-              <QuorumStrip s={s} />
-            </Panel>
-          </div>
-          {canEdit && (
-            <div className="hidden lg:block">
-              <Settings s={s} dispatch={dispatch} />
-            </div>
-          )}
+          {canEdit && <PointsPanel s={s} dispatch={dispatch} />}
+          <section className="rounded-lg border p-3" style={{ background: "var(--mun-surface)", borderColor: "var(--mun-line-2)" }} aria-label="Зал">
+            <QuorumStrip s={s} compact />
+          </section>
         </div>
 
-        <div ref={tabRef} className="min-w-0 scroll-mt-20">
-          <div role="tablist" aria-label="Разделы пульта" className="tabs-row sticky top-16 z-10 -mt-1 py-2 lg:static" style={{ background: "var(--mun-bg)" }}>
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={tab === t.id}
-                onClick={() => {
-                  setTab(t.id);
-                  if (window.innerWidth < 1024) tabRef.current?.scrollIntoView({ block: "start" });
-                }}
-                className="min-h-10 shrink-0 rounded-md border px-3.5 text-sm font-semibold"
-                style={tab === t.id ? { background: "var(--mun-gold)", color: "var(--mun-on-gold)", borderColor: "var(--mun-gold)" } : { borderColor: "var(--mun-line-2)", color: "var(--mun-muted)" }}
-              >
-                {t.label}
-                {t.id === "motions" && s.motions.some((m) => m.status === "pending") ? ` · ${s.motions.filter((m) => m.status === "pending").length}` : ""}
-              </button>
-            ))}
+        <div ref={tabRef} className="min-w-0 scroll-mt-24">
+          <div role="tablist" aria-label="Разделы пульта" className={`tabs-row -mt-1 gap-1.5 py-2 ${css.tabs}`}>
+            {TABS.map((t, i) => {
+              const badge = t.id === "motions" && pending ? String(pending) : t.id === "docs" && docsActive ? String(docsActive) : null;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  aria-keyshortcuts={String(i + 1)}
+                  onClick={() => goto(t.id)}
+                  className={`${css.btn} inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border px-3.5 text-sm font-semibold`}
+                  style={tab === t.id ? { background: "var(--mun-gold)", color: "var(--mun-on-gold)", borderColor: "var(--mun-gold)" } : { borderColor: "var(--mun-line-2)", color: "var(--mun-muted)", background: "var(--mun-bg)" }}
+                >
+                  {t.label}
+                  {badge && <span className="rounded px-1.5 text-[11px] font-extrabold tabular-nums" style={{ background: tab === t.id ? "var(--mun-on-gold)" : soft("gold", 18), color: tab === t.id ? "var(--mun-gold)" : "var(--mun-ink)" }}>{badge}</span>}
+                  {t.id === "voting" && voteOpen && <span className={css.live} aria-label="идёт голосование" />}
+                </button>
+              );
+            })}
           </div>
           <fieldset disabled={!canEdit} className="mt-2 min-w-0" role="tabpanel">
             {tab === "roll" && <RollCallTab s={s} dispatch={dispatch} />}
             {tab === "speakers" && <SpeakersTab s={s} dispatch={dispatch} />}
             {tab === "motions" && <MotionsTab s={s} dispatch={dispatch} />}
             {tab === "voting" && <VotingTab s={s} dispatch={dispatch} />}
+            {tab === "docs" && <DocsTab s={s} dispatch={dispatch} />}
             {tab === "log" && <JournalTab s={s} dispatch={dispatch} />}
             {tab === "stats" && <StatsTab s={s} dispatch={dispatch} />}
           </fieldset>
-          {canEdit && (
-            <div className="mt-4 lg:hidden">
-              <Settings s={s} dispatch={dispatch} />
-            </div>
-          )}
         </div>
       </div>
 
-      {/* телефон: таймер внизу, когда «сейчас» не видно */}
+      {/* телефон и планшет: таймер внизу, когда «сейчас» не видно */}
       {!nowVisible && main && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] pt-2 lg:hidden" style={{ background: "var(--mun-surface)", borderColor: "var(--mun-line)" }}>
+        <div className={`${css.bottomBar} lg:hidden`}>
           <div className="mx-auto flex max-w-xl items-center gap-2">
+            {speaker && <Flag iso={speaker.iso} name={speaker.name} size="lg" />}
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--mun-gold)" }}>{modeTitle(s)}</div>
-              <div className="truncate text-sm font-semibold" translate="no">{speaker?.name ?? "—"}</div>
+              <div className="mun-code truncate font-bold" style={{ color: "var(--mun-gold)" }}>{modeTitle(s)}</div>
+              <div className="truncate text-sm font-bold" translate="no">{speaker?.name ?? "—"}</div>
             </div>
             <div className="text-3xl">
               <TimerFace s={s} now={now} size="sm" />
@@ -356,17 +460,18 @@ export default function ChairConsole({ code }: { code: string }) {
               disabled={!canEdit}
               onClick={() => {
                 unlockSound();
-                dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
+                if (list?.floor?.asking) dispatch({ t: "poiAnswer" });
+                else dispatch({ t: "timer", op: clockRunning(main) ? "pause" : "start" });
               }}
               aria-label={clockRunning(main) ? "Пауза" : "Старт"}
               className="!px-3"
             >
               {clockRunning(main) ? <I.Pause size={18} /> : <I.PlayArrow size={18} />}
             </Btn>
-            {listFloor && (
+            {listName && list && (
               <Btn
-                disabled={!canEdit || (!listFloor.queue.length && !listFloor.floor)}
-                onClick={() => dispatch({ t: "next", list: s.mode === "gsl" ? "gsl" : "caucus", speechId: chairUid(8) })}
+                disabled={!canEdit || (!list.queue.length && !list.floor)}
+                onClick={() => dispatch({ t: "next", list: listName, speechId: chairUid(8), ifFloor: list.floor?.speechId ?? null })}
                 aria-label="Следующий оратор"
                 className="!px-3"
               >
@@ -376,6 +481,24 @@ export default function ChairConsole({ code }: { code: string }) {
           </div>
         </div>
       )}
+
+      <Modal open={modal === "settings"} onClose={() => setModal(null)} title="Настройки заседания">
+        <SettingsBody s={s} dispatch={dispatch} />
+      </Modal>
+      <Modal open={modal === "keys"} onClose={() => setModal(null)} title="Клавиши">
+        <ul className="space-y-2.5">
+          {SHORTCUTS.map(([keys, text]) => (
+            <li key={text} className="flex items-start gap-3 text-sm">
+              <span className="flex w-28 shrink-0 flex-wrap gap-1">
+                {keys.map((k, i) => <Kbd key={`${k}${i}`}>{k}</Kbd>)}
+              </span>
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs" style={{ color: "var(--mun-muted)" }}>Клавиши не срабатывают, пока курсор в поле ввода. Всё то же можно сделать нажатием — на планшете и телефоне.</p>
+        <p className="mt-2 text-xs" style={{ color: "var(--mun-muted)" }}>Быстрые значения таймера: {[30, 60, 90].map(quickLabel).join(", ")} — кнопками под таймером.</p>
+      </Modal>
     </div>
   );
 }

@@ -143,6 +143,21 @@ export async function createChair(input: Parameters<typeof newSession>[0]): Prom
   return { ok: true, code, local: true };
 }
 
+/** Удалить заседание с сервера (только с ключом) и с устройства. */
+export async function deleteChair(code: string): Promise<boolean> {
+  const item = readIndex().find((x) => x.code === code);
+  if (isLocalCode(code) || !item?.key) {
+    forgetSession(code);
+    return true;
+  }
+  const res = await call("DELETE", `/api/muns/chair/${code}`, { key: item.key });
+  if (res && (res.status === 200 || res.status === 404)) {
+    forgetSession(code);
+    return true;
+  }
+  return false;
+}
+
 /** Заседание только на устройстве → на сервер (получить код). */
 async function uploadLocal(code: string, data: ChairSession): Promise<{ code: string } | { error: string }> {
   const res = await call("POST", "/api/muns/chair", { body: { data } });
