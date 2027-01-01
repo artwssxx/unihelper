@@ -50,6 +50,32 @@ function Person({ p }: { p: MunPerson }) {
   );
 }
 
+/** Председатель комитета: портрет (вырезан с постера организатора) на круге цвета MUN, имя и роль. Main Chair — первым и с меткой. */
+function ChairCard({ p, brand }: { p: MunPerson; brand: string | null }) {
+  const main = /main|head|president|председатель/i.test(p.role);
+  const initials = p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const tint = brand ?? "var(--mun-gold)";
+  return (
+    <figure className="flex flex-col items-center text-center">
+      <span
+        className="relative block aspect-square w-[76px] overflow-hidden rounded-full sm:w-[96px]"
+        style={{ background: `radial-gradient(circle at 50% 30%, color-mix(in srgb, ${tint} 38%, var(--mun-surface-2)), color-mix(in srgb, ${tint} 72%, var(--mun-bg)))`, boxShadow: main ? `0 0 0 3px var(--mun-bg), 0 0 0 5px ${tint}` : "0 0 0 1px var(--mun-line)" }}
+      >
+        {p.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.photo} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center text-lg font-extrabold" style={{ color: "var(--mun-on-gold)" }} aria-hidden>{initials}</span>
+        )}
+      </span>
+      <figcaption className="mt-2.5 min-w-0">
+        <p className="text-sm font-bold leading-tight" translate="no">{p.name}</p>
+        {p.role && <p className="mun-code mt-1" style={{ color: main ? "var(--mun-gold)" : "var(--mun-muted)" }} translate="no">{p.role}</p>}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Комитет как табличка делегации: название крупно, полное — строкой, повестки «Topic A/B», чеиры. */
 function Committee({ c, mun }: { c: MunCommittee; mun: MunItem }) {
   const q = `Помоги подготовиться к комитету ${c.name}${c.agenda[0] ? ` с повесткой «${c.agenda[0]}»` : ""} на ${mun.name}: с чего начать исследование и как построить позицию страны?`;
@@ -75,8 +101,10 @@ function Committee({ c, mun }: { c: MunCommittee; mun: MunItem }) {
         {c.description && <p className="text-sm" style={{ color: "var(--mun-muted)" }} translate="no">{c.description}</p>}
         {c.chairs.length > 0 && (
           <div>
-            <p className="mun-code mb-2.5" style={{ color: "var(--mun-faint)" }}>Президиум</p>
-            <div className="grid gap-3 sm:grid-cols-2">{c.chairs.map((p, i) => <Person key={i} p={p} />)}</div>
+            <p className="mun-code mb-3" style={{ color: "var(--mun-faint)" }}>Президиум</p>
+            <div className={`grid gap-x-2 gap-y-4 ${c.chairs.length === 1 ? "grid-cols-1 justify-items-start" : c.chairs.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+              {c.chairs.map((p, i) => <ChairCard key={i} p={p} brand={mun.brandColor} />)}
+            </div>
           </div>
         )}
         <div className="flex flex-wrap gap-x-5 gap-y-2 border-t pt-4 text-sm font-semibold" style={{ borderColor: "var(--mun-line-2)" }}>

@@ -146,7 +146,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Azizbek Toirov",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/azizbek-toirov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Kim Dmitriy",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/kim-dmitriy.webp",
+            "bio": ""
+          },
+          {
+            "name": "Zahiriddin Eshboev",
+            "role": "Expert Chair",
+            "photo": "/muns/people/evr/zahiriddin-eshboev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Главный форум, где все страны обсуждают мировые проблемы и голосуют за резолюции."
       },
@@ -158,21 +177,59 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Shavkatxo‘jaev Zuhriddin",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/zuhriddin-shavkatxojaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azizbek Saidov",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/azizbek-saidov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azizjon Mukhamatjonov",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/azizjon-mukhamatjonov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Защищает права человека по всему миру и реагирует на нарушения."
       },
       {
-        "id": "un-women",
-        "name": "UN Women",
-        "fullName": "UN Women",
+        "id": "uncsw",
+        "name": "UNCSW",
+        "fullName": "UN Commission on the Status of Women",
         "agenda": [],
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Ayka",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/ayka.webp",
+            "bio": ""
+          },
+          {
+            "name": "Kang Seok Seo",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/kang-seok-seo.webp",
+            "bio": ""
+          },
+          {
+            "name": "Farangiz Rashidova",
+            "role": "Expert Chair",
+            "photo": "/muns/people/evr/farangiz-rashidova.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
-        "description": "Равенство полов и расширение прав женщин и девочек. В форме регистрации этот комитет назван UNCSW."
+        "description": "Равенство полов и расширение прав женщин и девочек."
       },
       {
         "id": "au",
@@ -182,7 +239,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Iskandar Asadullaev",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/iskandar-asadullaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Yo‘ldashev Bekmuhammad",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/bekmuhammad-yoldashev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Isfandiyor Sworz",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/isfandiyor-sworz.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Сотрудничество стран Африки в сфере мира, торговли и развития."
       },
@@ -194,7 +270,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Norov Amir",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/amir-norov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Mansurova Aziza",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/aziza-mansurova.webp",
+            "bio": ""
+          },
+          {
+            "name": "Asal Shukurova",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/asal-shukurova.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Быстрые и ответственные решения по международной безопасности."
       },
@@ -206,7 +301,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Eldor Sultonov",
+            "role": "Main Chair",
+            "photo": "/muns/people/evr/eldor-sultonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azimjon Rasulev",
+            "role": "Co-Chair",
+            "photo": "/muns/people/evr/azimjon-rasulev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Abduvaliev Akbarshokh",
+            "role": "Expert Chair",
+            "photo": "/muns/people/evr/akbarshokh-abduvaliev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Переломный момент истории: делегаты решают, что будет дальше."
       }

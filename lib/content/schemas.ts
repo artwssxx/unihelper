@@ -208,7 +208,8 @@ const lines = (max: number, each: number) =>
 const munPersonSchema = z.object({
   name: z.string().trim().min(2, "Имя — минимум 2 символа").max(80),
   role: z.string().trim().max(60),
-  photo: httpsUrl,
+  // Фото — только опубликованное организатором или с согласия; загрузка из админки (https) или вырезанный портрет в public/muns/people.
+  photo: blankNull(z.string().trim().max(500).regex(/^(https:\/\/|\/muns\/people\/)/, "Фото — загрузите файл или ссылка https://…").nullable()),
   bio: z.string().trim().max(400),
 });
 const munCommitteeSchema = z.object({
