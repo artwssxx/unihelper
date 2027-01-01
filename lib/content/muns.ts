@@ -360,11 +360,13 @@ export const MUNS: MunItem[] = [
     "committees": [
       {
         "id": "hsc",
-        "name": "HSC",
-        "fullName": "",
-        "agenda": [],
+        "name": "Historical UNSC",
+        "fullName": "Исторический Совет Безопасности ООН",
+        "agenda": [
+          "Карибский кризис, октябрь 1962 года: мир на грани ядерной войны"
+        ],
         "level": null,
-        "language": "",
+        "language": "Русский",
         "seats": null,
         "chairs": [],
         "studyGuide": null,
@@ -373,10 +375,12 @@ export const MUNS: MunItem[] = [
       {
         "id": "unsc",
         "name": "UNSC",
-        "fullName": "Security Council",
-        "agenda": [],
+        "fullName": "UN Security Council",
+        "agenda": [
+          "The Limits of National Sovereignty: When Should the International Community Intervene in the Affairs of a State?"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [],
         "studyGuide": null,
@@ -386,9 +390,11 @@ export const MUNS: MunItem[] = [
         "id": "eu",
         "name": "EU",
         "fullName": "European Union",
-        "agenda": [],
+        "agenda": [
+          "Europe at a Crossroads: Should the European Union Establish a Common Army and Reduce Its Dependence on the United States?"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [],
         "studyGuide": null,
@@ -397,10 +403,12 @@ export const MUNS: MunItem[] = [
       {
         "id": "unga",
         "name": "UNGA",
-        "fullName": "General Assembly",
-        "agenda": [],
+        "fullName": "UN General Assembly",
+        "agenda": [
+          "Reforming the UN Security Council: Veto Power, Permanent Membership, and Fair Representation"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [],
         "studyGuide": null,
@@ -409,10 +417,12 @@ export const MUNS: MunItem[] = [
       {
         "id": "unhrc",
         "name": "UNHRC",
-        "fullName": "Human Rights Council",
-        "agenda": [],
+        "fullName": "UN Human Rights Council",
+        "agenda": [
+          "Should Governments Have the Right to Surveil Citizens for National Security?"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [],
         "studyGuide": null,
@@ -421,8 +431,10 @@ export const MUNS: MunItem[] = [
       {
         "id": "un-women",
         "name": "UN Women",
-        "fullName": "",
-        "agenda": [],
+        "fullName": "UN Women",
+        "agenda": [
+          "Should the International Community Impose Sanctions on States That Systematically Deny Women Their Fundamental Rights?"
+        ],
         "level": null,
         "language": "",
         "seats": null,
