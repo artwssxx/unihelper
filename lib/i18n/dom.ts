@@ -24,7 +24,11 @@ export interface Translator {
   missing: Set<string>;
 }
 
-export function translateDom(dict: Dict, root: HTMLElement = document.documentElement): Translator {
+/** Перевод строки: словарь целиком или готовая функция (быстрый перевод с сервера, см. lib/i18n/quick.ts). */
+export type Lookup = Dict | ((s: string) => string | null);
+
+export function translateDom(dict: Lookup, root: HTMLElement = document.documentElement): Translator {
+  const look = typeof dict === "function" ? dict : (s: string) => translateText(dict, s);
   const texts = new WeakMap<Text, Rec>();
   const attrs = new WeakMap<Element, Map<string, Rec>>();
   const missing = new Set<string>();
@@ -64,7 +68,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
     if (kids.length > 1 && [...kids].every((k) => k.nodeType === 3)) {
       const nodes = [...kids] as Text[];
       const origs = nodes.map(origOf);
-      const whole = translateText(dict, origs.join(""));
+      const whole = look(origs.join(""));
       if (whole != null) {
         nodes.forEach((k, i) => write(k, origs[i], i === 0 ? whole : ""));
         return;
@@ -95,7 +99,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
     if (slots.length < 3) return false;
     const origs = slots.map((sl) => ("gap" in sl ? sl.gap.map(origOf) : sl.inner ? [origOf(sl.inner)] : []));
     const key = slots.map((sl, i) => ("gap" in sl ? origs[i].join("") : `{${origs[i].join("")}}`)).join("");
-    const tr = translateText(dict, key);
+    const tr = look(key);
     if (tr == null || /[А-Яа-яЁё]/.test(tr)) return false;
     const parts = tr.split(/[{}]/);
     if (parts.length !== slots.length) return false;
@@ -108,7 +112,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
   }
 
   function single(n: Text, orig: string) {
-    const tr = translateText(dict, orig);
+    const tr = look(orig);
     if (tr != null) write(n, orig, tr);
     else {
       if (texts.has(n)) write(n, orig, orig);
@@ -124,7 +128,7 @@ export function translateDom(dict: Dict, root: HTMLElement = document.documentEl
       if (cur == null) continue;
       const r = m?.get(a);
       const orig = r && cur === r.shown ? r.orig : cur;
-      const tr = translateText(dict, orig);
+      const tr = look(orig);
       if (tr == null) continue;
       if (cur !== tr && tooHot(orig)) continue;
       if (!m) attrs.set(el, (m = new Map()));
