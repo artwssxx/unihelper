@@ -754,6 +754,18 @@ export const MUNS: MunItem[] = [
             "role": "Chair",
             "photo": "/muns/people/sehriyo/zuhriddin-shavkatxojaev.webp",
             "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
           }
         ],
         "studyGuide": null,
@@ -782,6 +794,12 @@ export const MUNS: MunItem[] = [
             "role": "Chair",
             "photo": "/muns/people/sehriyo/maftuna-alisherova.webp",
             "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
           }
         ],
         "studyGuide": null,
@@ -803,6 +821,18 @@ export const MUNS: MunItem[] = [
             "name": "Temurmalik Abdumalikov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/temurmalik-abdumalikov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
             "bio": ""
           }
         ],
@@ -847,6 +877,12 @@ export const MUNS: MunItem[] = [
             "role": "Chair",
             "photo": "/muns/people/sehriyo/azizbek-saidov.webp",
             "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
           }
         ],
         "studyGuide": null,
@@ -868,6 +904,18 @@ export const MUNS: MunItem[] = [
             "name": "Saida Adkhamova",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/saida.webp",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
             "bio": ""
           }
         ],
@@ -896,6 +944,12 @@ export const MUNS: MunItem[] = [
             "name": "Hojiakbar Nurullaev",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Will announce soon",
+            "role": "Chair",
+            "photo": "/muns/people/tba.svg",
             "bio": ""
           }
         ],

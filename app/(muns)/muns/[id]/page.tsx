@@ -7,7 +7,7 @@ import { RegStamp } from "@/components/muns/MunAgenda";
 import MunDescription from "@/components/muns/MunDescription";
 import MunLogo from "@/components/muns/MunLogo";
 import { RegDeadline } from "@/components/muns/RegDeadline";
-import { COMMITTEE_LEVEL_LABEL, FORMAT_LABEL, LEVEL_LABEL, munDates, priceLabel, type MunCommittee, type MunItem, type MunPerson } from "@/lib/muns";
+import { COMMITTEE_LEVEL_LABEL, FORMAT_LABEL, isTbaPerson, LEVEL_LABEL, munDates, priceLabel, type MunCommittee, type MunItem, type MunPerson } from "@/lib/muns";
 import { coverSrc } from "@/lib/coverLayout";
 import { getContent } from "@/lib/server/contentStore";
 import { SITE_URL } from "@/lib/site";
@@ -33,7 +33,8 @@ const docCode = (m: MunItem) => `UMUN/${m.startDate?.slice(0, 4) ?? "TBA"}/${(m.
 
 /** Председатель комитета: портрет (вырезан с постера организатора) на круге цвета MUN, имя и роль. Main Chair — первым и с меткой. */
 function ChairCard({ p, brand }: { p: MunPerson; brand: string | null }) {
-  const main = /main|head|president|secretary.?general|главн|генеральн/i.test(p.role) && !/deputy|vice|co-|заместит/i.test(p.role);
+  const tba = isTbaPerson(p);
+  const main = !tba && /main|head|president|secretary.?general|главн|генеральн/i.test(p.role) && !/deputy|vice|co-|заместит/i.test(p.role);
   const initials = p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const tint = brand ?? "var(--mun-gold)";
   return (
@@ -44,13 +45,13 @@ function ChairCard({ p, brand }: { p: MunPerson; brand: string | null }) {
       >
         {p.photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.photo} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+          <img src={p.photo} alt={tba ? "" : p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-lg font-extrabold" style={{ color: "var(--mun-on-gold)" }} aria-hidden>{initials}</span>
         )}
       </span>
       <figcaption className="mt-2.5 min-w-0">
-        <p className="text-sm font-bold leading-tight" translate="no">{p.name}</p>
+        <p className={`text-sm leading-tight ${tba ? "font-semibold italic" : "font-bold"}`} style={tba ? { color: "var(--mun-muted)" } : undefined} translate="no">{p.name}</p>
         {p.role && <p className="mun-code mt-1" style={{ color: main ? "var(--mun-gold)" : "var(--mun-muted)" }} translate="no">{p.role}</p>}
       </figcaption>
     </figure>

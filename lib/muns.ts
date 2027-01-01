@@ -174,7 +174,11 @@ export function pastMuns<T extends MunItem>(list: T[], today = tashkentToday()):
     .sort((a, b) => (b.startDate ?? "").localeCompare(a.startDate ?? ""));
 }
 
-export const chairsOf = (m: Pick<MunItem, "committees">) => m.committees.flatMap((c) => c.chairs);
+/** Заглушка «Will announce soon» — место председателя, которого ещё не объявили. */
+export const TBA_PHOTO = "/muns/people/tba.svg";
+export const isTbaPerson = (p: Pick<MunPerson, "photo">) => p.photo === TBA_PHOTO;
+/** Настоящие председатели MUN (без заглушек). */
+export const chairsOf = (m: Pick<MunItem, "committees">) => m.committees.flatMap((c) => c.chairs).filter((p) => !isTbaPerson(p));
 
 // ── Ссылки ──
 

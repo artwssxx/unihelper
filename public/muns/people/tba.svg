@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <!-- Место председателя, которого ещё не объявили: знак вопроса поверх цвета MUN (фон рисует карточка). -->
+  <circle cx="240" cy="240" r="176" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="14 16" />
+  <path d="M182 196 C182 150 212 122 246 122 C284 122 310 148 310 182 C310 218 282 232 264 246 C250 257 244 270 244 296" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="244" cy="358" r="25" fill="#ffffff" fill-opacity="0.92" />
+</svg>
