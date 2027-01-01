@@ -841,6 +841,12 @@ export const MUNS: MunItem[] = [
             "role": "Chair",
             "photo": "/muns/people/sehriyo/imran-vakhidov.webp",
             "bio": ""
+          },
+          {
+            "name": "Azizbek Saidov",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/azizbek-saidov.webp",
+            "bio": ""
           }
         ],
         "studyGuide": null,

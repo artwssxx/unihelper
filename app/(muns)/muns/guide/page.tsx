@@ -287,7 +287,7 @@ export default function GuidePage() {
       <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: "var(--mun-gold)" }}>Гайд для делегатов</p>
       <h1 className={`${serif} mt-2 text-4xl font-semibold leading-tight sm:text-5xl`}>Первый MUN без паники</h1>
       <p className="mt-4 text-lg" style={muted}>
-        Model United Nations — игра в заседания ООН. Ты представляешь страну в комитете, защищаешь её позицию, ищешь союзников и вместе с ними пишешь резолюцию. Здесь всё по шагам: от подготовки и position paper до голосования. Оригинальные материалы, на которых основан гайд, — в конце страницы.
+        Model United Nations (MUN) — образовательная модель работы органов ООН. Участники в роли делегатов представляют государства в комитетах, отстаивают их официальную позицию, ведут переговоры и по правилам процедуры принимают резолюции. Ниже — всё по шагам: от подготовки и position paper до голосования. Оригинальные материалы, на которых основан гайд, — в конце страницы.
       </p>
 
       <nav aria-label="Разделы гайда" className="mt-6 flex flex-wrap gap-1.5">
