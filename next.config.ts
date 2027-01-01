@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", has: munHost, destination: "/muns" },
-        { source: "/:path((?!muns(?:/|$)|_next/|api/|login|auth/|quiz|dashboard|events|assistant|activities|privacy|icon|apple-icon|favicon|opengraph-image|robots|sitemap|landing/|e/).*)", has: munHost, destination: "/muns/:path" },
+        { source: "/:path((?!muns(?:/|$)|_next/|api/|login|auth/|quiz|dashboard|events|assistant|activities|privacy|icon|apple-icon|favicon|opengraph-image|robots|sitemap|landing/|flags/|e/|[^?]*\\.[a-z0-9]{2,5}$).*)", has: munHost, destination: "/muns/:path" },
       ],
       afterFiles: [{ source: "/artdevstudio", destination: "/artdevstudio/index.html" }],
       fallback: [],

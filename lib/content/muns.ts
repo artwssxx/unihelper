@@ -859,7 +859,7 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [
           {
-            "name": "Saida",
+            "name": "Saida Adkhamova",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/saida.webp",
             "bio": ""
