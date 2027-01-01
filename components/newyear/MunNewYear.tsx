@@ -7,7 +7,7 @@ import { getLang } from "@/lib/i18n/lang";
 // Новогоднее поздравление MUN-сообществу на uniMUNs: резолюция Генеральной Ассамблеи uniMUNs.
 // Молоток бьёт три раза — «Сессия 2027 объявляется открытой», преамбула и постановляющие пункты,
 // последний — «этот сайт — наш подарок», печать «Принято единогласно», затем сайт открывается.
-// До полуночи (Ташкент) — отсчёт до открытия сессии. Один раз за сеанс, до 8 января.
+// До полуночи (Ташкент) — отсчёт до открытия сессии. Один раз на человека (localStorage), до 8 января.
 
 const NY = Date.UTC(2026, 11, 31, 19, 0, 0);
 const UNTIL = NY + 7 * 86400000;
@@ -69,9 +69,11 @@ export default function MunNewYear() {
     // Не мешаем заседанию: на пульте чеира и экране проектора поздравления нет.
     if (t > UNTIL || /\/chair\/[^/]+/.test(window.location.pathname)) return;
     try {
-      if (sessionStorage.getItem(KEY)) return;
+      // Один раз на человека: отметка в localStorage ставится сразу при показе (перезагрузка не повторяет).
+      if (localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) return;
+      localStorage.setItem(KEY, "1");
     } catch {
-      /* без sessionStorage — показываем */
+      /* без хранилища — показываем */
     }
     const l = getLang();
     setLang(l === "uz" || l === "en" ? l : "ru");
@@ -92,8 +94,8 @@ export default function MunNewYear() {
 
   function close() {
     try {
-      sessionStorage.setItem(KEY, "1");
-      sessionStorage.setItem("uh-ny-2027", "1");
+      localStorage.setItem(KEY, "1");
+      localStorage.setItem("uh-ny-2027", "1");
     } catch {
       /* ничего */
     }

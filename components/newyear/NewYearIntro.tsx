@@ -7,7 +7,7 @@ import { seasonAllowed } from "@/lib/season";
 
 // Новогоднее поздравление 2027 при входе на сайт: табло вылетов «Рейс UH2027 Ташкент → 2027».
 // До полуночи (по Ташкенту) — обратный отсчёт перекидными цифрами; в полночь — взлёт бумажного самолётика,
-// табло перекидывается на «2027», поздравление — и сайт открывается сам. Один раз за сеанс, до 2 января.
+// табло перекидывается на «2027», поздравление — и сайт открывается сам. Один раз на человека (localStorage), до 2 января.
 
 const NY = Date.UTC(2026, 11, 31, 19, 0, 0); // 1 января 2027, 00:00 Ташкент
 const UNTIL = NY + 2 * 86400000;
@@ -62,9 +62,11 @@ export default function NewYearIntro() {
     // На uniMUNs — своё поздравление (MunNewYear), общее не показываем.
     if (t > UNTIL || !seasonAllowed(path) || path.startsWith("/mocks/") || path.startsWith("/muns") || window.location.hostname.startsWith("mun.")) return;
     try {
-      if (sessionStorage.getItem(KEY)) return;
+      // Один раз на человека: отметка в localStorage ставится сразу при показе (перезагрузка не повторяет).
+      if (localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) return;
+      localStorage.setItem(KEY, "1");
     } catch {
-      /* без sessionStorage — показываем */
+      /* без хранилища — показываем */
     }
     const l = getLang();
     setLang(l === "uz" || l === "en" ? l : "ru");
@@ -87,7 +89,7 @@ export default function NewYearIntro() {
 
   function close() {
     try {
-      sessionStorage.setItem(KEY, "1");
+      localStorage.setItem(KEY, "1");
     } catch {
       /* ничего */
     }
