@@ -63,7 +63,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Двадцать семь государств договариваются о торговле, границах, климате, энергетике и правах человека. Комитет двойной делегации: страну представляют два делегата."
+        "description": "Двадцать семь государств договариваются о торговле, границах, климате, энергетике и правах человека. Комитет двойной делегации: страну представляют два делегата.",
+        "closed": false
       },
       {
         "id": "cedaw",
@@ -90,7 +91,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Комитет по ликвидации дискриминации в отношении женщин: неравная оплата, доступ девочек к образованию, насилие, дискриминирующие законы."
+        "description": "Комитет по ликвидации дискриминации в отношении женщин: неравная оплата, доступ девочек к образованию, насилие, дискриминирующие законы.",
+        "closed": false
       },
       {
         "id": "unsc",
@@ -117,7 +119,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Войны, перемирия, санкции и миротворческие миссии; у пяти постоянных членов есть право вето."
+        "description": "Войны, перемирия, санкции и миротворческие миссии; у пяти постоянных членов есть право вето.",
+        "closed": false
       },
       {
         "id": "ga",
@@ -144,7 +147,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Самый большой комитет конференции: все государства с равным голосом. Организаторы советуют его для первой конференции."
+        "description": "Самый большой комитет конференции: все государства с равным голосом. Организаторы советуют его для первой конференции.",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -171,7 +175,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Совет по правам человека: свобода слова, дискриминация, судьба беженцев и жертв войн. Рабочий язык — узбекский."
+        "description": "Совет по правам человека: свобода слова, дискриминация, судьба беженцев и жертв войн. Рабочий язык — узбекский.",
+        "closed": false
       },
       {
         "id": "interpol",
@@ -198,7 +203,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Сотрудничество полиции разных стран против терроризма, торговли людьми и киберпреступности — и баланс с суверенитетом государств."
+        "description": "Сотрудничество полиции разных стран против терроризма, торговли людьми и киберпреступности — и баланс с суверенитетом государств.",
+        "closed": false
       }
     ],
     "team": [
@@ -223,7 +229,8 @@ export const MUNS: MunItem[] = [
     ],
     "schedule": [],
     "awards": "Сертификат участия каждому участнику",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "evr-mun-2027",
@@ -284,7 +291,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Главный форум, где все страны обсуждают мировые проблемы и голосуют за резолюции."
+        "description": "Главный форум, где все страны обсуждают мировые проблемы и голосуют за резолюции.",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -317,7 +325,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Защищает права человека по всему миру и реагирует на нарушения."
+        "description": "Защищает права человека по всему миру и реагирует на нарушения.",
+        "closed": false
       },
       {
         "id": "uncsw",
@@ -350,7 +359,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Равенство полов и расширение прав женщин и девочек."
+        "description": "Равенство полов и расширение прав женщин и девочек.",
+        "closed": false
       },
       {
         "id": "au",
@@ -383,7 +393,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Сотрудничество стран Африки в сфере мира, торговли и развития."
+        "description": "Сотрудничество стран Африки в сфере мира, торговли и развития.",
+        "closed": false
       },
       {
         "id": "sc",
@@ -416,7 +427,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Быстрые и ответственные решения по международной безопасности."
+        "description": "Быстрые и ответственные решения по международной безопасности.",
+        "closed": false
       },
       {
         "id": "hcc",
@@ -449,13 +461,15 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Переломный момент истории: делегаты решают, что будет дальше."
+        "description": "Переломный момент истории: делегаты решают, что будет дальше.",
+        "closed": true
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "yis-mun-2027",
@@ -516,7 +530,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unsc",
@@ -549,7 +564,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "eu",
@@ -582,7 +598,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unga",
@@ -615,7 +632,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unhrc",
@@ -648,7 +666,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "un-women",
@@ -681,13 +700,15 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "sehriyo-mun-2027",
@@ -736,7 +757,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Широкий форум для дебатов и поиска консенсуса. На сайте отмечен как заполненный (Full)."
+        "description": "Широкий форум для дебатов и поиска консенсуса. На сайте отмечен как заполненный (Full).",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -763,7 +785,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Защита прав человека, ответственность и реакция на нарушения."
+        "description": "Защита прав человека, ответственность и реакция на нарушения.",
+        "closed": false
       },
       {
         "id": "uncsw",
@@ -784,7 +807,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Гендерное равенство и расширение прав женщин и девочек. На сайте отмечен как заполненный (Full)."
+        "description": "Гендерное равенство и расширение прав женщин и девочек. На сайте отмечен как заполненный (Full).",
+        "closed": false
       },
       {
         "id": "unfpa",
@@ -798,7 +822,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Репродуктивное здоровье, демография, права женщин и молодёжи."
+        "description": "Репродуктивное здоровье, демография, права женщин и молодёжи.",
+        "closed": false
       },
       {
         "id": "who",
@@ -819,7 +844,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Двойная делегация: страну представляют два делегата и работают командой."
+        "description": "Двойная делегация: страну представляют два делегата и работают командой.",
+        "closed": false
       },
       {
         "id": "sc",
@@ -840,7 +866,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Реакция на кризисы, санкции, мандаты и решения по международной безопасности."
+        "description": "Реакция на кризисы, санкции, мандаты и решения по международной безопасности.",
+        "closed": false
       },
       {
         "id": "ecosoc",
@@ -867,7 +894,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Развитие, устойчивость, социальная политика и международное сотрудничество."
+        "description": "Развитие, устойчивость, социальная политика и международное сотрудничество.",
+        "closed": false
       },
       {
         "id": "un-women",
@@ -881,7 +909,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Здоровье, безопасность, лидерство и экономическая независимость женщин."
+        "description": "Здоровье, безопасность, лидерство и экономическая независимость женщин.",
+        "closed": false
       }
     ],
     "team": [
@@ -949,7 +978,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "ecosoc",
@@ -963,7 +993,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -977,7 +1008,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "nato",
@@ -991,7 +1023,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "wto",
@@ -1005,13 +1038,15 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Комитет на русском языке."
+        "description": "Комитет на русском языке.",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "erudite-mun-2027",
@@ -1053,7 +1088,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "disec",
@@ -1067,7 +1103,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "ecosoc",
@@ -1081,7 +1118,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -1095,7 +1133,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unodc",
@@ -1109,7 +1148,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "uncsw",
@@ -1123,7 +1163,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "eu",
@@ -1137,7 +1178,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unep",
@@ -1151,7 +1193,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "nato",
@@ -1165,7 +1208,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "hsc",
@@ -1179,7 +1223,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "sc",
@@ -1193,7 +1238,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "interpol",
@@ -1207,7 +1253,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unhcr",
@@ -1221,7 +1268,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "sovbez",
@@ -1235,13 +1283,15 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "newtone-mun-2027",
@@ -1283,7 +1333,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: beginner."
+        "description": "Уровень: beginner.",
+        "closed": false
       },
       {
         "id": "uncsw",
@@ -1297,7 +1348,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: lower intermediate."
+        "description": "Уровень: lower intermediate.",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -1311,7 +1363,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: intermediate."
+        "description": "Уровень: intermediate.",
+        "closed": false
       },
       {
         "id": "nato",
@@ -1325,7 +1378,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: upper intermediate."
+        "description": "Уровень: upper intermediate.",
+        "closed": false
       },
       {
         "id": "sc",
@@ -1339,7 +1393,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: advanced."
+        "description": "Уровень: advanced.",
+        "closed": false
       },
       {
         "id": "hist-sc",
@@ -1353,13 +1408,15 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": "Уровень: advanced, комитет на русском языке."
+        "description": "Уровень: advanced, комитет на русском языке.",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "lms-diplomatic-forum-2027",
@@ -1392,7 +1449,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "ttpu-mun-2027",
@@ -1453,7 +1511,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Комитет обсудит отключения интернета властями во время политических волнений: влияние на свободу слова, доступ к информации и гражданские свободы, международные правовые рамки и меры защиты цифровых прав."
+        "description": "Комитет обсудит отключения интернета властями во время политических волнений: влияние на свободу слова, доступ к информации и гражданские свободы, международные правовые рамки и меры защиты цифровых прав.",
+        "closed": false
       },
       {
         "id": "hsc",
@@ -1486,7 +1545,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Исторический Совбез вернётся к Карибскому кризису 1962 года: делегатам предстоит вести переговоры и принимать стратегические решения, чтобы не допустить ядерной эскалации."
+        "description": "Исторический Совбез вернётся к Карибскому кризису 1962 года: делегатам предстоит вести переговоры и принимать стратегические решения, чтобы не допустить ядерной эскалации.",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -1519,7 +1579,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Комитет рассмотрит нарушения прав человека частными военными и охранными компаниями в цепочках поставок критически важных минералов: ответственность компаний, защита мирных жителей, трудовые права и международный надзор."
+        "description": "Комитет рассмотрит нарушения прав человека частными военными и охранными компаниями в цепочках поставок критически важных минералов: ответственность компаний, защита мирных жителей, трудовые права и международный надзор.",
+        "closed": false
       },
       {
         "id": "sc",
@@ -1552,7 +1613,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Совбез соберётся на фоне эскалации вокруг военного вмешательства США на Кубе: законность вмешательства, суверенитет Кубы и принцип невмешательства, дипломатические пути и меры против дальнейшей эскалации."
+        "description": "Совбез соберётся на фоне эскалации вокруг военного вмешательства США на Кубе: законность вмешательства, суверенитет Кубы и принцип невмешательства, дипломатические пути и меры против дальнейшей эскалации.",
+        "closed": false
       },
       {
         "id": "us-senate",
@@ -1585,7 +1647,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Сенат США обсудит реформы Конгресса и Верховного суда — возрастные ограничения, ограничение сроков и подотчётность — с учётом конституционных принципов и баланса властей."
+        "description": "Сенат США обсудит реформы Конгресса и Верховного суда — возрастные ограничения, ограничение сроков и подотчётность — с учётом конституционных принципов и баланса властей.",
+        "closed": false
       },
       {
         "id": "cedaw-ru",
@@ -1618,7 +1681,8 @@ export const MUNS: MunItem[] = [
           }
         ],
         "studyGuide": null,
-        "description": "Комитет рассмотрит автономию женщин в вопросах репродуктивного здоровья и планирования семьи: правовые гарантии, социальные барьеры, доступность медицинской помощи и меры по обеспечению равенства."
+        "description": "Комитет рассмотрит автономию женщин в вопросах репродуктивного здоровья и планирования семьи: правовые гарантии, социальные барьеры, доступность медицинской помощи и меры по обеспечению равенства.",
+        "closed": false
       }
     ],
     "team": [
@@ -1685,7 +1749,8 @@ export const MUNS: MunItem[] = [
     ],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "thompson-mun-2027",
@@ -1718,7 +1783,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "fm-mun-2027",
@@ -1758,7 +1824,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "hrc",
@@ -1770,7 +1837,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unicef",
@@ -1782,7 +1850,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "ga",
@@ -1794,7 +1863,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unesco",
@@ -1806,7 +1876,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unodc",
@@ -1818,13 +1889,15 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "musxaya-mun-2027",
@@ -1864,7 +1937,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unsc",
@@ -1876,7 +1950,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "ga",
@@ -1888,7 +1963,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "un-women",
@@ -1900,7 +1976,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "unhsc",
@@ -1912,7 +1989,8 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       },
       {
         "id": "icj",
@@ -1924,13 +2002,15 @@ export const MUNS: MunItem[] = [
         "seats": null,
         "chairs": [],
         "studyGuide": null,
-        "description": ""
+        "description": "",
+        "closed": false
       }
     ],
     "team": [],
     "schedule": [],
     "awards": "Сертификат каждому участнику, специальные награды лучшим делегатам",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "sis-mun-2027",
@@ -1963,7 +2043,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "timun-2027",
@@ -1996,7 +2077,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "newuu-mun-2027",
@@ -2029,7 +2111,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "tsuos-mun-2027",
@@ -2062,7 +2145,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "va-mun-2027",
@@ -2095,7 +2179,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "emu-mun-2027",
@@ -2128,7 +2213,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "harvard-mun-workshop-tashkent",
@@ -2161,7 +2247,8 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   },
   {
     "id": "aluwed-mun-2027",
@@ -2194,6 +2281,7 @@ export const MUNS: MunItem[] = [
     "team": [],
     "schedule": [],
     "awards": "",
-    "published": true
+    "published": true,
+    "chairsTba": false
   }
 ];

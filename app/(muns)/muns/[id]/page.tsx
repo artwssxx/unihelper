@@ -63,7 +63,13 @@ function Committee({ c, mun }: { c: MunCommittee; mun: MunItem }) {
   const meta = [c.level ? COMMITTEE_LEVEL_LABEL[c.level] : "", c.language, c.seats ? `мест: ${c.seats}` : ""].filter(Boolean);
   return (
     <article id={`c-${c.id}`} className="scroll-mt-28 border" style={{ borderColor: "var(--mun-line)", background: "var(--mun-surface)" }}>
-      <header className="border-b-[3px] px-5 pb-4 pt-5" style={{ borderColor: "var(--mun-ink)" }}>
+      <header className="relative border-b-[3px] px-5 pb-4 pt-5" style={{ borderColor: "var(--mun-ink)" }}>
+        {c.closed && (
+          <span className="mun-closed" role="img" aria-label="Набор в комитет закрыт" translate="no">
+            <small>Officially</small>
+            <b>Closed</b>
+          </span>
+        )}
         <h3 className={`${serif} text-3xl font-semibold uppercase tracking-wide`} translate="no">{c.name}</h3>
         {c.fullName && <p className="mt-1 text-sm" style={{ color: "var(--mun-muted)" }} translate="no">{c.fullName}</p>}
         {meta.length > 0 && <p className="mun-code mt-2" style={{ color: "var(--mun-faint)" }}>{meta.join(" · ")}</p>}

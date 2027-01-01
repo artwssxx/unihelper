@@ -34,6 +34,8 @@ export interface MunCommittee {
   /** Study guide — ссылка. */
   studyGuide: string | null;
   description: string;
+  /** Набор в комитет закрыт — печать «Officially Closed». */
+  closed?: boolean;
 }
 
 export interface MunScheduleItem {

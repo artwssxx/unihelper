@@ -32,7 +32,7 @@ export default function AdminMuns() {
           cover: "Обложка (16:9, афиша — по желанию)", logo: "Логотип (квадрат, от 512×512)", brandColor: "Цвет логотипа — оттенок шапки страницы MUN", committees: "Комитеты", team: "Секретариат и организаторы", schedule: "Программа", awards: "Награды (одной строкой)", published: "Опубликован",
           "committees.id": "ID комитета (латиница, например unsc)", "committees.name": "Название (UNSC)", "committees.fullName": "Полное название (Security Council)",
           "committees.agenda": "Повестки (по строке; A, B…)", "committees.level": "Сложность", "committees.language": "Язык комитета", "committees.seats": "Мест (делегаций)",
-          "committees.chairs": "Чеиры", "committees.studyGuide": "Study guide (ссылка)", "committees.description": "О комитете",
+          "committees.chairs": "Чеиры", "committees.studyGuide": "Study guide (ссылка)", "committees.description": "О комитете", "committees.closed": "Набор закрыт (печать «Officially Closed»)",
           "committees.chairs.name": "Имя", "committees.chairs.role": "Роль (Chair, Co-Chair, Rapporteur)", "committees.chairs.photo": "Фото (с согласия)", "committees.chairs.bio": "Коротко о человеке",
           "team.name": "Имя", "team.role": "Роль (Secretary-General…)", "team.photo": "Фото (с согласия)", "team.bio": "Коротко о человеке",
           "schedule.date": "День (например «12 февраля»)", "schedule.time": "Время (10:00–12:00)", "schedule.title": "Что происходит",
@@ -43,7 +43,7 @@ export default function AdminMuns() {
           "committees.level": [{ v: "", l: "не указано" }, { v: "beginner", l: "Для новичков" }, { v: "intermediate", l: "Средний" }, { v: "advanced", l: "Продвинутый" }],
         }}
         lists={{
-          committees: () => ({ id: "committee", name: "", fullName: "", agenda: [], level: null, language: "", seats: null, chairs: [], studyGuide: null, description: "" }),
+          committees: () => ({ id: "committee", name: "", fullName: "", agenda: [], level: null, language: "", seats: null, chairs: [], studyGuide: null, description: "", closed: false }),
           "committees.chairs": person,
           team: person,
           schedule: () => ({ date: "", time: "", title: "" }),

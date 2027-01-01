@@ -898,6 +898,39 @@ html:not([data-tg="1"]) .tg-only { display: none !important; }
   transform: rotate(-1.5deg);
   white-space: nowrap;
 }
+/* Печать «Officially Closed» на карточке комитета: штамп поверх линии под шапкой. */
+.mun-closed {
+  position: absolute;
+  right: 14px;
+  bottom: -9px; /* только пересекает линию под шапкой — повестку не закрывает */
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem 0.75rem 0.35rem;
+  border: 3px double currentColor;
+  border-radius: 6px;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  color: var(--mun-red);
+  background: color-mix(in srgb, var(--mun-surface) 82%, transparent);
+  font-family: var(--mun-mono);
+  text-transform: uppercase;
+  line-height: 1.05;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  user-select: none;
+}
+.mun-closed small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+.mun-closed b {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
 .mun-code {
   font-family: var(--mun-mono);
   font-size: 0.7rem;

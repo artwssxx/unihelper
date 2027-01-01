@@ -223,6 +223,8 @@ const munCommitteeSchema = z.object({
   chairs: z.array(munPersonSchema).max(6),
   studyGuide: httpsUrl,
   description: z.string().trim().max(1000),
+  /** Набор в комитет закрыт — печать «Officially Closed» на карточке. */
+  closed: z.boolean().optional(),
 });
 export const munSchema = z.object({
   id: z
