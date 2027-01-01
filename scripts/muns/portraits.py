@@ -8,6 +8,7 @@
   python3 scripts/muns/portraits.py manifest.json
 manifest.json — список {"src": "постер.webp", "out": "public/muns/people/<mun>/<имя>.webp", "bottom": 0.78, "box": [x0, y0, x1, y1]}
 box — где на постере фото (доли ширины и высоты), если оно в рамке; вырезается первым. По умолчанию весь постер.
+model — модель rembg для трудных фото (крупный план, чужие руки и плечи в кадре): "birefnet-portrait"; по умолчанию u2net_human_seg.
 bottom — доля высоты (после box), ниже которой текст/предметы (обрезается до выделения человека); по умолчанию 1.
 """
 import json
@@ -58,7 +59,9 @@ def portrait(src: str, out: str, bottom: float = 1.0, session=None, box_frac=Non
 
 if __name__ == "__main__":
     items = json.load(open(sys.argv[1], encoding="utf-8"))
-    session = new_session("u2net_human_seg")
+    sessions = {}
     for it in items:
-        portrait(it["src"], it["out"], float(it.get("bottom", 1.0)), session, it.get("box"))
+        model = it.get("model", "u2net_human_seg")
+        sessions.setdefault(model, new_session(model))
+        portrait(it["src"], it["out"], float(it.get("bottom", 1.0)), sessions[model], it.get("box"))
         print("ok", it["out"])

@@ -40,7 +40,26 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "русский",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Sultonov Abdulloh",
+            "role": "Chair",
+            "photo": "/muns/people/sif/abdulloh-sultonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Kashapov Ramil",
+            "role": "Chair",
+            "photo": "/muns/people/sif/ramil-kashapov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Tulanboeva Shukrona",
+            "role": "Chair",
+            "photo": "/muns/people/sif/shukrona-tulanboeva.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Двадцать семь государств договариваются о торговле, границах, климате, энергетике и правах человека. Комитет двойной делегации: страну представляют два делегата."
       },
@@ -52,7 +71,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Siddiqov Kamoliddin",
+            "role": "Chair",
+            "photo": "/muns/people/sif/kamoliddin-siddiqov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Nasriddinova Ruhshonaxon",
+            "role": "Chair",
+            "photo": "/muns/people/sif/ruhshonaxon-nasriddinova.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Комитет по ликвидации дискриминации в отношении женщин: неравная оплата, доступ девочек к образованию, насилие, дискриминирующие законы."
       },
@@ -64,7 +96,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Akhadjonov Akhmadjon",
+            "role": "Chair",
+            "photo": "/muns/people/sif/akhmadjon-akhadjonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Shavkatho‘jaev Zuhriddin",
+            "role": "Chair",
+            "photo": "/muns/people/sif/zuhriddin-shavkathojaev.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Войны, перемирия, санкции и миротворческие миссии; у пяти постоянных членов есть право вето."
       },
@@ -76,7 +121,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Erkinov Muhammadaziz",
+            "role": "Chair",
+            "photo": "/muns/people/sif/muhammadaziz-erkinov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Siddikov Tolibjon",
+            "role": "Chair",
+            "photo": "/muns/people/sif/tolibjon-siddikov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Самый большой комитет конференции: все государства с равным голосом. Организаторы советуют его для первой конференции."
       },
@@ -88,7 +146,20 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "oʻzbek",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Mirzayeva Mohlaroy",
+            "role": "Chair",
+            "photo": "/muns/people/sif/mohlaroy-mirzayeva.webp",
+            "bio": ""
+          },
+          {
+            "name": "Khomidov Khamidullo",
+            "role": "Chair",
+            "photo": "/muns/people/sif/khamidullo-khomidov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Совет по правам человека: свобода слова, дискриминация, судьба беженцев и жертв войн. Рабочий язык — узбекский."
       },
@@ -100,12 +171,44 @@ export const MUNS: MunItem[] = [
         "level": null,
         "language": "English",
         "seats": null,
-        "chairs": [],
+        "chairs": [
+          {
+            "name": "Abdumalikov Temurmalik",
+            "role": "Chair",
+            "photo": "/muns/people/sif/temurmalik-abdumalikov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Yusufjonov Nodirbek",
+            "role": "Chair",
+            "photo": "/muns/people/sif/nodirbek-yusufjonov.webp",
+            "bio": ""
+          }
+        ],
         "studyGuide": null,
         "description": "Сотрудничество полиции разных стран против терроризма, торговли людьми и киберпреступности — и баланс с суверенитетом государств."
       }
     ],
-    "team": [],
+    "team": [
+      {
+        "name": "Abdurakhmonova Mohinur",
+        "role": "Secretary-General",
+        "photo": "/muns/people/sif/mohinur-abdurakhmonova.webp",
+        "bio": ""
+      },
+      {
+        "name": "Parpieva Zarnigor",
+        "role": "Deputy Secretary-General",
+        "photo": "/muns/people/sif/zarnigor-parpieva.webp",
+        "bio": ""
+      },
+      {
+        "name": "Tursunova Nilufar",
+        "role": "Deputy Secretary-General",
+        "photo": "/muns/people/sif/nilufar-tursunova.webp",
+        "bio": ""
+      }
+    ],
     "schedule": [],
     "awards": "Сертификат участия каждому участнику",
     "published": true
@@ -142,9 +245,11 @@ export const MUNS: MunItem[] = [
         "id": "ga",
         "name": "GA",
         "fullName": "General Assembly",
-        "agenda": [],
+        "agenda": [
+          "The Impact of Economic Sanctions on Civil Population"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [
           {
@@ -173,9 +278,11 @@ export const MUNS: MunItem[] = [
         "id": "hrc",
         "name": "HRC",
         "fullName": "Human Rights Council",
-        "agenda": [],
+        "agenda": [
+          "Combating Racial Discrimination and Ensuring Equal Rights in Multicultural Societies"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [
           {
@@ -204,9 +311,11 @@ export const MUNS: MunItem[] = [
         "id": "uncsw",
         "name": "UNCSW",
         "fullName": "UN Commission on the Status of Women",
-        "agenda": [],
+        "agenda": [
+          "Ensuring Equal Rights for Women to Have Fair Opportunities for Education"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [
           {
@@ -235,9 +344,11 @@ export const MUNS: MunItem[] = [
         "id": "au",
         "name": "AU",
         "fullName": "African Union",
-        "agenda": [],
+        "agenda": [
+          "Accelerating the Implementation of the African Continental Free Trade Area"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [
           {
@@ -266,9 +377,11 @@ export const MUNS: MunItem[] = [
         "id": "sc",
         "name": "SC",
         "fullName": "Совет Безопасности",
-        "agenda": [],
+        "agenda": [
+          "Обеспечение глобальной энергетической и продовольственной безопасности в условиях международных конфликтов: защита критической инфраструктуры, стабильности цепочек поставок и гражданского населения"
+        ],
         "level": null,
-        "language": "",
+        "language": "Русский",
         "seats": null,
         "chairs": [
           {
@@ -297,9 +410,11 @@ export const MUNS: MunItem[] = [
         "id": "hcc",
         "name": "Historical Crisis",
         "fullName": "Historical Crisis Committee",
-        "agenda": [],
+        "agenda": [
+          "The Yalta Conference: Negotiating the Post-War World (1945)"
+        ],
         "level": null,
-        "language": "",
+        "language": "English",
         "seats": null,
         "chairs": [
           {
