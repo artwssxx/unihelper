@@ -514,7 +514,7 @@ export const MUNS: MunItem[] = [
       },
       {
         "title": "Правила процедуры",
-        "note": "На русском — для Совета Безопасности (русскоязычный комитет)",
+        "note": "На русском — для русскоязычных комитетов",
         "url": "/muns/docs/evr-mun-2027-rules-of-procedure-ru.pdf",
         "file": "/muns/docs/evr-mun-2027-rules-of-procedure-ru.pptx"
       }
