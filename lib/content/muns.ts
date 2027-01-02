@@ -1671,21 +1671,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Saidakhon Adkhamova",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/saidakhon-adkhamova.webp",
             "bio": "Final year student at BST School. 50+ MUNs.",
             "personId": "saidakhon-adkhamova"
           },
           {
             "name": "Mumtozabegim Karimova",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/mumtozabegim-karimova.webp",
             "bio": "Final year student at ITA School. 30+ MUNs.",
             "personId": "mumtozabegim-karimova"
           },
           {
             "name": "Azim Rasulev",
             "role": "Expert Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/azim-rasulev.webp",
             "bio": "Last year student in Lumos School. 20+ MUNs.",
             "personId": "azimjon-rasulev"
           }
@@ -1708,21 +1708,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Asomiddin Sattorjonov",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/asomiddin-sattorjonov.webp",
             "bio": "1st year student in IUT. 50+ MUNs.",
             "personId": "asomiddin-sattorjonov"
           },
           {
             "name": "Akhmadjon Akhadjonov",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/akhmadjon-akhadjonov.webp",
             "bio": "First year student in BMU. 30+ MUNs.",
             "personId": "akhmadjon-akhadjonov"
           },
           {
             "name": "Khayrullo Sayfullaev",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/khayrullo-sayfullaev.webp",
             "bio": "50+ MUNs",
             "personId": "khayrullo-sayfullaev"
           }
@@ -1745,21 +1745,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Humoyiddin Nusratullo",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/humoyiddin-nusratullo.webp",
             "bio": "Westminster International University in Tashkent (WIUT), 2nd year student,  40+ MUNs",
             "personId": "humoyiddin-nusratullo"
           },
           {
             "name": "Firdavs Fazliddinov",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/firdavs-fazliddinov.webp",
             "bio": "Target International School. 18 MUNs - 13 awards",
             "personId": "firdavs-fazliddinov"
           },
           {
             "name": "Abdulaziz Shayakubov",
             "role": "Expert Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/abdulaziz-shayakubov.webp",
             "bio": "1st year student in BMU. 15+ MUNs.",
             "personId": "abdulaziz-shayakubov"
           }
@@ -1782,21 +1782,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Khojiakbar Nurullayev",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/khojiakbar-nurullayev.webp",
             "bio": "3rd year student at TSUOS. 50+ MUNs.",
             "personId": "hojiakbar-nurullaev"
           },
           {
             "name": "Eldor Sultonov",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/eldor-sultonov.webp",
             "bio": "2ed year student in WIUT. 50+ MUNs.",
             "personId": "eldor-sultonov"
           },
           {
             "name": "Ayden Tutkishbaev",
             "role": "Expert Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/ayden-tutkishbaev.webp",
             "bio": "CS student at WIUT. 20+ MUNs, 10 awards.",
             "personId": "ayden-tutkishbaev"
           }
@@ -1819,21 +1819,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Imran Vakhidov",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/imran-vakhidov.webp",
             "bio": "2ed year student at IHT Lyceum.",
             "personId": "imran-vakhidov"
           },
           {
             "name": "Zuhriddin Shavkatxo’jaev",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/zuhriddin-shavkatxojaev.webp",
             "bio": "Last year student at JIS.",
             "personId": "zuhriddin-shavkatxojaev"
           },
           {
             "name": "Mansurjon Khamidjonov",
             "role": "Expert Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/mansurjon-khamidjonov.webp",
             "bio": "ALWIUT, 15+ MUNs.",
             "personId": "mansurjon-khamidjonov"
           }
@@ -1856,21 +1856,21 @@ export const MUNS: MunItem[] = [
           {
             "name": "Javoxir Raximbaev",
             "role": "Main Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/javoxir-raximbaev.webp",
             "bio": "3rd year UWED IR faculty. 30+ MUNs",
             "personId": "javoxir-raximbaev"
           },
           {
             "name": "Asal Shukurova",
             "role": "Co-Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/asal-shukurova.webp",
             "bio": "2ed year student at IHT Lyceum. 30+ MUNs.",
             "personId": "asal-shukurova"
           },
           {
             "name": "Aziza Mansurova",
             "role": "Expert Chair",
-            "photo": null,
+            "photo": "/muns/people/ttpu/aziza-mansurova.webp",
             "bio": "TSUL student. 2 years in MUNs, 40+ MUNs.",
             "personId": "aziza-mansurova"
           }
@@ -1884,70 +1884,70 @@ export const MUNS: MunItem[] = [
       {
         "name": "Mirzoislombek Anvarov",
         "role": "Secretary General",
-        "photo": null,
+        "photo": "/muns/people/ttpu/mirzoislombek-anvarov.webp",
         "bio": "",
         "personId": "mirzoislombek-anvarov"
       },
       {
         "name": "Muhammadjon Nosirov",
         "role": "Secretary General",
-        "photo": null,
+        "photo": "/muns/people/ttpu/muhammadjon-nosirov.webp",
         "bio": "",
         "personId": "muhammadjon-nosirov"
       },
       {
         "name": "Muhammadamin Fayzullayev",
         "role": "Vice Secretary General",
-        "photo": null,
+        "photo": "/muns/people/ttpu/muhammadamin-fayzullayev.webp",
         "bio": "",
         "personId": "muhammadamin-fayzullayev"
       },
       {
         "name": "Elizaveta Arkhipova",
         "role": "Head of Media",
-        "photo": null,
+        "photo": "/muns/people/ttpu/elizaveta-arkhipova.webp",
         "bio": "",
         "personId": "elizaveta-arkhipova"
       },
       {
         "name": "Bekhruz Tadjiev",
         "role": "Head of Volunteers",
-        "photo": null,
+        "photo": "/muns/people/sis/bekhruz-tadjiyev.webp",
         "bio": "",
         "personId": "bekhruz-tadjiyev"
       },
       {
         "name": "Murtaza Abdullaev",
         "role": "External Relations",
-        "photo": null,
+        "photo": "/muns/people/ttpu/murtaza-abdullaev.webp",
         "bio": "",
         "personId": "murtaza-abdullaev"
       },
       {
         "name": "Alina Kazayeva",
         "role": "Delegate Relations",
-        "photo": null,
+        "photo": "/muns/people/ttpu/alina-kazayeva.webp",
         "bio": "",
         "personId": "alina-kazayeva"
       },
       {
         "name": "Elyorbek Muxamadaliyev",
         "role": "Delegate Relations",
-        "photo": null,
+        "photo": "/muns/people/ttpu/elyorbek-muxamadaliyev.webp",
         "bio": "",
         "personId": "elyorbek-muxamadaliyev"
       },
       {
         "name": "Samandar Mukhammadiev",
         "role": "Frontend Dev",
-        "photo": null,
+        "photo": "/muns/people/ttpu/samandar-mukhammadiev.webp",
         "bio": "",
         "personId": "samandar-mukhammadiev"
       },
       {
         "name": "Ayden Tutkishbaev",
         "role": "Backend Dev",
-        "photo": null,
+        "photo": "/muns/people/ttpu/ayden-tutkishbaev.webp",
         "bio": "",
         "personId": "ayden-tutkishbaev"
       }

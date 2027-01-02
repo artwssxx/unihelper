@@ -9,7 +9,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "abdulaziz-shayakubov",
     "name": "Abdulaziz Shayakubov",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/abdulaziz-shayakubov.webp",
     "bio": "1st year student in BMU. 15+ MUNs.",
     "telegram": null
   },
@@ -63,7 +63,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "alina-kazayeva",
     "name": "Alina Kazayeva",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/alina-kazayeva.webp",
     "bio": "",
     "telegram": null
   },
@@ -89,7 +89,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "asomiddin-sattorjonov",
     "name": "Asomiddin Sattorjonov",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/asomiddin-sattorjonov.webp",
     "bio": "1st year student in IUT. 50+ MUNs.",
     "telegram": null
   },
@@ -97,7 +97,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "ayden-tutkishbaev",
     "name": "Ayden Tutkishbaev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/ayden-tutkishbaev.webp",
     "bio": "CS student at WIUT. 20+ MUNs, 10 awards.",
     "telegram": null
   },
@@ -203,7 +203,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "elizaveta-arkhipova",
     "name": "Elizaveta Arkhipova",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/elizaveta-arkhipova.webp",
     "bio": "",
     "telegram": null
   },
@@ -211,7 +211,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "elyorbek-muxamadaliyev",
     "name": "Elyorbek Muxamadaliyev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/elyorbek-muxamadaliyev.webp",
     "bio": "",
     "telegram": null
   },
@@ -282,7 +282,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "javoxir-raximbaev",
     "name": "Javoxir Raximbaev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/javoxir-raximbaev.webp",
     "bio": "3rd year UWED IR faculty. 30+ MUNs",
     "telegram": null
   },
@@ -318,7 +318,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "khayrullo-sayfullaev",
     "name": "Khayrullo Sayfullaev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/khayrullo-sayfullaev.webp",
     "bio": "50+ MUNs",
     "telegram": null
   },
@@ -344,7 +344,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "mansurjon-khamidjonov",
     "name": "Mansurjon Khamidjonov",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/mansurjon-khamidjonov.webp",
     "bio": "ALWIUT, 15+ MUNs.",
     "telegram": null
   },
@@ -352,7 +352,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "mirzoislombek-anvarov",
     "name": "Mirzoislombek Anvarov",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/mirzoislombek-anvarov.webp",
     "bio": "",
     "telegram": null
   },
@@ -388,7 +388,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "muhammadamin-fayzullayev",
     "name": "Muhammadamin Fayzullayev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/muhammadamin-fayzullayev.webp",
     "bio": "",
     "telegram": null
   },
@@ -406,7 +406,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "muhammadjon-nosirov",
     "name": "Muhammadjon Nosirov",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/muhammadjon-nosirov.webp",
     "bio": "",
     "telegram": null
   },
@@ -414,7 +414,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "mumtozabegim-karimova",
     "name": "Mumtozabegim Karimova",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/mumtozabegim-karimova.webp",
     "bio": "Final year student at ITA School. 30+ MUNs.",
     "telegram": null
   },
@@ -422,7 +422,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "murtaza-abdullaev",
     "name": "Murtaza Abdullaev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/murtaza-abdullaev.webp",
     "bio": "",
     "telegram": null
   },
@@ -504,7 +504,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "id": "samandar-mukhammadiev",
     "name": "Samandar Mukhammadiev",
     "aliases": [],
-    "photo": null,
+    "photo": "/muns/people/ttpu/samandar-mukhammadiev.webp",
     "bio": "",
     "telegram": null
   },
