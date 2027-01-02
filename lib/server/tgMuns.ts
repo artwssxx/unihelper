@@ -7,9 +7,9 @@ import {
   canRemind, munCardMessage, munIdFromStart, munReminderKeyboard, munReminderMessage, munRemindHour, munsListMessage, MUN_REMIND_MAX, MUNS_START,
   parseMunCallback, planReminder, remindOnText, seenOnSubscribe, reminderDate, type MunRemindKind, type MunSubs,
 } from "@/lib/telegram/muns";
-import { getContent } from "./contentStore";
 import { supabaseAdmin } from "./supabase";
 import { send, tg } from "./tgBot";
+import { getMuns } from "./muns";
 
 // uniMUNs в боте: /muns (/mun) — ближайшие MUNы (в личке и в группах), карточка MUN (кнопки с номерами, ссылка
 // t.me/<бот>?start=mun_<id>), напоминания о дедлайне регистрации и о начале (таблица mun_reminders, миграция 0059)
@@ -20,7 +20,7 @@ const BOT = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME ?? "";
 const base = () => munBase(SITE_URL);
 
 async function allMuns(): Promise<MunItem[]> {
-  return (await getContent("muns")) as MunItem[];
+  return await getMuns();
 }
 async function munById(id: string): Promise<MunItem | null> {
   return (await allMuns()).find((m) => m.id === id && m.published) ?? null;

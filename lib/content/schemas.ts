@@ -211,6 +211,17 @@ const munPersonSchema = z.object({
   // Фото — только опубликованное организатором или с согласия; загрузка из админки (https) или вырезанный портрет в public/muns/people.
   photo: blankNull(z.string().trim().max(500).regex(/^(https:\/\/|\/muns\/people\/)/, "Фото — загрузите файл или ссылка https://…").nullable()),
   bio: z.string().trim().max(400),
+  /** Человек из базы чеиров: пустые фото и «о человеке» берутся из базы. */
+  personId: blankNull(z.string().regex(/^[a-z0-9-]{2,60}$/, "ID из базы чеиров").nullable()).optional(),
+});
+/** База чеиров uniMUNs: один человек на все MUNы. Telegram — служебное поле, на сайт не отдаётся. */
+export const munPersonRecordSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]{2,60}$/, "ID — латиница в нижнем регистре, цифры и дефис (например eldor-sultonov)"),
+  name: z.string().trim().min(2, "Имя — минимум 2 символа").max(80),
+  aliases: lines(12, 80),
+  photo: blankNull(z.string().trim().max(500).regex(/^(https:\/\/|\/muns\/people\/)/, "Фото — загрузите файл или ссылка https://…").nullable()),
+  bio: z.string().trim().max(400),
+  telegram: handle,
 });
 const munCommitteeSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/, "ID комитета — латиница, цифры, дефис (например unsc)"),
@@ -265,5 +276,5 @@ export const munSchema = z.object({
   published: z.boolean(),
 });
 
-export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema, team: teamMemberSchema, muns: munSchema } as const;
+export const CONTENT_KINDS = { programs: programSchema, events: eventSchema, lessons: lessonSchema, posts: postSchema, team: teamMemberSchema, muns: munSchema, munPeople: munPersonRecordSchema } as const;
 export type ContentKind = keyof typeof CONTENT_KINDS;

@@ -20,6 +20,7 @@ const NAV = [
   { href: "/admin/blog", label: "Блог", icon: I.Pen },
   { href: "/admin/team", label: "Команда", icon: I.Users },
   { href: "/admin/muns", label: "uniMUNs", icon: I.Globe },
+  { href: "/admin/muns/people", label: "База чеиров MUN", icon: I.Users },
   { href: "/admin/questions", label: "Банк вопросов", icon: I.Timer },
   { href: "/admin/reading", label: "Тесты IELTS Reading", icon: I.Pen },
   { href: "/admin/leads", label: "Лиды вузов", icon: I.User },
@@ -47,7 +48,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
         <nav className="flex gap-1 overflow-x-auto lg:flex-col" aria-label="Разделы админки">
           {NAV.map((n) => {
-            const on = n.href === "/admin" ? path === "/admin" : path.startsWith(n.href);
+            const on = n.href === "/admin" ? path === "/admin" : (path === n.href || path.startsWith(`${n.href}/`)) && !NAV.some((x) => x.href.length > n.href.length && x.href.startsWith(n.href) && path.startsWith(x.href));
             const Icon = n.icon;
             return (
               <Link key={n.href} href={n.href} aria-current={on ? "page" : undefined}

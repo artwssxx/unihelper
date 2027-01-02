@@ -7,6 +7,7 @@ import { LESSONS } from "@/lib/content/lessons";
 import { POSTS } from "@/lib/content/posts";
 import { TEAM } from "@/lib/content/team";
 import { MUNS } from "@/lib/content/muns";
+import { MUN_PEOPLE } from "@/lib/content/munPeople";
 import { CONTENT_KINDS, type ContentKind } from "@/lib/content/schemas";
 import { supabaseAdmin } from "./supabase";
 
@@ -24,10 +25,11 @@ const DEFAULTS: Record<ContentKind, { id: string }[]> = {
   posts: POSTS,
   team: TEAM,
   muns: MUNS,
+  munPeople: MUN_PEOPLE,
 };
 
 const FILE = path.join(process.cwd(), ".data", "content.json");
-const empty = (): Overrides => ({ programs: {}, events: {}, lessons: {}, posts: {}, team: {}, muns: {} });
+const empty = (): Overrides => ({ programs: {}, events: {}, lessons: {}, posts: {}, team: {}, muns: {}, munPeople: {} });
 
 export function storageMode(): "supabase" | "file" | "readonly" {
   if (supabaseAdmin()) return "supabase";

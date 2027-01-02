@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { COUNTRIES, MAJORS } from "@/lib/profileSchema";
 import * as I from "@/components/icons";
 import ApplicationEditor from "./ApplicationEditor";
@@ -56,17 +56,19 @@ const EVENT_INNER = new Set(["noTime", "endDate", "endTime", "format"]);
 
 type Lists = Record<string, () => Obj>;
 type Enums = Record<string, { v: string; l: string }[]>;
+/** Свой выбор пунктов для списка (например, чеиры из базы): add — дописать пункт, items — что уже в списке. */
+export type Pickers = Record<string, (add: (item: Obj) => void, items: Obj[]) => ReactNode>;
 
 /** labels — подписи полей для этого типа контента поверх общих (одно имя поля в разных типах значит разное).
  *  lists — списки объектов с редактором по пунктам (путь без номеров → заготовка пункта); enums — свои выпадающие списки. */
-export default function AutoForm({ value, onChange, lockId, labels, lists, enums }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
-  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} labels={labels} lists={lists} enums={enums} />;
+export default function AutoForm({ value, onChange, lockId, labels, lists, enums, pickers }: { value: Obj; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums; pickers?: Pickers }) {
+  return <Fields obj={value} path="" onChange={onChange} lockId={lockId} labels={labels} lists={lists} enums={enums} pickers={pickers} />;
 }
 
 /** Путь поля без номеров пунктов: committees.0.chairs.1.name → committees.chairs.name. */
 const bare = (p: string) => p.replace(/\.\d+(?=\.|$)/g, "");
 
-function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
+function Fields({ obj, path, onChange, lockId, labels, lists, enums, pickers }: { obj: Obj; path: string; onChange: (v: Obj) => void; lockId?: boolean; labels?: Record<string, string>; lists?: Lists; enums?: Enums; pickers?: Pickers }) {
   const set = (k: string, v: V) => onChange({ ...obj, [k]: v });
   // Ивент «по заявке» без настроек заявки (старый ивент) — показываем конструктор с заготовкой.
   const entries = Object.entries(obj);
@@ -88,7 +90,7 @@ function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Ob
         const label = labels?.[bare(full)] ?? labels?.[full] ?? labels?.[k] ?? LABELS[k] ?? k;
         const listTpl = lists?.[bare(full)];
         if (listTpl && (Array.isArray(v) || v == null)) {
-          return <ObjectList key={k} label={label} items={(v as Obj[] | null) ?? []} path={full} template={listTpl} set={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} />;
+          return <ObjectList key={k} label={label} items={(v as Obj[] | null) ?? []} path={full} template={listTpl} set={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} pickers={pickers} />;
         }
         if (k === "photo") return <PhotoField key={k} label={label} v={v as string | null} set={(x) => set(k, x)} />;
         if (isEvent && EVENT_INNER.has(k)) return null;
@@ -141,7 +143,7 @@ function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Ob
           return (
             <fieldset key={k} className="rounded-2xl border border-line p-4 sm:col-span-2">
               <legend className="px-1 text-sm font-extrabold">{label}</legend>
-              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} />
+              <Fields obj={v as Obj} path={full} onChange={(x) => set(k, x)} labels={labels} lists={lists} enums={enums} pickers={pickers} />
             </fieldset>
           );
         }
@@ -225,8 +227,9 @@ function Fields({ obj, path, onChange, lockId, labels, lists, enums }: { obj: Ob
 }
 
 /** Список объектов (комитеты, чеиры, программа дня): пункты свёрнуты, внутри — те же поля формы; добавить, переставить, удалить. */
-function ObjectList({ label, items, path, template, set, labels, lists, enums }: { label: string; items: Obj[]; path: string; template: () => Obj; set: (x: Obj[]) => void; labels?: Record<string, string>; lists?: Lists; enums?: Enums }) {
+function ObjectList({ label, items, path, template, set, labels, lists, enums, pickers }: { label: string; items: Obj[]; path: string; template: () => Obj; set: (x: Obj[]) => void; labels?: Record<string, string>; lists?: Lists; enums?: Enums; pickers?: Pickers }) {
   const [open, setOpen] = useState<number | null>(null);
+  const picker = pickers?.[bare(path)];
   const title = (o: Obj, i: number) => String(o.name || o.title || o.id || "").trim() || `Пункт ${i + 1}`;
   const move = (i: number, d: -1 | 1) => {
     const j = i + d;
@@ -240,9 +243,12 @@ function ObjectList({ label, items, path, template, set, labels, lists, enums }:
     <div className="space-y-2 rounded-2xl border border-line p-4 sm:col-span-2">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-extrabold">{label}{items.length ? ` · ${items.length}` : ""}</span>
-        <button type="button" className="btn btn-ghost min-h-9 px-3 text-sm" onClick={() => { set([...items, template()]); setOpen(items.length); }}>
-          <I.Plus size={16} /> Добавить
-        </button>
+        <span className="flex items-center gap-1">
+          {picker?.((item) => set([...items, item]), items)}
+          <button type="button" className="btn btn-ghost inline-flex min-h-9 flex-row items-center gap-1.5 whitespace-nowrap px-3 text-sm" onClick={() => { set([...items, template()]); setOpen(items.length); }}>
+            <I.Plus size={16} /> Добавить
+          </button>
+        </span>
       </div>
       {items.map((it, i) => (
         <div key={i} className="rounded-xl border border-line">
@@ -256,7 +262,7 @@ function ObjectList({ label, items, path, template, set, labels, lists, enums }:
           </div>
           {open === i && (
             <div className="border-t border-line p-3">
-              <Fields obj={it} path={`${path}.${i}`} onChange={(x) => set(items.map((y, j) => (j === i ? x : y)))} labels={labels} lists={lists} enums={enums} />
+              <Fields obj={it} path={`${path}.${i}`} onChange={(x) => set(items.map((y, j) => (j === i ? x : y)))} labels={labels} lists={lists} enums={enums} pickers={pickers} />
             </div>
           )}
         </div>

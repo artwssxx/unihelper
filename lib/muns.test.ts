@@ -104,3 +104,68 @@ describe("uniMUNs: цена и фильтры", () => {
     expect(munsByMonth(list).map((g) => [g.label, g.items.length])).toEqual([["январь 2027 г.", 2], ["февраль 2027 г.", 1], ["Дата уточняется", 1]]);
   });
 });
+
+import { findPeople, matchPerson, personIdFor, personKey, personRoles, withPeople, type MunPersonRecord } from "./muns";
+import { MUN_PEOPLE } from "@/lib/content/munPeople";
+import { MUNS } from "@/lib/content/muns";
+
+describe("uniMUNs: база чеиров", () => {
+  const people: MunPersonRecord[] = [
+    { id: "zuhriddin-shavkatxojaev", name: "Zuhriddin Shavkatxo‘jaev", aliases: ["Shavkatho‘jaev Zuhriddin"], photo: "/muns/people/yis/z.webp", bio: "", telegram: "@Zeddy7" },
+    { id: "hojiakbar-nurullaev", name: "Hojiakbar Nurullaev", aliases: [], photo: null, bio: "Chair with 20 MUNs", telegram: null },
+  ];
+
+  it("одно имя под разными написаниями: порядок слов, x/kh/h, -yev/-ev, апострофы", () => {
+    expect(personKey("Shavkatxo’jayev Zuhriddin")).toBe(personKey("Zuhriddin Shavkatho‘jaev"));
+    expect(personKey("Khojiakbar Nurullayev")).toBe(personKey("Hojiakbar Nurullaev"));
+    expect(personKey("Bekhruz Tadjiyev")).toBe(personKey("Bekhruz Tadjiev"));
+    expect(personKey("Eldor Sultonov")).not.toBe(personKey("Abdulloh Sultonov"));
+  });
+
+  it("поиск: по имени, другому написанию, началу слова и Telegram", () => {
+    expect(findPeople(people, "zuhr")[0].id).toBe("zuhriddin-shavkatxojaev");
+    expect(findPeople(people, "Shavkatxo'jayev")[0].id).toBe("zuhriddin-shavkatxojaev");
+    expect(findPeople(people, "@zeddy7")[0].id).toBe("zuhriddin-shavkatxojaev");
+    expect(findPeople(people, "Nurullayev")[0].id).toBe("hojiakbar-nurullaev");
+    expect(findPeople(people, "qwerty")).toEqual([]);
+    expect(findPeople(people, "").map((p) => p.name)).toEqual(["Hojiakbar Nurullaev", "Zuhriddin Shavkatxo‘jaev"]);
+  });
+
+  it("второго такого же не заводим; ID из имени, в том числе кириллицей", () => {
+    expect(matchPerson(people, "Khojiakbar Nurullayev")?.id).toBe("hojiakbar-nurullaev");
+    expect(matchPerson(people, "Hojiakbar")).toBeNull();
+    expect(personIdFor("Zuhriddin Shavkatxo‘jaev")).toBe("zuhriddin-shavkatxojaev");
+    expect(personIdFor("Артур Тимофеев")).toBe("artur-timofeev");
+    expect(personIdFor("Eldor Sultonov", ["eldor-sultonov"])).toBe("eldor-sultonov-2");
+  });
+
+  it("пустое фото и «о человеке» — из базы; своё фото MUN и имя/роль — как в MUN; заглушки не трогаем", () => {
+    const m = { ...emptyMun("x"), team: [{ name: "Hojiakbar Nurullayev", role: "SG", photo: null, bio: "", personId: "hojiakbar-nurullaev" }] } as MunItem;
+    m.committees = [{ id: "sc", name: "SC", fullName: "", agenda: [], level: null, language: "", seats: null, studyGuide: null, description: "", chairs: [
+      { name: "Zuhriddin Shavkatxo’jayev", role: "Chair", photo: null, bio: "", personId: "zuhriddin-shavkatxojaev" },
+      { name: "Z", role: "Chair", photo: "/muns/people/sis/own.webp", bio: "", personId: "zuhriddin-shavkatxojaev" },
+      { name: "Will announce soon", role: "Chair", photo: "/muns/people/tba.svg", bio: "", personId: "zuhriddin-shavkatxojaev" },
+      { name: "Никто", role: "Chair", photo: null, bio: "", personId: "nobody" },
+    ] }];
+    const r = withPeople(m, people);
+    expect(r.committees[0].chairs.map((p) => p.photo)).toEqual(["/muns/people/yis/z.webp", "/muns/people/sis/own.webp", "/muns/people/tba.svg", null]);
+    expect(r.committees[0].chairs[0].name).toBe("Zuhriddin Shavkatxo’jayev");
+    expect(r.team[0]).toMatchObject({ name: "Hojiakbar Nurullayev", role: "SG", bio: "Chair with 20 MUNs", photo: null });
+    expect(personRoles([r], "zuhriddin-shavkatxojaev").map((x) => x.place)).toEqual(["SC", "SC", "SC"]);
+    expect(personRoles([r], "hojiakbar-nurullaev")).toEqual([{ munId: "x", munName: "", place: "Секретариат", role: "SG" }]);
+  });
+
+  it("данные: у каждого чеира MUN есть человек в базе, ID не повторяются, имена не двоятся", () => {
+    const ids = new Set(MUN_PEOPLE.map((p) => p.id));
+    expect(ids.size).toBe(MUN_PEOPLE.length);
+    // разные люди не совпадают ни одним написанием
+    const keys = MUN_PEOPLE.flatMap((p) => [...new Set([p.name, ...p.aliases].map((n) => personKey(n)))]);
+    expect(new Set(keys).size).toBe(keys.length);
+    for (const m of MUNS) for (const p of [...m.committees.flatMap((c) => c.chairs), ...m.team]) {
+      if (p.photo === "/muns/people/tba.svg") continue;
+      expect(p.personId && ids.has(p.personId), `${m.id}: ${p.name}`).toBe(true);
+    }
+    // Telegram людей в открытом коде не храним — только в админке.
+    expect(MUN_PEOPLE.every((p) => p.telegram === null)).toBe(true);
+  });
+});

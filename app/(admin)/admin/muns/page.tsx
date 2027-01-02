@@ -1,20 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import ContentManager from "@/components/admin/ContentManager";
+import MunPersonPicker from "@/components/admin/MunPersonPicker";
 import MunSubmissions from "@/components/admin/MunSubmissions";
 import MunLogo from "@/components/muns/MunLogo";
 import { emptyMun, munDates, type MunItem } from "@/lib/muns";
 
-const person = () => ({ name: "", role: "", photo: null, bio: "" });
+const person = () => ({ name: "", role: "", photo: null, bio: "", personId: null });
 
 export default function AdminMuns() {
   return (
     <div className="space-y-8">
       <MunSubmissions />
+      <Link href="/admin/muns/people" className="btn btn-ghost min-h-10 px-4 text-sm"><span>База чеиров</span></Link>
       <ContentManager
         kind="muns"
         title="uniMUNs"
-        subtitle="MUNы на /muns (позже — mun.unihelper.net). Обязательно только ID и название — остальное по желанию: пустое поле на сайте не показывается. Даты — ГГГГ-ММ-ДД. Чтобы заявки шли через UniHelper (форма из анкеты), создайте ивент «по заявке» в «Ивентах» и впишите его ID в «ID ивента». Фото чеиров — только с их согласия. Страница обновляется в течение минуты."
+        subtitle="MUNы на /muns (позже — mun.unihelper.net). Обязательно только ID и название — остальное по желанию: пустое поле на сайте не показывается. Даты — ГГГГ-ММ-ДД. Чтобы заявки шли через UniHelper (форма из анкеты), создайте ивент «по заявке» в «Ивентах» и впишите его ID в «ID ивента». Чеиров удобнее добавлять кнопкой «Из базы» — один человек на все MUNы, фото подставится само. Фото — только с согласия. Страница обновляется в течение минуты."
         columns={[
           { label: "MUN", render: (d) => <div className="flex items-center gap-2.5"><MunLogo m={{ name: String(d.name), shortName: String(d.shortName ?? ""), logo: (d.logo as string | null) ?? null, brandColor: null }} size={36} /><div><div className="font-bold">{String(d.name)}</div><div className="text-xs text-muted">{[d.city, d.organizer].filter(Boolean).join(" · ")}</div></div></div> },
           { label: "Даты", render: (d) => munDates(d as unknown as MunItem) },
@@ -33,8 +36,8 @@ export default function AdminMuns() {
           "committees.id": "ID комитета (латиница, например unsc)", "committees.name": "Название (UNSC)", "committees.fullName": "Полное название (Security Council)",
           "committees.agenda": "Повестки (по строке; A, B…)", "committees.level": "Сложность", "committees.language": "Язык комитета", "committees.seats": "Мест (делегаций)",
           "committees.chairs": "Чеиры", "committees.studyGuide": "Study guide (ссылка)", "committees.description": "О комитете", "committees.closed": "Набор закрыт (печать «Officially Closed»)",
-          "committees.chairs.name": "Имя", "committees.chairs.role": "Роль (Chair, Co-Chair, Rapporteur)", "committees.chairs.photo": "Фото (с согласия)", "committees.chairs.bio": "Коротко о человеке",
-          "team.name": "Имя", "team.role": "Роль (Secretary-General…)", "team.photo": "Фото (с согласия)", "team.bio": "Коротко о человеке",
+          "committees.chairs.name": "Имя", "committees.chairs.role": "Роль (Chair, Co-Chair, Rapporteur)", "committees.chairs.photo": "Фото (с согласия)", "committees.chairs.bio": "Коротко о человеке (пусто — из базы чеиров)", "committees.chairs.personId": "ID в базе чеиров (ставит кнопка «Из базы»; пустое фото — из базы)",
+          "team.name": "Имя", "team.role": "Роль (Secretary-General…)", "team.photo": "Фото (с согласия)", "team.bio": "Коротко о человеке (пусто — из базы чеиров)", "team.personId": "ID в базе чеиров (ставит кнопка «Из базы»)",
           "schedule.date": "День (например «12 февраля»)", "schedule.time": "Время (10:00–12:00)", "schedule.title": "Что происходит",
         }}
         enums={{
@@ -47,6 +50,10 @@ export default function AdminMuns() {
           "committees.chairs": person,
           team: person,
           schedule: () => ({ date: "", time: "", title: "" }),
+        }}
+        pickers={{
+          "committees.chairs": (add, items) => <MunPersonPicker add={add} items={items} role="Chair" />,
+          team: (add, items) => <MunPersonPicker add={add} items={items} role="" />,
         }}
         template={() => ({ ...emptyMun("new-mun"), published: true }) as unknown as Record<string, unknown>}
       />

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ContentKind } from "@/lib/content/schemas";
-import AutoForm from "./AutoForm";
+import AutoForm, { type Pickers } from "./AutoForm";
 
 type Item = { id: string; data: Record<string, unknown> | null; source: "code" | "edited" | "added" | "deleted"; updatedAt?: string };
 
@@ -22,6 +22,7 @@ export default function ContentManager(props: {
   labels?: Record<string, string>;
   /** Списки объектов с редактором по пунктам (ключ — путь поля без номеров, например "committees.chairs") и заготовкой пункта. */
   lists?: Record<string, () => Record<string, unknown>>;
+  pickers?: Pickers;
   /** Свои выпадающие списки этого типа; вариант с v = "" ставит null. */
   enums?: Record<string, { v: string; l: string }[]>;
 }) {
@@ -179,7 +180,7 @@ export default function ContentManager(props: {
             {msg && !msg.ok && <p className="mt-4 rounded-xl bg-red-soft px-4 py-3 text-sm font-semibold text-red">{msg.text}</p>}
             <div className="mt-5">
               {mode === "form" ? (
-                <AutoForm value={edit.value} lockId={!edit.isNew} labels={props.labels} lists={props.lists} enums={props.enums} onChange={(v) => setEdit({ ...edit, value: v })} />
+                <AutoForm value={edit.value} lockId={!edit.isNew} labels={props.labels} lists={props.lists} enums={props.enums} pickers={props.pickers} onChange={(v) => setEdit({ ...edit, value: v })} />
               ) : (
                 <textarea className="input min-h-[60vh] font-mono text-[13px]" spellCheck={false} value={json} onChange={(e) => setJson(e.target.value)} aria-label="JSON" />
               )}

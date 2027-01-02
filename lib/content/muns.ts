@@ -47,19 +47,22 @@ export const MUNS: MunItem[] = [
             "name": "Sultonov Abdulloh",
             "role": "Chair",
             "photo": "/muns/people/sif/abdulloh-sultonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "abdulloh-sultonov"
           },
           {
             "name": "Kashapov Ramil",
             "role": "Chair",
             "photo": "/muns/people/sif/ramil-kashapov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "ramil-kashapov"
           },
           {
             "name": "Tulanboeva Shukrona",
             "role": "Chair",
             "photo": "/muns/people/sif/shukrona-tulanboeva.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "shukrona-tulanboeva"
           }
         ],
         "studyGuide": null,
@@ -81,13 +84,15 @@ export const MUNS: MunItem[] = [
             "name": "Siddiqov Kamoliddin",
             "role": "Chair",
             "photo": "/muns/people/sif/kamoliddin-siddiqov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "kamoliddin-siddiqov"
           },
           {
             "name": "Nasriddinova Ruhshonaxon",
             "role": "Chair",
             "photo": "/muns/people/sif/ruhshonaxon-nasriddinova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "ruhshonaxon-nasriddinova"
           }
         ],
         "studyGuide": null,
@@ -109,13 +114,15 @@ export const MUNS: MunItem[] = [
             "name": "Akhadjonov Akhmadjon",
             "role": "Chair",
             "photo": "/muns/people/sif/akhmadjon-akhadjonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "akhmadjon-akhadjonov"
           },
           {
             "name": "Shavkatho‘jaev Zuhriddin",
             "role": "Chair",
             "photo": "/muns/people/sif/zuhriddin-shavkathojaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zuhriddin-shavkatxojaev"
           }
         ],
         "studyGuide": null,
@@ -137,13 +144,15 @@ export const MUNS: MunItem[] = [
             "name": "Erkinov Muhammadaziz",
             "role": "Chair",
             "photo": "/muns/people/sif/muhammadaziz-erkinov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "muhammadaziz-erkinov"
           },
           {
             "name": "Siddikov Tolibjon",
             "role": "Chair",
             "photo": "/muns/people/sif/tolibjon-siddikov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "tolibjon-siddikov"
           }
         ],
         "studyGuide": null,
@@ -165,13 +174,15 @@ export const MUNS: MunItem[] = [
             "name": "Mirzayeva Mohlaroy",
             "role": "Chair",
             "photo": "/muns/people/sif/mohlaroy-mirzayeva.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "mohlaroy-mirzayeva"
           },
           {
             "name": "Khomidov Khamidullo",
             "role": "Chair",
             "photo": "/muns/people/sif/khamidullo-khomidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "khamidullo-khomidov"
           }
         ],
         "studyGuide": null,
@@ -193,13 +204,15 @@ export const MUNS: MunItem[] = [
             "name": "Abdumalikov Temurmalik",
             "role": "Chair",
             "photo": "/muns/people/sif/temurmalik-abdumalikov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "temurmalik-abdumalikov"
           },
           {
             "name": "Yusufjonov Nodirbek",
             "role": "Chair",
             "photo": "/muns/people/sif/nodirbek-yusufjonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "nodirbek-yusufjonov"
           }
         ],
         "studyGuide": null,
@@ -212,19 +225,22 @@ export const MUNS: MunItem[] = [
         "name": "Abdurakhmonova Mohinur",
         "role": "Secretary-General",
         "photo": "/muns/people/sif/mohinur-abdurakhmonova.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "mohinur-abdurakhmonova"
       },
       {
         "name": "Parpieva Zarnigor",
         "role": "Deputy Secretary-General",
         "photo": "/muns/people/sif/zarnigor-parpieva.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "zarnigor-parpieva"
       },
       {
         "name": "Tursunova Nilufar",
         "role": "Deputy Secretary-General",
         "photo": "/muns/people/sif/nilufar-tursunova.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "nilufar-tursunova"
       }
     ],
     "schedule": [],
@@ -275,19 +291,22 @@ export const MUNS: MunItem[] = [
             "name": "Azizbek Toirov",
             "role": "Main Chair",
             "photo": "/muns/people/evr/azizbek-toirov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizbek-toirov"
           },
           {
             "name": "Kim Dmitriy",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/kim-dmitriy.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "dmitriy-kim"
           },
           {
             "name": "Zahiriddin Eshboev",
             "role": "Expert Chair",
             "photo": "/muns/people/evr/zahiriddin-eshboev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zahiriddin-eshboev"
           }
         ],
         "studyGuide": null,
@@ -309,19 +328,22 @@ export const MUNS: MunItem[] = [
             "name": "Shavkatxo‘jaev Zuhriddin",
             "role": "Main Chair",
             "photo": "/muns/people/evr/zuhriddin-shavkatxojaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zuhriddin-shavkatxojaev"
           },
           {
             "name": "Azizbek Saidov",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/azizbek-saidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizbek-saidov"
           },
           {
             "name": "Azizjon Mukhamatjonov",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/azizjon-mukhamatjonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizjon-mukhamatjonov"
           }
         ],
         "studyGuide": null,
@@ -343,19 +365,22 @@ export const MUNS: MunItem[] = [
             "name": "Ayka",
             "role": "Main Chair",
             "photo": "/muns/people/evr/ayka.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "ayka"
           },
           {
             "name": "Kang Seok Seo",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/kang-seok-seo.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "kang-seok-seo"
           },
           {
             "name": "Farangiz Rashidova",
             "role": "Expert Chair",
             "photo": "/muns/people/evr/farangiz-rashidova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "farangiz-rashidova"
           }
         ],
         "studyGuide": null,
@@ -377,19 +402,22 @@ export const MUNS: MunItem[] = [
             "name": "Iskandar Asadullaev",
             "role": "Main Chair",
             "photo": "/muns/people/evr/iskandar-asadullaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "iskandar-asadullaev"
           },
           {
             "name": "Yo‘ldashev Bekmuhammad",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/bekmuhammad-yoldashev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "bekmuhammad-yoldashev"
           },
           {
             "name": "Isfandiyor Sworz",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/isfandiyor-sworz.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "isfandiyor-asadullayev"
           }
         ],
         "studyGuide": null,
@@ -411,19 +439,22 @@ export const MUNS: MunItem[] = [
             "name": "Norov Amir",
             "role": "Main Chair",
             "photo": "/muns/people/evr/amir-norov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "amir-norov"
           },
           {
             "name": "Mansurova Aziza",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/aziza-mansurova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "aziza-mansurova"
           },
           {
             "name": "Asal Shukurova",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/asal-shukurova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "asal-shukurova"
           }
         ],
         "studyGuide": null,
@@ -445,19 +476,22 @@ export const MUNS: MunItem[] = [
             "name": "Eldor Sultonov",
             "role": "Main Chair",
             "photo": "/muns/people/evr/eldor-sultonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "eldor-sultonov"
           },
           {
             "name": "Azimjon Rasulev",
             "role": "Co-Chair",
             "photo": "/muns/people/evr/azimjon-rasulev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azimjon-rasulev"
           },
           {
             "name": "Abduvaliev Akbarshokh",
             "role": "Expert Chair",
             "photo": "/muns/people/evr/akbarshokh-abduvaliev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "akbarshokh-abduvaliev"
           }
         ],
         "studyGuide": null,
@@ -514,19 +548,22 @@ export const MUNS: MunItem[] = [
             "name": "Юлия Ханина",
             "role": "Председатель",
             "photo": "/muns/people/yis/yulia-khanina.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "yuliya-khanina"
           },
           {
             "name": "Артур Тимофеев",
             "role": "Председатель",
             "photo": "/muns/people/yis/artur-timofeev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "artur-timofeev"
           },
           {
             "name": "Глеб Сабирзянов",
             "role": "Председатель",
             "photo": "/muns/people/yis/gleb-sabirzyanov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "gleb-sabirzyanov"
           }
         ],
         "studyGuide": null,
@@ -548,19 +585,22 @@ export const MUNS: MunItem[] = [
             "name": "Iskandar Asadullaev",
             "role": "Chairperson",
             "photo": "/muns/people/yis/iskandar-asadullaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "iskandar-asadullaev"
           },
           {
             "name": "Firdavs Fazliddinov",
             "role": "Chairperson",
             "photo": "/muns/people/yis/firdavs-fazliddinov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "firdavs-fazliddinov"
           },
           {
             "name": "Zuhriddin Shavkatxo‘jaev",
             "role": "Chairperson",
             "photo": "/muns/people/yis/zuhriddin-shavkatxojaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zuhriddin-shavkatxojaev"
           }
         ],
         "studyGuide": null,
@@ -582,19 +622,22 @@ export const MUNS: MunItem[] = [
             "name": "Isfandiyor Sworz",
             "role": "Chairperson",
             "photo": "/muns/people/yis/isfandiyor-sworz.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "isfandiyor-asadullayev"
           },
           {
             "name": "Sharif Mirzayev",
             "role": "Chairperson",
             "photo": "/muns/people/yis/sharif-mirzayev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "sharif-mirzayev"
           },
           {
             "name": "Zahiriddin Eshboev",
             "role": "Chairperson",
             "photo": "/muns/people/yis/zahiriddin-eshboev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zahiriddin-eshboev"
           }
         ],
         "studyGuide": null,
@@ -616,19 +659,22 @@ export const MUNS: MunItem[] = [
             "name": "Muhammad Nuriddinov",
             "role": "Chairperson",
             "photo": "/muns/people/yis/muhammad-nuriddinov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "muhammad-nuriddinov"
           },
           {
             "name": "Azizbek Saidov",
             "role": "Chairperson",
             "photo": "/muns/people/yis/azizbek-saidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizbek-saidov"
           },
           {
             "name": "Sofia Naaz",
             "role": "Chairperson",
             "photo": "/muns/people/yis/sofia-naaz.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "sofia-naaz"
           }
         ],
         "studyGuide": null,
@@ -650,19 +696,22 @@ export const MUNS: MunItem[] = [
             "name": "Bekzod Akmalov",
             "role": "Chairperson",
             "photo": "/muns/people/yis/bekzod-akmalov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "bekzod-akmalov"
           },
           {
             "name": "Azimjon Rasulev",
             "role": "Chairperson",
             "photo": "/muns/people/yis/azimjon-rasulev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azimjon-rasulev"
           },
           {
             "name": "Mirsaidov Komil",
             "role": "Chairperson",
             "photo": "/muns/people/yis/komil-mirsaidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "komil-mirsaidov"
           }
         ],
         "studyGuide": null,
@@ -684,19 +733,22 @@ export const MUNS: MunItem[] = [
             "name": "Ayka",
             "role": "Chairperson",
             "photo": "/muns/people/yis/ayka.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "ayka"
           },
           {
             "name": "Azizjon Mukhamatjonov",
             "role": "Chairperson",
             "photo": "/muns/people/yis/azizjon-mukhamatjonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizjon-mukhamatjonov"
           },
           {
             "name": "Nigina Kadirova",
             "role": "Chairperson",
             "photo": "/muns/people/yis/nigina-kadirova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "nigina-kadirova"
           }
         ],
         "studyGuide": null,
@@ -753,7 +805,8 @@ export const MUNS: MunItem[] = [
             "name": "Zuhriddin Shavkatxo‘jaev",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/zuhriddin-shavkatxojaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zuhriddin-shavkatxojaev"
           },
           {
             "name": "Will announce soon",
@@ -787,13 +840,15 @@ export const MUNS: MunItem[] = [
             "name": "Humoyiddin Nusratullo",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/humoyiddin-nusratullo.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "humoyiddin-nusratullo"
           },
           {
             "name": "Maftuna Alisherova",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/maftuna-alisherova.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "maftuna-alisherova"
           },
           {
             "name": "Will announce soon",
@@ -821,7 +876,8 @@ export const MUNS: MunItem[] = [
             "name": "Temurmalik Abdumalikov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/temurmalik-abdumalikov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "temurmalik-abdumalikov"
           },
           {
             "name": "Will announce soon",
@@ -889,13 +945,15 @@ export const MUNS: MunItem[] = [
             "name": "Imran Vakhidov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/imran-vakhidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "imran-vakhidov"
           },
           {
             "name": "Azizbek Saidov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/azizbek-saidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizbek-saidov"
           },
           {
             "name": "Will announce soon",
@@ -923,7 +981,8 @@ export const MUNS: MunItem[] = [
             "name": "Saida Adkhamova",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/saida.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "saidakhon-adkhamova"
           },
           {
             "name": "Will announce soon",
@@ -957,13 +1016,15 @@ export const MUNS: MunItem[] = [
             "name": "Eldor Sultonov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/eldor-sultonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "eldor-sultonov"
           },
           {
             "name": "Hojiakbar Nurullaev",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "hojiakbar-nurullaev"
           },
           {
             "name": "Will announce soon",
@@ -1016,19 +1077,22 @@ export const MUNS: MunItem[] = [
         "name": "Dmitriy Kim",
         "role": "President",
         "photo": "/muns/people/sehriyo/dmitriy-kim.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "dmitriy-kim"
       },
       {
         "name": "Abdulloh Bakhodirov",
         "role": "Director",
         "photo": "/muns/people/sehriyo/abdulloh-bakhodirov.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "abdulloh-bakhodirov"
       },
       {
         "name": "Mustafo Ibragimov",
         "role": "Secretary-General",
         "photo": "/muns/people/sehriyo/mustafo-ibragimov.webp",
-        "bio": ""
+        "bio": "",
+        "personId": "mustafo-ibragimov"
       }
     ],
     "schedule": [],
@@ -1593,19 +1657,22 @@ export const MUNS: MunItem[] = [
             "name": "Saidakhon Adkhamova",
             "role": "Main Chair",
             "photo": null,
-            "bio": "Final year student at BST School. 50+ MUNs."
+            "bio": "Final year student at BST School. 50+ MUNs.",
+            "personId": "saidakhon-adkhamova"
           },
           {
             "name": "Mumtozabegim Karimova",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "Final year student at ITA School. 30+ MUNs."
+            "bio": "Final year student at ITA School. 30+ MUNs.",
+            "personId": "mumtozabegim-karimova"
           },
           {
             "name": "Azim Rasulev",
             "role": "Expert Chair",
             "photo": null,
-            "bio": "Last year student in Lumos School. 20+ MUNs."
+            "bio": "Last year student in Lumos School. 20+ MUNs.",
+            "personId": "azimjon-rasulev"
           }
         ],
         "studyGuide": null,
@@ -1627,19 +1694,22 @@ export const MUNS: MunItem[] = [
             "name": "Asomiddin Sattorjonov",
             "role": "Main Chair",
             "photo": null,
-            "bio": "1st year student in IUT. 50+ MUNs."
+            "bio": "1st year student in IUT. 50+ MUNs.",
+            "personId": "asomiddin-sattorjonov"
           },
           {
             "name": "Akhmadjon Akhadjonov",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "First year student in BMU. 30+ MUNs."
+            "bio": "First year student in BMU. 30+ MUNs.",
+            "personId": "akhmadjon-akhadjonov"
           },
           {
             "name": "Khayrullo Sayfullaev",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "50+ MUNs"
+            "bio": "50+ MUNs",
+            "personId": "khayrullo-sayfullaev"
           }
         ],
         "studyGuide": null,
@@ -1661,19 +1731,22 @@ export const MUNS: MunItem[] = [
             "name": "Humoyiddin Nusratullo",
             "role": "Main Chair",
             "photo": null,
-            "bio": "Westminster International University in Tashkent (WIUT), 2nd year student,  40+ MUNs"
+            "bio": "Westminster International University in Tashkent (WIUT), 2nd year student,  40+ MUNs",
+            "personId": "humoyiddin-nusratullo"
           },
           {
             "name": "Firdavs Fazliddinov",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "Target International School. 18 MUNs - 13 awards"
+            "bio": "Target International School. 18 MUNs - 13 awards",
+            "personId": "firdavs-fazliddinov"
           },
           {
             "name": "Abdulaziz Shayakubov",
             "role": "Expert Chair",
             "photo": null,
-            "bio": "1st year student in BMU. 15+ MUNs."
+            "bio": "1st year student in BMU. 15+ MUNs.",
+            "personId": "abdulaziz-shayakubov"
           }
         ],
         "studyGuide": null,
@@ -1695,19 +1768,22 @@ export const MUNS: MunItem[] = [
             "name": "Khojiakbar Nurullayev",
             "role": "Main Chair",
             "photo": null,
-            "bio": "3rd year student at TSUOS. 50+ MUNs."
+            "bio": "3rd year student at TSUOS. 50+ MUNs.",
+            "personId": "hojiakbar-nurullaev"
           },
           {
             "name": "Eldor Sultonov",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "2ed year student in WIUT. 50+ MUNs."
+            "bio": "2ed year student in WIUT. 50+ MUNs.",
+            "personId": "eldor-sultonov"
           },
           {
             "name": "Ayden Tutkishbaev",
             "role": "Expert Chair",
             "photo": null,
-            "bio": "CS student at WIUT. 20+ MUNs, 10 awards."
+            "bio": "CS student at WIUT. 20+ MUNs, 10 awards.",
+            "personId": "ayden-tutkishbaev"
           }
         ],
         "studyGuide": null,
@@ -1729,19 +1805,22 @@ export const MUNS: MunItem[] = [
             "name": "Imran Vakhidov",
             "role": "Main Chair",
             "photo": null,
-            "bio": "2ed year student at IHT Lyceum."
+            "bio": "2ed year student at IHT Lyceum.",
+            "personId": "imran-vakhidov"
           },
           {
             "name": "Zuhriddin Shavkatxo’jaev",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "Last year student at JIS."
+            "bio": "Last year student at JIS.",
+            "personId": "zuhriddin-shavkatxojaev"
           },
           {
             "name": "Mansurjon Khamidjonov",
             "role": "Expert Chair",
             "photo": null,
-            "bio": "ALWIUT, 15+ MUNs."
+            "bio": "ALWIUT, 15+ MUNs.",
+            "personId": "mansurjon-khamidjonov"
           }
         ],
         "studyGuide": null,
@@ -1763,19 +1842,22 @@ export const MUNS: MunItem[] = [
             "name": "Javoxir Raximbaev",
             "role": "Main Chair",
             "photo": null,
-            "bio": "3rd year UWED IR faculty. 30+ MUNs"
+            "bio": "3rd year UWED IR faculty. 30+ MUNs",
+            "personId": "javoxir-raximbaev"
           },
           {
             "name": "Asal Shukurova",
             "role": "Co-Chair",
             "photo": null,
-            "bio": "2ed year student at IHT Lyceum. 30+ MUNs."
+            "bio": "2ed year student at IHT Lyceum. 30+ MUNs.",
+            "personId": "asal-shukurova"
           },
           {
             "name": "Aziza Mansurova",
             "role": "Expert Chair",
             "photo": null,
-            "bio": "TSUL student. 2 years in MUNs, 40+ MUNs."
+            "bio": "TSUL student. 2 years in MUNs, 40+ MUNs.",
+            "personId": "aziza-mansurova"
           }
         ],
         "studyGuide": null,
@@ -1788,61 +1870,71 @@ export const MUNS: MunItem[] = [
         "name": "Mirzoislombek Anvarov",
         "role": "Secretary General",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "mirzoislombek-anvarov"
       },
       {
         "name": "Muhammadjon Nosirov",
         "role": "Secretary General",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "muhammadjon-nosirov"
       },
       {
         "name": "Muhammadamin Fayzullayev",
         "role": "Vice Secretary General",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "muhammadamin-fayzullayev"
       },
       {
         "name": "Elizaveta Arkhipova",
         "role": "Head of Media",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "elizaveta-arkhipova"
       },
       {
         "name": "Bekhruz Tadjiev",
         "role": "Head of Volunteers",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "bekhruz-tadjiyev"
       },
       {
         "name": "Murtaza Abdullaev",
         "role": "External Relations",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "murtaza-abdullaev"
       },
       {
         "name": "Alina Kazayeva",
         "role": "Delegate Relations",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "alina-kazayeva"
       },
       {
         "name": "Elyorbek Muxamadaliyev",
         "role": "Delegate Relations",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "elyorbek-muxamadaliyev"
       },
       {
         "name": "Samandar Mukhammadiev",
         "role": "Frontend Dev",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "samandar-mukhammadiev"
       },
       {
         "name": "Ayden Tutkishbaev",
         "role": "Backend Dev",
         "photo": null,
-        "bio": ""
+        "bio": "",
+        "personId": "ayden-tutkishbaev"
       }
     ],
     "schedule": [],
@@ -2151,19 +2243,22 @@ export const MUNS: MunItem[] = [
             "name": "Eldor Sultonov",
             "role": "Chair",
             "photo": "/muns/people/evr/eldor-sultonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "eldor-sultonov"
           },
           {
             "name": "Hojiakbar Nurullayev",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "hojiakbar-nurullaev"
           },
           {
             "name": "Zuhriddin Shavkatxo‘jayev",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/zuhriddin-shavkatxojaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "zuhriddin-shavkatxojaev"
           }
         ],
         "studyGuide": null,
@@ -2183,19 +2278,22 @@ export const MUNS: MunItem[] = [
             "name": "Iskandar Asadullayev",
             "role": "Chair",
             "photo": "/muns/people/evr/iskandar-asadullaev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "iskandar-asadullaev"
           },
           {
             "name": "Isfandiyor Asadullayev",
             "role": "Chair",
             "photo": "/muns/people/evr/isfandiyor-sworz.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "isfandiyor-asadullayev"
           },
           {
             "name": "Saidfotih",
             "role": "Chair",
             "photo": null,
-            "bio": ""
+            "bio": "",
+            "personId": "saidfotih"
           }
         ],
         "studyGuide": null,
@@ -2215,19 +2313,22 @@ export const MUNS: MunItem[] = [
             "name": "Muhammadaziz Erkinov",
             "role": "Chair",
             "photo": "/muns/people/sif/muhammadaziz-erkinov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "muhammadaziz-erkinov"
           },
           {
             "name": "Azim Rasulev",
             "role": "Chair",
             "photo": "/muns/people/evr/azimjon-rasulev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azimjon-rasulev"
           },
           {
             "name": "Sharif Mirzayev",
             "role": "Chair",
             "photo": "/muns/people/yis/sharif-mirzayev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "sharif-mirzayev"
           }
         ],
         "studyGuide": null,
@@ -2247,19 +2348,22 @@ export const MUNS: MunItem[] = [
             "name": "Akhmadjon Akhadjonov",
             "role": "Chair",
             "photo": "/muns/people/sif/akhmadjon-akhadjonov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "akhmadjon-akhadjonov"
           },
           {
             "name": "Tokhirjon Akhmedov",
             "role": "Chair",
             "photo": null,
-            "bio": ""
+            "bio": "",
+            "personId": "tokhirjon-akhmedov"
           },
           {
             "name": "Bekhruz Tadjiyev",
             "role": "Chair",
             "photo": "/muns/people/sis/bekhruz-tadjiyev.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "bekhruz-tadjiyev"
           }
         ],
         "studyGuide": null,
@@ -2279,13 +2383,15 @@ export const MUNS: MunItem[] = [
             "name": "Ahmadjon Mahmudov",
             "role": "Chair",
             "photo": null,
-            "bio": ""
+            "bio": "",
+            "personId": "ahmadjon-mahmudov"
           },
           {
             "name": "Azizbek Saidov",
             "role": "Chair",
             "photo": "/muns/people/sehriyo/azizbek-saidov.webp",
-            "bio": ""
+            "bio": "",
+            "personId": "azizbek-saidov"
           }
         ],
         "studyGuide": null,

@@ -16,6 +16,20 @@ export interface MunPerson {
   /** Фото (только с согласия человека; загрузка из админки). */
   photo: string | null;
   bio: string;
+  /** Человек из базы чеиров (`munPeople`): пустые фото и «о человеке» берутся оттуда. */
+  personId?: string | null;
+}
+
+/** Человек в базе чеиров uniMUNs — один на все MUNы (председатели и секретариат кочуют между MUNами). */
+export interface MunPersonRecord {
+  id: string;
+  name: string;
+  /** Другие написания: фамилией вперёд, другая транслитерация, сокращённое имя. */
+  aliases: string[];
+  photo: string | null;
+  bio: string;
+  /** Служебное: Telegram для связи команды. На сайт не отдаётся. */
+  telegram: string | null;
 }
 
 export interface MunCommittee {
@@ -172,6 +186,98 @@ export function pastMuns<T extends MunItem>(list: T[], today = tashkentToday()):
       return end !== null && end < 0;
     })
     .sort((a, b) => (b.startDate ?? "").localeCompare(a.startDate ?? ""));
+}
+
+// ── База чеиров ──
+
+/** Ключ имени для поиска одного человека под разными написаниями: регистр, апострофы, x/kh/h, -yev/-ev, порядок слов. */
+export function personKey(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[‘’'ʻʼ`´]/g, "")
+    .replace(/[^a-zа-яё0-9\s-]/g, " ")
+    .replace(/kh/g, "h")
+    .replace(/x/g, "h")
+    .replace(/ye(v|va)\b/g, "e$1")
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .sort()
+    .join(" ");
+}
+
+const clean = (v: string) => v.toLowerCase().replace(/^@/, "").trim();
+
+/** Поиск в базе: по имени, другим написаниям и Telegram; сначала — совпадение с начала слова. */
+export function findPeople(people: MunPersonRecord[], q: string, max = 30): MunPersonRecord[] {
+  const t = clean(q);
+  if (!t) return [...people].sort((a, b) => a.name.localeCompare(b.name)).slice(0, max);
+  const key = personKey(q);
+  const score = (p: MunPersonRecord) => {
+    const names = [p.name, ...p.aliases];
+    if (names.some((n) => personKey(n) === key)) return 0;
+    if (p.telegram && clean(p.telegram) === t) return 0;
+    if (names.some((n) => n.toLowerCase().split(/\s+/).some((w) => w.startsWith(t)))) return 1;
+    if (names.some((n) => n.toLowerCase().includes(t) || personKey(n).includes(key))) return 2;
+    if (p.telegram && clean(p.telegram).includes(t)) return 2;
+    return 9;
+  };
+  return people
+    .map((p) => ({ p, s: score(p) }))
+    .filter((x) => x.s < 9)
+    .sort((a, b) => a.s - b.s || a.p.name.localeCompare(b.p.name))
+    .slice(0, max)
+    .map((x) => x.p);
+}
+
+/** Человек из базы под этим именем (любое написание) — чтобы не завести второго. */
+export function matchPerson(people: MunPersonRecord[], name: string): MunPersonRecord | null {
+  const key = personKey(name);
+  return key ? people.find((p) => [p.name, ...p.aliases].some((n) => personKey(n) === key)) ?? null : null;
+}
+
+const CYR: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+
+/** ID человека в базе из имени: латиница через дефис; занятый — с номером. */
+export function personIdFor(name: string, taken: Iterable<string> = []): string {
+  const base = name
+    .toLowerCase()
+    .replace(/[а-яё]/g, (c) => CYR[c] ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[‘’'ʻʼ`´]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 50) || "person";
+  const used = new Set(taken);
+  let id = base.length >= 2 ? base : `${base}-1`;
+  for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+  return id;
+}
+
+/** MUN с подставленными из базы фото и «о человеке» (если в самом MUN их нет). Имя и роль — как в MUN. */
+export function withPeople(m: MunItem, people: MunPersonRecord[]): MunItem {
+  if (!people.length) return m;
+  const byId = new Map(people.map((p) => [p.id, p]));
+  const fill = (p: MunPerson): MunPerson => {
+    const rec = p.personId ? byId.get(p.personId) : undefined;
+    if (!rec || isTbaPerson(p)) return p;
+    return { ...p, photo: p.photo ?? rec.photo, bio: p.bio || rec.bio };
+  };
+  return { ...m, committees: m.committees.map((c) => ({ ...c, chairs: c.chairs.map(fill) })), team: m.team.map(fill) };
+}
+
+export interface PersonRole { munId: string; munName: string; place: string; role: string }
+
+/** Где человек из базы председатель или в секретариате — по всем MUNам. */
+export function personRoles(muns: Pick<MunItem, "id" | "name" | "committees" | "team">[], personId: string): PersonRole[] {
+  const out: PersonRole[] = [];
+  for (const m of muns) {
+    for (const c of m.committees) for (const p of c.chairs) if (p.personId === personId) out.push({ munId: m.id, munName: m.name, place: c.name, role: p.role });
+    for (const p of m.team) if (p.personId === personId) out.push({ munId: m.id, munName: m.name, place: "Секретариат", role: p.role });
+  }
+  return out;
 }
 
 /** Заглушка «Will announce soon» — место председателя, которого ещё не объявили. */

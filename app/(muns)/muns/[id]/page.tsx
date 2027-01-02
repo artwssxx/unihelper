@@ -9,15 +9,15 @@ import MunLogo from "@/components/muns/MunLogo";
 import { RegDeadline } from "@/components/muns/RegDeadline";
 import { COMMITTEE_LEVEL_LABEL, FORMAT_LABEL, isTbaPerson, LEVEL_LABEL, munDates, priceLabel, type MunCommittee, type MunItem, type MunPerson } from "@/lib/muns";
 import { coverSrc } from "@/lib/coverLayout";
-import { getContent } from "@/lib/server/contentStore";
 import { SITE_URL } from "@/lib/site";
+import { getMuns } from "@/lib/server/muns";
 
 export const revalidate = 60;
 
 const serif = "font-[family-name:var(--font-mag)]";
 
 async function findMun(id: string): Promise<MunItem | null> {
-  return ((await getContent("muns")) as MunItem[]).find((m) => m.id === id && m.published) ?? null;
+  return (await getMuns()).find((m) => m.id === id && m.published) ?? null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

@@ -4,8 +4,8 @@ import MunAccount from "@/components/muns/MunAccount";
 import MunAgenda from "@/components/muns/MunAgenda";
 import MunLogoWall from "@/components/muns/MunLogoWall";
 import MunMark from "@/components/muns/MunMark";
-import { munDates, munPath, pastMuns, regState, upcomingMuns, type MunItem } from "@/lib/muns";
-import { getContent } from "@/lib/server/contentStore";
+import { munDates, munPath, pastMuns, regState, upcomingMuns } from "@/lib/muns";
+import { getMuns } from "@/lib/server/muns";
 
 export const revalidate = 60;
 export const metadata: Metadata = { title: { absolute: "uniMUNs — все Model UN Узбекистана" } };
@@ -19,7 +19,7 @@ const SERVICES: [string, string, string, string][] = [
 ];
 
 export default async function MunsHome() {
-  const all = (await getContent("muns")) as MunItem[];
+  const all = await getMuns();
   const upcoming = upcomingMuns(all);
   const past = pastMuns(all).slice(0, 20);
   // Ближайший дедлайн — полезный факт вместо «статистики» на первом экране.
