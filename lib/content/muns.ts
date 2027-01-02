@@ -2137,7 +2137,162 @@ export const MUNS: MunItem[] = [
     "cover": null,
     "logo": "/muns/logos/sis-mun-2027.webp",
     "brandColor": "#8c1a1a",
-    "committees": [],
+    "committees": [
+      {
+        "id": "sc",
+        "name": "SC",
+        "fullName": "Security Council",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Eldor Sultonov",
+            "role": "Chair",
+            "photo": "/muns/people/evr/eldor-sultonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Hojiakbar Nurullayev",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Zuhriddin Shavkatxo‘jayev",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/zuhriddin-shavkatxojaev.webp",
+            "bio": ""
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "hrc",
+        "name": "HRC",
+        "fullName": "Human Rights Council",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Iskandar Asadullayev",
+            "role": "Chair",
+            "photo": "/muns/people/evr/iskandar-asadullaev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Isfandiyor Asadullayev",
+            "role": "Chair",
+            "photo": "/muns/people/evr/isfandiyor-sworz.webp",
+            "bio": ""
+          },
+          {
+            "name": "Saidfotih",
+            "role": "Chair",
+            "photo": null,
+            "bio": ""
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "uncsw",
+        "name": "UNCSW",
+        "fullName": "UN Commission on the Status of Women",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Muhammadaziz Erkinov",
+            "role": "Chair",
+            "photo": "/muns/people/sif/muhammadaziz-erkinov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Azim Rasulev",
+            "role": "Chair",
+            "photo": "/muns/people/evr/azimjon-rasulev.webp",
+            "bio": ""
+          },
+          {
+            "name": "Sharif Mirzayev",
+            "role": "Chair",
+            "photo": "/muns/people/yis/sharif-mirzayev.webp",
+            "bio": ""
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "unodc",
+        "name": "UNODC",
+        "fullName": "UN Office on Drugs and Crime",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Akhmadjon Akhadjonov",
+            "role": "Chair",
+            "photo": "/muns/people/sif/akhmadjon-akhadjonov.webp",
+            "bio": ""
+          },
+          {
+            "name": "Tokhirjon Akhmedov",
+            "role": "Chair",
+            "photo": null,
+            "bio": ""
+          },
+          {
+            "name": "Bekhruz Tadjiyev",
+            "role": "Chair",
+            "photo": null,
+            "bio": ""
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "hsc",
+        "name": "HSC",
+        "fullName": "Historical Security Council",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Ahmadjon Mahmudov",
+            "role": "Chair",
+            "photo": null,
+            "bio": ""
+          },
+          {
+            "name": "Azizbek Saidov",
+            "role": "Chair",
+            "photo": "/muns/people/sehriyo/azizbek-saidov.webp",
+            "bio": ""
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      }
+    ],
     "team": [],
     "schedule": [],
     "awards": "",
