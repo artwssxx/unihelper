@@ -435,6 +435,14 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "telegram": null
   },
   {
+    "id": "nadiya-tasheva",
+    "name": "Nadiya Tasheva",
+    "aliases": [],
+    "photo": "/muns/people/thompson/nadiya-tasheva.webp",
+    "bio": "",
+    "telegram": null
+  },
+  {
     "id": "nazira-akhmedova",
     "name": "Nazira Akhmedova",
     "aliases": [],

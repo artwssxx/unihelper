@@ -2042,6 +2042,13 @@ export const MUNS: MunItem[] = [
             "photo": null,
             "bio": "",
             "personId": "mumtozabegim-karimova"
+          },
+          {
+            "name": "Nadiya Tasheva",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "nadiya-tasheva"
           }
         ],
         "studyGuide": null,
