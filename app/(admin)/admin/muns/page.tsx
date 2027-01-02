@@ -32,12 +32,13 @@ export default function AdminMuns() {
           eventId: "ID ивента с формой заявки на UniHelper (кнопка «Подать заявку через UniHelper»)", organizer: "Организатор", website: "Сайт организатора (https://…)",
           telegram: "Telegram (@канал или ссылка)", instagram: "Instagram (@аккаунт)", language: "Язык (например «English»)", level: "Для кого",
           description: "Описание (абзацы, списки «- », ссылки)", descriptionUz: "Описание на узбекском (необязательно)", descriptionEn: "Описание на английском (необязательно)",
-          cover: "Обложка (16:9, афиша — по желанию)", logo: "Логотип (квадрат, от 512×512)", brandColor: "Цвет логотипа — оттенок шапки страницы MUN", committees: "Комитеты", team: "Секретариат и организаторы", schedule: "Программа", awards: "Награды (одной строкой)", published: "Опубликован",
+          cover: "Обложка (16:9, афиша — по желанию)", logo: "Логотип (квадрат, от 512×512)", brandColor: "Цвет логотипа — оттенок шапки страницы MUN", committees: "Комитеты", team: "Секретариат и организаторы", schedule: "Программа", awards: "Награды (одной строкой)", docs: "Документы для делегатов (Rules of Procedure, handbook)", published: "Опубликован",
           "committees.id": "ID комитета (латиница, например unsc)", "committees.name": "Название (UNSC)", "committees.fullName": "Полное название (Security Council)",
           "committees.agenda": "Повестки (по строке; A, B…)", "committees.level": "Сложность", "committees.language": "Язык комитета", "committees.seats": "Мест (делегаций)",
           "committees.chairs": "Чеиры", "committees.studyGuide": "Study guide (ссылка)", "committees.description": "О комитете", "committees.closed": "Набор закрыт (печать «Officially Closed»)",
           "committees.chairs.name": "Имя", "committees.chairs.role": "Роль (Chair, Co-Chair, Rapporteur)", "committees.chairs.photo": "Фото (с согласия)", "committees.chairs.bio": "Коротко о человеке (пусто — из базы чеиров)", "committees.chairs.personId": "ID в базе чеиров (ставит кнопка «Из базы»; пустое фото — из базы)",
           "team.name": "Имя", "team.role": "Роль (Secretary-General…)", "team.photo": "Фото (с согласия)", "team.bio": "Коротко о человеке (пусто — из базы чеиров)", "team.personId": "ID в базе чеиров (ставит кнопка «Из базы»)",
+          "docs.title": "Название (Rules of Procedure)", "docs.note": "Коротко, что внутри", "docs.url": "Открыть — ссылка на PDF (https://… или /muns/docs/…)", "docs.file": "Скачать — файл, например PPTX (необязательно)",
           "schedule.date": "День (например «12 февраля»)", "schedule.time": "Время (10:00–12:00)", "schedule.title": "Что происходит",
         }}
         enums={{
@@ -50,6 +51,7 @@ export default function AdminMuns() {
           "committees.chairs": person,
           team: person,
           schedule: () => ({ date: "", time: "", title: "" }),
+          docs: () => ({ title: "", note: "", url: null, file: null }),
         }}
         pickers={{
           "committees.chairs": (add, items) => <MunPersonPicker add={add} items={items} role="Chair" />,

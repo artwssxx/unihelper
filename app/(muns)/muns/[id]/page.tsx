@@ -118,7 +118,8 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
     ...(m.level ? ([["Для кого", LEVEL_LABEL[m.level]]] as [string, React.ReactNode][]) : []),
     ...(m.organizer ? ([["Организатор", <span key="o" translate="no">{m.organizer}</span>]] as [string, React.ReactNode][]) : []),
   ];
-  const sections = [m.committees.length ? ["committees", "Комитеты"] : null, m.team.length ? ["team", "Секретариат"] : null, m.schedule.length ? ["schedule", "Программа"] : null].filter(Boolean) as [string, string][];
+  const docs = (m.docs ?? []).filter((d) => d.url || d.file);
+  const sections = [docs.length ? ["docs", "Документы"] : null, m.committees.length ? ["committees", "Комитеты"] : null, m.team.length ? ["team", "Секретариат"] : null, m.schedule.length ? ["schedule", "Программа"] : null].filter(Boolean) as [string, string][];
   return (
     <div className="pb-24 lg:pb-0">
       <section
@@ -170,6 +171,29 @@ export default async function MunPage({ params }: { params: Promise<{ id: string
           )}
 
           <MunDescription m={m} />
+
+          {docs.length > 0 && (
+            <section id="docs" className="scroll-mt-28">
+              <h2 className={`${serif} mb-5 text-3xl font-semibold`}>Документы</h2>
+              <ul className="border-t" style={{ borderColor: "var(--mun-ink)" }}>
+                {docs.map((d, i) => (
+                  <li key={i} className="flex flex-col gap-3 border-b py-4 sm:flex-row sm:items-center sm:gap-5" style={{ borderColor: "var(--mun-line-2)" }}>
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <span className="mt-0.5 shrink-0" style={{ color: "var(--mun-gold)" }}><I.FileDoc size={22} /></span>
+                      <div className="min-w-0">
+                        <p className={`${serif} text-xl font-semibold leading-tight`} translate="no">{d.title}</p>
+                        {d.note && <p className="mt-1 text-sm" style={{ color: "var(--mun-muted)" }}>{d.note}</p>}
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap gap-2 pl-9 sm:pl-0">
+                      {d.url && <a href={d.url} target="_blank" rel="noopener noreferrer" className="mun-btn mun-btn-pri"><I.External size={16} /> Открыть</a>}
+                      {d.file && <a href={d.file} download className="mun-btn mun-btn-sec">Скачать{/\.(pptx?|docx?|pdf)$/i.test(d.file) ? ` ${d.file.split(".").pop()!.toUpperCase()}` : ""}</a>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {m.committees.length > 0 && (
             <section id="committees" className="scroll-mt-28">

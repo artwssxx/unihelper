@@ -32,6 +32,14 @@ export interface MunPersonRecord {
   telegram: string | null;
 }
 
+/** Документ MUN: Rules of Procedure, handbook… url — открыть (PDF в браузере), file — скачать (например, PPTX). */
+export interface MunDoc {
+  title: string;
+  note: string;
+  url: string | null;
+  file: string | null;
+}
+
 export interface MunCommittee {
   id: string;
   /** Короткое название: UNSC, UNHRC, DISEC… */
@@ -101,6 +109,8 @@ export interface MunItem {
   committees: MunCommittee[];
   /** Секретариат и организаторы. */
   team: MunPerson[];
+  /** Документы для делегатов: Rules of Procedure и т. п. */
+  docs?: MunDoc[];
   schedule: MunScheduleItem[];
   /** Награды: Best Delegate, Outstanding… */
   awards: string;
@@ -354,7 +364,7 @@ export function emptyMun(id = "new-mun"): MunItem {
   return {
     id, name: "", shortName: "", edition: "", startDate: null, endDate: null, city: "", venue: "", format: "offline", price: "", free: false, chairsTba: false,
     regDeadline: null, regUrl: null, eventId: null, organizer: "", website: null, telegram: null, instagram: null, language: "", level: null,
-    description: "", descriptionUz: "", descriptionEn: "", cover: null, logo: null, brandColor: null, committees: [], team: [], schedule: [], awards: "", published: true,
+    description: "", descriptionUz: "", descriptionEn: "", cover: null, logo: null, brandColor: null, committees: [], team: [], schedule: [], awards: "", docs: [], published: true,
   };
 }
 

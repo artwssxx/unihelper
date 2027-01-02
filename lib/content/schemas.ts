@@ -223,6 +223,14 @@ export const munPersonRecordSchema = z.object({
   bio: z.string().trim().max(400),
   telegram: handle,
 });
+/** Документ MUN (Rules of Procedure, handbook…): «Открыть» — url (PDF открывается в браузере), «Скачать» — file (например, PPTX). */
+const munDocLink = blankNull(z.string().trim().max(500).regex(/^(https:\/\/|\/muns\/docs\/)/, "Ссылка — https://… или файл в /muns/docs/").nullable());
+const munDocSchema = z.object({
+  title: z.string().trim().min(2, "Название документа").max(80),
+  note: z.string().trim().max(160),
+  url: munDocLink,
+  file: munDocLink,
+});
 const munCommitteeSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]{1,40}$/, "ID комитета — латиница, цифры, дефис (например unsc)"),
   name: z.string().trim().min(1, "Название комитета").max(60),
@@ -273,6 +281,8 @@ export const munSchema = z.object({
   team: z.array(munPersonSchema).max(20),
   schedule: z.array(z.object({ date: z.string().trim().max(20), time: z.string().trim().max(20), title: z.string().trim().min(1).max(160) })).max(40),
   awards: z.string().trim().max(300),
+  /** Документы: Rules of Procedure, handbook, study guide всего MUN. */
+  docs: z.array(munDocSchema).max(10).optional(),
   published: z.boolean(),
 });
 

@@ -246,7 +246,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "Сертификат участия каждому участнику",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "evr-mun-2027",
@@ -503,7 +504,15 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": [
+      {
+        "title": "Rules of Procedure",
+        "note": "Правила процедуры EVR MUN на английском: перекличка, дебаты, пойнты, резолюции, голосование",
+        "url": "/muns/docs/evr-mun-2027-rules-of-procedure.pdf",
+        "file": "/muns/docs/evr-mun-2027-rules-of-procedure.pptx"
+      }
+    ]
   },
   {
     "id": "yis-mun-2027",
@@ -760,7 +769,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "sehriyo-mun-2027",
@@ -1098,7 +1108,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": true
+    "chairsTba": true,
+    "docs": []
   },
   {
     "id": "bmu-mun-2027",
@@ -1208,7 +1219,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "erudite-mun-2027",
@@ -1453,7 +1465,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "newtone-mun-2027",
@@ -1578,7 +1591,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "lms-diplomatic-forum-2027",
@@ -1612,7 +1626,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "ttpu-mun-2027",
@@ -1940,7 +1955,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "thompson-mun-2027",
@@ -1974,7 +1990,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "fm-mun-2027",
@@ -2087,7 +2104,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "musxaya-mun-2027",
@@ -2200,7 +2218,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "Сертификат каждому участнику, специальные награды лучшим делегатам",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "sis-mun-2027",
@@ -2403,7 +2422,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "timun-2027",
@@ -2437,7 +2457,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "newuu-mun-2027",
@@ -2471,7 +2492,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "tsuos-mun-2027",
@@ -2505,7 +2527,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "va-mun-2027",
@@ -2539,7 +2562,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "emu-mun-2027",
@@ -2573,7 +2597,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "harvard-mun-workshop-tashkent",
@@ -2607,7 +2632,8 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   },
   {
     "id": "aluwed-mun-2027",
@@ -2641,6 +2667,7 @@ export const MUNS: MunItem[] = [
     "schedule": [],
     "awards": "",
     "published": true,
-    "chairsTba": false
+    "chairsTba": false,
+    "docs": []
   }
 ];
