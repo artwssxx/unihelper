@@ -11861,5 +11861,7 @@
  "ZIP: нет локального заголовка #": "ZIP: local header # not found",
  "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше 15 минут.": "Free discussion among all delegates on the topic of the motion; delegates speak in order of the speakers' list. The motion author states the topic and time, usually no more than 15 minutes.",
  "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше # минут.": "Free discussion among all delegates on the topic of the motion; delegates speak in order of the speakers' list. The motion author states the topic and time, usually no more than # minutes.",
- "Правила процедуры EVR MUN на английском: перекличка, дебаты, пойнты, резолюции, голосование": "EVR MUN rules of procedure in English: roll call, debate, points, resolutions, voting"
+ "На английском — для английских комитетов: перекличка, дебаты, пойнты, резолюции, голосование": "In English, for the English-language committees: roll call, debate, points, resolutions, voting",
+ "На русском — для Совета Безопасности (русскоязычный комитет)": "In Russian, for the Security Council (Russian-language committee)",
+ "Правила процедуры": "Rules of Procedure"
 }

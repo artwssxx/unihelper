@@ -508,9 +508,15 @@ export const MUNS: MunItem[] = [
     "docs": [
       {
         "title": "Rules of Procedure",
-        "note": "Правила процедуры EVR MUN на английском: перекличка, дебаты, пойнты, резолюции, голосование",
+        "note": "На английском — для английских комитетов: перекличка, дебаты, пойнты, резолюции, голосование",
         "url": "/muns/docs/evr-mun-2027-rules-of-procedure.pdf",
         "file": "/muns/docs/evr-mun-2027-rules-of-procedure.pptx"
+      },
+      {
+        "title": "Правила процедуры",
+        "note": "На русском — для Совета Безопасности (русскоязычный комитет)",
+        "url": "/muns/docs/evr-mun-2027-rules-of-procedure-ru.pdf",
+        "file": "/muns/docs/evr-mun-2027-rules-of-procedure-ru.pptx"
       }
     ]
   },
