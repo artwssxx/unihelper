@@ -1991,7 +1991,169 @@ export const MUNS: MunItem[] = [
     "cover": null,
     "logo": "/muns/logos/thompson-mun-2027.webp",
     "brandColor": "#7a1620",
-    "committees": [],
+    "committees": [
+      {
+        "id": "unodc",
+        "name": "UNODC",
+        "fullName": "UN Office on Drugs and Crime",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Azizbek Saidov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "azizbek-saidov"
+          },
+          {
+            "name": "Muhammad Nuriddinov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "muhammad-nuriddinov"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "uncsw",
+        "name": "UNCSW",
+        "fullName": "UN Commission on the Status of Women",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Saidakhon Adkhamova",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "saidakhon-adkhamova"
+          },
+          {
+            "name": "Mumtozabegim Karimova",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "mumtozabegim-karimova"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "who",
+        "name": "WHO",
+        "fullName": "World Health Organization",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Hojiakbar Nurullaev",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "hojiakbar-nurullaev"
+          },
+          {
+            "name": "Eldor Sultonov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "eldor-sultonov"
+          },
+          {
+            "name": "Muhammadaziz Erkinov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "muhammadaziz-erkinov"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "hrc",
+        "name": "HRC",
+        "fullName": "Human Rights Council",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Imran Vakhidov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "imran-vakhidov"
+          },
+          {
+            "name": "Iskandar Asadullaev",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "iskandar-asadullaev"
+          },
+          {
+            "name": "Isfandiyor Asadullayev",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "isfandiyor-asadullayev"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      },
+      {
+        "id": "ga",
+        "name": "GA",
+        "fullName": "General Assembly",
+        "agenda": [],
+        "level": null,
+        "language": "",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Azizbek Toirov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "azizbek-toirov"
+          },
+          {
+            "name": "Akhmadjon Akhadjonov",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "akhmadjon-akhadjonov"
+          },
+          {
+            "name": "Bekhruz Tadjiyev",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "bekhruz-tadjiyev"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
+      }
+    ],
     "team": [],
     "schedule": [],
     "awards": "",
