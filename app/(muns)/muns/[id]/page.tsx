@@ -34,7 +34,7 @@ const docCode = (m: MunItem) => `UMUN/${m.startDate?.slice(0, 4) ?? "TBA"}/${(m.
 /** Председатель комитета: портрет (вырезан с постера организатора) на круге цвета MUN, имя и роль. Main Chair — первым и с меткой. */
 function ChairCard({ p, brand }: { p: MunPerson; brand: string | null }) {
   const tba = isTbaPerson(p);
-  const main = !tba && /main|head|president|secretary.?general|главн|генеральн/i.test(p.role) && !/deputy|vice|co-|заместит/i.test(p.role);
+  const main = !tba && /main|head\s*chair|president|secretary.?general|главн|генеральн/i.test(p.role) && !/deputy|vice|co-|заместит/i.test(p.role);
   const initials = p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const tint = brand ?? "var(--mun-gold)";
   return (
