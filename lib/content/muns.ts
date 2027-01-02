@@ -2118,7 +2118,7 @@ export const MUNS: MunItem[] = [
     "startDate": "2027-03-14",
     "endDate": "2027-03-14",
     "city": "",
-    "venue": "",
+    "venue": "Singapore International School",
     "format": "offline",
     "price": "",
     "free": false,
@@ -2258,7 +2258,7 @@ export const MUNS: MunItem[] = [
           {
             "name": "Bekhruz Tadjiyev",
             "role": "Chair",
-            "photo": null,
+            "photo": "/muns/people/sis/bekhruz-tadjiyev.webp",
             "bio": ""
           }
         ],
