@@ -2152,6 +2152,41 @@ export const MUNS: MunItem[] = [
         "studyGuide": null,
         "description": "",
         "closed": false
+      },
+      {
+        "id": "sc-ru",
+        "name": "СБ ООН",
+        "fullName": "Совет Безопасности ООН",
+        "agenda": [],
+        "level": null,
+        "language": "Русский",
+        "seats": null,
+        "chairs": [
+          {
+            "name": "Asal Shukurova",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "asal-shukurova"
+          },
+          {
+            "name": "Nodirhuja Abrorkhujaev",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "nodirhuja-abrorkhujaev"
+          },
+          {
+            "name": "Nazira Akhmedova",
+            "role": "Chair",
+            "photo": null,
+            "bio": "",
+            "personId": "nazira-akhmedova"
+          }
+        ],
+        "studyGuide": null,
+        "description": "",
+        "closed": false
       }
     ],
     "team": [],

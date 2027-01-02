@@ -435,6 +435,14 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
     "telegram": null
   },
   {
+    "id": "nazira-akhmedova",
+    "name": "Nazira Akhmedova",
+    "aliases": [],
+    "photo": "/muns/people/thompson/nazira-akhmedova.webp",
+    "bio": "",
+    "telegram": null
+  },
+  {
     "id": "nigina-kadirova",
     "name": "Nigina Kadirova",
     "aliases": [],
@@ -459,6 +467,16 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
       "Yusufjonov Nodirbek"
     ],
     "photo": "/muns/people/sif/nodirbek-yusufjonov.webp",
+    "bio": "",
+    "telegram": null
+  },
+  {
+    "id": "nodirhuja-abrorkhujaev",
+    "name": "Nodirhuja Abrorkhujaev",
+    "aliases": [
+      "Abrorkhujaev Nodirhuja"
+    ],
+    "photo": "/muns/people/thompson/nodirhuja-abrorkhujaev.webp",
     "bio": "",
     "telegram": null
   },
