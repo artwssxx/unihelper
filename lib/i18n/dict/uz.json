@@ -8748,8 +8748,6 @@
  "Светлая": "Yorug‘",
  "Светлая тема читается лучше в светлом зале и на слабых проекторах. Настройки сохраняются в заседании — отдельный экран применит их сам.": "Yorug‘ zalda va kuchsiz proyektorlarda yorug‘ mavzu yaxshiroq o‘qiladi. Sozlamalar majlisda saqlanadi — alohida ekran ularni o‘zi qo‘llaydi.",
  "свидетельство #": "guvohnoma #",
- "Свободная дискуссия всех делегатов без списка выступающих и без табличек — чеир не распределяет слово. Автор моушена называет тему и время, обычно не больше # минут.": "Barcha delegatlarning so‘zlovchilar ro‘yxatisiz va plakardlarsiz erkin muhokamasi — rais so‘zni taqsimlamaydi. Moushn muallifi mavzu va vaqtni belgilaydi, odatda # daqiqadan oshmaydi.",
- "Свободная дискуссия всех делегатов без списка выступающих и без табличек — чеир не распределяет слово. Автор моушена называет тему и время, обычно не больше 15 минут.": "Ma’ruzachilar ro‘yxatisiz va lavhalarsiz barcha delegatlarning erkin muhokamasi — rais so‘z bermaydi. Motion muallifi mavzu va vaqtni aytadi, odatda 15 daqiqadan ko‘p emas.",
  "Свободное время: делегаты ходят по залу, договариваются, собирают блоки союзников и пишут проекты резолюций. Здесь решается большая часть работы.": "Erkin vaqt: delegatlar zalda yurishadi, kelishib olishadi, ittifoqchilar bloklarini yig‘ishadi va rezoluytsiya loyihalarini yozishadi. Ishning aksariyat qismi shu yerda hal bo‘ladi.",
  "Сводка и главная линия заявки — как её может увидеть один читатель": "Xulosa va ariza asosiy liniyasi — uni bitta o‘quvchi qanday ko‘rishi mumkin",
  "Сводка по оценкам": "Baholar bo‘yicha xulosa",
@@ -11860,5 +11858,7 @@
  "YKI (уровень в отчёте)": "YKI (hisobotdagi daraja)",
  "ZIP: битый центральный каталог": "ZIP: shikastlangan markaziy katalog",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: # siqish usuli qo‘llab-quvvatlanmaydi (#)",
- "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q"
+ "ZIP: нет локального заголовка #": "ZIP: # lokal sarlavhasi yo‘q",
+ "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше 15 минут.": "Barcha delegatlarning moushn mavzusi bo‘yicha erkin muhokamasi; so‘zga ma’ruzachilar ro‘yxati tartibida chiqiladi. Moushn muallifi mavzu va vaqtni aytadi, odatda 15 daqiqadan oshmaydi.",
+ "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше # минут.": "Barcha delegatlarning moushn mavzusi bo‘yicha erkin muhokamasi; so‘zga ma’ruzachilar ro‘yxati tartibida chiqiladi. Moushn muallifi mavzu va vaqtni aytadi, odatda # daqiqadan oshmaydi."
 }

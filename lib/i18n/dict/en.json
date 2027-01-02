@@ -8748,8 +8748,6 @@
  "Светлая": "Light",
  "Светлая тема читается лучше в светлом зале и на слабых проекторах. Настройки сохраняются в заседании — отдельный экран применит их сам.": "Light theme is easier to read in a bright room and on weak projectors. Settings are saved in the session — a separate screen will apply them automatically.",
  "свидетельство #": "certificate #",
- "Свободная дискуссия всех делегатов без списка выступающих и без табличек — чеир не распределяет слово. Автор моушена называет тему и время, обычно не больше # минут.": "Free-flowing discussion among all delegates without a speakers list or placards — the chair doesn't allocate speaking turns. The motion sponsor sets the topic and time, usually up to # minutes.",
- "Свободная дискуссия всех делегатов без списка выступающих и без табличек — чеир не распределяет слово. Автор моушена называет тему и время, обычно не больше 15 минут.": "Free discussion among all delegates without a speakers' list and without placards — the chair does not assign the floor. The motion author states the topic and time, usually no more than 15 minutes.",
  "Свободное время: делегаты ходят по залу, договариваются, собирают блоки союзников и пишут проекты резолюций. Здесь решается большая часть работы.": "Free time: delegates move around the room, negotiate, build ally blocs, and draft resolution projects. Most of the work gets done here.",
  "Сводка и главная линия заявки — как её может увидеть один читатель": "Summary and main application line — how a single reader might see it",
  "Сводка по оценкам": "Grades summary",
@@ -11860,5 +11858,7 @@
  "YKI (уровень в отчёте)": "YKI (level in report)",
  "ZIP: битый центральный каталог": "ZIP: corrupt central directory",
  "ZIP: метод сжатия # не поддерживается (#)": "ZIP: compression method # is not supported (#)",
- "ZIP: нет локального заголовка #": "ZIP: local header # not found"
+ "ZIP: нет локального заголовка #": "ZIP: local header # not found",
+ "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше 15 минут.": "Free discussion among all delegates on the topic of the motion; delegates speak in order of the speakers' list. The motion author states the topic and time, usually no more than 15 minutes.",
+ "Свободная дискуссия всех делегатов по теме моушена; выступают по списку выступающих. Автор моушена называет тему и время, обычно не больше # минут.": "Free discussion among all delegates on the topic of the motion; delegates speak in order of the speakers' list. The motion author states the topic and time, usually no more than # minutes."
 }
