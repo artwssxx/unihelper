@@ -1038,7 +1038,7 @@ export const MUNS: MunItem[] = [
           {
             "name": "Hojiakbar Nurullaev",
             "role": "Chair",
-            "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+            "photo": "/muns/people/ttpu/khojiakbar-nurullayev.webp",
             "bio": "",
             "personId": "hojiakbar-nurullaev"
           },
@@ -2274,7 +2274,7 @@ export const MUNS: MunItem[] = [
           {
             "name": "Hojiakbar Nurullayev",
             "role": "Chair",
-            "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+            "photo": "/muns/people/ttpu/khojiakbar-nurullayev.webp",
             "bio": "",
             "personId": "hojiakbar-nurullaev"
           },

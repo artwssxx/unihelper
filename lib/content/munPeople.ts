@@ -238,7 +238,7 @@ export const MUN_PEOPLE: MunPersonRecord[] = [
       "Khojiakbar Nurullayev",
       "Hojiakbar Nurullayev"
     ],
-    "photo": "/muns/people/sehriyo/hojiakbar-nurullaev.webp",
+    "photo": "/muns/people/ttpu/khojiakbar-nurullayev.webp",
     "bio": "3rd year student at TSUOS. 50+ MUNs.",
     "telegram": null
   },
